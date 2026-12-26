@@ -184953,3 +184953,1028 @@ msgstr "Rotación base de la punta del pincel alrededor de su centro\nAtajo de t
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotación de la textura de plantilla\nAtajo de teclado en el mapa de teclado predefinido: Ctrl + arrastrar con el botón derecho\nAtajo de teclado de la textura de máscara en el mapa de teclado predefinido: Ctrl + Alt + arrastrar con el botón derecho"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh"
+msgstr "Esqueleto desde malla"
+
+# BFA - machine translated, please review
+msgid "Make a base rig from the active mesh. Other selected objects follow it as clothes or props\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Crea un rig base a partir de la malla activa. Los demás objetos seleccionados la siguen como ropa o accesorios\nNota: Estos rigs están pensados como rigs de pose inicial. Ajústalos a tus necesidades"
+
+# BFA - machine translated, please review
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "Elimina el esqueleto creado por Esqueleto desde malla o Esqueleto desde selección, con los grupos de vértices y modificadores Esqueleto que añadió, y devuelve a los objetos los superiores que tenían antes. Sus propios grupos de vértices y modificadores se conservan"
+
+# BFA - machine translated, please review
+msgid "The mesh has %s triangles. This can take several minutes."
+msgstr "La malla tiene %s triángulos. Esto puede tardar varios minutos."
+
+# BFA - machine translated, please review
+msgid "Build Armature"
+msgstr "Crear esqueleto"
+
+# BFA - machine translated, please review
+msgid "How the center lines of the shape are found"
+msgstr "Cómo se encuentran las líneas centrales de la forma"
+
+# BFA - machine translated, please review
+msgid "How small a limb still gets a chain, and how finely the chains are cut into bones"
+msgstr "Qué tan pequeña puede ser una extremidad para tener una cadena, y con qué finura se cortan las cadenas en huesos"
+
+# BFA - machine translated, please review
+msgid "Detail Preset"
+msgstr "Ajuste de detalle"
+
+# BFA - machine translated, please review
+msgid "Set the Detail value to Low, Medium or High; the slider stays for fine values"
+msgstr "Fija el valor de Detalle en Bajo, Medio o Alto; el deslizador queda para valores finos"
+
+# BFA - machine translated, please review
+msgid "Auto Bone Length"
+msgstr "Longitud de hueso automática"
+
+# BFA - machine translated, please review
+msgid "Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6"
+msgstr "Cada extremidad recibe una cantidad de huesos según su longitud: una ramita 2 o 3, un tentáculo unos 6"
+
+# BFA - machine translated, please review
+msgid "Bone Length"
+msgstr "Longitud de hueso"
+
+# BFA - machine translated, please review
+msgid "Length of one bone in thicknesses of its limb (larger = fewer bones)"
+msgstr "Longitud de un hueso en grosores de su extremidad (mayor = menos huesos)"
+
+# BFA - machine translated, please review
+msgid "Max Bones"
+msgstr "Máx. de huesos"
+
+# BFA - machine translated, please review
+msgid "Safety limit for the number of bones"
+msgstr "Límite de seguridad para la cantidad de huesos"
+
+# BFA - machine translated, please review
+msgid "Nearly straight runs become one bone (tolerance in local radii)"
+msgstr "Los tramos casi rectos se vuelven un solo hueso (tolerancia en radios locales)"
+
+# BFA - machine translated, please review
+msgid "Where the joints of a chain go"
+msgstr "Dónde van las articulaciones de una cadena"
+
+# BFA - machine translated, please review
+msgid "Where the root of the rig sits"
+msgstr "Dónde se coloca la raíz del rig"
+
+# BFA - machine translated, please review
+msgid "How the mesh is weighted to the new bones"
+msgstr "Cómo se asignan las influencias de la malla a los nuevos huesos"
+
+# BFA - machine translated, please review
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "Una forma con simetría de espejo obtiene un rig simétrico con nombres .L y .R; el plano de espejo se deduce de la forma (respecto al eje X del objeto, o a su eje Y cuando la forma mira a lo largo de X)"
+
+# BFA - machine translated, please review
+msgid "Color the bones by their collection: root green, center orange, left blue, right red"
+msgstr "Colorea los huesos según su colección: raíz verde, centro naranja, izquierda azul, derecha rojo"
+
+# BFA - machine translated, please review
+msgid "How the bones of the new armature are drawn in the viewport, the same choice as the armature's Display As. The bones are the same in every mode. The choice is remembered for the next builds, so a set of pieces can be built in the same look"
+msgstr "Cómo se dibujan en la vista los huesos del nuevo esqueleto, la misma opción que Mostrar como del esqueleto. Los huesos son los mismos en todos los modos. La opción se recuerda para las siguientes creaciones, así un conjunto de piezas se puede crear con el mismo aspecto"
+
+# BFA - machine translated, please review
+msgid "Variation"
+msgstr "Variación"
+
+# BFA - machine translated, please review
+msgid "Try another solution: every number gives another repeatable result (0 = the smart default). Each number rebuilds the armature in a different way, and it can take a moment"
+msgstr "Probar otra solución: cada número da otro resultado repetible (0 = el valor inteligente por defecto). Cada número reconstruye el esqueleto de otra manera, y puede tardar un momento"
+
+# BFA - machine translated, please review
+msgid "Draw the bones in front of the mesh"
+msgstr "Dibuja los huesos delante de la malla"
+
+# BFA - machine translated, please review
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "Mira la malla y elige: una figura de bloques, piezas rígidas separadas, una malla abierta como tela, una masa gruesa o extremidades"
+
+# BFA - machine translated, please review
+msgid "Limbs and Sheets"
+msgstr "Extremidades y láminas"
+
+# BFA - machine translated, please review
+msgid "Mesh contraction: tubes, trees, flat parts, several objects"
+msgstr "Contracción de la malla: tubos, árboles, partes planas, varios objetos"
+
+# BFA - machine translated, please review
+msgid "Blob"
+msgstr "Masa"
+
+# BFA - machine translated, please review
+msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
+msgstr "Adelgazamiento por vóxeles: formas gruesas con lóbulos laterales gruesos (un patito de goma), mallas abiertas como tela"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "Lo pequeño que puede ser un bulto de una Masa para tener aún su propio hueso: un valor alto encuentra pequeños salientes como dedos, uno bajo conserva solo las partes grandes"
+
+# BFA - machine translated, please review
+msgid "Separate Pieces"
+msgstr "Piezas separadas"
+
+# BFA - machine translated, please review
+msgid "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"
+msgstr "Un hueso por pieza separada, articulaciones donde las piezas se tocan (lámparas, sillas, brazos de robot)"
+
+# BFA - machine translated, please review
+msgid "Few bones: only the big parts, cut coarsely (Detail 0.3)"
+msgstr "Pocos huesos: solo las partes grandes, corte grueso (Detalle 0,3)"
+
+# BFA - machine translated, please review
+msgid "Everything the shape clearly has (Detail 0.6, the default)"
+msgstr "Todo lo que la forma tiene claramente (Detalle 0,6, el valor por defecto)"
+
+# BFA - machine translated, please review
+msgid "Keep nearly everything the shape has, cut finely (Detail 0.9)"
+msgstr "Conserva casi todo lo que tiene la forma, corte fino (Detalle 0,9)"
+
+# BFA - machine translated, please review
+msgid "A Detail value set with the slider"
+msgstr "Un valor de Detalle fijado con el deslizador"
+
+# BFA - machine translated, please review
+msgid "Even bones unless the chain bends in one or two places (elbow, knee)"
+msgstr "Huesos uniformes salvo que la cadena se doble en uno o dos lugares (codo, rodilla)"
+
+# BFA - machine translated, please review
+msgid "Every chain gets bones of equal length; a side branch hangs from the nearest bone"
+msgstr "Cada cadena recibe huesos de igual longitud; una rama lateral cuelga del hueso más cercano"
+
+# BFA - machine translated, please review
+msgid "Follow Bends"
+msgstr "Seguir curvas"
+
+# BFA - machine translated, please review
+msgid "Joints at the bends and at every side branch"
+msgstr "Articulaciones en las curvas y en cada rama lateral"
+
+# BFA - machine translated, please review
+msgid "Lowest Point"
+msgstr "Punto más bajo"
+
+# BFA - machine translated, please review
+msgid "The root sits on the ground: things stand on it"
+msgstr "La raíz está en el suelo: las cosas se apoyan en ella"
+
+# BFA - machine translated, please review
+msgid "Thickest Point"
+msgstr "Punto más grueso"
+
+# BFA - machine translated, please review
+msgid "The root sits where the shape is thickest"
+msgstr "La raíz está donde la forma es más gruesa"
+
+# BFA - machine translated, please review
+msgid "The root sits at the 3D cursor"
+msgstr "La raíz está en el cursor 3D"
+
+# BFA - machine translated, please review
+msgid "Own weights from the distance to the bones; work on loose parts and open meshes"
+msgstr "Influencias propias según la distancia a los huesos; funcionan con piezas sueltas y mallas abiertas"
+
+# BFA - machine translated, please review
+msgid "The automatic weights (bone heat); falls back to Smooth when they fail"
+msgstr "Las influencias automáticas (calor de hueso); vuelve a Suavizado si fallan"
+
+# BFA - machine translated, please review
+msgid "Rigid Pieces"
+msgstr "Piezas rígidas"
+
+# BFA - machine translated, please review
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "Cada vértice sigue a un hueso: una pieza separada se mueve entera (lámparas, robots), un cuerpo se mueve en partes rígidas"
+
+# BFA - machine translated, please review
+msgid "No weights: only the armature"
+msgstr "Sin influencias: solo el esqueleto"
+
+# BFA - machine translated, please review
+msgid "Select one or more mesh objects"
+msgstr "Seleccione uno o más objetos de malla"
+
+# BFA - machine translated, please review
+msgid "The active mesh is linked and cannot be edited"
+msgstr "La malla activa está enlazada y no se puede editar"
+
+# BFA - machine translated, please review
+msgid "The active mesh has no faces"
+msgstr "La malla activa no tiene caras"
+
+# BFA - machine translated, please review
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s ya tiene un esqueleto generado. Quítelo primero."
+
+# BFA - machine translated, please review
+msgid "No center line found in the active mesh"
+msgstr "No se encontró ninguna línea central en la malla activa"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s tiene grupos de vértices con el nombre de los nuevos huesos: %s. Renombre o elimine esos grupos, o ponga Influencias en Ninguna. No se cambió nada."
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh cancelled"
+msgstr "Esqueleto desde malla cancelado"
+
+# BFA - machine translated, please review
+msgid "No generated armature on the selected objects"
+msgstr "No hay ningún esqueleto generado en los objetos seleccionados"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "Forma: Piezas separadas"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "Forma: Masa"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "Forma: Extremidades y láminas"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - the shape is not symmetric"
+msgstr "Simetría: rig simple - la forma no es simétrica"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Mesh"
+msgstr "Esqueleto desde malla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature"
+msgstr "Quitar esqueleto"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "Quitar esqueleto"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "Se usan pesos suaves en lugar de los pesos automáticos."
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - the mesh is heavy"
+msgstr "Influencias: Suavizado - la malla es pesada"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - the center line found nothing"
+msgstr "Forma: Masa - la línea central no encontró nada"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - the volume found nothing"
+msgstr "Forma: Extremidades y láminas - el volumen no encontró nada"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - no center line found"
+msgstr "Forma: Piezas separadas - no se encontró una línea central"
+
+# BFA - machine translated, please review
+msgid "Shape: one bone on the longest axis - no center line found"
+msgstr "Forma: un hueso en el eje más largo - no se encontró una línea central"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "Reconocer partes"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "Reconoce partes como manos, pies y cabezas y las construye a partir de una plantilla sencilla (palma, dedos y pulgar, pie y dedos del pie, cabeza, mandíbula y orejas), con la rodilla y el codo en su articulación. Con Detalle en Alta, una cabeza recibe además nariz, cejas y ojos. Lo que no se reconoce conserva el resultado simple"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "Reconocido: una mano (dedos: %d, pulgar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "Reconocido: dos manos (dedos: %d, pulgar)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "Manos reconocidas: %d (dedos: %d, pulgar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "Reconocido: una mano tipo manopla (pulgar)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "Reconocido: dos manos tipo manopla (pulgar)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "Manos tipo manopla reconocidas: %d (pulgar)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "Parches sueltos unidos: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "Partes sueltas pequeñas que siguen al cuerpo: %d"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - no separate pieces found"
+msgstr "Forma: Masa - no se encontraron piezas separadas"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - no separate pieces found"
+msgstr "Forma: Extremidades y láminas - no se encontraron piezas separadas"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - some changed options do not apply"
+msgstr "Forma: Piezas separadas - algunas opciones cambiadas no se aplican"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts: hand - some changed options do not apply"
+msgstr "Reconocer partes: mano - algunas opciones cambiadas no se aplican"
+
+# BFA - machine translated, please review
+msgid "Variation: closest rig shown - no clearly different one was found"
+msgstr "Variación: se muestra el rig más cercano - no se encontró uno claramente distinto"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - automatic weights failed (objects: %d)"
+msgstr "Influencias: Suavizado - fallaron los pesos automáticos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetry: mirrored, with .L and .R bones - the shape is symmetric"
+msgstr "Simetría: reflejado, con huesos .L y .R - la forma es simétrica"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - one half does not fit the other"
+msgstr "Simetría: rig simple - una mitad no encaja con la otra"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - a mirrored center line would fall apart"
+msgstr "Simetría: rig simple - una línea central reflejada se desarmaría"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "Huesos: %d. El hueso raíz es un asa y no deforma nada"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the mesh follows the bones smoothly"
+msgstr "Influencias: Automático - la malla sigue a los huesos con suavidad"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - set from the distance to the bones"
+msgstr "Influencias: Suavizado - definidas según la distancia a los huesos"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every vertex follows one bone"
+msgstr "Influencias: Rígido - cada vértice sigue a un hueso"
+
+# BFA - machine translated, please review
+msgid "Weights: one bone per piece - the rig is separate pieces"
+msgstr "Influencias: un hueso por pieza - el rig son piezas separadas"
+
+# BFA - machine translated, please review
+msgid "Weights: None - the mesh is not weighted to the bones yet"
+msgstr "Influencias: Ninguna - la malla aún no tiene pesos en los huesos"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Más en el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Influencias: pasaron a Suavizado - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Forma: no como se pidió - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Opciones: algunas sin efecto - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Simetría: rig simple - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s tiene grupos de vértices con el nombre de los nuevos huesos: %s. Más grupos: %d. Renombre o elimine esos grupos, o ponga Influencias en Ninguna. No se cambió nada."
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "Los grupos de vértices de %s con el mismo nombre que los nuevos huesos actúan como sus influencias: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "Más grupos con el mismo nombre: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (objects: %d)"
+msgstr "Se quitaron antes los restos de un rig anterior (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "Los objetos con el rig como superior se desvincularon y se quedan donde están: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "El rig tenía una animación. Su acción ya no tiene usuarios y no se guarda a menos que tenga un usuario falso"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s tiene coordenadas de vértices o una transformación que no son números válidos o son demasiado grandes. Corríjalas primero. No se cambió nada."
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s tiene un modificador Simetrizar pero el rig no es simétrico, así que el lado reflejado no puede seguir sus propios huesos. Aplique antes el modificador para rigear ambos lados"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s tiene un modificador Simetrizar: el modificador Esqueleto se colocó después, así que ambos lados siguen sus propios huesos"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s tiene un modificador Simetrizar con Grupos de vértices desactivados. Actívelos para que ambos lados sigan sus propios huesos"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s tiene un modificador Repetir. Las copias solo siguen los huesos del original. Aplique antes el modificador para rigear las copias"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with other objects. They get the vertex groups but no armature"
+msgstr "%s comparte sus datos de malla con otros objetos. Reciben los grupos de vértices pero no un esqueleto"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s tiene animación. El rig se creó para el fotograma actual, la malla conserva su animación y sigue al rig"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s tiene caras, pero sus modificadores no dejan caras para rigear. Revise la pila de modificadores"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "Algunos huesos no tienen influencias aunque sus partes tienen vértices (huesos: %d). Es un error, por favor infórmelo"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Influencias: faltan algunas - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s tiene un modificador Simetrizar sobre un plano distinto al del rig. La copia reflejada solo sigue los huesos del original. Aplique antes el modificador para rigear ambos lados"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "Reconocido: un pie (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "Reconocido: dos pies (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "Pies reconocidos: %d (dedos del pie: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "Reconocido: un pie (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "Reconocido: dos pies (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "Pies reconocidos: %d (un hueso de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - Weights is set to Rigid"
+msgstr "Forma: Piezas separadas - Influencias está en Rígido"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Objects: some need a look - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Objetos: algunos requieren revisión - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "Emparentado"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "Elige las influencias según cómo se creó el rig: Rígido para piezas separadas y Bloques, Suavizado cuando la Forma es Masa, Automático para el resto"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - separate pieces in one object"
+msgstr "Influencias: Rígido - piezas separadas en un solo objeto"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - the shape was built as a blob"
+msgstr "Influencias: Suavizado - la forma se creó como masa"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the shape was built from limbs or sheets"
+msgstr "Influencias: Automático - la forma se creó a partir de extremidades o láminas"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the shape was built from the volume"
+msgstr "Influencias: Automático - la forma se creó a partir del volumen"
+
+# BFA - machine translated, please review
+msgid "Bones: %d left out - without a vertex to move"
+msgstr "Huesos: %d omitidos - sin ningún vértice que mover"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "Reconocido: un pie (dos huesos de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "Reconocido: dos pies (dos huesos de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "Pies reconocidos: %d (dos huesos de dedo del pie)"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - too thin for Blob"
+msgstr "Forma: Extremidades y láminas - demasiado fino para Masa"
+
+# BFA - machine translated, please review
+msgid "Recognized: head"
+msgstr "Reconocido: cabeza"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw)"
+msgstr "Reconocido: cabeza (mandíbula)"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw, ears: %d)"
+msgstr "Reconocido: cabeza (mandíbula, orejas: %d)"
+
+# BFA - machine translated, please review
+msgid "If Weights Auto picks automatic weights, Smooth weights are used."
+msgstr "Si Influencias Auto elige pesos automáticos, se usan pesos suaves."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Mesh"
+msgstr "Desde malla"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "Esqueleto desde selección"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "Crea un esqueleto con un hueso por cada objeto seleccionado y enlaza los objetos a los huesos\nNota: estos rigs están pensados como rigs de pose iniciales. Ajústelos a sus necesidades"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "Qué hueso es el superior de cuál"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "Usa los superiores de los objetos si los hay; si no, construye los huesos a partir de las piezas"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "Desde objetos"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "Los huesos siguen a los superiores de los objetos"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "Desde piezas"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "Las piezas grandes son superiores; las piezas pequeñas que las tocan son hijas"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "Articulaciones en"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "Dónde empiezan los huesos"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "Cada hueso empieza en el origen de su objeto. Un origen alejado de su pieza, o en el medio de una pieza larga, se sustituye por el extremo de la línea central de la pieza"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "Centros de piezas"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "Cada hueso queda sobre la línea central larga de su pieza"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "Cómo siguen los objetos a los huesos"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "Cada objeto es hijo de su hueso. Sin modificador ni grupos de vértices"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "Rígido"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "Cada malla recibe un modificador Armature y un grupo de vértices"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "Crear solo los huesos"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "Esqueleto desde selección listo. Huesos: %d. Advertencias: mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "Esqueleto desde selección listo. Huesos: %d. Más en el editor Info"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "Omitido: %s - un esqueleto no es una pieza"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "Omitido: %s - vinculado desde otro archivo, no se puede editar"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "Omitido: %s - ya tiene un esqueleto generado, quítelo primero"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "Seleccione uno o más objetos para riggear"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "Restos: eliminados - su esqueleto fue borrado (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s tiene coordenadas o una transformación que no son números válidos o son demasiado grandes. Corríjalas primero"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "Sin enlazar: %s - ya tiene un modificador Armature"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "Sin enlazar: %s - tiene grupos de vértices con el nombre de los huesos"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "Sin enlazar: %s - su superior lo deforma"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "Sin enlazar: %s - su superior crea instancias de él"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "Sin enlazar: %s - una restricción o un controlador usa su espacio local"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "Omitidos o sin enlazar: más - mismos motivos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "Jerarquía: Desde piezas - las piezas grandes llevan las piezas pequeñas que las tocan"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "Jerarquía: Desde piezas - los objetos seleccionados no tienen superiores"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "Jerarquía: Desde objetos - no hay superiores entre los objetos, los huesos cuelgan de la raíz"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "Jerarquía: Desde objetos - los huesos siguen a los superiores de los objetos"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "Jerarquía: Desde objetos - los objetos seleccionados tienen superiores"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "Jerarquía: pieza más cercana - los objetos sin superior se unieron a ella (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "Articulaciones en: Centros de piezas - cada hueso queda sobre la línea central de su pieza"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "Articulaciones en: Origen de objetos - las articulaciones están en los orígenes de los objetos"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "Articulaciones en: Centros de piezas - origen fuera de la articulación (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "Articulaciones en: Centros de piezas - usado para %s"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "Vacíos: fusionados con el hueso hijo - mismo punto (vacíos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "Huesos: %d - la raíz es un control y no deforma nada"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "Superior: asumido por el esqueleto - compartido por los objetos (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "Superior: ninguno - los objetos superiores tienen superiores distintos"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "Enlazar: Ninguno - los objetos todavía no siguen a los huesos"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "Enlazar: Rígido - modificador Armature y grupo de vértices (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - no hay grupos de vértices que ponderar (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - datos de malla compartidos o vinculados (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "Enlazar: Emparentado en vez de Rígido - escalados a cero (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "Enlazar: Rígido - los hijos no seleccionados de estos objetos no siguen la pose (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "Enlazar: Emparentado - cada objeto sigue a su hueso (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "Restricciones: siguen aplicándose encima de los huesos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "Animación: permanece en los objetos y puede separarlos de los huesos (objetos: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "Esqueleto: conservado - otros objetos todavía lo usan"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "Quitar esqueleto: se dejan en el nuevo lugar - movidos desde que se creó el esqueleto (objetos: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "Esqueleto desde selección"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "Desde selección"
+
+# BFA - machine translated, please review
+msgid "How the other selected objects follow the active mesh"
+msgstr "Cómo siguen los demás objetos seleccionados a la malla activa"
+
+# BFA - machine translated, please review
+msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
+msgstr "Ropa para lo que cubre piel movida por varios huesos, Accesorios para el resto. Cámaras, luces, suelos y lo que está lejos se quedan como están"
+
+# BFA - machine translated, please review
+msgid "Clothes"
+msgstr "Ropa"
+
+# BFA - machine translated, please review
+msgid "They bend with the active mesh: its weights are copied to them"
+msgstr "Se doblan con la malla activa: se les copian sus influencias"
+
+# BFA - machine translated, please review
+msgid "Each one stays stiff and follows the bone under it, its mesh is not touched"
+msgstr "Cada uno se mantiene rígido y sigue al hueso que tiene debajo, su malla no se toca"
+
+# BFA - machine translated, please review
+msgid "Group Small Parts"
+msgstr "Agrupar piezas pequeñas"
+
+# BFA - machine translated, please review
+msgid "Count tiny loose parts such as screws, spokes and bolts as one with the larger part they sit on, so that a detailed model gets one bone per real part. The mesh is not changed"
+msgstr "Cuenta las piezas sueltas diminutas, como tornillos, radios y pernos, como una sola con la pieza más grande sobre la que están, para que un modelo detallado reciba un hueso por pieza real. La malla no se cambia"
+
+# BFA - machine translated, please review
+msgid "The armature is built for the active mesh: %s\n%s is larger. It is not rigged, it can only follow as clothes or a prop"
+msgstr "El esqueleto se crea para la malla activa: %s\n%s es más grande. No se le hace rig, solo puede seguirla como ropa o accesorio"
+
+# BFA - machine translated, please review
+msgid "The active object is not a mesh. Click the mesh to rig last"
+msgstr "El objeto activo no es una malla. Haz clic al final en la malla a la que hacer el rig"
+
+# BFA - machine translated, please review
+msgid "Click the mesh to rig last, it becomes the active one"
+msgstr "Haz clic al final en la malla a la que hacer el rig, pasa a ser la activa"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - by how they sit on the body"
+msgstr "Objetos seleccionados: ropa: %d, accesorios: %d - según cómo se asientan en el cuerpo"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Clothes was chosen"
+msgstr "Objetos seleccionados: ropa: %d, accesorios: %d - se eligió Ropa"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
+msgstr "Objetos seleccionados: ropa: %d, accesorios: %d - se eligió Accesorios"
+
+# BFA - machine translated, please review
+msgid "Clothes: %s - they bend with the body"
+msgstr "Ropa: %s - se dobla con el cuerpo"
+
+# BFA - machine translated, please review
+msgid "Props: %s - each one follows one bone"
+msgstr "Accesorios: %s - cada uno sigue a un hueso"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it has no faces to bend"
+msgstr "Accesorios: %s - no tiene caras que doblar"
+
+# BFA - machine translated, please review
+msgid "Props: %s - its mesh data is shared or linked"
+msgstr "Accesorios: %s - sus datos de malla están compartidos o enlazados"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it is scaled flat"
+msgstr "Accesorios: %s - está escalado a plano"
+
+# BFA - machine translated, please review
+msgid "Props: %s - too far from the body to take its weights"
+msgstr "Accesorios: %s - demasiado lejos del cuerpo para tomar sus influencias"
+
+# BFA - machine translated, please review
+msgid " and %d more"
+msgstr " y %d más"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - the active mesh hangs on it"
+msgstr "Sin enlazar: %s - la malla activa cuelga de él"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a modifier of the active mesh uses it"
+msgstr "Sin enlazar: %s - un modificador de la malla activa lo usa"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
+msgstr "Sin enlazar: %s - las cámaras y las luces se quedan, elige Accesorios para enlazarlas"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
+msgstr "Sin enlazar: %s - demasiado lejos de la malla activa, elige Accesorios para enlazarlo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
+msgstr "Sin enlazar: %s - está debajo de la malla activa, elige Accesorios para enlazarlo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
+msgstr "Sin enlazar: %s - mucho más grande que la malla activa, elige Accesorios para enlazarlo"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
+msgstr "Sin enlazar: %s - sus coordenadas no son números válidos o son demasiado grandes"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: %s is larger than the active mesh %s - the active mesh is rigged"
+msgstr "Objetos seleccionados: %s es más grande que la malla activa %s - el rig se hace a la malla activa"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Ropa: %d, accesorios: %d. Mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "Reconocido: cabeza de animal (mandíbula, orejas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "Reconocido: cabeza de animal (mandíbula)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "Reconocido: cabeza de animal (orejas: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "Reconocido: cabeza de animal"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "Reconocido: cara (nariz, ojos, cejas)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "Reconocido: cara (nariz, ojos)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "Reconocido: cara (ojos, cejas)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "Reconocido: cara (ojos)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "Reconocido: cara (nariz)"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "Bloques"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "Para mallas de bloques y de estilo vóxel: se cortan en partes con forma de caja, con un hueso cada una, codos y rodillas. Las demás mallas se crean como con Auto"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "Forma: Bloques"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "Forma: Bloques - la malla está hecha de cajas"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "Forma: Bloques - algunas opciones cambiadas no se aplican"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "Forma: %s - sin Bloques, %s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "un hueso"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "Esqueleto desde malla listo. Huesos: %d, %.1f s. Forma: sin Bloques, creado como Auto - mira el editor Info"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "la malla no está hecha de cajas"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "demasiadas piezas sueltas"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "se encontraron muy pocos bloques"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "algunas partes flotan demasiado lejos del resto"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "no hay pliegues entre los bloques"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "los bloques no son cajas limpias"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "Influencias: Rígido - cada bloque sigue a sus propios huesos"

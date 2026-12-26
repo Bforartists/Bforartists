@@ -1,0 +1,2393 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7301): the whole analysis as one function without scene access. C++
+ * port of `pipeline.py` and of the method choice and variation of `graph.py` (round 3 after the
+ * review).
+ *
+ * Steps (shares of the progress bar in #STEP_WEIGHTS, measured on the prototype):
+ *   gather (done by the caller) -> separate rigid pieces -> mirror plane -> centre line (Auto
+ *   picks contraction or voxel thinning) -> graph clean-up -> symmetric centre line -> hubs ->
+ *   per piece: root, tree, junction placing, chains, palm, mirror pairs, roles, names, bones.
+ *
+ * Method choice (Auto), as the spec:
+ * - The pick is made at the default Detail 0.6; the picked method then runs at the asked Detail.
+ * - Contraction runs first; more than 12 ends there: contraction is taken, voxel thinning is not
+ *   run. The voxel grid plan with a ratio below #VOXEL_GRID_MIN_RATIO: contraction (the grid
+ *   cannot resolve the thinnest part). Else voxel thinning runs and is taken when its end count
+ *   lies in [low, E_c + max(3, 0.25 E_c)], low = E_c for closed meshes, 0 for open ones.
+ *
+ * Variation: number v > 0 tries candidates until one differs enough from the default result; the
+ * default result is cached per input. Candidate 0 is the prototype's (turned voxel grid, other
+ * contraction strength, second-best method). The next candidates keep that centre line (it is the
+ * expensive step: seconds on a flower or a dense tree) and vary the cheap chain rules instead (how
+ * straight the bones run, how many there are); only #VARIATION_NEW_CENTRE_AT asks for a second
+ * centre line. A Variation run costs one centre line more than the default run, at most two.
+ *
+ * Work that does not depend on the variation number (BVH, mirror plane, the thin-shape decision of
+ * Auto) is done once per #analyse_rig call (#SharedWork).
+ *
+ * Differences to Python: the random generators are not numpy's (variation numbers above 5 give
+ * other angles than Python, the mirror samples are other points); the variation cache key is a
+ * hash of the vertex positions, the options and the matrices instead of Python's tuple.
+ */
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <limits>
+#include <memory>
+#include <queue>
+#include <vector>
+
+#include "BLI_bounds_types.hh"
+#include "BLI_map.hh"
+#include "BLI_math_geom_c.hh"
+#include "BLI_math_vector.hh"
+#include "BLI_rand.hh"
+
+#include "from_mesh_blocks.hh"
+#include "from_mesh_intern.hh"
+#include "from_mesh_parts.hh"
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+namespace {
+
+/** Share of the analysis time of every step (measured on the prototype, FINDINGS_R3 section 2). */
+constexpr float W_PIECES = 0.01f, W_CENTRE = 0.78f, W_GRAPH = 0.06f, W_SYMMETRY = 0.02f,
+                W_CHAINS = 0.12f;
+constexpr float W_GATHER = 0.01f;
+
+/** Auto decides the method at this Detail (the operator's default). */
+constexpr float AUTO_PICK_DETAIL = 0.6f;
+/** BFA - large to small Blob (#7373): a leaf chain shorter than this many of its mean radii is a
+ * stub. */
+constexpr float BLOB_MIN_LENGTH = 1.0f;
+/** More ends than this in the contraction graph: not a blob, voxel thinning is not run. */
+constexpr int VOXEL_MAX_ENDS = 12;
+/** Auto takes voxel thinning when it finds at most this many (or the share) more ends. */
+constexpr int AUTO_END_WINDOW = 3;
+constexpr float AUTO_END_SHARE = 0.25f;
+
+/**
+ * Detail also sets how finely a chain is cut into bones: the bone count of a chain is multiplied
+ * by 2^(DETAIL_BONE_GAIN * (Detail - 0.6)), so Low (0.3) gives about 0.66 x and High (0.9) about
+ * 1.5 x the bones of Medium on every chain that is longer than one bone. Before this, Detail
+ * changed only which limbs exist, and shapes whose limbs were all above the thresholds (a spine
+ * with fixed limbs) did not react to the presets. 2.0 was chosen from the measured bone counts of
+ * the 58 shapes and 28 real meshes (port/stable/STABLE.md): at 1.0 half of the shapes stayed
+ * under a 25 % spread between Low and High. A fixed bone length (`bone_length` > 0) is not
+ * changed: the user asked for that length.
+ */
+constexpr float DETAIL_BONE_GAIN = 2.0f;
+
+/** Candidates tried per Variation number (the prototype tried 8, each with its own centre line).
+ */
+constexpr int VARIATION_ATTEMPTS = 8;
+/**
+ * Candidates before this one keep the centre line of the Variation number; this one and the later
+ * ones take a second centre line (#second_centre_number). Without it a centre line
+ * that gives an unusable bone count could never be left. Costs a second centre line, only when
+ * the first four candidates all failed.
+ */
+constexpr int VARIATION_NEW_CENTRE_AT = 4;
+constexpr int VARIATION_STEP = 7;
+constexpr float VARIATION_BONES_LO = 0.7f, VARIATION_BONES_HI = 1.4f;
+constexpr float VARIATION_MIN_DIFF = 0.02f;
+constexpr int VARIATION_CACHE_SIZE = 8;
+
+constexpr float VARIATION_TURN_DEG[6] = {0.0f, 18.0f, -22.0f, 31.0f, -13.0f, 41.0f};
+constexpr float VARIATION_SL[6] = {1.0f, 1.3f, 0.75f, 1.5f, 0.6f, 1.2f};
+constexpr bool VARIATION_SECOND[6] = {false, false, true, false, true, false};
+
+struct VariationParams {
+  float turn;
+  float growth_factor;
+  bool second;
+};
+
+static VariationParams variation_params(const int v)
+{
+  if (v <= 0) {
+    return {0.0f, 1.0f, false};
+  }
+  if (v < 6) {
+    return {VARIATION_TURN_DEG[v] * float(M_PI) / 180.0f, VARIATION_SL[v], VARIATION_SECOND[v]};
+  }
+  RandomNumberGenerator rng(1000 + v);
+  const float angle = (-45.0f + 90.0f * rng.get_float()) * float(M_PI) / 180.0f;
+  const float factor = 0.6f + 0.9f * rng.get_float();
+  const bool second = rng.get_float() < 0.4f;
+  return {angle, factor, second};
+}
+
+/**
+ * Number of the second centre line of Variation `v`: the first of v + 4 * STEP, v + 5 * STEP, ...
+ * whose method choice ("second-best method") differs from the one of `v`. When the four candidates
+ * of the first centre line all have an unusable bone count, the method is the usual cause (the
+ * second-best method of the dragon or the eagle is voxel thinning with 370 to 390 bones against
+ * 51 and 11); a second centre line with the same method failed the same way, and the run then
+ * returned such a rig.
+ */
+static int second_centre_number(const int v)
+{
+  const bool second = variation_params(v).second;
+  for (int k = VARIATION_NEW_CENTRE_AT; k < VARIATION_NEW_CENTRE_AT + 16; k++) {
+    if (variation_params(v + VARIATION_STEP * k).second != second) {
+      return v + VARIATION_STEP * k;
+    }
+  }
+  return v + VARIATION_STEP * VARIATION_NEW_CENTRE_AT;
+}
+
+/**
+ * What a candidate changes in the cheap chain stages. Candidate 0 of a number changes nothing
+ * here (identity), later ones draw both factors from their number.
+ */
+struct StyleParams {
+  /** Multiplies the straightening tolerance (larger = fewer, straighter bones). */
+  float straighten = 1.0f;
+  /** Multiplies the bone length (larger = fewer bones). */
+  float bone_scale = 1.0f;
+};
+
+/** Range of the factors of #StyleParams (log-uniform): +-45 % keeps the bone count usable. */
+constexpr float STYLE_STRAIGHTEN_LO = 0.5f, STYLE_STRAIGHTEN_HI = 2.0f;
+constexpr float STYLE_BONE_SCALE_LO = 0.8f, STYLE_BONE_SCALE_HI = 1.3f;
+
+static StyleParams style_params(const int number)
+{
+  RandomNumberGenerator rng(3000 + number);
+  auto log_uniform = [&](const float lo, const float hi) {
+    return lo * std::pow(hi / lo, rng.get_float());
+  };
+  StyleParams out;
+  out.straighten = log_uniform(STYLE_STRAIGHTEN_LO, STYLE_STRAIGHTEN_HI);
+  out.bone_scale = log_uniform(STYLE_BONE_SCALE_LO, STYLE_BONE_SCALE_HI);
+  return out;
+}
+
+/** Progress of one step inside the whole analysis (0..1). Returns false when stopped. */
+class StepProgress {
+ public:
+  StepProgress(ProgressFn cb, const float lo, const float hi) : cb_(cb), lo_(lo), hi_(hi) {}
+
+  bool at(const float start, const float width, const float sub = 0.0f)
+  {
+    if (stopped_) {
+      return false;
+    }
+    if (cb_) {
+      const float f = lo_ + (hi_ - lo_) * (start + width * std::min(std::max(sub, 0.0f), 1.0f));
+      if (!cb_(f)) {
+        stopped_ = true;
+      }
+    }
+    return !stopped_;
+  }
+  bool stopped() const
+  {
+    return stopped_;
+  }
+
+ private:
+  ProgressFn cb_;
+  float lo_, hi_;
+  bool stopped_ = false;
+};
+
+struct CentreChoice {
+  CentreLine line;
+  /** "LIMBS" or "BLOB". */
+  std::string method;
+  float voxel_size = 0.0f;
+  bool finished = true;
+  /** BFA - large to small Blob (#7373): Blob was wanted, the shape is too thin for it. */
+  bool thin = false;
+  /** BFA - the line was made from large to small (`from_mesh_blob.cc`). A `BLOB` without this is
+   * the thinned line, which Auto keeps for the shapes the other one would lose limbs of. */
+  bool large_to_small = false;
+  /** What the Auto pick looked at (reported in the result info; -1 = not run). */
+  int ends_limbs = -1;
+  int ends_voxel = -1;
+};
+
+/** Progress for a part [lo, hi] of a longer run. */
+struct ScaledProgress {
+  ProgressFn parent;
+  float lo, hi;
+  bool operator()(const float f) const
+  {
+    return parent ? parent(lo + (hi - lo) * std::min(std::max(f, 0.0f), 1.0f)) : true;
+  }
+};
+
+/**
+ * Work that does not depend on the variation number, made once per #analyse_rig call and reused by
+ * every candidate. `voxel_viable` is the thin-shape decision of Auto: it is made once (the first
+ * candidate asks, the others reuse it) instead of 8 times.
+ */
+struct SharedWork {
+  /** -1 = not decided yet. */
+  int voxel_viable = -1;
+  float thin_ratio = 0.0f;
+  /** Mirror plane: asked once (`plane_done`). `planes`: every plane the shape qualifies for (X
+   * class first), `plane` the one in use (#choose_plane decides it from the rigs). */
+  bool plane_done = false;
+  bool plane_checked = false;
+  Vector<MirrorPlane> planes;
+  std::optional<MirrorPlane> plane;
+  /** The centre line of one number, kept for the candidates that reuse it (-1 = none). */
+  int centre_number = -1;
+  CentreChoice centre;
+  /** The cleaned-up graph of that centre line (`graph_number` = the number it was made for, -1 =
+   * none): the candidates that share the centre line start from a copy of it. */
+  int graph_number = -1;
+  Graph graph;
+  /** Voxel size of a Variation candidate that had to make the grid coarser for a big sheet (0 =
+   * none; never set by the default centre line, see #centre_line_stage). */
+  float voxel_min_size = 0.0f;
+  std::unique_ptr<SurfaceBVH> bvh;
+};
+
+/** Thin-shape decision of Auto (see #VOXEL_GRID_MIN_RATIO), made once per call. */
+static bool voxel_grid_viable(SharedWork *shared, const TriMeshRef &mesh)
+{
+  if (shared != nullptr && shared->voxel_viable >= 0) {
+    return shared->voxel_viable != 0;
+  }
+  const VoxelPlan plan = plan_voxel_grid(mesh, VoxelSettings());
+  const bool viable = plan.ratio >= VOXEL_GRID_MIN_RATIO;
+  if (shared != nullptr) {
+    shared->voxel_viable = viable ? 1 : 0;
+    shared->thin_ratio = plan.ratio;
+  }
+  return viable;
+}
+
+static int count_ends_raw_joined(const CentreLine &line)
+{
+  Graph g = graph_from_centre_line(line);
+  join_pieces(g, {}, {}, 1.0f);
+  return g.ends();
+}
+
+/**
+ * BFA - large to small Blob (#7373): the centre line of the method Blob (chosen, or picked by
+ * Auto). A plate is not a blob: it gets the contraction line of Limbs and Sheets.
+ */
+static CentreChoice blob_stage(const TriMeshRef &mesh,
+                               const float detail,
+                               const int variation,
+                               const float3 &turn_axis,
+                               const SharedWork *shared,
+                               ProgressFn progress,
+                               /* BFA - polish round 13 (#7373): Shape Blob chosen by the user. */
+                               const float sensitivity = 1.0f)
+{
+  CentreChoice out;
+  out.method = "BLOB";
+  out.large_to_small = true;
+  const VariationParams vp = variation_params(variation);
+  BlobSettings bs;
+  bs.detail = detail;
+  bs.sensitivity = sensitivity;
+  if (variation > 0) {
+    bs.variation = variation;
+    bs.turn_angle = vp.turn;
+    bs.turn_axis = turn_axis;
+  }
+  if (shared != nullptr && shared->plane.has_value()) {
+    bs.mirrored = true;
+    bs.mirror_normal = shared->plane->normal;
+    bs.mirror_d = shared->plane->d;
+  }
+  out.line = blob_centre_line(mesh, bs, out.thin, progress);
+  if (out.thin) {
+    ContractSettings cs;
+    cs.detail = std::max(detail, AUTO_PICK_DETAIL);
+    if (variation > 0) {
+      cs.growth_factor = vp.growth_factor;
+    }
+    out.method = "LIMBS";
+    out.large_to_small = false;
+    out.line = contract_centre_line(mesh, cs, progress);
+  }
+  out.finished = out.line.finished;
+  for (const NamedValue &v : out.line.info) {
+    if (std::string(v.name) == "voxel_size") {
+      out.voxel_size = float(v.value);
+    }
+  }
+  return out;
+}
+
+/** The centre line by voxel thinning. */
+static CentreChoice thinning_stage(const TriMeshRef &mesh,
+                                   const float detail,
+                                   const int variation,
+                                   const float3 &turn_axis,
+                                   SharedWork *shared,
+                                   ProgressFn progress)
+{
+  CentreChoice out;
+  out.method = "BLOB";
+  VoxelSettings vs;
+  vs.detail = std::min(1.0f, std::max(0.0f, 0.75f + 0.625f * (detail - 0.6f)));
+  if (variation > 0) {
+    vs.turn_angle = variation_params(variation).turn;
+    vs.turn_axis = turn_axis;
+  }
+  if (shared != nullptr) {
+    vs.min_voxel_size = shared->voxel_min_size;
+  }
+  out.line = voxel_centre_line(mesh, vs, progress);
+  out.finished = out.line.finished;
+  if (!out.finished) {
+    return out;
+  }
+  for (const NamedValue &v : out.line.info) {
+    if (std::string(v.name) == "voxel_size") {
+      out.voxel_size = float(v.value);
+    }
+    /* Not remembered from the default centre line (number 0): a Variation call makes it only
+     * when the default is not in the cache yet, so the candidates would start on another grid
+     * depending on what ran before in the session, and the same number would give another rig.
+     */
+    if (std::string(v.name) == "sheet_coarsened" && v.value > 0.0 && shared != nullptr &&
+        variation > 0)
+    {
+      shared->voxel_min_size = out.voxel_size;
+    }
+  }
+  return out;
+}
+
+/**
+ * BFA - whether Auto builds its Blob from large to small. Not when that line has fewer ends than
+ * the thinned one (a tail, ears or antennae would get no bone; Auto only takes a thinned line that
+ * is not frayed, so its ends are real), and not when the core is a disc (the cap of a mushroom):
+ * the thinned line is kept then.
+ */
+static bool blob_keeps_limbs(const CentreChoice &blob, const int ends_voxel)
+{
+  if (blob.thin) {
+    return false;
+  }
+  for (const NamedValue &v : blob.line.info) {
+    if (std::string(v.name) == "flat_core") {
+      return false;
+    }
+  }
+  /* One point makes one bone, which has two ends. */
+  int ends = blob.line.positions.size() == 1 ? 2 : count_ends_raw_joined(blob.line);
+  /* BFA - review 20 (#7373): the ends the rules for side limbs added do not count. A fly got two
+   * pairs of legs from the ground up, was built from large to small and lost its third pair. */
+  for (const NamedValue &v : blob.line.info) {
+    if (std::string(v.name) == "added_ends") {
+      ends -= int(v.value);
+    }
+  }
+  return ends >= ends_voxel;
+}
+
+static CentreChoice centre_line_stage(const TriMeshRef &mesh,
+                                      const Shape shape,
+                                      float detail,
+                                      const bool open_mesh,
+                                      const int variation,
+                                      const float3 &turn_axis,
+                                      SharedWork *shared,
+                                      ProgressFn progress,
+                                      const float blob_sensitivity = 1.0f)
+{
+  if (shape == Shape::Blob) {
+    return blob_stage(mesh, detail, variation, turn_axis, shared, progress, blob_sensitivity);
+  }
+  /* The methods never prune harder than the default (0.6); Detail below it removes limbs by
+   * their size afterwards (chains). BFA - large to small Blob has sizes of its own for Low. */
+  const float wanted_detail = detail;
+  detail = std::max(detail, AUTO_PICK_DETAIL);
+  if (shape == Shape::Auto && std::abs(detail - AUTO_PICK_DETAIL) > 1e-6f) {
+    const ScaledProgress first{progress, 0.0f, 0.5f};
+    const CentreChoice pick = centre_line_stage(
+        mesh, Shape::Auto, AUTO_PICK_DETAIL, open_mesh, variation, turn_axis, shared, first);
+    if (!pick.finished) {
+      return pick;
+    }
+    const ScaledProgress second{progress, 0.5f, 1.0f};
+    if (pick.method == "BLOB") {
+      return pick.large_to_small ?
+                 blob_stage(mesh, wanted_detail, variation, turn_axis, shared, second) :
+                 thinning_stage(mesh, detail, variation, turn_axis, shared, second);
+    }
+    return centre_line_stage(
+        mesh, Shape::Limbs, detail, false, variation, turn_axis, shared, second);
+  }
+  const VariationParams vp = variation_params(variation);
+  CentreChoice out;
+  CentreLine contraction;
+  const bool is_auto = shape == Shape::Auto;
+  if (shape == Shape::Auto || shape == Shape::Limbs) {
+    ContractSettings cs;
+    cs.detail = detail;
+    if (variation > 0) {
+      cs.growth_factor = vp.growth_factor;
+    }
+    const ScaledProgress p{progress, 0.0f, is_auto ? 0.5f : 1.0f};
+    contraction = contract_centre_line(mesh, cs, p);
+    if (!contraction.finished) {
+      out.finished = false;
+      return out;
+    }
+  }
+  std::string pick = "LIMBS";
+  bool run_voxel = false;
+  int ends_limbs = 0;
+  if (is_auto) {
+    ends_limbs = count_ends_raw_joined(contraction);
+    out.ends_limbs = ends_limbs;
+    run_voxel = ends_limbs <= VOXEL_MAX_ENDS;
+    if (run_voxel) {
+      /* A shape too thin for the voxel budget is not even tried (flower: 27.7 s for 4866 ends
+       * that were thrown away). Decided once per call, not once per candidate. */
+      if (!voxel_grid_viable(shared, mesh)) {
+        run_voxel = false;
+      }
+    }
+    pick = "LIMBS";
+  }
+  CentreChoice voxel;
+  if (run_voxel) {
+    voxel = thinning_stage(
+        mesh, detail, variation, turn_axis, shared, ScaledProgress{progress, 0.5f, 0.9f});
+    if (!voxel.finished) {
+      out.finished = false;
+      return out;
+    }
+    const int ends_voxel = count_ends_raw_joined(voxel.line);
+    out.ends_voxel = ends_voxel;
+    const float lim = float(ends_limbs) +
+                      std::max<float>(AUTO_END_WINDOW, AUTO_END_SHARE * float(ends_limbs));
+    /* On an OPEN mesh contraction makes fans of ends at the open rims, so "voxel thinning must
+     * find at least as many ends" is dropped there. */
+    const float low = open_mesh ? 0.0f : float(ends_limbs);
+    pick = (low <= float(ends_voxel) && float(ends_voxel) <= lim) ? "BLOB" : "LIMBS";
+    if (vp.second) {
+      pick = pick == "BLOB" ? "LIMBS" : "BLOB";
+    }
+    /* BFA - a voxel centre line without an edge is no centre line (a small convex shape that
+     * thins down to nothing: a boot, a star, a chair of 200 triangles). On an open mesh the
+     * "at least as many ends" test is off, and 0 ends passed it, so the empty line was picked
+     * and the tool refused. The contraction line is used then. */
+    if (voxel.line.edges.is_empty()) {
+      pick = "LIMBS";
+    }
+  }
+  /* BFA - large to small Blob (#7373): the picked Blob is built from large to small when that
+   * keeps the limbs, see #blob_keeps_limbs. */
+  if (pick == "BLOB") {
+    CentreChoice blob = blob_stage(
+        mesh, wanted_detail, variation, turn_axis, shared, ScaledProgress{progress, 0.9f, 1.0f});
+    if (!blob.finished || blob_keeps_limbs(blob, out.ends_voxel)) {
+      blob.ends_limbs = out.ends_limbs;
+      blob.ends_voxel = out.ends_voxel;
+      return blob;
+    }
+    voxel.ends_limbs = out.ends_limbs;
+    voxel.ends_voxel = out.ends_voxel;
+    return voxel;
+  }
+  out.method = pick;
+  out.line = std::move(contraction);
+  return out;
+}
+
+/** Name of a piece bone: the object name, with .001 ... when the object has several shells. */
+static std::string piece_name(const AnalysisInput &in, const Assembly &as, const int shell)
+{
+  auto object_of = [&](const int vertex) {
+    int o = 0;
+    for (int i = 0; i + 1 < in.object_offsets.size(); i++) {
+      if (in.object_offsets[i] <= vertex) {
+        o = i;
+      }
+    }
+    return o;
+  };
+  Vector<int> labels;
+  for (const Vector<int> &g : as.groups) {
+    labels.extend(g);
+  }
+  const int obj = object_of(shell);
+  int index = 0, same = 0;
+  for (const int l : labels) {
+    if (object_of(l) == obj) {
+      if (l == shell) {
+        index = same;
+      }
+      same++;
+    }
+  }
+  const std::string base = obj < in.object_names.size() ? in.object_names[obj] : "piece";
+  if (same == 1) {
+    return base;
+  }
+  char num[16];
+  std::snprintf(num, sizeof(num), ".%03d", index + 1);
+  return base + num;
+}
+
+/** Summary of the default result for the variation check. */
+struct Summary {
+  int bones = 0;
+  int chains = 0;
+  Vector<float3> joints;
+  float diag = 1.0f;
+};
+
+static Summary summarize(const RigResult &R, const float diag)
+{
+  Summary s;
+  s.bones = R.bones.size();
+  s.chains = R.chains;
+  s.diag = diag;
+  for (const BoneSpec &b : R.bones) {
+    s.joints.append(b.head);
+  }
+  for (const BoneSpec &b : R.bones) {
+    s.joints.append(b.tail);
+  }
+  return s;
+}
+
+static float joint_diff(Span<float3> a, Span<float3> b, const float diag)
+{
+  double sa = 0.0, sb = 0.0;
+  for (const float3 &p : a) {
+    float best = 1e30f;
+    for (const float3 &q : b) {
+      best = std::min(best, math::distance_squared(p, q));
+    }
+    sa += std::sqrt(best);
+  }
+  for (const float3 &q : b) {
+    float best = 1e30f;
+    for (const float3 &p : a) {
+      best = std::min(best, math::distance_squared(p, q));
+    }
+    sb += std::sqrt(best);
+  }
+  return float(0.5 * (sa / double(a.size()) + sb / double(b.size())) / diag);
+}
+
+struct CacheEntry {
+  uint64_t key;
+  Summary summary;
+};
+static Vector<CacheEntry> &base_cache()
+{
+  static Vector<CacheEntry> cache;
+  return cache;
+}
+
+/** What the default result depends on: the vertex positions and every option except Variation. */
+static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
+{
+  uint64_t h = 1469598103934665603ull;
+  auto mix = [&](const void *data, const size_t size) {
+    const uint8_t *p = static_cast<const uint8_t *>(data);
+    for (size_t i = 0; i < size; i++) {
+      h = (h ^ p[i]) * 1099511628211ull;
+    }
+  };
+  mix(in.mesh.positions.data(), in.mesh.positions.size() * sizeof(float3));
+  mix(in.mesh.tris.data(), in.mesh.tris.size() * sizeof(int3));
+  mix(in.left_out.positions.data(), in.left_out.positions.size() * sizeof(float3));
+  mix(&o.shape, sizeof(o.shape));
+  mix(&o.detail, sizeof(o.detail));
+  mix(&o.blob_sensitivity, sizeof(o.blob_sensitivity));
+  mix(&o.bone_length, sizeof(o.bone_length));
+  mix(&o.max_bones, sizeof(o.max_bones));
+  mix(&o.straighten, sizeof(o.straighten));
+  mix(&o.spacing, sizeof(o.spacing));
+  mix(&o.root, sizeof(o.root));
+  mix(&o.symmetry, sizeof(o.symmetry));
+  mix(&o.recognize_parts, sizeof(o.recognize_parts));
+  mix(&o.rigid_parts, sizeof(o.rigid_parts));
+  mix(&o.group_small_parts, sizeof(o.group_small_parts));
+  /* BFA - the rest of what the centre line and the mirror plane read from the input: a cached
+   * candidate must never be reused after one of them changed. */
+  mix(&in.has_cursor, sizeof(in.has_cursor));
+  mix(&in.world_x, sizeof(in.world_x));
+  mix(&in.world_origin, sizeof(in.world_origin));
+  mix(&o.symmetry_tolerance, sizeof(o.symmetry_tolerance));
+  mix(&in.cursor, sizeof(in.cursor));
+  mix(&in.local_x, sizeof(in.local_x));
+  mix(&in.object_origin, sizeof(in.object_origin));
+  return h;
+}
+
+/**
+ * BFA - one bone along the longest direction of the shape (the axis of most spread of the
+ * vertices), the rig of last resort for a closed ordinary mesh that has no centre line (a small
+ * convex shape) or whose blob is one point. The head is the lower end. A compact shape (a cube, a
+ * bean) has no longest direction: the bone stands upright. With a mirror plane it lies on it.
+ * Empty when all vertices lie on one point.
+ */
+static RigResult single_bone_rig(const AnalysisInput &in, const std::optional<MirrorPlane> &plane)
+{
+  RigResult R;
+  R.method = "SINGLE";
+  R.symmetry_status = SymmetryStatus::Plain;
+  const Span<float3> V = in.mesh.positions;
+  if (V.is_empty()) {
+    return R;
+  }
+  double3 mean(0.0);
+  for (const float3 &p : V) {
+    mean += double3(p);
+  }
+  mean /= double(V.size());
+  double cov[3][3] = {};
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+        cov[i][j] += d[i] * d[j];
+      }
+    }
+  }
+  /* Power iteration for the axis of most spread; a start that is not an axis of symmetry. */
+  double3 axis(0.577, 0.5771, 0.5769);
+  for (int it = 0; it < 64; it++) {
+    double3 next(0.0);
+    for (int i = 0; i < 3; i++) {
+      next[i] = cov[i][0] * axis[0] + cov[i][1] * axis[1] + cov[i][2] * axis[2];
+    }
+    const double len = math::length(next);
+    if (len < 1e-30) {
+      break;
+    }
+    axis = next / len;
+  }
+  /* BFA - large to small Blob (#7373): the spread along the axis against the spread across it. A
+   * shape less than 1.3 times as long as it is wide has no axis of its own. */
+  if (plane.has_value()) {
+    const double3 normal = double3(plane->normal);
+    axis -= normal * math::dot(axis, normal);
+    /* Nothing left: the longest direction runs across the plane, the bone stands upright. */
+    axis = math::length(axis) < 0.5 ? double3(0.0) : math::normalize(axis);
+  }
+  double along = 0.0, across = 0.0;
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    const double t = math::dot(d, axis);
+    along += t * t;
+    across += math::length_squared(d - axis * t);
+  }
+  if (math::length(axis) < 0.5 || along < 1.69 * 0.5 * across) {
+    axis = double3(0.0, 0.0, 1.0);
+  }
+  if (plane.has_value()) {
+    const double3 normal = double3(plane->normal);
+    mean -= normal * (math::dot(mean, normal) - double(plane->d));
+    R.symmetry_status = SymmetryStatus::Symmetric;
+    R.symmetric = true;
+    R.plane_normal = plane->normal;
+    R.plane_d = plane->d;
+  }
+  if (axis.z < 0.0) {
+    axis = -axis;
+  }
+  double lo = 1e300, hi = -1e300, radius = 0.0;
+  for (const float3 &p : V) {
+    const double3 d = double3(p) - mean;
+    const double t = math::dot(d, axis);
+    lo = std::min(lo, t);
+    hi = std::max(hi, t);
+    radius += math::length(d - axis * t);
+  }
+  radius /= double(V.size());
+  if (!(hi - lo > 1e-9)) {
+    return R;
+  }
+  BoneSpec b;
+  /* BFA - not "root": the root bone of every rig is a handle of its own (#ensure_root_bone), this
+   * one carries the shape. */
+  b.name = "body";
+  b.head = float3(mean + axis * lo);
+  b.tail = float3(mean + axis * hi);
+  b.radius_head = b.radius_tail = b.weight_radius_head = float(radius);
+  b.parent = -1;
+  b.connect = false;
+  b.group = BoneGroup::Main;
+  b.joint_head = 0;
+  b.joint_tail = 1;
+  R.bones.append(std::move(b));
+  R.chains = 1;
+  return R;
+}
+
+/**
+ * BFA - loose pieces (#7373): a piece of the center line that touches nothing else hangs on the
+ * nearest bone instead of on the root, the rule separate pieces already follow (see
+ * #build_assembly_rig). Only the longest piece and pieces clearly longer than this one can carry
+ * it, so two equal pieces (a pair of eyes) never hang on each other; the longest stays on the
+ * root. On a symmetric rig a piece of one side hangs on that side or on the middle, a middle
+ * piece on the middle only, so that the rig stays mirrored. A piece with a wide gap to everything
+ * (the arms of a character whose torso is another object) stays on the root: hung on the nearest
+ * bone, one arm swung the other. Only parents change, no bone moves.
+ *
+ * \a all_bones has the root at 0, \a bone_chain is -1 for bones that do not deform, pieces come
+ * longest first and \a piece_first is the first bone of each.
+ */
+static void hang_loose_pieces(MutableSpan<BoneSpec> all_bones,
+                              const Span<int> bone_chain,
+                              const Span<char> bone_side,
+                              const Span<int> piece_first,
+                              const Span<double> piece_length,
+                              const float diagonal,
+                              const bool symmetric)
+{
+  /* "Clearly longer", as #LARGER_PART of separate pieces does for volumes. */
+  constexpr double LONGER_PIECE = 1.2;
+  /* Farther than this share of the size from every other bone and a piece hangs on nothing. */
+  constexpr float MAX_GAP = 0.15f;
+  for (const int piece : piece_first.index_range().drop_front(1)) {
+    const int first = piece_first[piece];
+    const int end = piece + 1 < piece_first.size() ? piece_first[piece + 1] :
+                                                     int(all_bones.size());
+    char side = 'C';
+    for (int i = first; i < end; i++) {
+      if (bone_chain[i] >= 0) {
+        side = bone_side[i];
+        break;
+      }
+    }
+    int best = -1;
+    float best_distance = math::square(MAX_GAP * diagonal);
+    for (const int other : IndexRange(piece)) {
+      if (other != 0 && !(piece_length[other] > LONGER_PIECE * piece_length[piece])) {
+        continue;
+      }
+      for (int c = piece_first[other]; c < piece_first[other + 1]; c++) {
+        if (bone_chain[c] < 0 || (symmetric && bone_side[c] != 'C' && bone_side[c] != side)) {
+          continue;
+        }
+        for (int i = first; i < end; i++) {
+          for (const float3 &point : {all_bones[i].head, all_bones[i].tail}) {
+            const float d = dist_squared_to_line_segment_v3(
+                point, all_bones[c].head, all_bones[c].tail);
+            if (d < best_distance) {
+              best_distance = d;
+              best = c;
+            }
+          }
+        }
+      }
+    }
+    if (best >= 0) {
+      for (int i = first; i < end; i++) {
+        if (all_bones[i].parent == 0) {
+          all_bones[i].parent = best;
+          all_bones[i].connect = false;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * BFA - heads round 2 (#7373): shoulders and head of a standing body without a mirror plane. The
+ * analysis frame turns the long side of the shape to X, which says nothing about left and front:
+ * this works on a copy turned to the axes of the object, and takes it over only when the body has
+ * two shoulders, so every other rig stays exactly as it was.
+ */
+static void place_plain_body(const PartsContext &piece,
+                             const float3 &object_x,
+                             const Vector<Chain> &chains,
+                             PieceBones &pb,
+                             JointIds &joints,
+                             Vector<RecognizedHead> &report)
+{
+  if (math::length(float2(object_x.x, object_x.y)) < 0.5f) {
+    return; /* The object lies on its side: its X says nothing. */
+  }
+  const Frame turn(math::normalize(float3(object_x.x, object_x.y, 0.0f)));
+  auto turned = [&](Span<float3> points) {
+    Vector<float3> out(points.size());
+    for (const int i : points.index_range()) {
+      out[i] = turn.to_frame(points[i]);
+    }
+    return out;
+  };
+  const Vector<float3> positions = turned(piece.positions);
+  const Vector<float3> left_out = turned(piece.left_out_positions);
+  PartsContext ctx = piece;
+  ctx.positions = positions;
+  ctx.left_out_positions = left_out;
+  Vector<Chain> turned_chains = chains;
+  for (Chain &c : turned_chains) {
+    c.pts = turned(c.pts);
+  }
+  PieceBones body = pb;
+  for (BoneSpec &b : body.bones) {
+    b.head = turn.to_frame(b.head);
+    b.tail = turn.to_frame(b.tail);
+    b.roll_axis = turn.to_frame(b.roll_axis);
+  }
+  const SurfaceBVH bvh(positions, piece.tris);
+  const std::optional<PlainShoulders> shoulders = place_plain_shoulders(
+      ctx, bvh, turned_chains, body, joints);
+  if (!shoulders) {
+    return;
+  }
+  const int heads = report.size();
+  place_heads(ctx, turned_chains, shoulders, body, joints, report);
+  for (BoneSpec &b : body.bones) {
+    b.head = turn.to_world(b.head);
+    b.tail = turn.to_world(b.tail);
+    b.roll_axis = turn.to_world(b.roll_axis);
+  }
+  for (RecognizedHead &h : report.as_mutable_span().drop_front(heads)) {
+    h.mouth_hinge = turn.to_world(h.mouth_hinge);
+    h.mouth_corner = turn.to_world(h.mouth_corner);
+    h.mouth_above = turn.to_world(h.mouth_above);
+  }
+  pb = std::move(body);
+}
+
+/**
+ * One complete analysis. `centre_number` is the variation number the centre line is made with (0 =
+ * the default centre line); `style` changes the chain stages only; `shared` carries what does not
+ * depend on the number.
+ */
+static RigResult analyse_once(const AnalysisInput &in,
+                              const RigOptions &opts,
+                              const int centre_number,
+                              const StyleParams &style,
+                              SharedWork &shared,
+                              ProgressFn progress)
+{
+  RigResult R;
+  StepProgress steps(progress, 0.0f, 1.0f);
+  /* Esc: every step boundary asks the callback and leaves at once when it says stop. */
+  auto stopped = [&]() {
+    if (steps.stopped()) {
+      R.finished = false;
+      return true;
+    }
+    return false;
+  };
+  const TriMeshRef &mesh = in.mesh;
+  double t0 = now_seconds();
+  steps.at(0.0f, W_GATHER);
+  if (!shared.bvh) {
+    shared.bvh = std::make_unique<SurfaceBVH>(mesh.positions, mesh.tris);
+  }
+  const SurfaceBVH &bvh = *shared.bvh;
+  float3 lo = mesh.positions[0], hi = mesh.positions[0];
+  for (const float3 &p : mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const float zmin = lo.z;
+  R.timing.append({"gather", now_seconds() - t0});
+
+  /* Separate rigid parts: one bone per part. */
+  const float s_pieces = W_GATHER;
+  steps.at(s_pieces, W_PIECES);
+  if (stopped()) {
+    return R;
+  }
+  if (opts.shape == Shape::Auto || opts.shape == Shape::Pieces) {
+    t0 = now_seconds();
+    Assembly as;
+    /* BFA - Auto knows how many surface pieces the cleanup merged away (see #detect_assembly). */
+    /* BFA - rigid parts (#7373): Auto with Weights Rigid also takes a selection of several
+     * separate parts for pieces when the usual rules decline it (the maintainer: the Rigid rig
+     * only needs one bone per part, the Automatic one was bloated and changing Weights did not
+     * rebuild it). A single body has no second part, a body with small parts is still a body. */
+    bool found = detect_assembly(mesh,
+                                 diag,
+                                 opts.shape == Shape::Pieces,
+                                 as,
+                                 opts.shape == Shape::Auto ? in.patches_merged : 0,
+                                 false,
+                                 opts.group_small_parts);
+    /* The organic-body guard (a game model of touching shells is a body) holds here too: a
+     * low-poly character or animal with Weights Rigid keeps its limbs, knees and hands, a rig of
+     * six to twenty pieces could not be posed. */
+    const bool rigid_parts =
+        !found && opts.shape == Shape::Auto && opts.rigid_parts &&
+        detect_assembly(mesh, diag, false, as, in.patches_merged, true, opts.group_small_parts);
+    if (found || rigid_parts) {
+      R.pieces_for_rigid_weights = rigid_parts;
+      const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
+      for (const int i : rig.bones.index_range()) {
+        const PieceBone &pb = rig.bones[i];
+        BoneSpec b;
+        b.name = pb.shell < 0 ? "root" : piece_name(in, as, pb.shell);
+        b.head = pb.head;
+        b.tail = pb.tail;
+        b.radius_head = b.radius_tail = b.weight_radius_head = pb.radius;
+        b.parent = pb.parent;
+        b.roll_axis = pb.roll;
+        b.connect = false;
+        b.joint_head = 2 * i;
+        b.joint_tail = 2 * i + 1;
+        /* BFA - only the extra root of the assembly (several groups) is a handle in the Root
+         * collection; a part at the base is a part of the shape and deforms. A single group gets
+         * its root from #ensure_root_bone. The first part of a group is Main, the others Limbs. */
+        b.group = pb.shell < 0  ? BoneGroup::Root :
+                  pb.parent < 0 ? BoneGroup::Main :
+                                  BoneGroup::Limbs;
+        b.no_deform = pb.shell < 0;
+        R.bones.append(std::move(b));
+      }
+      R.vertex_bone = rig.vertex_bone;
+      R.method = "PIECES";
+      R.symmetric = false;
+      R.symmetry_status = SymmetryStatus::Pieces;
+      R.chains = rig.bones.size();
+      R.timing.append({"pieces", now_seconds() - t0});
+      return R;
+    }
+    R.timing.append({"pieces", now_seconds() - t0});
+  }
+
+  /* The mirror plane is looked for BEFORE the centre line: a turned voxel grid (Variation) must
+   * be turned about the plane's normal to stay symmetric. */
+  std::optional<MirrorPlane> plane;
+  const float sym_tol_base = opts.symmetry_tolerance * diag;
+  if (opts.symmetry) {
+    t0 = now_seconds();
+    Vector<PlaneCandidate> cands;
+    cands.append({in.local_x, in.object_origin, PlaneNormalSource::LocalX});
+    cands.append({in.world_x, in.world_origin, PlaneNormalSource::WorldX});
+    if (!shared.plane_done) {
+      shared.planes = find_planes(mesh, bvh, diag, sym_tol_base, cands);
+      if (!shared.planes.is_empty()) {
+        shared.plane = shared.planes[0];
+      }
+      shared.plane_done = true;
+    }
+    plane = shared.plane;
+    R.timing.append({"plane", now_seconds() - t0});
+  }
+  /* BFA - a plane found with the loose tolerance (hand-modelled mesh) also builds its centre line
+   * and chains with that tolerance. */
+  const float sym_tol = (plane.has_value() && plane->tolerance > 0.0f) ? plane->tolerance :
+                                                                         sym_tol_base;
+  const float3 axis = plane.has_value() ? plane->normal : float3(0, 0, 1);
+  const float s_centre = s_pieces + W_PIECES;
+  steps.at(s_centre, W_CENTRE);
+  if (stopped()) {
+    return R;
+  }
+  t0 = now_seconds();
+  const ScaledProgress centre_cb{progress, s_centre, s_centre + W_CENTRE};
+  auto centre_fn = [&](const float f) { return centre_cb(f); };
+  CentreChoice cc;
+  if (shared.centre_number == centre_number && shared.centre.finished) {
+    /* A candidate of the same number: the centre line is the expensive step and stays. */
+    cc = shared.centre;
+  }
+  else {
+    cc = centre_line_stage(mesh,
+                           opts.shape == Shape::Pieces ? Shape::Auto :
+                           opts.blob_as_plate          ? Shape::Limbs :
+                                                         opts.shape,
+                           opts.detail,
+                           has_boundary_edges(mesh),
+                           centre_number,
+                           axis,
+                           &shared,
+                           ProgressFn(centre_fn),
+                           opts.blob_sensitivity);
+    if (cc.finished) {
+      shared.centre_number = centre_number;
+      shared.centre = cc;
+    }
+  }
+  if (!cc.finished) {
+    R.finished = false;
+    return R;
+  }
+  R.method = cc.method;
+  /* Said only when the user asked for Blob (Auto may pick what it wants). */
+  R.blob_thin = cc.thin && opts.shape == Shape::Blob;
+  /* BFA - large to small Blob (#7373): a compact blob is one point, which makes one bone. */
+  if (cc.large_to_small && cc.line.positions.size() == 1) {
+    RigResult lone = single_bone_rig(in, plane);
+    if (!lone.bones.is_empty()) {
+      lone.method = "BLOB";
+      /* BFA - polish round 13 (#7373): the one bone stays inside too. Measured in the frame of the
+       * mirror plane, the bone stays on it. */
+      const Frame turned(plane.has_value() ? plane->normal : float3(1.0f, 0.0f, 0.0f));
+      Vector<float3> positions;
+      for (const float3 &p : mesh.positions) {
+        positions.append(turned.to_frame(p));
+      }
+      for (BoneSpec &b : lone.bones) {
+        b.head = turned.to_frame(b.head);
+        b.tail = turned.to_frame(b.tail);
+      }
+      const SurfaceBVH turned_bvh(positions, mesh.tris);
+      PartsContext pc;
+      pc.positions = positions;
+      pc.tris = mesh.tris;
+      pc.diagonal = diag;
+      pc.symmetric = lone.symmetric;
+      pc.x0 = lone.symmetric ? plane->d : 0.0f;
+      keep_blob_bones_inside(pc, turned_bvh, lone.bones);
+      for (BoneSpec &b : lone.bones) {
+        b.head = turned.to_world(b.head);
+        b.tail = turned.to_world(b.tail);
+      }
+      return lone;
+    }
+  }
+  R.timing.append({"centre_line", now_seconds() - t0});
+  R.info.append({"ends_limbs", double(cc.ends_limbs)});
+  R.info.append({"ends_voxel", double(cc.ends_voxel)});
+  R.info.append({"centre_nodes", double(cc.line.positions.size())});
+
+  const float s_graph = s_centre + W_CENTRE;
+  steps.at(s_graph, W_GRAPH);
+  if (stopped()) {
+    return R;
+  }
+  t0 = now_seconds();
+  /* BFA - the graph clean-up (radii, joining the pieces) depends on the centre line only, so the
+   * candidates of a Variation that share a centre line start from a copy of it: on a mesh with a
+   * big centre line (a thinned sheet: 20000 nodes) it took half a second per candidate. */
+  Graph g;
+  if (shared.graph_number == centre_number && shared.centre_number == centre_number) {
+    g = shared.graph;
+  }
+  else {
+    g = graph_from_centre_line(cc.line);
+    inside_radii(g, bvh);
+    join_graph_pieces(g, mesh);
+    finish_radii(g);
+    if (cc.method == "LIMBS") {
+      refine_centre(g, bvh);
+      finish_radii(g);
+    }
+    shared.graph = g;
+    shared.graph_number = centre_number;
+  }
+  R.timing.append({"graph", now_seconds() - t0});
+
+  /* Mirror symmetry FIRST: the analysis runs in a frame where the plane is x = x0 and the centre
+   * line is made exactly symmetric before tree, chains and bones exist. */
+  const float s_sym = s_graph + W_GRAPH;
+  steps.at(s_sym, W_SYMMETRY);
+  if (stopped()) {
+    return R;
+  }
+  t0 = now_seconds();
+  R.symmetry_status = opts.symmetry ? SymmetryStatus::Plain : SymmetryStatus::Off;
+  std::optional<Frame> frame;
+  Vector<float3> Vf;
+  std::unique_ptr<SurfaceBVH> bvh_f;
+  Vector<float3> pre_roots;
+  float3 cursor = in.cursor;
+  bool symmetric = false;
+  /* BFA - review 21 (#7373): the Blob rules for side limbs added legs or a body bone. */
+  bool leg_pairs = false;
+  float x0 = 0.0f;
+  if (opts.symmetry && plane.has_value()) {
+    frame = Frame(plane->normal);
+    Graph gf = g;
+    for (float3 &p : gf.P) {
+      p = frame->to_frame(p);
+    }
+    Vf = Vector<float3>(mesh.positions.size());
+    for (const int i : mesh.positions.index_range()) {
+      Vf[i] = frame->to_frame(mesh.positions[i]);
+    }
+    bvh_f = std::make_unique<SurfaceBVH>(Vf, mesh.tris);
+    /* Hubs are merged first (a hub near the plane goes on it), then the centre line is made
+     * symmetric. The root is chosen on this graph and moved to the nearest plane node later: the
+     * symmetric graph has new hubs (the legs meet below the hip) that the "nearest to all the
+     * feet" rule would pick, and a main chain that started there ran into the tail. */
+    int hubs = merge_hubs(gf, bvh_f.get(), 1.0f, plane->d);
+    const float3 cur_f = in.has_cursor ? frame->to_frame(in.cursor) : float3(0.0f);
+    for (const Vector<int> &comp : gf.pieces()) {
+      pre_roots.append(gf.P[choose_root(gf, comp, opts.root, in.has_cursor ? &cur_f : nullptr)]);
+    }
+    const TriMeshRef mesh_f{Vf, mesh.tris};
+    SymmetryInfo sinfo;
+    /* BFA - review 20 (#7373): of two twin limbs in Blob only one has a line, its half is the one
+     * to keep (see #symmetrize_graph). */
+    int prefer_half = 0;
+    for (const NamedValue &v : cc.line.info) {
+      if (std::string(v.name) == "twin_side") {
+        prefer_half = int(v.value);
+      }
+      leg_pairs |= std::string(v.name) == "added_ends";
+    }
+    if (symmetrize_graph(gf,
+                         mesh_f,
+                         *bvh_f,
+                         plane->d,
+                         sym_tol,
+                         sinfo,
+                         prefer_half,
+                         leg_pairs,
+                         cc.large_to_small))
+    {
+      g = std::move(gf);
+      inside_radii(g, *bvh_f);
+      finish_radii(g);
+      /* BFA - the radii are measured on the mesh, which is a little different on the two sides
+       * (the loose tolerance accepts hand-modelled meshes): twin nodes get the mean of the two, so
+       * every later decision that reads a radius (junctions, pruning, even spacing) is the same
+       * on both sides. */
+      for (int i = 0; i < g.size(); i++) {
+        const int m = g.partner[i];
+        if (m > i) {
+          g.R[i] = g.R[m] = 0.5f * (g.R[i] + g.R[m]);
+          g.Rin[i] = g.Rin[m] = 0.5f * (g.Rin[i] + g.Rin[m]);
+        }
+      }
+      symmetric = true;
+      x0 = plane->d;
+      hubs += merge_hubs(g, bvh_f.get(), 1.0f, plane->d, &g.on_plane);
+      if (in.has_cursor) {
+        cursor = cur_f;
+      }
+      R.symmetry_status = SymmetryStatus::Symmetric;
+    }
+    else {
+      frame.reset();
+      R.symmetry_status = SymmetryStatus::NotEnough;
+      R.symmetry_refusal = sinfo.reason;
+    }
+  }
+  R.timing.append({"symmetry", now_seconds() - t0});
+  t0 = now_seconds();
+  if (!symmetric) {
+    merge_hubs(g, &bvh, 1.0f);
+  }
+  R.timing.append({"hubs", now_seconds() - t0});
+
+  /* From here on V and the bvh are those of the frame when the rig is symmetric. */
+  const Span<float3> V = symmetric ? Span<float3>(Vf) : mesh.positions;
+  Vector<float3> left_out_positions = in.left_out.positions;
+  if (symmetric) {
+    for (float3 &p : left_out_positions) {
+      p = frame->to_frame(p);
+    }
+  }
+
+  Vector<Vector<int>> pieces = g.pieces();
+  Vector<double> lengths;
+  for (const Vector<int> &c : pieces) {
+    double len = 0.0;
+    for (const int a : c) {
+      for (const int b : g.adj[a]) {
+        if (a < b) {
+          len += math::distance(g.P[a], g.P[b]);
+        }
+      }
+    }
+    lengths.append(len);
+  }
+  Vector<int> order(pieces.size());
+  for (const int i : order.index_range()) {
+    order[i] = i;
+  }
+  std::stable_sort(order.begin(), order.end(), [&](const int a, const int b) {
+    return lengths[a] > lengths[b];
+  });
+  const bool multi = pieces.size() > 1;
+  R.symmetric = symmetric;
+  Vector<BoneSpec> all_bones;
+  Vector<int> bone_chain;
+  Vector<char> bone_side;
+  /* BFA - smart parts (#7373): 1 for the bones of a recognized hand. */
+  Vector<char> bone_part;
+  if (multi) {
+    all_bones.append(BoneSpec());
+    bone_chain.append(-1);
+    bone_side.append(0);
+    bone_part.append(0);
+  }
+  JointIds joints;
+  Vector<float3> piece_roots;
+  Vector<float> piece_root_radii;
+  /* First bone of every piece that was built, and the length of its centre line. */
+  Vector<int> piece_first;
+  Vector<double> piece_length;
+  const float s_chains = s_sym + W_SYMMETRY;
+  int total_chains = 0;
+  for (const int oi : order.index_range()) {
+    const Vector<int> &comp = pieces[order[oi]];
+    /* BFA - Max Bones holds for the whole rig: the pieces are done longest first, and when the
+     * bones already made use the budget the shorter ones are left out (they were the noise of a
+     * thinned sheet, hundreds of them gave 514 bones against a limit of 30). */
+    const int budget = opts.max_bones - int(all_bones.size());
+    if (oi > 0 && budget <= 0) {
+      break;
+    }
+    steps.at(s_chains, W_CHAINS, float(oi) / float(order.size()));
+    if (stopped()) {
+      return R;
+    }
+    int root = choose_root(g, comp, opts.root, in.has_cursor ? &cursor : nullptr);
+    if (symmetric) {
+      /* The tree of a symmetric centre line starts ON the plane (it is made on one half and
+       * mirrored), at the plane node nearest to this piece's pre-chosen root. */
+      Vector<int> near;
+      for (const int i : comp) {
+        if (g.is_on_plane(i)) {
+          near.append(i);
+        }
+      }
+      if (!near.is_empty() && !pre_roots.is_empty()) {
+        float3 ref = pre_roots[0];
+        float best_piece = 1e30f;
+        for (const float3 &q : pre_roots) {
+          float m = 1e30f;
+          for (const int i : comp) {
+            m = std::min(m, math::distance(g.P[i], q));
+          }
+          if (m < best_piece) {
+            best_piece = m;
+            ref = q;
+          }
+        }
+        int best = near[0];
+        float bd = 1e30f;
+        for (const int i : near) {
+          const float d = math::distance(g.P[i], ref);
+          if (d < bd) {
+            bd = d;
+            best = i;
+          }
+        }
+        root = best;
+      }
+    }
+    Tree tree = make_tree(g, root);
+    if (symmetric) {
+      tree.has_mirror = true;
+      tree.mirror = x0;
+      tree.leg_pairs = leg_pairs;
+    }
+    place_junctions(tree);
+    ChainParams cp;
+    cp.straighten = opts.straighten * style.straighten;
+    cp.bone_scale = style.bone_scale;
+    if (opts.bone_length <= 0.0f) {
+      cp.bone_scale *= std::exp2(-DETAIL_BONE_GAIN * (opts.detail - AUTO_PICK_DETAIL));
+    }
+    cp.bone_length = opts.bone_length;
+    /* BFA - the share of one piece, but never more than what is left of Max Bones. */
+    cp.max_bones = std::min(std::max<int>(8, opts.max_bones / std::max<int>(pieces.size(), 1)),
+                            std::max(budget, 1));
+    cp.noise = cc.method == "BLOB" ? cc.voxel_size * 1.2f : 0.0f;
+    /* Leaf chains shorter than (0.8 + 2.5 x (1 - max(detail, 0.6))) x their mean radius are stubs;
+     * Detail below 0.6 prunes by limb size instead (chains). */
+    cp.min_len = 2.5f * (1.0f - std::max(opts.detail, AUTO_PICK_DETAIL)) + 0.8f;
+    /* BFA - large to small Blob (#7373): its features already stick out clearly, only a chain
+     * shorter than its own radius is a stub (a knot, a bump). */
+    cp.blob = cc.large_to_small;
+    if (cp.blob) {
+      cp.min_len = BLOB_MIN_LENGTH;
+    }
+    cp.floor_len = 0.03f * diag;
+    cp.size = diag;
+    cp.detail = opts.detail;
+    cp.main_min = symmetric ? 3 : 0;
+    cp.spacing = opts.spacing;
+    cp.branch_snap = EVEN_BRANCH_SNAP;
+    Vector<Chain> ch = build_piece_chains(tree, cp);
+    if (opts.palm) {
+      make_palms(ch, V, diag, opts.bone_length);
+    }
+    const std::string prefix = multi ? letters(oi) + "." : "";
+    bool has_roles = false;
+    if (symmetric) {
+      Vector<float> radii;
+      for (const Chain &c : ch) {
+        for (const int n : c.nodes) {
+          if (n >= 0) {
+            radii.append(g.Rin[n]);
+          }
+        }
+      }
+      std::sort(radii.begin(), radii.end());
+      float median = 0.0f;
+      if (!radii.is_empty()) {
+        const int m = radii.size();
+        median = m % 2 ? radii[m / 2] : 0.5f * (radii[m / 2 - 1] + radii[m / 2]);
+      }
+      const float tol = std::max(sym_tol, 0.35f * median);
+      symmetrize_chains(ch, x0, tol);
+      const TriMeshRef mesh_sup{Vf, mesh.tris};
+      enforce_chain_symmetry(ch, x0, tol, diag, cp.max_bones, [&](const Chain &c) {
+        return support_share(mesh_sup, *bvh_f, c.pts, c.rad) >= CHAIN_SUPPORT_MIN;
+      });
+      has_roles = assign_roles(ch, x0, tol, zmin, diag, V);
+      if (has_roles) {
+        /* The last joint of a leg goes down to the sole (1 % of the size above the lowest point of
+         * the shape): the centre line ends in the middle of the foot. */
+        for (Chain &c : ch) {
+          if (c.role == "leg") {
+            c.pts.last().z = std::min(c.pts.last().z, zmin + 0.01f * diag);
+          }
+        }
+      }
+    }
+    name_chains(ch, prefix, has_roles);
+    total_chains += ch.size();
+    /* BFA - review 20 (#7373): with a body bone the limbs can join the main line beside the root
+     * (ears of a head), the root keeps its bone to the ground then. */
+    bool body_bone = false;
+    for (const NamedValue &v : cc.line.info) {
+      body_bone |= std::string(v.name) == "body_bone";
+    }
+    const bool stub = tree.children[root].size() >= (body_bone ? 1 : 2);
+    PieceBones pb = make_bones(
+        ch,
+        stub,
+        prefix,
+        opts.root == RootMode::Lowest ? std::optional<float>(zmin) : std::nullopt,
+        oi,
+        joints,
+        diag,
+        [&](const float3 &a, const float3 &b) {
+          const TriMeshRef mesh_stub{V, mesh.tris};
+          return segment_inside_share(mesh_stub, symmetric ? *bvh_f : bvh, a, b);
+        });
+    /* BFA - smart parts (#7373): hands are read from the surface and replace the bones beyond the
+     * wrist; the rest of the rig stays as the chains made it. */
+    if (opts.recognize_parts) {
+      PartsContext pc;
+      pc.positions = V;
+      pc.tris = mesh.tris;
+      pc.left_out_positions = left_out_positions;
+      pc.left_out_tris = in.left_out.tris;
+      pc.diagonal = diag;
+      pc.ground = zmin;
+      pc.symmetric = symmetric;
+      pc.x0 = x0;
+      pc.detail = opts.detail;
+      pc.piece_index = oi;
+      pc.multi = multi;
+      pc.prefix = prefix;
+      recognize_hands(pc, ch, pb, joints, R.hands);
+      /* BFA - feet round (#7373): the same for the end of a leg. */
+      recognize_feet(pc, ch, pb, joints, R.feet);
+      /* BFA - feet round (#7373): the leg of a body with a recognized hand or foot gets its joint
+       * at the knee, the arm of a hand its elbow. Part of Recognize Parts: the two bones are a
+       * template like the hand, and with the option off the rig stays the one the tool made
+       * before the parts existed. */
+      shape_limb_joints(pc, ch, pb, joints);
+      /* BFA - shoulders (#7373): the arm chain starts where it meets the body's centre line, the
+       * shoulder is measured on the surface. */
+      place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
+      /* BFA - heads (#7373): the head of a standing body stands above its shoulders. */
+      if (symmetric) {
+        const int64_t heads_before = R.heads.size();
+        place_heads(pc, ch, std::nullopt, pb, joints, R.heads);
+        if (R.heads.size() == heads_before) {
+          /* BFA - heads round 2 (#7373): the head of a four-legged animal. */
+          place_animal_head(pc, ch, pb, joints, R.heads);
+        }
+      }
+      else {
+        /* BFA - heads round 2 (#7373): a posed body or one with a weapon. */
+        place_plain_body(pc, in.local_x, ch, pb, joints, R.heads);
+      }
+      /* BFA - pieces and presets (#7373): a joint of a recognized part that lies outside the mesh
+       * (an ankle of a thin foot, a finger root) is pulled inside, last, after every template. */
+      pull_part_joints_inside(pc, symmetric ? *bvh_f : bvh, pb);
+    }
+    const int off = all_bones.size();
+    piece_first.append(off);
+    piece_length.append(lengths[order[oi]]);
+    for (const int i : pb.bones.index_range()) {
+      BoneSpec b = std::move(pb.bones[i]);
+      b.parent = b.parent >= 0 ? b.parent + off : (multi ? 0 : -1);
+      if (b.parent == 0 && multi) {
+        b.connect = false;
+      }
+      all_bones.append(std::move(b));
+      bone_chain.append(pb.chain[i]);
+      bone_side.append(pb.side[i]);
+      bone_part.append(i < pb.part.size() ? pb.part[i] : 0);
+    }
+    piece_roots.append(g.P[root]);
+    piece_root_radii.append(g.Rin[root]);
+  }
+  if (multi && cc.method == "LIMBS") {
+    hang_loose_pieces(
+        all_bones, bone_chain, bone_side, piece_first, piece_length, diag, symmetric);
+  }
+  if (multi) {
+    /* Under the root of the biggest piece (pieces are sorted longest first). */
+    Vector<float> rr = piece_root_radii;
+    std::sort(rr.begin(), rr.end());
+    const int m = rr.size();
+    const float median = m % 2 ? rr[m / 2] : 0.5f * (rr[m / 2 - 1] + rr[m / 2]);
+    BoneSpec &b = all_bones[0];
+    b.name = "root";
+    b.head = float3(piece_roots[0].x, piece_roots[0].y, zmin);
+    b.tail = float3(piece_roots[0].x, piece_roots[0].y, zmin + std::max(median, 1e-3f));
+    b.radius_head = b.radius_tail = b.weight_radius_head = median;
+    b.parent = -1;
+    b.connect = false;
+    b.joint_head =
+        joints.emplace(std::array<int, 4>{-1, 3, 0, 0}, int(joints.size())).first->second;
+    b.joint_tail =
+        joints.emplace(std::array<int, 4>{-1, 3, 1, 0}, int(joints.size())).first->second;
+  }
+  /* Bone groups: Root = the stub (a handle, no chain); symmetric rigs: Center / Left / Right;
+   * else Main (chain 0) and Limbs. BFA - a bone without a parent is no longer Root by that fact:
+   * the first body bone of a rig without a stub is a part of the shape (see #ensure_root_bone). */
+  for (const int i : all_bones.index_range()) {
+    BoneSpec &b = all_bones[i];
+    if (bone_chain[i] < 0) {
+      b.group = BoneGroup::Root;
+      b.no_deform = true;
+    }
+    else if (symmetric) {
+      /* BFA - smart parts (#7373): the bones of a hand have a collection of their own. */
+      const bool hand = bone_part[i] == 1;
+      b.group = bone_side[i] == 'L' ? (hand ? BoneGroup::LeftHand : BoneGroup::Left) :
+                bone_side[i] == 'R' ? (hand ? BoneGroup::RightHand : BoneGroup::Right) :
+                                      BoneGroup::Center;
+    }
+    else {
+      b.group = bone_chain[i] == 0 ? BoneGroup::Main : BoneGroup::Limbs;
+    }
+  }
+  /* BFA - polish round 13 (#7373): only Low keeps very long bones. Before the Blob pass, which
+   * looks at the new joints too. */
+  if (opts.detail >= HAND_DEPTH_MEDIUM_FROM) {
+    PartsContext pc;
+    pc.positions = V;
+    pc.tris = mesh.tris;
+    pc.diagonal = diag;
+    pc.symmetric = symmetric;
+    pc.x0 = x0;
+    split_long_bones(pc, symmetric ? *bvh_f : bvh, all_bones, joints, opts.max_bones);
+  }
+  /* BFA - polish round 13 (#7373): no joint of a Blob rig in the air, last, after every step that
+   * moves joints (the leg ends go down to the sole, mirrored chains, loose pieces). A plate under
+   * the shape Blob has its line from Limbs and Sheets and is meant too. */
+  if (cc.method == "BLOB" || opts.shape == Shape::Blob) {
+    PartsContext pc;
+    pc.positions = V;
+    pc.tris = mesh.tris;
+    pc.diagonal = diag;
+    pc.symmetric = symmetric;
+    pc.x0 = x0;
+    if (!keep_blob_bones_inside(pc, symmetric ? *bvh_f : bvh, all_bones) && cc.method == "BLOB" &&
+        opts.shape == Shape::Blob)
+    {
+      /* BFA - review 20 (#7373): two loose arms without a body between them got a rig in the empty
+       * middle. No blob to follow there: treated like a plate. */
+      RigOptions plate = opts;
+      plate.blob_as_plate = true;
+      SharedWork own_work;
+      R = analyse_once(in, plate, centre_number, style, own_work, progress);
+      R.blob_thin = R.method == "LIMBS";
+      return R;
+    }
+  }
+  steps.at(s_chains, W_CHAINS, 1.0f);
+  if (frame.has_value()) {
+    for (BoneSpec &b : all_bones) {
+      b.head = frame->to_world(b.head);
+      b.tail = frame->to_world(b.tail);
+      b.roll_axis = frame->to_world(b.roll_axis);
+    }
+    /* BFA - heads round 2 (#7373): the mouth line goes back with the bones. */
+    for (RecognizedHead &h : R.heads) {
+      h.mouth_hinge = frame->to_world(h.mouth_hinge);
+      h.mouth_corner = frame->to_world(h.mouth_corner);
+      h.mouth_above = frame->to_world(h.mouth_above);
+    }
+    R.plane_normal = plane->normal;
+    R.plane_d = plane->d;
+  }
+  R.bones = std::move(all_bones);
+  R.chains = total_chains;
+  R.finished = !steps.stopped();
+  return R;
+}
+
+}  // namespace
+
+void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
+{
+  for (BoneSpec &b : result.bones) {
+    b.head = frame.point_to_world(b.head);
+    b.tail = frame.point_to_world(b.tail);
+    /* BFA - smart parts (#7373): the roll hint of a hand bone is a direction (zero stays zero). */
+    b.roll_axis = frame.dir_to_world(b.roll_axis);
+    const float s = float(frame.scale);
+    b.radius_head *= s;
+    b.radius_tail *= s;
+    b.weight_radius_head *= s;
+  }
+  /* BFA - heads round 2 (#7373): the mouth line of the jaw weight split. */
+  for (RecognizedHead &h : result.heads) {
+    h.mouth_hinge = frame.point_to_world(h.mouth_hinge);
+    h.mouth_corner = frame.point_to_world(h.mouth_corner);
+    h.mouth_above = frame.point_to_world(h.mouth_above);
+    /* BFA - face extras (#7373). */
+    for (FaceFeature &f : h.face) {
+      const float s = float(frame.scale);
+      f.head = frame.point_to_world(f.head);
+      f.tail = frame.point_to_world(f.tail);
+      f.from = frame.point_to_world(f.from);
+      f.to = frame.point_to_world(f.to);
+      f.inner *= s;
+      f.outer *= s;
+      f.eyeball *= s;
+    }
+  }
+  /* BFA - cleanup: the record of the small shells that follow the body. */
+  for (SetAsideShell &shell : result.set_aside) {
+    /* The box of the frame turned into world axes: the box of its eight corners. */
+    float3 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+    for (int corner = 0; corner < 8; corner++) {
+      const float3 c((corner & 1) ? shell.box_max.x : shell.box_min.x,
+                     (corner & 2) ? shell.box_max.y : shell.box_min.y,
+                     (corner & 4) ? shell.box_max.z : shell.box_min.z);
+      const float3 w = frame.point_to_world(c);
+      lo = math::min(lo, w);
+      hi = math::max(hi, w);
+    }
+    shell.centre = frame.point_to_world(shell.centre);
+    shell.box_min = lo;
+    shell.box_max = hi;
+    shell.area *= float(frame.scale * frame.scale);
+    shell.distance *= float(frame.scale);
+    shell.reach *= float(frame.scale);
+  }
+  const float3 n = frame.dir_to_world(result.plane_normal);
+  /* n . p_world = n . centre + scale * (n_frame . p_frame) */
+  /* BFA - the frame can be turned in every direction now (the axes of the object), so the plane
+   * normal has a Z part too. */
+  result.plane_d = float(double(result.plane_d) * frame.scale + double(n.x) * frame.centre.x +
+                         double(n.y) * frame.centre.y + double(n.z) * frame.centre.z);
+  result.plane_normal = n;
+}
+
+bool has_boundary_edges(const TriMeshRef &mesh)
+{
+  Vector<uint64_t> keys;
+  keys.reserve(mesh.tris.size() * 3);
+  for (const int3 &t : mesh.tris) {
+    for (int k = 0; k < 3; k++) {
+      const uint32_t a = uint32_t(t[k]), b = uint32_t(t[(k + 1) % 3]);
+      keys.append((uint64_t(std::min(a, b)) << 32) | std::max(a, b));
+    }
+  }
+  std::sort(keys.begin(), keys.end());
+  for (int64_t i = 0; i < keys.size();) {
+    int64_t j = i;
+    while (j < keys.size() && keys[j] == keys[i]) {
+      j++;
+    }
+    if (j - i == 1) {
+      return true;
+    }
+    i = j;
+  }
+  return false;
+}
+
+/**
+ * BFA - side limbs of a symmetric rig (#7373, review 10 D4): the number of `.L` bones. A plane
+ * that cuts through the limbs of a character (front to back) leaves few of them; the left-right
+ * plane gives the arms and the legs as side pairs.
+ */
+static int side_bone_count(const RigResult &R)
+{
+  if (!R.symmetric) {
+    return 0;
+  }
+  int count = 0;
+  for (const BoneSpec &b : R.bones) {
+    const std::string &n = b.name;
+    count += n.size() >= 3 && n.compare(n.size() - 2, 2, ".L") == 0;
+  }
+  return count;
+}
+
+/** A shape that qualifies for the plane of its Y class only, or for both, has the plane decided
+ * by its rig (#analyse_choosing_plane). A rig with at least this many `.L` bones (two limbs of two
+ * bones) is a body with arms or legs. Measured on metaball characters (review 10): the left-right
+ * rig of a biped has 16 (hands included) and 7 to 8 without, the same body mirrored front to back
+ * (a raised arm, or facing along X) has 2. */
+constexpr int PLANE_SIDE_BONES_MIN = 4;
+
+/**
+ * BFA - which mirror plane (#7373, review 10 D4). A shape that qualifies for one plane only (X
+ * class) is symmetric about it. When it qualifies for the Y class only (a character that faces
+ * along X) or for both (a smooth body is front-to-back symmetric too: a metaball character, a
+ * table), the rig tells: the left-right plane gives arms and legs as side pairs, the front-back
+ * plane cuts through them and the limbs end up on the plane. The first plane (X) stays when its
+ * rig has at least #PLANE_SIDE_BONES_MIN side bones; else the other one is tried and wins
+ * only when it has that many itself (or any, when the first plane was refused): a straight tube,
+ * a snake or a dumbbell that lies along Y is symmetric about both planes, its X rig is one middle
+ * chain, and the Y plane cuts it into two halves of 3 side bones each that would be named as a
+ * pair of legs (review 11). A Y plane with no limbs is dropped and the rig is plain (a posed
+ * character that is front-to-back symmetric except for its raised arm: share 0.97 for Y, 0.82
+ * for X).
+ * Decided once per call (`plane_checked`) on the first analysis; the centre line is made again for
+ * the other plane (its voxel grid is turned about the plane's normal).
+ */
+static RigResult analyse_choosing_plane(const AnalysisInput &in,
+                                        const RigOptions &opts,
+                                        const int centre_number,
+                                        const StyleParams &style,
+                                        SharedWork &shared,
+                                        ProgressFn progress)
+{
+  RigResult R = analyse_once(in, opts, centre_number, style, shared, progress);
+  if (shared.plane_checked || !shared.plane_done || !R.finished || R.method == "PIECES") {
+    return R;
+  }
+  shared.plane_checked = true;
+  const bool both = shared.planes.size() == 2;
+  const bool y_only = shared.planes.size() == 1 &&
+                      (shared.planes[0].normal_source == PlaneNormalSource::LocalY ||
+                       shared.planes[0].normal_source == PlaneNormalSource::WorldY);
+  if (!both && !y_only) {
+    return R;
+  }
+  const int limbs = side_bone_count(R);
+  if (limbs >= PLANE_SIDE_BONES_MIN) {
+    return R;
+  }
+  /* What was made for the first plane (centre line, graph) does not hold for another. */
+  auto forget = [&](const std::optional<MirrorPlane> &plane) {
+    shared.plane = plane;
+    shared.centre_number = -1;
+    shared.centre = CentreChoice();
+    shared.graph_number = -1;
+    shared.graph = Graph();
+  };
+  const ScaledProgress quiet{progress, 0.0f, 0.0f};
+  if (both) {
+    forget(shared.planes[1]);
+    RigResult other = analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+    /* When the first plane was refused (its rig is plain), any side bones of the other one win. */
+    const int needed = R.symmetric ? PLANE_SIDE_BONES_MIN : 1;
+    if (other.finished && side_bone_count(other) >= needed) {
+      return other;
+    }
+    forget(shared.planes[0]);
+    return R;
+  }
+  forget(std::nullopt);
+  return analyse_once(in, opts, centre_number, style, shared, ProgressFn(quiet));
+}
+
+/**
+ * The analysis of one selection as it is (no shell is left out). #analyse_rig calls it on the
+ * whole selection or on the body without its skin shells.
+ */
+static RigResult analyse_rig_mesh(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress)
+{
+  const TriMeshRef &mesh = in.mesh;
+  float3 lo = mesh.positions[0], hi = mesh.positions[0];
+  for (const float3 &p : mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const uint64_t key = input_key(in, opts);
+  Vector<CacheEntry> &cache = base_cache();
+  auto store = [&](const RigResult &R) {
+    if (R.finished && !R.bones.is_empty() && R.method != "PIECES") {
+      for (const int i : cache.index_range()) {
+        if (cache[i].key == key) {
+          cache.remove(i);
+          break;
+        }
+      }
+      cache.append({key, summarize(R, diag)});
+      while (cache.size() > VARIATION_CACHE_SIZE) {
+        cache.remove(0);
+      }
+    }
+  };
+  SharedWork shared;
+  auto with_thin_ratio = [&](RigResult R) {
+    if (shared.voxel_viable >= 0) {
+      R.info.append({"thin_ratio", double(shared.thin_ratio)});
+    }
+    return R;
+  };
+  if (opts.variation <= 0) {
+    RigOptions o = opts;
+    o.variation = 0;
+    RigResult R = analyse_choosing_plane(in, o, 0, StyleParams(), shared, progress);
+    store(R);
+    return with_thin_ratio(std::move(R));
+  }
+  const Summary *base = nullptr;
+  for (const CacheEntry &e : cache) {
+    if (e.key == key) {
+      base = &e.summary;
+    }
+  }
+  Summary base_copy;
+  float lo0 = 0.0f;
+  if (base == nullptr) {
+    RigOptions o0 = opts;
+    o0.variation = 0;
+    const ScaledProgress p0{progress, 0.0f, 0.3f};
+    RigResult R0 = analyse_choosing_plane(in, o0, 0, StyleParams(), shared, ProgressFn(p0));
+    if (!R0.finished || R0.method == "PIECES" || R0.bones.is_empty()) {
+      return R0;
+    }
+    store(R0);
+    base_copy = summarize(R0, diag);
+    lo0 = 0.3f;
+  }
+  else {
+    base_copy = *base;
+  }
+  /* Share of the bar of every candidate: the two that make a centre line take most of it. */
+  constexpr float CANDIDATE_SHARE[VARIATION_ATTEMPTS] = {
+      0.60f, 0.05f, 0.05f, 0.05f, 0.20f, 0.05f / 3, 0.05f / 3, 0.05f / 3};
+  RigResult best, nearest;
+  bool have_best = false;
+  float best_d = -1.0f;
+  /* When no candidate is usable: the one whose bone count is nearest to the default's (|log|
+   * of the ratio), not simply the last one (that gave rigs of 370 bones against 51). */
+  float nearest_ratio = std::numeric_limits<float>::max();
+  float done = 0.0f;
+  const int second_centre = second_centre_number(opts.variation);
+  for (int k = 0; k < VARIATION_ATTEMPTS; k++) {
+    RigOptions o = opts;
+    const int number = opts.variation + VARIATION_STEP * k;
+    /* The first candidate of a centre line changes nothing else (as the prototype); the following
+     * ones keep the centre line and change the chain rules. */
+    const bool new_centre = k == 0 || k == VARIATION_NEW_CENTRE_AT;
+    const int centre_number = k < VARIATION_NEW_CENTRE_AT ? opts.variation : second_centre;
+    const StyleParams style = new_centre ? StyleParams() : style_params(number);
+    const float a = lo0 + (1.0f - lo0) * done;
+    done += CANDIDATE_SHARE[k];
+    const float b = lo0 + (1.0f - lo0) * std::min(done, 1.0f);
+    const ScaledProgress p{progress, a, b};
+    RigResult R = analyse_choosing_plane(in, o, centre_number, style, shared, ProgressFn(p));
+    if (!R.finished || R.bones.is_empty() || R.method == "PIECES") {
+      return R;
+    }
+    const Summary s = summarize(R, diag);
+    const float d = joint_diff(s.joints, base_copy.joints, base_copy.diag);
+    const bool usable = VARIATION_BONES_LO * float(base_copy.bones) <= float(s.bones) &&
+                        float(s.bones) <= VARIATION_BONES_HI * float(base_copy.bones) &&
+                        s.chains >= base_copy.chains;
+    R.info.append({"variation_attempt", double(k)});
+    R.info.append({"variation_diff", double(d)});
+    if (usable && d >= VARIATION_MIN_DIFF) {
+      return with_thin_ratio(std::move(R));
+    }
+    if (usable && d > best_d) {
+      best = R;
+      have_best = true;
+      best_d = d;
+    }
+    const float ratio = std::abs(
+        std::log(float(std::max(s.bones, 1)) / float(std::max(base_copy.bones, 1))));
+    if (ratio < nearest_ratio) {
+      nearest_ratio = ratio;
+      nearest = std::move(R);
+    }
+  }
+  if (have_best) {
+    best.info.append({"variation_note_best", 1.0});
+    return with_thin_ratio(std::move(best));
+  }
+  nearest.info.append({"variation_note_nearest", 1.0});
+  return with_thin_ratio(std::move(nearest));
+}
+
+/**
+ * BFA - the last guard of Max Bones: while the rig has more bones than the limit, the shortest
+ * bone that has no child is taken away (ties: the one made last), together with its mirror twin.
+ * The vertices that followed it follow its parent. The limit is kept in every method, also when
+ * the rules above produced more (Separate Pieces with hundreds of parts, a chain that cannot be
+ * simplified further). Rigs within the limit are not touched.
+ */
+static void limit_bones(RigResult &R, const int max_bones)
+{
+  const int n = R.bones.size();
+  if (n <= max_bones || max_bones < 1) {
+    return;
+  }
+  Vector<int> children(n, 0);
+  for (const BoneSpec &b : R.bones) {
+    if (b.parent >= 0) {
+      children[b.parent]++;
+    }
+  }
+  /* Smallest (length, -index) first. */
+  using Item = std::pair<float, int>;
+  auto later = [](const Item &a, const Item &b) {
+    return a.first != b.first ? a.first > b.first : a.second < b.second;
+  };
+  std::priority_queue<Item, std::vector<Item>, decltype(later)> leaves(later);
+  auto length_of = [&](const int i) { return math::distance(R.bones[i].head, R.bones[i].tail); };
+  /* BFA - a root bone does not deform, so it is not counted as a leaf of a rig that goes on below
+   * it. A root that is alone (no parent, no child: the stub of a separate loose part, found by the
+   * Max Bones fuzz run on a character with floating pieces) has no weights and may go: without
+   * this the limit was exceeded by one bone per such part. */
+  auto removable_leaf = [&](const int i) {
+    return !R.bones[i].no_deform || R.bones[i].parent < 0;
+  };
+  for (int i = 0; i < n; i++) {
+    if (children[i] == 0 && removable_leaf(i)) {
+      leaves.push({length_of(i), i});
+    }
+  }
+  Vector<bool> removed(n, false);
+  /* Where the vertices of a removed bone go: its parent. */
+  Vector<int> redirect(n);
+  for (int i = 0; i < n; i++) {
+    redirect[i] = i;
+  }
+  int count = n;
+  auto remove = [&](const int i) {
+    removed[i] = true;
+    count--;
+    const int p = R.bones[i].parent;
+    redirect[i] = p;
+    if (p >= 0 && --children[p] == 0 && removable_leaf(p)) {
+      leaves.push({length_of(p), p});
+    }
+  };
+  /* A mirror pair (`name.L` / `name.R`) goes together: taking one side only would leave a rig
+   * that is not symmetric any more (a finger less on the right, found by the review's fuzz run).
+   * The twin goes too when it has no child either; the rig can then end one bone below the limit.
+   */
+  Map<std::string, int> index_of_name;
+  for (int i = 0; i < n; i++) {
+    index_of_name.add_overwrite(R.bones[i].name, i);
+  }
+  auto twin_of = [&](const int i) {
+    const std::string &name = R.bones[i].name;
+    const int64_t size = name.size();
+    if (size < 3 || name[size - 2] != '.' || (name.back() != 'L' && name.back() != 'R')) {
+      return -1;
+    }
+    std::string twin = name;
+    twin.back() = name.back() == 'L' ? 'R' : 'L';
+    return index_of_name.lookup_default(twin, -1);
+  };
+  while (count > max_bones && !leaves.empty()) {
+    const int i = leaves.top().second;
+    leaves.pop();
+    if (removed[i]) {
+      continue; /* Already taken as the twin of another bone. */
+    }
+    remove(i);
+    const int t = twin_of(i);
+    if (t >= 0 && !removed[t] && children[t] == 0) {
+      remove(t);
+    }
+  }
+  Vector<int> new_index(n, -1);
+  Vector<BoneSpec> kept;
+  for (int i = 0; i < n; i++) {
+    if (!removed[i]) {
+      new_index[i] = kept.size();
+      kept.append(std::move(R.bones[i]));
+    }
+  }
+  for (BoneSpec &b : kept) {
+    /* The parent of a kept bone is kept (only leaves are taken). */
+    b.parent = b.parent >= 0 ? new_index[b.parent] : -1;
+  }
+  for (int &vb : R.vertex_bone) {
+    int i = vb;
+    while (i >= 0 && removed[i]) {
+      i = redirect[i];
+    }
+    vb = i >= 0 ? new_index[i] : -1;
+  }
+  R.bones = std::move(kept);
+}
+
+/**
+ * BFA - cleanup (#7373): a body that is an assembly of rigid parts by itself (#analyse_rig_mesh
+ * gave "PIECES") has one bone per vertex of the body mesh; the small shells that were left out
+ * follow the nearest bone, so the list is made for every vertex of the whole selection.
+ */
+static void expand_vertex_bones(RigResult &R, const BodyMesh &body, const TriMeshRef &whole)
+{
+  const int n = whole.positions.size();
+  Vector<int> expanded(n, -1);
+  for (const int i : body.source.index_range()) {
+    if (i < R.vertex_bone.size()) {
+      expanded[body.source[i]] = R.vertex_bone[i];
+    }
+  }
+  Vector<int> left;
+  for (const int v : IndexRange(n)) {
+    if (expanded[v] < 0) {
+      left.append(v);
+    }
+  }
+  /* The root of an assembly does not deform (it has no vertex group): a shell nearest to it would
+   * be left without weights, so only the parts are candidates. */
+  Vector<WeightBone> capsules;
+  Vector<int> capsule_bone;
+  for (const int i : R.bones.index_range()) {
+    const BoneSpec &b = R.bones[i];
+    if (b.no_deform) {
+      continue;
+    }
+    WeightBone w;
+    w.head = b.head;
+    w.tail = b.tail;
+    w.radius_head = b.radius_head;
+    w.radius_tail = b.radius_tail;
+    capsules.append(w);
+    capsule_bone.append(i);
+  }
+  if (!left.is_empty() && !capsules.is_empty()) {
+    Array<float3> points(left.size());
+    for (const int k : left.index_range()) {
+      points[k] = whole.positions[left[k]];
+    }
+    const Array<int> nearest = nearest_bones(points, capsules);
+    for (const int k : left.index_range()) {
+      expanded[left[k]] = capsule_bone[nearest[k]];
+    }
+  }
+  R.vertex_bone = std::move(expanded);
+}
+
+/** BFA - pieces and presets (#7373): the triangles of `whole` that are not in the used vertices.
+ */
+struct LeftOutMesh {
+  Vector<float3> positions;
+  Vector<int3> tris;
+
+  LeftOutMesh(const TriMeshRef &whole, Span<int> used_vertices)
+  {
+    Vector<bool> used(whole.positions.size(), false);
+    for (const int v : used_vertices) {
+      used[v] = true;
+    }
+    for (const int3 &t : whole.tris) {
+      if (used[t.x] && used[t.y] && used[t.z]) {
+        continue;
+      }
+      const int first = int(positions.size());
+      positions.extend({whole.positions[t.x], whole.positions[t.y], whole.positions[t.z]});
+      tris.append(int3(first, first + 1, first + 2));
+    }
+  }
+};
+
+static RigResult analyse_rig_first(const AnalysisInput &in,
+                                   const RigOptions &opts,
+                                   ProgressFn progress)
+{
+  /* BFA - round 5: clothes lying on a body and thin membranes between other shells do not make a
+   * centre line of their own; the rig comes from the body shells and the weights of every vertex
+   * from its bones (`extract_body_mesh`). Not for Separate Pieces, where every shell is a part. */
+  if (opts.shape != Shape::Pieces && !in.mesh.positions.is_empty()) {
+    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+    for (const float3 &p : in.mesh.positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const float diag = math::distance(lo, hi);
+    /* BFA - "Group Small Parts" (#7373): a mesh that is an assembly once its tiny parts are
+     * grouped is built from all of them; the rules below would take them out first. */
+    Assembly grouped;
+    if (opts.group_small_parts && opts.shape == Shape::Auto &&
+        detect_assembly(in.mesh, diag, false, grouped, in.patches_merged, opts.rigid_parts, true))
+    {
+      RigResult R = analyse_rig_mesh(in, opts, progress);
+      limit_bones(R, opts.max_bones);
+      return R;
+    }
+    /* BFA - cleanup (#7373): small shells that sit on a large one (buttons, eyes, teeth, hair
+     * tufts, armour plates) follow its bones and are left out of the analysis, before the garment
+     * rule looks at what is left. Their record goes into the result. */
+    BodyMesh small_left;
+    Vector<SetAsideShell> set_aside;
+    const bool small_out = extract_small_shells(in.mesh, diag, small_left, set_aside);
+    const TriMeshRef main_mesh = small_out ? TriMeshRef{small_left.positions, small_left.tris} :
+                                             in.mesh;
+    /* An assembly of rigid parts keeps every part (review 5): there a thin plate that touches two
+     * others is a part, not a membrane (a box of six plates became one plate with one bone, a thin
+     * sword blade in a fist lost its bone, a paper plane of panels lost its pieces). Asked only
+     * when shells would be left out, so the check costs nothing on all other selections. */
+    Assembly whole;
+    BodyMesh body;
+    if (extract_body_mesh(main_mesh, diag, body) &&
+        !detect_assembly(
+            main_mesh, diag, false, whole, opts.shape == Shape::Auto ? in.patches_merged : 0))
+    {
+      AnalysisInput in_body = in;
+      in_body.mesh = TriMeshRef{body.positions, body.tris};
+      Vector<int> body_vertices = body.source;
+      if (small_out) {
+        for (int &v : body_vertices) {
+          v = small_left.source[v];
+        }
+      }
+      const LeftOutMesh left_out(in.mesh, body_vertices);
+      in_body.left_out = TriMeshRef{left_out.positions, left_out.tris};
+      RigResult R = analyse_rig_mesh(in_body, opts, progress);
+      /* A body that is an assembly of rigid parts by itself keeps the whole selection: its
+       * per-vertex bone list belongs to the vertices of the body mesh, not of the selection. */
+      /* BFA - a body analysis that ended without bones falls back to the whole selection. */
+      if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
+        R.info.append({"skin_shells", double(body.skin_shells)});
+        R.set_aside = set_aside;
+        limit_bones(R, opts.max_bones);
+        return R;
+      }
+    }
+    if (small_out) {
+      AnalysisInput in_main = in;
+      in_main.mesh = main_mesh;
+      const LeftOutMesh left_out(in.mesh, small_left.source);
+      in_main.left_out = TriMeshRef{left_out.positions, left_out.tris};
+      RigResult R = analyse_rig_mesh(in_main, opts, progress);
+      if (!R.finished || !R.bones.is_empty()) {
+        if (R.method == "PIECES") {
+          /* Parts of an assembly: one bone per vertex of the whole selection. */
+          expand_vertex_bones(R, small_left, in.mesh);
+        }
+        R.set_aside = set_aside;
+        limit_bones(R, opts.max_bones);
+        return R;
+      }
+    }
+  }
+  RigResult R = analyse_rig_mesh(in, opts, progress);
+  limit_bones(R, opts.max_bones);
+  return R;
+}
+
+/**
+ * BFA - what is done when the chosen method ends without a bone, in this order: the other centre
+ * line method, one bone per separate piece, one bone along the longest direction. The result
+ * says which one made the rig (`fallback`), the operator tells the user. Meshes with usable
+ * faces always get at least one bone.
+ */
+static RigResult analyse_rig_fallback(const AnalysisInput &in,
+                                      const RigOptions &opts,
+                                      const std::string &tried,
+                                      ProgressFn progress)
+{
+  for (const Shape shape : {Shape::Limbs, Shape::Blob}) {
+    if (opts.shape == shape || (tried == (shape == Shape::Blob ? "BLOB" : "LIMBS"))) {
+      continue;
+    }
+    RigOptions o = opts;
+    o.shape = shape;
+    o.variation = 0;
+    RigResult R = analyse_rig_first(in, o, progress);
+    if (!R.finished || !R.bones.is_empty()) {
+      R.fallback = FallbackKind::OtherMethod;
+      return R;
+    }
+  }
+  if (opts.shape != Shape::Pieces) {
+    RigOptions o = opts;
+    o.shape = Shape::Pieces;
+    RigResult R = analyse_rig_first(in, o, progress);
+    if (!R.finished || (!R.bones.is_empty() && R.method == "PIECES")) {
+      R.fallback = FallbackKind::Pieces;
+      return R;
+    }
+  }
+  RigResult R = single_bone_rig(in, std::nullopt);
+  if (!R.bones.is_empty()) {
+    R.fallback = FallbackKind::SingleBone;
+  }
+  return R;
+}
+
+/**
+ * BFA - the root rule (review 7, #7373): "the green root bone must never be a deform bone". Every
+ * rig has one bone named `root` that carries no part of the shape: it does not deform, sits in the
+ * Root collection and is the parent of the first body bone(s). The chain rigs with a branching
+ * base and the rigs of several loose pieces build it themselves (the stub, `no_deform` set);
+ * every other rig (one chain, a hand, one bone, an assembly of one group) gets it here, so that no
+ * real body segment is ever the green bone (a skull, a wrist or a boot followed its child bone).
+ *
+ * Placement: the same rule as the stub of a branching base. With Root = Lowest Point and the first
+ * body bone well above the ground, a short bone stands on the ground under its head (the handle
+ * of the rig, not touching the body); else, and always for a recognized lone hand, it ends at the
+ * head of the first body bone and runs back along that bone, so it never overlaps it. Length: the
+ * thickness of the first body bone,
+ * between #ROOT_LENGTH_MIN and #ROOT_LENGTH_MAX of the size of the shape. It lies on the mirror
+ * plane when the rig is symmetric, because the head of the first body bone does.
+ *
+ * Max Bones counts the root: the limit applies to the bones of the finished rig.
+ */
+static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOptions &opts)
+{
+  /* Of the size of the shape. A short handle: 1 % of a 1.8 m figure is 1.8 cm, 5 % is 9 cm. */
+  constexpr float ROOT_LENGTH_MIN = 0.01f;
+  constexpr float ROOT_LENGTH_MAX = 0.05f;
+  if (R.bones.is_empty() || (R.bones[0].no_deform && R.bones[0].parent < 0)) {
+    return;
+  }
+  float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+  for (const float3 &p : in.mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float diag = math::distance(lo, hi);
+  const BoneSpec &first = R.bones[0];
+  const float3 direction = math::normalize(first.tail - first.head);
+  const float length = std::clamp(
+      first.radius_head, ROOT_LENGTH_MIN * diag, ROOT_LENGTH_MAX * diag);
+  BoneSpec root;
+  root.name = "root";
+  root.radius_head = root.radius_tail = root.weight_radius_head = length;
+  root.group = BoneGroup::Root;
+  root.no_deform = true;
+  root.parent = -1;
+  root.connect = false;
+  /* BFA - review 8: a hand that is the whole selection does not stand on anything. On the ground
+   * under the head of its forearm the root stood beside or below the fingers, up to 0.84 of the
+   * size away from the hand (hands that hang or lie on their side); at the cut end of the forearm
+   * it is where the arm would join. */
+  bool lone_hand = false;
+  for (const RecognizedHand &hand : R.hands) {
+    lone_hand |= hand.separate;
+  }
+  /* BFA - Separate pieces have no center line to put a root on and the redo panel hides Root for
+   * them, so a value left over from another run must not move the root bone. Blocks the same. */
+  const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES" ||
+                         R.method == "BLOCKS") &&
+                        !lone_hand && first.head.z - lo.z > 2.0f * length;
+  if (standing) {
+    root.head = float3(first.head.x, first.head.y, lo.z);
+    root.tail = root.head + float3(0.0f, 0.0f, length);
+  }
+  else {
+    root.head = first.head - direction * length;
+    root.tail = first.head;
+  }
+  /* The joints of a handle are never read (it has no weights): -1 = found by position. */
+  root.joint_head = root.joint_tail = -1;
+  Vector<BoneSpec> bones;
+  bones.append(std::move(root));
+  for (BoneSpec &b : R.bones) {
+    const bool was_root = b.parent < 0;
+    b.parent = was_root ? 0 : b.parent + 1;
+    b.connect = was_root ? math::distance(b.head, bones[0].tail) == 0.0f : b.connect;
+    bones.append(std::move(b));
+  }
+  R.bones = std::move(bones);
+  /* The per-vertex bone list of an assembly counts the bones. */
+  for (int &vb : R.vertex_bone) {
+    vb += vb >= 0 ? 1 : 0;
+  }
+}
+
+/**
+ * BFA - Auto Blocks (#7373): Blocks hands tiny blocks to the block that holds them. True when a
+ * mirrored pair of small separate shells that are the highest points of a symmetric figure (ears,
+ * horns) has no bone inside: two bones Separate Pieces would give it.
+ */
+static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
+{
+  if (rig.symmetry_status != SymmetryStatus::Symmetric) {
+    return false;
+  }
+  const Vector<int> shell_of = vertex_shells(mesh);
+  Map<int, Bounds<float3>> boxes;
+  Vector<int> order;
+  float bottom = mesh.positions[0].z, top = bottom;
+  for (const int3 &t : mesh.tris) {
+    for (const int k : IndexRange(3)) {
+      const float3 p = mesh.positions[t[k]];
+      bottom = std::min(bottom, p.z);
+      top = std::max(top, p.z);
+      boxes.add_or_modify(
+          shell_of[t.x],
+          [&](Bounds<float3> *box) {
+            *box = {p, p};
+            order.append(shell_of[t.x]);
+          },
+          [&](Bounds<float3> *box) { math::min_max(p, box->min, box->max); });
+    }
+  }
+  const float height = top - bottom;
+  const float3 normal = math::normalize(rig.plane_normal);
+  Vector<Bounds<float3>> tips;
+  for (const int shell : order) {
+    const Bounds<float3> box = boxes.lookup(shell);
+    const float size = math::reduce_max(box.max - box.min);
+    if (box.max.z >= top - 0.02f * height && size < 0.2f * height &&
+        std::abs(math::dot(normal, (0.5f * (box.min + box.max))) - rig.plane_d) > 0.5f * size)
+    {
+      tips.append(box);
+    }
+  }
+  auto has_bone = [&](const Bounds<float3> &box) {
+    return std::any_of(rig.bones.begin(), rig.bones.end(), [&](const BoneSpec &b) {
+      const float3 m = 0.5f * (b.head + b.tail);
+      return math::reduce_min(m - box.min) >= 0.0f && math::reduce_min(box.max - m) >= 0.0f;
+    });
+  };
+  for (const Bounds<float3> &left : tips) {
+    for (const Bounds<float3> &right : tips) {
+      const float3 c = 0.5f * (left.min + left.max);
+      const float3 mirrored = c - normal * (2.0f * (math::dot(normal, c) - rig.plane_d));
+      if (&left != &right &&
+          math::distance(mirrored, 0.5f * (right.min + right.max)) < 0.25f * height * 0.2f &&
+          !has_bone(left) && !has_bone(right))
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
+ * when the Blocks gate accepts the mesh AND the blocks are clearly a figure (a head, and legs with
+ * arms or a second pair of legs, see from_mesh_blocks_rig.cc): a house, a tank or a clock on two
+ * feet is made of blocks too and keeps the rig it had. Everything else is built as before and
+ * nothing is said, the user did not ask for Blocks. Returns false and leaves `R` alone when Blocks
+ * is not taken; true with `R` unfinished when the user stopped the run. Group Small Parts asks for
+ * separate pieces, no try then.
+ */
+static bool try_blocks_for_auto(const AnalysisInput &in,
+                                const RigOptions &opts,
+                                ProgressFn progress,
+                                RigResult &R)
+{
+  if (opts.shape != Shape::Auto || !opts.auto_blocks || opts.group_small_parts ||
+      in.mesh.positions.is_empty() || !looks_boxy(in.mesh))
+  {
+    return false;
+  }
+  /* The try only listens for Esc, the progress bar belongs to the run that makes the rig. */
+  auto esc_only = [&](const float /*f*/) { return !progress || progress(0.0f); };
+  RigResult blocks = build_blocks_rig(in, opts, esc_only);
+  if (blocks.finished && !blocks.clear_figure) {
+    return false;
+  }
+  /* Only Separate Pieces gives such a pair its own bones cleanly. A plain rig from centre lines is
+   * far worse than Blocks with the ears on the head, so ask which one the plain rig would be. */
+  if (blocks.finished && leaves_top_pair_bare(in.mesh, blocks) &&
+      analyse_rig_first(in, opts, progress).method == "PIECES")
+  {
+    return false;
+  }
+  R = std::move(blocks);
+  R.blocks_by_auto = true;
+  return true;
+}
+
+RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  /* BFA - Blocks (#7373) makes its own bones from the box-like parts of the mesh. A mesh that is
+   * not made of blocks gets exactly the rig Shape Auto makes, and the summary says why. */
+  RigResult R;
+  if (opts.shape == Shape::Blocks && !in.mesh.positions.is_empty()) {
+    R = build_blocks_rig(in, opts, progress);
+    if (R.finished && R.bones.is_empty()) {
+      const BlocksRefusal refusal = R.blocks_refusal;
+      RigOptions automatic = opts;
+      automatic.shape = Shape::Auto;
+      /* BFA - Blocks was just refused, Auto need not try it again. */
+      automatic.auto_blocks = false;
+      R = analyse_rig(in, automatic, progress);
+      R.fallback = FallbackKind::NoBlocks;
+      R.blocks_refusal = refusal;
+      return R;
+    }
+    limit_bones(R, opts.max_bones);
+  }
+  else if (try_blocks_for_auto(in, opts, progress, R)) {
+    limit_bones(R, opts.max_bones);
+  }
+  else {
+    R = analyse_rig_first(in, opts, progress);
+  }
+  if (R.finished && R.bones.is_empty() && !in.mesh.positions.is_empty()) {
+    R = analyse_rig_fallback(in, opts, R.method, progress);
+    limit_bones(R, opts.max_bones);
+  }
+  else if (R.finished && opts.shape == Shape::Pieces && R.method != "PIECES" &&
+           R.fallback == FallbackKind::None)
+  {
+    /* BFA - the choice was Separate Pieces and the selection has no parts that touch: the rig came
+     * from the centre line instead, and the summary says so (a silent replacement looked like an
+     * option that does nothing). */
+    R.fallback = FallbackKind::NoPieces;
+  }
+  if (R.finished && !R.bones.is_empty() && !in.mesh.positions.is_empty()) {
+    ensure_root_bone(R, in, opts);
+    /* The root is one bone more than the rig the limit was applied to. */
+    limit_bones(R, opts.max_bones);
+  }
+  /* BFA - a symmetric rig is only output when it keeps every rule of a mirrored rig (#7373, review
+   * 10: no two bones on top of each other, every side bone has its exact twin on twin parents,
+   * middle bones on the plane). The repairs of #enforce_chain_symmetry make this true; this is the
+   * last guard, after Max Bones too: a rig that still breaks a rule is replaced by the plain rig
+   * (a simpler clean rig beats a richer broken one) and the summary says the shape did not fit. */
+  if (R.finished && R.symmetry_status == SymmetryStatus::Symmetric && !R.bones.is_empty() &&
+      !in.mesh.positions.is_empty())
+  {
+    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+    for (const float3 &p : in.mesh.positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const SymmetryViolations v = symmetry_violations(R, math::distance(lo, hi));
+    if (v.total() > 0 && R.blocks_by_auto) {
+      /* BFA - Auto picks Blocks (#7373): a Blocks rig that breaks a mirror rule does not fit,
+       * Auto builds what it built before. */
+      RigOptions without = opts;
+      without.auto_blocks = false;
+      return analyse_rig(in, without, progress);
+    }
+    if (v.total() > 0) {
+      RigOptions plain = opts;
+      plain.symmetry = false;
+      RigResult P = analyse_rig(in, plain, progress);
+      P.symmetry_status = SymmetryStatus::NotEnough;
+      P.symmetry_refusal = SymmetryRefusal::HalfOutside;
+      return P;
+    }
+  }
+  if (R.finished && !R.bones.is_empty()) {
+    /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
+    add_face_bones(R, in, opts);
+  }
+  return R;
+}
+
+}  // namespace blender::ed::armature::from_mesh

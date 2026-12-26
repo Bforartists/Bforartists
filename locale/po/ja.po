@@ -185904,3 +185904,1028 @@ msgstr "ブラシ先端の中心を軸にした基本の回転\nデフォルト�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "ステンシルテクスチャーの回転\nデフォルトキーマップのショートカット: Ctrl + 右ボタンドラッグ\nマスクテクスチャーのデフォルトキーマップのショートカット: Ctrl + Alt + 右ボタンドラッグ"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh"
+msgstr "メッシュからアーマチュア"
+
+# BFA - machine translated, please review
+msgid "Make a base rig from the active mesh. Other selected objects follow it as clothes or props\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "アクティブなメッシュからベースリグを作成します。他の選択オブジェクトは服または小物として追従します\n注: これらのリグは初期ポーズ用のリグです。必要に応じて調整してください"
+
+# BFA - machine translated, please review
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
+msgstr "「メッシュからアーマチュア」または「選択からアーマチュア」が作成したアーマチュアを、追加された頂点グループとアーマチュアモディファイアーとともに削除し、オブジェクトの親を元に戻します。自分で作った頂点グループとモディファイアーは残ります"
+
+# BFA - machine translated, please review
+msgid "The mesh has %s triangles. This can take several minutes."
+msgstr "メッシュに %s 個の三角形があります。数分かかることがあります。"
+
+# BFA - machine translated, please review
+msgid "Build Armature"
+msgstr "アーマチュアを作成"
+
+# BFA - machine translated, please review
+msgid "How the center lines of the shape are found"
+msgstr "形状の中心線の見つけ方"
+
+# BFA - machine translated, please review
+msgid "How small a limb still gets a chain, and how finely the chains are cut into bones"
+msgstr "どれだけ小さい手足までチェーンを作るか、およびチェーンをどれだけ細かくボーンに分けるか"
+
+# BFA - machine translated, please review
+msgid "Detail Preset"
+msgstr "細かさプリセット"
+
+# BFA - machine translated, please review
+msgid "Set the Detail value to Low, Medium or High; the slider stays for fine values"
+msgstr "細かさの値を低、中、高に設定します。細かい値はスライダーで設定できます"
+
+# BFA - machine translated, please review
+msgid "Auto Bone Length"
+msgstr "ボーン長を自動"
+
+# BFA - machine translated, please review
+msgid "Each limb gets a bone count from its length: a twig 2 or 3, a tentacle about 6"
+msgstr "各手足の長さに応じてボーン数を決めます: 小枝は 2 または 3、触手は約 6"
+
+# BFA - machine translated, please review
+msgid "Bone Length"
+msgstr "ボーン長"
+
+# BFA - machine translated, please review
+msgid "Length of one bone in thicknesses of its limb (larger = fewer bones)"
+msgstr "ボーン 1 本の長さを、その手足の太さを単位として指定します (大きいほどボーンが少なくなります)"
+
+# BFA - machine translated, please review
+msgid "Max Bones"
+msgstr "最大ボーン数"
+
+# BFA - machine translated, please review
+msgid "Safety limit for the number of bones"
+msgstr "ボーン数の安全上限"
+
+# BFA - machine translated, please review
+msgid "Nearly straight runs become one bone (tolerance in local radii)"
+msgstr "ほぼまっすぐな区間は 1 本のボーンになります (ローカル半径での許容値)"
+
+# BFA - machine translated, please review
+msgid "Where the joints of a chain go"
+msgstr "チェーンの関節の位置"
+
+# BFA - machine translated, please review
+msgid "Where the root of the rig sits"
+msgstr "リグのルートの位置"
+
+# BFA - machine translated, please review
+msgid "How the mesh is weighted to the new bones"
+msgstr "メッシュを新しいボーンにどのようにウェイト付けするか"
+
+# BFA - machine translated, please review
+msgid "A mirror symmetric shape gets a symmetric rig with .L and .R names; the mirror plane is found from the shape (across the object's X axis, or its Y axis when the shape faces along X)"
+msgstr "ミラー対称の形状には .L と .R の名前を持つ対称なリグが作られます。ミラー平面は形状から求められます (オブジェクトの X 軸を基準にします。形状が X 方向を向いている場合は Y 軸を基準にします)"
+
+# BFA - machine translated, please review
+msgid "Color the bones by their collection: root green, center orange, left blue, right red"
+msgstr "ボーンをコレクションごとに色分けします: ルートは緑、中央はオレンジ、左は青、右は赤"
+
+# BFA - machine translated, please review
+msgid "How the bones of the new armature are drawn in the viewport, the same choice as the armature's Display As. The bones are the same in every mode. The choice is remembered for the next builds, so a set of pieces can be built in the same look"
+msgstr "新しいアーマチュアのボーンをビューポートでどう描画するか。アーマチュアの表示方法と同じ選択肢です。ボーンはどのモードでも同じです。選択は次回以降の作成にも記憶されるので、一式のパーツを同じ見た目で作成できます"
+
+# BFA - machine translated, please review
+msgid "Variation"
+msgstr "バリエーション"
+
+# BFA - machine translated, please review
+msgid "Try another solution: every number gives another repeatable result (0 = the smart default). Each number rebuilds the armature in a different way, and it can take a moment"
+msgstr "別の解を試します: 数値ごとに再現可能な別の結果になります (0 = 賢い既定値)。数値ごとにアーマチュアを別の方法で作り直すため、少し時間がかかることがあります"
+
+# BFA - machine translated, please review
+msgid "Draw the bones in front of the mesh"
+msgstr "ボーンをメッシュの手前に描画します"
+
+# BFA - machine translated, please review
+msgid "Look at the mesh and pick: a blocky figure, separate rigid parts, an open cloth-like mesh, a fat blob or limbs"
+msgstr "メッシュを調べて選びます: ブロック状のキャラクター、分離した剛体パーツ、布のような開いたメッシュ、太い塊、または手足"
+
+# BFA - machine translated, please review
+msgid "Limbs and Sheets"
+msgstr "手足とシート"
+
+# BFA - machine translated, please review
+msgid "Mesh contraction: tubes, trees, flat parts, several objects"
+msgstr "メッシュの収縮: チューブ、木、平らな部分、複数のオブジェクト"
+
+# BFA - machine translated, please review
+msgid "Blob"
+msgstr "塊"
+
+# BFA - machine translated, please review
+msgid "Voxel thinning: fat shapes with thick side lobes (a rubber duck), open cloth-like meshes"
+msgstr "ボクセルによる細線化: 太い側面の膨らみを持つ太い形状 (ゴムのアヒル)、布のような開いたメッシュ"
+
+# BFA - machine translated, please review
+msgid "How small a bump of a Blob still gets a bone of its own: higher finds small stubs such as fingers, lower keeps only the big parts"
+msgstr "塊のどれくらい小さな膨らみまで専用のボーンを与えるかを指定します: 大きくすると指のような小さな突起も検出し、小さくすると大きな部分だけを残します"
+
+# BFA - machine translated, please review
+msgid "Separate Pieces"
+msgstr "分離したパーツ"
+
+# BFA - machine translated, please review
+msgid "One bone per separate part, joints where the parts touch (lamps, chairs, robot arms)"
+msgstr "分離したパーツごとに 1 本のボーン、パーツが触れる場所が関節になります (ランプ、椅子、ロボットアーム)"
+
+# BFA - machine translated, please review
+msgid "Few bones: only the big parts, cut coarsely (Detail 0.3)"
+msgstr "少ないボーン: 大きな部分のみ、粗く分割 (細かさ 0.3)"
+
+# BFA - machine translated, please review
+msgid "Everything the shape clearly has (Detail 0.6, the default)"
+msgstr "形状が明確に持っているすべて (細かさ 0.6、既定値)"
+
+# BFA - machine translated, please review
+msgid "Keep nearly everything the shape has, cut finely (Detail 0.9)"
+msgstr "形状が持つほぼすべてを残し、細かく分割 (細かさ 0.9)"
+
+# BFA - machine translated, please review
+msgid "A Detail value set with the slider"
+msgstr "スライダーで設定した細かさの値"
+
+# BFA - machine translated, please review
+msgid "Even bones unless the chain bends in one or two places (elbow, knee)"
+msgstr "チェーンが 1～2 か所で曲がる場合を除き、均等なボーン (肘、膝)"
+
+# BFA - machine translated, please review
+msgid "Every chain gets bones of equal length; a side branch hangs from the nearest bone"
+msgstr "各チェーンに同じ長さのボーンを作ります。側枝は最も近いボーンから下がります"
+
+# BFA - machine translated, please review
+msgid "Follow Bends"
+msgstr "曲がりに追従"
+
+# BFA - machine translated, please review
+msgid "Joints at the bends and at every side branch"
+msgstr "曲がり部分とすべての側枝に関節を作ります"
+
+# BFA - machine translated, please review
+msgid "Lowest Point"
+msgstr "最下点"
+
+# BFA - machine translated, please review
+msgid "The root sits on the ground: things stand on it"
+msgstr "ルートは地面に置かれます: 物はその上に立ちます"
+
+# BFA - machine translated, please review
+msgid "Thickest Point"
+msgstr "最も太い点"
+
+# BFA - machine translated, please review
+msgid "The root sits where the shape is thickest"
+msgstr "ルートは形状が最も太い場所に置かれます"
+
+# BFA - machine translated, please review
+msgid "The root sits at the 3D cursor"
+msgstr "ルートは 3D カーソルに置かれます"
+
+# BFA - machine translated, please review
+msgid "Own weights from the distance to the bones; work on loose parts and open meshes"
+msgstr "ボーンまでの距離から求める独自のウェイト。分離したパーツや開いたメッシュで機能します"
+
+# BFA - machine translated, please review
+msgid "The automatic weights (bone heat); falls back to Smooth when they fail"
+msgstr "自動ウェイト (ボーンヒート)。失敗した場合はスムーズにフォールバックします"
+
+# BFA - machine translated, please review
+msgid "Rigid Pieces"
+msgstr "剛体パーツ"
+
+# BFA - machine translated, please review
+msgid "Every vertex follows one bone: a separate piece moves whole (lamps, robots), a body moves in rigid parts"
+msgstr "すべての頂点が 1 本のボーンに追従します: 分離したパーツは丸ごと動き (ランプ、ロボット)、体は剛体の部分ごとに動きます"
+
+# BFA - machine translated, please review
+msgid "No weights: only the armature"
+msgstr "ウェイトなし: アーマチュアのみ"
+
+# BFA - machine translated, please review
+msgid "Select one or more mesh objects"
+msgstr "メッシュオブジェクトを 1 つ以上選択してください"
+
+# BFA - machine translated, please review
+msgid "The active mesh is linked and cannot be edited"
+msgstr "アクティブなメッシュはリンクされているため編集できません"
+
+# BFA - machine translated, please review
+msgid "The active mesh has no faces"
+msgstr "アクティブなメッシュには面がありません"
+
+# BFA - machine translated, please review
+msgid "%s already has a generated armature. Remove it first."
+msgstr "%s には生成されたアーマチュアが既にあります。先に取り除いてください。"
+
+# BFA - machine translated, please review
+msgid "No center line found in the active mesh"
+msgstr "アクティブなメッシュに中心線が見つかりません"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s には新しいボーンと同じ名前の頂点グループがあります: %s。これらのグループの名前を変更または削除するか、ウェイトを「なし」にしてください。何も変更されませんでした。"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh cancelled"
+msgstr "メッシュからアーマチュアをキャンセルしました"
+
+# BFA - machine translated, please review
+msgid "No generated armature on the selected objects"
+msgstr "選択したオブジェクトに生成されたアーマチュアがありません"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces"
+msgstr "シェイプ: 分離したパーツ"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob"
+msgstr "シェイプ: 塊"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets"
+msgstr "シェイプ: 手足とシート"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - the shape is not symmetric"
+msgstr "対称: 単純なリグ - 形状が対称ではありません"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Mesh"
+msgstr "メッシュからアーマチュア"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature"
+msgstr "アーマチュアを削除"
+
+# BFA - machine translated, please review
+msgid "Remove Armature"
+msgstr "アーマチュアを削除"
+
+# BFA - machine translated, please review
+msgid "Smooth weights are used instead of automatic weights."
+msgstr "自動ウェイトの代わりにスムーズウェイトを使用します。"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - the mesh is heavy"
+msgstr "ウェイト: スムーズ - メッシュが重いためです"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - the center line found nothing"
+msgstr "シェイプ: 塊 - 中心線で何も見つかりませんでした"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - the volume found nothing"
+msgstr "シェイプ: 手足とシート - ボリュームで何も見つかりませんでした"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - no center line found"
+msgstr "シェイプ: 分離したパーツ - 中心線が見つかりません"
+
+# BFA - machine translated, please review
+msgid "Shape: one bone on the longest axis - no center line found"
+msgstr "シェイプ: 最も長い軸にボーン1本 - 中心線が見つかりません"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts"
+msgstr "パーツを認識"
+
+# BFA - machine translated, please review
+msgid "Recognize parts such as hands, feet and heads and build them from a simple template (palm, fingers and thumb, foot and toes, head, jaw and ears), with the knee and elbow at their joint. At Detail High a head also gets nose, brows and eyes. What is not recognized keeps the plain result"
+msgstr "手、足、頭などのパーツを認識し、シンプルなテンプレート (手のひら、指、親指、足、つま先、頭、あご、耳) で作成します。膝と肘は関節の位置に置かれます。細かさが高の場合、頭には鼻、眉、目も作成されます。認識されなかった部分は通常の結果のままになります"
+
+# BFA - machine translated, please review
+msgid "Recognized: one hand (fingers: %d, thumb)"
+msgstr "認識: 手 1 つ (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two hands (fingers: %d, thumb)"
+msgstr "認識: 手 2 つ (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized hands: %d (fingers: %d, thumb)"
+msgstr "認識した手: %d (指: %d 本、親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one mitten hand (thumb)"
+msgstr "認識: ミトン型の手 1 つ (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two mitten hands (thumb)"
+msgstr "認識: ミトン型の手 2 つ (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Recognized mitten hands: %d (thumb)"
+msgstr "認識したミトン型の手: %d (親指あり)"
+
+# BFA - machine translated, please review
+msgid "Loose patches merged: %s"
+msgstr "結合した分離パッチ: %s"
+
+# BFA - machine translated, please review
+msgid "Small loose parts that follow the body: %d"
+msgstr "ボディに追従する小さな分離パーツ: %d"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - no separate pieces found"
+msgstr "シェイプ: 塊 - 分離したパーツが見つかりません"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - no separate pieces found"
+msgstr "シェイプ: 手足とシート - 分離したパーツが見つかりません"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - some changed options do not apply"
+msgstr "シェイプ: 分離したパーツ - 変更した一部のオプションは適用されません"
+
+# BFA - machine translated, please review
+msgid "Recognize Parts: hand - some changed options do not apply"
+msgstr "パーツを認識: 手 - 変更した一部のオプションは適用されません"
+
+# BFA - machine translated, please review
+msgid "Variation: closest rig shown - no clearly different one was found"
+msgstr "バリエーション: 最も近いリグを表示 - 明確に異なるものが見つかりません"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - automatic weights failed (objects: %d)"
+msgstr "ウェイト: スムーズ - 自動ウェイトに失敗しました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Symmetry: mirrored, with .L and .R bones - the shape is symmetric"
+msgstr "対称: ミラー、.L と .R のボーン付き - 形状が対称です"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - one half does not fit the other"
+msgstr "対称: 単純なリグ - 片側がもう片側に合っていません"
+
+# BFA - machine translated, please review
+msgid "Symmetry: plain rig - a mirrored center line would fall apart"
+msgstr "対称: 単純なリグ - ミラーした中心線がばらばらになります"
+
+# BFA - machine translated, please review
+msgid "Bones: %d. The root bone is a handle and deforms nothing"
+msgstr "ボーン: %d。ルートボーンはハンドルで、何も変形しません"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the mesh follows the bones smoothly"
+msgstr "ウェイト: 自動 - メッシュはボーンに滑らかに追従します"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - set from the distance to the bones"
+msgstr "ウェイト: スムーズ - ボーンからの距離で設定されます"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every vertex follows one bone"
+msgstr "ウェイト: 剛体 - すべての頂点が 1 本のボーンに追従します"
+
+# BFA - machine translated, please review
+msgid "Weights: one bone per piece - the rig is separate pieces"
+msgstr "ウェイト: パーツごとにボーン1本 - リグは分離したパーツです"
+
+# BFA - machine translated, please review
+msgid "Weights: None - the mesh is not weighted to the bones yet"
+msgstr "ウェイト: なし - メッシュはまだボーンにウェイト付けされていません"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. More in the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。詳細は情報エディターで確認できます"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: Smooth fallback - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。ウェイト: スムーズに切り替えました - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: not as asked - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。シェイプ: 指定どおりではありません - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Options: some had no effect - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。オプション: 一部は効果がありません - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Symmetry: plain rig - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。対称: 単純なリグ - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "%s has vertex groups named like the new bones: %s. More groups: %d. Rename or delete these groups, or set Weights to None. Nothing was changed."
+msgstr "%s には新しいボーンと同じ名前の頂点グループがあります: %s。ほかのグループ: %d。これらのグループの名前を変更または削除するか、ウェイトを「なし」にしてください。何も変更されませんでした。"
+
+# BFA - machine translated, please review
+msgid "Vertex groups of %s with the same names as the new bones act as their weights: %s"
+msgstr "%s の頂点グループのうち、新しいボーンと同じ名前のものがウェイトとして使われます: %s"
+
+# BFA - machine translated, please review
+msgid "More groups with the same names: %d"
+msgstr "同じ名前のほかのグループ: %d"
+
+# BFA - machine translated, please review
+msgid "Leftovers of an earlier rig were removed first (objects: %d)"
+msgstr "以前のリグの残りを先に削除しました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Objects parented to the rig were unparented and stay where they are: %d"
+msgstr "リグを親にしていたオブジェクトは親子関係を解除し、その位置に残しました: %d"
+
+# BFA - machine translated, please review
+msgid "The rig had an animation. Its action has no user now and is not saved unless it gets a fake user"
+msgstr "リグにはアニメーションがありました。そのアクションは使用者がなくなり、フェイクユーザーを付けないと保存されません"
+
+# BFA - machine translated, please review
+msgid "%s has vertex coordinates or a transform that are not valid numbers or are far too large. Fix them first. Nothing was changed."
+msgstr "%s の頂点座標またはトランスフォームに、無効な数値または大きすぎる値があります。先に修正してください。何も変更されませんでした。"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier but the rig is not symmetric, so the mirrored side cannot follow its own bones. Apply the modifier first to rig both sides"
+msgstr "%s にはミラーモディファイアーがありますが、リグが対称ではないため、ミラー側は自身のボーンに追従できません。両側をリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier: the Armature modifier was placed after it, so both sides follow their own bones"
+msgstr "%s にはミラーモディファイアーがあります: アーマチュアモディファイアーをその後ろに置いたため、両側がそれぞれのボーンに追従します"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier with Vertex Groups turned off. Turn it on so both sides follow their own bones"
+msgstr "%s にはミラーモディファイアーがありますが、頂点グループがオフです。両側がそれぞれのボーンに追従するようオンにしてください"
+
+# BFA - machine translated, please review
+msgid "%s has an Array modifier. The copies follow the bones of the original only. Apply the modifier first to rig the copies"
+msgstr "%s には配列モディファイアーがあります。コピーは元のボーンにのみ追従します。コピーをリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "%s shares its mesh data with other objects. They get the vertex groups but no armature"
+msgstr "%s は、他のオブジェクトとメッシュデータを共有しています。それらには頂点グループが付きますが、アーマチュアは付きません"
+
+# BFA - machine translated, please review
+msgid "%s has animation. The rig was built for the current frame, the mesh keeps its animation and follows the rig"
+msgstr "%s にはアニメーションがあります。リグは現在のフレームで作成され、メッシュはアニメーションを保ったままリグに追従します"
+
+# BFA - machine translated, please review
+msgid "%s has faces, but its modifiers leave no faces to rig. Check the modifier stack"
+msgstr "%s には面がありますが、モディファイアーの結果リグする面が残りません。モディファイアースタックを確認してください"
+
+# BFA - machine translated, please review
+msgid "Some bones have no weights although their parts have vertices (bones: %d). This is a bug, please report it"
+msgstr "頂点を持つパーツなのにウェイトがないボーンがあります (ボーン: %d)。これは不具合です。報告してください"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Weights: some missing - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。ウェイト: 一部がありません - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "%s has a Mirror modifier across another plane than the rig's. The mirrored copy follows the bones of the original only. Apply the modifier first to rig both sides"
+msgstr "%s には、リグとは別の平面でミラーするミラーモディファイアーがあります。ミラーしたコピーは元のボーンにのみ追従します。両側をリグするには、先にモディファイアーを適用してください"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (toes: %d)"
+msgstr "認識: 足 1 つ (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (toes: %d)"
+msgstr "認識: 足 2 つ (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (toes: %d)"
+msgstr "認識した足: %d (つま先: %d 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (one toe bone)"
+msgstr "認識: 足 1 つ (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (one toe bone)"
+msgstr "認識: 足 2 つ (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (one toe bone)"
+msgstr "認識した足: %d (つま先ボーン 1 本)"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - Weights is set to Rigid"
+msgstr "シェイプ: 分離したパーツ - ウェイトが剛体に設定されています"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Objects: some need a look - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。オブジェクト: 確認が必要なものがあります - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Parented"
+msgstr "ペアレント"
+
+# BFA - machine translated, please review
+msgid "Pick the weights that fit how the rig was built: Rigid for separate pieces and Blocks, Smooth when the Shape is Blob, Automatic for the rest"
+msgstr "リグの作られ方に合ったウェイトを選びます: 分離パーツとブロックは剛体、シェイプが塊の場合はスムーズ、それ以外は自動"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - separate pieces in one object"
+msgstr "ウェイト: 剛体 - 1 つのオブジェクト内の分離パーツ"
+
+# BFA - machine translated, please review
+msgid "Weights: Smooth - the shape was built as a blob"
+msgstr "ウェイト: スムーズ - シェイプは塊として作成されました"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the shape was built from limbs or sheets"
+msgstr "ウェイト: 自動 - シェイプは手足またはシートから作成されました"
+
+# BFA - machine translated, please review
+msgid "Weights: Automatic - the shape was built from the volume"
+msgstr "ウェイト: 自動 - シェイプはボリュームから作成されました"
+
+# BFA - machine translated, please review
+msgid "Bones: %d left out - without a vertex to move"
+msgstr "ボーン: %d 本を省きました - 動かす頂点がありません"
+
+# BFA - machine translated, please review
+msgid "Recognized: one foot (two toe bones)"
+msgstr "認識: 足 1 つ (つま先ボーン 2 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized: two feet (two toe bones)"
+msgstr "認識: 足 2 つ (つま先ボーン 2 本)"
+
+# BFA - machine translated, please review
+msgid "Recognized feet: %d (two toe bones)"
+msgstr "認識した足: %d (つま先ボーン 2 本)"
+
+# BFA - machine translated, please review
+msgid "Shape: Limbs and Sheets - too thin for Blob"
+msgstr "シェイプ: 手足とシート - 塊には薄すぎます"
+
+# BFA - machine translated, please review
+msgid "Recognized: head"
+msgstr "認識: 頭"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw)"
+msgstr "認識: 頭 (あご)"
+
+# BFA - machine translated, please review
+msgid "Recognized: head (jaw, ears: %d)"
+msgstr "認識: 頭 (あご、耳: %d)"
+
+# BFA - machine translated, please review
+msgid "If Weights Auto picks automatic weights, Smooth weights are used."
+msgstr "ウェイト自動が自動ウェイトを選んだ場合は、スムーズウェイトを使用します。"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Mesh"
+msgstr "メッシュから"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection"
+msgstr "選択からアーマチュア"
+
+# BFA - machine translated, please review
+msgid "Make one armature with one bone per selected object and bind the objects to the bones\nNote: These rigs are meant to be starter pose rigs. Please adjust to your needs"
+msgstr "選択した各オブジェクトに1本ずつボーンを持つアーマチュアを作成し、オブジェクトをボーンにバインドします\n注: このリグは最初のポーズ用リグを想定しています。用途に合わせて調整してください"
+
+# BFA - machine translated, please review
+msgid "Which bone is the parent of which"
+msgstr "どのボーンがどのボーンの親か"
+
+# BFA - machine translated, please review
+msgid "Use the object parents when there are any, else build the bones from the parts"
+msgstr "オブジェクトの親子関係があれば使用し、なければパーツからボーンを構築します"
+
+# BFA - machine translated, please review
+msgid "From Objects"
+msgstr "オブジェクトから"
+
+# BFA - machine translated, please review
+msgid "The bones follow the parents of the objects"
+msgstr "ボーンはオブジェクトの親子関係に従います"
+
+# BFA - machine translated, please review
+msgid "From Parts"
+msgstr "パーツから"
+
+# BFA - machine translated, please review
+msgid "Large parts are parents, small parts that touch them are children"
+msgstr "大きいパーツが親になり、それに触れる小さいパーツが子になります"
+
+# BFA - machine translated, please review
+msgid "Joints At"
+msgstr "関節の位置"
+
+# BFA - machine translated, please review
+msgid "Where the bones start"
+msgstr "ボーンの開始位置"
+
+# BFA - machine translated, please review
+msgid "Each bone starts at the origin of its object. An origin that is far from its part, or in the middle of a long part, is replaced by the end of the part's center line"
+msgstr "各ボーンはオブジェクトの原点から始まります。パーツから離れた原点や、長いパーツの中ほどにある原点は、パーツの中心線の端に置き換えます"
+
+# BFA - machine translated, please review
+msgid "Part Centers"
+msgstr "パーツの中心"
+
+# BFA - machine translated, please review
+msgid "Each bone lies on the long center line of its part"
+msgstr "各ボーンはパーツの長い中心線上に置かれます"
+
+# BFA - machine translated, please review
+msgid "How the objects follow the bones"
+msgstr "オブジェクトがボーンに追従する方法"
+
+# BFA - machine translated, please review
+msgid "Each object is a child of its bone. No modifier, no vertex groups"
+msgstr "各オブジェクトはそのボーンの子になります。モディファイアーも頂点グループもありません"
+
+# BFA - machine translated, please review
+msgid "Rigid"
+msgstr "リジッド"
+
+# BFA - machine translated, please review
+msgid "Each mesh gets an Armature modifier and one vertex group"
+msgstr "各メッシュに Armature モディファイアーと頂点グループを1つ追加します"
+
+# BFA - machine translated, please review
+msgid "Make the bones only"
+msgstr "ボーンのみ作成します"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. Warnings: see the Info editor"
+msgstr "選択からアーマチュアが完了しました。ボーン: %d。警告: 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Armature from Selection done. Bones: %d. More in the Info editor"
+msgstr "選択からアーマチュアが完了しました。ボーン: %d。詳細は情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - an armature is not a part"
+msgstr "スキップ: %s - アーマチュアはパーツではありません"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - linked from another file, it cannot be edited"
+msgstr "スキップ: %s - 別のファイルからリンクされているため編集できません"
+
+# BFA - machine translated, please review
+msgid "Skipped: %s - already has a generated armature, remove it first"
+msgstr "スキップ: %s - 生成されたアーマチュアが既にあります。先に取り除いてください"
+
+# BFA - machine translated, please review
+msgid "Select one or more objects to rig"
+msgstr "リグを作成するオブジェクトを1つ以上選択してください"
+
+# BFA - machine translated, please review
+msgid "Leftovers: removed - their armature was deleted (objects: %d)"
+msgstr "残りもの: 除去しました - アーマチュアが削除されていました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "%s has coordinates or a transform that are not valid numbers or are far too large. Fix them first"
+msgstr "%s の座標またはトランスフォームが有効な数値でないか、大きすぎます。先に修正してください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it already has an Armature modifier"
+msgstr "未バインド: %s - Armature モディファイアーが既にあります"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it has vertex groups named like the bones"
+msgstr "未バインド: %s - ボーンと同じ名前の頂点グループがあります"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent deforms it"
+msgstr "未バインド: %s - 親が変形させています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its parent makes instances of it"
+msgstr "未バインド: %s - 親がインスタンスを作成しています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a constraint or driver uses its Local Space"
+msgstr "未バインド: %s - コンストレイントかドライバーがローカル空間を使用しています"
+
+# BFA - machine translated, please review
+msgid "Skipped or not bound: more - same reasons (objects: %d)"
+msgstr "スキップまたは未バインド: ほか - 同じ理由 (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - large parts carry the small parts that touch them"
+msgstr "階層: パーツから - 大きいパーツが、触れている小さいパーツを支えます"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Parts - the selected objects have no parents"
+msgstr "階層: パーツから - 選択したオブジェクトに親がありません"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - no parents among the objects, bones hang on the root"
+msgstr "階層: オブジェクトから - オブジェクト間に親子関係がないため、ボーンはルートに接続します"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the bones follow the object parents"
+msgstr "階層: オブジェクトから - ボーンはオブジェクトの親子関係に従います"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: From Objects - the selected objects have parents"
+msgstr "階層: オブジェクトから - 選択したオブジェクトには親があります"
+
+# BFA - machine translated, please review
+msgid "Hierarchy: nearest part - objects without a parent joined it (objects: %d)"
+msgstr "階層: 最寄りのパーツ - 親のないオブジェクトを接続しました (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - each bone lies on the center line of its part"
+msgstr "関節の位置: パーツの中心 - 各ボーンはパーツの中心線上にあります"
+
+# BFA - machine translated, please review
+msgid "Joints At: Object Origins - the joints are at the object origins"
+msgstr "関節の位置: オブジェクトの原点 - 関節はオブジェクトの原点にあります"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - origin not at the joint (objects: %d)"
+msgstr "関節の位置: パーツの中心 - 原点が関節の位置にありません (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Joints At: Part Centers - used for %s"
+msgstr "関節の位置: パーツの中心 - %s に使用しました"
+
+# BFA - machine translated, please review
+msgid "Empties: merged into the child bone - same point (empties: %d)"
+msgstr "エンプティ: 子ボーンに統合しました - 同じ点 (エンプティ: %d)"
+
+# BFA - machine translated, please review
+msgid "Bones: %d - the root is a handle and deforms nothing"
+msgstr "ボーン: %d - ルートは操作用で何も変形しません"
+
+# BFA - machine translated, please review
+msgid "Parent: taken by the armature - shared by the objects (%s)"
+msgstr "親: アーマチュアが引き継ぎました - オブジェクトで共通 (%s)"
+
+# BFA - machine translated, please review
+msgid "Parent: none - the top objects have different parents"
+msgstr "親: なし - 最上位オブジェクトの親が異なります"
+
+# BFA - machine translated, please review
+msgid "Bind: None - the objects do not follow the bones yet"
+msgstr "バインド: なし - オブジェクトはまだボーンに追従しません"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - Armature modifier and vertex group (objects: %d)"
+msgstr "バインド: リジッド - Armature モディファイアーと頂点グループ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - no vertex groups to weight (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - ウェイトを設定する頂点グループがありません (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - shared or linked mesh data (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - 共有またはリンクされたメッシュデータ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented instead of Rigid - scaled to zero (objects: %d)"
+msgstr "バインド: リジッドの代わりにペアレント - スケールがゼロ (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Rigid - unselected children of these objects do not follow the pose (objects: %d)"
+msgstr "バインド: リジッド - これらのオブジェクトの未選択の子はポーズに追従しません (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Bind: Parented - each object follows its bone (objects: %d)"
+msgstr "バインド: ペアレント - 各オブジェクトはそのボーンに追従します (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Constraints: still apply on top of the bones (objects: %d)"
+msgstr "コンストレイント: ボーンの上から引き続き適用されます (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Animation: stays on the objects and can move them off the bones (objects: %d)"
+msgstr "アニメーション: オブジェクトに残るため、ボーンからずれることがあります (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - other objects still use it"
+msgstr "アーマチュア: 保持しました - 他のオブジェクトがまだ使用しています"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
+msgstr "アーマチュアを削除: 新しい場所のままにしました - アーマチュア作成後に移動されています (オブジェクト: %d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature from Selection"
+msgstr "選択からアーマチュア"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From Selection"
+msgstr "選択から"
+
+# BFA - machine translated, please review
+msgid "How the other selected objects follow the active mesh"
+msgstr "他の選択オブジェクトがアクティブなメッシュに追従する方法"
+
+# BFA - machine translated, please review
+msgid "Clothes for what covers skin that several bones move, Props for the rest. Cameras, lights, floors and what is far away stay as they are"
+msgstr "複数のボーンが動かす肌を覆うものは服、それ以外は小物にします。カメラ、ライト、床、遠くにあるものはそのままです"
+
+# BFA - machine translated, please review
+msgid "Clothes"
+msgstr "服"
+
+# BFA - machine translated, please review
+msgid "They bend with the active mesh: its weights are copied to them"
+msgstr "アクティブなメッシュと一緒に曲がります: そのウェイトがコピーされます"
+
+# BFA - machine translated, please review
+msgid "Each one stays stiff and follows the bone under it, its mesh is not touched"
+msgstr "それぞれ硬いまま、下にあるボーンに追従します。メッシュは変更しません"
+
+# BFA - machine translated, please review
+msgid "Group Small Parts"
+msgstr "小さいパーツをまとめる"
+
+# BFA - machine translated, please review
+msgid "Count tiny loose parts such as screws, spokes and bolts as one with the larger part they sit on, so that a detailed model gets one bone per real part. The mesh is not changed"
+msgstr "ネジ、スポーク、ボルトなどのごく小さいばらのパーツを、それが載っている大きいパーツと 1 つとして数え、細かいモデルでも実際のパーツごとに 1 本のボーンになるようにします。メッシュは変更しません"
+
+# BFA - machine translated, please review
+msgid "The armature is built for the active mesh: %s\n%s is larger. It is not rigged, it can only follow as clothes or a prop"
+msgstr "アーマチュアはアクティブなメッシュ用に作成します: %s\n%s の方が大きいです。これはリグされず、服または小物として追従するだけです"
+
+# BFA - machine translated, please review
+msgid "The active object is not a mesh. Click the mesh to rig last"
+msgstr "アクティブなオブジェクトはメッシュではありません。リグするメッシュを最後にクリックしてください"
+
+# BFA - machine translated, please review
+msgid "Click the mesh to rig last, it becomes the active one"
+msgstr "リグするメッシュを最後にクリックすると、それがアクティブになります"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - by how they sit on the body"
+msgstr "選択したオブジェクト: 服: %d、小物: %d - 体への付き方による"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Clothes was chosen"
+msgstr "選択したオブジェクト: 服: %d、小物: %d - 服が選択されました"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: clothes: %d, props: %d - Props was chosen"
+msgstr "選択したオブジェクト: 服: %d、小物: %d - 小物が選択されました"
+
+# BFA - machine translated, please review
+msgid "Clothes: %s - they bend with the body"
+msgstr "服: %s - 体と一緒に曲がります"
+
+# BFA - machine translated, please review
+msgid "Props: %s - each one follows one bone"
+msgstr "小物: %s - それぞれ 1 本のボーンに追従します"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it has no faces to bend"
+msgstr "小物: %s - 曲げる面がありません"
+
+# BFA - machine translated, please review
+msgid "Props: %s - its mesh data is shared or linked"
+msgstr "小物: %s - メッシュデータが共有またはリンクされています"
+
+# BFA - machine translated, please review
+msgid "Props: %s - it is scaled flat"
+msgstr "小物: %s - スケールで平らに潰れています"
+
+# BFA - machine translated, please review
+msgid "Props: %s - too far from the body to take its weights"
+msgstr "小物: %s - 体から離れすぎていてウェイトを取得できません"
+
+# BFA - machine translated, please review
+msgid " and %d more"
+msgstr " ほか %d 件"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - the active mesh hangs on it"
+msgstr "未バインド: %s - アクティブなメッシュがこれにぶら下がっています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - a modifier of the active mesh uses it"
+msgstr "未バインド: %s - アクティブなメッシュのモディファイアーが使用しています"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - cameras and lights stay, choose Props to bind them"
+msgstr "未バインド: %s - カメラとライトはそのままです。バインドするには小物を選んでください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - too far from the active mesh, choose Props to bind it"
+msgstr "未バインド: %s - アクティブなメッシュから離れすぎています。バインドするには小物を選んでください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it lies under the active mesh, choose Props to bind it"
+msgstr "未バインド: %s - アクティブなメッシュの下にあります。バインドするには小物を選んでください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - much larger than the active mesh, choose Props to bind it"
+msgstr "未バインド: %s - アクティブなメッシュよりずっと大きいです。バインドするには小物を選んでください"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - its coordinates are not valid numbers or far too large"
+msgstr "未バインド: %s - 座標が有効な数値でないか、大きすぎます"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: %s is larger than the active mesh %s - the active mesh is rigged"
+msgstr "選択したオブジェクト: %s はアクティブなメッシュ %s より大きいです - アクティブなメッシュをリグします"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Clothes: %d, props: %d. See the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。服: %d、小物: %d。情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw, ears: %d)"
+msgstr "認識: 動物の頭 (あご、耳: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (jaw)"
+msgstr "認識: 動物の頭 (あご)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head (ears: %d)"
+msgstr "認識: 動物の頭 (耳: %d)"
+
+# BFA - machine translated, please review
+msgid "Recognized: animal head"
+msgstr "認識: 動物の頭"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes, brows)"
+msgstr "認識: 顔 (鼻、目、眉)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose, eyes)"
+msgstr "認識: 顔 (鼻、目)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes, brows)"
+msgstr "認識: 顔 (目、眉)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (eyes)"
+msgstr "認識: 顔 (目)"
+
+# BFA - machine translated, please review
+msgid "Recognized: face (nose)"
+msgstr "認識: 顔 (鼻)"
+
+# BFA - machine translated, please review
+msgid "Blocks"
+msgstr "ブロック"
+
+# BFA - machine translated, please review
+msgid "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and knees. Other meshes are built as with Auto"
+msgstr "ブロック状やボクセル調のメッシュ向け: 箱状のパーツに分割し、それぞれに 1 本のボーン、肘と膝を作ります。その他のメッシュは自動と同じ方法で作成します"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks"
+msgstr "シェイプ: ブロック"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - the mesh is made of boxes"
+msgstr "シェイプ: ブロック - メッシュが箱でできています"
+
+# BFA - machine translated, please review
+msgid "Shape: Blocks - some changed options do not apply"
+msgstr "シェイプ: ブロック - 変更した一部のオプションは適用されません"
+
+# BFA - machine translated, please review
+msgid "Shape: %s - no Blocks, %s"
+msgstr "シェイプ: %s - ブロックは不可、%s"
+
+# BFA - machine translated, please review
+msgid "one bone"
+msgstr "ボーン 1 本"
+
+# BFA - machine translated, please review
+msgid "Armature from Mesh done. Bones: %d, %.1f s. Shape: no Blocks, built as Auto - see the Info editor"
+msgstr "メッシュからアーマチュアが完了しました。ボーン: %d、%.1f 秒。シェイプ: ブロックは不可、自動で作成しました - 情報エディターを参照"
+
+# BFA - machine translated, please review
+msgid "the mesh is not made of boxes"
+msgstr "メッシュが箱でできていません"
+
+# BFA - machine translated, please review
+msgid "too many loose parts"
+msgstr "分離したパーツが多すぎます"
+
+# BFA - machine translated, please review
+msgid "too few blocks were found"
+msgstr "見つかったブロックが少なすぎます"
+
+# BFA - machine translated, please review
+msgid "some parts float too far from the rest"
+msgstr "一部のパーツが他から離れすぎて浮いています"
+
+# BFA - machine translated, please review
+msgid "no creases between the blocks"
+msgstr "ブロックの間に折り目がありません"
+
+# BFA - machine translated, please review
+msgid "the blocks are not clean boxes"
+msgstr "ブロックがきれいな箱ではありません"
+
+# BFA - machine translated, please review
+msgid "Weights: Rigid - every block follows its own bones"
+msgstr "ウェイト: 剛体 - 各ブロックはそれぞれのボーンに追従します"

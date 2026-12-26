@@ -24,6 +24,12 @@ void ED_operatortypes_armature()
 {
   /* Both operators `ARMATURE_OT_*` and `POSE_OT_*` are registered here. */
 
+  /* BFA - Armature from Mesh (#7301): Object Mode operators of the from_mesh/ folder. */
+  WM_operatortype_append(OBJECT_OT_armature_from_mesh);
+  WM_operatortype_append(OBJECT_OT_armature_from_mesh_remove);
+  /* BFA - Armature from Selection (#7381): the from_selection/ folder, Remove is the one above. */
+  WM_operatortype_append(OBJECT_OT_armature_from_selection);
+
   /* EDIT ARMATURE */
   WM_operatortype_append(ARMATURE_OT_bone_primitive_add);
 
