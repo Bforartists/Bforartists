@@ -75514,3 +75514,71 @@ msgstr "Keyframe hier einfügen"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Nichts auswählen"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Rotationsachsen"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Achsengröße"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Spuren"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Spurpunkte"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Einblenden beim Überfahren"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Ausblenden beim Überfahren"
+
+# BFA - machine translated, please review
+msgid "Onion Skin Fade"
+msgstr "Überblendung der Zwiebelhaut"
+
+# BFA - machine translated, please review
+msgid "Fade In"
+msgstr "Einblenden"
+
+# BFA - machine translated, please review
+msgid "Fade Out"
+msgstr "Ausblenden"
+
+# BFA - machine translated, please review
+msgid "Fade Time"
+msgstr "Überblendzeit"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Zeigt, wie der Knochen oder das Objekt gedreht ist: Achsen an den Keyframe-Punkten und am Frame unter der Maus"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Länge der Rotationsachsen"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
+msgstr "Zusätzliche Pfade von Punkten am Knochen oder Objekt, sodass eine Drehung als Bogen erscheint"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object, a bone has two"
+msgstr "Anzahl der verfolgten Punkte an einem Mesh-Objekt, ein Knochen hat zwei"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Sekunden, bis die hervorgehobene Zwiebelhaut erscheint"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Sekunden, bis die hervorgehobene Zwiebelhaut verschwindet"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Sekunden, bis Zwiebelhäute erscheinen und verschwinden"

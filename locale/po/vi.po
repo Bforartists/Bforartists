@@ -185635,3 +185635,59 @@ msgstr "Chèn khóa tại đây"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Bỏ chọn hết"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Trục Xoay"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Cỡ Trục"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Vệt Dò"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Điểm Vệt Dò"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Hiện Dần Khi Rê Chuột"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Mờ Dần Khi Rê Chuột"
+
+# BFA - machine translated, please review
+msgid "Onion Skin Fade"
+msgstr "Chuyển Mờ Bóc Vỏ Hành"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Hiển thị xương hoặc vật thể đang xoay thế nào: trục tại các điểm khung khóa và tại khung dưới chuột"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Độ dài của các trục xoay"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
+msgstr "Thêm đường đi của các điểm trên xương hoặc vật thể, để chuyển động xoay hiện thành cung"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object, a bone has two"
+msgstr "Số điểm được dò trên vật thể khung lưới, xương có hai điểm"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Số giây để lớp bóc vỏ hành được tô sáng hiện ra"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Số giây để lớp bóc vỏ hành được tô sáng biến mất"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Số giây để các lớp bóc vỏ hành hiện ra và biến mất"

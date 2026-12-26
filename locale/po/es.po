@@ -185600,3 +185600,59 @@ msgstr "Insertar clave aquí"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "No seleccionar nada"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Ejes de rotación"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Tamaño de ejes"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Trazadores"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Puntos trazados"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Aparición al pasar el cursor"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Desaparición al pasar el cursor"
+
+# BFA - machine translated, please review
+msgid "Onion Skin Fade"
+msgstr "Transición de la piel de cebolla"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Mostrar cómo está girado el hueso u objeto: ejes en los puntos de fotograma clave y en el fotograma bajo el cursor"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Longitud de los ejes de rotación"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
+msgstr "Trayectorias adicionales de puntos del hueso u objeto, para que un giro se vea como un arco"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object, a bone has two"
+msgstr "Cantidad de puntos trazados en un objeto de malla, un hueso tiene dos"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Segundos que tarda en aparecer la piel de cebolla resaltada"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Segundos que tarda en desaparecer la piel de cebolla resaltada"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Segundos que tardan las pieles de cebolla en aparecer y desaparecer"

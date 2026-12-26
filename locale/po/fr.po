@@ -184235,3 +184235,59 @@ msgstr "Insérer une clé ici"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Ne rien sélectionner"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Axes de rotation"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Taille des axes"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Traceurs"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Points traceurs"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Apparition au survol"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Disparition au survol"
+
+# BFA - machine translated, please review
+msgid "Onion Skin Fade"
+msgstr "Fondu des pelures d’oignon"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Montre l’orientation de l’os ou de l’objet : des axes sur les points d’images clés et sur l’image sous la souris"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Longueur des axes de rotation"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the bone or object, so that a turn shows as an arc"
+msgstr "Trajectoires supplémentaires de points de l’os ou de l’objet, pour qu’une rotation apparaisse comme un arc"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object, a bone has two"
+msgstr "Nombre de points suivis sur un objet maillage, un os en a deux"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Durée en secondes avant l’apparition complète de la pelure d’oignon mise en évidence"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Durée en secondes avant la disparition de la pelure d’oignon mise en évidence"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Durée en secondes d’apparition et de disparition des pelures d’oignon"
