@@ -598,6 +598,15 @@ void place_heads(const PartsContext &piece,
   for (const int k : IndexRange(count)) {
     trunk[k] = (trunk[k] || pb.chain[k] == 0) && pb.side[k] == 0;
   }
+  /* BFA - shoulders of tapered arms (#7373): the highest end of the spine below the neck. A branch
+   * that starts right there and runs into the head is the old neck, also when the spine ends well
+   * below the shoulders: kept, it lay on top of the new neck and the whole rig lost its mirror. */
+  float3 spine_top(0.0f, 0.0f, std::numeric_limits<float>::lowest());
+  for (const int k : IndexRange(count)) {
+    if (trunk[k] && !above(k, head.neck_base.z) && pb.bones[k].tail.z > spine_top.z) {
+      spine_top = pb.bones[k].tail;
+    }
+  }
   Vector<bool> drop(count, false), ear(count, false);
   int spine_end = -1;
   float spine_end_z = std::numeric_limits<float>::lowest();
@@ -627,7 +636,8 @@ void place_heads(const PartsContext &piece,
     const bool goes_on = b.parent >= 0 && drop[b.parent] && above(k, head.joint.z);
     const bool into_head = !trunk[k] && pb.side[k] == 0 && b.parent >= 0 && trunk[b.parent] &&
                            on_head(b.head) && on_head(b.tail) && b.tail.z > head.joint.z &&
-                           b.head.z > shoulder.z - 2.0f * slack;
+                           (b.head.z > shoulder.z - 2.0f * slack ||
+                            math::distance(b.head, spine_top) < 1e-5f);
     if (goes_on || into_head ||
         (above(k, head.neck_base.z) && (!plain || (on_head(b.head) && on_head(b.tail)))))
     {

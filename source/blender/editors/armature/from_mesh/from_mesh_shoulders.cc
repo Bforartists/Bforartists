@@ -77,6 +77,12 @@ constexpr float SLIVER = 0.5f;
 constexpr float NECK_OF_ARM = 0.35f;
 /** ... when the arm shows again within this many steps. */
 constexpr int GAP_STEPS = 4;
+/** BFA - shoulders of tapered arms (#7373): an arm that gets thicker all the way up to a slim body
+ * (a T pose, low poly) is never #MERGE times its median, so the walk goes on into the chest. There
+ * the armpit is where the section is this much thicker than the taper of the arm explains ... */
+constexpr float ARMPIT_FLARE = 1.06f;
+/** ... which is measured over this many sections. */
+constexpr int TAPER_STEPS = 6;
 /** The clavicle starts near the midline, a little below the joint (both as shares of the distance
  * of the joint from the midline; the median of the reference rigs). */
 constexpr float CLAVICLE_START = 0.15f, CLAVICLE_DROP = 0.08f;
@@ -151,6 +157,23 @@ struct Walk {
   /** The walk ended because the arm ran into the body. */
   bool merged = false;
 };
+
+/** BFA - shoulders of tapered arms (#7373), see #ARMPIT_FLARE: how many sections of the walk are
+ * arm and not body. All of them when the arm does not flare. */
+int sections_before_flare(const Walk &walk)
+{
+  for (int i = TAPER_STEPS + 1; i < walk.area.size(); i++) {
+    const float last = std::sqrt(walk.area[i - 1]);
+    const float before = std::sqrt(walk.area[i - 1 - TAPER_STEPS]);
+    const float along = math::distance(walk.path[i - 1], walk.path[i - 1 - TAPER_STEPS]);
+    const float taper = along > 0.0f ? std::max(last - before, 0.0f) / along : 0.0f;
+    const float expected = last + taper * math::distance(walk.path[i], walk.path[i - 1]);
+    if (std::sqrt(walk.area[i]) > ARMPIT_FLARE * expected) {
+      return i;
+    }
+  }
+  return walk.area.size();
+}
 
 float median_radius(Span<float> area, const int count)
 {
@@ -311,13 +334,15 @@ std::optional<float3> elbow_of(const PieceBones &pb, const Arm &arm)
   return pb.bones[arm.bones[arm.bones.size() / 2]].head;
 }
 
+/** `stop_at_flare`: the second try for a tapered arm, see #ARMPIT_FLARE. */
 Shoulder find_shoulder(const PartsContext &ctx,
                        const Surface &surface,
                        const SurfaceBVH &bvh,
                        const PieceBones &pb,
                        const Arm &arm,
                        const float hips_z,
-                       const float upper_share)
+                       const float upper_share,
+                       const bool stop_at_flare = false)
 {
   Shoulder out;
   const BoneSpec &last = pb.bones[arm.bones.last()];
@@ -342,7 +367,15 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if (math::distance(wrist, tip) < 1e-6f) {
     return out;
   }
-  const Walk walk = walk_up_arm(surface, wrist, math::normalize(wrist - tip));
+  Walk walk = walk_up_arm(surface, wrist, math::normalize(wrist - tip));
+  if (stop_at_flare) {
+    const int arm_sections = sections_before_flare(walk);
+    if (arm_sections == walk.path.size()) {
+      return out;
+    }
+    walk.path.resize(arm_sections);
+    walk.area.resize(arm_sections);
+  }
   if (!walk.merged || walk.path.size() < 4) {
     return out;
   }
@@ -406,6 +439,12 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if ((ctx.symmetric || arm.hand < 0) && ((out.joint.x - ctx.x0) * (wrist.x - ctx.x0) <= 0.0f ||
                                           std::abs(out.joint.x - ctx.x0) < 0.02f * ctx.diagonal))
   {
+    /* BFA - shoulders of tapered arms (#7373): a recognized hand makes it an arm for certain, so
+     * the walk only went too far. It depends on where it starts: with the hand read as a mitten
+     * the wrist is nearer to the body and some arms lost the shoulder they had. */
+    if (ctx.symmetric && arm.hand >= 0 && !stop_at_flare) {
+      return find_shoulder(ctx, surface, bvh, pb, arm, hips_z, upper_share, true);
+    }
     return out;
   }
   /* An upper arm is not much shorter than a forearm: a walk that ended just past the elbow
