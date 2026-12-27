@@ -69,6 +69,11 @@ constexpr float NOSE_SIDE = 0.14f, NOSE_SIDE_OUT = 0.05f;
  * place. A cartoon animal head carries big eyes far out, facing sideways. */
 constexpr float EYE_SIZE_MIN = 0.05f, EYE_SIZE_MAX = 0.55f, EYE_ROUND = 0.45f, EYE_DEEP = 0.15f;
 constexpr float EYE_SIDE_MIN = 0.07f, EYE_SIDE_MAX = 1.0f, EYE_HIGH = 0.75f;
+/** BFA - an eye sits on the front of the face, not at its outline: its middle lies within this
+ * share of the half width of the skin at its height, measured up to #EYE_BAND above and below
+ * (#7373). The round ear shells of low poly heads are at 0.93 to 0.95 and were taken for
+ * eyeballs, the big eyes of cartoon heads reach 0.61. */
+constexpr float EYE_EDGE_MAX = 0.8f, EYE_BAND = 0.1f;
 /** Eyes without an eyeball: an opening or socket this deep against what surrounds it, with that
  * within this reach on all four sides. */
 constexpr float SOCKET_DEPTH = 0.07f, SOCKET_REACH = 0.2f;
@@ -237,12 +242,24 @@ struct Eye {
  * inside them are smaller and follow them by #apply_face_weights. */
 std::optional<Eye> find_eyeballs(const Face &face,
                                  Span<Shell> shells,
+                                 Span<float3> skin_points,
                                  const std::optional<float2> &nose)
 {
   const float H = face.height;
   const float low = nose ? nose->y - 0.02f * H : 0.2f * H;
   /* In front of the mouth corner by no more than the nose: glasses are flat and stand further. */
   const float front_most = nose ? nose->x : 0.1f * H;
+  /* Half the width of the skin at height `h`, 0 when there is no skin there. */
+  auto half_width = [&](const float h) {
+    float wide = 0.0f;
+    for (const float3 &p : skin_points) {
+      const float3 q = face.local(p);
+      if (std::abs(q.z - h) <= EYE_BAND * H) {
+        wide = std::max(wide, std::abs(q.x));
+      }
+    }
+    return wide;
+  };
   auto is_eye = [&](const Shell &shell) {
     const float size = shell.size();
     const float3 c = shell.centre();
@@ -251,7 +268,8 @@ std::optional<Eye> find_eyeballs(const Face &face,
     return size >= EYE_SIZE_MIN * H && size <= EYE_SIZE_MAX * H && d.y >= EYE_ROUND * size &&
            d.x >= EYE_DEEP * size && c.z >= low && c.z <= EYE_HIGH * H &&
            std::abs(c.x) >= EYE_SIDE_MIN * H && std::abs(c.x) <= EYE_SIDE_MAX * H &&
-           c.y >= -0.45f * H && c.y <= front_most && shell.lo.x * shell.hi.x > 0.0f;
+           c.y >= -0.45f * H && c.y <= front_most && shell.lo.x * shell.hi.x > 0.0f &&
+           std::abs(c.x) <= EYE_EDGE_MAX * half_width(c.z);
   };
   std::optional<Eye> best;
   const Shell *largest = nullptr;
@@ -509,7 +527,11 @@ void add_face_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opt
     Vector<Shell> shells;
     add_shells(face, in.mesh, shells);
     add_shells(face, in.others, shells);
-    std::optional<Eye> eye = find_eyeballs(face, shells, nose);
+    Vector<float3> skin_points;
+    for (const int v : skin_verts) {
+      skin_points.append(in.mesh.positions[v]);
+    }
+    std::optional<Eye> eye = find_eyeballs(face, shells, skin_points, nose);
     if (!eye && nose) {
       eye = find_sockets(face, *nose);
     }
