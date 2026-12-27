@@ -165,7 +165,8 @@ void warn_rest(Lines &lines);
 bool is_flat(const float4x4 &matrix);
 /** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
 const char *parent_is_needed(const Object &ob);
-/** World space surface of an evaluated object: its mesh, else the box of its data, else nothing. */
+/** World space surface of an evaluated object: its mesh, else the box of its data, else nothing.
+ */
 void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<int3> &r_tris);
 
 /** \} */

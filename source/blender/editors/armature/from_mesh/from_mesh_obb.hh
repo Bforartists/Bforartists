@@ -35,6 +35,9 @@ struct OrientedBox {
    * side is its own axis, so the box axes turn with float noise.
    */
   bool ball = false;
+  /** BFA - diagonal bones (#7381): the principal axes of the surface, filled by #fit_oriented_box.
+   * The normal of a mirror plane is always one of them, whichever way the shape was turned. */
+  float3 principal[3] = {float3(0.0f), float3(0.0f), float3(0.0f)};
 
   float volume() const
   {

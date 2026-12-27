@@ -415,6 +415,9 @@ OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids)
     }
   }
   best.centre += shift;
+  for (int i = 0; i < 3; i++) {
+    best.principal[i] = spins[i];
+  }
   sort_by_extent(best);
   /* BFA - review 14: a short cylinder (a lamp shade) is a disc too; without it its bone lay on a
    * diameter, which turned with the object. */

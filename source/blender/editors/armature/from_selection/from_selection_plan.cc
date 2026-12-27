@@ -16,6 +16,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 
@@ -81,12 +82,17 @@ constexpr float SAME_PLANE = 0.998f;
 /** The fitted box is much smaller than the bounding box at this share of its volume. In brackets
  * what decided it: bodies in T and A pose 0.86 to 0.96, a leaning plank 0.1 to 0.4. */
 constexpr float MUCH_TIGHTER = 0.6f, TIGHTER = 0.7f, NOT_TIGHTER = 0.8f;
+/** The upright box of a body in a T or A pose against the smallest one, that lies askew. */
+constexpr float ABOUT_AS_SMALL = 1.2f;
 /** Cosines of the angle to the nearest side of the bounding box: 15 and 30 degrees. */
 constexpr float SMALL_TILT = 0.966f, LARGE_TILT = 0.866f;
 /** A part this many times longer than wide keeps its own direction from the small tilt on. */
 constexpr float VERY_LONG = 3.0f;
 /** Sides of the bounding box this close to the longest are alike, for a part on its own. */
 constexpr float ALONE_LONG_SIDE = 0.95f;
+/** A child of the trunk with less than this share of its volume is an accessory (the eyes of a
+ * head): the trunk has its own direction then, however stocky it is. */
+constexpr float ACCESSORY_VOLUME = 0.1f;
 constexpr int BONE_NAME_BYTES = 63;
 /** Sampled points per part for distances, and edges tested for crossing surfaces. */
 constexpr int DISTANCE_SAMPLES = 1500;
@@ -741,7 +747,10 @@ static Set<int> find_bad_origins(const Tree &tree,
 }
 
 /** Head of a bone that lies on the center line of its part. */
-static float3 center_head(const Part &part, const Part *parent, const Span<float3> child_centers)
+static float3 center_head(const Part &part,
+                          const Part *parent,
+                          const Span<float3> child_centers,
+                          const Joints joints)
 {
   const OrientedBox &box = part.box;
   if (box.disc) {
@@ -754,8 +763,8 @@ static float3 center_head(const Part &part, const Part *parent, const Span<float
   /* BFA - diagonal bones (#7381): a part on its own (one mesh selected) lies along its longest
    * side, a horse along its back; there is no parent that would make another long side the better
    * one. Not when its two longest sides are alike (a square table): then it stands up as before.
-   */
-  const bool alone = parent == nullptr && child_centers.is_empty() &&
+   * Only with Joints at Part Centers, see #plan_rig. */
+  const bool alone = joints == Joints::Centers && parent == nullptr && child_centers.is_empty() &&
                      box.extent.y < ALONE_LONG_SIDE * box.extent.x;
   const float3 axis = own_axis(box,
                                away,
@@ -813,6 +822,7 @@ static float3 place_tail(const Tree &tree,
                          const Span<Part> parts,
                          const Span<Vector<int>> children,
                          const Span<float3> heads,
+                         const Joints joints,
                          const int i)
 {
   const Part &part = parts[tree.nodes[i].part];
@@ -869,21 +879,39 @@ static float3 place_tail(const Tree &tree,
        * through its parts, from the origin of one part to the joint of the next. When that leaves
        * the long side of a long part clearly, the bone runs along the long side; the joint (the
        * head) stays where Joints At puts it. Not the trunk (no end near a parent) and not a
-       * stocky part (a pelvis, a lamp base: their long side lies across the body). */
-      if (parent < 0 || !part.has_shape() || part.box.disc || part.box.ball ||
-          part.box.extent.x < LONG_PART * part.box.extent.y)
+       * stocky part (a pelvis, a lamp base: their long side lies across the body).
+       *
+       * BFA - diagonal bones (#7381): with Joints at Part Centers the trunk keeps to its own
+       * middle line as well, it pointed from the body of a horse at its mane, or from a head at
+       * one eye. A stocky trunk only when the child is an accessory: a pelvis still points at the
+       * chest it carries. */
+      const bool stocky = part.box.extent.x < LONG_PART * part.box.extent.y;
+      const bool straight_trunk = parent < 0 && joints == Joints::Centers &&
+                                  (!stocky || volume < ACCESSORY_VOLUME * part.volume);
+      if (!part.has_shape() || part.box.disc || part.box.ball ||
+          (!straight_trunk && (parent < 0 || stocky)))
       {
         return heads[largest];
       }
       const float3 way = math::normalize(heads[largest] - head);
       float3 direction = part.box.axis[0];
+      if (straight_trunk) {
+        /* The side #center_head has put the joint on. */
+        const float3 up(0.0f, 0.0f, 1.0f);
+        const float3 offset = part.box.centre - head;
+        direction = own_axis(part.box,
+                             math::length(offset) > MIN_LENGTH ? math::normalize(offset) : up,
+                             false,
+                             true);
+      }
       if (std::abs(math::dot(way, direction)) >= CROOKED) {
         return heads[largest];
       }
       /* Into the part from a joint at one of its ends, else (a joint in the middle) to the side
        * of the child. */
       float sign = math::dot(part.box.centre - head, direction);
-      if (std::abs(sign) <= half(part.box, 0) * 0.2f) {
+      const float length = straight_trunk ? half_along(part.box, direction) : half(part.box, 0);
+      if (std::abs(sign) <= length * 0.2f) {
         sign = math::dot(way, direction);
       }
       direction = sign < 0.0f ? -direction : direction;
@@ -1012,11 +1040,10 @@ static std::string unique_bone_name(const std::string &name, Set<std::string> &u
 /** \name Straight boxes
  * \{ */
 
-/** The box around the points along the object's own axes (the bounding box the user sees). A
- * sheared object has no such axes, it gets the box along the world axes. */
-static OrientedBox bounding_box(const Part &part)
+/** The box around the points along `axes`: with the object's own ones that is the bounding box the
+ * user sees. A sheared object has no such axes, it gets the box along the world axes. */
+static OrientedBox bounding_box(const Part &part, std::array<float3, 3> axes)
 {
-  float3 axes[3] = {part.axes.x_axis(), part.axes.y_axis(), part.axes.z_axis()};
   bool square = true;
   for (float3 &axis : axes) {
     const float length = math::length(axis);
@@ -1094,7 +1121,8 @@ static OrientedBox straight_box(const Part &part)
   if (fitted.disc || fitted.ball || part.tris.is_empty()) {
     return fitted;
   }
-  OrientedBox box = bounding_box(part);
+  OrientedBox box = bounding_box(part,
+                                 {part.axes.x_axis(), part.axes.y_axis(), part.axes.z_axis()});
   /* How close the longest side is to a side of the bounding box, and the worst one of the three.
    */
   float nearest = 0.0f, worst = 1.0f;
@@ -1119,6 +1147,14 @@ static OrientedBox straight_box(const Part &part)
     }
     return mirrored[0] || mirrored[1] || mirrored[2];
   };
+  /* The box is replaced by a turned one, and so is the angle between it and the fitted one. */
+  auto use_box = [&](const OrientedBox &turned) {
+    box = turned;
+    nearest = 0.0f;
+    for (const float3 &axis : box.axis) {
+      nearest = std::max(nearest, std::abs(math::dot(fitted.axis[0], axis)));
+    }
+  };
   if (!find_planes(box)) {
     /* A body that was turned about one axis in its mesh (Apply Rotation) still stands upright on
      * that axis: the box around it that is turned with the body shows its mirror plane. */
@@ -1129,22 +1165,50 @@ static OrientedBox straight_box(const Part &part)
       from_mesh::sort_by_extent(turned);
       found = find_planes(turned);
       if (found) {
-        box = turned;
+        use_box(turned);
         if (int(mirrored[0]) + int(mirrored[1]) + int(mirrored[2]) == 1) {
           /* It can lean in that plane as well: the box around it that leans with it. */
           const int side = mirrored[0] ? 0 : (mirrored[1] ? 1 : 2);
           OrientedBox leaning = from_mesh::box_around_points(part.points, box.axis[side]);
           if (leaning.volume() < TIGHTER * box.volume()) {
             from_mesh::sort_by_extent(leaning);
-            box = leaning;
+            use_box(leaning);
             find_planes(box);
           }
         }
-        nearest = 0.0f;
-        for (const float3 &axis : box.axis) {
-          nearest = std::max(nearest, std::abs(math::dot(fitted.axis[0], axis)));
-        }
       }
+    }
+    /* Turned about two axes: none of its sides is left, but a mirror plane is always square to a
+     * principal axis of the surface. Only when the box gets much smaller, that is what tells a
+     * turned mesh from an upright one in a pose. */
+    const float upright_volume = box.volume();
+    for (int i = 0; i < 3 && !found; i++) {
+      const float3 &normal = fitted.principal[i];
+      if (math::length_squared(normal) < 0.5f) {
+        continue;
+      }
+      OrientedBox turned = from_mesh::box_around_points(part.points, normal);
+      if (turned.volume() > TIGHTER * upright_volume) {
+        continue;
+      }
+      /* In the mirror plane the smallest box may lie along an outline from foot to hand again: the
+       * one along the other two principal axes when it is about as small. */
+      const OrientedBox straight = bounding_box(
+          part, {fitted.principal[0], fitted.principal[1], fitted.principal[2]});
+      if (straight.volume() <= ABOUT_AS_SMALL * turned.volume()) {
+        turned = straight;
+      }
+      from_mesh::sort_by_extent(turned);
+      find_planes(turned);
+      for (int k = 0; k < 3; k++) {
+        found |= mirrored[k] && std::abs(math::dot(turned.axis[k], normal)) > SAME_PLANE;
+      }
+      if (found) {
+        use_box(turned);
+      }
+    }
+    if (!found) {
+      std::fill_n(mirrored, 3, false);
     }
   }
   for (int i = 0; i < 3; i++) {
@@ -1276,8 +1340,13 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
   plan.merged_empties += merge_empties(tree, parts);
 
   /* BFA - diagonal bones (#7381): the tree above asks what the parts fill and touch, that is the
-   * fitted box. From here on the bones are placed, in the straight one. */
+   * fitted box. From here on the bones are placed, with Joints at Part Centers in the straight
+   * one. With Joints at Object Origins the bone runs from the origin through the part, which may
+   * lie beside it: nothing is changed there. */
   auto swap_boxes = [&]() {
+    if (joints != Joints::Centers) {
+      return;
+    }
     for (Part &part : parts) {
       std::swap(part.box, part.bone_box);
     }
@@ -1317,7 +1386,7 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
       child_centers.append(center_of(parts[tree.nodes[c].part]));
     }
     heads[i] = center_head(
-        part, parent >= 0 ? &parts[tree.nodes[parent].part] : nullptr, child_centers);
+        part, parent >= 0 ? &parts[tree.nodes[parent].part] : nullptr, child_centers, joints);
   }
 
   /* Bone names follow the order by name, not the tree order, so that a clash is numbered the same
@@ -1336,7 +1405,7 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
     PlanBone bone;
     bone.name = names[i];
     bone.head = heads[i];
-    bone.tail = place_tail(tree, parts, children, heads, i);
+    bone.tail = place_tail(tree, parts, children, heads, joints, i);
     if (math::distance(bone.head, bone.tail) < MIN_LENGTH) {
       bone.tail = bone.head + float3(0.0f, 0.0f, MIN_LENGTH);
     }
