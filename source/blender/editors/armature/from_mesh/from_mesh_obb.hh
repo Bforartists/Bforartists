@@ -56,6 +56,9 @@ OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids);
  */
 OrientedBox box_around_points(Span<float3> points, const float3 &spin);
 
+/** Longest side first (a stable sort: equal sides keep their order). */
+void sort_by_extent(OrientedBox &box);
+
 /* BFA - shared with Armature from Selection (#7381). */
 
 struct BoneFit {

@@ -80,6 +80,8 @@ struct Part {
 
   /* Filled by #prepare_parts. */
   from_mesh::OrientedBox box;
+  /** BFA - diagonal bones (#7381): the box the bone lies in: `box`, or the bounding box. */
+  from_mesh::OrientedBox bone_box;
   float3 lo = float3(0.0f), hi = float3(0.0f);
   float volume = 0.0f;
   std::unique_ptr<from_mesh::SurfaceBVH> bvh;

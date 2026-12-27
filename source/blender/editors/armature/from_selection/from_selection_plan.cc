@@ -69,6 +69,24 @@ constexpr float LONG_TORSO = 1.2f;
 constexpr float TOWARD_END = 0.3f;
 /** Steeper than this a child is below the trunk (30 degrees under the horizon). */
 constexpr float BELOW = -0.5f;
+/** BFA - diagonal bones (#7381), see #straight_box. A shape is symmetric about a plane when this
+ * share of its points has the surface at the mirrored place, within this share of its size. */
+constexpr float MIRROR_SHARE = 0.9f, MIRROR_OFF = 0.02f;
+/** Points tested per plane. */
+constexpr int MIRROR_SAMPLES = 500;
+/** The fitted box lies along the bounding box already (cosine, about 1 degree). */
+constexpr float SAME_AXIS = 0.99985f;
+/** Two mirror planes are one (cosine, about 4 degrees). */
+constexpr float SAME_PLANE = 0.998f;
+/** The fitted box is much smaller than the bounding box at this share of its volume. In brackets
+ * what decided it: bodies in T and A pose 0.86 to 0.96, a leaning plank 0.1 to 0.4. */
+constexpr float MUCH_TIGHTER = 0.6f, TIGHTER = 0.7f, NOT_TIGHTER = 0.8f;
+/** Cosines of the angle to the nearest side of the bounding box: 15 and 30 degrees. */
+constexpr float SMALL_TILT = 0.966f, LARGE_TILT = 0.866f;
+/** A part this many times longer than wide keeps its own direction from the small tilt on. */
+constexpr float VERY_LONG = 3.0f;
+/** Sides of the bounding box this close to the longest are alike, for a part on its own. */
+constexpr float ALONE_LONG_SIDE = 0.95f;
 constexpr int BONE_NAME_BYTES = 63;
 /** Sampled points per part for distances, and edges tested for crossing surfaces. */
 constexpr int DISTANCE_SAMPLES = 1500;
@@ -144,11 +162,13 @@ static float3 toward_sign(const float3 &axis, const float3 &want)
  * - A part with children: the rule of Armature from Mesh (Separate Pieces), where a stocky part
  *   that hangs on another one (a pelvis under a chest) takes the side that points away instead of
  *   lying across.
+ * `long_side`: how long a side is, against the longest one, to be a candidate.
  */
 static float3 own_axis(const OrientedBox &box,
                        const float3 &want,
                        const bool has_parent,
-                       const bool branching)
+                       const bool branching,
+                       const float long_side = LONG_SIDE)
 {
   if (branching) {
     const BoneFit fit = from_mesh::fit_piece_bone(box, want, has_parent);
@@ -159,7 +179,7 @@ static float3 own_axis(const OrientedBox &box,
   int pick = 0;
   float best = -1.0f;
   for (int i = 0; i < 3; i++) {
-    if (half(box, i) >= longest * LONG_SIDE) {
+    if (half(box, i) >= longest * long_side) {
       const float score = std::abs(math::dot(box.axis[i], want));
       if (score > best + 1e-4f) {
         best = score;
@@ -731,7 +751,17 @@ static float3 center_head(const Part &part, const Part *parent, const Span<float
                       (parent ? center_of(*parent) : box.centre - float3(0.0f, 0.0f, 1.0f));
   /* #own_axis gives the direction of the line, the end that is the joint is picked here: two parts
    * side by side (an arm beside a chest) have no single contact that tells it. */
-  const float3 axis = own_axis(box, away, parent != nullptr, !child_centers.is_empty());
+  /* BFA - diagonal bones (#7381): a part on its own (one mesh selected) lies along its longest
+   * side, a horse along its back; there is no parent that would make another long side the better
+   * one. Not when its two longest sides are alike (a square table): then it stands up as before.
+   */
+  const bool alone = parent == nullptr && child_centers.is_empty() &&
+                     box.extent.y < ALONE_LONG_SIDE * box.extent.x;
+  const float3 axis = own_axis(box,
+                               away,
+                               parent != nullptr,
+                               !child_centers.is_empty(),
+                               alone ? ALONE_LONG_SIDE : LONG_SIDE);
   const float length = half_along(box, axis);
   const float3 ends[2] = {box.centre - axis * length, box.centre + axis * length};
   if (parent) {
@@ -978,6 +1008,183 @@ static std::string unique_bone_name(const std::string &name, Set<std::string> &u
 
 /** \} */
 
+/* -------------------------------------------------------------------- */
+/** \name Straight boxes
+ * \{ */
+
+/** The box around the points along the object's own axes (the bounding box the user sees). A
+ * sheared object has no such axes, it gets the box along the world axes. */
+static OrientedBox bounding_box(const Part &part)
+{
+  float3 axes[3] = {part.axes.x_axis(), part.axes.y_axis(), part.axes.z_axis()};
+  bool square = true;
+  for (float3 &axis : axes) {
+    const float length = math::length(axis);
+    square &= length > 1e-9f;
+    axis = length > 1e-9f ? axis / length : axis;
+  }
+  for (int i = 0; i < 3; i++) {
+    square &= std::abs(math::dot(axes[i], axes[(i + 1) % 3])) < 0.01f;
+  }
+  if (!square) {
+    axes[0] = float3(1, 0, 0);
+    axes[1] = float3(0, 1, 0);
+    axes[2] = float3(0, 0, 1);
+  }
+  float3 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+  for (const float3 &p : part.points) {
+    const float3 q(math::dot(p, axes[0]), math::dot(p, axes[1]), math::dot(p, axes[2]));
+    lo = math::min(lo, q);
+    hi = math::max(hi, q);
+  }
+  const float3 size = hi - lo, middle = 0.5f * (lo + hi);
+  int order[3] = {0, 1, 2};
+  std::stable_sort(order, order + 3, [&](const int a, const int b) { return size[a] > size[b]; });
+  OrientedBox box;
+  for (int i = 0; i < 3; i++) {
+    box.axis[i] = axes[order[i]];
+    box.extent[i] = size[order[i]];
+    box.centre += axes[i] * middle[i];
+  }
+  return box;
+}
+
+/** Is the part its own mirror image about the plane through the middle of the box, across its side
+ * \a side? */
+static bool is_mirrored(const Part &part,
+                        const SurfaceBVH &bvh,
+                        const OrientedBox &box,
+                        const int side)
+{
+  const float3 &normal = box.axis[side];
+  const float reach = MIRROR_OFF * math::length(box.extent);
+  const int64_t step = std::max<int64_t>(1, part.points.size() / MIRROR_SAMPLES);
+  int count = 0, hits = 0;
+  for (int64_t i = 0; i < part.points.size(); i += step) {
+    const float3 &p = part.points[i];
+    const float3 mirrored = p - normal * (2.0f * math::dot(p - box.centre, normal));
+    count++;
+    hits += bvh.nearest(mirrored, reach).tri >= 0;
+  }
+  return float(hits) >= MIRROR_SHARE * float(count);
+}
+
+/**
+ * The box the bone of the part is placed in.
+ *
+ * BFA - diagonal bones (#7381): hands-on test, one human body got a bone from beside a foot to
+ * above the other shoulder. The fitted box is the smallest one, and one of its sides always lies
+ * on the outline of the shape. The outline of a body with its arms out is a kite, so that side
+ * runs from a foot to a hand, and the box is a few percent smaller than the upright one for it.
+ * The same happens to animals (from a hoof to the nose).
+ *
+ * So the box the user sees, along the object's own axes, is used instead, unless the fitted one
+ * tells more about the shape:
+ * - The fitted box has more mirror planes than the bounding box: a sword, a barrel or a table that
+ *   leans in its mesh. Or as many, and it is much smaller (a square table turned by 45 degrees).
+ * - It is much smaller, or clearly smaller on a long part that lies clearly tilted.
+ * It never runs at an angle through a plane the shape is symmetric about: a bone does not go from
+ * the left side of a body to its right one.
+ *
+ * Wheels and balls keep the fitted box, their bone does not follow the longest side.
+ */
+static OrientedBox straight_box(const Part &part)
+{
+  const OrientedBox &fitted = part.box;
+  if (fitted.disc || fitted.ball || part.tris.is_empty()) {
+    return fitted;
+  }
+  OrientedBox box = bounding_box(part);
+  /* How close the longest side is to a side of the bounding box, and the worst one of the three.
+   */
+  float nearest = 0.0f, worst = 1.0f;
+  for (int i = 0; i < 3; i++) {
+    float best = 0.0f;
+    for (const float3 &axis : box.axis) {
+      best = std::max(best, std::abs(math::dot(fitted.axis[i], axis)));
+    }
+    nearest = i == 0 ? best : nearest;
+    worst = std::min(worst, best);
+  }
+  if (worst >= SAME_AXIS) {
+    return fitted;
+  }
+  const SurfaceBVH bvh(part.points, part.tris);
+  int planes = 0, planes_fitted = 0;
+  bool crosses_plane = false;
+  bool mirrored[3];
+  auto find_planes = [&](const OrientedBox &of) {
+    for (int i = 0; i < 3; i++) {
+      mirrored[i] = is_mirrored(part, bvh, of, i);
+    }
+    return mirrored[0] || mirrored[1] || mirrored[2];
+  };
+  if (!find_planes(box)) {
+    /* A body that was turned about one axis in its mesh (Apply Rotation) still stands upright on
+     * that axis: the box around it that is turned with the body shows its mirror plane. */
+    const float3 spins[3] = {box.axis[0], box.axis[1], box.axis[2]};
+    bool found = false;
+    for (int i = 0; i < 3 && !found; i++) {
+      OrientedBox turned = from_mesh::box_around_points(part.points, spins[i]);
+      from_mesh::sort_by_extent(turned);
+      found = find_planes(turned);
+      if (found) {
+        box = turned;
+        if (int(mirrored[0]) + int(mirrored[1]) + int(mirrored[2]) == 1) {
+          /* It can lean in that plane as well: the box around it that leans with it. */
+          const int side = mirrored[0] ? 0 : (mirrored[1] ? 1 : 2);
+          OrientedBox leaning = from_mesh::box_around_points(part.points, box.axis[side]);
+          if (leaning.volume() < TIGHTER * box.volume()) {
+            from_mesh::sort_by_extent(leaning);
+            box = leaning;
+            find_planes(box);
+          }
+        }
+        nearest = 0.0f;
+        for (const float3 &axis : box.axis) {
+          nearest = std::max(nearest, std::abs(math::dot(fitted.axis[0], axis)));
+        }
+      }
+    }
+  }
+  for (int i = 0; i < 3; i++) {
+    if (is_mirrored(part, bvh, fitted, i)) {
+      planes_fitted++;
+      /* The same plane in both boxes, only their middles differ (an antler that sticks out). */
+      for (int k = 0; k < 3; k++) {
+        mirrored[k] |= std::abs(math::dot(fitted.axis[i], box.axis[k])) > SAME_PLANE;
+      }
+    }
+  }
+  for (int i = 0; i < 3; i++) {
+    if (mirrored[i]) {
+      planes++;
+      const float across = std::abs(math::dot(fitted.axis[0], box.axis[i]));
+      /* 5 degrees away from lying in the plane and from standing on it. */
+      crosses_plane |= across > 0.087f && across < 0.996f;
+    }
+  }
+  const float share = fitted.volume() / std::max(box.volume(), 1e-20f);
+  const float slender = fitted.extent.x / std::max(fitted.extent.y, 1e-9f);
+  if (planes_fitted > planes || (planes_fitted == planes && share < MUCH_TIGHTER)) {
+    return fitted;
+  }
+  if (crosses_plane) {
+    return box;
+  }
+  if ((slender >= VERY_LONG && nearest < SMALL_TILT) ||
+      (slender >= LONG_PART && share < MUCH_TIGHTER))
+  {
+    return fitted;
+  }
+  if (planes > 0) {
+    return slender >= STICK && share < TIGHTER && nearest < LARGE_TILT ? fitted : box;
+  }
+  return share >= NOT_TIGHTER || nearest >= SMALL_TILT || slender < LONG_PART ? box : fitted;
+}
+
+/** \} */
+
 }  // namespace
 
 void prepare_parts(MutableSpan<Part> parts)
@@ -987,6 +1194,7 @@ void prepare_parts(MutableSpan<Part> parts)
       part.lo = part.hi = part.pivot;
       part.box = OrientedBox();
       part.box.centre = part.pivot;
+      part.bone_box = part.box;
       part.volume = 0.0f;
       continue;
     }
@@ -1017,6 +1225,7 @@ void prepare_parts(MutableSpan<Part> parts)
     }
     const float3 sides = math::max(part.box.extent, float3(0.001f));
     part.volume = sides.x * sides.y * sides.z;
+    part.bone_box = straight_box(part);
   }
 }
 
@@ -1065,6 +1274,15 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
     attach_nearest(tree, parts, distance, in_tree, loose);
   }
   plan.merged_empties += merge_empties(tree, parts);
+
+  /* BFA - diagonal bones (#7381): the tree above asks what the parts fill and touch, that is the
+   * fitted box. From here on the bones are placed, in the straight one. */
+  auto swap_boxes = [&]() {
+    for (Part &part : parts) {
+      std::swap(part.box, part.bone_box);
+    }
+  };
+  swap_boxes();
 
   /* Parents first, siblings by name. */
   const Vector<Vector<int>> children = tree.children();
@@ -1142,6 +1360,7 @@ Plan plan_rig(Span<Part> parts_in, const Hierarchy hierarchy, const Joints joint
   for (const int node : tree.node_of) {
     plan.bone_of_part.append(bone_of_node[node]);
   }
+  swap_boxes();
   return plan;
 }
 

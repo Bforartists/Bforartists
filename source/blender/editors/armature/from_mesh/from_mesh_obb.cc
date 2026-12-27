@@ -226,20 +226,6 @@ static OrientedBox box_around(Span<float3> points, const float3 &spin)
   return box;
 }
 
-/** Longest side first (a stable sort: equal sides keep their order). */
-static void sort_by_extent(OrientedBox &box)
-{
-  int order[3] = {0, 1, 2};
-  std::stable_sort(
-      order, order + 3, [&](const int a, const int b) { return box.extent[a] > box.extent[b]; });
-  float3 axes[3] = {box.axis[order[0]], box.axis[order[1]], box.axis[order[2]]};
-  const float3 extents(box.extent[order[0]], box.extent[order[1]], box.extent[order[2]]);
-  for (int i = 0; i < 3; i++) {
-    box.axis[i] = axes[i];
-  }
-  box.extent = extents;
-}
-
 /** The face direction that covers the most area (a cluster of about 8 degrees). */
 static float3 main_face_direction(const TriMeshRef &mesh, Span<int> tri_ids)
 {
@@ -332,6 +318,19 @@ static bool round_around_axle(const TriMeshRef &mesh, Span<int> tri_ids, const O
 }
 
 }  // namespace
+
+void sort_by_extent(OrientedBox &box)
+{
+  int order[3] = {0, 1, 2};
+  std::stable_sort(
+      order, order + 3, [&](const int a, const int b) { return box.extent[a] > box.extent[b]; });
+  float3 axes[3] = {box.axis[order[0]], box.axis[order[1]], box.axis[order[2]]};
+  const float3 extents(box.extent[order[0]], box.extent[order[1]], box.extent[order[2]]);
+  for (int i = 0; i < 3; i++) {
+    box.axis[i] = axes[i];
+  }
+  box.extent = extents;
+}
 
 OrientedBox box_around_points(Span<float3> points, const float3 &spin)
 {
