@@ -119,6 +119,9 @@ class MotionView : Overlay {
   /** Four samples a pixel: the ghost layer and its depth take four times the memory of a viewport
    * sized one while they are drawn. */
   static constexpr int SUPERSAMPLE = 2;
+  /** Larger regions are drawn with one sample: at 4K the two supersampled textures would take
+   * about 400 MB of GPU memory, and their pixels are small enough to need it less. */
+  static constexpr int64_t SUPERSAMPLE_MAX_PIXELS = 4 * 1024 * 1024;
   TextureFromPool ghost_depth_tx_ = {"motion_view_ghost_depth_tx"};
   TextureFromPool mask_tx_ = {"motion_view_mask_depth_tx"};
   Framebuffer ghost_fb_ = {"motion_view.ghost_fb"};
@@ -273,7 +276,8 @@ class MotionView : Overlay {
     }
     GPU_debug_group_begin("MotionViewGhosts");
     const int2 size = int2(res.depth_tx.size());
-    const bool fits = math::reduce_max(size) * SUPERSAMPLE <= GPU_max_texture_size();
+    const bool fits = math::reduce_max(size) * SUPERSAMPLE <= GPU_max_texture_size() &&
+                      int64_t(size.x) * size.y <= SUPERSAMPLE_MAX_PIXELS;
     supersample_ = (U.viewport_aa != SCE_DISPLAY_AA_OFF && fits) ? SUPERSAMPLE : 1;
     ghost_sync(res, state, view);
 

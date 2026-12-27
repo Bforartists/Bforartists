@@ -769,7 +769,10 @@ void build_rotation(const Subject &subject,
       path.axes[i][axis] = math::normalize(float3(matrix[axis]));
     }
   }
-  if (settings.axis_tracers && settings.tracer_color == TRACER_COLOR_PATH) {
+  /* A plain path has one colour, the tracers would look alike: they keep the axis colours. */
+  if (settings.axis_tracers && settings.tracer_color == TRACER_COLOR_PATH &&
+      settings.path_color != PATH_COLOR_PLAIN)
+  {
     /* The tracers' own motion, not the path's: a turn on the spot has a speed only out there. */
     Vector<Motion> motions;
     Vector<MutableSpan<float3>> colors;
@@ -1064,7 +1067,6 @@ void fade_to(Ghost &ghost, const bool on, const float seconds)
   ghost.fade = {on, ghost.fade.alpha(now), now, duration_of(seconds)};
 }
 
-/** Let the current hover ghost fade out. None is cut short, a cut shows as a flash. */
 /** The mouse over a path shows something: the onion skin of the frame, or its rotation axes and
  * the axis tracers around it. */
 bool hover_wanted(const Settings &settings)
@@ -1072,6 +1074,7 @@ bool hover_wanted(const Settings &settings)
   return settings.paths && (settings.hover_ghost || settings.rotation_axes);
 }
 
+/** Let the current hover ghost fade out. None is cut short, a cut shows as a flash. */
 void hover_ghost_leave()
 {
   Runtime &r = runtime();
@@ -1885,7 +1888,9 @@ void pick_update(
   }
   const eV3DProjTest project_flag = eV3DProjTest(V3D_PROJ_TEST_CLIP_NEAR | V3D_PROJ_TEST_CLIP_BB);
   /* Preserve an existing point hover while crossing either adjacent visible segment.
-   * This is retention only: clicking or entering from off path still needs a point hit. */
+   * Only where the path gizmo has not decided (paths that can't be edited): it is retention only,
+   * entering from off path still needs a point hit there. On editable paths the gizmo takes the
+   * lines too (#pick_path_target). */
   if (best_path < 0 && h.picked && !decided) {
     const float retain_radius = settings.pick_radius * UI_SCALE_FAC;
     for (const int pi : plan->paths.index_range()) {
@@ -1981,9 +1986,7 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
   ARegion *region = area ? ED_area_find_region_xy_visual(area, RGN_TYPE_ANY, xy) : nullptr;
   if (region && region->regiontype == RGN_TYPE_WINDOW && region->regiondata) {
     const View3D *v3d = area->spacedata.first_as<View3D>();
-    /* The same switches that hide the paths. */
-    if (!(v3d->flag2 & V3D_HIDE_OVERLAYS) && !(v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS))
-    {
+    if (view_shows_motion(*v3d)) {
       const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
       pick_update(C, win, region, v3d, mval);
       return;
@@ -3083,8 +3086,17 @@ void refresh_now(bContext *C)
   }
 }
 
+bool view_shows_motion(const View3D &v3d)
+{
+  return !(v3d.flag2 & V3D_HIDE_OVERLAYS) && !(v3d.overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS);
+}
+
 bool path_edit_available(const bContext *C)
 {
+  const View3D *v3d = CTX_wm_view3d(C);
+  if (v3d && !view_shows_motion(*v3d)) {
+    return false;
+  }
   const Runtime &r = runtime();
   const Object *ob = CTX_data_active_object(C);
   const Scene *scene = CTX_data_scene(C);

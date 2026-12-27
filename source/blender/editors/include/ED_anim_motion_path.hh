@@ -217,7 +217,13 @@ void edit_hold_set(const KeyRef &ref, const std::string &label);
 void edit_hold_clear();
 /** One runtime step right away, so the path follows a drag without waiting for the timer. */
 void refresh_now(bContext *C);
-/** Path editing is on and the current snapshot has a path for the mode of the context. */
+/**
+ * Motion View is an overlay: without Show Overlays, or without the Motion Paths checkbox, a view
+ * shows nothing of it, so nothing is picked, lit or edited there. Show Gizmos does not matter.
+ */
+bool view_shows_motion(const View3D &v3d);
+/** Path editing is on, the view of the context (if it is a 3D view) shows the paths, and the
+ * current snapshot has one for the mode of the context. */
 bool path_edit_available(const bContext *C);
 
 /* Registration. */

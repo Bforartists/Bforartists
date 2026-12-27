@@ -14,9 +14,14 @@
  *
  * The rule for what a press does, "what lights up is what drags": a highlighted path point or line
  * edits the path. Only a handle of the transform gizmo that is really under the pointer (an arrow,
- * a plane, a ring) comes first; its centre disc comes first too, except over a key point, which
- * lies exactly there on a keyed frame. Anywhere else the active tool works as always. The hover
- * highlight of the runtime follows the same decision (#edit_pick_report).
+ * a plane, a ring) comes first, except right on a key point: a drag there always edits the path.
+ * The centre disc comes first too, except over a key point, which lies exactly there on a keyed
+ * frame. Anywhere else the active tool works as always. The hover highlight of the runtime follows
+ * the same decision (#edit_pick_report).
+ *
+ * Motion View is an overlay: it follows Show Overlays, not Show Gizmos. The window manager picks
+ * the gizmo also in a view with gizmos hidden but does not draw it there, a region draw callback
+ * does that (#view3d_motion_path_draw_cb).
  *
  * The group is linked before the transform gizmo groups (`space_view3d.cc`): the window manager
  * stops at the first gizmo that answers, so this one looks for their handles itself
@@ -44,6 +49,7 @@
 #include "DNA_userdef_types.h"
 #include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
+#include "DNA_workspace_types.h"
 
 #include "BKE_context.hh"
 #include "BKE_screen.hh"
@@ -61,6 +67,7 @@
 #include "UI_resources.hh"
 
 #include "WM_api.hh"
+#include "WM_toolsystem.hh"
 #include "WM_types.hh"
 
 #include "ED_anim_motion_path.hh"
@@ -86,6 +93,10 @@ enum class TransformHandle : int8_t {
   /** An arrow, plane square, ring or cage handle. */
   Handle = 2,
 };
+
+/* At UI scale 1, in pixels: this close the pointer is right on a key point or on the pivot of the
+ * transform gizmo, not just within their reach. */
+constexpr float ON_POINT = 8.0f;
 
 /**
  * What of the transform gizmos is under the mouse, found the way the window manager finds it: by
@@ -154,6 +165,18 @@ TransformHandle transform_handle_under(bContext *C, ARegion *region, const float
   GPU_framebuffer_restore();
   GPU_framebuffer_free(depth_fb);
 
+  /* At the pivot the centre comes first, as for the window manager (its disc has a select bias).
+   * Without this no key there can be dragged with the Transform and Rotate tools in an axis
+   * aligned view: their rings are seen edge-on, as lines through the pivot. On the frames after
+   * the last key the object stands exactly on that key. */
+  float pivot[2];
+  const bool at_pivot = ED_view3d_project_float_global(region,
+                                                       gizmos.first()->matrix_basis[3],
+                                                       pivot,
+                                                       V3D_PROJ_TEST_CLIP_NEAR) ==
+                            V3D_PROJ_RET_OK &&
+                        math::distance(float2(pivot), mval) < ON_POINT * UI_SCALE_FAC;
+
   TransformHandle result = TransformHandle::None;
   for (const GPUSelectResult &hit : buffer.storage.as_span().take_front(std::max(hits, 0))) {
     const int i = int(hit.id >> 8);
@@ -161,12 +184,23 @@ TransformHandle transform_handle_under(bContext *C, ARegion *region, const float
       continue;
     }
     /* Only the centre discs are primitive gizmos. */
-    if (!STREQ(gizmos[i]->type->idname, "GIZMO_GT_primitive_3d")) {
+    if (!at_pivot && !STREQ(gizmos[i]->type->idname, "GIZMO_GT_primitive_3d")) {
       return TransformHandle::Handle;
     }
     result = TransformHandle::Center;
   }
   return result;
+}
+
+/** A tool that places or draws wherever the pointer is. */
+bool tool_uses_any_point(const bContext *C)
+{
+  const bToolRef *tref = WM_toolsystem_ref_from_context(C);
+  if (!tref) {
+    return false;
+  }
+  const StringRef idname = tref->idname;
+  return idname == "builtin.cursor" || idname.startswith("builtin.annotate");
 }
 
 int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
@@ -181,9 +215,19 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   const float2 co{float(mval[0]), float(mval[1])};
   PickHit hit = pick_path_target(C, region, *snapshot, co);
   bool blocked = false;
+  /* With the 3D Cursor or an Annotate tool a path line (dots are part of it) is left to the tool,
+   * only what is clearly grabbed stays the path's: key points and handles. */
+  const bool on_line = hit.kind == PickKind::Dot || (hit.kind == PickKind::Key && hit.on_line);
+  if (on_line && tool_uses_any_point(C)) {
+    hit = {};
+    blocked = true;
+  }
   if (hit.kind != PickKind::None) {
     const TransformHandle handle = transform_handle_under(C, region, co);
-    if (handle == TransformHandle::Handle ||
+    /* A key point is small and what was aimed at, a handle has room elsewhere. */
+    const bool on_key = hit.kind == PickKind::Key && !hit.on_line &&
+                        hit.distance < ON_POINT * UI_SCALE_FAC;
+    if ((handle == TransformHandle::Handle && !on_key) ||
         (handle == TransformHandle::Center && (hit.kind != PickKind::Key || hit.on_line)))
     {
       hit = {};
@@ -389,12 +433,11 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   GPU_blend(GPU_BLEND_NONE);
 }
 
+/* No look at #V3D_GIZMO_HIDE, unlike other gizmo groups: the path is an overlay, not a tool gizmo,
+ * and stays editable with viewport gizmos hidden (see #view3d_motion_path_draw_cb). */
 bool motion_path_group_poll(const bContext *C, wmGizmoGroupType * /*gzgt*/)
 {
-  const View3D *v3d = CTX_wm_view3d(C);
-  return v3d && !(v3d->flag2 & V3D_HIDE_OVERLAYS) &&
-         !(v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) &&
-         !(v3d->gizmo_flag & V3D_GIZMO_HIDE) && ed::motion_view::path_edit_available(C);
+  return CTX_wm_view3d(C) && ed::motion_view::path_edit_available(C);
 }
 
 void motion_path_group_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
@@ -409,6 +452,26 @@ wmKeyMap *motion_path_setup_keymap(const wmGizmoGroupType * /*gzgt*/, wmKeyConfi
 }
 
 }  // namespace
+
+void view3d_motion_path_draw_cb(const bContext *C, ARegion *region, void * /*arg*/)
+{
+  const View3D *v3d = CTX_wm_view3d(C);
+  wmGizmoMap *gzmap = region->runtime->gizmo_map;
+  /* With viewport gizmos shown the window manager draws the gizmo itself. */
+  if (!v3d || !(v3d->gizmo_flag & V3D_GIZMO_HIDE) || !gzmap || !motion_path_group_poll(C, nullptr))
+  {
+    return;
+  }
+  wmGizmoGroup *group = WM_gizmomap_group_find(gzmap, "VIEW3D_GGT_motion_path");
+  if (!group) {
+    return;
+  }
+  /* The window manager creates gizmos only when it draws them, and picks only created ones. */
+  WM_gizmogroup_ensure_init(C, group);
+  for (wmGizmo &gz : group->gizmos) {
+    motion_path_draw(C, &gz);
+  }
+}
 
 namespace ed::motion_view {
 

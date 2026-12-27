@@ -185814,3 +185814,7 @@ msgstr "Hiện trục Y và vệt của nó"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "Hiện trục Z và vệt của nó"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "Hiện các lớp phủ và đường chuyển động của khung nhìn này"

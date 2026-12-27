@@ -186730,3 +186730,7 @@ msgstr "Y軸とその軌跡を表示します"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "Z軸とその軌跡を表示します"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "このビューのオーバーレイとモーションパスを表示してください"

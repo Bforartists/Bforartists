@@ -31,6 +31,7 @@
 
 #include <fmt/format.h>
 
+#include "BLI_listbase.hh"
 #include "BLI_listbase_iterator.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
@@ -44,13 +45,17 @@
 #include "DNA_userdef_types.h"
 #include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
+#include "DNA_workspace_types.h"
 
 #include "BKE_action.hh"
 #include "BKE_context.hh"
+#include "BKE_global.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_main.hh"
 #include "BKE_report.hh"
 #include "BKE_wm_runtime.hh"
+#include "BKE_workspace.hh"
 
 #include "BLT_translation.hh"
 
@@ -98,6 +103,11 @@ bool path_poll(bContext *C)
   const Scene *scene = CTX_data_scene(C);
   if (!scene || !enabled_get(*scene)) {
     CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
+    return false;
+  }
+  /* Not in a view that hides Motion View, keys of paths nobody sees must not change. */
+  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_shows_motion(*v3d)) {
+    CTX_wm_operator_poll_msg_set(C, "Show the overlays and motion paths of this view");
     return false;
   }
   const Object *ob = CTX_data_active_object(C);
@@ -703,6 +713,10 @@ struct Stroke {
   int launch_event = LEFTMOUSE;
   /** Stays after a stroke for the next one. */
   bool wait = false;
+  /** Only of a waiting brush: looks for an autosave that is due (#autosave_if_due). */
+  wmTimer *autosave = nullptr;
+  /** The workspace that shows the status text, only compared until it is known to exist. */
+  WorkSpace *workspace = nullptr;
   /** The key nearest the brush: the onion skins follow it. */
   KeyRef held;
 };
@@ -711,7 +725,9 @@ struct Stroke {
 void brush_cursor_draw(bContext *C, const int2 &xy, const float2 & /*tilt*/, void *customdata)
 {
   const Stroke &stroke = *static_cast<const Stroke *>(customdata);
-  if (CTX_wm_region(C) != stroke.region) {
+  const View3D *v3d = CTX_wm_view3d(C);
+  /* Overlays switched off: the circle goes at once, the brush itself with its next event. */
+  if (CTX_wm_region(C) != stroke.region || !v3d || !view_shows_motion(*v3d)) {
     return;
   }
   GPUVertFormat *format = immVertexFormat();
@@ -821,9 +837,38 @@ void brush_resize(bContext *C, Stroke &stroke, const bool larger)
   ED_region_tag_redraw(CTX_wm_region(C));
 }
 
+/**
+ * The window manager writes no autosave while a modal operator runs, it only tries again every 10
+ * ms. A waiting brush can run for hours and holds nothing between its strokes (see the invariant
+ * above), so it writes the autosave itself once the window manager is in that state. Not while
+ * another operator, started over the waiting brush, transforms something.
+ */
+void autosave_if_due(bContext *C)
+{
+  wmWindowManager *wm = CTX_wm_manager(C);
+  if (!wm->autosavetimer || wm->autosavetimer->time_step > 1.0 || G.moving) {
+    return;
+  }
+  /* The conditions of the window manager's own autosave. */
+  if (!wm->file_saved && (ED_undosys_autosave_compatible(wm->runtime->undo_stack) ||
+                          (U.uiflag & USER_GLOBALUNDO) == 0))
+  {
+    WM_autosave_write(wm, CTX_data_main(C), CTX_wm_reports(C));
+  }
+  else {
+    /* Nothing to write now: wait the full time again. */
+    WM_file_autosave_init(wm);
+  }
+}
+
 /** Begin a stroke at \a mval, false with a report when nothing can be brushed. */
 bool stroke_begin(bContext *C, wmOperator *op, Stroke &stroke, const float2 &mval)
 {
+  if (!path_edit_available(C)) {
+    /* Edit Paths can be switched off while the brush waits. */
+    BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
+    return false;
+  }
   std::string error;
   stroke.session = smooth_begin(C, error);
   if (!stroke.session) {
@@ -853,6 +898,16 @@ void stroke_end(bContext *C, wmOperator *op)
 {
   Stroke *stroke = static_cast<Stroke *>(op->customdata);
   WM_cursor_overlay_end(stroke->cursor);
+  if (stroke->autosave) {
+    WM_event_timer_remove(CTX_wm_manager(C), CTX_wm_window(C), stroke->autosave);
+  }
+  /* A waiting brush also ends when its window shows another workspace: the text would stay in the
+   * one it was started in. */
+  if (stroke->workspace != CTX_wm_workspace(C) &&
+      BLI_findindex(&CTX_data_main(C)->workspaces, stroke->workspace) != -1)
+  {
+    BKE_workspace_status_clear(stroke->workspace);
+  }
   MEM_delete(stroke);
   op->customdata = nullptr;
   edit_hold_clear();
@@ -874,6 +929,11 @@ wmOperatorStatus smooth_invoke(bContext *C, wmOperator *op, const wmEvent *event
   const bool wait = event->val != KM_PRESS_DRAG;
   float press[2] = {0.0f, 0.0f};
   if (wait) {
+    if (WM_operator_find_modal_by_type(CTX_wm_window(C), op->type)) {
+      /* The button clicked again: one brush is enough, a second one would draw a second circle and
+       * need a second Esc. */
+      return OPERATOR_CANCELLED;
+    }
     if (!path_edit_available(C)) {
       BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
       return OPERATOR_CANCELLED;
@@ -890,6 +950,7 @@ wmOperatorStatus smooth_invoke(bContext *C, wmOperator *op, const wmEvent *event
   }
   Stroke *stroke = MEM_new<Stroke>(__func__);
   stroke->wait = wait;
+  stroke->workspace = CTX_wm_workspace(C);
   stroke->region = region;
   stroke->radius = snapshot->settings.smooth_radius * UI_SCALE_FAC;
   stroke->strength = snapshot->settings.smooth_strength;
@@ -904,6 +965,7 @@ wmOperatorStatus smooth_invoke(bContext *C, wmOperator *op, const wmEvent *event
       SPACE_VIEW3D, RGN_TYPE_WINDOW, nullptr, brush_cursor_draw, stroke);
   WM_event_add_modal_handler(C, op);
   if (wait) {
+    stroke->autosave = WM_event_timer_add(CTX_wm_manager(C), CTX_wm_window(C), TIMER, 1.0);
     brush_status(C);
     ED_region_tag_redraw(region);
   }
@@ -927,8 +989,12 @@ wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
   Stroke &stroke = *static_cast<Stroke *>(op->customdata);
   const Scene *scene = CTX_data_scene(C);
   const Object *ob = CTX_data_active_object(C);
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
   if (!drag_view_valid(C) || CTX_wm_region(C) != stroke.region || !scene || !enabled_get(*scene) ||
-      (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)))
+      !view_shows_motion(*CTX_wm_view3d(C)) ||
+      (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) ||
+      /* Paths or their editing switched off under a waiting brush. */
+      (!stroke.session && snapshot && !(snapshot->settings.paths && snapshot->settings.path_edit)))
   {
     smooth_cancel(C, op);
     return OPERATOR_CANCELLED;
@@ -945,9 +1011,18 @@ wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
     stroke_end(C, op);
     return OPERATOR_CANCELLED;
   }
+  if (event->type == TIMER && stroke.autosave && event->customdata == stroke.autosave) {
+    if (!stroke.session) {
+      autosave_if_due(C);
+    }
+    return OPERATOR_RUNNING_MODAL;
+  }
+  const bool in_view = ED_area_find_region_xy_visual(CTX_wm_area(C), RGN_TYPE_ANY, event->xy) ==
+                       stroke.region;
   /* The wheel sizes the brush and never reaches the view. Down is larger, as for the circle of
-   * Circle Select and of proportional editing. */
-  if (ELEM(event->type, WHEELUPMOUSE, WHEELDOWNMOUSE)) {
+   * Circle Select and of proportional editing. While the brush waits the wheel still scrolls the
+   * other regions and editors. */
+  if (ELEM(event->type, WHEELUPMOUSE, WHEELDOWNMOUSE) && (stroke.session || in_view)) {
     brush_resize(C, stroke, event->type == WHEELDOWNMOUSE);
     return OPERATOR_RUNNING_MODAL;
   }
@@ -955,9 +1030,7 @@ wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
                     float(event->xy[1] - stroke.region->winrct.ymin));
   if (!stroke.session) {
     /* Waiting: a press in the view starts a stroke, all else is for whoever wants it. */
-    if (event->type == LEFTMOUSE && event->val == KM_PRESS &&
-        ED_area_find_region_xy_visual(CTX_wm_area(C), RGN_TYPE_ANY, event->xy) == stroke.region)
-    {
+    if (event->type == LEFTMOUSE && event->val == KM_PRESS && in_view) {
       refresh_now(C);
       stroke_begin(C, op, stroke, mval);
       return OPERATOR_RUNNING_MODAL;
@@ -1099,10 +1172,7 @@ bool double_click_point(bContext *C, const wmEvent *event, KeyRef &r_ref)
 {
   const View3D *v3d = CTX_wm_view3d(C);
   ARegion *region = CTX_wm_region(C);
-  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW ||
-      (v3d->flag2 & V3D_HIDE_OVERLAYS) || (v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) ||
-      (v3d->gizmo_flag & V3D_GIZMO_HIDE))
-  {
+  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW || !view_shows_motion(*v3d)) {
     return false;
   }
   const float2 mval = event_mval(event);

@@ -8,6 +8,9 @@
 
 from types import SimpleNamespace
 
+import blf
+import bpy
+from bpy.app.translations import pgettext_iface as iface_
 from bpy.types import Menu, Panel
 
 from bl_ui.properties_animviz import MotionPathButtonsPanel
@@ -95,47 +98,104 @@ def _draw_path_select(layout, smooth=False):
     layout.operator("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
 
 
-def _switch(col, data, prop, value=None):
-    """A checkbox with its value to the right. Switched off, its children collapse and a triangle shows it."""
-    # Room for the label in a narrow sidebar: a value gets less of the row than the checkbox.
-    split = col.row().split(factor=0.65 if value else 0.85)
-    split.row().prop(data, prop)
-    row = split.row()
-    if not getattr(data, prop):
-        row.label(icon='DISCLOSURE_TRI_RIGHT')
-    elif value:
-        row.prop(data, value, text="", slider=True)
-    else:
-        row.label(icon='DISCLOSURE_TRI_DOWN')
+# Layout of the options, in pixels at UI scale 1. Blender's property split cuts labels and values off in
+# a sidebar at its default width, and its value column moves with every indentation, so the rows are
+# split here by the width of their texts.
+_INDENT = 20  # One step of `_Options.children()`.
+_GAP = 12  # Between a label and its field.
+_CHECKBOX = 32  # The box and the margins around its text.
+_SPACING = 8  # What a split takes between its two parts.
+_NUMBER = 56  # A number, slider or color field.
+_SHORT_NUMBER = 40  # A frame count of two digits, side by side in `_Options.pair()`.
+_LINE = 0.5  # The fields start here, as a part of the whole width, whatever the indentation.
 
 
-def _fields(col):
-    """A column of fields with their labels to the left, never inside them."""
-    fields = col.column()
-    fields.use_property_split = True
-    fields.use_property_decorate = False
-    return fields
+def _text_width(text):
+    """The width of an already translated text in the font of the buttons."""
+    blf.size(0, bpy.context.preferences.ui_styles[0].widget.points)
+    return blf.dimensions(0, text)[0]
 
 
-def _pair(col, wide):
-    """Two columns for what belongs together, one below the other where the labels would be cut off."""
-    if not wide:
-        return col, col
-    split = col.split()
-    return split.column(), split.column()
+def _value_width(data, prop, number):
+    """The width the field of a property needs to show its value, `number` wide for a number."""
+    rna = data.bl_rna.properties[prop]
+    if rna.type != 'ENUM':
+        return number
+    name = rna.enum_items[getattr(data, prop)].name
+    # And the arrow of the drop-down.
+    return _text_width(iface_(name, rna.translation_context)) + 32
 
 
-def _children(col):
-    """An indented column for what belongs to the checkbox or label above."""
-    row = col.row()
-    row.separator(factor=2.0)
-    return row.column()
+class _Options:
+    """A column of options that knows its width, so that no label or value is cut off."""
 
+    def __init__(self, layout, width, line, number=_NUMBER):
+        self.layout = layout
+        self.width = width
+        # Where the fields start, from the left edge of this column.
+        self.line = line
+        self.number = number
 
-def _group(col, text):
-    """A plain label with its options indented below it."""
-    col.label(text=text)
-    return _children(col)
+    def children(self):
+        """An indented column for what belongs to the checkbox or label above."""
+        row = self.layout.row()
+        row.separator(factor=2.0)
+        return _Options(row.column(), self.width - _INDENT, self.line - _INDENT)
+
+    def group(self, text):
+        """A plain label with its options indented below it."""
+        self.layout.label(text=text)
+        return self.children()
+
+    def pair(self, wide):
+        """Two columns for what belongs together, one below the other where the labels would be cut off."""
+        if not wide:
+            return self, self
+        split = self.layout.split()
+        half = (self.width - _GAP) / 2
+        return tuple(_Options(split.column(), half, 0, _SHORT_NUMBER) for _side in range(2))
+
+    def value_row(self, label, need):
+        """The layout for the field of an already translated `label`, the field being `need` wide: to
+        the right of the label, or below it where both do not fit side by side."""
+        taken = _text_width(label) + _GAP
+        usable = self.width - _SPACING
+        if usable - taken < need:
+            column = self.layout.column(align=True)
+            column.label(text=label, translate=False)
+            return column.row()
+        split = self.layout.row().split(factor=min(max(self.line, taken), usable - need) / usable)
+        split.row().label(text=label, translate=False)
+        return split.row()
+
+    def field(self, data, prop, text=None, slider=False):
+        """A field with its label to the left of it or above it, never inside."""
+        rna = data.bl_rna.properties[prop]
+        label = iface_(rna.name, rna.translation_context) if text is None else iface_(text)
+        self.value_row(label, _value_width(data, prop, self.number)).prop(data, prop, text="", slider=slider)
+
+    def switch(self, data, prop, value=None):
+        """A checkbox with its value to the right, or below where there is no room. Switched off, its
+        children collapse and a triangle shows it."""
+        rna = data.bl_rna.properties[prop]
+        on = getattr(data, prop)
+        box = _text_width(iface_(rna.name, rna.translation_context)) + _CHECKBOX
+        need = _value_width(data, value, self.number) if value and on else _INDENT
+        usable = self.width - _SPACING
+        if usable - box < need:
+            self.layout.prop(data, prop)
+            if value and on:
+                self.children().layout.prop(data, value, text="", slider=True)
+            return
+        split = self.layout.row().split(factor=min(max(self.line, box), usable - need) / usable)
+        split.row().prop(data, prop)
+        row = split.row()
+        if not on:
+            row.label(icon='DISCLOSURE_TRI_RIGHT')
+        elif value:
+            row.prop(data, value, text="", slider=True)
+        else:
+            row.label(icon='DISCLOSURE_TRI_DOWN')
 
 
 def _section(layout, idname, default_closed=False, data=None, prop=None, text=""):
@@ -152,110 +212,100 @@ def _section(layout, idname, default_closed=False, data=None, prop=None, text=""
 
 
 def draw_paths_settings(col, settings, wide):
-    group = _group(col, "Frames")
-    _fields(group).prop(settings, "path_range")
+    group = col.group("Frames")
+    group.field(settings, "path_range")
     if settings.path_range == 'AROUND':
-        left, right = _pair(group, wide)
-        _fields(left).prop(settings, "path_before")
-        _fields(right).prop(settings, "path_after")
+        left, right = group.pair(wide)
+        left.field(settings, "path_before")
+        right.field(settings, "path_after")
 
-    group = _group(col, "Display")
-    fields = _fields(group)
-    fields.prop(settings, "path_alpha", slider=True)
-    fields.prop(settings, "path_thickness")
-    left, right = _pair(group, wide)
-    left.prop(settings, "dots")
-    right.prop(settings, "ticks")
-    left.prop(settings, "keyframes")
+    group = col.group("Display")
+    group.field(settings, "path_alpha", slider=True)
+    group.field(settings, "path_thickness")
+    left, right = group.pair(wide)
+    left.layout.prop(settings, "dots")
+    right.layout.prop(settings, "ticks")
+    left.layout.prop(settings, "keyframes")
 
-    group = _group(col, "Colors")
-    fields = _fields(group)
-    fields.prop(settings, "path_color")
+    group = col.group("Colors")
+    group.field(settings, "path_color")
     if settings.path_color != 'PLAIN':
-        fields.prop(settings, "speed_scale")
+        group.field(settings, "speed_scale")
 
-    _switch(col, settings, "path_edit")
+    col.switch(settings, "path_edit")
     if settings.path_edit:
-        sub = _children(col)
-        sub.prop(settings, "path_handles")
-        brush = _group(sub, "Smooth Brush")
-        fields = _fields(brush)
-        fields.prop(settings, "smooth_radius", text="Radius")
-        fields.prop(settings, "smooth_strength", slider=True)
+        sub = col.children()
+        sub.layout.prop(settings, "path_handles")
+        brush = sub.group("Smooth Brush")
+        brush.field(settings, "smooth_radius", text="Radius")
+        brush.field(settings, "smooth_strength", slider=True)
 
     draw_rotation_settings(col, settings)
 
 
 def draw_rotation_settings(col, settings):
     """How the bone or object is turned: a sub-option of the paths."""
-    _switch(col, settings, "rotation_axes")
+    col.switch(settings, "rotation_axes")
     if not settings.rotation_axes:
         return
-    sub = _children(col)
+    sub = col.children()
     # A button row, lined up with the fields below.
-    split = sub.row().split(factor=0.4)
-    label = split.row()
-    label.alignment = 'RIGHT'
-    label.label(text="Axes")
-    row = split.row(align=True)
+    row = sub.value_row(iface_("Axes"), 3 * _INDENT).row(align=True)
     for axis in ("x", "y", "z"):
         row.prop(settings, "rotation_axis_" + axis, toggle=True)
-    _fields(sub).prop(settings, "rotation_axes_size", text="Size")
-    _switch(sub, settings, "axis_tracers")
+    sub.field(settings, "rotation_axes_size", text="Size")
+    sub.switch(settings, "axis_tracers")
     if settings.axis_tracers:
-        fields = _fields(_children(sub))
-        fields.prop(settings, "axis_tracers_size")
-        fields.prop(settings, "tracer_color")
-        fields.prop(settings, "tracer_range")
+        fields = sub.children()
+        fields.field(settings, "axis_tracers_size")
+        fields.field(settings, "tracer_color")
+        fields.field(settings, "tracer_range")
         if settings.tracer_range == 'AROUND':
-            fields.prop(settings, "tracer_frames")
+            fields.field(settings, "tracer_frames")
 
 
 def draw_onion_settings(col, settings, wide):
-    group = _group(col, "Frames")
+    group = col.group("Frames")
     if not settings.show_all:
-        left, right = _pair(group, wide)
-        _fields(left).prop(settings, "ghosts_before")
-        _fields(right).prop(settings, "ghosts_after")
-    _fields(group).prop(settings, "ghost_step")
-    _switch(group, settings, "show_all")
+        left, right = group.pair(wide)
+        left.field(settings, "ghosts_before")
+        right.field(settings, "ghosts_after")
+    group.field(settings, "ghost_step")
+    group.switch(settings, "show_all")
     if settings.show_all:
-        _fields(_children(group)).prop(settings, "show_all_max")
-    group.prop(settings, "ghosts_playback")
+        group.children().field(settings, "show_all_max")
+    group.layout.prop(settings, "ghosts_playback")
 
-    group = _group(col, "Display")
-    fields = _fields(group)
-    fields.prop(settings, "ghost_opacity", slider=True)
-    fields.prop(settings, "onion_fade")
-    _switch(group, settings, "ghost_fade", "ghost_falloff")
-    _switch(group, settings, "hover_ghost")
+    group = col.group("Display")
+    group.field(settings, "ghost_opacity", slider=True)
+    group.field(settings, "onion_fade")
+    group.switch(settings, "ghost_fade", "ghost_falloff")
+    group.switch(settings, "hover_ghost")
     if settings.hover_ghost:
-        sub = _children(group)
-        _fields(sub).prop(settings, "pick_radius")
+        sub = group.children()
+        sub.field(settings, "pick_radius")
         # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
-        fields = _fields(sub)
-        fields.prop(settings, "hover_fade_in", text="Fade In")
-        fields.prop(settings, "hover_fade_out", text="Fade Out")
+        sub.field(settings, "hover_fade_in", text="Fade In")
+        sub.field(settings, "hover_fade_out", text="Fade Out")
 
-    group = _group(col, "Colors")
-    group.prop(settings, "heat_ghosts")
-    colors = group.column()
+    group = col.group("Colors")
+    group.layout.prop(settings, "heat_ghosts")
+    colors = _Options(group.layout.column(), group.width, group.line)
     # The heat map replaces the before and after colors.
-    colors.active = not settings.heat_ghosts
-    _switch(colors, settings, "ghost_custom_colors")
+    colors.layout.active = not settings.heat_ghosts
+    colors.switch(settings, "ghost_custom_colors")
     if settings.ghost_custom_colors:
-        fields = _fields(_children(colors))
-        fields.prop(settings, "ghost_color_before")
-        fields.prop(settings, "ghost_color_after")
+        fields = colors.children()
+        fields.field(settings, "ghost_color_before")
+        fields.field(settings, "ghost_color_after")
 
 
 def draw_performance_settings(col, settings):
-    fields = _fields(col)
-    fields.prop(settings, "ghost_shading")
-    fields.prop(settings, "ghost_subdiv_cap")
-    fields.prop(settings, "max_objects")
-    fields.prop(settings, "mesh_budget_mb")
-    col.prop(settings, "status_text")
+    col.field(settings, "ghost_shading")
+    col.field(settings, "ghost_subdiv_cap")
+    col.field(settings, "max_objects")
+    col.field(settings, "mesh_budget_mb")
+    col.layout.prop(settings, "status_text")
 
 
 def draw_legacy_settings(layout, context):
@@ -279,7 +329,7 @@ def _draw_notices(col, width, lines):
     """Why something has no ghost or path. A label does not wrap: a panel too narrow for the line
     gets the reason below the name. The width is in pixels at UI scale 1."""
     # Roughly what fits, in characters of the default font.
-    fit = (width - 70) / 6
+    fit = (width - 20) / 6
     for line in lines:
         name, colon, reason = line.partition(": ")
         if len(line) <= fit or not colon:
@@ -290,7 +340,8 @@ def _draw_notices(col, width, lines):
 
 
 def draw_all_settings(layout, context, width):
-    """Every option of Motion View, the same in the header drop-down and in the sidebar."""
+    """Every option of Motion View, the same in the header drop-down and in the sidebar, `width` being
+    the width of its rows in pixels at UI scale 1."""
     settings = context.scene.bfa_motion_view
 
     notices = settings.notices
@@ -298,18 +349,18 @@ def draw_all_settings(layout, context, width):
         _draw_notices(layout.column(align=True), width, notices.split("\n"))
 
     # The drop-down and a widened sidebar have room for two columns, a sidebar at its default width not.
-    wide = width >= 240
+    wide = width >= 200
     top = layout.column()
     top.active = settings.enabled
     col = _section(top, "paths", data=settings, prop="paths")
     if col:
-        draw_paths_settings(col, settings, wide)
+        draw_paths_settings(_Options(col, width, width * _LINE), settings, wide)
     col = _section(top, "onion", data=settings, prop="ghosts")
     if col:
-        draw_onion_settings(col, settings, wide)
+        draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
     col = _section(layout, "performance", default_closed=True, text="Performance")
     if col:
-        draw_performance_settings(col, settings)
+        draw_performance_settings(_Options(col, width, width * _LINE), settings)
     col = _section(layout, "legacy", default_closed=True, text="Legacy Motion Path")
     if col:
         draw_legacy_settings(col, context)
@@ -341,7 +392,9 @@ class VIEW3D_PT_bfa_motion_view(Panel):
         self.layout.prop(context.scene.bfa_motion_view, "enabled", text="")
 
     def draw(self, context):
-        draw_all_settings(self.layout, context, context.region.width / context.preferences.system.ui_scale)
+        # Without the tabs, the scrollbar and the margins of the panel.
+        width = context.region.width / context.preferences.system.ui_scale - 58
+        draw_all_settings(self.layout, context, width)
 
 
 classes = (

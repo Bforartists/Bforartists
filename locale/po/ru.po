@@ -185880,3 +185880,7 @@ msgstr "Показывать ось Y и её след"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "Показывать ось Z и её след"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "Включите оверлеи и траектории движения в этом виде"

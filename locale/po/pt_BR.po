@@ -84474,3 +84474,7 @@ msgstr "Mostrar o eixo Y e seu rastro"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "Mostrar o eixo Z e seu rastro"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "Mostre as sobreposições e as trajetórias de movimento desta vista"

@@ -185879,3 +185879,7 @@ msgstr "显示 Y 轴及其轨迹"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "显示 Z 轴及其轨迹"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "请在此视图中显示叠加层和运动路径"

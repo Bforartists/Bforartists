@@ -86696,3 +86696,7 @@ msgstr "Mostra l'asse Y e la sua traccia"
 # BFA - machine translated, please review
 msgid "Show the Z axis and its tracer"
 msgstr "Mostra l'asse Z e la sua traccia"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "Mostra le sovrapposizioni e i percorsi di movimento di questa vista"
