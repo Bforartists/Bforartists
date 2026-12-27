@@ -107,6 +107,11 @@ constexpr float KNUCKLE_BAND = 0.5f;
 constexpr float PALM_WRIST_FLAT = 0.5f;
 
 constexpr int ROLE_MAX_PAIRS = 3;
+/** BFA - with more pairs than that, the ones shorter than this share of the longest pair are no
+ * limbs and are not counted (#7373). At Detail High a realistic human has pairs at the nose, the
+ * eyes and the chest, 0.07 of the leg length or less, against 0.72 for the arms: they took the
+ * names of arms and legs away. */
+constexpr float ROLE_SMALL_PAIR = 0.2f;
 
 /**
  * Head and tail rule (#fix_head_and_tail): a midline stub on the first half of the main chain is
@@ -2587,6 +2592,14 @@ bool assign_roles(Vector<Chain> &chains,
     if (i > 0 && c.parent == 0 && c.pairs >= 0 && c.side == 'L') {
       pairs.append(i);
     }
+  }
+  if (pairs.size() > ROLE_MAX_PAIRS) {
+    float longest = 0.0f;
+    for (const int i : pairs) {
+      longest = std::max(longest, chains[i].length());
+    }
+    pairs.remove_if(
+        [&](const int i) { return chains[i].length() < ROLE_SMALL_PAIR * longest; });
   }
   if (pairs.is_empty() || pairs.size() > ROLE_MAX_PAIRS) {
     return false;
