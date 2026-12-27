@@ -38,8 +38,10 @@
  */
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <queue>
@@ -50,6 +52,7 @@
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rand.hh"
+#include "BLI_set.hh"
 
 #include "from_mesh_blocks.hh"
 #include "from_mesh_intern.hh"
@@ -2381,8 +2384,11 @@ constexpr float THING_THICKNESS = 0.055f;
 constexpr float THING_PARTS_THICKNESS = 0.14f;
 /** A box-like mesh needs this many parts to be taken apart without being a figure. */
 constexpr int BOX_PARTS_MIN = 8;
-/** One thick lump: a human head without eyes is at 0.185, a dragon head at 0.150. */
+/** One thick lump: a human head without eyes is at 0.185, a dragon head at 0.150. It is one
+ * body with at most a few small shells: a bird and heads with eyeballs have 3 shells, a round pet
+ * with legs and ears of their own has 9 or more. */
 constexpr float LUMP_THICKNESS = 0.165f;
+constexpr int LUMP_SHELLS_MAX = 5;
 /** A character of several shells: Blob has at most this share of the chain ends of Limbs (a
  * cartoon man 0.55, a spider with real legs 0.67) and still this many (a ladybird has 1). */
 constexpr int SHELLS_MIN = 3;
@@ -2405,18 +2411,26 @@ static int chain_ends(const RigResult &R)
   return ends;
 }
 
-/** Sides that have a hand (0, 1 or 2). */
-static int hand_sides(const RigResult &R)
+/** Limbs of one name ("hand", "leg") that the rig has, one per side of every piece. */
+static int named_sides(const RigResult &R, const char *name)
 {
-  bool left = false, right = false, middle = false;
-  for (const BoneSpec &b : R.bones) {
-    if (b.no_deform || b.name.rfind("hand", 0) != 0) {
+  Set<std::string> found;
+  for (const BoneSpec &bone : R.bones) {
+    if (bone.no_deform) {
       continue;
     }
-    const std::string end = b.name.size() > 2 ? b.name.substr(b.name.size() - 2) : "";
-    (end == ".L" ? left : end == ".R" ? right : middle) = true;
+    /* Pieces of a rig are told apart by a letter in front: `A.leg.001.L`. */
+    const size_t from = bone.name.size() > 2 && bone.name[1] == '.' &&
+                                std::isupper(uchar(bone.name[0])) ?
+                            2 :
+                            0;
+    if (bone.name.compare(from, std::strlen(name), name) != 0) {
+      continue;
+    }
+    const std::string end = bone.name.size() > 2 ? bone.name.substr(bone.name.size() - 2) : "";
+    found.add(bone.name.substr(0, from) + (end == ".L" || end == ".R" ? end : ""));
   }
-  return int(left) + int(right) + int(middle);
+  return int(found.size());
 }
 
 static int deform_bones(const RigResult &R)
@@ -2530,12 +2544,16 @@ static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, A
     return {Shape::Pieces, AutoRule::Thing};
   }
   /* BFA - one thick lump (#7373): the limb line loops inside it. A dragon head with horns (0.150)
-   * stays below. */
-  if (measures.thickness >= LUMP_THICKNESS) {
+   * stays below. Not for a mesh of boxes or with parts of its own: a pet of shells is as thick,
+   * but it has legs, and Blob left it with one bone. */
+  if (measures.thickness >= LUMP_THICKNESS && !boxy && measures.large_shells < SHELLS_MIN &&
+      measures.shells <= LUMP_SHELLS_MAX)
+  {
     return {Shape::Blob, AutoRule::Lump};
   }
   /* BFA - a character of several large shells (#7373): the extra ends of the limb line are strays
-   * into eyes, mouth and clothes. Not when Blob loses a hand. A spider (0.67 of the ends) keeps
+   * into eyes, mouth and clothes. Not when Blob loses a hand or a leg (a skeleton of loose ribs
+   * lost both its legs). A spider (0.67 of the ends) keeps
    * the limb line, all its ends are legs. */
   if (measures.large_shells >= SHELLS_MIN) {
     const RigResult &limbs = probes.shape(Shape::Limbs);
@@ -2543,7 +2561,8 @@ static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, A
     const int ends_blob = chain_ends(blob);
     if (blob.method == "BLOB" && ends_blob >= SHELLS_MIN_ENDS &&
         float(ends_blob) <= SHELLS_END_SHARE * float(chain_ends(limbs)) &&
-        hand_sides(blob) >= hand_sides(limbs))
+        named_sides(blob, "hand") >= named_sides(limbs, "hand") &&
+        named_sides(blob, "leg") >= named_sides(limbs, "leg"))
     {
       return {Shape::Blob, AutoRule::Shells};
     }

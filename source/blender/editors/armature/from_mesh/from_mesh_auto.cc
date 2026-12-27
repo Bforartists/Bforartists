@@ -243,6 +243,7 @@ ShapeMeasures measure_shape(const TriMeshRef &mesh)
   for (const double area : areas.values()) {
     largest = std::max(largest, area);
   }
+  out.shells = int(areas.size());
   for (const double area : areas.values()) {
     out.large_shells += area > LARGE_SHELL_SHARE * largest;
   }

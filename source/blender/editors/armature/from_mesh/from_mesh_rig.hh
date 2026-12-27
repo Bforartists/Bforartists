@@ -267,8 +267,9 @@ struct ShapeMeasures {
   float thickness = 0.0f;
   /** Length of the edges where faces meet at about 90 degrees, as a share of all bending edges. */
   float square_edges = 0.0f;
-  /** Shells with more than 5 % of the area of the largest one. */
+  /** Shells with more than 5 % of the area of the largest one, and all shells. */
   int large_shells = 0;
+  int shells = 0;
 };
 
 ShapeMeasures measure_shape(const TriMeshRef &mesh);
