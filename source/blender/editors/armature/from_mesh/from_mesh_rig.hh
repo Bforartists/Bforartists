@@ -90,8 +90,8 @@ struct RigOptions {
    * larger part they sit on when separate pieces are looked for (see #detect_assembly).
    */
   bool group_small_parts = false;
-  /** BFA - Auto picks Blocks (#7373): with Shape Auto, try Blocks first (see
-   * #try_blocks_for_auto). Off when that rig was rejected after all and the run is repeated
+  /** BFA - Auto picks Blocks (#7373): with Shape Auto, try Blocks first (see the Auto rules in
+   * from_mesh_pipeline.cc). Off when that rig was rejected after all and the run is repeated
    * without it. */
   bool auto_blocks = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
@@ -261,6 +261,31 @@ struct RecognizedFoot {
   int piece = 0;
 };
 
+/** BFA - the measures the Shape Auto rules decide with (#7373), see from_mesh_auto.cc. */
+struct ShapeMeasures {
+  /** Radius of the largest ball that fits inside, as a share of the box diagonal. */
+  float thickness = 0.0f;
+  /** Length of the edges where faces meet at about 90 degrees, as a share of all bending edges. */
+  float square_edges = 0.0f;
+  /** Shells with more than 5 % of the area of the largest one. */
+  int large_shells = 0;
+};
+
+ShapeMeasures measure_shape(const TriMeshRef &mesh);
+
+/** BFA - why Auto took a shape, where a rule of its own did (#7373, summary line). */
+enum class AutoRule : int {
+  None,
+  /** Separate Pieces: many box-like parts. */
+  BoxParts,
+  /** Separate Pieces: thin parts with square edges. */
+  Thing,
+  /** Blob: one thick lump. */
+  Lump,
+  /** Blob: a character of several large shells. */
+  Shells,
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
@@ -287,6 +312,10 @@ struct RigResult {
   /** BFA - Auto picks Blocks (#7373): Shape was Auto and the Blocks rig was taken (summary line).
    */
   bool blocks_by_auto = false;
+  /** BFA - the Auto rule that chose the shape (summary line). */
+  AutoRule auto_rule = AutoRule::None;
+  /** BFA - the center line is the thinned one, which no choice of the Shape option gives. */
+  bool thinned_line = false;
   /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs
    * (#build_blocks_rig). */
   bool clear_figure = false;

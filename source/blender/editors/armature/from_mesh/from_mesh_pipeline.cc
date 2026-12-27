@@ -14,7 +14,8 @@
  *   picks contraction or voxel thinning) -> graph clean-up -> symmetric centre line -> hubs ->
  *   per piece: root, tree, junction placing, chains, palm, mirror pairs, roles, names, bones.
  *
- * Method choice (Auto), as the spec:
+ * Shape choice (Auto): the measured rules of #pick_by_rules come first (Blocks, Separate Pieces
+ * or Blob). Where none fits, the center line method is picked, as the spec:
  * - The pick is made at the default Detail 0.6; the picked method then runs at the asked Detail.
  * - Contraction runs first; more than 12 ends there: contraction is taken, voxel thinning is not
  *   run. The voxel grid plan with a ratio below #VOXEL_GRID_MIN_RATIO: contraction (the grid
@@ -1023,6 +1024,7 @@ static RigResult analyse_once(const AnalysisInput &in,
     return R;
   }
   R.method = cc.method;
+  R.thinned_line = cc.method == "BLOB" && !cc.large_to_small;
   /* Said only when the user asked for Blob (Auto may pick what it wants). */
   R.blob_thin = cc.thin && opts.shape == Shape::Blob;
   /* BFA - large to small Blob (#7373): a compact blob is one point, which makes one bone. */
@@ -2215,11 +2217,14 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
 /**
  * BFA - Auto Blocks (#7373): Blocks hands tiny blocks to the block that holds them. True when a
  * mirrored pair of small separate shells that are the highest points of a symmetric figure (ears,
- * horns) has no bone inside: two bones Separate Pieces would give it.
+ * horns) of the symmetric `figure` has no bone of `rig` inside: two bones Separate Pieces would
+ * give it.
  */
-static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
+static bool leaves_top_pair_bare(const TriMeshRef &mesh,
+                                 const RigResult &figure,
+                                 const RigResult &rig)
 {
-  if (rig.symmetry_status != SymmetryStatus::Symmetric) {
+  if (figure.symmetry_status != SymmetryStatus::Symmetric) {
     return false;
   }
   const Vector<int> shell_of = vertex_shells(mesh);
@@ -2241,13 +2246,13 @@ static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
     }
   }
   const float height = top - bottom;
-  const float3 normal = math::normalize(rig.plane_normal);
+  const float3 normal = math::normalize(figure.plane_normal);
   Vector<Bounds<float3>> tips;
   for (const int shell : order) {
     const Bounds<float3> box = boxes.lookup(shell);
     const float size = math::reduce_max(box.max - box.min);
     if (box.max.z >= top - 0.02f * height && size < 0.2f * height &&
-        std::abs(math::dot(normal, (0.5f * (box.min + box.max))) - rig.plane_d) > 0.5f * size)
+        std::abs(math::dot(normal, (0.5f * (box.min + box.max))) - figure.plane_d) > 0.5f * size)
     {
       tips.append(box);
     }
@@ -2261,7 +2266,7 @@ static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
   for (const Bounds<float3> &left : tips) {
     for (const Bounds<float3> &right : tips) {
       const float3 c = 0.5f * (left.min + left.max);
-      const float3 mirrored = c - normal * (2.0f * (math::dot(normal, c) - rig.plane_d));
+      const float3 mirrored = c - normal * (2.0f * (math::dot(normal, c) - figure.plane_d));
       if (&left != &right &&
           math::distance(mirrored, 0.5f * (right.min + right.max)) < 0.25f * height * 0.2f &&
           !has_bone(left) && !has_bone(right))
@@ -2273,49 +2278,24 @@ static bool leaves_top_pair_bare(const TriMeshRef &mesh, const RigResult &rig)
   return false;
 }
 
-/**
- * BFA - Auto picks Blocks (#7373): "if it fits, it fits". Shape Auto takes the Blocks rig only
- * when the Blocks gate accepts the mesh AND the blocks are clearly a figure (a head, and legs with
- * arms or a second pair of legs, see from_mesh_blocks_rig.cc): a house, a tank or a clock on two
- * feet is made of blocks too and keeps the rig it had. Everything else is built as before and
- * nothing is said, the user did not ask for Blocks. Returns false and leaves `R` alone when Blocks
- * is not taken; true with `R` unfinished when the user stopped the run. Group Small Parts asks for
- * separate pieces, no try then.
- */
-static bool try_blocks_for_auto(const AnalysisInput &in,
-                                const RigOptions &opts,
-                                ProgressFn progress,
-                                RigResult &R)
-{
-  if (opts.shape != Shape::Auto || !opts.auto_blocks || opts.group_small_parts ||
-      in.mesh.positions.is_empty() || !looks_boxy(in.mesh))
-  {
-    return false;
-  }
-  /* The try only listens for Esc, the progress bar belongs to the run that makes the rig. */
-  auto esc_only = [&](const float /*f*/) { return !progress || progress(0.0f); };
-  RigResult blocks = build_blocks_rig(in, opts, esc_only);
-  if (blocks.finished && !blocks.clear_figure) {
-    return false;
-  }
-  /* Only Separate Pieces gives such a pair its own bones cleanly. A plain rig from centre lines is
-   * far worse than Blocks with the ears on the head, so ask which one the plain rig would be. */
-  if (blocks.finished && leaves_top_pair_bare(in.mesh, blocks) &&
-      analyse_rig_first(in, opts, progress).method == "PIECES")
-  {
-    return false;
-  }
-  R = std::move(blocks);
-  R.blocks_by_auto = true;
-  return true;
-}
+static RigResult analyse_rig_bare(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress);
 
-RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+static RigResult analyse_rig_shape(const AnalysisInput &in,
+                                   const RigOptions &opts,
+                                   const bool blocks_by_auto,
+                                   ProgressFn progress)
 {
   /* BFA - Blocks (#7373) makes its own bones from the box-like parts of the mesh. A mesh that is
    * not made of blocks gets exactly the rig Shape Auto makes, and the summary says why. */
   RigResult R;
-  if (opts.shape == Shape::Blocks && !in.mesh.positions.is_empty()) {
+  if (blocks_by_auto) {
+    R = build_blocks_rig(in, opts, progress);
+    R.blocks_by_auto = true;
+    limit_bones(R, opts.max_bones);
+  }
+  else if (opts.shape == Shape::Blocks && !in.mesh.positions.is_empty()) {
     R = build_blocks_rig(in, opts, progress);
     if (R.finished && R.bones.is_empty()) {
       const BlocksRefusal refusal = R.blocks_refusal;
@@ -2323,14 +2303,11 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
       automatic.shape = Shape::Auto;
       /* BFA - Blocks was just refused, Auto need not try it again. */
       automatic.auto_blocks = false;
-      R = analyse_rig(in, automatic, progress);
+      R = analyse_rig_bare(in, automatic, progress);
       R.fallback = FallbackKind::NoBlocks;
       R.blocks_refusal = refusal;
       return R;
     }
-    limit_bones(R, opts.max_bones);
-  }
-  else if (try_blocks_for_auto(in, opts, progress, R)) {
     limit_bones(R, opts.max_bones);
   }
   else {
@@ -2372,17 +2349,273 @@ RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressF
        * Auto builds what it built before. */
       RigOptions without = opts;
       without.auto_blocks = false;
-      return analyse_rig(in, without, progress);
+      return analyse_rig_bare(in, without, progress);
     }
     if (v.total() > 0) {
       RigOptions plain = opts;
       plain.symmetry = false;
-      RigResult P = analyse_rig(in, plain, progress);
+      RigResult P = analyse_rig_bare(in, plain, progress);
       P.symmetry_status = SymmetryStatus::NotEnough;
       P.symmetry_refusal = SymmetryRefusal::HalfOutside;
       return P;
     }
   }
+  return R;
+}
+
+/* -------------------------------------------------------------------- */
+/** \name Shape Auto
+ *
+ * BFA - Auto picks the shape (#7373) with a few measured rules, the first that fits decides. The
+ * measures (from_mesh_auto.cc) and the rigs of the other shapes are made only when a rule asks.
+ * The thresholds were fitted on 195 test meshes; next to each one stands the nearest mesh on the
+ * other side of it. Where no rule fits the pick is what the center lines give, never Separate
+ * Pieces: a wrong rig of loose bones is worse than a rig of limbs that needs tweaks.
+ * \{ */
+
+/** Things have square edges: a robot at 0.110 is one, a palm tree at 0.099 is not. */
+constexpr float THING_SQUARE_EDGES = 0.11f;
+/** Things are thin: a light stand is at 0.040, a small dragon (square edges 0.192) at 0.062. */
+constexpr float THING_THICKNESS = 0.055f;
+/** A thing of three or more large shells may be this thick: a round pet starts above it. */
+constexpr float THING_PARTS_THICKNESS = 0.14f;
+/** A box-like mesh needs this many parts to be taken apart without being a figure. */
+constexpr int BOX_PARTS_MIN = 8;
+/** One thick lump: a human head without eyes is at 0.185, a dragon head at 0.150. */
+constexpr float LUMP_THICKNESS = 0.165f;
+/** A character of several shells: Blob has at most this share of the chain ends of Limbs (a
+ * cartoon man 0.55, a spider with real legs 0.67) and still this many (a ladybird has 1). */
+constexpr int SHELLS_MIN = 3;
+constexpr float SHELLS_END_SHARE = 0.6f;
+constexpr int SHELLS_MIN_ENDS = 4;
+
+/** Chain ends of a rig: deform bones without a deform child. */
+static int chain_ends(const RigResult &R)
+{
+  Vector<bool> has_child(R.bones.size(), false);
+  for (const BoneSpec &b : R.bones) {
+    if (!b.no_deform && b.parent >= 0) {
+      has_child[b.parent] = true;
+    }
+  }
+  int ends = 0;
+  for (const int i : R.bones.index_range()) {
+    ends += !R.bones[i].no_deform && !has_child[i];
+  }
+  return ends;
+}
+
+/** Sides that have a hand (0, 1 or 2). */
+static int hand_sides(const RigResult &R)
+{
+  bool left = false, right = false, middle = false;
+  for (const BoneSpec &b : R.bones) {
+    if (b.no_deform || b.name.rfind("hand", 0) != 0) {
+      continue;
+    }
+    const std::string end = b.name.size() > 2 ? b.name.substr(b.name.size() - 2) : "";
+    (end == ".L" ? left : end == ".R" ? right : middle) = true;
+  }
+  return int(left) + int(right) + int(middle);
+}
+
+static int deform_bones(const RigResult &R)
+{
+  return int(std::count_if(
+      R.bones.begin(), R.bones.end(), [](const BoneSpec &b) { return !b.no_deform; }));
+}
+
+/** The rigs the rules look at, made at the default options so that the pick does not change with
+ * Detail, Max Bones or Variation. */
+class AutoProbes {
+ public:
+  AutoProbes(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+      : in_(in), progress_(progress)
+  {
+    options_.symmetry = opts.symmetry;
+    options_.symmetry_tolerance = opts.symmetry_tolerance;
+    options_.recognize_parts = opts.recognize_parts;
+    options_.auto_blocks = false;
+  }
+
+  /** The rig of one choice of the Shape option (#Shape::Auto: the center line pick, no Blocks). */
+  const RigResult &shape(const Shape shape)
+  {
+    std::optional<RigResult> &slot = rigs_[int(shape)];
+    if (!slot.has_value()) {
+      RigOptions o = options_;
+      o.shape = shape;
+      /* Only Esc is listened for, the progress bar belongs to the run that makes the rig. */
+      auto esc_only = [&](const float /*f*/) {
+        const bool go_on = !progress_ || progress_(0.0f);
+        stopped_ |= !go_on;
+        return go_on;
+      };
+      slot = shape == Shape::Blocks ? build_blocks_rig(in_, o, esc_only) :
+                                      analyse_rig_shape(in_, o, false, esc_only);
+      stopped_ |= !slot->finished;
+    }
+    return *slot;
+  }
+
+  /** Separate Pieces finds parts of its own (else it falls back to a center line). */
+  bool real_pieces()
+  {
+    return this->shape(Shape::Pieces).method == "PIECES";
+  }
+
+  bool stopped() const
+  {
+    return stopped_;
+  }
+
+ private:
+  const AnalysisInput &in_;
+  ProgressFn progress_;
+  RigOptions options_;
+  std::optional<RigResult> rigs_[5];
+  bool stopped_ = false;
+};
+
+struct AutoPick {
+  Shape shape = Shape::Auto;
+  AutoRule rule = AutoRule::None;
+};
+
+/** The rules that do not depend on what the center lines of Auto would do. */
+static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, AutoProbes &probes)
+{
+  const ShapeMeasures measures = measure_shape(in.mesh);
+  const bool boxy = looks_boxy(in.mesh);
+
+  /* BFA - boxes (#7373): a body of boxes bends between the boxes. Blocks when it takes the mesh
+   * and the boxes are a figure (a head, legs and arms), or when Separate Pieces finds fewer parts
+   * (a coffee table: its legs are one block each, pieces cut them up). A house or a tank is made
+   * of boxes too, is no figure and has more parts than blocks. */
+  if (opts.auto_blocks && boxy) {
+    const RigResult &blocks = probes.shape(Shape::Blocks);
+    if (probes.stopped()) {
+      return {};
+    }
+    if (!blocks.bones.is_empty()) {
+      /* Ears that would get no bone count only when the center line pick is Separate Pieces and
+       * that does give them one: else its rig is far worse than Blocks with the ears on the head
+       * (a low-poly pig). */
+      const bool ears = leaves_top_pair_bare(in.mesh, blocks, blocks) &&
+                        probes.shape(Shape::Auto).method == "PIECES" &&
+                        !leaves_top_pair_bare(in.mesh, blocks, probes.shape(Shape::Auto));
+      if (!ears &&
+          (blocks.clear_figure ||
+           (probes.real_pieces() &&
+            deform_bones(probes.shape(Shape::Pieces)) < deform_bones(blocks))))
+      {
+        return {Shape::Blocks, AutoRule::None};
+      }
+    }
+  }
+  /* BFA - many box-like parts that are no figure (#7373): one bone each. A thin one is left to
+   * the next rule. */
+  if (boxy && measures.thickness > THING_THICKNESS && probes.real_pieces() &&
+      deform_bones(probes.shape(Shape::Pieces)) >= BOX_PARTS_MIN)
+  {
+    return {Shape::Pieces, AutoRule::BoxParts};
+  }
+  /* BFA - a built thing (#7373): square edges and thin parts, bodies are rounded and thick.
+   * Nearest counter-example: a palm tree, whose curved parts give square edges of 0.099. */
+  if (measures.square_edges >= THING_SQUARE_EDGES &&
+      (measures.thickness <= THING_THICKNESS ||
+       (measures.large_shells >= SHELLS_MIN && measures.thickness < THING_PARTS_THICKNESS)) &&
+      probes.real_pieces())
+  {
+    return {Shape::Pieces, AutoRule::Thing};
+  }
+  /* BFA - one thick lump (#7373): the limb line loops inside it. A dragon head with horns (0.150)
+   * stays below. */
+  if (measures.thickness >= LUMP_THICKNESS) {
+    return {Shape::Blob, AutoRule::Lump};
+  }
+  /* BFA - a character of several large shells (#7373): the extra ends of the limb line are strays
+   * into eyes, mouth and clothes. Not when Blob loses a hand. A spider (0.67 of the ends) keeps
+   * the limb line, all its ends are legs. */
+  if (measures.large_shells >= SHELLS_MIN) {
+    const RigResult &limbs = probes.shape(Shape::Limbs);
+    const RigResult &blob = probes.shape(Shape::Blob);
+    const int ends_blob = chain_ends(blob);
+    if (blob.method == "BLOB" && ends_blob >= SHELLS_MIN_ENDS &&
+        float(ends_blob) <= SHELLS_END_SHARE * float(chain_ends(limbs)) &&
+        hand_sides(blob) >= hand_sides(limbs))
+    {
+      return {Shape::Blob, AutoRule::Shells};
+    }
+  }
+  return {};
+}
+
+/** Shape Auto: the rules, then the center line pick. */
+static RigResult analyse_rig_auto(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress)
+{
+  AutoProbes probes(in, opts, progress);
+  AutoPick pick = pick_by_rules(in, opts, probes);
+  RigOptions chosen = opts;
+  if (!probes.stopped() && pick.shape == Shape::Auto) {
+    const RigResult &as_auto = probes.shape(Shape::Auto);
+    if (as_auto.method == "PIECES" && as_auto.fallback == FallbackKind::None) {
+      /* BFA - Separate Pieces only through the rules above (#7373): a low-poly character of
+       * touching shells is a body. */
+      chosen.shape = Shape::Limbs;
+    }
+    else if (as_auto.thinned_line) {
+      /* BFA - the thinned line is no choice of the Shape option and was never the best rig
+       * (#7373): Blob when it keeps every end, else Limbs and Sheets. */
+      chosen.shape = chain_ends(probes.shape(Shape::Blob)) >=
+                             chain_ends(probes.shape(Shape::Limbs)) ?
+                         Shape::Blob :
+                         Shape::Limbs;
+    }
+  }
+  else if (pick.shape != Shape::Blocks) {
+    chosen.shape = pick.shape;
+  }
+  if (probes.stopped()) {
+    RigResult R;
+    R.finished = false;
+    return R;
+  }
+  if (pick.shape == Shape::Blocks) {
+    /* Still Shape Auto: the guard of #analyse_rig_shape may leave Blocks again. */
+    return analyse_rig_shape(in, opts, true, progress);
+  }
+  RigResult R = analyse_rig_shape(in, chosen, false, progress);
+  R.auto_rule = pick.rule;
+  /* Blob was Auto's pick: the line about a plate answers a choice of the user. */
+  if (opts.shape == Shape::Auto) {
+    R.blob_thin = false;
+  }
+  return R;
+}
+
+/** \} */
+
+static RigResult analyse_rig_bare(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress)
+{
+  /* BFA - Weights Rigid and Group Small Parts ask for pieces themselves, and several selected
+   * objects are separate parts by the user's own choice: Auto does with them what the center line
+   * pick does (Separate Pieces included). */
+  if (opts.shape == Shape::Auto && !opts.rigid_parts && !opts.group_small_parts &&
+      in.object_offsets.size() <= 2 && !in.mesh.positions.is_empty())
+  {
+    return analyse_rig_auto(in, opts, progress);
+  }
+  return analyse_rig_shape(in, opts, false, progress);
+}
+
+RigResult analyse_rig(const AnalysisInput &in, const RigOptions &opts, ProgressFn progress)
+{
+  RigResult R = analyse_rig_bare(in, opts, progress);
   if (R.finished && !R.bones.is_empty()) {
     /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
     add_face_bones(R, in, opts);
