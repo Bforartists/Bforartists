@@ -183598,8 +183598,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Crée une armature de base à partir du maillage actif. Les autres objets sélectionnés le suivent comme vêtements ou accessoires\nRemarque : ces armatures sont conçues comme des armatures de pose de départ. Veuillez les ajuster selon vos besoins"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "Supprime l'armature créée par Armature depuis maillage ou Armature depuis sélection, avec les groupes de sommets et les modificateurs Armature ajoutés, et rend aux objets les parents qu'ils avaient avant. Vos propres groupes de sommets et modificateurs sont conservés"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "Supprime l'armature créée par Armature depuis maillage ou Armature depuis sélection, avec les groupes de sommets et les modificateurs Armature ajoutés, et rend aux objets les parents qu'ils avaient avant. Vos propres groupes de sommets et modificateurs sont conservés. Un objet que vous avez vous-même attaché à une armature en est seulement détaché, avec son modificateur Armature, ses groupes de sommets et son parent, et l'armature est conservée"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "Retirer aussi les groupes de sommets nommés comme les os des objets que vous avez vous-même attachés à une armature"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -183822,8 +183826,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Armature depuis maillage annulée"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "Aucune armature générée sur les objets sélectionnés"
+msgid "No armature to remove from the selected objects"
+msgstr "Aucune armature à retirer des objets sélectionnés"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -184387,6 +184391,18 @@ msgstr "Animation : reste sur les objets et peut les éloigner des os (objets : 
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "Armature : conservée - d'autres objets l'utilisent encore"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "Groupes de sommets : conservés sur %s - une autre armature les utilise encore (groupes : %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "Armature : conservée - seuls les objets ont été détachés (objets : %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "Retirer l'armature : %s ignoré - données liées ou redéfinition de bibliothèque, non modifiable"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"

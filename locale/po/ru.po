@@ -185064,8 +185064,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Создаёт базовый риг из активного меша. Другие выделенные объекты следуют за ним как одежда или реквизит\nПримечание: эти риги задуманы как риги стартовой позы. Настройте их под свои нужды"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "Удаляет арматуру, созданную «Арматурой из меша» или «Арматурой из выделения», вместе с добавленными ею группами вершин и модификаторами «Арматура» и возвращает объектам прежних родителей. Ваши собственные группы вершин и модификаторы остаются"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "Удаляет арматуру, созданную «Арматурой из меша» или «Арматурой из выделения», вместе с добавленными ею группами вершин и модификаторами «Арматура» и возвращает объектам прежних родителей. Ваши собственные группы вершин и модификаторы остаются. Объект, который вы сами присоединили к арматуре, только отсоединяется от неё вместе с модификатором «Арматура», группами вершин и родителем, а арматура остаётся"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "Также удалить группы вершин с именами костей у объектов, которые вы сами присоединили к арматуре"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185288,8 +185292,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Арматура из меша отменена"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "На выбранных объектах нет созданной арматуры"
+msgid "No armature to remove from the selected objects"
+msgstr "У выбранных объектов нет арматуры, которую можно убрать"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -185853,6 +185857,18 @@ msgstr "Анимация: остаётся на объектах и может �
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "Арматура: сохранена - её ещё используют другие объекты"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "Группы вершин: сохранены на %s - их ещё использует другая арматура (групп: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "Арматура: сохранена - объекты только отвязаны (объектов: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "Убрать арматуру: %s пропущен - связанные данные или переопределение библиотеки, их нельзя редактировать"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"

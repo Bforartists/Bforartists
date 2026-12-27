@@ -1821,6 +1821,14 @@ static bool ghost_event_proc(const GHOST_IEvent *ghost_event, GHOST_TUserDataPtr
     G.is_break = true;
     return true;
   }
+  /* BFA - Armature from Mesh (#7373): trackpad scrolling is left out during
+   * #WM_window_poll_break. #wm_event_add_trackpad merges a scroll into the last event of the queue
+   * and frees that one. When Ctrl and scroll over a button of the redo panel started the operator,
+   * that last event is the one being handled right now: its handler would go on with freed memory
+   * and free it again. */
+  if (g_window_poll_break_active && type == GHOST_kEventTrackpad) {
+    return true;
+  }
 
   if (type == GHOST_kEventQuitRequest) {
     /* Find an active window to display quit dialog in. */

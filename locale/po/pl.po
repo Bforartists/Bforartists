@@ -184962,8 +184962,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "Tworzy podstawowy rig z aktywnej siatki. Pozostałe zaznaczone obiekty podążają za nią jako ubrania lub rekwizyty\nUwaga: te rigi mają być rigami pozy początkowej. Dostosuj je do swoich potrzeb"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "Usuwa armaturę utworzoną przez Armaturę z siatki lub Armaturę z zaznaczenia, wraz z dodanymi grupami wierzchołków i modyfikatorami Armatura, i przywraca obiektom dawne obiekty nadrzędne. Własne grupy wierzchołków i modyfikatory pozostają"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "Usuwa armaturę utworzoną przez Armaturę z siatki lub Armaturę z zaznaczenia, wraz z dodanymi grupami wierzchołków i modyfikatorami Armatura, i przywraca obiektom dawne obiekty nadrzędne. Własne grupy wierzchołków i modyfikatory pozostają. Obiekt samodzielnie podpięty do armatury jest tylko od niej odłączany, razem z modyfikatorem Armatura, grupami wierzchołków i obiektem nadrzędnym, a armatura pozostaje"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "Usuwa także grupy wierzchołków nazwane jak kości z obiektów samodzielnie podpiętych do armatury"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -185186,8 +185190,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "Anulowano Armaturę z siatki"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "Brak wygenerowanej armatury na zaznaczonych obiektach"
+msgid "No armature to remove from the selected objects"
+msgstr "Brak armatury do usunięcia z zaznaczonych obiektów"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -185751,6 +185755,18 @@ msgstr "Animacja: pozostaje na obiektach i może odsuwać je od kości (obiekty:
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "Armatura: zachowana - inne obiekty nadal jej używają"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "Grupy wierzchołków: zachowane na %s - inna armatura nadal ich używa (grupy: %d)"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "Armatura: zachowana - tylko odłączono obiekty (obiekty: %d)"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "Usuń armaturę: pominięto %s - dane dołączone lub nadpisanie biblioteki, nie można ich edytować"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"

@@ -324,8 +324,16 @@ void Tree::grow()
 Vector<int> Tree::order() const
 {
   Vector<int> out, stack = {root};
+  /* BFA - every node once, whatever the links say. #make_tree gives a tree (the primary half is
+   * grown as one, the other half is its mirror image), but when that once did not hold, this loop
+   * used up the memory and crashed. A wrong link now costs a bone, not the program. */
+  Vector<bool> seen(children.size(), false);
   while (!stack.is_empty()) {
     const int u = stack.pop_last();
+    if (seen[u]) {
+      continue;
+    }
+    seen[u] = true;
     out.append(u);
     for (int k = children[u].size() - 1; k >= 0; k--) {
       stack.append(children[u][k]);
@@ -403,6 +411,12 @@ Tree make_tree(Graph &g, const int root)
   par[root] = -1;
   heap.push({0.0f, root});
   const bool use_primary = !g.primary.is_empty();
+  /* BFA - a root on the mirrored half (a piece without a node on the plane) grows nothing: its
+   * twin on the primary half makes both sides. #place_junctions of an earlier piece can link such
+   * a root to the plane (seen with a low Max Bones and a Variation). Growing from it, the
+   * mirroring below gave the root a parent of its own, and #Tree::order went round in that loop
+   * until the memory was used up. */
+  const bool mirrored_root = use_primary && !g.is_primary(root);
   while (!heap.empty()) {
     const auto [d, u] = heap.top();
     heap.pop();
@@ -410,7 +424,7 @@ Tree make_tree(Graph &g, const int root)
       continue;
     }
     for (const int v : g.adj[u]) {
-      if (use_primary && !g.is_primary(v)) {
+      if (mirrored_root || (use_primary && !g.is_primary(v))) {
         continue;
       }
       const float nd = d + math::distance(g.P[u], g.P[v]);
@@ -431,8 +445,11 @@ Tree make_tree(Graph &g, const int root)
     /* ... and mirrored: the mirror image of a node hangs on the mirror image of its parent (a
      * plane node is its own image), so both sides are the same tree. */
     for (const int v : reached) {
+      if (par[v] < 0) {
+        continue; /* The root (a node added later has no entry in #Graph::partner). */
+      }
       const int m = g.partner[v];
-      if (m != v && par[v] >= 0) {
+      if (m != v) {
         par[m] = g.partner[par[v]];
       }
     }

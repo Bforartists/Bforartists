@@ -115327,8 +115327,12 @@ msgid "Make a base rig from the active mesh. Other selected objects follow it as
 msgstr "用作用中網格產生基礎綁定。其他選取的物件作為服裝或道具跟隨它\n注意：這些綁定僅作為起始姿勢的綁定。請依需求調整"
 
 # BFA - machine translated, please review
-msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay"
-msgstr "刪除「網格生成骨架」或「從所選生成骨架」建立的骨架，以及它加入的頂點群組和骨架修改器，並讓物體恢復之前的父級。你自己的頂點群組和修改器會保留"
+msgid "Delete the armature that Armature from Mesh or Armature from Selection made, with the vertex groups and Armature modifiers it added, and give the objects the parents they had before. Your own vertex groups and modifiers stay. An object you attached to an armature yourself is only taken off it, with its Armature modifier, vertex groups and parent, and the armature stays"
+msgstr "刪除「網格生成骨架」或「從所選生成骨架」建立的骨架，以及它加入的頂點群組和骨架修改器，並讓物體恢復之前的父級。你自己的頂點群組和修改器會保留。你自己綁到骨架上的物體只會與它分離（連同骨架修改器、頂點群組和父級），骨架會保留"
+
+# BFA - machine translated, please review
+msgid "Also remove the vertex groups named like the bones from the objects you attached to an armature yourself"
+msgstr "同時從你自己綁到骨架上的物體中移除與骨骼同名的頂點群組"
 
 # BFA - machine translated, please review
 msgid "The mesh has %s triangles. This can take several minutes."
@@ -115551,8 +115555,8 @@ msgid "Armature from Mesh cancelled"
 msgstr "網格生成骨架已取消"
 
 # BFA - machine translated, please review
-msgid "No generated armature on the selected objects"
-msgstr "選取的物體上沒有生成的骨架"
+msgid "No armature to remove from the selected objects"
+msgstr "選取的物體上沒有可移除的骨架"
 
 # BFA - machine translated, please review
 msgid "Shape: Separate Pieces"
@@ -116116,6 +116120,18 @@ msgstr "動畫：保留在物體上，可能使其偏離骨骼（物件：%d）"
 # BFA - machine translated, please review
 msgid "Armature: kept - other objects still use it"
 msgstr "骨架：已保留 - 其他物體仍在使用"
+
+# BFA - machine translated, please review
+msgid "Vertex Groups: kept on %s - another armature still uses them (groups: %d)"
+msgstr "頂點群組：已在 %s 上保留 - 另一個骨架仍在使用（群組：%d）"
+
+# BFA - machine translated, please review
+msgid "Armature: kept - only the objects were unbound (objects: %d)"
+msgstr "骨架：已保留 - 僅解除了物體的綁定（物體：%d）"
+
+# BFA - machine translated, please review
+msgid "Remove Armature: skipped %s - linked or library override data, it cannot be edited"
+msgstr "移除骨架：已略過 %s - 連結資料或藏庫凌駕資料，無法編輯"
 
 # BFA - machine translated, please review
 msgid "Remove Armature: kept in the new place - moved since the armature was made (objects: %d)"
