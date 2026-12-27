@@ -20,7 +20,8 @@
  *
  * Invariants:
  * - The only selection is the BezTriple select flags of the F-Curves.
- * - Edits of a point in space write key values only, edits in time write key times only.
+ * - Edits of a point in space write key values only, edits in time write key times only. The
+ *   smooth brush also sets the keys it moves to Auto Clamped handles.
  * - A session never stores F-Curve or ID pointers between events: curves are found again by path
  *   and index, IDs by `session_uid`. It does not outlive the operator that owns it.
  * - Keys are only written through the animation API of Blender, so they are normal keys.
@@ -31,6 +32,7 @@
 #include <memory>
 #include <string>
 
+#include "BLI_function_ref.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
 #include "BLI_vector.hh"
@@ -112,14 +114,16 @@ constexpr float PICK_BONE_WINS = 6.0f;
 enum class EditKind : int8_t {
   /** Drag a key point: the pose at the key follows. */
   Move = 0,
-  /** Shift-drag a key point: the key moves in time, the path keeps its shape. */
+  /** Ctrl-drag a key point: the key moves in time, the path keeps its shape. */
   Slip = 1,
-  /** Ctrl-drag a key point: the key takes a pose further along the arc. */
+  /** Ctrl+Shift-drag a key point: the key takes a pose further along the arc. */
   Slide = 2,
   /** Drag a tangent handle. */
   Handle = 3,
   /** Drag a frame dot: the spacing bunches or spreads on the same curve. */
   Spacing = 4,
+  /** Shift-drag on a path: the smooth brush, see #smooth_begin. */
+  Smooth = 5,
 };
 
 struct EditInput {
@@ -155,6 +159,28 @@ void edit_cancel(bContext *C, EditSession &session);
 std::string edit_status(const EditSession &session);
 /** The frame the pressed key is at now, after the clamping of a time slip. */
 int edit_frame(const EditSession &session);
+
+/* The smooth brush. A stroke is an edit session like a drag: #edit_cancel puts everything back and
+ * #edit_finish keeps it. In between, #smooth_dab evens out the keys under the brush and
+ * #smooth_apply writes them. Each key goes a share of the way to the arc through its neighbouring
+ * keys, so a stroke removes jitter and keeps the overall curve. Positions only: key times and the
+ * first and last key of a path do not change. */
+
+/** Start a stroke on all paths the view of \a C shows. Null with the reason in \a r_error. */
+EditSessionPtr smooth_begin(bContext *C, std::string &r_error);
+/**
+ * One dab. \a weight gives the share of the brush at a world position: 0 outside, 1 in the centre.
+ * Nothing is written. Returns true when a key moved. \a r_ref: the key with the largest weight,
+ * untouched when the brush is over none.
+ */
+bool smooth_dab(EditSession &session,
+                float strength,
+                FunctionRef<float(const float3 &)> weight,
+                KeyRef &r_ref);
+/** Write the dabs since the last call. */
+void smooth_apply(bContext *C, EditSession &session);
+/** The reason when nothing under the brush could be edited during the whole stroke, else empty. */
+std::string smooth_refusal(const EditSession &session);
 
 /** What a drag shows while it runs, read by the gizmo. */
 struct EditFeedback {
@@ -192,6 +218,7 @@ void ANIM_OT_motion_path_select(wmOperatorType *ot);
 void ANIM_OT_motion_path_select_all(wmOperatorType *ot);
 void ANIM_OT_motion_path_select_box(wmOperatorType *ot);
 void ANIM_OT_motion_path_edit(wmOperatorType *ot);
+void ANIM_OT_motion_path_smooth(wmOperatorType *ot);
 void ANIM_OT_motion_path_key_insert(wmOperatorType *ot);
 void ANIM_OT_motion_path_key_delete(wmOperatorType *ot);
 void ANIM_OT_motion_path_handle_type(wmOperatorType *ot);

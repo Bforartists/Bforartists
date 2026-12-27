@@ -185235,8 +185235,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "播放动画时保持洋葱皮可见"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "洋葱皮的最高细分级别，越低越快"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "洋葱皮中表面细分和多级精度修改器的最高级别，越低越快。不会修改场景及其物体"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -185259,8 +185259,8 @@ msgid "Cache Status"
 msgstr "缓存状态"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "在视图中显示运动缓存的填充进度"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "在视图左上角显示运动缓存的填充进度，以及某项没有路径或洋葱皮的原因"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -185593,8 +185593,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "框选运动路径的关键点，Shift 添加，Ctrl 移除"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "拖动路径点：移动关键帧，按住 Shift 调整时间，按住 Ctrl 沿路径移动"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "拖动运动路径上的点：移动关键帧，按住 Ctrl 改变时间，按住 Ctrl 和 Shift 在相邻关键帧之间滑动"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -185742,8 +185742,8 @@ msgid "Length of the rotation axes"
 msgstr "旋转轴的长度"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "物体或骨骼上各点的附加路径，使旋转显示为弧线。网格发生形变的物体暂时不显示"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "显示物体或骨骼上各点的额外路径，使旋转呈现为弧线。对于变形网格，它们连接带有洋葱皮的帧"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -185760,3 +185760,56 @@ msgstr "高亮洋葱皮消失所需的秒数"
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "洋葱皮出现和消失所需的秒数"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "平滑笔刷的大小，在路径上按住 Shift 拖动"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "平滑笔刷划过一次对关键帧的抚平程度"
+
+# BFA - machine translated, please review
+msgid "No Subdivision Surface or Multires levels"
+msgstr "不使用表面细分和多级精度的级别"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "洋葱皮的着色方式"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "使用网格法线着色"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "显示面，占用内存更少，缓存填充更快"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "平滑运动路径"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "用笔刷扫过运动路径以抚平关键帧，笔画越长越平滑"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "平滑路径"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "轴向轨迹"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "用轴向颜色显示骨骼或物体 X、Y、Z 轴端点的路径，使旋转呈现为彩色弧线"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "轨迹长度"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "轴向轨迹的长度，1 为半个骨骼或半个物体。显示旋转轴时，旋转轴使用相同长度"

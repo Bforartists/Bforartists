@@ -17,6 +17,12 @@
  * only depends on the current input, never on the way the mouse took. #edit_cancel puts back the
  * first copy, bit for bit.
  *
+ * The smooth brush is different: its result depends on the way the mouse took. The positions of
+ * the keys are kept in the session and relaxed dab by dab, the curves are written from them in the
+ * same way (start state, then every moved key on top). The model of a key is made from the pose
+ * cached before the stroke and the values the curves had then, so it can be built at any time of
+ * the stroke, also while the cache is refilling.
+ *
  * The maths
  * ---------
  * The parents of a bone at a frame come from the immutable pose blocks of the motion cache, so no
@@ -1539,6 +1545,35 @@ struct Target {
   Channels values;
 };
 
+/* One key of a path for the smooth brush. */
+struct SmoothKey {
+  int frame = 0;
+  /** World position before the stroke, and where the brush has brought it. */
+  float3 start = float3(0.0f);
+  float3 pos = float3(0.0f);
+  /** False: the pose of the frame was not cached, the key stays. */
+  bool have = false;
+  /** From before the stroke, for the model. */
+  mc::PosePtr pose;
+  Channels values;
+  /** Index into the targets once the key is edited, -1 before. */
+  int target = -1;
+  /** Never edited: refused, or the key of a shared curve that another path edits. */
+  bool skip = false;
+};
+
+/** One shown path for the smooth brush. */
+struct SmoothColumn {
+  uint32_t object_uid = 0;
+  std::string object, bone;
+  PointMode mode = PointMode::Loc;
+  bool editable = false;
+  std::string reason;
+  Vector<std::string> bone_names;
+  /** All keys of the column, in time order, also those outside the path range. */
+  Vector<SmoothKey> keys;
+};
+
 }  // namespace
 
 class EditSession {
@@ -1562,6 +1597,13 @@ class EditSession {
   float error = 0.0f;
   std::string note;
   EditFeedback feedback;
+  /* Smooth brush. */
+  Vector<SmoothColumn> smooth;
+  /** Keys moved by dabs that are not written yet. */
+  bool smooth_dirty = false;
+  /** Something editable was under the brush, and why something else was not. */
+  bool smooth_touched = false;
+  std::string smooth_reason;
 };
 
 void EditSessionDeleter::operator()(EditSession *session) const
@@ -1751,11 +1793,13 @@ int driving_index_count(const Target &target)
   return target.mode == PointMode::Loc ? 3 : rotation_size(target.rotmode);
 }
 
-/** Create the driving curves and keys a value edit needs, without changing the motion. */
-void prepare_keys(bContext *C, EditSession &session)
+/** Create the driving curves and keys a value edit needs, without changing the motion. The curves
+ * have to be in their start state. \a select: select the keys, as a drag does; the brush leaves
+ * the selection alone. */
+void prepare_keys(bContext *C, EditSession &session, const int first = 0, const bool select = true)
 {
   Main *bmain = CTX_data_main(C);
-  for (const Target &target : session.targets) {
+  for (const Target &target : session.targets.as_span().drop_front(first)) {
     Object *ob = target_object(bmain, target);
     animrig::slot_handle_t slot;
     animrig::Action *action = ob ? object_action(*ob, slot) : nullptr;
@@ -1794,9 +1838,14 @@ void prepare_keys(bContext *C, EditSession &session)
         state.created = true;
         session.curves.append(std::move(state));
       }
-      insert_key_on_curve(*fcu, target.frame, reason);
+      const bool added = insert_key_on_curve(*fcu, target.frame, reason);
       if (const int i = find_key(*fcu, target.frame); i >= 0) {
-        key_select_set(fcu->bezt[i], true);
+        if (select) {
+          key_select_set(fcu->bezt[i], true);
+        }
+        else if (added) {
+          key_select_set(fcu->bezt[i], selected.contains(target.frame));
+        }
       }
     }
   }
@@ -1805,10 +1854,10 @@ void prepare_keys(bContext *C, EditSession &session)
 }
 
 /** The curves the edit of this target writes, with the key index at its frame. */
-Vector<std::pair<FCurve *, int>> driving_keys(Object &ob, const Target &target)
+Vector<std::pair<FCurve *, int>> driving_keys(const Span<FCurve *> curves, const Target &target)
 {
   Vector<std::pair<FCurve *, int>> result;
-  for (FCurve *fcu : column_curves(ob, target.bone)) {
+  for (FCurve *fcu : curves) {
     if (curve_is_driving(*fcu, target.bone, target.mode, target.rotmode) &&
         fcu->array_index < driving_index_count(target))
     {
@@ -1821,10 +1870,17 @@ Vector<std::pair<FCurve *, int>> driving_keys(Object &ob, const Target &target)
   return result;
 }
 
+Vector<std::pair<FCurve *, int>> driving_keys(Object &ob, const Target &target)
+{
+  return driving_keys(column_curves(ob, target.bone), target);
+}
+
 /** A curve with the keys an update moved: key index to value change. */
 struct MovedKeys {
   const Object *ob = nullptr;
   Map<int, float> deltas;
+  /** Keys that got new automatic handles (the smooth brush): their handles are not put back. */
+  Set<int> automatic;
 };
 
 /** Recalculate automatic handles after a value edit. Key times never change, and handles that are
@@ -1840,7 +1896,10 @@ void recalc_after_value(const EditSession &session, FCurve &fcu, const MovedKeys
   for (const int i : IndexRange(fcu.totvert)) {
     BezTriple &bezt = fcu.bezt[i];
     const BezTriple &old = (*start)[i];
-    if (ELEM(old.h1, HD_FREE, HD_ALIGN) && ELEM(old.h2, HD_FREE, HD_ALIGN)) {
+    if (moved.automatic.contains(i)) {
+      bezt.vec[1][0] = old.vec[1][0];
+    }
+    else if (ELEM(old.h1, HD_FREE, HD_ALIGN) && ELEM(old.h2, HD_FREE, HD_ALIGN)) {
       for (const int j : IndexRange(3)) {
         bezt.vec[j][0] = old.vec[j][0];
         bezt.vec[j][1] = old.vec[j][1] + moved.deltas.lookup_default(i, 0.0f);
@@ -1858,9 +1917,10 @@ void write_key_values(EditSession &session,
                       Object &ob,
                       const Target &target,
                       const Channels &c,
+                      const Span<std::pair<FCurve *, int>> keys,
                       Map<FCurve *, MovedKeys> &r_moved)
 {
-  for (const auto &[fcu, i] : driving_keys(ob, target)) {
+  for (const auto &[fcu, i] : keys) {
     const float value = channel_value(c, target.mode, fcu->array_index);
     const float delta = value - fcu->bezt[i].vec[1][1];
     BKE_fcurve_keyframe_move_value_with_handles(&fcu->bezt[i], value);
@@ -1893,13 +1953,46 @@ void changed_span(Object &ob, const std::string &bone, const int frame, float &r
   }
 }
 
+/**
+ * The span of frames whose motion the smooth brush reaches from the key at \a frame. It makes the
+ * handles automatic, and the automatic handles of the neighbour keys follow the value, so the
+ * motion changes up to two keys out. With Continuous Acceleration (the handle smoothing of a
+ * curve) the handles are solved over the whole curve: all frames then.
+ */
+void smooth_span(Object &ob, const std::string &bone, const int frame, float &r_lo, float &r_hi)
+{
+  r_lo = -FLT_MAX;
+  r_hi = FLT_MAX;
+  const Vector<FCurve *> curves = column_curves(ob, bone);
+  for (const FCurve *fcu : curves) {
+    if (fcu->auto_smoothing != FCURVE_SMOOTH_NONE) {
+      return;
+    }
+  }
+  /* In ascending order. */
+  const Vector<int> keys = frames_of(curves);
+  const int64_t i = std::lower_bound(keys.begin(), keys.end(), frame) - keys.begin();
+  if (i >= 2) {
+    r_lo = float(keys[i - 2]);
+  }
+  if (i + 2 < keys.size()) {
+    r_hi = float(keys[i + 2]);
+  }
+}
+
 void tag_targets(bContext *C, const EditSession &session)
 {
   Main *bmain = CTX_data_main(C);
   for (const Target &target : session.targets) {
     if (Object *ob = target_object(bmain, target)) {
       float lo, hi;
-      changed_span(*ob, target.bone, target.frame + session.delta, lo, hi);
+      if (session.kind == EditKind::Smooth) {
+        /* Cancel and confirm must reach as far as the dabs did (#smooth_apply). */
+        smooth_span(*ob, target.bone, target.frame, lo, hi);
+      }
+      else {
+        changed_span(*ob, target.bone, target.frame + session.delta, lo, hi);
+      }
       tag_keys(C, *ob, lo, hi);
     }
   }
@@ -2403,6 +2496,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
                            *owner,
                            target,
                            target.model.solve(target.values, target.model.point0 + input.delta),
+                           driving_keys(*owner, target),
                            moved);
         }
       }
@@ -2446,7 +2540,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       const Channels solved = pressed.model.solve(along, target);
       session.error = math::distance(pressed.model.point(solved), target);
       Map<FCurve *, MovedKeys> moved;
-      write_key_values(session, *ob, pressed, solved, moved);
+      write_key_values(session, *ob, pressed, solved, driving_keys(*ob, pressed), moved);
       recalc_moved(session, moved);
       break;
     }
@@ -2504,8 +2598,326 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       }
       break;
     }
+    case EditKind::Smooth:
+      break;
   }
   tag_targets(C, session);
+}
+
+EditSessionPtr smooth_begin(bContext *C, std::string &r_error)
+{
+  Main *bmain = CTX_data_main(C);
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  if (!snapshot) {
+    r_error = TIP_("Nothing to edit");
+    return nullptr;
+  }
+  if (CTX_data_scene(C)->r.framelen != 1.0f) {
+    r_error = TIP_("Not possible with time stretching");
+    return nullptr;
+  }
+  EditSessionPtr session(MEM_new<EditSession>(__func__));
+  session->kind = EditKind::Smooth;
+
+  const Set<uint32_t> visible = view_visible_objects(C);
+  Set<uint32_t> synced;
+  Object *first = nullptr;
+  for (const int p : snapshot->paths.index_range()) {
+    const PathData &path = *snapshot->paths[p];
+    if (!visible.contains(path.object_uid)) {
+      continue;
+    }
+    KeyRef ref;
+    pick_to_ref(*snapshot, {PickKind::Dot, p, 0}, ref);
+    Object *ob = object_by_name(bmain, ref.object);
+    if (!ob || ob->id.session_uid != path.object_uid) {
+      continue;
+    }
+    SmoothColumn column;
+    column.object_uid = path.object_uid;
+    column.object = ref.object;
+    column.bone = path.bone;
+    column.editable = column_editable(*ob, path.bone, column.reason);
+    column.mode = column_point_mode(*ob, path.bone);
+    const Vector<FCurve *> curves = column_curves(*ob, path.bone);
+    mc::Handle cache;
+    int bone_index = -1;
+    if (column.editable) {
+      cache = cache_of(C, *ob);
+      if (synced.add(path.object_uid)) {
+        mc::sync(cache);
+      }
+      column.bone_names = mc::bone_names(cache);
+      bone_index = path.bone.empty() ? -1 :
+                                       int(column.bone_names.as_span().first_index_try(path.bone));
+    }
+    for (const int frame : frames_of(curves)) {
+      SmoothKey key;
+      key.frame = frame;
+      if (column.editable) {
+        /* Only what is cached: nothing is evaluated for a stroke. */
+        key.pose = mc::frame_data(cache, frame).poses;
+        if (key.pose &&
+            (path.bone.empty() || (bone_index >= 0 && bone_index < key.pose->heads.size())))
+        {
+          key.have = true;
+          key.start = bone_index < 0                ? key.pose->object_to_world.location() :
+                      column.mode == PointMode::Loc ? key.pose->heads[bone_index] :
+                                                      key.pose->tails[bone_index];
+          key.values = channels_at(*ob, path.bone, curves, float(frame));
+        }
+      }
+      else {
+        /* Only to tell whether the brush was over the path. */
+        const int i = frame - path.frame_start;
+        if (i >= 0 && i < path.positions.size() && (path.flags[i] & (PATH_FRAME_CACHED))) {
+          key.have = true;
+          key.start = path.positions[i];
+        }
+      }
+      key.pos = key.start;
+      column.keys.append(std::move(key));
+    }
+    first = first ? first : ob;
+    session->smooth.append(std::move(column));
+  }
+  if (!first) {
+    r_error = TIP_("Nothing to edit");
+    return nullptr;
+  }
+  session->curves = snapshot_curves(C, *first);
+  store_start(bmain, *session);
+  session->prepared = true;
+  session->feedback.kind = EditKind::Smooth;
+  active_feedback = &session->feedback;
+  return session;
+}
+
+/**
+ * Where the neighbouring keys put key \a i: the cubic through two keys on each side, in time. A
+ * circle or an arc stays about as it is, a zigzag does not. At an end of the keys a quadratic
+ * through three, else the line between the two. False without both direct neighbours.
+ */
+static bool smooth_estimate(const Span<SmoothKey> keys, const int i, float3 &r_estimate)
+{
+  if (i <= 0 || i >= keys.size() - 1 || !keys[i - 1].have || !keys[i + 1].have) {
+    return false;
+  }
+  Vector<int, 4> nodes = {i - 1, i + 1};
+  if (i >= 2 && keys[i - 2].have) {
+    nodes.append(i - 2);
+  }
+  if (i + 2 < keys.size() && keys[i + 2].have) {
+    nodes.append(i + 2);
+  }
+  float3 sum(0.0f);
+  float reach = 0.0f;
+  for (const int a : nodes) {
+    float weight = 1.0f;
+    for (const int b : nodes) {
+      if (a != b) {
+        weight *= float(keys[i].frame - keys[b].frame) / float(keys[a].frame - keys[b].frame);
+      }
+    }
+    sum += keys[a].pos * weight;
+    reach += std::abs(weight);
+  }
+  if (reach > 3.0f) {
+    /* Very uneven key distances make the curve swing far out. */
+    const float t = float(keys[i].frame - keys[i - 1].frame) /
+                    float(keys[i + 1].frame - keys[i - 1].frame);
+    sum = math::interpolate(keys[i - 1].pos, keys[i + 1].pos, t);
+  }
+  r_estimate = sum;
+  return true;
+}
+
+bool smooth_dab(EditSession &session,
+                const float strength,
+                const FunctionRef<float(const float3 &)> weight,
+                KeyRef &r_ref)
+{
+  bool moved = false;
+  float best = 0.0f;
+  for (SmoothColumn &column : session.smooth) {
+    /* All new positions from the old ones, so the direction of the keys does not matter. */
+    Vector<std::pair<int, float3>> changes;
+    for (const int i : column.keys.index_range()) {
+      const SmoothKey &key = column.keys[i];
+      const float w = key.have ? weight(key.pos) : 0.0f;
+      if (w <= 0.0f) {
+        continue;
+      }
+      if (!column.editable) {
+        session.smooth_reason = column.reason;
+        continue;
+      }
+      if (key.skip) {
+        continue;
+      }
+      if (w > best) {
+        best = w;
+        r_ref = {column.object, column.bone, key.frame};
+      }
+      float3 estimate;
+      if (!smooth_estimate(column.keys, i, estimate)) {
+        /* An end of the path, it stays. */
+        session.smooth_touched = true;
+        continue;
+      }
+      const float3 step = (estimate - key.pos) * (strength * w * choice::SMOOTH_STEP);
+      if (math::length_squared(step) > 0.0f) {
+        changes.append({i, key.pos + step});
+      }
+    }
+    for (const auto &[i, pos] : changes) {
+      column.keys[i].pos = pos;
+      moved = true;
+    }
+  }
+  session.smooth_dirty |= moved;
+  return moved;
+}
+
+/** The model of a key from before the stroke. False with the reason when it can't be edited. */
+static bool smooth_target(Object &ob,
+                          const SmoothColumn &column,
+                          const SmoothKey &key,
+                          Target &r_target,
+                          std::string &r_reason)
+{
+  r_target.object_uid = column.object_uid;
+  r_target.object = column.object;
+  r_target.bone = column.bone;
+  r_target.frame = key.frame;
+  r_target.mode = column.mode;
+  r_target.rotmode = column_rotmode(ob, column.bone);
+  r_target.pose = key.pose;
+  r_target.values = key.values;
+  if (!model_build(ob,
+                   column.bone,
+                   column.mode,
+                   *key.pose,
+                   column.bone_names,
+                   key.values,
+                   r_target.model,
+                   r_reason))
+  {
+    return false;
+  }
+  for (const FCurve *fcu : column_curves(ob, column.bone)) {
+    if (curve_is_driving(*fcu, column.bone, r_target.mode, r_target.rotmode) &&
+        !can_insert_key(*fcu, key.frame, r_reason))
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+void smooth_apply(bContext *C, EditSession &session)
+{
+  if (!session.smooth_dirty) {
+    return;
+  }
+  session.smooth_dirty = false;
+  Main *bmain = CTX_data_main(C);
+  restore_start(bmain, session);
+
+  /* Keys the brush reached for the first time get their model and their curves. */
+  const int first_new = int(session.targets.size());
+  for (SmoothColumn &column : session.smooth) {
+    Object *ob = object_by_name(bmain, column.object);
+    for (SmoothKey &key : column.keys) {
+      if (!ob || !column.editable || key.target >= 0 || key.skip || key.pos == key.start) {
+        continue;
+      }
+      /* A shared Action gives several paths the same keys: they are edited once. */
+      const bool shared = std::any_of(
+          session.targets.begin(), session.targets.end(), [&](const Target &other) {
+            return other.frame == key.frame && other.bone == column.bone &&
+                   same_curves(*target_object(bmain, other), *ob);
+          });
+      Target target;
+      std::string reason;
+      if (shared || !smooth_target(*ob, column, key, target, reason)) {
+        key.skip = true;
+        key.pos = key.start;
+        session.smooth_reason = shared ? session.smooth_reason : reason;
+        continue;
+      }
+      key.target = int(session.targets.size());
+      session.targets.append(std::move(target));
+      session.smooth_touched = true;
+    }
+  }
+  if (first_new < session.targets.size()) {
+    prepare_keys(C, session, first_new, false);
+  }
+
+  /* The curves of each column, found once: a large rig has thousands of curves. */
+  struct Changed {
+    Object *ob;
+    float lo, hi;
+  };
+  Map<uint32_t, Changed> changed;
+  Map<FCurve *, MovedKeys> moved;
+  for (SmoothColumn &column : session.smooth) {
+    Object *ob = object_by_name(bmain, column.object);
+    if (!ob || !column.editable) {
+      continue;
+    }
+    Vector<FCurve *> curves;
+    for (const int i : column.keys.index_range()) {
+      SmoothKey &key = column.keys[i];
+      if (key.target < 0 || key.pos == key.start) {
+        continue;
+      }
+      const Target &target = session.targets[key.target];
+      /* A bone or object follows its parent: of two moved keys on one chain at one frame only the
+       * upper one is written, or the lower one would move twice. */
+      const bool follows = std::any_of(
+          session.targets.begin(), session.targets.end(), [&](const Target &other) {
+            return &other != &target && other.frame == target.frame &&
+                   other.bone.empty() == target.bone.empty() &&
+                   is_below(*ob, target.bone, *target_object(bmain, other), other.bone);
+          });
+      if (follows) {
+        key.pos = key.start;
+        continue;
+      }
+      if (curves.is_empty()) {
+        curves = column_curves(*ob, column.bone);
+      }
+      const Channels solved = target.model.solve(target.values,
+                                                 target.model.point0 + (key.pos - key.start));
+      /* A bone tip stays on its sphere around the head: go on from where it really is. */
+      key.pos = key.start + (target.model.point(solved) - target.model.point0);
+      const Vector<std::pair<FCurve *, int>> driving = driving_keys(curves, target);
+      for (const auto &[fcu, index] : driving) {
+        fcu->bezt[index].h1 = fcu->bezt[index].h2 = HD_AUTO_ANIM;
+      }
+      write_key_values(session, *ob, target, solved, driving, moved);
+      for (const auto &[fcu, index] : driving) {
+        moved.lookup(fcu).automatic.add(index);
+      }
+      /* The object is evaluated again when the current frame is within the reach of the key. */
+      float lo, hi;
+      smooth_span(*ob, column.bone, key.frame, lo, hi);
+      Changed &item = changed.lookup_or_add(column.object_uid, {ob, lo, hi});
+      item.lo = std::min(item.lo, lo);
+      item.hi = std::max(item.hi, hi);
+    }
+  }
+  recalc_moved(session, moved);
+  for (const Changed &item : changed.values()) {
+    tag_keys(C, *item.ob, item.lo, item.hi);
+  }
+}
+
+std::string smooth_refusal(const EditSession &session)
+{
+  return session.smooth_touched ? std::string() : session.smooth_reason;
 }
 
 bool edit_finish(bContext *C, EditSession &session)
@@ -2570,6 +2982,13 @@ int edit_frame(const EditSession &session)
 
 std::string edit_status(const EditSession &session)
 {
+  if (session.kind == EditKind::Smooth) {
+    std::string text = IFACE_("Smooth path");
+    if (session.targets.size() > 0) {
+      text += fmt::format(fmt::runtime(IFACE_(", {} keys")), session.targets.size());
+    }
+    return text;
+  }
   std::string text;
   const Target &pressed = session.targets.first();
   switch (session.kind) {
@@ -2590,6 +3009,8 @@ std::string edit_status(const EditSession &session)
       break;
     case EditKind::Spacing:
       text = IFACE_("Change spacing");
+      break;
+    case EditKind::Smooth:
       break;
   }
   if (session.limit) {

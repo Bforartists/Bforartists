@@ -1892,6 +1892,7 @@ void ED_operatortypes_anim()
   WM_operatortype_append(ANIM_OT_motion_path_select_all);
   WM_operatortype_append(ANIM_OT_motion_path_select_box);
   WM_operatortype_append(ANIM_OT_motion_path_edit);
+  WM_operatortype_append(ANIM_OT_motion_path_smooth);
   WM_operatortype_append(ANIM_OT_motion_path_key_insert);
   WM_operatortype_append(ANIM_OT_motion_path_key_delete);
   WM_operatortype_append(ANIM_OT_motion_path_handle_type);

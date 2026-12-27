@@ -186086,8 +186086,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "アニメーションの再生中もオニオンスキンを表示したままにする"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "オニオンスキンの最大細分化レベル。低いほど高速"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "オニオンスキンでのサブディビジョンサーフェスと多重解像度モディファイアーの最大レベル。低いほど高速です。シーンとオブジェクトは変更されません"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -186110,8 +186110,8 @@ msgid "Cache Status"
 msgstr "キャッシュ状況"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "モーションキャッシュの充填状況をビューポートに表示"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "モーションキャッシュの充填状況と、パスやオニオンスキンが表示されない理由をビューポート左上に表示します"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -186444,8 +186444,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "矩形内のモーションパスのキーポイントを選択します。Shift で追加、Ctrl で除外"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "パスのポイントをドラッグ：キーを移動。Shift で時間移動、Ctrl でパスに沿って移動"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "モーションパスの点をドラッグ: キーを移動、Ctrlで時間方向、Ctrl+Shiftで隣り合うキーの間を移動"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -186593,8 +186593,8 @@ msgid "Length of the rotation axes"
 msgstr "回転軸の長さ"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "オブジェクトまたはボーン上の点の追加の軌跡で、回転が弧として見えます。メッシュが変形するオブジェクトにはまだ表示されません"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "回転が弧として見えるように、オブジェクトやボーン上の点の追加パスを表示します。変形するメッシュではオニオンスキンのあるフレームを結びます"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -186611,3 +186611,56 @@ msgstr "ハイライトされたオニオンスキンが消えるまでの秒数
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "オニオンスキンが現れる・消えるまでの秒数"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "スムーズブラシの大きさ。パス上でShift+ドラッグします"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "スムーズブラシの一回のストロークでキーをならす度合い"
+
+# BFA - machine translated, please review
+msgid "No Subdivision Surface or Multires levels"
+msgstr "サブディビジョンサーフェスと多重解像度のレベルなし"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "オニオンスキンのシェーディング方法"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "メッシュの法線でシェーディングします"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "面を表示します。メモリ使用量が少なく、キャッシュの充填が速くなります"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "モーションパスをスムーズ"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "モーションパスをブラシでなぞってキーをならします。長くなぞるほど滑らかになります"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "パスをスムーズ"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "軸の軌跡"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "ボーンやオブジェクトのX、Y、Z軸の先端の軌跡を軸の色で表示し、回転が色付きの弧として見えるようにします"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "軌跡の長さ"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "軸の軌跡の長さ。1はボーンまたはオブジェクトの半分です。回転軸を表示している間は同じ長さになります"

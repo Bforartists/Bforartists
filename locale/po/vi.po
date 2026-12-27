@@ -185170,8 +185170,8 @@ msgid "Keep the onion skins visible while the animation plays"
 msgstr "Giữ vỏ hành hiển thị khi hoạt ảnh đang phát"
 
 # BFA - machine translated, please review
-msgid "Highest subdivision level of the onion skins, lower is faster"
-msgstr "Mức phân chia cao nhất của vỏ hành, thấp hơn thì nhanh hơn"
+msgid "Highest level of Subdivision Surface and Multires modifiers in the onion skins, lower is faster. The scene and its objects are not changed"
+msgstr "Mức cao nhất của các bộ điều chỉnh Bề Mặt Chia Nhỏ và Đa Độ Phân Giải trong lớp vỏ hành, thấp hơn thì nhanh hơn. Cảnh và các đối tượng của nó không bị thay đổi"
 
 # BFA - machine translated, please review
 msgid "Memory (MB)"
@@ -185194,8 +185194,8 @@ msgid "Cache Status"
 msgstr "Trạng thái bộ đệm"
 
 # BFA - machine translated, please review
-msgid "Show in the viewport how far the motion cache is filled"
-msgstr "Hiện trong khung nhìn mức đầy của bộ đệm chuyển động"
+msgid "Show at the top left of the viewport how far the motion cache is filled and why something has no path or onion skin"
+msgstr "Hiển thị ở góc trên bên trái khung nhìn bộ đệm chuyển động đã đầy đến đâu và vì sao một thứ không có đường đi hay vỏ hành"
 
 # BFA - machine translated, please review
 msgid "Pick Radius"
@@ -185528,8 +185528,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Chọn các điểm khóa của đường đi bằng khung, Shift để thêm, Ctrl để bớt"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Shift in time, with Ctrl along the path"
-msgstr "Kéo một điểm đường đi: di chuyển khóa, giữ Shift theo thời gian, giữ Ctrl dọc đường đi"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
+msgstr "Kéo một điểm trên đường chuyển động: di chuyển khóa, giữ Ctrl để đổi thời gian, giữ Ctrl và Shift để trượt giữa các khóa lân cận"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -185677,8 +185677,8 @@ msgid "Length of the rotation axes"
 msgstr "Độ dài của các trục xoay"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
-msgstr "Các đường bổ sung của những điểm trên đối tượng hoặc xương, để một lần xoay hiện ra thành cung. Đối tượng có lưới bị biến dạng chưa hiển thị đường nào"
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
+msgstr "Các đường đi bổ sung của những điểm trên đối tượng hoặc xương, để phép xoay hiện ra như một cung. Trên lưới biến dạng, chúng nối các khung hình có vỏ hành"
 
 # BFA - machine translated, please review
 msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
@@ -185695,3 +185695,56 @@ msgstr "Số giây để lớp bóc vỏ hành được tô sáng biến mất"
 # BFA - machine translated, please review
 msgid "Seconds onion skins take to appear and go away"
 msgstr "Số giây để các lớp bóc vỏ hành hiện ra và biến mất"
+
+# BFA - machine translated, please review
+msgid "Size of the smooth brush, Shift-drag on a path"
+msgstr "Kích thước cọ làm mượt, giữ Shift và kéo trên đường đi"
+
+# BFA - machine translated, please review
+msgid "How much one pass of the smooth brush evens out the keys"
+msgstr "Mức độ một lượt cọ làm mượt san đều các khóa"
+
+# BFA - machine translated, please review
+msgid "No Subdivision Surface or Multires levels"
+msgstr "Không dùng mức của Bề Mặt Chia Nhỏ hay Đa Độ Phân Giải"
+
+# BFA - machine translated, please review
+msgid "How the onion skins are shaded"
+msgstr "Cách tô bóng các lớp vỏ hành"
+
+# BFA - machine translated, please review
+msgid "Shade with the normals of the mesh"
+msgstr "Tô bóng theo pháp tuyến của lưới"
+
+# BFA - machine translated, please review
+msgid "Show the faces, uses less memory and fills the cache faster"
+msgstr "Hiển thị các mặt, dùng ít bộ nhớ hơn và làm đầy bộ đệm nhanh hơn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Smooth Motion Path"
+msgstr "Làm Mượt Đường Chuyển Động"
+
+# BFA - machine translated, please review
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
+msgstr "Quét cọ lên đường chuyển động để san đều các khóa, nét càng dài càng mượt"
+
+# BFA - machine translated, please review
+msgid "Smooth path"
+msgstr "Làm mượt đường đi"
+
+# BFA - machine translated, please review
+msgid "Axis Tracers"
+msgstr "Vệt Trục"
+
+# BFA - machine translated, please review
+msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
+msgstr "Đường đi của đầu các trục X, Y và Z của xương hoặc đối tượng, theo màu trục, để phép xoay hiện ra thành các cung có màu"
+
+# BFA - machine translated, please review
+msgid "Tracer Length"
+msgstr "Độ Dài Vệt"
+
+# BFA - machine translated, please review
+msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
+msgstr "Độ dài vệt trục, 1 là nửa xương hoặc nửa đối tượng. Các trục xoay dùng cùng độ dài khi đang hiển thị"
