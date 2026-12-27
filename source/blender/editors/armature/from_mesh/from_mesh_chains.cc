@@ -111,7 +111,7 @@ constexpr int ROLE_MAX_PAIRS = 3;
  * limbs and are not counted (#7373). At Detail High a realistic human has pairs at the nose, the
  * eyes and the chest, 0.07 of the leg length or less, against 0.72 for the arms: they took the
  * names of arms and legs away. */
-constexpr float ROLE_SMALL_PAIR = 0.2f;
+constexpr float ROLE_SMALL_PAIR = 0.1f;
 
 /**
  * Head and tail rule (#fix_head_and_tail): a midline stub on the first half of the main chain is
