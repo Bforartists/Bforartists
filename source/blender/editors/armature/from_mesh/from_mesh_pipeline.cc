@@ -2689,6 +2689,7 @@ class AutoProbes {
     options_.symmetry = opts.symmetry;
     options_.symmetry_tolerance = opts.symmetry_tolerance;
     options_.recognize_parts = opts.recognize_parts;
+    options_.rigid_parts = opts.rigid_parts;
     options_.auto_blocks = false;
   }
 
@@ -2767,8 +2768,12 @@ struct AutoPick {
   bool large_parts = false;
 };
 
-/** The rules that do not depend on what the center lines of Auto would do. */
-static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, AutoProbes &probes)
+/** The rules that do not depend on what the center lines of Auto would do. `blocks_only`: only the
+ * one for a figure of boxes, see #analyse_rig_bare. */
+static AutoPick pick_by_rules(const AnalysisInput &in,
+                              const RigOptions &opts,
+                              const bool blocks_only,
+                              AutoProbes &probes)
 {
   const ShapeMeasures measures = measure_shape(in.mesh);
   const bool boxy = looks_boxy(in.mesh);
@@ -2794,12 +2799,15 @@ static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, A
                         probes.shape(Shape::Auto).method == "PIECES" &&
                         !leaves_top_pair_bare(in.mesh, blocks, probes.shape(Shape::Auto));
       if (!ears && (blocks.clear_figure ||
-                    (probes.real_pieces() &&
+                    (!blocks_only && probes.real_pieces() &&
                      deform_bones(probes.shape(Shape::Pieces)) < deform_bones(blocks))))
       {
         return {Shape::Blocks, AutoRule::None};
       }
     }
+  }
+  if (blocks_only) {
+    return none;
   }
   /* BFA - many box-like parts that are no figure (#7373): one bone each. A thin one is left to
    * the next rule. */
@@ -2855,12 +2863,13 @@ static AutoPick pick_by_rules(const AnalysisInput &in, const RigOptions &opts, A
 /** Shape Auto: the rules, then the center line pick. */
 static RigResult analyse_rig_auto(const AnalysisInput &in,
                                   const RigOptions &opts,
+                                  const bool blocks_only,
                                   ProgressFn progress)
 {
   AutoProbes probes(in, opts, progress);
-  AutoPick pick = pick_by_rules(in, opts, probes);
+  AutoPick pick = pick_by_rules(in, opts, blocks_only, probes);
   Shape chosen = pick.shape;
-  if (!probes.stopped() && pick.shape == Shape::Auto) {
+  if (!probes.stopped() && pick.shape == Shape::Auto && !blocks_only) {
     const RigResult &as_auto = probes.shape(Shape::Auto);
     if (as_auto.method == "PIECES" && as_auto.fallback == FallbackKind::None && !pick.boxy) {
       /* BFA - Separate Pieces of the center line step only for parts that are straight or boxes
@@ -2912,13 +2921,13 @@ static RigResult analyse_rig_bare(const AnalysisInput &in,
                                   const RigOptions &opts,
                                   ProgressFn progress)
 {
-  /* BFA - Weights Rigid and Group Small Parts ask for pieces themselves, and several selected
-   * objects are separate parts by the user's own choice: Auto does with them what the center line
-   * pick does (Separate Pieces included). */
-  if (opts.shape == Shape::Auto && !opts.rigid_parts && !opts.group_small_parts &&
-      in.object_offsets.size() <= 2 && !in.mesh.positions.is_empty())
-  {
-    return analyse_rig_auto(in, opts, progress);
+  if (opts.shape == Shape::Auto && !opts.group_small_parts && !in.mesh.positions.is_empty()) {
+    /* BFA - Weights Rigid and Group Small Parts ask for pieces themselves, and several objects are
+     * separate parts by the user's own choice: Auto does with them what the center line pick does
+     * (Separate Pieces included). A figure of boxes still gets Blocks, which fits Weights Rigid
+     * best of all; not with Group Small Parts, which is about the pieces. */
+    const bool blocks_only = opts.rigid_parts || in.object_offsets.size() > 2;
+    return analyse_rig_auto(in, opts, blocks_only, progress);
   }
   return analyse_rig_shape(in, opts, false, progress);
 }
