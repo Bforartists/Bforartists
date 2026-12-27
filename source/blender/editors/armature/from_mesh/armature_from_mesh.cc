@@ -3075,6 +3075,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   double last_poll = now_seconds();
   auto progress = [&](const float f) {
     cursor.update(ANALYSE_SHARE * f);
+    /* A stop stays a stop: a call inside the poll interval must not answer "go on" again. */
+    if (stopped_by_user) {
+      return false;
+    }
     const double now = now_seconds();
     if (now - last_poll >= ESC_POLL_SECONDS) {
       last_poll = now;
