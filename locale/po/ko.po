@@ -169418,6 +169418,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "셰이프: 블록 - 메시가 상자로 이루어져 있음"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "셰이프: 분리된 조각 - 상자 모양의 부분이 많음"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "셰이프: 분리된 조각 - 모서리가 직각인 얇은 부분"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "셰이프: 덩어리 - 두꺼운 덩어리 하나"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "셰이프: 덩어리 - 여러 개의 큰 부분으로 이루어진 캐릭터"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "셰이프: 블록 - 변경한 일부 옵션은 적용되지 않음"
 

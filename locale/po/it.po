@@ -86857,6 +86857,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Forma: Blocchi - la mesh è fatta di scatole"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Forma: Pezzi separati - molti pezzi simili a scatole"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Forma: Pezzi separati - pezzi sottili con bordi ad angolo retto"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Forma: Massa - un unico blocco spesso"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Forma: Massa - un personaggio composto da diversi pezzi grandi"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Forma: Blocchi - alcune opzioni modificate non si applicano"
 

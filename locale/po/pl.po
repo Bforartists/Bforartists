@@ -185951,6 +185951,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Kształt: Bloki - siatka składa się z pudełek"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Kształt: Oddzielne części - wiele części podobnych do pudełek"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Kształt: Oddzielne części - cienkie części o prostokątnych krawędziach"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Kształt: Blob - jedna gruba bryła"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Kształt: Blob - postać z kilku dużych części"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Kształt: Bloki - niektóre zmienione opcje nie mają zastosowania"
 

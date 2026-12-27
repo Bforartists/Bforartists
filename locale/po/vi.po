@@ -185987,6 +185987,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Hình Dạng: Khối Hộp - khung lưới được tạo từ các hình hộp"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Hình Dạng: Các Mảnh Tách Rời - nhiều phần giống hình hộp"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Hình Dạng: Các Mảnh Tách Rời - các phần mỏng có cạnh vuông"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Hình Dạng: Khối - một khối dày duy nhất"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Hình Dạng: Khối - một nhân vật gồm nhiều phần lớn"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Hình Dạng: Khối Hộp - một số tùy chọn đã đổi không áp dụng"
 

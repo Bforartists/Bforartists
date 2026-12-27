@@ -186053,6 +186053,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Форма: Блоки - меш состоит из коробок"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Форма: Отдельные части - много частей, похожих на коробки"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Форма: Отдельные части - тонкие части с прямоугольными краями"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Форма: Комок - один толстый ком"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Форма: Комок - персонаж из нескольких крупных частей"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Форма: Блоки - некоторые изменённые параметры не действуют"
 

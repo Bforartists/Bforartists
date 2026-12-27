@@ -105707,6 +105707,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Форма: Блоки - сітка складається з коробок"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Форма: Окремі частини - багато частин, схожих на коробки"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Форма: Окремі частини - тонкі частини з прямокутними краями"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Форма: Брила - одна товста грудка"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Форма: Брила - персонаж із кількох великих частин"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Форма: Блоки - деякі змінені параметри не діють"
 

@@ -75878,6 +75878,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Form: Blöcke - die Masche besteht aus Kästen"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Form: Getrennte Teile - viele kastenartige Teile"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Form: Getrennte Teile - dünne Teile mit rechtwinkligen Kanten"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Form: Klumpen - ein einziger dicker Klumpen"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Form: Klumpen - eine Figur aus mehreren großen Teilen"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Form: Blöcke - einige geänderte Optionen gelten nicht"
 

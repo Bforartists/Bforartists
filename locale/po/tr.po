@@ -138864,6 +138864,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Şekil: Bloklar - örgü kutulardan oluşuyor"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Şekil: Ayrı Parçalar - çok sayıda kutu benzeri parça"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Şekil: Ayrı Parçalar - dik açılı kenarlı ince parçalar"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Şekil: Küme - tek bir kalın yumru"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Şekil: Küme - birkaç büyük parçadan oluşan bir karakter"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Şekil: Bloklar - değiştirilen bazı seçenekler uygulanmaz"
 
