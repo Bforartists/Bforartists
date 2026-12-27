@@ -54,29 +54,6 @@ class GRAPH_PT_Group(GraphChannelsToolsystemPanel):
         draw_entries(layout, context, entries)
 
 
-class GRAPH_PT_ChannelSettings(GraphChannelsToolsystemPanel):
-    bl_label = "Settings"
-    bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
-
-    def draw(self, context):
-        layout = self.layout
-        layout.operator_context = 'INVOKE_REGION_CHANNELS'
-
-        entries = [
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Protect", icon="LOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_toggle", text="Toggle Mute", icon="MUTE_IPO_ON", props={"type": 'MUTE'}),
-            Separator,
-            OperatorEntry("anim.channels_setting_disable", text="Enable Protect", icon="LOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Protect", icon="UNLOCKED", props={"type": 'PROTECT'}),
-            OperatorEntry("anim.channels_setting_disable", text="Enable Mute", icon="MUTE_IPO_OFF", props={"type": 'MUTE'}),
-            OperatorEntry("anim.channels_setting_disable", text="Disable Mute", icon="MUTE_IPO_ON", props={"type": 'MUTE'}),
-            Separator,
-            OperatorEntry("anim.channels_fcurves_enable", icon="UNLOCKED"),
-        ]
-
-        draw_entries(layout, context, entries)
-
-
 class GRAPH_PT_Extrapolation(GraphChannelsToolsystemPanel):
     bl_label = "Extrapolation"
     bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
@@ -328,7 +305,6 @@ class GRAPH_PT_Smooth(GraphKeyToolsystemPanel):
 classes = (
     # Channels
     GRAPH_PT_Group,
-    GRAPH_PT_ChannelSettings,
     GRAPH_PT_Extrapolation,
     GRAPH_PT_FModifiers,
     GRAPH_PT_Visibility,
