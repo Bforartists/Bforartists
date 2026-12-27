@@ -59,6 +59,10 @@ constexpr float HEAD_SHARE_MIN = 0.35f;
 /** The throat reaches at most this share of the depth of the face in front of the middle of the
  * head. The chin is where the outline is half way from the throat to the face. */
 constexpr float THROAT_DEPTH = 0.75f;
+/** BFA - jaw and brows that came and went (#7373): the narrowest section of a short neck can be
+ * the one right above the edge of the chin. The throat is then the section below it, when the
+ * outline steps back by this share of the depth of the face between the two. */
+constexpr float CHIN_STEP = 0.25f;
 /** Hinge and tip of the jaw: height above the chin (share of the height from chin to top), and the
  * tip as a share of the way from the middle of the head to the outline of the chin. */
 constexpr float HINGE_HEIGHT = 0.35f, TIP_HEIGHT = 0.06f, TIP_DEPTH = 0.8f;
@@ -223,15 +227,15 @@ float profile_depth(const PartsContext &ctx,
  * BFA - heads round 2 (#7373): where the mouth line ends in front, for the weight split: the
  * deepest notch of the profile between #MOUTH_LOW and #MOUTH_HIGH of the height from the chin to
  * the top, when it is at least #MOUTH_NOTCH of that height deep, else #MOUTH_DEFAULT (study 10).
- * The notch is a hollow with the face reaching further both below it and above it, up to the tip of
- * the nose, where lips can be (#MOUTH_NOSE_LOW, #MOUTH_NOSE_HIGH).
+ * The notch is a hollow with the face reaching further both below it and above it, up to the tip
+ * of the nose, where lips can be (#MOUTH_NOSE_LOW, #MOUTH_NOSE_HIGH). No value without a notch.
  */
-float mouth_height(const PartsContext &ctx,
-                   const float half_width,
-                   const float middle_y,
-                   const float chin_z,
-                   const float height,
-                   const float front)
+std::optional<float> mouth_notch(const PartsContext &ctx,
+                                 const float half_width,
+                                 const float middle_y,
+                                 const float chin_z,
+                                 const float height,
+                                 const float front)
 {
   constexpr int STEPS = 81;
   Array<float> depth(STEPS);
@@ -246,7 +250,8 @@ float mouth_height(const PartsContext &ctx,
       nose = i;
     }
   }
-  float mouth = MOUTH_DEFAULT, deepest = MOUTH_NOTCH * height;
+  std::optional<float> mouth;
+  float deepest = MOUTH_NOTCH * height;
   for (int i = 1; i < nose; i++) {
     if (at[i] < std::max(MOUTH_LOW, MOUTH_NOSE_LOW * at[nose]) ||
         at[i] > std::min(MOUTH_HIGH, MOUTH_NOSE_HIGH * at[nose]) ||
@@ -270,10 +275,10 @@ float mouth_height(const PartsContext &ctx,
       while (depth[high + 1] < depth[i] + 0.5f * notch) {
         high++;
       }
-      mouth = 0.5f * (at[low] + at[high]);
+      mouth = chin_z + 0.5f * (at[low] + at[high]) * height;
     }
   }
-  return chin_z + mouth * height;
+  return mouth;
 }
 
 /**
@@ -308,6 +313,15 @@ std::optional<JawLine> jaw_line(const PartsContext &ctx,
       throat = i;
     }
   }
+  /* BFA - jaw and brows that came and went (#7373): the sections start at the shoulder joints, so
+   * they lie a little higher or lower on the head whenever the arms are read differently (a mitten
+   * that is recognized). On a body with a short neck the narrowest one then was the one below or
+   * the one above the edge of the chin, and in the second case there was no throat and no jaw. */
+  if (throat == first && first > 0 && levels[first - 1].area > 0.0f &&
+      depth(levels[first]) - depth(levels[first - 1]) > CHIN_STEP * face)
+  {
+    throat = first - 1;
+  }
   const float back = depth(levels[throat]);
   if (face <= 0.0f || back > THROAT_DEPTH * face) {
     return std::nullopt; /* No throat below the face. */
@@ -333,9 +347,22 @@ std::optional<JawLine> jaw_line(const PartsContext &ctx,
                            (math::interpolate(HINGE_HEIGHT, TIP_HEIGHT, share) - down) * height);
       if (is_inside(ctx, tip)) {
         /* BFA - heads round 2 (#7373): the mouth line runs from the hinge to the face. */
-        const float3 mouth(ctx.x0,
-                           middle_y + front * reach,
-                           mouth_height(ctx, half_width, middle_y, chin_z, height, front));
+        std::optional<float> mouth_z = mouth_notch(
+            ctx, half_width, middle_y, chin_z, height, front);
+        if (!mouth_z && chin > throat) {
+          /* BFA - jaw and brows that came and went (#7373): the edge of the chin lies up to one
+           * section lower than `chin_z`. That is enough to push the lips out of the range where
+           * they are looked for, and the mouth jumped up by a tenth of the head (the brows went
+           * with it, a face is measured from the mouth). So the edge is measured closely. */
+          float below = levels[chin - 1].z, edge = chin_z;
+          for ([[maybe_unused]] const int step : IndexRange(6)) {
+            const float z = 0.5f * (below + edge);
+            (depth(level_at(ctx, z, half_width)) < 0.5f * (back + face) ? below : edge) = z;
+          }
+          mouth_z = mouth_notch(ctx, half_width, middle_y, edge, top - edge, front);
+        }
+        const float3 mouth(
+            ctx.x0, middle_y + front * reach, mouth_z.value_or(chin_z + MOUTH_DEFAULT * height));
         return JawLine{hinge, tip, mouth};
       }
     }
