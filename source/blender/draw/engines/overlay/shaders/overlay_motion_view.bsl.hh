@@ -12,6 +12,12 @@
  * to cut segments at the camera. All three read the same batch, one point per frame, and the line
  * and ticks expand it to triangles in the vertex shader, so they work on every GPU backend.
  *
+ * Anti-aliasing: the line, tick and point fragments compute their own coverage from the distance
+ * to the line or point in pixels, with the smoothing curve of the overlay anti-aliasing pass, and
+ * only when the Overlay Smooth Wires preference is on (`smooth_wire`). That pass itself can't be
+ * used: it widens one pixel wires to the Viewport Line Width, and the paths are drawn on top of
+ * it with widths of their own.
+ *
  * Ghosts are one program with two passes selected by a push constant. The depth pass writes the
  * ghost's own private depth, the colour pass then draws its front layer only, so overlapping parts
  * of one ghost neither z-fight nor blend twice. A fragment is dropped where a real mesh of the
@@ -22,6 +28,7 @@
 
 #include "draw_view.bsl.hh"
 #include "gpu_shader_attribute_load.bsl.hh"
+#include "gpu_shader_fullscreen.bsl.hh"
 #include "gpu_shader_index_load.bsl.hh"
 #include "gpu_shader_math_matrix_transform.bsl.hh"
 #include "gpu_shader_math_vector.bsl.hh"
@@ -29,7 +36,34 @@
 
 namespace overlay::motion_view {
 
+/** Share of a pixel a shape covers whose edge is \a inside pixels away, negative outside. */
+float edge_coverage(float inside)
+{
+  return smoothstep(LINE_SMOOTH_END, LINE_SMOOTH_START, 0.5f - inside);
+}
+
+struct FragOut {
+  [[frag_color(0)]] float4 color;
+};
+
 namespace line {
+
+struct LineOut {
+  [[smooth]] float4 final_color;
+  /* Signed distance from the middle of the line, in pixels. */
+  [[no_perspective]] float dist;
+  [[flat]] float half_width;
+};
+
+[[fragment]]
+void frag_main([[in]] const LineOut &v_out, [[out]] FragOut &frag_out)
+{
+  float coverage = 1.0f;
+  if (v_out.half_width > 0.0f) {
+    coverage = edge_coverage(v_out.half_width - abs(v_out.dist));
+  }
+  frag_out.color = v_out.final_color * coverage;
+}
 
 struct Lines {
   [[resource_table]] IndexLoad indices;
@@ -45,6 +79,7 @@ struct Lines {
   /* In pixels, before the pixel size factor. */
   [[push_constant]] float line_thickness;
   [[push_constant]] float path_alpha;
+  [[push_constant]] bool smooth_wire;
 
   struct VertIn {
     float3 P;
@@ -108,6 +143,7 @@ struct Lines {
     float4 gpu_position;
     float4 color;
     float3 P;
+    float dist;
   };
 
   void strip_EmitVertex(const uint strip_index,
@@ -150,6 +186,10 @@ struct Lines {
 
     bool is_persp = (view.winmat[3][3] == 0.0f);
     float line_size = line_thickness * theme.sizes.pixel;
+    /* Smooth edges need a pixel more on each side to fade out in. */
+    const float pad = smooth_wire ? 1.0f : 0.0f;
+    const float reach = 0.5f * line_size + pad;
+    line_size += 2.0f * pad;
 
     GeomOut geom_out;
 
@@ -157,18 +197,22 @@ struct Lines {
     geom_out.gpu_position = geom_in[0].hs_P + float4(t0, 0.0f, 0.0f);
     geom_out.color = geom_in[0].color;
     geom_out.P = geom_in[0].P;
+    geom_out.dist = reach;
     strip_EmitVertex(0, out_vertex_id, out_primitive_id, geom_out, out_geom);
 
     geom_out.gpu_position = geom_in[0].hs_P - float4(t0, 0.0f, 0.0f);
+    geom_out.dist = -reach;
     strip_EmitVertex(1, out_vertex_id, out_primitive_id, geom_out, out_geom);
 
     float2 t1 = edge_dir * (line_size * (is_persp ? geom_in[1].hs_P.w : 1.0f));
     geom_out.gpu_position = geom_in[1].hs_P + float4(t1, 0.0f, 0.0f);
     geom_out.P = geom_in[1].P;
     geom_out.color = geom_in[1].color;
+    geom_out.dist = reach;
     strip_EmitVertex(2, out_vertex_id, out_primitive_id, geom_out, out_geom);
 
     geom_out.gpu_position = geom_in[1].hs_P - float4(t1, 0.0f, 0.0f);
+    geom_out.dist = -reach;
     strip_EmitVertex(3, out_vertex_id, out_primitive_id, geom_out, out_geom);
   }
 };
@@ -177,7 +221,7 @@ struct Lines {
 void vert_main([[resource_table]] const Lines &srt,
                [[vertex_id]] const int vert_id,
                [[clip_distance, condition(use_clipping)]] float (&clip_distances)[6],
-               [[out]] VertOutSmooth &v_out,
+               [[out]] LineOut &v_out,
                [[position]] float4 &out_pos)
 {
   /* Point list primitive. */
@@ -219,7 +263,10 @@ void vert_main([[resource_table]] const Lines &srt,
 
   out_pos = geom.gpu_position;
   v_out.final_color = geom.color;
-  v_out.edge_pos = v_out.edge_start = float2(0.0f);
+  v_out.dist = geom.dist;
+  v_out.half_width = srt.smooth_wire ?
+                         0.5f * srt.line_thickness * srt.uni.uniform_buf.sizes.pixel :
+                         0.0f;
 
   if (srt.clip.constants.use_clipping) [[static_branch]] {
     srt.clip.set_clipping_distances(geom.P,
@@ -243,6 +290,25 @@ void vert_main([[resource_table]] const Lines &srt,
  * Invariant: `count` is the number of points of the batch, neighbours are read clamped to it. */
 namespace tick {
 
+struct TickOut {
+  [[flat]] float4 final_color;
+  /* Pixels from the middle of the tick, across the path and along it. */
+  [[no_perspective]] float2 local;
+  /* Half length and half thickness in pixels, zero when not smoothed. */
+  [[flat]] float2 half_size;
+};
+
+[[fragment]]
+void frag_main([[in]] const TickOut &v_out, [[out]] overlay::motion_view::FragOut &frag_out)
+{
+  float coverage = 1.0f;
+  if (v_out.half_size.x > 0.0f) {
+    coverage = edge_coverage(v_out.half_size.x - abs(v_out.local.x)) *
+               edge_coverage(v_out.half_size.y - abs(v_out.local.y));
+  }
+  frag_out.color = v_out.final_color * coverage;
+}
+
 struct Ticks {
   [[resource_table]] IndexLoad indices;
   [[resource_table]] Uniform uni;
@@ -260,6 +326,7 @@ struct Ticks {
   [[push_constant]] float half_length;
   [[push_constant]] float thickness;
   [[push_constant]] float path_alpha;
+  [[push_constant]] bool smooth_wire;
 
   struct Pt {
     float3 P;
@@ -288,7 +355,7 @@ struct Ticks {
 void vert_main([[resource_table]] const Ticks &srt,
                [[vertex_id]] const int vert_id,
                [[clip_distance, condition(use_clipping)]] float (&clip_distances)[6],
-               [[out]] VertOutSmooth &v_out,
+               [[out]] TickOut &v_out,
                [[position]] float4 &out_pos)
 {
   /* Two triangles (6 vertices) per point. */
@@ -315,7 +382,7 @@ void vert_main([[resource_table]] const Ticks &srt,
   /* Discard by default: no position, behind the camera, or no direction (a resting point). */
   out_pos = float4(NAN_FLT);
   v_out.final_color = float4(0.0f);
-  v_out.edge_pos = v_out.edge_start = float2(0.0f);
+  v_out.local = v_out.half_size = float2(0.0f);
   if (cur.valid && len > 1e-3f) {
     const float2 along = tangent / len;
     const float2 across = float2(-along.y, along.x);
@@ -324,7 +391,10 @@ void vert_main([[resource_table]] const Ticks &srt,
     /* Corner 0..3: (+across, -along), (-across, -along), (+across, +along), (-across, +along). */
     const float side = ((corner & 1u) == 0u) ? 1.0f : -1.0f;
     const float end = (corner < 2u) ? -1.0f : 1.0f;
-    const float2 offset_px = across * (side * L) + along * (end * h);
+    const float pad = srt.smooth_wire ? 1.0f : 0.0f;
+    const float2 offset_px = across * (side * (L + pad)) + along * (end * (h + pad));
+    v_out.local = float2(side * (L + pad), end * (h + pad));
+    v_out.half_size = srt.smooth_wire ? float2(L, h) : float2(0.0f);
     /* Pixels to clip space: 2 / viewport size per pixel in NDC, times w. */
     const float2 offset = offset_px * (2.0f * theme.size_viewport_inv) * cur.hs_P.w;
     out_pos = cur.hs_P + float4(offset, 0.0f, 0.0f);
@@ -372,7 +442,33 @@ struct Points {
   [[push_constant]] float4 hover_color;
   [[push_constant]] float path_alpha;
   [[push_constant]] bool show_dots;
+  [[push_constant]] bool smooth_wire;
 };
+
+struct PointOut {
+  [[flat]] float4 final_color;
+  /* Radius of the point and size of the rasterized square, in pixels. */
+  [[flat]] float2 radius_size;
+  [[flat]] float smoothed;
+};
+
+[[fragment]]
+void frag_main([[in]] const PointOut &v_out,
+               [[point_coord]] const float2 point_co,
+               [[out]] overlay::motion_view::FragOut &frag_out)
+{
+  const float dist = length(point_co - float2(0.5f)) * v_out.radius_size.y;
+  const float inside = v_out.radius_size.x - dist;
+  float coverage = 1.0f;
+  if (v_out.smoothed > 0.0f) {
+    coverage = edge_coverage(inside);
+  }
+  if (coverage <= 0.0f || (v_out.smoothed == 0.0f && inside < 0.0f)) {
+    gpu_discard_fragment();
+    return;
+  }
+  frag_out.color = v_out.final_color * coverage;
+}
 
 [[vertex]]
 void vert_main([[resource_table]] const Points &srt,
@@ -381,7 +477,7 @@ void vert_main([[resource_table]] const Points &srt,
                [[resource_table]] draw::View views,
                [[clip_distance, condition(use_clipping)]] float (&clip_distances)[6],
                [[in]] const VertIn &v_in,
-               [[out]] VertOut &v_out,
+               [[out]] PointOut &v_out,
                [[point_size]] float &out_pt_size,
                [[position]] float4 &out_pos)
 {
@@ -419,7 +515,10 @@ void vert_main([[resource_table]] const Points &srt,
   }
   float a = color.a * srt.path_alpha;
   v_out.final_color = float4(color.rgb * a, a);
-  out_pt_size = size * theme.sizes.pixel;
+  const float pixels = size * theme.sizes.pixel;
+  out_pt_size = pixels + (srt.smooth_wire ? 2.0f : 0.0f);
+  v_out.radius_size = float2(0.5f * pixels, out_pt_size);
+  v_out.smoothed = srt.smooth_wire ? 1.0f : 0.0f;
 
   if (clip.constants.use_clipping) [[static_branch]] {
     clip.set_clipping_distances(P,
@@ -438,6 +537,8 @@ namespace ghost {
 
 struct VertIn {
   [[attribute(0)]] float3 pos;
+  /* The mesh's own normal, zero for a mesh that is flat shaded everywhere. */
+  [[attribute(1)]] float3 nor;
 };
 
 struct Resources {
@@ -463,6 +564,7 @@ struct Resources {
 
 struct VertOut {
   [[smooth]] float3 P;
+  [[smooth]] float3 N;
 };
 
 [[vertex]]
@@ -477,6 +579,12 @@ void vert_main([[resource_table]] const Resources &srt,
   const ViewMatrices view = views.get(0);
   const float3 P = transform_point(srt.obmat, v_in.pos);
   v_out.P = P;
+  /* Normals go to the world with the cofactors of the matrix, right under non-uniform scale
+   * without an inverse. A mirrored sign is turned by the fragment shader. */
+  const float3 x = srt.obmat[0].xyz, y = srt.obmat[1].xyz, z = srt.obmat[2].xyz;
+  const float3 N = cross(y, z) * v_in.nor.x + cross(z, x) * v_in.nor.y + cross(x, y) * v_in.nor.z;
+  const float len = length(N);
+  v_out.N = len > 0.0f ? N / len : float3(0.0f);
   out_pos = view.point_world_to_homogenous(P);
 
   if (clip.constants.use_clipping) [[static_branch]] {
@@ -490,16 +598,12 @@ void vert_main([[resource_table]] const Resources &srt,
   }
 }
 
-struct FragOut {
-  [[frag_color(0)]] float4 color;
-};
-
 [[fragment]]
 void frag_main([[resource_table]] const Resources &srt,
                [[resource_table]] const draw::View &views,
                [[frag_coord]] const float4 frag_co,
                [[in]] const VertOut &v_in,
-               [[out]] FragOut &frag_out)
+               [[out]] overlay::motion_view::FragOut &frag_out)
 {
   frag_out.color = float4(0.0f);
   const int2 texel = int2(frag_co.xy);
@@ -538,13 +642,18 @@ void frag_main([[resource_table]] const Resources &srt,
     return;
   }
 
-  /* Flat normal from screen space derivatives, the meshes come without normals. Turned towards
-   * the viewer, its sign differs between GPU backends. */
+  /* The face normal from screen space derivatives, turned towards the viewer (its sign differs
+   * between GPU backends). It is the normal of a flat shaded mesh, and tells which way the mesh's
+   * own smooth normal has to point (open meshes seen from behind, mirrored objects). */
   const ViewMatrices view = views.get(0);
   const float3 V = srt.is_persp ? normalize(srt.camera - v_in.P) : srt.camera;
   float3 n = normalize(cross(gpu_dfdx(v_in.P), gpu_dfdy(v_in.P)) + 1e-12f);
   if (dot(n, V) < 0.0f) {
     n = -n;
+  }
+  if (dot(v_in.N, v_in.N) > 0.25f) {
+    const float3 smooth_n = normalize(v_in.N);
+    n = dot(smooth_n, n) < 0.0f ? -smooth_n : smooth_n;
   }
   const float facing = saturate(dot(n, V));
   /* A light fixed to the view, from the upper left: one side of every limb is darker than the
@@ -560,19 +669,78 @@ void frag_main([[resource_table]] const Resources &srt,
 
 }  // namespace ghost
 
+/* The ghost layer onto the overlay when the viewport is anti-aliased: ghosts are single sampled,
+ * so the pixels on their edges are averaged with their neighbors. */
+namespace resolve {
+
+struct Resources {
+  [[sampler(0)]] sampler2D ghost_tx;
+  [[sampler(1)]] sampler2DDepth mask_tx;
+  [[push_constant]] bool use_mask;
+  [[push_constant]] int mask_radius;
+};
+
+[[vertex]]
+void vert_main([[vertex_id]] const int &vert_id, [[position]] float4 &out_pos)
+{
+  fullscreen_vertex(vert_id, out_pos);
+}
+
+[[fragment]]
+void frag_main([[resource_table]] const Resources &srt,
+               [[frag_coord]] const float4 frag_co,
+               [[out]] overlay::motion_view::FragOut &frag_out)
+{
+  const int2 texel = int2(frag_co.xy);
+  const int2 last = textureSize(srt.ghost_tx, 0) - 1;
+  const float4 center = texelFetch(srt.ghost_tx, texel, 0);
+  float4 sum = float4(0.0f);
+  float low = 1.0f, high = 0.0f;
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      const float4 c = texelFetch(srt.ghost_tx, clamp(texel + int2(x, y), int2(0), last), 0);
+      /* Weights 1 2 1 in both directions, 16 in total. */
+      sum += c * float((2 - abs(x)) * (2 - abs(y)));
+      low = min(low, c.a);
+      high = max(high, c.a);
+    }
+  }
+  /* Only across an edge of the coverage, the shading inside stays sharp. */
+  frag_out.color = (high - low > 0.08f) ? sum / 16.0f : center;
+  if (frag_out.color.a <= 0.0f) {
+    gpu_discard_fragment();
+    return;
+  }
+  /* The averaging must not spread a ghost onto the real mesh, same rule as for the ghosts. */
+  if (srt.use_mask) {
+    const int2 mask_last = textureSize(srt.mask_tx, 0) - 1;
+    for (int y = -srt.mask_radius; y <= srt.mask_radius; y++) {
+      for (int x = -srt.mask_radius; x <= srt.mask_radius; x++) {
+        if (texelFetch(srt.mask_tx, clamp(texel + int2(x, y), int2(0), mask_last), 0).r < 1.0f) {
+          gpu_discard_fragment();
+          return;
+        }
+      }
+    }
+  }
+}
+
+}  // namespace resolve
+
 }  // namespace overlay::motion_view
 
 namespace overlay {
 
 /* clang-format off */
-PipelineGraphic motion_view_line(         motion_view::line::vert_main,  wire_frag_smooth_no_aa, ClippingConstant{.use_clipping = false}, draw::SelectConstant{.selectable = false});
-PipelineGraphic motion_view_line_clipped( motion_view::line::vert_main,  wire_frag_smooth_no_aa, ClippingConstant{.use_clipping = true},  draw::SelectConstant{.selectable = false});
-PipelineGraphic motion_view_tick(         motion_view::tick::vert_main,  wire_frag_smooth_no_aa, ClippingConstant{.use_clipping = false}, draw::SelectConstant{.selectable = false});
-PipelineGraphic motion_view_tick_clipped( motion_view::tick::vert_main,  wire_frag_smooth_no_aa, ClippingConstant{.use_clipping = true},  draw::SelectConstant{.selectable = false});
-PipelineGraphic motion_view_point(        motion_view::point::vert_main, point_frag,             ClippingConstant{.use_clipping = false}, draw::SelectConstant{.selectable = false});
-PipelineGraphic motion_view_point_clipped(motion_view::point::vert_main, point_frag,             ClippingConstant{.use_clipping = true},  draw::SelectConstant{.selectable = false});
+PipelineGraphic motion_view_line(         motion_view::line::vert_main,  motion_view::line::frag_main,  ClippingConstant{.use_clipping = false});
+PipelineGraphic motion_view_line_clipped( motion_view::line::vert_main,  motion_view::line::frag_main,  ClippingConstant{.use_clipping = true});
+PipelineGraphic motion_view_tick(         motion_view::tick::vert_main,  motion_view::tick::frag_main,  ClippingConstant{.use_clipping = false});
+PipelineGraphic motion_view_tick_clipped( motion_view::tick::vert_main,  motion_view::tick::frag_main,  ClippingConstant{.use_clipping = true});
+PipelineGraphic motion_view_point(        motion_view::point::vert_main, motion_view::point::frag_main, ClippingConstant{.use_clipping = false});
+PipelineGraphic motion_view_point_clipped(motion_view::point::vert_main, motion_view::point::frag_main, ClippingConstant{.use_clipping = true});
 PipelineGraphic motion_view_ghost(        motion_view::ghost::vert_main, motion_view::ghost::frag_main, ClippingConstant{.use_clipping = false});
 PipelineGraphic motion_view_ghost_clipped(motion_view::ghost::vert_main, motion_view::ghost::frag_main, ClippingConstant{.use_clipping = true});
+PipelineGraphic motion_view_ghost_resolve(motion_view::resolve::vert_main, motion_view::resolve::frag_main);
 /* clang-format on */
 
 }  // namespace overlay

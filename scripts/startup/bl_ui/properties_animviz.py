@@ -19,6 +19,11 @@ class MotionPathButtonsPanel:
     def draw_settings(self, _context, avs, mpath, bones=False):
         layout = self.layout
 
+        # BFA - the way from the live paths of Motion View to these baked ones, for objects and
+        # bones alike. The 3D View sidebar draws this too and has the button above already.
+        if self.bl_space_type == 'PROPERTIES':
+            layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
+
         mps = avs.motion_path
 
         layout.use_property_split = True

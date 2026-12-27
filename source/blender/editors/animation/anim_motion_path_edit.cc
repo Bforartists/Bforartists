@@ -952,6 +952,7 @@ bool key_handles(Object &ob,
         handle_values.eul[index] = value;
       }
       result.type[side] = uint8_t(side == 0 ? fcu->bezt[i].h1 : fcu->bezt[i].h2);
+      result.selected[side] |= ((side == 0 ? fcu->bezt[i].f1 : fcu->bezt[i].f3) & SELECT) != 0;
       found = true;
     }
     result.has[side] = found;

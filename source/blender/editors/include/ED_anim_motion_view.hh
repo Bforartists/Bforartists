@@ -85,7 +85,7 @@ enum PathRange : int {
 
 /**
  * The settings in use. Those with an RNA property (`Scene.bfa_motion_view`) are stored per scene,
- * see #settings_read. The others (timing of the hover and fades) are fixed.
+ * see #settings_read. The others (timing of the hover) are fixed.
  */
 struct Settings {
   bool paths = true;
@@ -108,6 +108,17 @@ struct Settings {
   float speed_scale = 0.0f;
   /** Upper number of objects whose paths are followed (each has a cache of its own). */
   int max_objects = 32;
+
+  /* Rotation: a path shows only where a point is, not how the subject is turned. */
+
+  /** Axes at the key points and at the hovered frame. */
+  bool rotation_axes = false;
+  /** Their length in pixels at UI scale 1. */
+  float rotation_axes_size = 20.0f;
+  /** Extra paths of points fixed on the subject. */
+  bool tracers = false;
+  /** Traced points of a mesh object. A bone has its tip and one point beside it. */
+  int tracer_count = 3;
 
   /* Ghosts. */
 
@@ -145,13 +156,14 @@ struct Settings {
   /** The "Motion cache: filling" text under the subject, shown while the cache fills. */
   bool status_text = true;
 
-  /* Calm hover, times in seconds. All fades are zero with Reduce Motion. */
+  /* Calm hover, times in seconds. All fades are zero with Reduce Motion, and they ease in and
+   * out. The three fade times are stored settings. */
 
   /** The mouse rests this long on a point before its ghost appears. */
   float dwell = 0.08f;
-  float hover_fade_in = 0.15f;
-  float hover_fade_out = 0.25f;
-  float onion_fade = 0.15f;
+  float hover_fade_in = 0.35f;
+  float hover_fade_out = 0.5f;
+  float onion_fade = 0.3f;
   /** A point stays picked this long after the mouse left it. */
   float grace = 0.15f;
   /** How long a ghost stays while its replacement is not cached yet. */
@@ -186,6 +198,8 @@ struct PathHandle {
   bool has[2] = {false, false};
   /** #eBezTriple_Handle. */
   uint8_t type[2] = {0, 0};
+  /** The handle itself is selected, as curve Edit Mode colours its end point. */
+  bool selected[2] = {false, false};
 };
 
 /** The path of one bone point or object. Only points that move have one. Immutable after
@@ -212,6 +226,12 @@ struct PathData {
   Array<uint8_t> flags;
   /** Distance per frame, the value the speed colour is made of. */
   Array<float> speed;
+  /** The world directions of the X, Y and Z axis of the bone or object at every frame, unit
+   * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes. */
+  Array<float3x3> axes;
+  /** World positions of points fixed on the subject, one array per point and one entry per frame.
+   * They show turns as arcs. Display only. Empty unless #Settings::tracers. */
+  Vector<Array<float3>> tracers;
   /** The distance per frame of the hot end of the speed colours. */
   float speed_scale = 1.0f;
 };
@@ -258,6 +278,9 @@ struct Snapshot {
 
 /** The current snapshot, null while Motion View is off. Safe to call from drawing. */
 std::shared_ptr<const Snapshot> snapshot_get();
+/** The paths as they were before the selection changed (paths and settings only), null when that
+ * is longer ago than a double click takes: the first click may take the clicked path away. */
+std::shared_ptr<const Snapshot> snapshot_before_click();
 
 /* Settings stored in the scene, anim_motion_view_settings.cc. */
 

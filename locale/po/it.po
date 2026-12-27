@@ -86505,3 +86505,71 @@ msgstr "Inserisci chiave qui"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Deseleziona tutto"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Assi di Rotazione"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Dimensione Assi"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Traccianti"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Punti Traccianti"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Dissolvenza in Entrata al Passaggio"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Dissolvenza in Uscita al Passaggio"
+
+# BFA - machine translated, please review
+msgid "Transition Time"
+msgstr "Tempo di transizione"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "Sfuma i fotogrammi lontani"
+
+# BFA - machine translated, please review
+msgid "Fade In"
+msgstr "Dissolvenza in Entrata"
+
+# BFA - machine translated, please review
+msgid "Fade Out"
+msgstr "Dissolvenza in Uscita"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Mostra come è ruotato l’osso o l’oggetto: assi sui punti dei fotogrammi chiave e sul fotogramma sotto il mouse"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Lunghezza degli assi di rotazione"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "Percorsi aggiuntivi di punti sull’oggetto o sull’osso, così che una rotazione appaia come un arco. Gli oggetti con una mesh deformata non ne mostrano ancora"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "Numero di punti tracciati su un oggetto mesh. Un osso ne ha uno, o due quando il suo percorso segue la testa"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Secondi necessari perché l’onion skin evidenziato appaia"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Secondi necessari perché l’onion skin evidenziato scompaia"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Secondi necessari perché gli onion skin appaiano e scompaiano"

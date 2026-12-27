@@ -482,6 +482,7 @@ class ShaderModule {
   StaticShader motion_view_point = shader_clippable("overlay_motion_view_point");
   StaticShader motion_view_tick = shader_clippable("overlay_motion_view_tick");
   StaticShader motion_view_ghost = shader_clippable("overlay_motion_view_ghost");
+  StaticShader motion_view_ghost_resolve = {"overlay_motion_view_ghost_resolve"};
   StaticShader outline_detect = {"overlay_outline_detect"};
   StaticShader outline_prepass_curves = shader_clippable("overlay_outline_prepass_curves");
   StaticShader outline_prepass_gpencil = shader_clippable("overlay_outline_prepass_gpencil");

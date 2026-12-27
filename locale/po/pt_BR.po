@@ -84283,3 +84283,71 @@ msgstr "Inserir chave aqui"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Não selecionar nada"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Eixos de Rotação"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Tamanho dos Eixos"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Traçadores"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Pontos Traçadores"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Surgir ao Passar o Cursor"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Sumir ao Passar o Cursor"
+
+# BFA - machine translated, please review
+msgid "Transition Time"
+msgstr "Tempo de transição"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "Esmaecer quadros distantes"
+
+# BFA - machine translated, please review
+msgid "Fade In"
+msgstr "Surgir"
+
+# BFA - machine translated, please review
+msgid "Fade Out"
+msgstr "Sumir"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Mostra como o osso ou objeto está rotacionado: eixos nos pontos de quadros-chave e no quadro sob o mouse"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Comprimento dos eixos de rotação"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "Caminhos extras de pontos no objeto ou osso, para que um giro apareça como um arco. Objetos com uma malha deformada ainda não mostram nenhum"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "Número de pontos rastreados em um objeto de malha. Um osso tem um, ou dois quando seu caminho segue a cabeça"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Segundos que a casca de cebola destacada leva para surgir"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Segundos que a casca de cebola destacada leva para sumir"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Segundos que as cascas de cebola levam para surgir e sumir"

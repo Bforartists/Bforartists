@@ -3,7 +3,9 @@ keyconfig_data = \
 [("3D View",
   {"space_type": 'VIEW_3D', "region_type": 'WINDOW'},
   {"items":
-   [("view3d.reset_3d_view", {"type": 'NUMPAD_ASTERIX', "value": 'PRESS', "repeat": True}, None),
+   [# BFA - Motion View: a double click on a motion path inserts a key there, anywhere else it passes on.
+    ("anim.motion_path_key_insert", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None),
+    ("view3d.reset_3d_view", {"type": 'NUMPAD_ASTERIX', "value": 'PRESS', "repeat": True}, None),
     ("view3d.cursor3d", {"type": 'RIGHTMOUSE', "value": 'PRESS', "alt": True}, None),
     ("view3d.localview", {"type": 'NUMPAD_SLASH', "value": 'PRESS', "repeat": True}, None),
     ("view3d.localview_remove_from", {"type": 'NUMPAD_SLASH', "value": 'PRESS', "oskey": True, "repeat": True}, None),

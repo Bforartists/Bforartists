@@ -2,9 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-# BFA - Motion View (live motion paths, path editing and onion skins): the header drop-down, the sidebar panels and
+# BFA - Motion View (live motion paths, path editing and onion skins): the header drop-down, the sidebar panel and
 # the menu entries. BFA-only, kept apart so upstream files only gain a call. The settings are
 # `Scene.bfa_motion_view`, saved in the file.
+
+from types import SimpleNamespace
 
 from bpy.types import Menu, Panel
 
@@ -113,93 +115,106 @@ def _children(col):
     return row.column()
 
 
-def draw_paths_settings(col, settings, full):
-    _switch(col, settings, "paths", "path_alpha")
-    if not settings.paths:
-        return
-    sub = _children(col)
-    _choice(sub, settings, "path_color", "Color By")
-    # Without a label: its values tell what it is, and need the whole row in a narrow sidebar.
-    sub.prop(settings, "path_range", text="")
-    if settings.path_range == 'AROUND':
-        sub.prop(settings, "path_before")
-        sub.prop(settings, "path_after")
-    if full:
-        sub.prop(settings, "path_thickness")
-        if settings.path_color != 'PLAIN':
-            sub.prop(settings, "speed_scale")
-    if full:
-        sub.prop(settings, "dots")
-        sub.prop(settings, "ticks")
-    sub.prop(settings, "keyframes")
-    _switch(sub, settings, "path_edit")
-    if settings.path_edit:
-        _children(sub).prop(settings, "path_handles")
-
-
-def draw_onion_settings(col, settings, full):
-    _switch(col, settings, "ghosts", "ghost_opacity")
-    if not settings.ghosts:
-        return
-    sub = _children(col)
-    if not settings.show_all:
-        sub.prop(settings, "ghosts_before")
-        sub.prop(settings, "ghosts_after")
-    sub.prop(settings, "ghost_step")
-    if full:
-        _switch(sub, settings, "show_all")
-        if settings.show_all:
-            _children(sub).prop(settings, "show_all_max")
+def _section(layout, idname, default_closed=False, data=None, prop=None, text=""):
+    """A collapsible section, with its checkbox or its title in the header. Returns the column to draw
+    in, None while it is closed or its checkbox is off."""
+    header, body = layout.panel("bfa_motion_view_" + idname, default_closed=default_closed)
+    if prop:
+        header.prop(data, prop)
     else:
-        sub.prop(settings, "show_all")
-    sub.prop(settings, "heat_ghosts")
-    sub.prop(settings, "ghosts_playback")
-    if not full:
-        return
-    sub.prop(settings, "hover_ghost")
+        header.label(text=text)
+    if body is None or (prop and not getattr(data, prop)):
+        return None
+    return body.column()
+
+
+def draw_paths_settings(col, settings):
+    col.prop(settings, "path_alpha", slider=True)
+    _choice(col, settings, "path_color", "Color By")
+    # Without a label: its values tell what it is, and need the whole row in a narrow sidebar.
+    col.prop(settings, "path_range", text="")
+    if settings.path_range == 'AROUND':
+        col.prop(settings, "path_before")
+        col.prop(settings, "path_after")
+    col.prop(settings, "path_thickness")
+    if settings.path_color != 'PLAIN':
+        col.prop(settings, "speed_scale")
+    col.prop(settings, "dots")
+    col.prop(settings, "ticks")
+    col.prop(settings, "keyframes")
+    _switch(col, settings, "path_edit")
+    if settings.path_edit:
+        _children(col).prop(settings, "path_handles")
+
+
+def draw_onion_settings(col, settings):
+    col.prop(settings, "ghost_opacity", slider=True)
+    if not settings.show_all:
+        col.prop(settings, "ghosts_before")
+        col.prop(settings, "ghosts_after")
+    col.prop(settings, "ghost_step")
+    _switch(col, settings, "show_all")
+    if settings.show_all:
+        _children(col).prop(settings, "show_all_max")
+    col.prop(settings, "heat_ghosts")
+    col.prop(settings, "ghosts_playback")
+    _switch(col, settings, "hover_ghost")
     if settings.hover_ghost:
+        sub = _children(col)
         sub.prop(settings, "pick_radius")
-    _switch(sub, settings, "ghost_fade", "ghost_falloff")
-    _switch(sub, settings, "ghost_custom_colors")
+        # Short labels, the checkbox above says what fades: the full names do not fit the sidebar.
+        sub.prop(settings, "hover_fade_in", text="Fade In")
+        sub.prop(settings, "hover_fade_out", text="Fade Out")
+    col.prop(settings, "onion_fade")
+    _switch(col, settings, "ghost_fade", "ghost_falloff")
+    colors = col.column()
+    # The heat map replaces the before and after colors.
+    colors.active = not settings.heat_ghosts
+    _switch(colors, settings, "ghost_custom_colors")
     if settings.ghost_custom_colors:
-        colors = _children(sub)
-        colors.prop(settings, "ghost_color_before")
-        colors.prop(settings, "ghost_color_after")
-    _choice(sub, settings, "ghost_subdiv_cap", "Detail")
+        sub = _children(colors)
+        sub.prop(settings, "ghost_color_before")
+        sub.prop(settings, "ghost_color_after")
+    _choice(col, settings, "ghost_subdiv_cap", "Detail")
 
 
-class VIEW3D_PT_bfa_motion_view_popover(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Motion View"
-    bl_ui_units_x = 13
-
-    def draw(self, context):
-        layout = self.layout
-        settings = context.scene.bfa_motion_view
-
-        layout.label(text="Motion View")
-        col = layout.column()
-        col.active = settings.enabled
-        draw_paths_settings(col, settings, False)
-        draw_onion_settings(col, settings, False)
+def draw_rotation_settings(col, settings):
+    _switch(col, settings, "rotation_axes")
+    if settings.rotation_axes:
+        _children(col).prop(settings, "rotation_axes_size")
+    _switch(col, settings, "tracers")
+    if settings.tracers:
+        _children(col).prop(settings, "tracer_count")
 
 
-class SidebarPanel:
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Animation"
-
-    @classmethod
-    def poll(cls, context):
-        return is_supported(context)
+def draw_performance_settings(col, settings):
+    col.prop(settings, "max_objects")
+    col.prop(settings, "mesh_budget_mb")
+    col.prop(settings, "status_text")
 
 
-def _draw_notices(col, context, lines):
-    """Why something has no ghost or path. A label does not wrap: a sidebar too narrow for the line
-    gets the reason below the name."""
+def draw_legacy_settings(layout, context):
+    """Blender's own, baked motion paths, and the way from the live paths to them."""
+    layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
+    ob = context.active_object
+    if ob is None:
+        return
+    # Blender's panel code draws into `self.layout`, this is its place here.
+    panel = SimpleNamespace(layout=layout.column(), bl_space_type='VIEW_3D')
+    if context.pose_object:
+        ob = context.pose_object
+        bone = context.active_pose_bone
+        MotionPathButtonsPanel.draw_settings(
+            panel, context, ob.pose.animation_visualization, bone.motion_path if bone else None, bones=True)
+    else:
+        MotionPathButtonsPanel.draw_settings(panel, context, ob.animation_visualization, ob.motion_path)
+
+
+def _draw_notices(col, width, lines):
+    """Why something has no ghost or path. A label does not wrap: a panel too narrow for the line
+    gets the reason below the name. The width is in pixels at UI scale 1."""
     # Roughly what fits, in characters of the default font.
-    fit = (context.region.width / context.preferences.system.ui_scale - 70) / 6
+    fit = (width - 70) / 6
     for line in lines:
         name, colon, reason = line.partition(": ")
         if len(line) <= fit or not colon:
@@ -209,58 +224,62 @@ def _draw_notices(col, context, lines):
             col.label(text=reason, icon='BLANK1', translate=False)
 
 
-class VIEW3D_PT_bfa_motion_view(SidebarPanel, Panel):
+def draw_all_settings(layout, context, width):
+    """Every option of Motion View, the same in the header drop-down and in the sidebar."""
+    settings = context.scene.bfa_motion_view
+
+    notices = settings.notices
+    if notices:
+        _draw_notices(layout.column(align=True), width, notices.split("\n"))
+
+    top = layout.column()
+    top.active = settings.enabled
+    col = _section(top, "paths", data=settings, prop="paths")
+    if col:
+        draw_paths_settings(col, settings)
+    col = _section(top, "onion", data=settings, prop="ghosts")
+    if col:
+        draw_onion_settings(col, settings)
+    col = _section(top, "rotation", default_closed=True, text="Rotation")
+    if col:
+        # The axes and tracers belong to the paths.
+        col.active = settings.paths
+        draw_rotation_settings(col, settings)
+    col = _section(layout, "performance", default_closed=True, text="Performance")
+    if col:
+        draw_performance_settings(col, settings)
+    col = _section(layout, "legacy", default_closed=True, text="Legacy Motion Path")
+    if col:
+        draw_legacy_settings(col, context)
+
+
+class VIEW3D_PT_bfa_motion_view_popover(Panel):
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'HEADER'
     bl_label = "Motion View"
+    bl_ui_units_x = 13
+
+    def draw(self, context):
+        self.layout.label(text="Motion View")
+        # Its region is not the drop-down but what it was opened from.
+        draw_all_settings(self.layout, context, self.bl_ui_units_x * 20)
+
+
+class VIEW3D_PT_bfa_motion_view(Panel):
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Animation"
+    bl_label = "Motion View"
+
+    @classmethod
+    def poll(cls, context):
+        return is_supported(context)
 
     def draw_header(self, context):
         self.layout.prop(context.scene.bfa_motion_view, "enabled", text="")
 
     def draw(self, context):
-        layout = self.layout
-        settings = context.scene.bfa_motion_view
-
-        notices = settings.notices
-        if notices:
-            _draw_notices(layout.column(align=True), context, notices.split("\n"))
-
-        col = layout.column()
-        col.active = settings.enabled
-        draw_paths_settings(col, settings, True)
-        draw_onion_settings(col, settings, True)
-
-
-class VIEW3D_PT_bfa_motion_view_performance(SidebarPanel, Panel):
-    bl_label = "Performance"
-    bl_parent_id = "VIEW3D_PT_bfa_motion_view"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    def draw(self, context):
-        settings = context.scene.bfa_motion_view
-        col = self.layout.column()
-        col.prop(settings, "max_objects")
-        col.prop(settings, "mesh_budget_mb")
-        col.prop(settings, "status_text")
-
-
-class VIEW3D_PT_bfa_motion_view_legacy(SidebarPanel, MotionPathButtonsPanel, Panel):
-    """Blender's own, baked motion paths, and the way from the live paths to them."""
-    bl_label = "Legacy Motion Path"
-    bl_parent_id = "VIEW3D_PT_bfa_motion_view"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    def draw(self, context):
-        layout = self.layout
-        ob = context.active_object
-        layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
-        if ob is None:
-            return
-        if context.pose_object:
-            ob = context.pose_object
-            bone = context.active_pose_bone
-            self.draw_settings(
-                context, ob.pose.animation_visualization, bone.motion_path if bone else None, bones=True)
-        else:
-            self.draw_settings(context, ob.animation_visualization, ob.motion_path)
+        draw_all_settings(self.layout, context, context.region.width / context.preferences.system.ui_scale)
 
 
 classes = (
@@ -269,8 +288,6 @@ classes = (
     VIEW3D_MT_motion_path_handle_type,
     VIEW3D_PT_bfa_motion_view_popover,
     VIEW3D_PT_bfa_motion_view,
-    VIEW3D_PT_bfa_motion_view_performance,
-    VIEW3D_PT_bfa_motion_view_legacy,
 )
 
 if __name__ == "__main__":  # only for live edit.

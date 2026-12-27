@@ -22,6 +22,12 @@
  *   layer is blended and there is no depth test between ghosts that could flicker.
  * - A fragment behind the scene depth is dropped (not in X-ray and wireframe, which have no
  *   reliable scene depth).
+ * - With viewport anti-aliasing on in the Preferences the ghosts go to a layer of their own that
+ *   is added to the overlay with its edges averaged, else straight into the overlay.
+ *
+ * Preferences > Viewport > Quality: Overlay Smooth Wires smooths the paths, ticks, points, axes
+ * and tracers (as it does the other overlay wires), Viewport Anti-Aliasing (anything but none)
+ * the edges of the ghosts.
  *
  * Invariants:
  * - Main thread only, never for selection or depth-only drawing, only in views of the scene the
@@ -41,6 +47,7 @@
 
 #include "BLI_math_color_c.hh"
 #include "BLI_set.hh"
+#include "BLI_task.hh"
 #include "BLI_vector.hh"
 
 #include "GPU_batch.hh"
@@ -80,6 +87,8 @@ class MotionView : Overlay {
   Vector<BatchPtr> batches_;
   /** Which paths of the snapshot were added already (an object can be synced more than once). */
   Vector<bool> added_;
+  /** The Overlay Smooth Wires preference. */
+  bool smooth_wire_ = false;
 
   /* Ghosts. */
 
@@ -90,6 +99,10 @@ class MotionView : Overlay {
   PassMain::Sub *mask_points_ps_ = nullptr;
   PassMain::Sub *mask_gpencil_ps_ = nullptr;
   PassSimple ghost_ps_ = {"MotionView.Ghosts"};
+  PassSimple resolve_ps_ = {"MotionView.GhostResolve"};
+  TextureFromPool ghost_color_tx_ = {"motion_view_ghost_color_tx"};
+  Framebuffer resolve_fb_ = {"motion_view.resolve_fb"};
+  bool resolve_ = false;
   TextureFromPool ghost_depth_tx_ = {"motion_view_ghost_depth_tx"};
   TextureFromPool mask_tx_ = {"motion_view_mask_depth_tx"};
   Framebuffer ghost_fb_ = {"motion_view.ghost_fb"};
@@ -143,6 +156,8 @@ class MotionView : Overlay {
   /** Bytes of batches built per redraw, more follow with the next one so no redraw takes long.
    * Bytes and not a number of batches: a character of many small meshes would appear in pieces. */
   static constexpr int64_t BUILD_BYTES_PER_DRAW = int64_t(16) * 1024 * 1024;
+  /** Position and packed normal of one ghost vertex. */
+  static constexpr int64_t VERT_BYTES = sizeof(float3) + sizeof(uint32_t);
 
  public:
   ~MotionView()
@@ -184,6 +199,7 @@ class MotionView : Overlay {
       return;
     }
     added_ = Vector<bool>(snapshot_->paths.size(), false);
+    smooth_wire_ = (U.gpu_flag & USER_GPU_FLAG_OVERLAY_SMOOTH_WIRE) != 0;
     status_sync(state);
     ghosts_enabled_ = !snapshot_->ghosts.is_empty();
     if (ghosts_enabled_) {
@@ -245,12 +261,24 @@ class MotionView : Overlay {
     const eGPUTextureUsage usage = GPU_TEXTURE_USAGE_SHADER_READ | GPU_TEXTURE_USAGE_ATTACHMENT;
     ghost_depth_tx_.acquire_2d(size, gpu::TextureFormat::SFLOAT_32_DEPTH_UINT_8, usage);
     mask_tx_.acquire_2d(size, gpu::TextureFormat::SFLOAT_32_DEPTH_UINT_8, usage);
-    ghost_fb_.ensure(GPU_ATTACHMENT_TEXTURE(ghost_depth_tx_),
-                     GPU_ATTACHMENT_TEXTURE(res.overlay_tx));
+    if (resolve_) {
+      ghost_color_tx_.acquire_2d(size, gpu::TextureFormat::SRGBA_8_8_8_8, usage);
+      ghost_fb_.ensure(GPU_ATTACHMENT_TEXTURE(ghost_depth_tx_),
+                       GPU_ATTACHMENT_TEXTURE(ghost_color_tx_));
+      resolve_fb_.ensure(GPU_ATTACHMENT_NONE, GPU_ATTACHMENT_TEXTURE(res.overlay_tx));
+    }
+    else {
+      ghost_fb_.ensure(GPU_ATTACHMENT_TEXTURE(ghost_depth_tx_),
+                       GPU_ATTACHMENT_TEXTURE(res.overlay_tx));
+    }
     mask_fb_.ensure(GPU_ATTACHMENT_TEXTURE(mask_tx_));
 
     manager.submit(mask_ps_, view);
     manager.submit(ghost_ps_, view);
+    if (resolve_) {
+      manager.submit(resolve_ps_, view);
+      ghost_color_tx_.release();
+    }
 
     ghost_depth_tx_.release();
     mask_tx_.release();
@@ -284,6 +312,36 @@ class MotionView : Overlay {
     return color;
   }
 
+  /** A batch of one point per frame, all three path shaders read this layout. */
+  Batch *points_batch(const Span<float3> positions,
+                      const Span<float4> colors,
+                      const Span<int> flags)
+  {
+    GPUVertFormat format = {0};
+    GPU_vertformat_attr_add(&format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
+    GPU_vertformat_attr_add(&format, "col", gpu::VertAttrType::SFLOAT_32_32_32_32);
+    GPU_vertformat_attr_add(&format, "flag", gpu::VertAttrType::SINT_32);
+    gpu::VertBuf *vbo = GPU_vertbuf_create_with_format(format);
+    GPU_vertbuf_data_alloc(*vbo, uint(positions.size()));
+    GPU_vertbuf_attr_fill(vbo, 0, positions.data());
+    GPU_vertbuf_attr_fill(vbo, 1, colors.data());
+    GPU_vertbuf_attr_fill(vbo, 2, flags.data());
+    batches_.append(
+        make_batch(GPU_batch_create_ex(GPU_PRIM_POINTS, vbo, nullptr, GPU_BATCH_OWNS_VBO)));
+    return batches_.last().get();
+  }
+
+  void line_draw(Batch *batch, const int points, const float thickness, const float alpha)
+  {
+    if (points < 2) {
+      return;
+    }
+    line_ps_->push_constant("line_thickness", thickness);
+    line_ps_->push_constant("path_alpha", alpha);
+    line_ps_->push_constant("smooth_wire", smooth_wire_);
+    line_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
+  }
+
   void path_sync(const State &state, const ed::motion_view::PathData &path)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
@@ -293,6 +351,9 @@ class MotionView : Overlay {
     }
     /* Flag bits of the shader, see `overlay_motion_view.bsl.hh`. */
     const int current = state.cfra - path.frame_start;
+    const bool hovered_path = path.subject_id == snapshot_->hover_subject &&
+                              path.label == snapshot_->hover_label;
+    const int hovered = hovered_path ? snapshot_->hover_frame - path.frame_start : -1;
     Array<float4> colors(n);
     Array<int> flags(n);
     for (const int i : IndexRange(n)) {
@@ -316,26 +377,12 @@ class MotionView : Overlay {
       if (settings.path_edit && path.editable) {
         flag |= 32;
       }
-      if (path.subject_id == snapshot_->hover_subject && path.label == snapshot_->hover_label &&
-          path.frame_start + i == snapshot_->hover_frame)
-      {
+      if (i == hovered) {
         flag |= 8;
       }
       flags[i] = flag;
     }
-
-    GPUVertFormat format = {0};
-    GPU_vertformat_attr_add(&format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
-    GPU_vertformat_attr_add(&format, "col", gpu::VertAttrType::SFLOAT_32_32_32_32);
-    GPU_vertformat_attr_add(&format, "flag", gpu::VertAttrType::SINT_32);
-    gpu::VertBuf *vbo = GPU_vertbuf_create_with_format(format);
-    GPU_vertbuf_data_alloc(*vbo, n);
-    GPU_vertbuf_attr_fill(vbo, 0, path.positions.data());
-    GPU_vertbuf_attr_fill(vbo, 1, colors.data());
-    GPU_vertbuf_attr_fill(vbo, 2, flags.data());
-    batches_.append(
-        make_batch(GPU_batch_create_ex(GPU_PRIM_POINTS, vbo, nullptr, GPU_BATCH_OWNS_VBO)));
-    Batch *batch = batches_.last().get();
+    Batch *batch = points_batch(path.positions, colors, flags);
 
     if (settings.ticks) {
       /* 5 px to each side and 1.2 px wide at UI scale 1. #UI_SCALE_FAC and not the pixel size,
@@ -344,28 +391,102 @@ class MotionView : Overlay {
       tick_ps_->push_constant("half_length", 5.0f * UI_SCALE_FAC);
       tick_ps_->push_constant("thickness", 1.2f * UI_SCALE_FAC);
       tick_ps_->push_constant("path_alpha", settings.path_alpha);
+      tick_ps_->push_constant("smooth_wire", smooth_wire_);
       tick_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(n), 0);
     }
 
-    if (n > 1) {
-      line_ps_->push_constant("line_thickness", settings.path_thickness);
-      line_ps_->push_constant("path_alpha", settings.path_alpha);
-      line_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(n - 1), 0);
+    line_draw(batch, n, settings.path_thickness, settings.path_alpha);
+
+    /* Key points are the size of the vertices of curve Edit Mode (the theme's Vertex Size), the
+     * frame dots stay smaller than them. The shader applies the pixel size, like for Blender's
+     * motion paths. */
+    const float key = 2.0f *
+                      std::max(1.0f,
+                               ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) * 0.5f);
+    const float dot = std::min(std::max(3.0f, settings.path_thickness * 1.8f), key * 0.72f);
+    const float4 sizes(
+        dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
+    points_draw(batch, n, sizes, settings.path_alpha, settings.dots);
+
+    /* Tracers: thinner and see-through, with a dot where the traced point is now. */
+    for (const Array<float3> &tracer : path.tracers) {
+      if (tracer.size() != n) {
+        continue;
+      }
+      Array<int> tracer_flags(n);
+      for (const int i : IndexRange(n)) {
+        tracer_flags[i] = flags[i] & (1 | 4);
+      }
+      Batch *trace = points_batch(tracer, colors, tracer_flags);
+      line_draw(trace, n, 1.0f, settings.path_alpha * 0.65f);
+      points_draw(trace, n, float4(dot, key, key, key), settings.path_alpha, false);
     }
 
-    /* Point sizes follow the pixel size like those of Blender's motion paths (the shader applies
-     * it): frame dot, key point, current frame, hovered point. */
-    const float dot = std::max(3.0f, settings.path_thickness * 1.8f);
-    point_ps_->push_constant("sizes", float4(dot, dot * 2.1f, dot * 2.7f, dot * 3.4f));
+    axes_sync(state, path, hovered);
+  }
+
+  void points_draw(
+      Batch *batch, const int points, const float4 &sizes, const float alpha, const bool dots)
+  {
     float4 hover_color = theme_linear(TH_GIZMO_HI);
     hover_color.w = 1.0f;
+    point_ps_->push_constant("sizes", sizes);
     point_ps_->push_constant("hover_color", hover_color);
     point_ps_->push_constant("key_color", theme_linear(TH_VERTEX));
     point_ps_->push_constant("selected_color", theme_linear(TH_VERTEX_SELECT));
     point_ps_->push_constant("current_color", theme_linear(TH_CFRAME));
-    point_ps_->push_constant("path_alpha", settings.path_alpha);
-    point_ps_->push_constant("show_dots", settings.dots);
-    point_ps_->draw(batch, 1, uint(n), 0);
+    point_ps_->push_constant("path_alpha", alpha);
+    point_ps_->push_constant("show_dots", dots);
+    point_ps_->push_constant("smooth_wire", smooth_wire_);
+    point_ps_->draw(batch, 1, uint(points), 0);
+  }
+
+  /**
+   * The rotation axes at the key points and at the hovered frame: three lines in the theme's axis
+   * colours, #Settings::rotation_axes_size pixels long at their point. Built for this view, the
+   * length of a pixel differs between views. They share the line shader: a third point without
+   * alpha after each axis ends its segment.
+   */
+  void axes_sync(const State &state, const ed::motion_view::PathData &path, const int hovered)
+  {
+    const ed::motion_view::Settings &settings = snapshot_->settings;
+    if (path.axes.size() != path.positions.size() || !state.rv3d || !state.region) {
+      return;
+    }
+    const float4x4 persmat(state.rv3d->persmat);
+    const float pixels = settings.rotation_axes_size * UI_SCALE_FAC;
+    const float per_pixel = 2.0f / (state.rv3d->winmat[1][1] * float(state.region->winy));
+    const float4 axis_colors[3] = {
+        theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
+    Vector<float3> positions;
+    Vector<float4> colors;
+    for (const int i : path.positions.index_range()) {
+      const bool cached = path.flags[i] &
+                          (ed::motion_view::PATH_FRAME_CACHED | ed::motion_view::PATH_FRAME_HELD);
+      if (!cached || (i != hovered && !(path.flags[i] & ed::motion_view::PATH_FRAME_KEY))) {
+        continue;
+      }
+      const float3 &co = path.positions[i];
+      const float w = persmat[0][3] * co.x + persmat[1][3] * co.y + persmat[2][3] * co.z +
+                      persmat[3][3];
+      if (w <= 0.0f) {
+        continue;
+      }
+      const float length = pixels * w * per_pixel;
+      for (const int axis : IndexRange(3)) {
+        float4 color = axis_colors[axis];
+        color.w = 1.0f;
+        const float3 end = co + path.axes[i][axis] * length;
+        positions.extend({co, end, end});
+        colors.extend({color, color, float4(0.0f)});
+      }
+    }
+    if (positions.is_empty()) {
+      return;
+    }
+    const Array<int> flags(positions.size(), 1);
+    Batch *batch = points_batch(positions, colors, flags);
+    line_draw(batch, int(positions.size()), 2.0f, settings.path_alpha);
   }
 
   /* -------------------------------------------------------------------- */
@@ -504,8 +625,14 @@ class MotionView : Overlay {
     built_bytes_ = 0;
     pending_builds_ = false;
 
+    /* The pass may hold the ghosts of an earlier view of this redraw. */
     PassSimple &pass = ghost_ps_;
+    pass.init();
     pass.framebuffer_set(&ghost_fb_);
+    resolve_ = U.viewport_aa != SCE_DISPLAY_AA_OFF;
+    if (resolve_) {
+      pass.clear_color(float4(0.0f));
+    }
     pass.bind_ubo(OVERLAY_GLOBALS_SLOT, &res.globals_buf);
     pass.bind_ubo(DRW_CLIPPING_UBO_SLOT, &res.clip_planes_buf);
     pass.shader_set(res.shaders->motion_view_ghost.get());
@@ -521,8 +648,19 @@ class MotionView : Overlay {
     pass.push_constant("use_scene_test", !(state.xray_enabled || state.is_wireframe_mode));
     pass.push_constant("use_mask", !mask_objects_.is_empty());
     /* Edges of the wireframe shading are lines of about two UI pixels centred on the edge. */
-    pass.push_constant("mask_radius",
-                       state.is_wireframe_mode ? 1 + int(std::ceil(U.pixelsize)) : 1);
+    const int mask_radius = state.is_wireframe_mode ? 1 + int(std::ceil(U.pixelsize)) : 1;
+    pass.push_constant("mask_radius", mask_radius);
+    if (resolve_) {
+      resolve_ps_.init();
+      resolve_ps_.framebuffer_set(&resolve_fb_);
+      resolve_ps_.state_set(DRW_STATE_WRITE_COLOR | DRW_STATE_BLEND_ALPHA_PREMUL);
+      resolve_ps_.shader_set(res.shaders->motion_view_ghost_resolve.get());
+      resolve_ps_.bind_texture("ghost_tx", &ghost_color_tx_);
+      resolve_ps_.bind_texture("mask_tx", &mask_tx_);
+      resolve_ps_.push_constant("use_mask", !mask_objects_.is_empty());
+      resolve_ps_.push_constant("mask_radius", mask_radius);
+      resolve_ps_.draw_procedural(GPU_PRIM_TRIS, 1, 3);
+    }
 
     const ed::motion_view::Settings &settings = snapshot_->settings;
     const float4 before = side_color(TH_FRAME_BEFORE, settings.ghost_before);
@@ -545,25 +683,24 @@ class MotionView : Overlay {
       if (draws.is_empty()) {
         continue;
       }
-      const float4 rim = g.side == 0 ? highlight_rim : (g.side < 0 ? before : after);
+      float4 rim = g.side == 0 ? highlight_rim : (g.side < 0 ? before : after);
       /* The hover ghost has a darker fill than its rim: it stands out by its outline, not by
        * outshining the character. */
       float4 fill = g.side == 0 ? highlight * 0.5f : rim;
       if (g.use_heat) {
+        /* The heat map replaces the before and after colours, both tell something else and mixed
+         * they tell nothing. The hover ghost keeps its highlight outline. */
         fill = float4(g.heat.x, g.heat.y, g.heat.z, 1.0f);
         srgb_to_linearrgb_v4(fill, fill);
+        if (g.side != 0) {
+          rim = fill;
+        }
       }
       fill.w = g.alpha;
       /* Where the rim of the shader starts and is complete (cosine between surface and view), how
-       * much more opaque than the fill it is, and how much of the rim colour it takes. With heat
-       * colours only the rim tells before from after, so it is much wider there. */
-      float4 rim_params(0.5f, 0.15f, 1.8f, 0.9f);
-      if (g.side == 0) {
-        rim_params = float4(0.6f, 0.2f, 1.75f, 1.0f);
-      }
-      else if (g.use_heat) {
-        rim_params = float4(0.8f, 0.45f, 1.8f, 1.0f);
-      }
+       * much more opaque than the fill it is, and how much of the rim colour it takes. */
+      const float4 rim_params = g.side == 0 ? float4(0.6f, 0.2f, 1.75f, 1.0f) :
+                                              float4(0.5f, 0.15f, 1.8f, 0.9f);
 
       auto draw_all = [&](const bool depth_pass) {
         for (const auto &[batch, matrix] : draws) {
@@ -657,17 +794,21 @@ class MotionView : Overlay {
     if (!added) {
       return gpu_topology;
     }
-    const int triangles = int(topology.triangles.size());
-    const int verts = topology.counts.x;
+    /* A mesh with sharp parts draws some vertices more than once. */
+    const bool split = !topology.split_verts.is_empty();
+    const Span<int3> tris = split ? topology.split_triangles.as_span() :
+                                    topology.triangles.as_span();
+    const int triangles = int(tris.size());
+    const int verts = split ? int(topology.split_verts.size()) : topology.counts.x;
     int max_index = -1;
-    for (const int3 &tri : topology.triangles) {
+    for (const int3 &tri : tris) {
       max_index = std::max({max_index, tri.x, tri.y, tri.z});
     }
     /* Never index past the vertices. */
     if (triangles > 0 && verts > 0 && max_index < verts) {
       GPUIndexBufBuilder builder;
       GPU_indexbuf_init(&builder, GPU_PRIM_TRIS, uint(triangles), uint(verts));
-      for (const int3 &tri : topology.triangles) {
+      for (const int3 &tri : tris) {
         GPU_indexbuf_add_tri_verts(&builder, uint(tri.x), uint(tri.y), uint(tri.z));
       }
       gpu_topology.ibo = GPU_indexbuf_build(&builder);
@@ -704,7 +845,7 @@ class MotionView : Overlay {
       return (it != meshes_.end() && it->second.topology == mesh.topology->id) ? it->second.batch :
                                                                                  nullptr;
     }
-    built_bytes_ += int64_t(mesh.positions.size()) * sizeof(float3);
+    built_bytes_ += int64_t(mesh.positions.size()) * VERT_BYTES;
     if (it != meshes_.end()) {
       GPU_BATCH_DISCARD_SAFE(it->second.batch);
       gpu_bytes_ -= it->second.bytes;
@@ -715,16 +856,31 @@ class MotionView : Overlay {
     m.topology = mesh.topology->id;
     m.last_used = sync_counter_;
     const TopologyGpu &topology = topology_get(g.subject_id, mesh_index, *mesh.topology);
+    const Span<int> split = mesh.topology->split_verts;
+    const int drawn = split.is_empty() ? int(mesh.positions.size()) : int(split.size());
     if (topology.ibo && int(mesh.positions.size()) == mesh.topology->counts.x &&
-        topology.max_index < int(mesh.positions.size()))
+        topology.max_index < drawn)
     {
       GPUVertFormat format = {0};
       GPU_vertformat_attr_add(&format, "pos", gpu::VertAttrType::SFLOAT_32_32_32);
+      GPU_vertformat_attr_add(&format, "nor", gpu::VertAttrType::SNORM_10_10_10_2);
       gpu::VertBuf *vbo = GPU_vertbuf_create_with_format(format);
-      GPU_vertbuf_data_alloc(*vbo, uint(mesh.positions.size()));
-      vbo->data<float3>().copy_from(mesh.positions);
+      GPU_vertbuf_data_alloc(*vbo, uint(drawn));
+      struct Vert {
+        float3 pos;
+        uint32_t nor;
+      };
+      static_assert(sizeof(Vert) == VERT_BYTES);
+      MutableSpan<Vert> verts = vbo->data<Vert>();
+      const bool has_normals = mesh.normals.size() == drawn;
+      threading::parallel_for(IndexRange(drawn), 8192, [&](const IndexRange range) {
+        for (const int64_t i : range) {
+          verts[i] = {mesh.positions[split.is_empty() ? i : split[i]],
+                      has_normals ? mesh.normals[i] : 0u};
+        }
+      });
       m.batch = GPU_batch_create_ex(GPU_PRIM_TRIS, vbo, topology.ibo, GPU_BATCH_OWNS_VBO);
-      m.bytes = int64_t(mesh.positions.size()) * sizeof(float3);
+      m.bytes = int64_t(drawn) * VERT_BYTES;
       gpu_bytes_ += m.bytes;
     }
     meshes_.emplace(key, m);

@@ -162,6 +162,24 @@ struct MeshTopology {
   Array<int3> triangles;
   /** One entry per vertex, empty unless weight capture was on when the topology was created. */
   Array<BoneInfluences4> influences;
+  /**
+   * Only for meshes with both smooth and sharp parts: a vertex has one normal per smooth fan of
+   * corners around it, so it is drawn once per fan. #split_verts maps a drawn vertex to its mesh
+   * vertex, #split_corners to one corner of its fan, #split_triangles are #triangles in drawn
+   * vertices. All empty for other meshes, their drawn vertices are the mesh vertices.
+   * Which parts are sharp can change with every frame (Smooth by Angle after an Armature
+   * modifier), and a topology per frame would cost far more memory than the frames themselves.
+   */
+  Array<int> split_verts;
+  Array<int> split_corners;
+  Array<int3> split_triangles;
+  /** The sharp edges and faces the split was made for. Frames with fewer sharp parts use it too, a
+   * finer split only repeats vertices. Empty with #split_all, where every corner is a vertex. */
+  Array<bool> split_sharp_edges;
+  Array<bool> split_sharp_faces;
+  bool split_all = false;
+  /** How often sharp parts were added by a later frame, see #split_topology. */
+  int split_grown = 0;
 };
 using TopologyPtr = std::shared_ptr<const MeshTopology>;
 
@@ -169,6 +187,10 @@ struct MeshFrame {
   float4x4 object_to_world = float4x4::identity();
   /** Evaluated vertex positions in object space (not world), the matrix is kept next to them. */
   Array<float3> positions;
+  /** Object space normals of the drawn vertices (see #MeshTopology::split_verts), packed as
+   * signed 10 bit per axis (#gpu::VertAttrType::SNORM_10_10_10_2). Empty for a mesh that is flat
+   * shaded everywhere, its faces are its normals. */
+  Array<uint32_t> normals;
   /** World space bounds of the positions (valid when positions is not empty). */
   float3 bounds_min = float3(0.0f);
   float3 bounds_max = float3(0.0f);
@@ -348,7 +370,7 @@ void set_center(Handle handle, int frame);
 /**
  * Memory budget for the mesh frames in bytes (0: unlimited). Meshes are evicted farthest from the
  * center first, frames outside the explicit wanted set before all others, see #fill().
- * Counts vertex positions only, not the shared topologies (Stats::topology_bytes).
+ * Counts vertex positions and normals only, not the shared topologies (Stats::topology_bytes).
  */
 void set_mesh_budget(Handle handle, int64_t bytes);
 /**
@@ -375,11 +397,11 @@ double build(Handle handle, Level level);
 /**
  * Fill missing wanted frames of the level, nearest to the center first, and stop after
  * \a budget_ms (<= 0: no limit, fill everything). With a budget the stored time estimate of the
- * level decides: a frame that would not fit is skipped, not started. Progress guarantee: every
- * fourth call in a row that filled nothing only because of that rule evaluates one frame anyway
- * (`forced_progress`), so a frame heavier than the budget is still done, at most once per four
- * calls. The very first call has no estimate and evaluates one frame to learn it. Must run on the
- * main thread, never from drawing.
+ * level decides: a frame that would not fit is skipped, not started. Progress guarantee: after
+ * one to three calls in a row that filled nothing only because of that rule, the next one
+ * evaluates one frame anyway (`forced_progress`): after one for a frame under twice the budget,
+ * after three for one of three times the budget or more. The very first call has no estimate and
+ * evaluates one frame to learn it. Must run on the main thread, never from drawing.
  */
 FillResult fill(Handle handle, Level level, double budget_ms);
 

@@ -158261,3 +158261,63 @@ msgstr "Inserir chave aqui"
 msgctxt "Operator"
 msgid "Select None"
 msgstr "Não selecionar nada"
+
+# BFA - machine translated, please review
+msgid "Rotation Axes"
+msgstr "Eixos de Rotação"
+
+# BFA - machine translated, please review
+msgid "Axis Size"
+msgstr "Tamanho dos Eixos"
+
+# BFA - machine translated, please review
+msgid "Tracers"
+msgstr "Traçadores"
+
+# BFA - machine translated, please review
+msgid "Tracer Points"
+msgstr "Pontos Traçadores"
+
+# BFA - machine translated, please review
+msgid "Hover Fade In"
+msgstr "Aparecer ao Passar o Cursor"
+
+# BFA - machine translated, please review
+msgid "Hover Fade Out"
+msgstr "Desaparecer ao Passar o Cursor"
+
+# BFA - machine translated, please review
+msgid "Transition Time"
+msgstr "Tempo de transição"
+
+# BFA - machine translated, please review
+msgid "Fade Far Frames"
+msgstr "Esbater fotogramas distantes"
+
+# BFA - machine translated, please review
+msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
+msgstr "Mostrar como o osso ou objeto está rodado: eixos nos pontos de fotogramas-chave e no fotograma sob o rato"
+
+# BFA - machine translated, please review
+msgid "Length of the rotation axes"
+msgstr "Comprimento dos eixos de rotação"
+
+# BFA - machine translated, please review
+msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. Objects with a deforming mesh show none yet"
+msgstr "Trajetórias adicionais de pontos no objeto ou osso, para que uma rotação apareça como um arco. Objetos com uma malha deformada ainda não mostram nenhuma"
+
+# BFA - machine translated, please review
+msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
+msgstr "Número de pontos seguidos num objeto de malha. Um osso tem um, ou dois quando a sua trajetória segue a cabeça"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to appear"
+msgstr "Segundos que o fotograma fantasma realçado demora a aparecer"
+
+# BFA - machine translated, please review
+msgid "Seconds the highlighted onion skin takes to go away"
+msgstr "Segundos que o fotograma fantasma realçado demora a desaparecer"
+
+# BFA - machine translated, please review
+msgid "Seconds onion skins take to appear and go away"
+msgstr "Segundos que os fotogramas fantasma demoram a aparecer e desaparecer"

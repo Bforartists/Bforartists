@@ -707,6 +707,9 @@ def km_view3d(params):
         {"items": items},
     )
 
+    # BFA - Motion View: a double click on a motion path inserts a key there, anywhere else it passes on.
+    items.append(("anim.motion_path_key_insert", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None))
+
     items.extend([
         op_panel("TOPBAR_PT_name", {"type": 'RET', "value": 'PRESS'}, [("keep_open", False)]),
         ("wm.search_menu", {"type": 'TAB', "value": 'PRESS'}, None),
