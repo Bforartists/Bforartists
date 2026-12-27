@@ -71,12 +71,13 @@ constexpr float HINGE_HEIGHT = 0.35f, TIP_HEIGHT = 0.06f, TIP_DEPTH = 0.8f;
 constexpr float JOINT_OFF_MIDDLE = 0.5f;
 /** BFA - heads round 2 (#7373): the mouth line of the weight split (study 10): a notch of the
  * profile in this range of the height from the chin to the top, at least this deep (share of that
- * height), below the nose tip which is looked for above #MOUTH_NOSE_MIN. Without one: this high. */
+ * height), below the nose tip which is looked for above #MOUTH_NOSE_MIN. Without one: this high.
+ */
 constexpr float MOUTH_LOW = 0.1f, MOUTH_HIGH = 0.32f, MOUTH_NOTCH = 0.006f, MOUTH_DEFAULT = 0.2f;
 constexpr float MOUTH_NOSE_MIN = 0.18f;
-/** The lips meet between these shares of the way from the chin to the tip of the nose. Below is the
- * fold over the chin, above the hollow under the nose, which is often the deeper one: with it the
- * upper lip went down with the jaw. */
+/** The lips meet between these shares of the way from the chin to the tip of the nose. Below is
+ * the fold over the chin, above the hollow under the nose, which is often the deeper one: with it
+ * the upper lip went down with the jaw. */
 constexpr float MOUTH_NOSE_LOW = 0.38f, MOUTH_NOSE_HIGH = 0.72f;
 /** BFA - heads round 2 (#7373): the neck starts at most this many head half widths further forward
  * than the head joint. Upright and leaning bodies of the test set stay below it, a hunched zombie
@@ -194,8 +195,8 @@ struct HeadShape {
   bool neck = false;
 };
 
-/** BFA - heads round 2 (#7373): how far the face reaches in front of `middle_y` at height `z`, right
- * beside the mirror plane. The corners of an open mouth and the cheeks do not count. */
+/** BFA - heads round 2 (#7373): how far the face reaches in front of `middle_y` at height `z`,
+ * right beside the mirror plane. The corners of an open mouth and the cheeks do not count. */
 float profile_depth(const PartsContext &ctx,
                     const float z,
                     const float half_width,
@@ -526,7 +527,7 @@ void place_heads(const PartsContext &piece,
         }
       }
       else if (name.ends_with(".L") &&
-          (shoulders[0] < 0 || b.tail.z > pb.bones[shoulders[0]].tail.z))
+               (shoulders[0] < 0 || b.tail.z > pb.bones[shoulders[0]].tail.z))
       {
         std::string twin = b.name;
         twin.back() = 'R';
@@ -631,8 +632,8 @@ void place_heads(const PartsContext &piece,
       continue;
     }
     /* BFA - heads round 2 (#7373): what goes on from a bone of the head (the tip of a mohawk) goes
-     * with it, and so does the side branch of the back that runs up into the head: the neck and the
-     * head bone lie there now. */
+     * with it, and so does the side branch of the back that runs up into the head: the neck and
+     * the head bone lie there now. */
     const bool goes_on = b.parent >= 0 && drop[b.parent] && above(k, head.joint.z);
     const bool into_head = !trunk[k] && pb.side[k] == 0 && b.parent >= 0 && trunk[b.parent] &&
                            on_head(b.head) && on_head(b.tail) && b.tail.z > head.joint.z &&
@@ -659,9 +660,9 @@ void place_heads(const PartsContext &piece,
   if (spine_end < 0) {
     return;
   }
-  /* BFA - heads round 2 (#7373): on a hunched body the center line can run on through the head into
-   * an open mouth or a tongue, and the neck would start in front of the face and point back. Such
-   * spine bones go, the neck starts at the last one that stays behind. */
+  /* BFA - heads round 2 (#7373): on a hunched body the center line can run on through the head
+   * into an open mouth or a tongue, and the neck would start in front of the face and point back.
+   * Such spine bones go, the neck starts at the last one that stays behind. */
   auto ahead = [&](const int k) { return front * (pb.bones[k].tail.y - head.joint.y); };
   const bool hunched = ahead(spine_end) > NECK_AHEAD * head.half_width;
   if (hunched) {

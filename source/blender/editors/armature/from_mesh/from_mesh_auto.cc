@@ -41,7 +41,10 @@ constexpr int THICKNESS_CELLS = 72;
  * Squared distance transform of one line (Felzenszwalb and Huttenlocher): `d[i]` becomes the
  * smallest `(i - j)^2 + d[j]`.
  */
-static void distance_line(Vector<double> &f, Vector<double> &out, Vector<int> &v, Vector<double> &z)
+static void distance_line(Vector<double> &f,
+                          Vector<double> &out,
+                          Vector<int> &v,
+                          Vector<double> &z)
 {
   const int n = f.size();
   int k = 0;

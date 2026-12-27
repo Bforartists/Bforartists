@@ -88,10 +88,11 @@ constexpr int TAPER_STEPS = 6;
 constexpr float CLAVICLE_START = 0.15f, CLAVICLE_DROP = 0.08f;
 /** The upper arm is at least this many forearms long. */
 constexpr float UPPER_PER_FORE_MIN = 0.6f;
-/* BFA - polish round 13 (#7373): the chain's elbow is the middle of its whole line, the way through
- * the body included, so on a long way it lies on the upper arm and the checks against it refuse a
- * good armpit. Then the joint is still taken when it stands where only a shoulder stands: at least
- * this share of the body height up (MakeHuman reference bodies 0.77 to 0.82, a hanging elbow 0.64 to 0.69) ... */
+/* BFA - polish round 13 (#7373): the chain's elbow is the middle of its whole line, the way
+ * through the body included, so on a long way it lies on the upper arm and the checks against it
+ * refuse a good armpit. Then the joint is still taken when it stands where only a shoulder stands:
+ * at least this share of the body height up (MakeHuman reference bodies 0.77 to 0.82, a hanging
+ * elbow 0.64 to 0.69) ... */
 constexpr float SURE_HEIGHT = 0.7f;
 /** ... and at most this share of the height beside the middle (shoulders 0.10 to 0.11, the elbows
  * of an A or T pose from 0.15). */
@@ -128,8 +129,9 @@ constexpr float MIRROR_REACH = 2.5f;
  * People have 0.08 to 0.16; the thumb of an upside down hand that stands on two fingers has
  * 0.063. */
 constexpr float SHOULDER_WIDTH_MIN = 0.07f;
-/** The chest and the head (or the mirror plane) agree within this share of the body height. Upright
- * characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to 0.12. */
+/** The chest and the head (or the mirror plane) agree within this share of the body height.
+ * Upright characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to
+ * 0.12. */
 constexpr float MIRROR_OFF_MIDDLE = 0.01f;
 
 /** The surface the arm is measured on: the analysed mesh and the shells left out of it (a sleeve
@@ -483,8 +485,7 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if (arm.hand < 0) {
     /* Without a hand only a long limb that hangs or reaches out from above the hips is an arm. */
     if (length < BARE_ARM_MIN * ctx.diagonal || end.z > out.joint.z + 0.25f * length ||
-        out.joint.z < hips_z ||
-        math::distance(out.joint, wrist) < upper_share * length ||
+        out.joint.z < hips_z || math::distance(out.joint, wrist) < upper_share * length ||
         std::abs(out.joint.x - ctx.x0) >= std::abs(end.x - ctx.x0))
     {
       return out;
@@ -543,8 +544,8 @@ int spine_bone_near(const PartsContext &ctx,
   return best;
 }
 
-/** BFA - heads round 2 (#7373): the middle of the body above the height `z`, in the two axes of the
- * floor: the median center of the widest outline at 8 heights up to the top, the middle of the
+/** BFA - heads round 2 (#7373): the middle of the body above the height `z`, in the two axes of
+ * the floor: the median center of the widest outline at 8 heights up to the top, the middle of the
  * head. */
 float3 middle_above(const PartsContext &ctx, const float z, const float top)
 {
@@ -578,8 +579,7 @@ float3 middle_above(const PartsContext &ctx, const float z, const float top)
 /** True when the mesh has material around the point, in its horizontal section. */
 bool is_in_mesh(const PartsContext &ctx, const float3 &point)
 {
-  const Section section = section_mesh(
-      ctx.positions, ctx.tris, point, float3(0.0f, 0.0f, 1.0f));
+  const Section section = section_mesh(ctx.positions, ctx.tris, point, float3(0.0f, 0.0f, 1.0f));
   return std::any_of(section.loops.begin(), section.loops.end(), [&](const SectionLoop &loop) {
     return section.contains(loop, point);
   });
@@ -730,8 +730,8 @@ bool stands_as_shoulder(const PartsContext &ctx,
 
 /**
  * BFA - polish round 13 (#7373): the arms of a mirrored body with two legs on which neither a hand
- * was recognized nor a limb has the role "arm". Of the `.L` chains only the longest one that passes
- * the checks of a bare arm and whose joint stands as a shoulder is taken: one pair of arms.
+ * was recognized nor a limb has the role "arm". Of the `.L` chains only the longest one that
+ * passes the checks of a bare arm and whose joint stands as a shoulder is taken: one pair of arms.
  */
 void add_unread_arms(const PartsContext &ctx,
                      const Surface &surface,
@@ -846,8 +846,7 @@ bool place_on_arms(const PartsContext &ctx,
       }
       const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
       /* `arm.B` gets `shoulder.B`, `hand.B` of a rig without sides too. */
-      const std::string source = ctx.symmetric ? chains[left.chain].name :
-                                                 pb.bones[arm.hand].name;
+      const std::string source = ctx.symmetric ? chains[left.chain].name : pb.bones[arm.hand].name;
       const std::string source_base = ctx.prefix + (ctx.symmetric ? "arm" : "hand");
       const std::string letter = source.starts_with(source_base) ?
                                      source.substr(source_base.size()) :
@@ -1070,9 +1069,7 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
     return std::nullopt;
   }
   middle.x = *mirror_x;
-  if (math::distance(joint.xy(), middle.xy()) <
-      SHOULDER_WIDTH_MIN * (stance->top - *ctx.ground))
-  {
+  if (math::distance(joint.xy(), middle.xy()) < SHOULDER_WIDTH_MIN * (stance->top - *ctx.ground)) {
     return std::nullopt;
   }
   joint.x = 2.0f * middle.x - joint.x;
@@ -1108,9 +1105,8 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
   if (other.chain >= 0) {
     const float3 end = pb.bones[other.bones.last()].tail;
     const float3 along = math::normalize(end - joint);
-    while (drop + 1 < other.bones.size() &&
-           math::dot(pb.bones[other.bones[drop]].tail - joint, along) <
-               0.15f * math::distance(end, joint))
+    while (drop + 1 < other.bones.size() && math::dot(pb.bones[other.bones[drop]].tail - joint,
+                                                      along) < 0.15f * math::distance(end, joint))
     {
       drop++;
     }
