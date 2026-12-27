@@ -112,6 +112,13 @@ constexpr int ROLE_MAX_PAIRS = 3;
  * eyes and the chest, 0.07 of the leg length or less, against 0.72 for the arms: they took the
  * names of arms and legs away. */
 constexpr float ROLE_SMALL_PAIR = 0.1f;
+/** BFA - the same when that leaves too many: at Detail High a cartoon man has ears and hair of
+ * 0.18 and less, a wolf has six pairs on its head of 0.19 and less. */
+constexpr float ROLE_SMALLER_PAIR = 0.2f;
+/** BFA - the main line is a stub when a middle chain at its start is longer than this many times
+ * it: at Detail High the main line of some humans ends in the crotch (0.01 of the size) and the
+ * spine is a chain on it, 30 times as long (#7373). */
+constexpr float ROLE_TRUNK_LONGER = 5.0f;
 
 /**
  * Head and tail rule (#fix_head_and_tail): a midline stub on the first half of the main chain is
@@ -2586,11 +2593,35 @@ bool assign_roles(Vector<Chain> &chains,
   for (Chain &c : chains) {
     c.role.clear();
   }
-  Vector<int> pairs;
-  for (const int i : chains.index_range()) {
-    const Chain &c = chains[i];
-    if (i > 0 && c.parent == 0 && c.pairs >= 0 && c.side == 'L') {
-      pairs.append(i);
+  /* BFA - the chain the limbs hang on: the main one. When it has none and is only a stub, the
+   * spine on it, see #ROLE_TRUNK_LONGER. One pair there is no body yet (arms and legs are two). */
+  int trunk = 0;
+  auto pairs_on = [&](const int parent) {
+    Vector<int> found;
+    for (const int i : chains.index_range()) {
+      const Chain &c = chains[i];
+      if (i > 0 && c.parent == parent && c.pairs >= 0 && c.side == 'L') {
+        found.append(i);
+      }
+    }
+    return found;
+  };
+  Vector<int> pairs = pairs_on(0);
+  if (pairs.is_empty()) {
+    for (const int i : chains.index_range()) {
+      const Chain &c = chains[i];
+      if (i > 0 && c.parent == 0 && c.side == 0 && c.pairs < 0 &&
+          c.length() > ROLE_TRUNK_LONGER * chains[0].length() &&
+          (trunk == 0 || c.length() > chains[trunk].length()))
+      {
+        trunk = i;
+      }
+    }
+    if (trunk != 0) {
+      pairs = pairs_on(trunk);
+      if (pairs.size() < 2) {
+        return false;
+      }
     }
   }
   if (pairs.size() > ROLE_MAX_PAIRS) {
@@ -2598,8 +2629,16 @@ bool assign_roles(Vector<Chain> &chains,
     for (const int i : pairs) {
       longest = std::max(longest, chains[i].length());
     }
-    pairs.remove_if(
-        [&](const int i) { return chains[i].length() < ROLE_SMALL_PAIR * longest; });
+    /* BFA - a limb is not longer than the whole shape: that is a line which winds through the
+     * frame of a thing (a chair, 1.17). Its tiny pairs say nothing, it gets no body names. */
+    if (longest > size) {
+      return false;
+    }
+    for (const float share : {ROLE_SMALL_PAIR, ROLE_SMALLER_PAIR}) {
+      if (pairs.size() > ROLE_MAX_PAIRS) {
+        pairs.remove_if([&](const int i) { return chains[i].length() < share * longest; });
+      }
+    }
   }
   if (pairs.is_empty() || pairs.size() > ROLE_MAX_PAIRS) {
     return false;
@@ -2659,10 +2698,10 @@ bool assign_roles(Vector<Chain> &chains,
       chains[i].role = "leg";
     }
   }
-  const int last0 = std::max<int>(chains[0].pts.size() - 1, 1);
+  const int last0 = std::max<int>(chains[trunk].pts.size() - 1, 1);
   for (const int i : chains.index_range()) {
     Chain &c = chains[i];
-    if (i > 0 && c.parent == 0 && c.pairs < 0 && c.pts.size() > 1) {
+    if (i > 0 && i != trunk && c.parent == trunk && c.pairs < 0 && c.pts.size() > 1) {
       bool in_plane = true;
       for (const float3 &p : c.pts) {
         in_plane &= std::abs(p.x - x0) <= tol;
@@ -2686,8 +2725,13 @@ bool assign_roles(Vector<Chain> &chains,
       chains[chains[i].pairs].role = chains[i].role;
     }
   }
-  fix_head_and_tail(chains, last0);
-  chains[0].role = "spine";
+  if (trunk == 0) {
+    fix_head_and_tail(chains, last0);
+  }
+  else {
+    chains[0].role = "tail";
+  }
+  chains[trunk].role = "spine";
   return true;
 }
 
@@ -2696,8 +2740,15 @@ void name_chains(Vector<Chain> &chains, const std::string &prefix, const bool ha
   int letter = 0;
   Vector<bool> done(chains.size(), false);
   std::map<std::string, int> used;
-  chains[0].name = prefix + (has_roles ? "spine" : "main");
-  chains[0].head_last = has_roles && chains[0].pts.size() - 1 >= 3 && chains[0].tail_from < 0;
+  /* BFA - `tail` when the spine is another chain, see #ROLE_TRUNK_LONGER. */
+  const bool main_is_stub = has_roles && chains[0].role == "tail";
+  chains[0].name = prefix + (main_is_stub ? "tail" : has_roles ? "spine" : "main");
+  if (main_is_stub) {
+    used["tail"] = 1;
+  }
+  for (Chain &c : chains) {
+    c.head_last = has_roles && c.role == "spine" && c.pts.size() - 1 >= 3 && c.tail_from < 0;
+  }
   if (has_roles && chains[0].tail_from >= 0) {
     /* The main chain's far end is named `tail.001` ... (#make_bones): another midline chain with
      * the role tail becomes `tail.B`, else two bones had the same name and the armature renamed
@@ -2865,7 +2916,7 @@ PieceBones make_bones(const Vector<Chain> &chains,
        */
       std::snprintf(num, sizeof(num), ".%03d", k + 1 + (ci == 0 ? name_shift : 0));
       name = ch.name + num + (ch.side ? std::string(".") + ch.side : std::string());
-      if (ci == 0 && k == nb - 1 && ch.head_last) {
+      if (k == nb - 1 && ch.head_last) {
         name = prefix + "head";
       }
       if (ci == 0 && ch.tail_from >= 0 && k >= ch.tail_from) {
