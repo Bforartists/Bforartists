@@ -96,7 +96,12 @@ struct RigOptions {
   bool auto_blocks = true;
   /** Fraction of the size (box diagonal) that counts as "on the mirror plane". */
   float symmetry_tolerance = 0.012f;
+
+  bool operator==(const RigOptions &other) const = default;
 };
+
+/** BFA - center lines kept while Shape Auto compares shapes (#7373), see from_mesh_pipeline.cc. */
+struct CentreMemo;
 
 /** What the analysis needs to know about the rigged mesh. */
 struct AnalysisInput {
@@ -132,6 +137,8 @@ struct AnalysisInput {
    * here.
    */
   TriMeshRef others;
+  /** BFA - set by #analyse_rig itself: the center lines this run has made already (#7373). */
+  CentreMemo *memo = nullptr;
 };
 
 /** What the mirror step found, for the summary line (the operator turns it into translated text).
