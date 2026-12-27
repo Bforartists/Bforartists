@@ -185492,8 +185492,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Zaznacza w ramce punkty kluczowe ścieżek ruchu, Shift dodaje, Ctrl odejmuje"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
-msgstr "Przeciągnij punkt ścieżki: przesuń klucz, z Ctrl w czasie, z Ctrl i Shift między sąsiadami"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors"
+msgstr "Przeciągnij punkt ścieżki: przesuń klucz, z Ctrl w czasie, z Alt między sąsiadami"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -185613,10 +185613,6 @@ msgid "Tracers"
 msgstr "Znaczniki śladu"
 
 # BFA - machine translated, please review
-msgid "Tracer Points"
-msgstr "Punkty śladu"
-
-# BFA - machine translated, please review
 msgid "Hover Fade In"
 msgstr "Pojawianie po najechaniu"
 
@@ -185641,14 +185637,6 @@ msgid "Length of the rotation axes"
 msgstr "Długość osi obrotu"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
-msgstr "Dodatkowe ścieżki punktów na obiekcie lub kości, aby obrót był widoczny jako łuk. Na deformowanej siatce łączą klatki, które mają skórkę cebulową"
-
-# BFA - machine translated, please review
-msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
-msgstr "Liczba śledzonych punktów na obiekcie siatki. Kość ma jeden, lub dwa, gdy jej ścieżka śledzi głowę"
-
-# BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
 msgstr "Sekundy, po których pojawia się wyróżniona skórka cebuli"
 
@@ -185661,8 +185649,8 @@ msgid "Seconds onion skins take to appear and go away"
 msgstr "Sekundy pojawiania się i znikania skórek cebuli"
 
 # BFA - machine translated, please review
-msgid "Size of the smooth brush, Shift-drag on a path"
-msgstr "Rozmiar pędzla wygładzającego, Shift-przeciągnij po ścieżce"
+msgid "Size of the smooth brush. The mouse wheel changes it while brushing"
+msgstr "Rozmiar pędzla wygładzania. Kółko myszy zmienia go podczas malowania"
 
 # BFA - machine translated, please review
 msgid "How much one pass of the smooth brush evens out the keys"
@@ -185690,25 +185678,103 @@ msgid "Smooth Motion Path"
 msgstr "Wygładź ścieżkę ruchu"
 
 # BFA - machine translated, please review
-msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
-msgstr "Przeciągaj pędzlem po ścieżkach ruchu, aby wyrównać ich klucze, im dłuższe pociągnięcie, tym gładziej"
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother. The mouse wheel changes the radius"
+msgstr "Maluj po ścieżkach ruchu, aby wyrównać ich klucze, im dłuższe pociągnięcie, tym gładsze. Kółko myszy zmienia promień"
 
 # BFA - machine translated, please review
 msgid "Smooth path"
 msgstr "Wygładzanie ścieżki"
 
 # BFA - machine translated, please review
-msgid "Axis Tracers"
-msgstr "Ślady osi"
+msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
+msgstr "Ścieżki końców osi kości lub obiektu, aby obrót był widoczny jako łuki"
 
 # BFA - machine translated, please review
-msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
-msgstr "Ścieżki końców osi X, Y i Z kości lub obiektu w kolorach osi, aby obrót był widoczny jako kolorowe łuki"
+msgid "Length of the axis tracers, 1 is half a bone or half an object"
+msgstr "Długość śladów osi, 1 to połowa kości lub obiektu"
 
 # BFA - machine translated, please review
-msgid "Tracer Length"
-msgstr "Długość śladów"
+msgctxt "Operator"
+msgid "Smooth Path Keys"
+msgstr "Wygładź klucze ścieżki"
 
 # BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
-msgstr "Długość śladów osi, 1 to połowa kości lub obiektu. Osie obrotu mają tę samą długość, gdy są pokazane"
+msgctxt "Operator"
+msgid "Insert Key at Current Frame"
+msgstr "Wstaw klucz w bieżącej klatce"
+
+# BFA - machine translated, please review
+msgid "Smooth Brush"
+msgstr "Pędzel wygładzania"
+
+# BFA - machine translated, please review
+msgid "Drag to smooth the motion paths"
+msgstr "Przeciągnij, aby wygładzić ścieżki ruchu"
+
+# BFA - machine translated, please review
+msgid "Mouse wheel: radius"
+msgstr "Kółko myszy: promień"
+
+# BFA - machine translated, please review
+msgid "Esc, right mouse or Enter to finish"
+msgstr "Esc, prawy przycisk lub Enter, aby zakończyć"
+
+# BFA - machine translated, please review
+msgid "No motion path to smooth, check Edit Paths"
+msgstr "Brak ścieżki ruchu do wygładzenia, sprawdź Edytuj ścieżki"
+
+# BFA - machine translated, please review
+msgid "Slide with Ctrl Shift"
+msgstr "Przesuwanie z Ctrl Shift"
+
+# BFA - machine translated, please review
+msgid "For keymaps that use Alt to navigate: Ctrl and Shift slide the key"
+msgstr "Dla układów klawiszy nawigujących z Alt: Ctrl i Shift przesuwają klucz"
+
+# BFA - machine translated, please review
+msgid "Insert at the current frame on all shown paths"
+msgstr "Wstaw w bieżącej klatce na wszystkich pokazanych ścieżkach"
+
+# BFA - machine translated, please review
+msgid "The X, Y and Z colors of the theme"
+msgstr "Kolory X, Y i Z z motywu"
+
+# BFA - machine translated, please review
+msgid "Colored like the motion paths, by the motion of each tracer"
+msgstr "Barwione jak ścieżki ruchu, według ruchu każdego śladu"
+
+# BFA - machine translated, please review
+msgid "Fading out from the current and the hovered frame"
+msgstr "Zanikają od bieżącej i wskazanej klatki"
+
+# BFA - machine translated, please review
+msgid "Whole Path"
+msgstr "Cała ścieżka"
+
+# BFA - machine translated, please review
+msgid "Along the whole path"
+msgstr "Wzdłuż całej ścieżki"
+
+# BFA - machine translated, please review
+msgid "How the axis tracers are colored"
+msgstr "Jak barwione są ślady osi"
+
+# BFA - machine translated, please review
+msgid "Where the axis tracers are drawn"
+msgstr "Gdzie rysowane są ślady osi"
+
+# BFA - machine translated, please review
+msgid "Frames with tracers before and after the current and the hovered frame"
+msgstr "Klatki ze śladami przed i po bieżącej oraz wskazanej klatce"
+
+# BFA - machine translated, please review
+msgid "Show the X axis and its tracer"
+msgstr "Pokaż oś X i jej ślad"
+
+# BFA - machine translated, please review
+msgid "Show the Y axis and its tracer"
+msgstr "Pokaż oś Y i jej ślad"
+
+# BFA - machine translated, please review
+msgid "Show the Z axis and its tracer"
+msgstr "Pokaż oś Z i jej ślad"

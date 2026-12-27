@@ -557,6 +557,8 @@ struct Resources {
   [[push_constant]] bool use_mask;
   /* Pixels looked at to each side of a mask pixel. */
   [[push_constant]] int mask_radius;
+  /* Ghost samples per viewport pixel along each axis. */
+  [[push_constant]] int supersample;
 
   [[sampler(0)]] sampler2DDepth scene_depth_tx;
   [[sampler(1)]] sampler2DDepth mask_tx;
@@ -606,7 +608,8 @@ void frag_main([[resource_table]] const Resources &srt,
                [[out]] overlay::motion_view::FragOut &frag_out)
 {
   frag_out.color = float4(0.0f);
-  const int2 texel = int2(frag_co.xy);
+  /* The viewport pixel: the mask and the scene depth have one texel each for it. */
+  const int2 texel = int2(frag_co.xy) / srt.supersample;
 
   /* Never over a real mesh of the subject: the mask holds their depth, anything below 1 is
    * covered. The mask has no anti-aliasing but the real mesh has (the viewport's sample filter
@@ -669,8 +672,10 @@ void frag_main([[resource_table]] const Resources &srt,
 
 }  // namespace ghost
 
-/* The ghost layer onto the overlay when the viewport is anti-aliased: ghosts are single sampled,
- * so the pixels on their edges are averaged with their neighbors. */
+/* The ghost layer onto the overlay when the viewport is anti-aliased: the ghosts were drawn with
+ * several samples per pixel, each pixel becomes the average of its own. So an edge covers a pixel
+ * by the share of the ghost in it, as anti-aliased geometry does, and nothing spreads to the pixels
+ * around it. */
 namespace resolve {
 
 struct Resources {
@@ -678,6 +683,7 @@ struct Resources {
   [[sampler(1)]] sampler2DDepth mask_tx;
   [[push_constant]] bool use_mask;
   [[push_constant]] int mask_radius;
+  [[push_constant]] int supersample;
 };
 
 [[vertex]]
@@ -692,26 +698,19 @@ void frag_main([[resource_table]] const Resources &srt,
                [[out]] overlay::motion_view::FragOut &frag_out)
 {
   const int2 texel = int2(frag_co.xy);
-  const int2 last = textureSize(srt.ghost_tx, 0) - 1;
-  const float4 center = texelFetch(srt.ghost_tx, texel, 0);
   float4 sum = float4(0.0f);
-  float low = 1.0f, high = 0.0f;
-  for (int y = -1; y <= 1; y++) {
-    for (int x = -1; x <= 1; x++) {
-      const float4 c = texelFetch(srt.ghost_tx, clamp(texel + int2(x, y), int2(0), last), 0);
-      /* Weights 1 2 1 in both directions, 16 in total. */
-      sum += c * float((2 - abs(x)) * (2 - abs(y)));
-      low = min(low, c.a);
-      high = max(high, c.a);
+  for (int y = 0; y < srt.supersample; y++) {
+    for (int x = 0; x < srt.supersample; x++) {
+      /* Premultiplied and linear, so the plain mean is right. */
+      sum += texelFetch(srt.ghost_tx, texel * srt.supersample + int2(x, y), 0);
     }
   }
-  /* Only across an edge of the coverage, the shading inside stays sharp. */
-  frag_out.color = (high - low > 0.08f) ? sum / 16.0f : center;
+  frag_out.color = sum / float(srt.supersample * srt.supersample);
   if (frag_out.color.a <= 0.0f) {
     gpu_discard_fragment();
     return;
   }
-  /* The averaging must not spread a ghost onto the real mesh, same rule as for the ghosts. */
+  /* Same rule as for the ghosts: never on the real mesh. */
   if (srt.use_mask) {
     const int2 mask_last = textureSize(srt.mask_tx, 0) - 1;
     for (int y = -srt.mask_radius; y <= srt.mask_radius; y++) {

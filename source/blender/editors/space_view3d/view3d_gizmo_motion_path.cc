@@ -12,8 +12,15 @@
  * system gives it its own keymap while the mouse is on one. Everywhere else every click, drag and
  * key goes on as without it. One gizmo per point would be far too many.
  *
- * The group is linked before the transform gizmo group (`space_view3d.cc`), so a key under the
- * current frame can be grabbed where the transform gizmo sits.
+ * The rule for what a press does, "what lights up is what drags": a highlighted path point or line
+ * edits the path. Only a handle of the transform gizmo that is really under the pointer (an arrow,
+ * a plane, a ring) comes first; its centre disc comes first too, except over a key point, which
+ * lies exactly there on a keyed frame. Anywhere else the active tool works as always. The hover
+ * highlight of the runtime follows the same decision (#edit_pick_report).
+ *
+ * The group is linked before the transform gizmo groups (`space_view3d.cc`): the window manager
+ * stops at the first gizmo that answers, so this one looks for their handles itself
+ * (#transform_handle_under) and steps aside for them.
  *
  * Drawing: the paths and key points are drawn by the overlay, this draws what belongs to the
  * interaction on top: handles of selected keys, the highlight, the dragged point and the guide
@@ -29,12 +36,14 @@
 
 #include "BLI_listbase.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_rect.hh"
 #include "BLI_string.hh"
 
 #include "DNA_curve_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_userdef_types.h"
 #include "DNA_view3d_types.h"
+#include "DNA_windowmanager_types.h"
 
 #include "BKE_context.hh"
 #include "BKE_screen.hh"
@@ -42,9 +51,12 @@
 
 #include "BLF_api.hh"
 
+#include "GPU_framebuffer.hh"
 #include "GPU_immediate.hh"
 #include "GPU_matrix.hh"
+#include "GPU_select.hh"
 #include "GPU_state.hh"
+#include "GPU_viewport.hh"
 
 #include "UI_resources.hh"
 
@@ -67,36 +79,94 @@ struct MotionPathGizmo {
   ed::motion_view::PickHit hit;
 };
 
+enum class TransformHandle : int8_t {
+  None = 0,
+  /** The centre disc of the move or scale gizmo. */
+  Center = 1,
+  /** An arrow, plane square, ring or cage handle. */
+  Handle = 2,
+};
+
 /**
- * True when the mouse is within the transform gizmo of the view. A path goes through the object it
- * belongs to, so its frame dots lie on the centre and often along an arrow of that gizmo: without
- * this the arrow could not be grabbed and the drag would change the timing instead.
+ * What of the transform gizmos is under the mouse, found the way the window manager finds it: by
+ * drawing their selection shapes into the GPU select buffer at the pointer. Only these gizmos
+ * know their shapes, a distance to the gizmo centre would take away far more than the handles
+ * (dots and lines of the path pass through the object, and so through its gizmo).
+ *
+ * The big disc of the trackball rotation is left out: it is not drawn until hovered and covers the
+ * whole inside of the rotate gizmo.
  */
-bool transform_gizmo_near(const bContext *C, const ARegion *region, const float2 &mval)
+TransformHandle transform_handle_under(bContext *C, ARegion *region, const float2 &mval)
 {
   wmGizmoMap *gzmap = region->runtime->gizmo_map;
-  if (!gzmap) {
-    return false;
+  View3D *v3d = CTX_wm_view3d(C);
+  wmWindow *win = CTX_wm_window(C);
+  if (!gzmap || !v3d || !win) {
+    return TransformHandle::None;
   }
-  /* Arrows and rings reach a little further than the gizmo size. */
-  const float reach = 1.25f * float(U.gizmo_size) * UI_SCALE_FAC;
-  for (const char *idname : {"VIEW3D_GGT_xform_gizmo", "VIEW3D_GGT_xform_gizmo_context"}) {
-    const wmGizmoGroup *group = WM_gizmomap_group_find(gzmap, idname);
-    if (!group || !WM_gizmo_group_type_poll(C, group->type)) {
+  Vector<wmGizmo *, 64> gizmos;
+  for (const char *idname : {"VIEW3D_GGT_xform_gizmo",
+                             "VIEW3D_GGT_xform_gizmo_context",
+                             "VIEW3D_GGT_xform_cage",
+                             "VIEW3D_GGT_xform_shear"})
+  {
+    wmGizmoGroup *group = WM_gizmomap_group_find(gzmap, idname);
+    if (!group || group->hide.any != 0 || !WM_gizmo_group_type_poll(C, group->type)) {
       continue;
     }
-    for (const wmGizmo &gz : group->gizmos) {
-      float screen[2];
-      if (!(gz.flag & WM_GIZMO_HIDDEN) &&
-          ED_view3d_project_float_global(
-              region, gz.matrix_basis[3], screen, V3D_PROJ_TEST_CLIP_NEAR) == V3D_PROJ_RET_OK &&
-          math::distance(float2(screen), mval) < reach)
+    for (wmGizmo &gz : group->gizmos) {
+      if (!(gz.flag & (WM_GIZMO_HIDDEN | WM_GIZMO_HIDDEN_SELECT | WM_GIZMO_SELECT_BACKGROUND)) &&
+          gz.type->draw_select)
       {
-        return true;
+        gizmos.append(&gz);
       }
     }
   }
-  return false;
+  GPUViewport *viewport = WM_draw_region_get_viewport(region);
+  if (gizmos.is_empty() || !viewport) {
+    return TransformHandle::None;
+  }
+
+  gpu::FrameBuffer *depth_fb = nullptr;
+  GPU_framebuffer_ensure_config(
+      &depth_fb,
+      {GPU_ATTACHMENT_TEXTURE(GPU_viewport_depth_texture(viewport)), GPU_ATTACHMENT_NONE});
+  GPU_framebuffer_bind(depth_fb);
+
+  Depsgraph *depsgraph = CTX_data_depsgraph_pointer(C);
+  wmWindowManager *wm = CTX_wm_manager(C);
+  /* The small radius of the window manager's own first try: on the handle, not beside it. */
+  rcti rect;
+  const int co[2] = {int(mval.x), int(mval.y)};
+  BLI_rcti_init_pt_radius(&rect, co, int(3.0f * UI_SCALE_FAC));
+  ED_view3d_draw_setup_view(
+      wm, win, depsgraph, CTX_data_scene(C), region, v3d, nullptr, nullptr, &rect);
+  GPUSelectBuffer buffer;
+  GPU_select_begin(&buffer, &rect, GPU_SELECT_ALL, 0);
+  GPU_depth_test(GPU_DEPTH_NONE);
+  for (const int i : gizmos.index_range()) {
+    /* The select id of the window manager: the last 8 bits are the part of the gizmo. */
+    gizmos[i]->type->draw_select(C, gizmos[i], i << 8);
+  }
+  const int hits = GPU_select_end();
+  ED_view3d_draw_setup_view(
+      wm, win, depsgraph, CTX_data_scene(C), region, v3d, nullptr, nullptr, nullptr);
+  GPU_framebuffer_restore();
+  GPU_framebuffer_free(depth_fb);
+
+  TransformHandle result = TransformHandle::None;
+  for (const GPUSelectResult &hit : buffer.storage.as_span().take_front(std::max(hits, 0))) {
+    const int i = int(hit.id >> 8);
+    if (i < 0 || i >= gizmos.size()) {
+      continue;
+    }
+    /* Only the centre discs are primitive gizmos. */
+    if (!STREQ(gizmos[i]->type->idname, "GIZMO_GT_primitive_3d")) {
+      return TransformHandle::Handle;
+    }
+    result = TransformHandle::Center;
+  }
+  return result;
 }
 
 int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
@@ -107,20 +177,20 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   if (!snapshot) {
     return -1;
   }
+  ARegion *region = CTX_wm_region(C);
   const float2 co{float(mval[0]), float(mval[1])};
-  PickHit hit = pick_path_point(C, CTX_wm_region(C), *snapshot, co);
-  if (hit.kind == PickKind::Dot && transform_gizmo_near(C, CTX_wm_region(C), co)) {
-    hit = {};
+  PickHit hit = pick_path_target(C, region, *snapshot, co);
+  bool blocked = false;
+  if (hit.kind != PickKind::None) {
+    const TransformHandle handle = transform_handle_under(C, region, co);
+    if (handle == TransformHandle::Handle ||
+        (handle == TransformHandle::Center && (hit.kind != PickKind::Key || hit.on_line)))
+    {
+      hit = {};
+      blocked = true;
+    }
   }
-  /* With Shift the whole line is a target, between its points too: the smooth brush starts there.
-   * This is tested again when the modifier changes, without a mouse move. */
-  const wmEvent *state = CTX_wm_window(C)->runtime->eventstate;
-  if (hit.kind == PickKind::None && state && (state->modifier & KM_SHIFT) &&
-      !(state->modifier & (KM_CTRL | KM_ALT | KM_OSKEY)) &&
-      !transform_gizmo_near(C, CTX_wm_region(C), co))
-  {
-    hit = pick_path_segment(C, CTX_wm_region(C), *snapshot, co);
-  }
+  edit_pick_report(region, co, hit, blocked);
   if (hit.kind == PickKind::None) {
     return -1;
   }

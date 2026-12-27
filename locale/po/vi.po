@@ -185528,8 +185528,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Chọn các điểm khóa của đường đi bằng khung, Shift để thêm, Ctrl để bớt"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
-msgstr "Kéo một điểm trên đường chuyển động: di chuyển khóa, giữ Ctrl để đổi thời gian, giữ Ctrl và Shift để trượt giữa các khóa lân cận"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors"
+msgstr "Kéo một điểm trên đường chuyển động: di chuyển khóa, giữ Ctrl để đổi thời gian, giữ Alt để trượt giữa các khóa lân cận"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -185649,10 +185649,6 @@ msgid "Tracers"
 msgstr "Vệt Dò"
 
 # BFA - machine translated, please review
-msgid "Tracer Points"
-msgstr "Điểm Vệt Dò"
-
-# BFA - machine translated, please review
 msgid "Hover Fade In"
 msgstr "Hiện Dần Khi Rê Chuột"
 
@@ -185677,14 +185673,6 @@ msgid "Length of the rotation axes"
 msgstr "Độ dài của các trục xoay"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
-msgstr "Các đường đi bổ sung của những điểm trên đối tượng hoặc xương, để phép xoay hiện ra như một cung. Trên lưới biến dạng, chúng nối các khung hình có vỏ hành"
-
-# BFA - machine translated, please review
-msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
-msgstr "Số điểm được theo dõi trên đối tượng lưới. Xương có một điểm, hoặc hai khi đường của nó bám theo đầu xương"
-
-# BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
 msgstr "Số giây để lớp bóc vỏ hành được tô sáng hiện ra"
 
@@ -185697,8 +185685,8 @@ msgid "Seconds onion skins take to appear and go away"
 msgstr "Số giây để các lớp bóc vỏ hành hiện ra và biến mất"
 
 # BFA - machine translated, please review
-msgid "Size of the smooth brush, Shift-drag on a path"
-msgstr "Kích thước cọ làm mượt, giữ Shift và kéo trên đường đi"
+msgid "Size of the smooth brush. The mouse wheel changes it while brushing"
+msgstr "Kích thước cọ làm mượt. Con lăn chuột đổi kích thước khi đang quét"
 
 # BFA - machine translated, please review
 msgid "How much one pass of the smooth brush evens out the keys"
@@ -185726,25 +185714,103 @@ msgid "Smooth Motion Path"
 msgstr "Làm Mượt Đường Chuyển Động"
 
 # BFA - machine translated, please review
-msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
-msgstr "Quét cọ lên đường chuyển động để san đều các khóa, nét càng dài càng mượt"
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother. The mouse wheel changes the radius"
+msgstr "Quét cọ lên đường chuyển động để san đều các khóa, nét càng dài càng mượt. Con lăn chuột đổi bán kính"
 
 # BFA - machine translated, please review
 msgid "Smooth path"
 msgstr "Làm mượt đường đi"
 
 # BFA - machine translated, please review
-msgid "Axis Tracers"
-msgstr "Vệt Trục"
+msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
+msgstr "Đường đi của đầu các trục của xương hoặc đối tượng, để phép xoay hiện ra thành các cung"
 
 # BFA - machine translated, please review
-msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
-msgstr "Đường đi của đầu các trục X, Y và Z của xương hoặc đối tượng, theo màu trục, để phép xoay hiện ra thành các cung có màu"
+msgid "Length of the axis tracers, 1 is half a bone or half an object"
+msgstr "Độ dài vệt trục, 1 là nửa xương hoặc nửa đối tượng"
 
 # BFA - machine translated, please review
-msgid "Tracer Length"
-msgstr "Độ Dài Vệt"
+msgctxt "Operator"
+msgid "Smooth Path Keys"
+msgstr "Làm Mượt Khóa Trên Đường Đi"
 
 # BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
-msgstr "Độ dài vệt trục, 1 là nửa xương hoặc nửa đối tượng. Các trục xoay dùng cùng độ dài khi đang hiển thị"
+msgctxt "Operator"
+msgid "Insert Key at Current Frame"
+msgstr "Chèn Khóa Ở Khung Hình Hiện Tại"
+
+# BFA - machine translated, please review
+msgid "Smooth Brush"
+msgstr "Cọ Làm Mượt"
+
+# BFA - machine translated, please review
+msgid "Drag to smooth the motion paths"
+msgstr "Kéo để làm mượt đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "Mouse wheel: radius"
+msgstr "Con lăn chuột: bán kính"
+
+# BFA - machine translated, please review
+msgid "Esc, right mouse or Enter to finish"
+msgstr "Esc, chuột phải hoặc Enter để kết thúc"
+
+# BFA - machine translated, please review
+msgid "No motion path to smooth, check Edit Paths"
+msgstr "Không có đường chuyển động để làm mượt, hãy kiểm tra Sửa Đường Đi"
+
+# BFA - machine translated, please review
+msgid "Slide with Ctrl Shift"
+msgstr "Trượt Bằng Ctrl Shift"
+
+# BFA - machine translated, please review
+msgid "For keymaps that use Alt to navigate: Ctrl and Shift slide the key"
+msgstr "Cho bộ phím dùng Alt để điều hướng: Ctrl và Shift trượt khóa"
+
+# BFA - machine translated, please review
+msgid "Insert at the current frame on all shown paths"
+msgstr "Chèn ở khung hình hiện tại trên mọi đường đi đang hiện"
+
+# BFA - machine translated, please review
+msgid "The X, Y and Z colors of the theme"
+msgstr "Màu X, Y và Z của giao diện"
+
+# BFA - machine translated, please review
+msgid "Colored like the motion paths, by the motion of each tracer"
+msgstr "Tô màu như đường chuyển động, theo chuyển động của từng vệt"
+
+# BFA - machine translated, please review
+msgid "Fading out from the current and the hovered frame"
+msgstr "Mờ dần từ khung hình hiện tại và khung đang trỏ vào"
+
+# BFA - machine translated, please review
+msgid "Whole Path"
+msgstr "Toàn Bộ Đường Đi"
+
+# BFA - machine translated, please review
+msgid "Along the whole path"
+msgstr "Dọc theo toàn bộ đường đi"
+
+# BFA - machine translated, please review
+msgid "How the axis tracers are colored"
+msgstr "Cách tô màu các vệt trục"
+
+# BFA - machine translated, please review
+msgid "Where the axis tracers are drawn"
+msgstr "Nơi vẽ các vệt trục"
+
+# BFA - machine translated, please review
+msgid "Frames with tracers before and after the current and the hovered frame"
+msgstr "Số khung hình có vệt trước và sau khung hiện tại và khung đang trỏ vào"
+
+# BFA - machine translated, please review
+msgid "Show the X axis and its tracer"
+msgstr "Hiện trục X và vệt của nó"
+
+# BFA - machine translated, please review
+msgid "Show the Y axis and its tracer"
+msgstr "Hiện trục Y và vệt của nó"
+
+# BFA - machine translated, please review
+msgid "Show the Z axis and its tracer"
+msgstr "Hiện trục Z và vệt của nó"

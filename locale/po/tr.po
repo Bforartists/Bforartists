@@ -138409,8 +138409,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "Hareket yollarının anahtar noktalarını kutuyla seç, Shift ekler, Ctrl çıkarır"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
-msgstr "Hareket yolu noktasını sürükle: anahtarı taşı, Ctrl ile zamanda, Ctrl ve Shift ile komşuları arasında"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors"
+msgstr "Yol noktasını sürükle: anahtarı taşı, Ctrl ile zamanda, Alt ile komşuları arasında"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -138530,10 +138530,6 @@ msgid "Tracers"
 msgstr "İzleyiciler"
 
 # BFA - machine translated, please review
-msgid "Tracer Points"
-msgstr "İzleyici Noktaları"
-
-# BFA - machine translated, please review
 msgid "Hover Fade In"
 msgstr "Üzerine Gelince Belirme"
 
@@ -138558,14 +138554,6 @@ msgid "Length of the rotation axes"
 msgstr "Döndürme eksenlerinin uzunluğu"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
-msgstr "Dönüşün bir yay olarak görünmesi için nesne veya kemik üzerindeki noktaların ek yolları. Biçimi bozulan bir örgüde, soğan zarı olan kareleri birleştirirler"
-
-# BFA - machine translated, please review
-msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
-msgstr "Bir mesh nesnesinde izlenen nokta sayısı. Bir kemikte bir tane, yolu başı izliyorsa iki tane vardır"
-
-# BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
 msgstr "Vurgulanan soğan kabuğunun belirme süresi (saniye)"
 
@@ -138578,8 +138566,8 @@ msgid "Seconds onion skins take to appear and go away"
 msgstr "Soğan kabuklarının belirme ve kaybolma süresi (saniye)"
 
 # BFA - machine translated, please review
-msgid "Size of the smooth brush, Shift-drag on a path"
-msgstr "Yumuşatma fırçasının boyutu, bir yol üzerinde Shift ile sürükleyin"
+msgid "Size of the smooth brush. The mouse wheel changes it while brushing"
+msgstr "Yumuşatma fırçasının boyutu. Fırçalarken fare tekerleği değiştirir"
 
 # BFA - machine translated, please review
 msgid "How much one pass of the smooth brush evens out the keys"
@@ -138607,25 +138595,103 @@ msgid "Smooth Motion Path"
 msgstr "Hareket Yolunu Yumuşat"
 
 # BFA - machine translated, please review
-msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
-msgstr "Anahtarlarını düzeltmek için hareket yolları üzerinde fırça gezdirin, darbe uzadıkça daha yumuşak olur"
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother. The mouse wheel changes the radius"
+msgstr "Anahtarları düzleştirmek için hareket yollarının üzerinden fırçayla geçin, darbe uzadıkça daha pürüzsüz olur. Fare tekerleği yarıçapı değiştirir"
 
 # BFA - machine translated, please review
 msgid "Smooth path"
 msgstr "Yolu yumuşat"
 
 # BFA - machine translated, please review
-msgid "Axis Tracers"
-msgstr "Eksen İzleri"
+msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
+msgstr "Kemiğin veya nesnenin eksen uçlarının yolları, böylece dönüş yaylar olarak görünür"
 
 # BFA - machine translated, please review
-msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
-msgstr "Kemiğin veya nesnenin X, Y ve Z eksen uçlarının eksen renklerindeki yolları, böylece dönüş renkli yaylar olarak görünür"
+msgid "Length of the axis tracers, 1 is half a bone or half an object"
+msgstr "Eksen izlerinin uzunluğu, 1 yarım kemik veya yarım nesnedir"
 
 # BFA - machine translated, please review
-msgid "Tracer Length"
-msgstr "İz Uzunluğu"
+msgctxt "Operator"
+msgid "Smooth Path Keys"
+msgstr "Yol Anahtarlarını Yumuşat"
 
 # BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
-msgstr "Eksen izlerinin uzunluğu, 1 yarım kemik veya yarım nesnedir. Döndürme eksenleri gösterildiği sürece aynı uzunluğu alır"
+msgctxt "Operator"
+msgid "Insert Key at Current Frame"
+msgstr "Geçerli Karede Anahtar Ekle"
+
+# BFA - machine translated, please review
+msgid "Smooth Brush"
+msgstr "Yumuşatma Fırçası"
+
+# BFA - machine translated, please review
+msgid "Drag to smooth the motion paths"
+msgstr "Hareket yollarını yumuşatmak için sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Mouse wheel: radius"
+msgstr "Fare tekerleği: yarıçap"
+
+# BFA - machine translated, please review
+msgid "Esc, right mouse or Enter to finish"
+msgstr "Bitirmek için Esc, sağ tuş veya Enter"
+
+# BFA - machine translated, please review
+msgid "No motion path to smooth, check Edit Paths"
+msgstr "Yumuşatılacak hareket yolu yok, Yolları Düzenle seçeneğini kontrol edin"
+
+# BFA - machine translated, please review
+msgid "Slide with Ctrl Shift"
+msgstr "Ctrl Shift ile Kaydır"
+
+# BFA - machine translated, please review
+msgid "For keymaps that use Alt to navigate: Ctrl and Shift slide the key"
+msgstr "Alt ile gezinen tuş haritaları için: Ctrl ve Shift anahtarı kaydırır"
+
+# BFA - machine translated, please review
+msgid "Insert at the current frame on all shown paths"
+msgstr "Gösterilen tüm yollarda geçerli kareye ekle"
+
+# BFA - machine translated, please review
+msgid "The X, Y and Z colors of the theme"
+msgstr "Temanın X, Y ve Z renkleri"
+
+# BFA - machine translated, please review
+msgid "Colored like the motion paths, by the motion of each tracer"
+msgstr "Her izin hareketine göre hareket yolları gibi renklendirilir"
+
+# BFA - machine translated, please review
+msgid "Fading out from the current and the hovered frame"
+msgstr "Geçerli ve üzerine gelinen kareden uzaklaştıkça solar"
+
+# BFA - machine translated, please review
+msgid "Whole Path"
+msgstr "Tüm Yol"
+
+# BFA - machine translated, please review
+msgid "Along the whole path"
+msgstr "Yolun tamamı boyunca"
+
+# BFA - machine translated, please review
+msgid "How the axis tracers are colored"
+msgstr "Eksen izlerinin nasıl renklendirileceği"
+
+# BFA - machine translated, please review
+msgid "Where the axis tracers are drawn"
+msgstr "Eksen izlerinin nerede çizileceği"
+
+# BFA - machine translated, please review
+msgid "Frames with tracers before and after the current and the hovered frame"
+msgstr "Geçerli ve üzerine gelinen karenin öncesinde ve sonrasında iz gösterilen kare sayısı"
+
+# BFA - machine translated, please review
+msgid "Show the X axis and its tracer"
+msgstr "X eksenini ve izini göster"
+
+# BFA - machine translated, please review
+msgid "Show the Y axis and its tracer"
+msgstr "Y eksenini ve izini göster"
+
+# BFA - machine translated, please review
+msgid "Show the Z axis and its tracer"
+msgstr "Z eksenini ve izini göster"
