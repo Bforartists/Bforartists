@@ -6,8 +6,9 @@
 The operators of Build Rig from Assets and the places that show them.
 
   tool shelf (tab Rig)   the panel "Build Rig" with the operators, Armature Edit Mode only
-  tool settings          the active asset's name and the same operators as shorthand; Snap, the flips and Mirror to
-                         Other Side beside the mirror button; the options in the stock Options popover
+  tool settings          the active asset's name and the same operators as shorthand; Mirror to Other Side joined to
+                         the X-Axis Mirror button; Snap and the flips after Options; the options in the stock Options
+                         popover
   sidebar (tab Rig)      properties only, while the tool is active: the selected asset and the next drop
   Armature menu          the tool and its operators (sub-menu Armature Asset)
 
@@ -447,7 +448,7 @@ def entries(context):
 
 
 def flip_entries():
-    """the actions on the active asset that have their own button by the mirror control"""
+    """the actions on the active asset that have their own button after Options"""
     p = A.current()
     if p is None:
         return []
@@ -506,7 +507,7 @@ def _bar(layout, context):
             row = layout.row(align=True)
             continue
         idname, text, icon, kwargs = e
-        if idname == "bfa_rig.asset_mirror":          # beside the stock X-Axis Mirror button, see draw_side_header
+        if idname == "bfa_rig.asset_mirror":          # beside the X-Axis Mirror button: draw_mirror_beside_x
             continue
         # a narrow bar keeps the answers in words and the rest as icons
         put(row, idname, text if (w >= 1500 or idname in _WORDS) else "", icon, kwargs)
@@ -526,9 +527,18 @@ def draw_settings(layout, context):
     _bar(layout, context)
 
 
+def draw_mirror_beside_x(layout, context):
+    """Mirror to Other Side in the row of the stock X-Axis Mirror button. space_view3d.py calls this: an add-on can
+    only append to the tool header, which lands after Options"""
+    from . import tool
+    if context.region.type != 'TOOL_HEADER' or not tool.build_on(context):
+        return
+    if here(context) and A.current() is not None:
+        put(layout, "bfa_rig.asset_mirror", "", 'MOD_MIRROR', {})
+
+
 def draw_side_header(self, context):
-    """appended to the tool header: Snap, the active asset's flips and Mirror to Other Side next to the stock mirror
-    button and Options"""
+    """appended to the tool header, after Options: Snap and the active asset's flips"""
     from . import tool
     if not tool.build_on(context) or context.region.type != 'TOOL_HEADER':
         return
@@ -538,9 +548,7 @@ def draw_side_header(self, context):
     put(row, idname, "", icon, kwargs, depress=context.scene.bfa_rig_snap)
     if not here(context):
         return
-    mirror_entry = ([("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})] if A.current() is not None
-                    else [])
-    for idname, text, icon, kwargs in flip_entries() + mirror_entry:
+    for idname, text, icon, kwargs in flip_entries():
         put(row, idname, text if w >= 1500 else "", icon, kwargs)
 
 

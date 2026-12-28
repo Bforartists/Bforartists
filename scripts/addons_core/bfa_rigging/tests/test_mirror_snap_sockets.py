@@ -13,6 +13,8 @@ program's snap settings say. The drags are made on a stand-in of a 3D view; the 
     bforartists -b --factory-startup --python-exit-code 1 --python test_mirror_snap_sockets.py
 """
 
+import contextlib
+import io
 import json
 import math
 import os
@@ -28,6 +30,7 @@ import rebend_kit as R
 import bmesh
 import bpy
 import numpy as np
+from bl_ui import space_view3d
 from bpy_extras import view3d_utils
 from mathutils import Euler, Matrix, Vector
 
@@ -1069,6 +1072,46 @@ def props(log):
     return [a[0] for n, a, _k in log if n == "prop"]
 
 
+def mirror_beside_x(view):
+    """the call in space_view3d.py is what puts Mirror to Other Side in the tool settings; a merge must not drop it"""
+    check("the add-on offers draw_mirror_beside_x", callable(getattr(adjust_ui, "draw_mirror_beside_x", None)))
+    with open(space_view3d.__file__, encoding="utf-8") as f:
+        source = f.read()
+    check("space_view3d.py calls draw_mirror_beside_x", "draw_mirror_beside_x(sub, context)" in source)
+
+    def settings(addons):
+        """the stock mode settings of Armature Edit Mode as (call, words) with the add-ons `addons` turned on"""
+        log = []
+        context = types.SimpleNamespace(**vars(view), object=view.edit_object,
+                                        tool_settings=view.scene.tool_settings)
+        context.preferences = types.SimpleNamespace(view=view.preferences.view, addons=addons)
+        bpy.types.VIEW3D_HT_tool_header.draw_mode_settings(types.SimpleNamespace(layout=Layout(log)), context)
+        return [(n, a[-1] if a else "") for n, a, _k in log]
+
+    on, off = settings({"bfa_rigging": True}), settings({})
+    x, button = ("prop", "use_mirror_x"), ("operator", "bfa_rig.asset_mirror")
+    check("Mirror to Other Side follows the X-Axis Mirror button",
+          x in on and on[on.index(x) + 1] == button and on.count(button) == 1, on=on)
+    check("add-on off: the stock tool settings", button not in off and off == [e for e in on if e != button], off=off)
+    real = adjust_ui.draw_mirror_beside_x
+
+    def broken(_layout, _context):
+        raise RuntimeError("broken add-on (expected by this test)")
+
+    adjust_ui.draw_mirror_beside_x = broken
+    said = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(said):
+            got = [settings({"bfa_rigging": True}) for _ in range(3)][-1]
+    except RuntimeError:
+        got = None
+    finally:
+        adjust_ui.draw_mirror_beside_x = real
+    check("a broken add-on leaves the tool settings whole", got == off, got=got)
+    check("three redraws of a broken add-on print one traceback", said.getvalue().count("Traceback") == 1,
+          said=said.getvalue())
+
+
 @section
 def interface():
     kit.open_body3d()
@@ -1093,13 +1136,15 @@ def interface():
                                  window_manager=context.window_manager)
     adjust_ui.draw_side_header(header, view)
     ops_ = operators(log)
-    check("tool settings: Snap, then the flips, then Mirror beside the mirror button",
-          ops_[:1] == ["bfa_rig.snap_toggle"] and ops_[-1:] == ["bfa_rig.asset_mirror"], ops=ops_)
+    check("appended to the tool settings: Snap and the flips, no Mirror",
+          ops_[:1] == ["bfa_rig.snap_toggle"] and "bfa_rig.adjust_flip" in ops_
+          and "bfa_rig.asset_mirror" not in ops_, ops=ops_)
     check("the Snap button is drawn pressed as Snap is on",
           [k.get("depress") for m, w, k in log if m == "operator"][:1] == [context.scene.bfa_rig_snap])
     log = []
     adjust_ui._bar(Layout(log), view)
     check("Mirror is not drawn twice in the tool settings", "bfa_rig.asset_mirror" not in operators(log))
+    mirror_beside_x(view)
     context.scene.bfa_rig_snap = True
     log = []
     adjust_ui.draw_tool_properties(Layout(log), context)
