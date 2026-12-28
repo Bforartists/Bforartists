@@ -1057,8 +1057,17 @@ void apply_mouth_weights(Object &body, const RigResult &rig, const bool rigid)
         }
       }
     }
-    const int jaw_group = BKE_object_defgroup_name_index(&body, mouth.jaw);
-    const int up_group = BKE_object_defgroup_name_index(&body, mouth.upper);
+    /* With Rigid weights a jaw can have no vertex yet, and then no group. */
+    auto ensure_group = [&](const std::string &name) {
+      const int group = BKE_object_defgroup_name_index(&body, name);
+      if (group >= 0) {
+        return group;
+      }
+      BKE_object_defgroup_add_name(&body, name.c_str());
+      return BKE_object_defgroup_name_index(&body, name);
+    };
+    const int jaw_group = ensure_group(mouth.jaw);
+    const int up_group = ensure_group(mouth.upper);
     const int skull_group = BKE_object_defgroup_name_index(&body, mouth.carrier);
     if (jaw_group < 0 || up_group < 0) {
       continue;
