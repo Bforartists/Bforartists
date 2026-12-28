@@ -65,6 +65,16 @@ def snapshot():
     return classes, props, handlers, keys, hidden, appended, hooks, tools(), timers
 
 
+class Recorder:
+    """stands for the window and the window manager: takes every call and records its name"""
+
+    def __init__(self, calls):
+        self._calls = calls
+
+    def __getattr__(self, name):
+        return lambda *_a, **_k: self._calls.append(name) or name
+
+
 class TestRegister(unittest.TestCase):
     def test_on_and_off_twice(self):
         sys.path.insert(0, ADDONS_DIR)
@@ -79,8 +89,12 @@ class TestRegister(unittest.TestCase):
                                 (7, "tool")):
                     self.assertNotEqual(after[i], before[i], "not registered: %s" % what)
                 bpy.app.timers.register(sys.modules["bfa_rigging.tool"]._resume, first_interval=60.0)
+                drag, calls = sys.modules["bfa_rigging.drop"].DropSession(), []
+                drag.begin(Recorder(calls), Recorder(calls))          # an asset is being dragged meanwhile
                 bfa_rigging.unregister()
                 self.assertEqual(snapshot(), before)
+                self.assertEqual((drag.handle, drag.pixel, drag.timer), (None, None, None), "the drag still draws")
+                self.assertTrue({"cursor_modal_restore", "event_timer_remove"} <= set(calls), calls)
         self.assertEqual(output.getvalue(), "", "the add-on prints while it turns on or off")
 
 

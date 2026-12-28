@@ -2,11 +2,14 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""The armature assets as an asset library.
+"""The armature assets as an asset library, and the asset shelf of Armature Edit Mode that shows them.
 
 The add-on's folder (it holds parts.blend) is registered as an asset library in the preferences. An armature asset
 carries the tag PART_TAG, and that tag is listed in VIEW3D_AST_object.hidden_tags (a hook in space_view3d.py): dropped
 from the Object Mode shelf an armature asset would come in as a plain object.
+
+The 3D View's shelf region shows one shelf, the first type whose poll succeeds. This one answers only in Armature Edit
+Mode, where no built-in shelf exists, so the Object and Pose Mode shelves are untouched.
 """
 
 import os
@@ -23,6 +26,28 @@ KEEP_LIBRARY = True
 
 def is_part(asset):
     return any(t.name == PART_TAG for t in asset.metadata.tags)
+
+
+class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
+    bl_space_type = 'VIEW_3D'
+    bl_options = {'DEFAULT_VISIBLE'}
+    bl_activate_operator = "BFA_RIG_OT_drop_part"
+    bl_drag_operator = "BFA_RIG_OT_drop_part"
+    bl_default_preview_size = 64
+
+    @classmethod
+    def poll(cls, context):
+        # whatever tool is active, to be seen at once; a drag from it switches to the build tool (drop.py)
+        return context.mode == 'EDIT_ARMATURE'
+
+    @classmethod
+    def asset_poll(cls, asset):
+        return asset.id_type == 'OBJECT' and is_part(asset)
+
+    @classmethod
+    def draw_context_menu(cls, context, asset, layout):
+        layout.operator("bfa_rig.drop_part", text="Place Armature Asset", icon='BONE_DATA')
+        # BFA - slice 10 (#7201): partedit_ui.asset_context_menu(layout, context, asset), Edit Armature Asset
 
 
 def register_library():
@@ -51,6 +76,7 @@ def unregister_library():
 
 
 def register():
+    bpy.utils.register_class(VIEW3D_AST_bfa_rig_parts)
     obj_shelf = getattr(bpy.types, "VIEW3D_AST_object", None)
     if obj_shelf is not None and hasattr(obj_shelf, "hidden_tags"):
         obj_shelf.hidden_tags.add(PART_TAG)
@@ -73,3 +99,4 @@ def unregister():
     obj_shelf = getattr(bpy.types, "VIEW3D_AST_object", None)
     if obj_shelf is not None and hasattr(obj_shelf, "hidden_tags"):
         obj_shelf.hidden_tags.discard(PART_TAG)
+    bpy.utils.unregister_class(VIEW3D_AST_bfa_rig_parts)

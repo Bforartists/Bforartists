@@ -14,8 +14,9 @@ envelopes), restore (a build that fails leaves the scene as it was), entry (the 
 from, the menus and the way back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines), adjust (the session of
 waiting assets and Build), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
 tool (the tool of Armature Edit Mode, its handlers and timer), mirror (removing a built asset), hint (words), heard.
-editor, overlay, partedit, wizard, testdrop, states, flat, flat_chain, flat_attach, flat_ui and the mirroring of mirror
-are stand-ins until their features come.
+editor (the handles: hover, press, drag, move, keys), overlay (what the tools draw in the viewport).
+partedit, wizard, testdrop, states, flat, flat_chain, flat_attach, flat_ui and the mirroring of mirror are stand-ins
+until their features come.
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 
