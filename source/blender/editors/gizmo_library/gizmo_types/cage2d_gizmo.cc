@@ -854,10 +854,23 @@ static void gizmo_cage2d_draw_intern(wmGizmo *gz,
         cage2d_draw_rect_wire(&r, margin, black, transform_flag, draw_options, outline_line_width);
         cage2d_draw_rect_wire(&r, margin, color, transform_flag, draw_options, gz->line_width);
 
-        /* Edge handles. */
-        cage2d_draw_rect_edge_handles(&r, gz->highlight_part, size_real, margin, color, true);
-        cage2d_draw_rect_edge_handles(&r, gz->highlight_part, size_real, margin, black, false);
-
+       /* Edge handles. With X-only scaling the left and right handles are always shown,
+         * everything else (including the top and bottom edges) only on hover. */
+        const bool always_x = (transform_flag & ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X) &&
+                              (transform_flag & ED_GIZMO_CAGE_XFORM_FLAG_SCALE) == 0;
+        const auto draw_edges = [&](const int part) {
+          cage2d_draw_rect_edge_handles(&r, part, size_real, margin, color, true);
+          cage2d_draw_rect_edge_handles(&r, part, size_real, margin, black, false);
+        };
+        if (always_x) {
+          draw_edges(ED_GIZMO_CAGE2D_PART_SCALE_MIN_X);
+        }
+        if (!(always_x && ELEM(gz->highlight_part,
+                               ED_GIZMO_CAGE2D_PART_SCALE_MIN_X,
+                               ED_GIZMO_CAGE2D_PART_SCALE_MAX_X)))
+        {
+          draw_edges(gz->highlight_part);
+        }
         /* Only draw corner handles when hovering over the corners. */
         if (is_corner_highlighted(gz->highlight_part)) {
           cage2d_draw_rect_corner_handles(&r, margin, color, true);
@@ -1476,7 +1489,6 @@ static void GIZMO_GT_cage_2d(wmGizmoType *gzt)
       {ED_GIZMO_CAGE_XFORM_FLAG_SCALE_UNIFORM, "SCALE_UNIFORM", 0, "Scale Uniform", ""},
       {ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X, "SCALE_X", 0, "Scale X", "Edge handles on the left and right"},
       {ED_GIZMO_CAGE_XFORM_FLAG_SCALE_Y, "SCALE_Y", 0, "Scale Y", "Edge handles on the top and bottom"},
-      {0, nullptr, 0, nullptr, nullptr},
   };
   static const EnumPropertyItem rna_enum_draw_options[] = {
       {ED_GIZMO_CAGE_DRAW_FLAG_XFORM_CENTER_HANDLE, "XFORM_CENTER_HANDLE", 0, "Center Handle", ""},

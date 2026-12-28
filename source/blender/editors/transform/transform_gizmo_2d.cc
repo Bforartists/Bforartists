@@ -118,7 +118,7 @@ static bool gizmo2d_generic_poll(const bContext *C, wmGizmoGroupType *gzgt)
     }
     case SPACE_ACTION: {
       const SpaceAction *saction = area->spacedata.first_as<SpaceAction>();
-      return saction->mode != SACTCONT_TIMELINE && (saction->flag & SACTION_GIZMO_HIDE) == 0;
+      return saction->mode != SACTCONT_TIMELINE && (saction->flag & SACTION_GIZMO_HIDE) == 0 && (saction->overlays.flag & ADS_OVERLAY_SHOW_OVERLAYS);
     }
   }
 
@@ -288,8 +288,13 @@ static bool anim_gizmo2d_action_bounds(const bContext *C, rctf *r_bounds)
     return false;
   }
 
-  float ymin = FLT_MAX;
-  float ymax = -FLT_MAX;
+  f/* Only the rows of the curves themselves define the cage. Parent rows (Summary, object,
+   * action, expanded groups) show the same keys again and would stretch it upwards.
+   *   rank 0: F-Curve rows and collapsed groups (the lowest visible level)
+   *   rank 1: other parent rows (objects, action, expanded groups)
+   *   rank 2: the Summary row */
+  float y_min[3] = {FLT_MAX, FLT_MAX, FLT_MAX};
+  float y_max[3] = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
   {
     ListBaseT<bAnimListElem> rows = {nullptr, nullptr};
     const eAnimFilter_Flags filter = (ANIMFILTER_DATA_VISIBLE | ANIMFILTER_LIST_VISIBLE |
@@ -302,18 +307,35 @@ static bool anim_gizmo2d_action_bounds(const bContext *C, rctf *r_bounds)
 
     for (bAnimListElem &ale : rows) {
       if (anim_gizmo2d_row_has_selected_keys(ale, selected_curves, selected_ids)) {
-        ymax = max_ff(ymax, row_top);
-        ymin = min_ff(ymin, row_top - row_height);
+        int rank = 1;
+        if (ale.type == ANIMTYPE_FCURVE) {
+          rank = 0;
+        }
+        else if (ale.type == ANIMTYPE_SUMMARY) {
+          rank = 2;
+        }
+        else if (ale.type == ANIMTYPE_GROUP) {
+          const bActionGroup *agrp = static_cast<const bActionGroup *>(ale.data);
+          rank = EXPANDED_AGRP(&ac, agrp) ? 1 : 0;
+        }
+        y_max[rank] = max_ff(y_max[rank], row_top);
+        y_min[rank] = min_ff(y_min[rank], row_top - row_height);
       }
       row_top -= row_step;
     }
     ANIM_animdata_freelist(&rows);
   }
-  if (ymin > ymax) {
+
+  /* Use the lowest level that has rows. When everything is collapsed that is a parent row. */
+  int rank = 0;
+  while (rank < 3 && y_min[rank] > y_max[rank]) {
+    rank++;
+  }
+  if (rank == 3) {
     return false;
   }
 
-  BLI_rctf_init(r_bounds, xmin, xmax, ymin, ymax);
+  BLI_rctf_init(r_bounds, xmin, xmax, y_min[rank], y_max[rank]);
   return true;
 }
 
@@ -413,8 +435,7 @@ static GizmoGroup2D *gizmogroup2d_init(const bContext *C, wmGizmoGroup *gzgroup)
   RNA_enum_set(ggd->cage->ptr,
                "transform",
                ggd->time_only ?
-                   (ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X |
-                    ED_GIZMO_CAGE_XFORM_FLAG_SCALE_Y) :
+                   (ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE_X) :
                    (ED_GIZMO_CAGE_XFORM_FLAG_TRANSLATE | ED_GIZMO_CAGE_XFORM_FLAG_SCALE |
                     ED_GIZMO_CAGE_XFORM_FLAG_ROTATE));
   RNA_enum_set(ggd->cage->ptr,
