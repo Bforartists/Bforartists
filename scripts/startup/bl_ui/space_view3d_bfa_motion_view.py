@@ -158,6 +158,9 @@ def _value_width(data, prop, number):
     return _text_width(iface_(name, rna.translation_context)) + 32
 
 
+# BFA - Options that depend on a checkbox or a choice are not drawn while they do not apply, they are never greyed
+# out: Bforartists collapses them, which also keeps the panels short. The children of a switched off checkbox are
+# hidden below it (`_Options.switch()`, `_section()`).
 class _Options:
     """A column of options that knows its width, so that no label or value is cut off."""
 
@@ -173,12 +176,6 @@ class _Options:
         row = self.layout.row()
         row.separator(factor=2.0)
         return _Options(row.column(), self.width - _INDENT, self.line - _INDENT)
-
-    def enabled_if(self, condition):
-        """A column that is greyed out where `condition` is false, its fields stay where they are."""
-        column = self.layout.column()
-        column.active = condition
-        return _Options(column, self.width, self.line, self.number)
 
     def aligned(self, data, *props):
         """This column with the fields of `props` starting at one place, also where one of their labels is
@@ -265,10 +262,10 @@ def draw_paths_settings(col, settings, wide):
     display = col.section("paths_display", text="Display")
     if display:
         display.field(settings, "path_range")
-        # Fields that an enum choice does not use are greyed out, not hidden: the layout stays put.
-        left, right = display.enabled_if(settings.path_range == 'AROUND').pair(wide)
-        left.field(settings, "path_before")
-        right.field(settings, "path_after")
+        if settings.path_range == 'AROUND':
+            left, right = display.pair(wide)
+            left.field(settings, "path_before")
+            right.field(settings, "path_after")
         stacked = display.aligned(settings, "path_alpha", "path_thickness")
         stacked.field(settings, "path_alpha", slider=True)
         stacked.field(settings, "path_thickness")
@@ -280,7 +277,8 @@ def draw_paths_settings(col, settings, wide):
     colors = col.section("paths_colors", default_closed=True, text="Colors")
     if colors:
         colors.field(settings, "path_color")
-        colors.enabled_if(settings.path_color != 'PLAIN').field(settings, "speed_scale")
+        if settings.path_color != 'PLAIN':
+            colors.field(settings, "speed_scale")
 
     edit = col.section("paths_edit", default_closed=True, data=settings, prop="path_edit")
     if edit:
@@ -303,7 +301,8 @@ def draw_rotation_settings(col, settings):
         row.prop(settings, "rotation_axis_" + axis, toggle=True)
     col.field(settings, "rotation_axes_size", text="Size")
     col.field(settings, "rotation_range")
-    col.enabled_if(settings.rotation_range == 'AROUND').field(settings, "rotation_frames")
+    if settings.rotation_range == 'AROUND':
+        col.field(settings, "rotation_frames")
     col.switch(settings, "axis_tracers")
     if settings.axis_tracers:
         col.children().field(settings, "tracer_color")
@@ -319,9 +318,9 @@ def draw_onion_settings(col, settings, wide):
             frames.children().field(settings, "show_all_max")
         stacked = frames.aligned(settings, "ghosts_before", "ghosts_after", "ghost_step")
         # Show All has its own frames, before and after do not count then.
-        around = stacked.enabled_if(not settings.show_all)
-        around.field(settings, "ghosts_before")
-        around.field(settings, "ghosts_after")
+        if not settings.show_all:
+            stacked.field(settings, "ghosts_before")
+            stacked.field(settings, "ghosts_after")
         # Keyframes have their own spacing.
         if settings.ghost_show_on == 'FRAMES':
             stacked.field(settings, "ghost_step")
@@ -344,12 +343,12 @@ def draw_onion_settings(col, settings, wide):
     if colors:
         colors.layout.prop(settings, "heat_ghosts")
         # The heat map replaces the before and after colors.
-        custom = colors.enabled_if(not settings.heat_ghosts)
-        custom.switch(settings, "ghost_custom_colors")
-        if settings.ghost_custom_colors:
-            fields = custom.children()
-            fields.field(settings, "ghost_color_before")
-            fields.field(settings, "ghost_color_after")
+        if not settings.heat_ghosts:
+            colors.switch(settings, "ghost_custom_colors")
+            if settings.ghost_custom_colors:
+                fields = colors.children()
+                fields.field(settings, "ghost_color_before")
+                fields.field(settings, "ghost_color_after")
 
 
 def draw_performance_settings(col, settings):
@@ -402,14 +401,14 @@ def draw_all_settings(layout, context, width):
 
     # The drop-down and a widened sidebar have room for two columns, a sidebar at its default width not.
     wide = width >= 200
-    top = layout.column()
-    top.active = settings.enabled
-    col = _section(top, "paths", data=settings, prop="paths")
-    if col:
-        draw_paths_settings(_Options(col, width, width * _LINE), settings, wide)
-    col = _section(top, "onion", data=settings, prop="ghosts")
-    if col:
-        draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
+    # Switched off there is nothing to set up for the paths and onion skins.
+    if settings.enabled:
+        col = _section(layout, "paths", data=settings, prop="paths")
+        if col:
+            draw_paths_settings(_Options(col, width, width * _LINE), settings, wide)
+        col = _section(layout, "onion", data=settings, prop="ghosts")
+        if col:
+            draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
     col = _section(layout, "performance", default_closed=True, text="Performance")
     if col:
         draw_performance_settings(_Options(col, width, width * _LINE), settings)
@@ -425,7 +424,9 @@ class VIEW3D_PT_bfa_motion_view_popover(Panel):
     bl_ui_units_x = 13
 
     def draw(self, context):
-        self.layout.label(text="Motion View")
+        # The switch is the title: everything about paths and onion skins collapses below it, and the
+        # drop-down needs a way to switch it on then.
+        self.layout.prop(context.scene.bfa_motion_view, "enabled")
         # Its region is not the drop-down but what it was opened from.
         draw_all_settings(self.layout, context, self.bl_ui_units_x * 20)
 
