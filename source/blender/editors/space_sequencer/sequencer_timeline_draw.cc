@@ -2034,6 +2034,8 @@ static void draw_timeline_gizmos(const TimelineDrawContext &ctx)
   }
 
   WM_gizmomap_draw(ctx.region->runtime->gizmo_map, ctx.C, WM_GIZMOMAP_DRAWSTEP_2D_TOOLS); // bfa node minimap
+  /* BFA - gizmo groups without the tool flag (blade, Python gizmo-groups) are in the UI pass. */
+  WM_gizmomap_draw(ctx.region->runtime->gizmo_map, ctx.C, WM_GIZMOMAP_DRAWSTEP_2D_UI);
 }
 
 static void draw_timeline_pre_view_callbacks(const TimelineDrawContext &ctx)

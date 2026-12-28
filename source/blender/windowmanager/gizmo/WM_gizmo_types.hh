@@ -589,8 +589,9 @@ struct wmGizmoGroup {
  * Pass a value of this enum to #WM_gizmomap_draw to tell it what to draw.
  */
 enum eWM_GizmoFlagMapDrawStep {
+  /** BFA - Draw all other 2D gizmo-groups (#WM_GIZMOGROUPTYPE_2D_UI set, or no 2D/3D flag). */
   WM_GIZMOMAP_DRAWSTEP_2D_UI = 0, // bfa node minimap rename _UI
-  /** Draw 2D gizmo-groups (#WM_GIZMOGROUPTYPE_3D not set). */
+  /** BFA - Draw 2D tool gizmo-groups (#WM_GIZMOGROUPTYPE_2D_TOOL set). */
   WM_GIZMOMAP_DRAWSTEP_2D_TOOLS, // bfa node minimap
   /** Draw 3D gizmo-groups (#WM_GIZMOGROUPTYPE_3D set). */
   WM_GIZMOMAP_DRAWSTEP_3D,

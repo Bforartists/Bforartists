@@ -978,8 +978,9 @@ static eHandlerActionFlag wm_handler_ui_call(bContext *C,
     wmGizmoMap *gzmap = region_check->runtime->gizmo_map;
     wmGizmo *gz = wm_gizmomap_highlight_get(gzmap);
     if (gz != nullptr && gz->parent_gzgroup != nullptr) {
-      /* BFA - check the group flag, not the draw-step: every 2D group maps to the tools
-       * draw-step, so view controls (e.g. the node minimap) were never detected (#6832). */
+      /* BFA - check the group flag, not the draw-step: only 2D_UI flagged groups are view controls
+       * (e.g. the node minimap), the UI draw-step also holds unflagged groups (e.g. Python
+       * gizmo-groups), see #6832. */
       if (gz->parent_gzgroup->type->flag & WM_GIZMOGROUPTYPE_2D_UI) {
         /* BFA - put the screen context back, as after a normal UI handler call. */
         CTX_wm_area_set(C, area);

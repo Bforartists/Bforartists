@@ -1776,6 +1776,8 @@ static void sequencer_preview_draw_overlays(const bContext *C,
   /* Gizmos. */
   if ((is_playing == false) && (space_sequencer.gizmo_flag & SEQ_GIZMO_HIDE) == 0) {
     WM_gizmomap_draw(region.runtime->gizmo_map, C, WM_GIZMOMAP_DRAWSTEP_2D_TOOLS); // bfa node minimap
+    /* BFA - navigation and other non-tool gizmos are only in the UI pass. */
+    WM_gizmomap_draw(region.runtime->gizmo_map, C, WM_GIZMOMAP_DRAWSTEP_2D_UI);
   }
 
   /* FPS counter. */
