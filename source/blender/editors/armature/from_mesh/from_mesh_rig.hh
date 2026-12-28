@@ -274,6 +274,8 @@ struct ShapeMeasures {
   float thickness = 0.0f;
   /** Length of the edges where faces meet at about 90 degrees, as a share of all bending edges. */
   float square_edges = 0.0f;
+  /** Edges of one face only, as a share of all edges: 0 for a closed surface. */
+  float open_edges = 0.0f;
   /** Shells with more than 5 % of the area of the largest one, and all shells. */
   int large_shells = 0;
   int shells = 0;

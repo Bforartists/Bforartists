@@ -273,6 +273,17 @@ ShapeMeasures measure_shape(const TriMeshRef &mesh)
     }
   }
   out.square_edges = bent > 0.0 ? float(square / bent) : 0.0f;
+  int edges = 0, open = 0;
+  for (int64_t i = 0; i < sides.size();) {
+    int64_t j = i + 1;
+    while (j < sides.size() && sides[j].a == sides[i].a && sides[j].b == sides[i].b) {
+      j++;
+    }
+    edges++;
+    open += j - i == 1;
+    i = j;
+  }
+  out.open_edges = edges > 0 ? float(open) / float(edges) : 0.0f;
   return out;
 }
 
