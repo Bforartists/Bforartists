@@ -185885,8 +185885,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "运动视图：路径和洋葱皮已关闭"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "运动视图：所选内容中没有动画"
+msgid "Motion View: nothing moves in the selection"
+msgstr "运动视图：所选内容中没有任何移动"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "运动视图：洋葱皮需要网格"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -185907,10 +185911,6 @@ msgstr "运动视图：显示 {} / 共 {} 个物体（最大物体数）"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "“编辑路径”已关闭"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "路径需在物体模式和姿态模式下编辑"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

@@ -185784,8 +185784,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Widok ruchu: ścieżki i warstwy cebuli są wyłączone"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Widok ruchu: w zaznaczeniu nic nie jest animowane"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Widok ruchu: w zaznaczeniu nic się nie porusza"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Widok ruchu: warstwy cebuli wymagają siatki"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -185806,10 +185810,6 @@ msgstr "Widok ruchu: pokazano {} z {} obiektów (Maks. obiektów)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "Opcja „Edycja ścieżek” jest wyłączona"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Ścieżki edytuje się w trybie obiektu i w trybie pozy"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

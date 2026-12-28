@@ -185886,8 +185886,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Обзор движения: пути и калька отключены"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Обзор движения: в выделении нет анимации"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Обзор движения: в выделении ничего не движется"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Обзор движения: для кальки нужен меш"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -185908,10 +185912,6 @@ msgstr "Обзор движения: показано {} из {} объекто�
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "«Редактировать пути» отключено"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Пути редактируются в объектном режиме и в режиме позы"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

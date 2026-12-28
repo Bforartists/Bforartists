@@ -186736,8 +186736,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "モーションビュー：パスとオニオンスキンがオフです"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "モーションビュー：選択内にアニメーションがありません"
+msgid "Motion View: nothing moves in the selection"
+msgstr "モーションビュー：選択内に動くものがありません"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "モーションビュー：オニオンスキンにはメッシュが必要です"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -186758,10 +186762,6 @@ msgstr "モーションビュー：表示数 {} / 全 {} オブジェクト（�
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "「パスを編集」がオフです"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "パスの編集はオブジェクトモードとポーズモードで行います"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

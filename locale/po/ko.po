@@ -169251,8 +169251,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "모션 뷰: 경로와 어니언 스킨이 꺼져 있습니다"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "모션 뷰: 선택 항목에 애니메이션이 없습니다"
+msgid "Motion View: nothing moves in the selection"
+msgstr "모션 뷰: 선택 항목에서 움직이는 것이 없습니다"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "모션 뷰: 어니언 스킨에는 메시가 필요합니다"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -169273,10 +169277,6 @@ msgstr "모션 뷰: 표시 {} / 전체 {} 오브젝트 (최대 오브젝트 수)
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "'경로 편집'이 꺼져 있습니다"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "경로는 오브젝트 모드와 포즈 모드에서 편집합니다"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

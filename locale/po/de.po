@@ -75715,8 +75715,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Bewegungsansicht: Pfade und Zwiebelhäute sind ausgeschaltet"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Bewegungsansicht: In der Auswahl ist nichts animiert"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Bewegungsansicht: In der Auswahl bewegt sich nichts"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Bewegungsansicht: Zwiebelhäute benötigen ein Mesh"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -75737,10 +75741,6 @@ msgstr "Bewegungsansicht: {} von {} Objekten werden angezeigt (Max. Objekte)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "„Pfade bearbeiten“ ist ausgeschaltet"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Pfade werden im Objektmodus und im Posenmodus bearbeitet"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

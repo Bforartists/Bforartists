@@ -86702,8 +86702,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Vista movimento: percorsi e onion skin sono disattivati"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Vista movimento: niente di animato nella selezione"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Vista movimento: nella selezione non si muove nulla"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Vista movimento: le onion skin richiedono una mesh"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -86724,10 +86728,6 @@ msgstr "Vista movimento: mostrati {} oggetti su {} (Oggetti max)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "«Modifica percorsi» è disattivato"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "I percorsi si modificano in modalità Oggetto e in modalità Posa"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

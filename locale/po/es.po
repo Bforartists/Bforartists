@@ -185785,8 +185785,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Vista de movimiento: las trayectorias y las pieles de cebolla están desactivadas"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Vista de movimiento: no hay nada animado en la selección"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Vista de movimiento: nada se mueve en la selección"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Vista de movimiento: las pieles de cebolla necesitan una malla"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -185807,10 +185811,6 @@ msgstr "Vista de movimiento: se muestran {} de {} objetos (Objetos máx.)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "«Editar trayectorias» está desactivado"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Las trayectorias se editan en el modo Objeto y en el modo Pose"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

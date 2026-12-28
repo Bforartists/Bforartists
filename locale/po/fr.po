@@ -184420,8 +184420,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Vue du mouvement : les trajectoires et les pelures d'oignon sont désactivées"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Vue du mouvement : rien d'animé dans la sélection"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Vue du mouvement : rien ne bouge dans la sélection"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Vue du mouvement : les pelures d'oignon nécessitent un maillage"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -184442,10 +184446,6 @@ msgstr "Vue du mouvement : {} objets affichés sur {} (Objets max.)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "« Modifier les trajectoires » est désactivé"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Les trajectoires se modifient en mode Objet et en mode Pose"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

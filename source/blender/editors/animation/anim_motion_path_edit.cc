@@ -672,21 +672,59 @@ bool channel_locked(const Object &ob, const std::string &bone, const PointMode m
                                   column_rotmode(const_cast<Object &>(ob), bone) == ROT_MODE_QUAT);
 }
 
+/** True when a strip that plays has curves of the object or bone. An active action often has
+ * tracks beside it, pushed down earlier, that have nothing to do with this path. */
+bool nla_strips_move(const ListBaseT<NlaStrip> &strips, const std::string &prefix)
+{
+  for (const NlaStrip &strip : strips) {
+    if (strip.flag & NLASTRIP_FLAG_MUTED) {
+      continue;
+    }
+    if (nla_strips_move(strip.strips, prefix)) {
+      return true;
+    }
+    bool found = false;
+    if (strip.act) {
+      animrig::foreach_fcurve_in_action_slot(
+          strip.act->wrap(), strip.action_slot_handle, [&](const FCurve &fcu) {
+            const StringRef path = fcu.rna_path_ptr ? fcu.rna_path_ptr : "";
+            found |= prefix.empty() ? !path.startswith("pose.bones[") : path.startswith(prefix);
+          });
+    }
+    if (found) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Why a path without keys of its own moves. The note on such a path has to say what to edit
  * instead, "there are no keys" alone does not. */
 const char *no_keys_reason(const Object &ob, const std::string &bone, const PointMode mode)
 {
   const AnimData *adt = BKE_animdata_from_id(&ob.id);
-  if (adt && !BLI_listbase_is_empty(&adt->nla_tracks)) {
-    return TIP_("Moved by an NLA strip");
+  if (adt) {
+    for (const NlaTrack &track : adt->nla_tracks) {
+      if (!(track.flag & NLATRACK_MUTED) && nla_strips_move(track.strips, bone_prefix(bone))) {
+        return TIP_("Moved by an NLA strip");
+      }
+    }
   }
   if (has_driver(ob, bone, mode)) {
     return TIP_("A transform channel has a driver");
   }
   const char *constrained = TIP_("Moved by a constraint or driver");
   const char *parented = TIP_("It follows its parent");
+  auto any_active = [](const ListBaseT<bConstraint> &constraints) {
+    for (const bConstraint &con : constraints) {
+      if (constraint_active(con)) {
+        return true;
+      }
+    }
+    return false;
+  };
   if (bone.empty()) {
-    if (!BLI_listbase_is_empty(&ob.constraints)) {
+    if (any_active(ob.constraints)) {
       return constrained;
     }
     if (ob.parent) {
@@ -697,7 +735,7 @@ const char *no_keys_reason(const Object &ob, const std::string &bone, const Poin
     if (bone_in_ik_chain(ob, *pchan)) {
       return TIP_("Moved by IK. Edit the IK control instead");
     }
-    if (!BLI_listbase_is_empty(&pchan->constraints)) {
+    if (any_active(pchan->constraints)) {
       return constrained;
     }
     if (pchan->parent) {

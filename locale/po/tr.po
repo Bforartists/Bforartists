@@ -138701,8 +138701,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Hareket Görünümü: yollar ve soğan zarları kapalı"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Hareket Görünümü: seçimde canlandırılmış bir şey yok"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Hareket Görünümü: seçimde hareket eden bir şey yok"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Hareket Görünümü: soğan zarları için bir örgü gerekir"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -138723,10 +138727,6 @@ msgstr "Hareket Görünümü: gösterilen {} / toplam {} nesne (En Çok Nesne)"
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "\"Yolları Düzenle\" kapalı"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Yollar Nesne Kipinde ve Poz Kipinde düzenlenir"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"

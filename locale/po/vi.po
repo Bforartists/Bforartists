@@ -185820,8 +185820,12 @@ msgid "Motion View: paths and onion skins are switched off"
 msgstr "Khung Xem Chuyển Động: đường đi và vỏ hành đang tắt"
 
 # BFA - machine translated, please review
-msgid "Motion View: nothing animated in the selection"
-msgstr "Khung Xem Chuyển Động: không có gì được hoạt hình trong vùng chọn"
+msgid "Motion View: nothing moves in the selection"
+msgstr "Khung Xem Chuyển Động: không có gì di chuyển trong vùng chọn"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Khung Xem Chuyển Động: vỏ hành cần có lưới"
 
 # BFA - machine translated, please review
 msgid "Motion View: select an animated bone"
@@ -185842,10 +185846,6 @@ msgstr "Khung Xem Chuyển Động: đang hiện {} trên {} vật thể (Số v
 # BFA - machine translated, please review
 msgid "Edit Paths is off"
 msgstr "\"Sửa đường đi\" đang tắt"
-
-# BFA - machine translated, please review
-msgid "Paths are edited in Object Mode and Pose Mode"
-msgstr "Đường đi được sửa trong Chế Độ Vật Thể và Chế Độ Tư Thế"
 
 # BFA - machine translated, please review
 msgid "Path of {} can't be edited: {}"
