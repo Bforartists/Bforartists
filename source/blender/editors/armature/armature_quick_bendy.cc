@@ -1144,8 +1144,8 @@ static Vector<FCurve *> set_keys(
  * after `move_pose`, which set the values that are not animated. Keys stay on the frames they were
  * on. When both frames are the same the curves are only renamed. Location and quaternion curves
  * with matching timing are summed into the new frame, exact at every frame. Everything else
- * (Euler, axis angle, keys on different frames per component) is converted on the key frames, with
- * a key in between only where the turn is too large to interpolate.
+ * (Euler angles, keys on different frames per component) is converted on the key frames, with a
+ * key in between only where the motion would drift away from the old one.
  */
 static void move_keys(Main &bmain,
                       Object &ob,
@@ -1365,49 +1365,72 @@ static void move_keys(Main &bmain,
           copy_v3_v3(r_value, euler);
         }
       };
-      const Vector<FCurve *> written = set_keys(*channels,
-                                                bmain,
-                                                new_prefix + property,
-                                                subtype,
-                                                move.new_name,
-                                                at,
-                                                components,
-                                                value_at,
-                                                cycles ? model : nullptr);
+      const auto rotation_of = [&](const float *value, float r_quat[4]) {
+        if (st->rotmode == ROT_MODE_QUAT) {
+          normalize_qt_qt(r_quat, value);
+        }
+        else if (st->rotmode == ROT_MODE_AXISANGLE) {
+          axis_angle_to_quat(r_quat, value + 1, value[0]);
+        }
+        else {
+          eulO_to_quat(r_quat, value, st->rotmode);
+        }
+      };
 
-      /* Report a difference between the keys only where it can be seen: half a degree, or half a
-       * percent of the way a location moves. */
-      const float from = at.first().frame, to = at.last().frame;
-      const int samples_num = std::clamp(int(to - from), 1, 1000);
+      /* Write the keys, compare with the old motion between them, and add a key in the middle of a
+       * stretch that turns more than 1.5 degrees away from it. A few rounds are enough. */
       float difference = 0.0f, largest = 0.0f;
-      for (const int k : IndexRange(samples_num + 1)) {
-        const float frame = from + (to - from) * float(k) / float(samples_num);
-        float expected[4] = {}, found[4] = {};
-        value_at(frame, nullptr, expected);
-        for (const int i : IndexRange(components)) {
-          found[i] = evaluate_fcurve(written[i], frame);
-        }
-        if (is_location) {
-          difference = std::max(difference, len_v3v3(expected, found));
-          largest = std::max(largest, len_v3(expected));
-          continue;
-        }
-        float a[4], b[4];
-        for (const bool is_found : {false, true}) {
-          const float *value = is_found ? found : expected;
-          float *quat = is_found ? b : a;
-          if (st->rotmode == ROT_MODE_QUAT) {
-            normalize_qt_qt(quat, value);
+      for (const int round : IndexRange(4)) {
+        const Vector<FCurve *> written = set_keys(*channels,
+                                                  bmain,
+                                                  new_prefix + property,
+                                                  subtype,
+                                                  move.new_name,
+                                                  at,
+                                                  components,
+                                                  value_at,
+                                                  cycles ? model : nullptr);
+        difference = 0.0f;
+        Vector<KeyFrame> refined = {at.first()};
+        for (const int k : at.index_range().drop_front(1)) {
+          const float from = at[k - 1].frame, to = at[k].frame;
+          const int steps = std::clamp(int(to - from), 2, 200);
+          float worst = 0.0f;
+          for (const int i : IndexRange(1, steps - 1)) {
+            const float frame = from + (to - from) * float(i) / float(steps);
+            float expected[4] = {}, found[4] = {};
+            value_at(frame, nullptr, expected);
+            for (const int c : IndexRange(components)) {
+              found[c] = evaluate_fcurve(written[c], frame);
+            }
+            if (is_location) {
+              worst = std::max(worst, len_v3v3(expected, found));
+              largest = std::max(largest, len_v3(expected));
+            }
+            else {
+              float quat_a[4], quat_b[4];
+              rotation_of(expected, quat_a);
+              rotation_of(found, quat_b);
+              worst = std::max(worst, 2.0f * math::safe_acos(std::abs(dot_qtqt(quat_a, quat_b))));
+            }
           }
-          else if (st->rotmode == ROT_MODE_AXISANGLE) {
-            axis_angle_to_quat(quat, value + 1, value[0]);
+          difference = std::max(difference, worst);
+          if (!is_location && worst > DEG2RADF(1.5f)) {
+            KeyFrame between = at[k - 1];
+            between.frame = std::round(0.5f * (from + to));
+            if (between.frame > from && between.frame < to) {
+              refined.append(between);
+            }
           }
-          else {
-            eulO_to_quat(quat, value, st->rotmode);
-          }
+          refined.append(at[k]);
         }
-        difference = std::max(difference, 2.0f * math::safe_acos(std::abs(dot_qtqt(a, b))));
+        if (refined.size() == at.size() || round == 3) {
+          break;
+        }
+        at = std::move(refined);
       }
+      /* Said only where it can be seen: half a degree, or half a percent of the way of a location.
+       */
       resampled |= difference > (is_location ? 0.005f * largest : DEG2RADF(0.5f));
     }
     for (FCurve *fcu : used) {
@@ -3551,8 +3574,8 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
                             name_list(shared_action.as_span())));
   }
   if (!resampled.is_empty()) {
-    messages.warning(format(RPT_("Keys: converted on their own frames, the motion between them "
-                                 "can differ a little: %s"),
+    messages.warning(format(RPT_("Keys: the motion between them can differ a little - the control "
+                                 "points another way than the old bone: %s"),
                             name_list(resampled.as_span())));
   }
   if (!scale.is_empty()) {
