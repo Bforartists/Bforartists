@@ -33,6 +33,7 @@
 #include "BLI_math_vector.hh"
 
 #include "from_mesh.hh"
+#include "from_mesh_air.hh"
 #include "from_mesh_intern.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -392,6 +393,9 @@ static void piece_samples(const Graph &g,
   }
 }
 
+/** Sample pairs tried for a link that stays on the object, see #join_pieces. */
+constexpr int BRIDGE_TRIES = 24;
+
 /** The node at a sample: the end node when t is near an end, else a node inserted into the edge.
  */
 static int attach(Graph &g, const Sample &m)
@@ -411,7 +415,11 @@ static int attach(Graph &g, const Sample &m)
 
 }  // namespace
 
-int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float gap_factor)
+int join_pieces(Graph &g,
+                Span<int> face_label,
+                Span<int2> touch,
+                const float gap_factor,
+                const FunctionRef<float(const float3 &, const float3 &)> air_length)
 {
   const Vector<Vector<int>> comps = g.pieces();
   const int nc = comps.size();
@@ -560,6 +568,42 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
           b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j};
         }
       }
+      /* BFA - gaps (#7373): the closest samples of two parts may face each other across the air
+       * (a hand that rests near the hip), while the parts grow into each other elsewhere (the arm
+       * at its shoulder). Then the closest pair whose link stays on the object is taken.
+       * Only for a pair that is near by the gap rule: its small gap is what lets the wrong link
+       * win. Parts that merely touch have their closest samples far apart (thick blocks), another
+       * pair there took the arms out of the rig of block figures. Without a link that stays on
+       * the object the pair is left as it was: the hands of a skeleton of loose parts float. */
+      const float limit = gap_factor * std::max(std::min(thick[i], thick[j]), 1e-9f);
+      if (air_length && b.gap <= limit && air_length(A[b.ia], B[b.ib]) > 0.0f) {
+        bool meshes_touch = false;
+        for (const int a : shells[i]) {
+          for (const int c : shells[j]) {
+            meshes_touch |= touching(a, c);
+          }
+        }
+        Vector<int> rows(A.size());
+        for (const int ia : rows.index_range()) {
+          rows[ia] = ia;
+        }
+        std::stable_sort(rows.begin(), rows.end(), [&](const int x, const int y) {
+          return row_gap[x] < row_gap[y];
+        });
+        /* The nearest rows one by one, then a spread of the rest: the shoulder end of an arm can
+         * be far down this list. */
+        const int stride = std::max<int>(1, rows.size() / BRIDGE_TRIES);
+        for (int k = 0; k < rows.size(); k += k < BRIDGE_TRIES ? 1 : stride) {
+          const int ia = rows[k];
+          if (!meshes_touch && row_gap[ia] > limit) {
+            break;
+          }
+          if (air_length(A[ia], B[row_col[ia]]) == 0.0f) {
+            b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j};
+            break;
+          }
+        }
+      }
       best.append(b);
     }
   }
@@ -607,6 +651,10 @@ int join_pieces(Graph &g, Span<int> face_label, Span<int2> touch, const float ga
 /** \name Joining with shells
  * \{ */
 
+/** BFA - gaps (#7373): center line pieces up to which links are kept out of the air. A limit of
+ * the run time only: the figures of the tests have 12 pieces at most, a tree has hundreds. */
+constexpr int AIR_MAX_PIECES = 32;
+
 int join_graph_pieces(Graph &graph, const TriMeshRef &mesh)
 {
   if (graph.pieces().size() <= 1) {
@@ -641,7 +689,22 @@ int join_graph_pieces(Graph &graph, const TriMeshRef &mesh)
   Vector<int2> touch;
   /* More than the limit of shells: the gap rule alone decides (Python gets None here). */
   touching_shells(mesh, face_label, used_labels, eps, touch);
-  return join_pieces(graph, face_label, touch);
+  /* BFA - gaps (#7373): a plant of hundreds of leaves has no links without air to find, and
+   * looking for them among all pairs took seconds. */
+  if (graph.pieces().size() > AIR_MAX_PIECES) {
+    return join_pieces(graph, face_label, touch, 1.0f);
+  }
+  /* BFA - gaps (#7373): which links would run through empty space. */
+  const SurfaceBVH bvh(mesh.positions, mesh.tris);
+  float3 lo = mesh.positions[0], hi = mesh.positions[0];
+  for (const float3 &p : mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const AirTest air(mesh.positions, mesh.tris, bvh, math::distance(lo, hi));
+  return join_pieces(graph, face_label, touch, 1.0f, [&](const float3 &a, const float3 &b) {
+    return air.length(a, b);
+  });
 }
 
 /** \} */

@@ -524,8 +524,17 @@ bool touching_shells(const TriMeshRef &mesh,
  * joined when their meshes touch (`touch` pairs of shell labels, may be empty) or when the gap
  * between the two centre lines, seen from their surfaces, is at most `gap_factor` times the
  * thinner piece's thickness. Returns the number of joins.
+ *
+ * `air_length` (may be empty: no test) gives the length of the stretch of a segment that runs
+ * through empty space, 0 when it stays on the object (#AirTest::length). A pair of pieces that is
+ * near across the air is linked at the closest place where the link stays on the object, when
+ * there is one.
  */
-int join_pieces(Graph &graph, Span<int> face_label, Span<int2> touch, float gap_factor = 1.0f);
+int join_pieces(Graph &graph,
+                Span<int> face_label,
+                Span<int2> touch,
+                float gap_factor = 1.0f,
+                FunctionRef<float(const float3 &, const float3 &)> air_length = {});
 
 /** \} */
 
