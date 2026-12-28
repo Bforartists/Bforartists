@@ -70,10 +70,13 @@ static std::string fit_name(const StringRef prefix, const StringRef tail)
   return std::string(prefix.substr(0, std::max<int64_t>(keep, 0))) + std::string(tail);
 }
 
-std::string Namer::alloc(const StringRef prefix, const StringRef side, const bool first_bare)
+std::string Namer::alloc(const StringRef base,
+                         const StringRef kind,
+                         const StringRef side,
+                         const bool first_bare)
 {
   if (first_bare) {
-    const std::string name = fit_name(prefix, side);
+    const std::string name = fit_name(base, std::string(kind) + std::string(side));
     if (this->taken.add(name)) {
       return name;
     }
@@ -81,7 +84,8 @@ std::string Namer::alloc(const StringRef prefix, const StringRef side, const boo
   for (int i = 1;; i++) {
     char number[16];
     std::snprintf(number, sizeof(number), ".%03d", i);
-    const std::string name = fit_name(prefix, std::string(number) + std::string(side));
+    const std::string name = fit_name(base,
+                                      std::string(kind) + std::string(number) + std::string(side));
     if (this->taken.add(name)) {
       return name;
     }
@@ -219,12 +223,15 @@ static float3 perpendicular(const float3 &z, const float3 &t)
   return math::normalize(r);
 }
 
-/** One segment per `radius` of length; a given segment length wins; neither known: 8. */
-static int auto_segments(const float unit_length, const float radius, const float segment_length)
+/** Auto: one segment per `radius` of length, 8 when the thickness is not known. */
+static int segments_num(const Params &params, const float unit_length, const float radius)
 {
   float n = DEFAULT_SEGMENTS;
-  if (segment_length > 0.0f) {
-    n = std::nearbyint(unit_length / segment_length);
+  if (params.segments_mode == SegmentsMode::Number) {
+    n = float(params.segments);
+  }
+  else if (params.segments_mode == SegmentsMode::Length) {
+    n = std::nearbyint(unit_length / std::max(params.segment_length, 1e-6f));
   }
   else if (radius > 0.0f) {
     n = std::nearbyint(unit_length / radius);
@@ -373,6 +380,7 @@ ChainPlan plan_chain(const Span<BoneSnap> snaps,
   }
   const float total = cumulative[bones_num];
   plan.length = total;
+  plan.old_starts.extend(cumulative.as_span());
 
   /* Unit borders as arc lengths along the old chain. */
   Vector<float> cuts;
@@ -452,9 +460,7 @@ ChainPlan plan_chain(const Span<BoneSnap> snaps,
     unit.b0 = i;
     unit.b1 = i + 1;
     unit.length = math::distance(plan.bounds[i].pos, plan.bounds[i + 1].pos);
-    unit.segments = params.segments_mode == SegmentsMode::Number ?
-                        std::clamp(params.segments, MIN_SEGMENTS, MAX_SEGMENTS) :
-                        auto_segments(unit.length, radius, params.segment_length);
+    unit.segments = segments_num(params, unit.length, radius);
     plan.units.append(unit);
   }
 
@@ -477,15 +483,15 @@ ChainPlan plan_chain(const Span<BoneSnap> snaps,
     if (params.units == Units::PerBone) {
       std::string old_base, old_side;
       split_side(snaps[chain.bones[i]].name, old_base, old_side);
-      plan.units[i].name = namer.alloc(old_base + ".bendy", old_side, true);
+      plan.units[i].name = namer.alloc(old_base, ".bendy", old_side, true);
     }
     else {
-      plan.units[i].name = namer.alloc(base + ".bendy", side, units_num == 1);
+      plan.units[i].name = namer.alloc(base, ".bendy", side, units_num == 1);
     }
   }
   if (params.controls) {
     for (Boundary &b : plan.bounds) {
-      b.name = namer.alloc(base + ".ctrl", side, false);
+      b.name = namer.alloc(base, ".ctrl", side, false);
     }
   }
 
@@ -500,6 +506,16 @@ ChainPlan plan_chain(const Span<BoneSnap> snaps,
         plan.weights[k].append({i, overlap / lengths[k]});
         sum += overlap / lengths[k];
       }
+    }
+    if (plan.weights[k].is_empty()) {
+      /* A bone of almost no length can still carry weight: all of it goes to the unit it lies in.
+       */
+      int unit = 0;
+      while (unit < units_num - 1 && cuts[unit + 1] <= cumulative[k]) {
+        unit++;
+      }
+      plan.weights[k].append({unit, 1.0f});
+      sum = 1.0f;
     }
     for (WeightShare &share : plan.weights[k]) {
       share.fraction /= sum;
@@ -572,18 +588,15 @@ ChainPlan plan_grow(const float3 &origin,
   unit.b0 = 0;
   unit.b1 = 1;
   unit.length = length;
-  unit.segments = params.segments_mode == SegmentsMode::Number ?
-                      std::clamp(params.segments, MIN_SEGMENTS, MAX_SEGMENTS) :
-                      auto_segments(length, 0.0f, params.segment_length);
+  unit.segments = segments_num(params, length, 0.0f);
   unit.ease_in = params.ease_in; /* A grown unit has no old chain to follow. */
   unit.ease_out = params.ease_out;
-  unit.name = namer.alloc(std::string(base) + ".bendy", side, true);
+  unit.name = namer.alloc(base, ".bendy", side, true);
   plan.units.append(unit);
   if (params.controls) {
-    plan.bounds[0].name = reuse_control.is_empty() ?
-                              namer.alloc(std::string(base) + ".ctrl", side, false) :
-                              std::string(reuse_control);
-    plan.bounds[1].name = namer.alloc(std::string(base) + ".ctrl", side, false);
+    plan.bounds[0].name = reuse_control.is_empty() ? namer.alloc(base, ".ctrl", side, false) :
+                                                     std::string(reuse_control);
+    plan.bounds[1].name = namer.alloc(base, ".ctrl", side, false);
   }
   return plan;
 }

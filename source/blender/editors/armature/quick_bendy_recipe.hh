@@ -37,15 +37,17 @@ constexpr int MAX_SEGMENTS = 32;
 constexpr int DEFAULT_SEGMENTS = 8;
 
 enum class Units : int { One = 0, PerBone = 1, Number = 2 };
-enum class SegmentsMode : int { Auto = 0, Number = 1 };
-enum class HandleType : int { Tangent = 0, Absolute = 1, Automatic = 2 };
+enum class SegmentsMode : int { Auto = 0, Length = 1, Number = 2 };
+/* Blender's Automatic handles are left out: they ignore the controls, the bone would never bend.
+ */
+enum class HandleType : int { Tangent = 0, Absolute = 1 };
 
 struct Params {
   Units units = Units::One;
   int unit_count = 3;
   SegmentsMode segments_mode = SegmentsMode::Auto;
   int segments = DEFAULT_SEGMENTS;
-  float segment_length = 0.0f;
+  float segment_length = 0.1f;
   float ease_in = 1.0f;
   float ease_out = 1.0f;
   HandleType handle_type = HandleType::Tangent;
@@ -112,12 +114,17 @@ struct ChainPlan {
   /** True when unit i is exactly old bone i, so keys can follow. */
   bool one_to_one = false;
   float length = 0.0f;
+  /** Where each old bone starts along the chain, plus the end of the last one. */
+  Vector<float> old_starts;
 };
 
-/** Names in use; `alloc` returns a free `<prefix>[.NNN]<side>` and takes it. */
+/**
+ * Names in use; `alloc` returns a free `<base><kind>[.NNN]<side>` and takes it. Only the base is
+ * shortened when the name gets too long.
+ */
 struct Namer {
   Set<std::string> taken;
-  std::string alloc(StringRef prefix, StringRef side, bool first_bare);
+  std::string alloc(StringRef base, StringRef kind, StringRef side, bool first_bare);
 };
 
 /** `arm.001.L` -> base `arm`, side `.L`. The side stays at the END of every new name. */

@@ -37,7 +37,6 @@ set(SRC
   quick_bendy_recipe.cc
   quick_bendy_recipe.hh
 
-
   armature_intern.hh
   meshlaplacian.h
 )
