@@ -75948,3 +75948,35 @@ msgstr "die Blöcke sind keine sauberen Kästen"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Gewichtungen: Starr - jeder Block folgt seinen eigenen Knochen"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Transformation anwenden"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Rotation und Skalierung der Maschen und des Skeletts anwenden. Nichts bewegt sich, und eine Masche, bei der das nicht sicher ist, wird übersprungen"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Transformation anwenden: übersprungen für %s - seine Maschendaten sind geteilt oder verknüpft"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Transformation anwenden: übersprungen für %s - Animation, Beschränkungen oder Physik verwenden seine Transformationen"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Transformation anwenden: übersprungen für %s - ist flach skaliert"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Transformation anwenden: übersprungen für %s - ein anderes Objekt verwendet seine Rotation oder Skalierung"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Transformation anwenden: übersprungen für %s - ein Modifikator würde sein Ergebnis ändern"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Transformation anwenden: Rotation von %s beibehalten - X spiegeln braucht sie"

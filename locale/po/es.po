@@ -186022,3 +186022,35 @@ msgstr "los bloques no son cajas limpias"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Influencias: Rígido - cada bloque sigue a sus propios huesos"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Aplicar transformación"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Aplicar la rotación y la escala de las mallas y del esqueleto. Nada se mueve, y se omite una malla en la que esto no sea seguro"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Aplicar transformación: omitido %s - sus datos de malla están compartidos o enlazados"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Aplicar transformación: omitido %s - la animación, las restricciones o las dinámicas usan sus transformaciones"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Aplicar transformación: omitido %s - está escalado a plano"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Aplicar transformación: omitido %s - otro objeto usa su rotación o escala"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Aplicar transformación: omitido %s - un modificador cambiaría su resultado"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Aplicar transformación: se conserva la rotación de %s - Simetría en X la necesita"

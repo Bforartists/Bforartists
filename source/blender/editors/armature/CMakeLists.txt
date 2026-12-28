@@ -36,6 +36,8 @@ set(SRC
   from_mesh/armature_from_mesh.cc
   from_mesh/from_mesh_air.cc
   from_mesh/from_mesh_air.hh
+  from_mesh/from_mesh_apply.cc
+  from_mesh/from_mesh_apply.hh
   from_mesh/from_mesh.hh
   # BFA - large to small Blob (#7373): the centre line of blobby shapes.
   from_mesh/from_mesh_animal.cc

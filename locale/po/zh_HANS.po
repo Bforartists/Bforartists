@@ -186122,3 +186122,35 @@ msgstr "方块不是规整的盒子"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "权重：刚性 - 每个方块跟随自己的骨骼"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "应用变换"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "应用网格和骨架的旋转与缩放。任何东西都不会移动，不能安全应用的网格会被跳过"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "应用变换：已跳过 %s - 网格数据为共用或链接"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "应用变换：已跳过 %s - 动画、约束或物理在使用它的变换"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "应用变换：已跳过 %s - 被缩放压扁"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "应用变换：已跳过 %s - 另一个物体在使用它的旋转或缩放"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "应用变换：已跳过 %s - 某个修改器的结果会改变"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "应用变换：已保留 %s 的旋转 - X 向镜像需要它"

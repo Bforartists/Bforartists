@@ -169488,3 +169488,35 @@ msgstr "블록이 깔끔한 상자가 아님"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "웨이트: 단단한 - 모든 블록이 자신의 뼈대를 따름"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "트랜스폼 적용"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "메시와 아마츄어의 회전과 스케일을 적용합니다. 아무것도 움직이지 않으며, 안전하지 않은 메시는 건너뜁니다"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "트랜스폼 적용: %s 건너뜀 - 메시 데이터가 공유 또는 링크됨"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "트랜스폼 적용: %s 건너뜀 - 애니메이션, 제약 또는 피직스가 트랜스폼을 사용함"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "트랜스폼 적용: %s 건너뜀 - 스케일 때문에 납작함"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "트랜스폼 적용: %s 건너뜀 - 다른 오브젝트가 회전 또는 스케일을 사용함"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "트랜스폼 적용: %s 건너뜀 - 모디파이어의 결과가 달라짐"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "트랜스폼 적용: %s의 회전 유지 - X 미러에 필요함"

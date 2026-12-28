@@ -9,7 +9,8 @@
  *
  * - `OBJECT_OT_armature_from_mesh`: the active mesh -> gather -> analysis (`analyse_rig`, no scene
  *   access) -> armature object -> weights -> mesh parented -> the other selected objects follow it
- *   as clothes or props (see the block "Selected Objects"). One undo step, every option in the
+ *   as clothes or props (see the block "Selected Objects"). Last, "Apply Transforms"
+ *   (`from_mesh_apply.cc`). One undo step, every option in the
  *   redo panel (custom `ui` callback with a row of Detail presets; options that do nothing in the
  *   last run are not shown). In Mesh Edit Mode it leaves Edit Mode first (the edits are written),
  *   works on the whole mesh, and ends in Object Mode with the armature selected; the undo step
@@ -26,8 +27,9 @@
  *   message. Coordinates that are not numbers or absurdly large are refused first, naming the
  *   object (#find_invalid_input).
  * - The run never moves anything in world space: a mesh keeps its parent chain (the rig takes the
- *   old parent), constraints, odd scales and animation are not touched (no matrix of a mesh is
- *   decomposed).
+ *   old parent), constraints and animation are not touched (no matrix of a mesh is decomposed).
+ *   Only "Apply Transforms" moves rotation and scale from a bound mesh into its data, after the
+ *   rig is built; with it off the mesh data and the object values are never changed.
  * - Only the active mesh is rigged. With a live rig from this tool it is refused; the left-overs
  *   of a rig the user deleted by hand are cleaned and the run goes on. Vertex groups of the user
  *   that are named like a new bone refuse the run (all names listed), except with Weights None.
@@ -120,6 +122,7 @@
 #include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
+#include "from_mesh_apply.hh"
 #include "from_mesh_face.hh"
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
@@ -852,20 +855,31 @@ static Vector<int> original_vertex_shells(const Object &ob)
  *
  * A body that is not farther from the origin than its own size keeps its matrices, so that it gets
  * the same weights as from Blender's own parenting, bit for bit.
+ *
+ * With a \a scale other than one the body and the rig are also that much larger while this object
+ * lives (see #heat_scale_of_small_mesh).
  */
 class HeatNearOrigin {
  public:
-  HeatNearOrigin(Object &mesh_ob, Object &armature) : objects_{&mesh_ob, &armature}
+  HeatNearOrigin(Object &mesh_ob, Object &armature, const float scale)
+      : scale(scale), objects_{&mesh_ob, &armature}
   {
     const Array<float3> world = world_vertices(mesh_ob);
     const std::optional<Bounds<float3>> bounds = bounds::min_max(world.as_span());
-    if (!bounds || math::length(bounds->center()) <= math::length(bounds->size())) {
+    const bool far_away = bounds && math::length(bounds->center()) > math::length(bounds->size());
+    if (!far_away && scale == 1.0f) {
       return;
     }
-    offset = float3(bounds->center().x, bounds->center().y, bounds->min.z);
+    if (far_away) {
+      offset = float3(bounds->center().x, bounds->center().y, bounds->min.z);
+    }
     for (const int i : IndexRange(2)) {
       old_[i] = objects_[i]->runtime->object_to_world;
-      objects_[i]->runtime->object_to_world.location() -= offset;
+      float4x4 &matrix = objects_[i]->runtime->object_to_world;
+      matrix.location() -= offset;
+      if (scale != 1.0f) {
+        matrix = math::from_scale<float4x4>(float3(scale)) * matrix;
+      }
     }
     moved_ = true;
   }
@@ -880,14 +894,59 @@ class HeatNearOrigin {
   HeatNearOrigin(const HeatNearOrigin &) = delete;
   HeatNearOrigin &operator=(const HeatNearOrigin &) = delete;
 
+  /** Where the solver has a world position. */
+  float3 to_solver(const float3 &world) const
+  {
+    return (world - offset) * scale;
+  }
+
   /** What was taken off every world position, zero for a body near the origin. */
   float3 offset = float3(0.0f);
+  float scale = 1.0f;
 
  private:
   std::array<Object *, 2> objects_;
   std::array<float4x4, 2> old_;
   bool moved_ = false;
 };
+
+/**
+ * BFA - same mesh, same rig (#7373): bone heat on a small mesh. Blender's cotangent helper gives
+ * every triangle below a fixed area (#FLT_EPSILON, about 0.35 mm a side) the weight zero. Such a
+ * triangle conducts no heat, so a figure of 20 cm with the triangles of a character fails and gets
+ * Smooth weights, while the same figure at 2 m gets the bone heat. When the heat failed on a mesh
+ * smaller than a meter that has such triangles, it is solved once more on a copy of this scale.
+ * Returns 1 when a second try is not worth its time. A result that worked is never replaced.
+ */
+static float heat_scale_of_small_mesh(const Object &ob)
+{
+  constexpr float SMALL = 1.0f;
+  constexpr float SOLVE_SIZE = 10.0f;
+  /* The solver needs most of the time of a dense mesh, no second try there. */
+  constexpr int MAX_TRIANGLES = 200000;
+  const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+  const Array<float3> world = world_vertices(ob);
+  const std::optional<Bounds<float3>> bounds = bounds::min_max(world.as_span());
+  const Span<int3> corner_tris = mesh.corner_tris();
+  if (!bounds || corner_tris.size() > MAX_TRIANGLES) {
+    return 1.0f;
+  }
+  const float size = math::length(bounds->size());
+  if (size >= SMALL || size <= 0.0f) {
+    return 1.0f;
+  }
+  const float scale = SOLVE_SIZE / size;
+  const Span<int> corner_verts = mesh.corner_verts();
+  for (const int3 &t : corner_tris) {
+    const float3 &a = world[corner_verts[t.x]];
+    const float area2 = math::length(
+        math::cross(world[corner_verts[t.y]] - a, world[corner_verts[t.z]] - a));
+    if (area2 <= FLT_EPSILON && area2 * scale * scale > FLT_EPSILON) {
+      return scale;
+    }
+  }
+  return 1.0f;
+}
 
 /**
  * BFA - Automatic weights on the merged copy of one object (#7373). Bone heat needs a surface
@@ -907,7 +966,8 @@ static bool merged_heat_weights(Object &mesh_ob,
                                 Object &armature,
                                 const GatheredMesh &gathered,
                                 const int object_index,
-                                const RigResult &rig)
+                                const RigResult &rig,
+                                const float heat_scale)
 {
   Mesh &mesh = *id_cast<Mesh *>(mesh_ob.data);
   const int source_first = gathered.source_offsets[object_index];
@@ -956,7 +1016,7 @@ static bool merged_heat_weights(Object &mesh_ob,
   temp_ob->data = &temp_mesh->id;
 
   /* The deform bones in the order of the rig, with their groups, and the world positions. */
-  const HeatNearOrigin near_origin(mesh_ob, armature);
+  const HeatNearOrigin near_origin(mesh_ob, armature, heat_scale);
   Vector<bDeformGroup *> groups;
   Vector<float3> roots, tips;
   for (const BoneSpec &bone : rig.bones) {
@@ -968,8 +1028,8 @@ static bool merged_heat_weights(Object &mesh_ob,
       continue;
     }
     groups.append(group);
-    roots.append(bone.head - near_origin.offset);
-    tips.append(bone.tail - near_origin.offset);
+    roots.append(near_origin.to_solver(bone.head));
+    tips.append(near_origin.to_solver(bone.tail));
   }
   Array<float3> verts(merged_num);
   const float4x4 object_to_world = mesh_ob.object_to_world();
@@ -1064,7 +1124,8 @@ static void parent_without_evaluation(wmOperator *op,
 /**
  * Parent the mesh to the new armature, with the vertex groups of the mode: empty groups named
  * after the bones, or the bone heat (Blender's own call, which reads the matrices of the mesh and
- * the rig as the last evaluation left them; the mesh has not moved, so they are right).
+ * the rig as the last evaluation left them; the mesh has not moved, so they are right). A failure
+ * of the bone heat is written to \a heat_reports, and to nowhere when that is null.
  */
 static void parent_to_armature(bContext *C,
                                wmOperator *op,
@@ -1073,7 +1134,9 @@ static void parent_to_armature(bContext *C,
                                Object *armature,
                                const float4x4 &armature_world,
                                const ParentRecord &old,
-                               const ed::object::eParentType type)
+                               const ed::object::eParentType type,
+                               ReportList *heat_reports = nullptr,
+                               const float heat_scale = 1.0f)
 {
   parent_without_evaluation(op, CTX_data_main(C), scene, mesh_ob, armature, armature_world, old);
   if (type == ed::object::PAR_ARMATURE_NAME) {
@@ -1081,9 +1144,9 @@ static void parent_to_armature(bContext *C,
         op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_NAME, false);
   }
   else if (type == ed::object::PAR_ARMATURE_AUTO) {
-    const HeatNearOrigin near_origin(*mesh_ob, *armature);
+    const HeatNearOrigin near_origin(*mesh_ob, *armature, heat_scale);
     ED_object_vgroup_calc_from_armature(
-        op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
+        heat_reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
   }
 }
 
@@ -1906,7 +1969,7 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
     }
   }
   return std::make_unique<FollowBody>(
-      positions, tris, std::move(weights), bones, object_rotation(matrix));
+      positions, tris, std::move(weights), bones, analysis_axes(matrix));
 }
 
 /**
@@ -1998,7 +2061,9 @@ static void classify_follower(const Depsgraph *depsgraph,
   if (mesh->faces_num == 0 || follower.shape.tris.is_empty()) {
     reason = RPT_("Props: %s - it has no faces to bend");
   }
-  else if (!ID_IS_EDITABLE(&mesh->id) || ID_REAL_USERS(&mesh->id) > 1) {
+  else if (!ID_IS_EDITABLE(&mesh->id) || ID_IS_OVERRIDE_LIBRARY(&mesh->id) ||
+           ID_REAL_USERS(&mesh->id) > 1)
+  {
     /* Weights live on the data: two objects cannot have their own. */
     reason = RPT_("Props: %s - its mesh data is shared or linked");
   }
@@ -2824,8 +2889,13 @@ static Object *body_mesh(bContext *C, const char **r_error)
     *r_error = RPT_("Click the mesh to rig last, it becomes the active one");
     return nullptr;
   }
-  /* BFA - a mesh that is linked from a library is not editable: say so. */
-  if (!selected_editable_meshes(C).as_span().contains(body)) {
+  /* BFA - a mesh that is linked from a library is not editable: say so. Its data counts as well:
+   * the weights are written there, undo does not cover a linked file and an override does not save
+   * them. */
+  const ID &data = *static_cast<const ID *>(body->data);
+  if (!selected_editable_meshes(C).as_span().contains(body) || !ID_IS_EDITABLE(&data) ||
+      ID_IS_OVERRIDE_LIBRARY(&data))
+  {
     *r_error = RPT_("The active mesh is linked and cannot be edited");
     return nullptr;
   }
@@ -2922,6 +2992,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const WeightMode requested_weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
+  const bool apply = RNA_boolean_get(op->ptr, "apply_transforms");
   const int display_type = RNA_enum_get(op->ptr, "display_type");
   /* BFA - a heavy mesh (the same total the dialog counts, before Edit Mode is left) gets Smooth
    * weights where Automatic was asked: bone heat cannot be stopped with Esc and takes many
@@ -2945,7 +3016,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   const double t_start = now_seconds();
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  /* The analysis frame takes the axes of the rigged mesh. */
+  /* The analysis frame takes the axes of the rigged mesh, stood upright. */
   Object *reference = body;
   /* BFA - the active object before the run (the new rig becomes the active one): Remove makes it
    * active again. */
@@ -3004,14 +3075,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
   input.patches_merged = gathered.cleanup.shells_before - gathered.cleanup.shells_after;
-  const float3x3 reference_rotation = object_rotation(reference->object_to_world());
+  const float3x3 reference_rotation = analysis_axes(reference->object_to_world());
   {
     const float4x4 m = reference->object_to_world();
-    input.local_x = math::normalize(gathered.frame.dir_to_frame(float3(m.x_axis())));
+    /* BFA - same mesh, same rig (#7373): the X of the analysis axes, not of the object. A quarter
+     * turn of an import and a mirroring are invisible, applying them must not change the rig. */
+    input.local_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
     input.object_origin = gathered.frame.point_to_frame(m.location());
   }
-  /* BFA - "world X" is the X axis of the reference object, so the candidate stays the same when
-   * the object is turned (it is world X for an object without rotation). */
+  /* BFA - "world X" is the X axis of the reference object's analysis axes, so the candidate stays
+   * the same when the object is turned (it is world X for an object without rotation). */
   input.world_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
   input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
   /* BFA - a cursor that is not a number is no cursor (it would poison the root choice). */
@@ -3319,10 +3392,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Past the analysis nothing looks for Esc anymore: the panel stops offering it. */
   panel.update(ANALYSE_SHARE, ProgressStage::Armature);
   float3 origin = rig.bones[0].head;
-  /* BFA - the armature object is turned like the mesh (the analysis frame's axes), so the rig sits
-   * in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane is
-   * not the object's X (the world candidate of several objects) the X is the normal and the Z
-   * stays as near to the object's Z as it can. */
+  /* BFA - the armature object is turned like the mesh (#analysis_axes: without the quarter turn of
+   * an import), so the rig sits in the same axes and its local X is the mirror normal of a
+   * symmetric mesh. When the plane is not the X of those axes (the world candidate of several
+   * objects) the X is the normal and the Z stays as near to theirs as it can. */
   float3x3 armature_rotation = reference_rotation;
   if (rig.symmetric) {
     const float3 n = math::normalize(rig.plane_normal);
@@ -3550,17 +3623,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const bool has_map = gathered.source_offsets[1] - gathered.source_offsets[0] ==
                            mesh.verts_num;
       const int merged_num = gathered.object_offsets[1] - gathered.object_offsets[0];
-      if (has_map && merged_num < mesh.verts_num) {
-        parent_with_empty_groups(C, op, scene, body, armature, armature_world, old_parent);
-        if (body->parent == armature && merged_heat_weights(*body, *armature, gathered, 0, rig)) {
-          normalize_bone_weights(*body, rig.bones);
-          done = true;
-        }
-        else {
+      auto solve_heat = [&](const float heat_scale, ReportList *reports) {
+        if (has_map && merged_num < mesh.verts_num) {
+          parent_with_empty_groups(C, op, scene, body, armature, armature_world, old_parent);
+          if (body->parent == armature &&
+              merged_heat_weights(*body, *armature, gathered, 0, rig, heat_scale))
+          {
+            return true;
+          }
           undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
         }
-      }
-      if (!done) {
         parent_to_armature(C,
                            op,
                            scene,
@@ -3568,15 +3640,24 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                            armature,
                            armature_world,
                            old_parent,
-                           ed::object::PAR_ARMATURE_AUTO);
+                           ed::object::PAR_ARMATURE_AUTO,
+                           reports,
+                           heat_scale);
         if (body->parent == armature && all_vertices_weighted(*body, rig.bones)) {
-          normalize_bone_weights(*body, rig.bones);
-          done = true;
+          return true;
         }
-        else {
-          undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
-          fell_back++;
-        }
+        undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
+        return false;
+      };
+      /* Only the last try may report its failure. */
+      const float small_scale = heat_scale_of_small_mesh(*body);
+      done = solve_heat(1.0f, small_scale == 1.0f ? op->reports : nullptr) ||
+             (small_scale != 1.0f && solve_heat(small_scale, op->reports));
+      if (done) {
+        normalize_bone_weights(*body, rig.bones);
+      }
+      else {
+        fell_back++;
       }
     }
     const bool heat_done = done;
@@ -3640,6 +3721,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - "Selected Objects": decide about all of them first, then bind. */
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
   Vector<const Object *> clothes_objects, prop_objects;
+  /* BFA - Apply Transforms (#7373): everything an Armature modifier deforms, the body first. */
+  Vector<Object *> deformed = {body};
   int constrained = 0, animated = 0;
   if (!followers.is_empty()) {
     depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
@@ -3705,6 +3788,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       else if (eyes > 1) {
         const Mesh &eye_mesh = *id_cast<const Mesh *>(ob.data);
         follower.clothes = weight_mode != WeightMode::None && ID_IS_EDITABLE(&eye_mesh.id) &&
+                           !ID_IS_OVERRIDE_LIBRARY(&eye_mesh.id) &&
                            ID_REAL_USERS(&eye_mesh.id) == 1;
       }
       const int head_carrier = follow_mode == FollowMode::Clothes ?
@@ -3738,6 +3822,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         put_armature_modifier_first(op, &ob, armature, mirrored_weights);
         remember(&ob, weighted);
         clothes_objects.append(&ob);
+        deformed.append(&ob);
       }
       else {
         const float3 location = DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
@@ -3760,6 +3845,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * weight. Not "done" when it does not. */
   const int missing_weights = piece_bones_without_weights(meshes, rig, gathered, direct_pieces);
   panel.update(1.0f, last_stage);
+
+  /* BFA - Apply Transforms (#7373): after everything is built and weighted, so the rig does not
+   * depend on the option. */
+  Vector<std::string> apply_notes;
+  if (apply) {
+    DEG_relations_tag_update(bmain);
+    ApplyRig apply_rig;
+    apply_rig.armature = armature;
+    apply_rig.symmetric = rig.symmetric;
+    apply_rig.plane_normal = rig.plane_normal;
+    apply_notes = apply_transforms(
+        C, apply_rig, deformed, {MESH_PARENT_KEYS, ed::armature::from_selection::PARENT_KEYS});
+  }
 
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
@@ -3864,6 +3962,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   add_lines(modifier_notes);
   add_lines(data_notes);
+  add_lines(apply_notes);
   /* BFA - "Selected Objects": what was decided about them and why, then the ones left alone. */
   if (!clothes_objects.is_empty() || !prop_objects.is_empty()) {
     const char *format =
@@ -4200,6 +4299,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   }
   layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(false);
+  layout.prop(ptr, "apply_transforms", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   if (!pieces) {
     layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     /* BFA - smart parts (#7373): checkbox before its label, like the others. */
@@ -5151,6 +5251,13 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .description("How the mesh is weighted to the new bones")
       .items(weight_items)
       .default_value(int(WeightMode::Auto));
+  /* BFA - (#7373): importers leave rotation and scale on objects, which is easily overlooked. */
+  srna.add_bool("apply_transforms")
+      .label("Apply Transforms")
+      .description(
+          "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh "
+          "where this is not safe is skipped")
+      .default_value(true);
   srna.add_bool("symmetry")
       .label("Symmetry")
       .description(

@@ -186057,3 +186057,35 @@ msgstr "các khối hộp không phải là hộp gọn gàng"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Trọng Số: Cứng - mỗi khối hộp đi theo xương riêng của nó"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Áp Dụng Biến Hóa"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Áp dụng xoay chiều và tỷ lệ của các khung lưới và khung rối. Không có gì di chuyển, và khung lưới nào làm vậy không an toàn thì được bỏ qua"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Áp Dụng Biến Hóa: bỏ qua %s - dữ liệu khung lưới được dùng chung hoặc liên kết"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Áp Dụng Biến Hóa: bỏ qua %s - hoạt họa, ràng buộc hoặc vật lý đang dùng biến hóa của nó"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Áp Dụng Biến Hóa: bỏ qua %s - bị tỷ lệ ép dẹt"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Áp Dụng Biến Hóa: bỏ qua %s - đối tượng khác đang dùng xoay chiều hoặc tỷ lệ của nó"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Áp Dụng Biến Hóa: bỏ qua %s - kết quả của một bộ điều chỉnh sẽ bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Áp Dụng Biến Hóa: giữ xoay chiều của %s - Phản Chiếu Đối Xứng X cần nó"

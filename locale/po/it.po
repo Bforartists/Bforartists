@@ -86927,3 +86927,35 @@ msgstr "i blocchi non sono scatole pulite"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Pesi: Rigido - ogni blocco segue le proprie ossa"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Applica Trasformazione"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Applica la rotazione e la scala delle mesh e dell'armatura. Nulla si muove, e una mesh per cui non è sicuro viene saltata"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Applica Trasformazione: saltato %s - i suoi dati mesh sono condivisi o collegati"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Applica Trasformazione: saltato %s - animazione, vincoli o fisica usano le sue trasformazioni"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Applica Trasformazione: saltato %s - è scalato fino a essere piatto"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Applica Trasformazione: saltato %s - un altro oggetto usa la sua rotazione o scala"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Applica Trasformazione: saltato %s - un modificatore cambierebbe il suo risultato"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Applica Trasformazione: rotazione di %s mantenuta - serve a Specchio X"
