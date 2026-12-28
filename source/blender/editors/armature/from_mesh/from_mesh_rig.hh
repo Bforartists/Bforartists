@@ -268,6 +268,30 @@ struct RecognizedFoot {
   int piece = 0;
 };
 
+/** BFA - puppet jaws (#7373): the mouth at one place along it, heights from the hinge. */
+struct MouthStation {
+  /** Distance in front of the hinge. */
+  float s = 0.0f;
+  /** Bottom of the lower jaw, its lip, the mouth line, the lip and the top of the upper jaw. */
+  float lo = 0.0f, lip_low = 0.0f, middle = 0.0f, lip_up = 0.0f, hi = 0.0f;
+};
+
+/** BFA - puppet jaws (#7373): an open mouth with a lower and an upper jaw bone, see
+ * from_mesh_mouth.cc. */
+struct PuppetMouth {
+  /** Full bone names: the two jaws and the bone of the skull that holds them. */
+  std::string jaw, upper, carrier;
+  /** The hinge both jaws turn about, and its frame: forward and up in the mirror plane, side. */
+  float3 hinge = float3(0.0f), forward = float3(0.0f, -1.0f, 0.0f), up = float3(0.0f, 0.0f, 1.0f),
+         side = float3(1.0f, 0.0f, 0.0f);
+  /** Lengths: head height at the mouth, the corner of the mouth and the tips from the hinge, half
+   * the width of the jaws, their thickness. */
+  float depth = 0.0f, corner = 0.0f, length_low = 0.0f, length_up = 0.0f, half_width = 0.0f,
+        thick_low = 0.0f, thick_up = 0.0f;
+  /** Back to front. */
+  Vector<MouthStation> stations;
+};
+
 /** BFA - the measures the Shape Auto rules decide with (#7373), see from_mesh_auto.cc. */
 struct ShapeMeasures {
   /** Radius of the largest ball that fits inside, as a share of the box diagonal. */
@@ -342,6 +366,8 @@ struct RigResult {
   Vector<RecognizedFoot> feet;
   /** BFA - heads (#7373): the heads that got a template. */
   Vector<RecognizedHead> heads;
+  /** BFA - puppet jaws (#7373): the open mouth, at most one. */
+  Vector<PuppetMouth> mouths;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).

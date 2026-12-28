@@ -56,6 +56,7 @@
 
 #include "from_mesh_blocks.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_mouth.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
 
@@ -1671,6 +1672,29 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
       f.eyeball *= s;
     }
   }
+  /* BFA - puppet jaws (#7373): the mouth goes to world space with the bones. */
+  for (PuppetMouth &m : result.mouths) {
+    const float s = float(frame.scale);
+    m.hinge = frame.point_to_world(m.hinge);
+    m.forward = frame.dir_to_world(m.forward);
+    m.up = frame.dir_to_world(m.up);
+    m.side = frame.dir_to_world(m.side);
+    for (float *length : {&m.depth,
+                          &m.corner,
+                          &m.length_low,
+                          &m.length_up,
+                          &m.half_width,
+                          &m.thick_low,
+                          &m.thick_up})
+    {
+      *length *= s;
+    }
+    for (MouthStation &st : m.stations) {
+      for (float *length : {&st.s, &st.lo, &st.lip_low, &st.middle, &st.lip_up, &st.hi}) {
+        *length *= s;
+      }
+    }
+  }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {
     /* The box of the frame turned into world axes: the box of its eight corners. */
@@ -2939,6 +2963,8 @@ RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, Progre
   in.memo = &memo;
   RigResult R = analyse_rig_bare(in, opts, progress);
   if (R.finished && !R.bones.is_empty()) {
+    /* BFA - puppet jaws (#7373): an open mouth gets two jaw bones, at every Detail. */
+    add_puppet_mouth(R, in, opts);
     /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
     add_face_bones(R, in, opts);
   }
