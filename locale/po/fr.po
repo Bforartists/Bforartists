@@ -183588,3 +183588,370 @@ msgstr "Rotation de base de la pointe du pinceau autour de son centre\nRaccourci
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotation de la texture de pochoir\nRaccourci dans l’ensemble de raccourcis par défaut : Ctrl + glisser avec le bouton droit\nRaccourci de la texture de masque dans l’ensemble de raccourcis par défaut : Ctrl + Alt + glisser avec le bouton droit"
+
+# BFA - machine translated, please review
+msgid "Select bones of an armature in Edit Mode or Pose Mode"
+msgstr "Sélectionnez des os d'une armature en Mode édition ou en Mode pose"
+
+# BFA - machine translated, please review
+msgid "The bones of a linked armature cannot be changed"
+msgstr "Les os d'une armature liée ne peuvent pas être modifiés"
+
+# BFA - machine translated, please review
+msgid "Armature: cancelled - linked or overridden data cannot be changed"
+msgstr "Armature : annulé - les données liées ou redéfinies ne peuvent pas être modifiées"
+
+# BFA - machine translated, please review
+msgid "Weights: cancelled - leave Edit Mode on the mesh \"%s\" first"
+msgstr "Poids : annulé - quittez d'abord le Mode édition du maillage \"%s\""
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) left as they are - they already belong to a bendy bone"
+msgstr "Sélection : %d os laissé(s) tels quels - ils appartiennent déjà à un os souple"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - locked bones are not changed"
+msgstr "Sélection : %d os ignoré(s) - les os verrouillés ne sont pas modifiés"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - the chain is too short"
+msgstr "Sélection : %d os ignoré(s) - la chaîne est trop courte"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - a bendy bone already starts here, grow from the last control of the chain"
+msgstr "Os actif : annulé - un os souple commence déjà ici, faites grandir depuis le dernier contrôle de la chaîne"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - click a bone to grow from first"
+msgstr "Os actif : annulé - cliquez d'abord sur un os à partir duquel grandir"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are already bendy"
+msgstr "Sélection : annulé - les os sont déjà souples"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are locked"
+msgstr "Sélection : annulé - les os sont verrouillés"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the chain is too short"
+msgstr "Sélection : annulé - la chaîne est trop courte"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select the bones of a chain first"
+msgstr "Sélection : annulé - sélectionnez d'abord les os d'une chaîne"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved on \"%s\" - the mesh is linked"
+msgstr "Poids : non déplacés sur \"%s\" - le maillage est lié"
+
+# BFA - machine translated, please review
+msgid "Keys: moved from %d bone(s) to their new controls"
+msgstr "Clés : déplacées de %d os vers leurs nouveaux contrôles"
+
+# BFA - machine translated, please review
+msgid "Children: %d object(s) re-parented to the new bones"
+msgstr "Enfants : %d objet(s) rattaché(s) aux nouveaux os"
+
+# BFA - machine translated, please review
+msgid "Handles: %d custom handle(s) use the new bones - the old ones were replaced"
+msgstr "Poignées : %d poignée(s) personnalisée(s) utilisent les nouveaux os - les anciens ont été remplacés"
+
+# BFA - machine translated, please review
+msgid "Children: location locked on %d bone(s) - they were connected to the chain"
+msgstr "Enfants : position verrouillée sur %d os - ils étaient connectés à la chaîne"
+
+# BFA - machine translated, please review
+msgid "Constraints: %d target(s) moved to the new bones"
+msgstr "Contraintes : %d cible(s) déplacée(s) vers les nouveaux os"
+
+# BFA - machine translated, please review
+msgid "Constraints: check the rotation - the new bone points another way than the old one: %s"
+msgstr "Contraintes : vérifiez la rotation - le nouvel os pointe dans une autre direction que l'ancien : %s"
+
+# BFA - machine translated, please review
+msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
+msgstr "Enfants : suivent les extrémités de l'os souple, pas sa courbe - utilisez plus d'os souples pour leur donner un contrôle : %s"
+
+# BFA - machine translated, please review
+msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
+msgstr "Réglages des os : les formes personnalisées, réglages IK et verrous ne sont pas conservés - les os ont été remplacés : %s"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved - only meshes are supported: %s"
+msgstr "Poids : non déplacés - seuls les maillages sont pris en charge : %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the new controls start in the rest position: %s"
+msgstr "Pose : effacée - les nouveaux contrôles démarrent en position de repos : %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: removed - they were on the replaced bones: %s"
+msgstr "Contraintes : retirées - elles étaient sur les os remplacés : %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the replaced bones: %s"
+msgstr "Contraintes : non déplacées - elles utilisent encore les os remplacés : %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the replaced bones: %s"
+msgstr "Contrôleurs : non déplacés - ils utilisent encore les os remplacés : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved - the action is also used by: %s"
+msgstr "Clés : non déplacées - l'action est aussi utilisée par : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
+msgstr "Clés : une clé à chaque image - le contrôle pointe dans une autre direction que l'ancien os : %s"
+
+# BFA - machine translated, please review
+msgid "Scale: not moved - the control points another way than the old bone: %s"
+msgstr "Échelle : non déplacée - le contrôle pointe dans une autre direction que l'ancien os : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: only location and rotation were moved: %s"
+msgstr "Clés : seules la position et la rotation ont été déplacées : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: curve modifiers are not kept - the curves have new keys: %s"
+msgstr "Clés : les modificateurs de courbe ne sont pas conservés - les courbes ont de nouvelles clés : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved in NLA strips - the strips still use the replaced bones"
+msgstr "Clés : non déplacées dans les bandes NLA - les bandes utilisent encore les os remplacés"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they only follow with Bendy Bones set to One per Bone: %s"
+msgstr "Clés : plus utilisées - elles ne suivent que si Os souples (B-os) est réglé sur Un par os : %s"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they could not be moved to the new bones: %s"
+msgstr "Clés : plus utilisées - impossible de les déplacer vers les nouveaux os : %s"
+
+# BFA - machine translated, please review
+msgid "Chain: converted %d chain(s) into %d bendy bone(s)"
+msgstr "Chaîne : %d chaîne(s) converties en %d os souple(s)"
+
+# BFA - machine translated, please review
+msgid "Grow: added the bendy bone %s"
+msgstr "Grandir : os souple %s ajouté"
+
+# BFA - machine translated, please review
+msgid "Add one more bendy bone at the end of the active bone"
+msgstr "Ajouter un os souple de plus à l'extrémité de l'os actif"
+
+# BFA - machine translated, please review
+msgid "Convert the selected chain. With a control, a bendy bone or nothing selected, grow from the active bone"
+msgstr "Convertir la chaîne sélectionnée. Avec un contrôle, un os souple ou rien de sélectionné, grandir depuis l'os actif"
+
+# BFA - machine translated, please review
+msgid "Convert Chain"
+msgstr "Convertir la chaîne"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain into bendy bones"
+msgstr "Transformer la chaîne sélectionnée en os souples"
+
+# BFA - machine translated, please review
+msgid "One"
+msgstr "Un seul"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for the whole chain"
+msgstr "Un os souple pour toute la chaîne"
+
+# BFA - machine translated, please review
+msgid "One per Bone"
+msgstr "Un par os"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
+msgstr "Un os souple pour chaque os de la chaîne. Choisissez cette option pour conserver l'animation de la chaîne"
+
+# BFA - machine translated, please review
+msgid "Split the chain evenly into this many bendy bones"
+msgstr "Diviser la chaîne également en ce nombre d'os souples"
+
+# BFA - machine translated, please review
+msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
+msgstr "Assez de segments pour une courbure lisse, les maillages fins en reçoivent plus. Sans maillage il y en a 8"
+
+# BFA - machine translated, please review
+msgid "As many segments as fit, all about the same length"
+msgstr "Autant de segments que possible, tous à peu près de la même longueur"
+
+# BFA - machine translated, please review
+msgid "The same number of segments for every bendy bone"
+msgstr "Le même nombre de segments pour chaque os souple"
+
+# BFA - machine translated, please review
+msgid "The bend follows the direction the controls point in"
+msgstr "La courbure suit la direction vers laquelle pointent les contrôles"
+
+# BFA - machine translated, please review
+msgid "The bend also follows where the controls are, it is rounder when a control is pulled"
+msgstr "La courbure suit aussi la position des contrôles, elle est plus ronde quand on tire un contrôle"
+
+# BFA - machine translated, please review
+msgid "Continue at the tip of the active bone"
+msgstr "Continuer à la pointe de l'os actif"
+
+# BFA - machine translated, please review
+msgid "Go the other way, starting at the root of the active bone"
+msgstr "Aller dans l'autre sens, en partant de la racine de l'os actif"
+
+# BFA - machine translated, please review
+msgid "Quick Bendy Bone"
+msgstr "Os souple rapide"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain of bones into bendy bones with a control at each end. With a control or a bendy bone selected, add one more bendy bone to it"
+msgstr "Transformer la chaîne d'os sélectionnée en os souples avec un contrôle à chaque extrémité. Avec un contrôle ou un os souple sélectionné, y ajouter un os souple de plus"
+
+# BFA - machine translated, please review
+msgid "How many bendy bones the chain becomes"
+msgstr "Combien d'os souples la chaîne devient"
+
+# BFA - machine translated, please review
+msgid "Bone Count"
+msgstr "Nombre d'os"
+
+# BFA - machine translated, please review
+msgid "Number of bendy bones the chain is split into"
+msgstr "Nombre d'os souples en lesquels la chaîne est divisée"
+
+# BFA - machine translated, please review
+msgid "How finely each bendy bone bends"
+msgstr "Finesse de la courbure de chaque os souple"
+
+# BFA - machine translated, please review
+msgid "Segment Count"
+msgstr "Nombre de segments"
+
+# BFA - machine translated, please review
+msgid "Number of segments of each bendy bone"
+msgstr "Nombre de segments de chaque os souple"
+
+# BFA - machine translated, please review
+msgid "Length of one segment"
+msgstr "Longueur d'un segment"
+
+# BFA - machine translated, please review
+msgid "How the controls bend the bendy bone"
+msgstr "Comment les contrôles courbent l'os souple"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the root of each bendy bone. At 0 the root bends sharply"
+msgstr "Jusqu'où la courbure s'étend depuis la racine de chaque os souple. À 0 la racine plie net"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the tip of each bendy bone. At 0 the tip bends sharply"
+msgstr "Jusqu'où la courbure s'étend depuis la pointe de chaque os souple. À 0 la pointe plie net"
+
+# BFA - machine translated, please review
+msgid "Follow Chain Curve"
+msgstr "Suivre la courbe de la chaîne"
+
+# BFA - machine translated, please review
+msgid "Adjust Ease In and Ease Out so a bendy bone lies along the curve of the old chain"
+msgstr "Ajuster Amorti en entrée et Amorti en sortie pour qu'un os souple suive la courbe de l'ancienne chaîne"
+
+# BFA - machine translated, please review
+msgid "Add bones to pose the bendy bones with, one at each end. Neighbors share a control"
+msgstr "Ajouter des os pour poser les os souples, un à chaque extrémité. Les voisins partagent un contrôle"
+
+# BFA - machine translated, please review
+msgid "Control Length"
+msgstr "Longueur des contrôles"
+
+# BFA - machine translated, please review
+msgid "Length of a control compared to its bendy bone"
+msgstr "Longueur d'un contrôle par rapport à son os souple"
+
+# BFA - machine translated, please review
+msgid "The bendy bone stretches to reach its control when you pull it"
+msgstr "L'os souple s'étire pour atteindre son contrôle quand vous le tirez"
+
+# BFA - machine translated, please review
+msgid "Keep Volume"
+msgstr "Conserver le volume"
+
+# BFA - machine translated, please review
+msgid "Get thinner when stretched and thicker when squashed"
+msgstr "S'affiner quand il est étiré et s'épaissir quand il est écrasé"
+
+# BFA - machine translated, please review
+msgid "Keep Weights"
+msgstr "Conserver les poids"
+
+# BFA - machine translated, please review
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
+msgstr "Transmettre les poids de sommets des anciens os aux os souples, pour que le maillage les suive"
+
+# BFA - machine translated, please review
+msgid "Grow From"
+msgstr "Grandir depuis"
+
+# BFA - machine translated, please review
+msgid "End of the active bone where the new bendy bone starts"
+msgstr "Extrémité de l'os actif où commence le nouvel os souple"
+
+# BFA - machine translated, please review
+msgid "Length of the new bendy bone"
+msgstr "Longueur du nouvel os souple"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - one control is not enough, select the bendy bone or the controls at both its ends"
+msgstr "Sélection : annulé - un seul contrôle ne suffit pas, sélectionnez l'os souple ou les contrôles à ses deux extrémités"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select a bendy bone, or the controls at both its ends"
+msgstr "Sélection : annulé - sélectionnez un os souple ou les contrôles à ses deux extrémités"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - their controls were removed: %s"
+msgstr "Clés : plus utilisées - leurs contrôles ont été retirés : %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the controls that held it were removed: %s"
+msgstr "Pose : effacée - les contrôles qui la tenaient ont été retirés : %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the removed controls: %s"
+msgstr "Contraintes : non déplacées - elles utilisent encore les contrôles retirés : %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the removed controls: %s"
+msgstr "Contrôleurs : non déplacés - ils utilisent encore les contrôles retirés : %s"
+
+# BFA - machine translated, please review
+msgid "Bones: converted %d bendy bone(s) into plain bones"
+msgstr "Os : %d os souple(s) converti(s) en os simples"
+
+# BFA - machine translated, please review
+msgid "Convert to Plain Bones"
+msgstr "Convertir en os simples"
+
+# BFA - machine translated, please review
+msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
+msgstr "Transformer chaque os souple sélectionné en un os simple et retirer ses contrôles. Le maillage reste attaché. Les os que la chaîne avait avant ne reviennent pas, utilisez Défaire pour cela"
+
+# BFA - machine translated, please review
+msgid "Grow Bendy Bone"
+msgstr "Faire grandir un os souple"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Quick Bendy Bone"
+msgstr "Os souple rapide"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Convert to Plain Bones"
+msgstr "Convertir en os simples"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Grow Bendy Bone"
+msgstr "Faire grandir un os souple"

@@ -137865,3 +137865,378 @@ msgstr "Fırça ucunun merkezi etrafındaki temel dönüşü\nVarsayılan tuş h
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Şablon dokusunun dönüşü\nVarsayılan tuş haritasındaki kısayol: Ctrl + sağ fare tuşuyla sürükleme\nMaske dokusunun varsayılan tuş haritasındaki kısayolu: Ctrl + Alt + sağ fare tuşuyla sürükleme"
+
+# BFA - machine translated, please review
+msgid "Select bones of an armature in Edit Mode or Pose Mode"
+msgstr "Düzenleme Kipi veya Poz Kipinde bir armatürün kemiklerini seçin"
+
+# BFA - machine translated, please review
+msgid "The bones of a linked armature cannot be changed"
+msgstr "Bağlantılı bir armatürün kemikleri değiştirilemez"
+
+# BFA - machine translated, please review
+msgid "Armature: cancelled - linked or overridden data cannot be changed"
+msgstr "Armatür: iptal edildi - bağlantılı veya geçersiz kılınmış veriler değiştirilemez"
+
+# BFA - machine translated, please review
+msgid "Weights: cancelled - leave Edit Mode on the mesh \"%s\" first"
+msgstr "Ağırlıklar: iptal edildi - önce \"%s\" örgüsünde Düzenleme Kipinden çıkın"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) left as they are - they already belong to a bendy bone"
+msgstr "Seçim: %d kemik olduğu gibi bırakıldı - zaten bir bükülebilir kemiğe ait"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - locked bones are not changed"
+msgstr "Seçim: %d kemik atlandı - kilitli kemikler değiştirilmez"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - the chain is too short"
+msgstr "Seçim: %d kemik atlandı - zincir çok kısa"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - a bendy bone already starts here, grow from the last control of the chain"
+msgstr "Etkin Kemik: iptal edildi - burada zaten bir bükülebilir kemik başlıyor, zincirin son kontrolünden büyütün"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - click a bone to grow from first"
+msgstr "Etkin Kemik: iptal edildi - önce büyütülecek kemiğe tıklayın"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are already bendy"
+msgstr "Seçim: iptal edildi - kemikler zaten bükülebilir"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are locked"
+msgstr "Seçim: iptal edildi - kemikler kilitli"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the chain is too short"
+msgstr "Seçim: iptal edildi - zincir çok kısa"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select the bones of a chain first"
+msgstr "Seçim: iptal edildi - önce bir zincirin kemiklerini seçin"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved on \"%s\" - the mesh is linked"
+msgstr "Ağırlıklar: \"%s\" üzerinde taşınmadı - örgü bağlantılı"
+
+# BFA - machine translated, please review
+msgid "Keys: moved from %d bone(s) to their new controls"
+msgstr "Anahtarlar: %d kemikten yeni kontrollerine taşındı"
+
+# BFA - machine translated, please review
+msgid "Children: %d object(s) re-parented to the new bones"
+msgstr "Alt Ögeler: %d nesne yeni kemiklere yeniden bağlandı"
+
+# BFA - machine translated, please review
+msgid "Handles: %d custom handle(s) use the new bones - the old ones were replaced"
+msgstr "Kollar: %d özel kol yeni kemikleri kullanıyor - eskileri değiştirildi"
+
+# BFA - machine translated, please review
+msgid "Children: location locked on %d bone(s) - they were connected to the chain"
+msgstr "Alt Ögeler: %d kemikte konum kilitlendi - zincire bağlıydılar"
+
+# BFA - machine translated, please review
+msgid "Constraints: %d target(s) moved to the new bones"
+msgstr "Kısıtlamalar: %d hedef yeni kemiklere taşındı"
+
+# BFA - machine translated, please review
+msgid "Constraints: check the rotation - the new bone points another way than the old one: %s"
+msgstr "Kısıtlamalar: dönüşü kontrol edin - yeni kemik eskisinden farklı bir yöne bakıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
+msgstr "Alt Ögeler: bükülebilir kemiğin eğrisini değil uçlarını izliyor - onlara bir kontrol vermek için daha çok bükülebilir kemik kullanın: %s"
+
+# BFA - machine translated, please review
+msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
+msgstr "Kemik Ayarları: özel şekiller, IK ayarları ve kilitler korunmaz - kemikler değiştirildi: %s"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved - only meshes are supported: %s"
+msgstr "Ağırlıklar: taşınmadı - yalnızca örgüler desteklenir: %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the new controls start in the rest position: %s"
+msgstr "Poz: temizlendi - yeni kontroller dinlenme pozisyonunda başlar: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: removed - they were on the replaced bones: %s"
+msgstr "Kısıtlamalar: kaldırıldı - değiştirilen kemiklerin üzerindeydiler: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the replaced bones: %s"
+msgstr "Kısıtlamalar: taşınmadı - hâlâ değiştirilen kemikleri kullanıyorlar: %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the replaced bones: %s"
+msgstr "Sürücüler: taşınmadı - hâlâ değiştirilen kemikleri kullanıyorlar: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved - the action is also used by: %s"
+msgstr "Anahtarlar: taşınmadı - eylemi şu da kullanıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
+msgstr "Anahtarlar: her karede bir anahtar - kontrol eski kemikten farklı bir yöne bakıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Scale: not moved - the control points another way than the old bone: %s"
+msgstr "Ölçek: taşınmadı - kontrol eski kemikten farklı bir yöne bakıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: only location and rotation were moved: %s"
+msgstr "Anahtarlar: yalnızca konum ve dönüş taşındı: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: curve modifiers are not kept - the curves have new keys: %s"
+msgstr "Anahtarlar: eğri değiştiricileri korunmaz - eğrilerde yeni anahtarlar var: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved in NLA strips - the strips still use the replaced bones"
+msgstr "Anahtarlar: NLA şeritlerinde taşınmadı - şeritler hâlâ değiştirilen kemikleri kullanıyor"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they only follow with Bendy Bones set to One per Bone: %s"
+msgstr "Anahtarlar: artık kullanılmıyor - yalnızca Bükülebilir Kemikler, Kemik Başına Bir olarak ayarlandığında izlerler: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they could not be moved to the new bones: %s"
+msgstr "Anahtarlar: artık kullanılmıyor - yeni kemiklere taşınamadılar: %s"
+
+# BFA - machine translated, please review
+msgid "Chain: converted %d chain(s) into %d bendy bone(s)"
+msgstr "Zincir: %d zincir %d bükülebilir kemiğe dönüştürüldü"
+
+# BFA - machine translated, please review
+msgid "Grow: added the bendy bone %s"
+msgstr "Büyüt: %s bükülebilir kemiği eklendi"
+
+# BFA - machine translated, please review
+msgid "Add one more bendy bone at the end of the active bone"
+msgstr "Etkin kemiğin ucuna bir bükülebilir kemik daha ekle"
+
+# BFA - machine translated, please review
+msgid "Convert the selected chain. With a control, a bendy bone or nothing selected, grow from the active bone"
+msgstr "Seçili zinciri dönüştür. Bir kontrol, bir bükülebilir kemik veya hiçbir şey seçili değilse etkin kemikten büyüt"
+
+# BFA - machine translated, please review
+msgid "Convert Chain"
+msgstr "Zinciri Dönüştür"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain into bendy bones"
+msgstr "Seçili zinciri bükülebilir kemiklere dönüştür"
+
+# BFA - machine translated, please review
+msgid "One"
+msgstr "Bir"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for the whole chain"
+msgstr "Tüm zincir için bir bükülebilir kemik"
+
+# BFA - machine translated, please review
+msgid "One per Bone"
+msgstr "Kemik Başına Bir"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
+msgstr "Zincirin her kemiği için bir bükülebilir kemik. Zincirin animasyonunu korumak için bunu seçin"
+
+# BFA - machine translated, please review
+msgid "Split the chain evenly into this many bendy bones"
+msgstr "Zinciri bu sayıda bükülebilir kemiğe eşit olarak böl"
+
+# BFA - machine translated, please review
+msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
+msgstr "Yumuşak bir bükülme için yeterli segment, ince örgüler daha fazlasını alır. Örgü yoksa 8 tanedir"
+
+# BFA - machine translated, please review
+msgid "As many segments as fit, all about the same length"
+msgstr "Sığdığı kadar segment, hepsi yaklaşık aynı uzunlukta"
+
+# BFA - machine translated, please review
+msgid "The same number of segments for every bendy bone"
+msgstr "Her bükülebilir kemik için aynı sayıda segment"
+
+# BFA - machine translated, please review
+msgid "The bend follows the direction the controls point in"
+msgstr "Bükülme, kontrollerin baktığı yönü izler"
+
+# BFA - machine translated, please review
+msgid "The bend also follows where the controls are, it is rounder when a control is pulled"
+msgstr "Bükülme kontrollerin konumunu da izler, bir kontrol çekildiğinde daha yuvarlak olur"
+
+# BFA - machine translated, please review
+msgid "Continue at the tip of the active bone"
+msgstr "Etkin kemiğin ucundan devam et"
+
+# BFA - machine translated, please review
+msgid "Go the other way, starting at the root of the active bone"
+msgstr "Etkin kemiğin kökünden başlayarak ters yöne git"
+
+# BFA - machine translated, please review
+msgid "Quick Bendy Bone"
+msgstr "Hızlı Bükülebilir Kemik"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain of bones into bendy bones with a control at each end. With a control or a bendy bone selected, add one more bendy bone to it"
+msgstr "Seçili kemik zincirini her ucunda bir kontrol olan bükülebilir kemiklere dönüştür. Bir kontrol veya bükülebilir kemik seçiliyse ona bir bükülebilir kemik daha ekle"
+
+# BFA - machine translated, please review
+msgid "How many bendy bones the chain becomes"
+msgstr "Zincirin kaç bükülebilir kemik olacağı"
+
+# BFA - machine translated, please review
+msgid "Bone Count"
+msgstr "Kemik Sayısı"
+
+# BFA - machine translated, please review
+msgid "Number of bendy bones the chain is split into"
+msgstr "Zincirin bölündüğü bükülebilir kemik sayısı"
+
+# BFA - machine translated, please review
+msgid "How finely each bendy bone bends"
+msgstr "Her bükülebilir kemiğin ne kadar ince büküldüğü"
+
+# BFA - machine translated, please review
+msgid "Segment Count"
+msgstr "Segment Sayısı"
+
+# BFA - machine translated, please review
+msgid "Number of segments of each bendy bone"
+msgstr "Her bükülebilir kemiğin segment sayısı"
+
+# BFA - machine translated, please review
+msgid "Length of one segment"
+msgstr "Bir segmentin uzunluğu"
+
+# BFA - machine translated, please review
+msgid "Handle Type"
+msgstr "Kol Türü"
+
+# BFA - machine translated, please review
+msgid "How the controls bend the bendy bone"
+msgstr "Kontrollerin bükülebilir kemiği nasıl büktüğü"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the root of each bendy bone. At 0 the root bends sharply"
+msgstr "Bükülmenin her bükülebilir kemiğin kökünden ne kadar uzağa ulaştığı. 0 değerinde kök keskin bükülür"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the tip of each bendy bone. At 0 the tip bends sharply"
+msgstr "Bükülmenin her bükülebilir kemiğin ucundan ne kadar uzağa ulaştığı. 0 değerinde uç keskin bükülür"
+
+# BFA - machine translated, please review
+msgid "Follow Chain Curve"
+msgstr "Zincir Eğrisini İzle"
+
+# BFA - machine translated, please review
+msgid "Adjust Ease In and Ease Out so a bendy bone lies along the curve of the old chain"
+msgstr "Bir bükülebilir kemik eski zincirin eğrisi boyunca uzansın diye Kolay Giriş ve Kolay Çıkış değerlerini ayarla"
+
+# BFA - machine translated, please review
+msgid "Controls"
+msgstr "Kontroller"
+
+# BFA - machine translated, please review
+msgid "Add bones to pose the bendy bones with, one at each end. Neighbors share a control"
+msgstr "Bükülebilir kemiklere poz vermek için her uca bir kemik ekle. Komşular bir kontrolü paylaşır"
+
+# BFA - machine translated, please review
+msgid "Control Length"
+msgstr "Kontrol Uzunluğu"
+
+# BFA - machine translated, please review
+msgid "Length of a control compared to its bendy bone"
+msgstr "Bir kontrolün bükülebilir kemiğine göre uzunluğu"
+
+# BFA - machine translated, please review
+msgid "The bendy bone stretches to reach its control when you pull it"
+msgstr "Kontrolü çektiğinizde bükülebilir kemik ona ulaşmak için esner"
+
+# BFA - machine translated, please review
+msgid "Keep Volume"
+msgstr "Hacmi Koru"
+
+# BFA - machine translated, please review
+msgid "Get thinner when stretched and thicker when squashed"
+msgstr "Esnetildiğinde incel, ezildiğinde kalınlaş"
+
+# BFA - machine translated, please review
+msgid "Keep Weights"
+msgstr "Ağırlıkları Koru"
+
+# BFA - machine translated, please review
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
+msgstr "Örgü onları izlesin diye eski kemiklerin vertex ağırlıklarını bükülebilir kemiklere aktar"
+
+# BFA - machine translated, please review
+msgid "Grow From"
+msgstr "Büyütme Yeri"
+
+# BFA - machine translated, please review
+msgid "End of the active bone where the new bendy bone starts"
+msgstr "Etkin kemiğin, yeni bükülebilir kemiğin başladığı ucu"
+
+# BFA - machine translated, please review
+msgid "Length of the new bendy bone"
+msgstr "Yeni bükülebilir kemiğin uzunluğu"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - one control is not enough, select the bendy bone or the controls at both its ends"
+msgstr "Seçim: iptal edildi - bir kontrol yetmez, bükülebilir kemiği veya iki ucundaki kontrolleri seçin"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select a bendy bone, or the controls at both its ends"
+msgstr "Seçim: iptal edildi - bir bükülebilir kemik veya iki ucundaki kontrolleri seçin"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - their controls were removed: %s"
+msgstr "Anahtarlar: artık kullanılmıyor - kontrolleri kaldırıldı: %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the controls that held it were removed: %s"
+msgstr "Poz: temizlendi - onu tutan kontroller kaldırıldı: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the removed controls: %s"
+msgstr "Kısıtlamalar: taşınmadı - hâlâ kaldırılan kontrolleri kullanıyorlar: %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the removed controls: %s"
+msgstr "Sürücüler: taşınmadı - hâlâ kaldırılan kontrolleri kullanıyorlar: %s"
+
+# BFA - machine translated, please review
+msgid "Bones: converted %d bendy bone(s) into plain bones"
+msgstr "Kemikler: %d bükülebilir kemik düz kemiklere dönüştürüldü"
+
+# BFA - machine translated, please review
+msgid "Convert to Plain Bones"
+msgstr "Düz Kemiklere Dönüştür"
+
+# BFA - machine translated, please review
+msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
+msgstr "Seçili her bükülebilir kemiği bir düz kemiğe dönüştür ve kontrollerini kaldır. Örgü bağlı kalır. Zincirin önceden sahip olduğu kemikler geri gelmez, bunun için Geri Al'ı kullanın"
+
+# BFA - machine translated, please review
+msgid "Grow Bendy Bone"
+msgstr "Bükülebilir Kemik Büyüt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Quick Bendy Bone"
+msgstr "Hızlı Bükülebilir Kemik"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Convert to Plain Bones"
+msgstr "Düz Kemiklere Dönüştür"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Grow Bendy Bone"
+msgstr "Bükülebilir Kemik Büyüt"
