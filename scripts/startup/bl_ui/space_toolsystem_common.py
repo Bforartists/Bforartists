@@ -492,6 +492,14 @@ class ToolSelectPanelHelper:
             if tool is not None:
                 tool.refresh_from_context()
                 return tool
+        elif space_type == 'DOPESHEET_EDITOR':
+            space_data = context.space_data
+            if mode is None:
+                mode = space_data.mode
+            tool = context.workspace.tools.from_space_action(mode, create=create)
+            if tool is not None:
+                tool.refresh_from_context()
+                return tool
         return None
 
     @staticmethod
@@ -772,6 +780,12 @@ class ToolSelectPanelHelper:
             return space_type, None
         elif space_type == 'SEQUENCE_EDITOR':
             return space_type, context.space_data.view_type
+        elif space_type == 'GRAPH_EDITOR':
+            return space_type, None
+        elif space_type == 'DOPESHEET_EDITOR':
+            return space_type, None
+        elif space_type == 'NLA_EDITOR':
+            return space_type, None
         else:
             return None, None
 

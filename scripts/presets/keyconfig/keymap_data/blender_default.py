@@ -2859,6 +2859,50 @@ def km_dopesheet(params):
 
     return keymap
 
+def km_dopesheet_tool_select(params, *, fallback):
+    return (
+        _fallback_id("Dopesheet Editor Tool: Tweak", fallback),
+        {"space_type": 'DOPESHEET_EDITOR', "region_type": 'WINDOW'},
+        {"items": []},
+    )
+
+
+def km_dopesheet_tool_select_box(params, *, fallback):
+    return (
+        _fallback_id("Dopesheet Editor Tool: Select Box", fallback),
+        {"space_type": 'DOPESHEET_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            *([] if (fallback and not params.use_fallback_tool) else _template_items_tool_select_actions_simple(
+                "action.select_box",
+                **(params.select_tweak_event if (fallback and params.use_fallback_tool_select_mouse) else
+                   params.tool_tweak_event),
+                properties=[("tweak", True)],
+            )),
+        ]},
+    )
+
+
+def km_dopesheet_tool_move(params):
+    return (
+        "Dopesheet Editor Tool: Move",
+        {"space_type": 'DOPESHEET_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("transform.transform", params.tool_maybe_tweak_event,
+             {"properties": [("mode", 'TIME_TRANSLATE'), ("release_confirm", True)]}),
+        ]},
+    )
+
+
+def km_dopesheet_tool_scale(params):
+    return (
+        "Dopesheet Editor Tool: Scale",
+        {"space_type": 'DOPESHEET_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("transform.transform", params.tool_maybe_tweak_event,
+             {"properties": [("mode", 'TIME_SCALE'), ("release_confirm", True)]}),
+        ]},
+    )
+
 
 # ------------------------------------------------------------------------------
 # Editor (NLA)
@@ -9208,6 +9252,10 @@ def generate_keymaps(params=None):
         km_file_browser_buttons(params),
         km_dopesheet_generic(params),
         km_dopesheet(params),
+        *(km_dopesheet_tool_select(params, fallback=f) for f in (False, True)),
+        *(km_dopesheet_tool_select_box(params, fallback=f) for f in (False, True)),
+        km_dopesheet_tool_move(params),
+        km_dopesheet_tool_scale(params),
         km_nla_generic(params),
         km_nla_tracks(params),
         km_nla_editor(params),

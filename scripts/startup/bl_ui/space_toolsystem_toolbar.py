@@ -3746,6 +3746,113 @@ class _defs_sequencer_select:
         )
 
 
+class _defs_action_select:
+    @staticmethod
+    def _mode_row(layout, props):
+        row = layout.row()
+        row.use_property_split = False
+        row.prop(props, "mode", text="", expand=True, icon_only=True)
+
+    @staticmethod
+    def select():
+        @ToolDef.from_fn
+        def fn():
+            return dict(
+                idname="builtin.select",
+                label="Tweak",
+                icon="ops.generic.select",
+                widget=None,
+                keymap=(),
+            )
+        return fn
+
+    @staticmethod
+    def box(operator):
+        @ToolDef.from_fn
+        def fn():
+            def draw_settings(_context, layout, tool):
+                _defs_action_select._mode_row(layout, tool.operator_properties(operator))
+            return dict(
+                idname="builtin.select_box",
+                label="Select Box",
+                icon="ops.generic.select_box",
+                widget=None,
+                keymap="Dopesheet Editor Tool: Select Box",
+                draw_settings=draw_settings,
+            )
+        return fn
+
+
+class _defs_action_transform:
+    @ToolDef.from_fn
+    def translate():
+        return dict(
+            idname="builtin.move",
+            label="Move",
+            icon="ops.transform.translate",
+            widget="ACTION_GGT_gizmo2d_translate",
+            operator="transform.translate",
+            keymap="Dope Sheet Tool: Move",
+        )
+
+    @ToolDef.from_fn
+    def scale():
+        return dict(
+            idname="builtin.scale",
+            label="Scale",
+            icon="ops.transform.resize",
+            widget="ACTION_GGT_gizmo2d_resize",
+            operator="transform.resize",
+            keymap="Dope Sheet Tool: Scale",
+        )
+
+    @ToolDef.from_fn
+    def transform():
+        return dict(
+            idname="builtin.transform",
+            label="Transform",
+            description="Supports any combination of grab, rotate, and scale at once",
+            icon="ops.transform.transform",
+            widget="ACTION_GGT_gizmo2d",
+        )
+
+class _defs_nla_select:
+    @staticmethod
+    def _mode_row(layout, props):
+        row = layout.row()
+        row.use_property_split = False
+        row.prop(props, "mode", text="", expand=True, icon_only=True)
+
+    @staticmethod
+    def select():
+        @ToolDef.from_fn
+        def fn():
+            return dict(
+                idname="builtin.select",
+                label="Tweak",
+                icon="ops.generic.select",
+                widget=None,
+                keymap=(),
+            )
+        return fn
+
+    @staticmethod
+    def box(operator):
+        @ToolDef.from_fn
+        def fn():
+            def draw_settings(_context, layout, tool):
+                _defs_action_select._mode_row(layout, tool.operator_properties(operator))
+            return dict(
+                idname="builtin.select_box",
+                label="Select Box",
+                icon="ops.generic.select_box",
+                widget=None,
+                keymap=(),
+                draw_settings=draw_settings,
+            )
+        return fn
+
+
 # ------------------------------------------------- Image editor  -------------------------------------------------------
 
 class IMAGE_PT_tools_active(ToolSelectPanelHelper, Panel):
@@ -4512,11 +4619,62 @@ class SEQUENCER_PT_tools_active(ToolSelectPanelHelper, Panel):
     }
 
 
+class DOPESHEET_PT_tools_active(ToolSelectPanelHelper, Panel):
+    bl_space_type = 'DOPESHEET_EDITOR'
+    bl_region_type = 'TOOLS'
+    bl_label = "Tools"
+    bl_category = "Tools"
+    bl_options = {'HIDE_BG'}
+
+    # Satisfy the `ToolSelectPanelHelper` API.
+    keymap_prefix = "Dopesheet Editor Tool:"
+
+    # Default group to use as a fallback.
+    tool_fallback_id = "builtin.select"
+
+    @classmethod
+    def tools_from_context(cls, context, mode=None):
+        for item in cls._tools[None]:
+            if not (type(item) is ToolDef) and callable(item):
+                yield from item(context)
+            else:
+                yield item
+
+    @classmethod
+    def tools_all(cls):
+        yield from cls._tools.items()
+
+    _tools_select = (
+        (
+            _defs_action_select.select(),
+            _defs_action_select.box("action.select_box"),
+        ),
+    )
+
+    _tools_transform = (
+        _defs_action_transform.translate,
+        _defs_action_transform.scale,
+        _defs_action_transform.transform,
+    )
+
+    # Private tools dictionary, store data to implement `tools_all` & `tools_from_context`.
+    # The keys match sequence editors view type: `context.space_data.view_type`.
+    # The values represent the tools, see `ToolSelectPanelHelper` for details.
+    _tools = {
+        None: [
+            *_tools_select,
+            None,
+            *_tools_transform,
+        ],
+    }
+
+
 classes = (
     IMAGE_PT_tools_active,
     NODE_PT_tools_active,
     VIEW3D_PT_tools_active,
     SEQUENCER_PT_tools_active,
+    DOPESHEET_PT_tools_active,
 )
 
 if __name__ == "__main__":  # only for live edit.

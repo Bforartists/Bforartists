@@ -57,6 +57,7 @@
 #include "ED_space_api.hh"
 #include "ED_space_graph.hh"
 #include "ED_time_scrub_ui.hh"
+#include "ED_transform.hh"
 
 #include "BLO_read_write.hh"
 
@@ -143,6 +144,14 @@ static SpaceLink *action_create(const ScrArea *area, const Scene *scene)
   BLI_addtail(&saction->regionbase, region);
   region->regiontype = RGN_TYPE_FOOTER;
   region->alignment = (U.uiflag & USER_HEADER_BOTTOM) ? RGN_ALIGN_TOP : RGN_ALIGN_BOTTOM;
+
+  /* BFA - Tool Shelf for the Dope Sheet (#7185): empty tabbed tools region, closed by default so
+   * existing layouts do not change. It sits before the channel list so it is drawn on its left. */
+  region = BKE_area_region_new();
+  BLI_addtail(&saction->regionbase, region);
+  region->regiontype = RGN_TYPE_TOOLS;
+  region->alignment = RGN_ALIGN_LEFT;
+  region->flag = RGN_FLAG_HIDDEN;
 
   /* channel list region */
   region = BKE_area_region_new();
@@ -739,12 +748,43 @@ static void saction_main_region_message_subscribe(const wmRegionMessageSubscribe
   saction_channel_region_message_subscribe(params);
 }
 
+static void action_gizmos_tag_refresh(ScrArea *area)
+{
+  for (ARegion &region : area->regionbase) {
+    if (region.regiontype == RGN_TYPE_WINDOW && region.runtime->gizmo_map) {
+      WM_gizmomap_tag_refresh(region.runtime->gizmo_map);
+    }
+  }
+}
+
+/* Only the changes that can move the selected-key bounds or the channel rows. */
+static bool action_gizmos_notifier_needs_refresh(const wmNotifier *wmn)
+{
+  switch (wmn->category) {
+    case NC_ANIMATION:
+      return ELEM(wmn->data, ND_KEYFRAME, ND_ANIMCHAN, ND_NLA_ACTCHANGE);
+    case NC_SPACE:
+      return ELEM(wmn->data, ND_SPACE_DOPESHEET, ND_SPACE_CHANGED);
+    case NC_SCENE:
+      return ELEM(wmn->data, ND_OB_ACTIVE, ND_OB_SELECT);
+    case NC_OBJECT:
+      return ELEM(wmn->data, ND_BONE_SELECT, ND_BONE_ACTIVE);
+  }
+  return false;
+}
+
 /* editor level listener */
 static void action_listener(const wmSpaceTypeListenerParams *params)
 {
   ScrArea *area = params->area;
   const wmNotifier *wmn = params->notifier;
   SpaceAction *saction = area->spacedata.first_as<SpaceAction>();
+
+  /* BFA: gizmos are hidden while a transform runs, so skip those notifiers. The one sent when
+   * the transform ends is dispatched after `G.moving` has been cleared, so it still tags. */
+  if (!G.moving && action_gizmos_notifier_needs_refresh(wmn)) {
+    action_gizmos_tag_refresh(area);
+  }
 
   /* context changes */
   switch (wmn->category) {
@@ -978,6 +1018,23 @@ static void action_buttons_area_draw(const bContext *C, ARegion *region)
   ED_region_panels(C, region);
 }
 
+/* BFA - Tool Shelf for the Dope Sheet (#7185): same set-up as the Node Editor tool shelf. */
+static void action_tools_region_init(wmWindowManager *wm, ARegion *region)
+{
+  wmKeyMap *keymap;
+
+  ED_region_panels_init(wm, region);
+
+  keymap = WM_keymap_ensure(
+      wm->runtime->defaultconf, "Dopesheet Generic", SPACE_ACTION, RGN_TYPE_WINDOW);
+  WM_event_add_keymap_handler(&region->runtime->handlers, keymap);
+}
+
+static void action_tools_region_draw(const bContext *C, ARegion *region)
+{
+  ED_region_panels(C, region);
+}
+
 static void action_region_listener(const wmRegionListenerParams *params)
 {
   ARegion *region = params->region;
@@ -1027,6 +1084,7 @@ static void action_refresh(const bContext *C, ScrArea *area)
      * (as part of anim channel filtering in `anim_filter.cc`). */
     ANIM_sync_data_to_animchannels(C);
     saction->runtime->flag &= ~SACTION_RUNTIME_FLAG_NEED_CHAN_SYNC;
+    action_gizmos_tag_refresh(area); /* BFA */
 
     /* Tag everything for redraw
      * - Regions (such as header) need to be manually tagged for redraw too
@@ -1040,6 +1098,73 @@ static void action_refresh(const bContext *C, ScrArea *area)
 
   /* region updates? */
   /* XXX re-sizing y-extents of tot should go here? */
+}
+
+static void ACTION_GGT_gizmo2d(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Action Transform Gizmo";
+  gzgt->idname = "ACTION_GGT_gizmo2d";
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+  gzgt->gzmap_params.spaceid = SPACE_ACTION;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+  ed::transform::ED_widgetgroup_gizmo2d_xform_callbacks_set(gzgt);
+}
+
+static void ACTION_GGT_gizmo2d_translate(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Action Translate Gizmo";
+  gzgt->idname = "ACTION_GGT_gizmo2d_translate";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_ACTION;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_xform_no_cage_callbacks_set(gzgt);
+}
+
+static void ACTION_GGT_gizmo2d_resize(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Action Transform Gizmo Resize";
+  gzgt->idname = "ACTION_GGT_gizmo2d_resize";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_ACTION;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_resize_callbacks_set(gzgt);
+}
+
+static void ACTION_GGT_gizmo2d_rotate(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Action Transform Gizmo Rotate";
+  gzgt->idname = "ACTION_GGT_gizmo2d_rotate";
+
+  gzgt->flag |= (WM_GIZMOGROUPTYPE_DRAW_MODAL_EXCLUDE | WM_GIZMOGROUPTYPE_TOOL_FALLBACK_KEYMAP |
+                 WM_GIZMOGROUPTYPE_DELAY_REFRESH_FOR_TWEAK |
+                 WM_GIZMOGROUPTYPE_2D_TOOL);  // bfa node minimap rename with _TOOL
+
+  gzgt->gzmap_params.spaceid = SPACE_ACTION;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+
+  ed::transform::ED_widgetgroup_gizmo2d_rotate_callbacks_set(gzgt);
+}
+
+static void action_gizmos()
+{
+  const wmGizmoMapType_Params params{SPACE_ACTION, RGN_TYPE_WINDOW};
+  wmGizmoMapType *gzmap_type = WM_gizmomaptype_ensure(&params);
+
+  WM_gizmogrouptype_append(ACTION_GGT_gizmo2d);
+  WM_gizmogrouptype_append(ACTION_GGT_gizmo2d_translate);
+  WM_gizmogrouptype_append(ACTION_GGT_gizmo2d_resize);
 }
 
 static void action_id_remap(ScrArea * /*area*/,
@@ -1192,6 +1317,7 @@ void ED_spacetype_action()
   st->refresh = action_refresh;
   st->draw_pre = action_draw_pre;
   st->on_show = action_on_show;
+  st->gizmos = action_gizmos;
   st->id_remap = action_id_remap;
   st->foreach_id = action_foreach_id;
   st->space_subtype_item_extend = action_space_subtype_item_extend;
@@ -1211,7 +1337,8 @@ void ED_spacetype_action()
   art->draw_overlay = action_main_region_draw_overlay;
   art->listener = action_main_region_listener;
   art->message_subscribe = saction_main_region_message_subscribe;
-  art->keymapflag = ED_KEYMAP_GIZMO | ED_KEYMAP_VIEW2D | ED_KEYMAP_ANIMATION | ED_KEYMAP_FRAMES;
+  art->keymapflag = ED_KEYMAP_GIZMO | ED_KEYMAP_TOOL | ED_KEYMAP_VIEW2D | ED_KEYMAP_ANIMATION |
+                    ED_KEYMAP_FRAMES;
 
   BLI_addhead(&st->regiontypes, art);
 
@@ -1266,6 +1393,20 @@ void ED_spacetype_action()
   BLI_addhead(&st->regiontypes, art);
 
   action_buttons_register(art);
+
+  /* BFA - regions: tool shelf (#7185). No poll, so it is also available in Timeline mode. */
+  art = MEM_new_zeroed<ARegionType>("spacetype action tools region");
+  art->regionid = RGN_TYPE_TOOLS;
+  art->flag = ARegionTypeFlag::UsePanelCategoryTabs;
+  art->prefsizex = int(UI_TOOLBAR_WIDTH_SINGLE);
+  art->prefsizey = 50; /* XXX */
+  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES;
+  art->listener = action_region_listener;
+  art->message_subscribe = ED_region_generic_tools_region_message_subscribe;
+  art->snap_size = ED_region_generic_tools_region_snap_size;
+  art->init = action_tools_region_init;
+  art->draw = action_tools_region_draw;
+  BLI_addhead(&st->regiontypes, art);
 
   art = ui::ED_area_type_hud(st->spaceid);
   BLI_addhead(&st->regiontypes, art);

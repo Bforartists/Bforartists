@@ -522,6 +522,8 @@ enum SpaceActionOverlays_Flag : int {
   /** BFA - 3D Sequencer: clamp the strip scene's frame range to the strip's
    * visible extent (with lead-in/out padding) when the gizmo edits the strip. */
   ADS_SHOW_CLAMP_TO_SCENE_STRIP = (1 << 7),
+  /* BFA - tools tranform box. */
+  ADS_GIZMO_HIDE = (1 << 8),
 };
 ENUM_OPERATORS(SpaceActionOverlays_Flag);
 
