@@ -791,6 +791,7 @@ def draw_topbar_grease_pencil_layer_panel(context, layout):
 
 class VIEW3D_HT_header(Header):
     bl_space_type = "VIEW_3D"
+    mode_hooks = []  # BFA - add-ons append fn(layout, context), drawn beside the mode menu (Rigging Kit)
 
     @staticmethod
     def draw_xform_template(layout, context):
@@ -969,6 +970,12 @@ class VIEW3D_HT_header(Header):
             icon=act_mode_item.icon,
         )
         del act_mode_item
+        for hook in VIEW3D_HT_header.mode_hooks:  # BFA - see mode_hooks
+            try:
+                hook(sub, context)
+            except Exception:  # a broken add-on must not take the whole header away
+                import traceback
+                traceback.print_exc()
 
         layout.template_header_3D_mode()
 

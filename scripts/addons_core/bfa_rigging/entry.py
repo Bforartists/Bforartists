@@ -3,14 +3,26 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """
-The way into Armature Edit Mode on a rig: the armature with its starter bone, the way back into Edit Mode after a build,
-and the display options the drawing code reads.
+How an artist gets to armature assets: the way in, the places of the operators and the display options.
+
+  * Add > Armature > "Rig from Assets" makes an armature with one starter bone at the 3D cursor, enters Armature Edit
+    Mode with Build Rig from Assets active and the asset shelf showing. The starter bone carries a private tag on the
+    armature data; the first build removes it when it is still exactly as it was made.
+  * The way in is a tool (tool.py), not a mode of the add-on's own: the button joined to the mode dropdown (the
+    interface script's VIEW3D_HT_header.mode_hooks) switches the tool on and off, lit while it is active.
+  * The operators are in the sub-menu "Armature Asset" of the Armature menu, in the tool shelf and the tool settings
+    (adjust_ui.py); the display options are a block at the end of the Overlays popover.
+
+The interface script hook is optional: with a script without it the add-on still registers; only the button beside the
+mode dropdown is missing.
 """
 import json
+
 import bpy
+from bpy.app.translations import pgettext_rpt as rpt_
 from mathutils import Vector
 
-# BFA - slice 5 (#7201): from . import adjust as A
+from . import adjust as A
 
 # on the armature data: {"name", "head", "tail", "roll"} of the starter bone as it was made (armature space)
 STARTER_KEY = "bfa_rigging_starter"
@@ -30,6 +42,43 @@ def disp(name):
     return bool(getattr(wm, "bfa_rig_disp_" + name, DISPLAY.get(name, True)))
 
 
+def _wm_props():
+    wm = bpy.types.WindowManager
+
+    def shown(name, description, label=None):
+        setattr(wm, "bfa_rig_disp_" + name, bpy.props.BoolProperty(
+            name=label or name.title(), default=True, options={'SKIP_SAVE'}, description=description,
+            update=lambda _self, _context: A._redraw()))
+
+    shown("labels", "Draw the names next to the handles")
+    shown("dots", "Draw a dot on every bone end that can become a joint")
+    shown("lines", "Draw the lines of the bones the asset will build")
+    shown("highlight", "Light up the target the asset will be built on")
+    shown("states", "Tint the bones that are an asset by its state: saved, unsaved changes, being edited "
+          "(Make Armature Asset)", label="Asset states")
+    wm.bfa_rig_disp_opacity = bpy.props.FloatProperty(
+        name="Opacity", default=1.0, min=0.1, max=1.0, subtype='FACTOR', options={'SKIP_SAVE'},
+        description="How strong the highlight is drawn", update=lambda _self, _context: A._redraw())
+
+
+def draw_display(self, context):
+    """appended to the Overlays popover, in Armature Edit Mode only: the header gets no button of its own"""
+    from . import tool
+    if context.mode != 'EDIT_ARMATURE' or not tool.HANDLES:          # BFA - slice 6 (#7201): without HANDLES
+        return
+    lay = self.layout
+    wm = context.window_manager
+    lay.separator()
+    lay.label(text="Armature Assets")
+    lay.prop(wm, "bfa_rig_disp_labels")
+    lay.prop(wm, "bfa_rig_disp_dots")
+    lay.prop(wm, "bfa_rig_disp_lines")
+    lay.prop(wm, "bfa_rig_disp_highlight")
+    if wm.bfa_rig_disp_highlight:          # a checkbox that is off collapses its children
+        lay.prop(wm, "bfa_rig_disp_opacity", text="Highlight opacity")
+    # BFA - slice 10 (#7201): lay.prop(wm, "bfa_rig_disp_states")
+
+
 # --------------------------------------------------------------------------------------------- the starter armature
 def show_shelf(context):
     """the asset shelf region of the 3D View the artist is in (the shelf shows itself the first time by
@@ -45,6 +94,16 @@ def show_shelf(context):
                 a.tag_redraw()
                 return True
     return False
+
+
+def into(context):
+    """the armature Rig from Assets goes on with, else None: it makes a new one. After a Build a second armature would
+    come as a surprise; one made while assets wait elsewhere would refuse every drop"""
+    if A.pending() and A.rig_of() is not None and A.rig_of().name in context.view_layer.objects:
+        return A.rig_of()
+    if context.mode in {'EDIT_ARMATURE', 'POSE'}:
+        return context.edit_object or context.object
+    return None
 
 
 def new_armature(context, name):
@@ -63,6 +122,39 @@ def new_armature(context, name):
     eb.use_deform = False          # a starter bone must not take weights from the first mesh an asset skins
     arm[STARTER_KEY] = json.dumps(dict(name=eb.name, head=list(eb.head), tail=list(eb.tail), roll=0.0))
     return ob
+
+
+class BFA_RIG_OT_armature_assets_add(bpy.types.Operator):
+    # BFA - slice 6 (#7201): "Build a rig from armature assets, dragged from the asset shelf onto your model: adds ..."
+    """Build a rig from armature assets: adds an armature at the 3D cursor, or goes on with the one you edit, pose """\
+        """or left assets waiting on"""
+    bl_idname = "bfa_rig.armature_assets_add"
+    bl_label = "Rig from Assets"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    def execute(self, context):
+        # an armature to go on with: the one being edited or posed, or the one whose assets wait
+        rig = into(context)
+        if rig is not None:
+            from . import tool
+            waits = len(A.pending()) if A.rig_of() == rig else 0
+            tool.ensure(context, rig)
+            # BFA - slice 6 (#7201): show_shelf(context), there is no armature asset shelf to show yet
+            words = rpt_("Build Rig from Assets on %s") % rig.name
+            if waits:
+                words += rpt_(": %d waiting for Build") % waits
+            self.report({'INFO'}, words)
+            return {'FINISHED'}
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        rig = new_armature(context, "Armature")
+        # BFA - slice 6 (#7201): show_shelf(context), there is no armature asset shelf to show yet
+        if not bpy.app.background:
+            from . import tool
+            tool.activate(context)
+        # BFA - slice 6 (#7201): "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+        self.report({'INFO'}, rpt_("Build Rig from Assets on %s") % rig.name)
+        return {'FINISHED'}
 
 
 def starter_untouched(arm):
@@ -108,5 +200,107 @@ def back_to_edit(context, rig, new_bones, first_build=False, others=()):
     first = next((eb for eb in built if eb.use_deform), None) or next(iter(built), None)
     if first is not None:
         arm.edit_bones.active = first
-    # BFA - slice 5 (#7201): A._redraw()
+    A._redraw()
     return removed
+
+
+# --------------------------------------------------------------------------- the button beside the mode menu
+def _mode_button(layout, context):
+    """hook of the header: in Armature Edit Mode one button joined to the mode dropdown switches Build Rig from Assets
+    on and off, lit while it is active"""
+    if context.mode != 'EDIT_ARMATURE':
+        return
+    from . import tool
+    layout.operator("bfa_rig.tool_toggle", text="", icon='ASSET_MANAGER', depress=tool.build_on(context))
+
+
+class BFA_RIG_OT_say(bpy.types.Operator):
+    """One line in the status bar, from code that runs outside an operator"""
+    bl_idname = "bfa_rig.say"
+    bl_label = "Report"
+    bl_options = {'INTERNAL'}
+
+    text: bpy.props.StringProperty(options={'SKIP_SAVE'})
+
+    def invoke(self, context, _event):
+        self._timer = context.window_manager.event_timer_add(0.05, window=context.window)
+        # a report of a running operator reaches the status bar, one of a script call does not
+        context.window_manager.modal_handler_add(self)
+        return {'RUNNING_MODAL'}
+
+    def modal(self, context, event):
+        if event.type != 'TIMER':
+            return {'PASS_THROUGH'}
+        context.window_manager.event_timer_remove(self._timer)
+        self.report({'INFO'}, self.text)
+        return {'FINISHED'}
+
+
+def _say(text):
+    """`text` is translated by the caller"""
+    if bpy.app.debug_python:
+        print("BFA_RIG: %s" % text)
+    wm = bpy.context.window_manager
+    if not bpy.app.background and wm.windows:
+        with bpy.context.temp_override(window=wm.windows[0]):
+            bpy.ops.bfa_rig.say('INVOKE_DEFAULT', text=text)
+
+
+# --------------------------------------------------------------------------------------------- menus
+class BFA_RIG_MT_armature_asset(bpy.types.Menu):
+    bl_label = "Armature Asset"          # a sub-menu folder: no icon
+
+    def draw(self, context):
+        from . import adjust_ui
+        adjust_ui.draw_menu(self.layout, context)
+
+
+def _armature_menu_entry(self, context):
+    ob = context.object
+    if ob is not None and ob.type == 'ARMATURE':
+        self.layout.separator()
+        self.layout.menu("BFA_RIG_MT_armature_asset")
+
+
+def _add_menu_entry(self, _context):
+    self.layout.operator("bfa_rig.armature_assets_add", text="Rig from Assets", icon='ASSET_MANAGER')
+
+
+classes = (BFA_RIG_OT_say, BFA_RIG_OT_armature_assets_add, BFA_RIG_MT_armature_asset)
+_hooked = []
+
+
+def _mode_hooks():
+    import bl_ui.space_view3d as sv
+    return getattr(getattr(sv, "VIEW3D_HT_header", None), "mode_hooks", None)
+
+
+def register():
+    _wm_props()
+    for c in classes:
+        bpy.utils.register_class(c)
+    hooks = _mode_hooks()
+    if hooks is None:
+        if bpy.app.debug_python:          # registering stays silent: a script without the hook is told only when asked
+            print("BFA_RIG: the interface script has no header hook: no button beside the mode dropdown")
+    elif _mode_button not in hooks:
+        hooks.append(_mode_button)
+        _hooked.append(hooks)
+    bpy.types.VIEW3D_MT_edit_armature.append(_armature_menu_entry)
+    bpy.types.VIEW3D_MT_armature_add.append(_add_menu_entry)
+    bpy.types.VIEW3D_PT_overlay.append(draw_display)
+
+
+def unregister():
+    for hooks in _hooked:
+        if _mode_button in hooks:
+            hooks.remove(_mode_button)
+    _hooked.clear()
+    bpy.types.VIEW3D_PT_overlay.remove(draw_display)
+    bpy.types.VIEW3D_MT_armature_add.remove(_add_menu_entry)
+    bpy.types.VIEW3D_MT_edit_armature.remove(_armature_menu_entry)
+    for c in reversed(classes):
+        bpy.utils.unregister_class(c)
+    wm = bpy.types.WindowManager
+    for n in ("labels", "dots", "lines", "highlight", "states", "opacity"):
+        delattr(wm, "bfa_rig_disp_" + n)
