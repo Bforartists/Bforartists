@@ -15,6 +15,7 @@
  * The line and point shaders move a point along its `dir` by `axis_pixels` screen pixels at the
  * point's depth (#offset_along): the rotation axes and their tracers have one size on screen in
  * every view, and nothing is rebuilt when the view moves. `dir` is zero for the path itself.
+ * The rotation display also fades with the view depth of its path point (#depth_fade_factor).
  *
  * Anti-aliasing: the line, tick and point fragments compute their own coverage from the distance
  * to the line or point in pixels, with the smoothing curve of the overlay anti-aliasing pass, and
@@ -58,6 +59,25 @@ float3 offset_along(ViewMatrices view, float viewport_height, float3 P, float3 d
   return P + dir * (pixels * w * 2.0f / (view.winmat[1][1] * viewport_height));
 }
 
+/** Share of its opacity that the farthest part of a path's rotation display keeps, the nearest
+ * keeps all of it. */
+static constexpr float DEPTH_FADE_FAR = 0.4f;
+
+/**
+ * Opacity factor of the rotation display at the path point \a P, so that it reads with depth.
+ * \a fade is the CPU's per path and view: nearest view depth, one over the depth range, strength
+ * (zero: no fade, for everything else and for a path seen flat-on). The path point and not the
+ * moved one is used, so that an axis and the tracer through its tip are equally strong.
+ */
+float depth_fade_factor(ViewMatrices view, float3 P, float4 fade)
+{
+  if (fade.z <= 0.0f) {
+    return 1.0f;
+  }
+  const float depth = -view.point_world_to_view(P).z;
+  return 1.0f - fade.z * (1.0f - DEPTH_FADE_FAR) * saturate((depth - fade.x) * fade.y);
+}
+
 namespace line {
 
 struct LineOut {
@@ -92,6 +112,8 @@ struct Lines {
 
   /* Pixels a point is moved along its `dir`. */
   [[push_constant]] float axis_pixels;
+  /* See #depth_fade_factor. */
+  [[push_constant]] float4 depth_fade;
   /* In pixels, before the pixel size factor. */
   [[push_constant]] float line_thickness;
   [[push_constant]] float path_alpha;
@@ -108,9 +130,10 @@ struct Lines {
     float3 P = gpu_attr_load_float3(pos, gpu_attr_0, v_i);
     float3 axis_dir = gpu_attr_load_float3(dir, gpu_attr_2, v_i);
     const float height = uni.uniform_buf.size_viewport.y;
+    const float fade = depth_fade_factor(view, P, depth_fade);
     P = offset_along(view, height, P, axis_dir, axis_pixels);
     uint c_i = gpu_attr_load_index(v_i, gpu_attr_1);
-    float4 color = float4(col[c_i + 0], col[c_i + 1], col[c_i + 2], col[c_i + 3]);
+    float4 color = float4(col[c_i + 0], col[c_i + 1], col[c_i + 2], col[c_i + 3] * fade);
     return {.P = P, .color = color};
   }
 
@@ -463,6 +486,8 @@ struct Points {
   [[push_constant]] float path_alpha;
   /* Pixels a point is moved along its `dir`. */
   [[push_constant]] float axis_pixels;
+  /* See #depth_fade_factor. */
+  [[push_constant]] float4 depth_fade;
   [[push_constant]] bool show_dots;
   [[push_constant]] bool smooth_wire;
 };
@@ -535,7 +560,7 @@ void vert_main([[resource_table]] const Points &srt,
   if (!have || !shown) {
     out_pos = float4(NAN_FLT);
   }
-  float a = color.a * srt.path_alpha;
+  float a = color.a * srt.path_alpha * depth_fade_factor(view, v_in.pos, srt.depth_fade);
   v_out.final_color = float4(color.rgb * a, a);
   const float pixels = size * theme.sizes.pixel;
   out_pt_size = pixels + (srt.smooth_wire ? 2.0f : 0.0f);

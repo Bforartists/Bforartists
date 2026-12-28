@@ -53,7 +53,9 @@
 #include <memory>
 #include <tuple>
 
+#include "BLI_math_base.hh"
 #include "BLI_math_color_c.hh"
+#include "BLI_math_vector.hh"
 #include "BLI_set.hh"
 #include "BLI_task.hh"
 #include "BLI_vector.hh"
@@ -114,6 +116,18 @@ class MotionView : Overlay {
   TextureFromPool ghost_color_tx_ = {"motion_view_ghost_color_tx"};
   Framebuffer resolve_fb_ = {"motion_view.resolve_fb"};
   bool resolve_ = false;
+  /** The depth fade of the rotation display of one path (#depth_fade_factor in the shader). */
+  struct DepthFade {
+    /** The path points that show some of the display. */
+    Vector<float3> points;
+    /** Diagonal of their bounds. */
+    float size = 0.0f;
+    /** The push constant of the draws, set for the view before the pass is submitted. */
+    float4 value = float4(0.0f);
+  };
+  /** One per path with rotation display. Pointers, the pass keeps the address of each value. */
+  Vector<std::unique_ptr<DepthFade>> depth_fades_;
+
   /** Line width of the rotation axes and their tracers, before #width_factor_. */
   static constexpr float ROTATION_LINE_WIDTH = 2.0f;
   /** Ghost samples per viewport pixel along each axis, more than one only with anti-aliasing. */
@@ -190,6 +204,7 @@ class MotionView : Overlay {
   {
     snapshot_ = ed::motion_view::snapshot_get();
     batches_.clear();
+    depth_fades_.clear();
     ghost_wrappers_.clear();
     mask_objects_.clear();
     synced_.clear();
@@ -323,6 +338,7 @@ class MotionView : Overlay {
     }
     if (!snapshot_->paths.is_empty()) {
       GPU_framebuffer_bind(framebuffer);
+      depth_fade_update(view);
       manager.submit(paths_ps_, view);
     }
     batches_.clear();
@@ -366,7 +382,12 @@ class MotionView : Overlay {
     return batches_.last().get();
   }
 
-  void line_draw(Batch *batch, const int points, const float thickness, const float alpha)
+  /** \a depth_fade is null for everything but the rotation display. */
+  void line_draw(Batch *batch,
+                 const int points,
+                 const float thickness,
+                 const float alpha,
+                 const DepthFade *depth_fade = nullptr)
   {
     if (points < 2) {
       return;
@@ -375,6 +396,7 @@ class MotionView : Overlay {
     line_ps_->push_constant("path_alpha", alpha);
     line_ps_->push_constant("smooth_wire", smooth_wire_);
     line_ps_->push_constant("axis_pixels", axis_pixels());
+    depth_fade_bind(*line_ps_, depth_fade);
     line_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
   }
 
@@ -444,8 +466,79 @@ class MotionView : Overlay {
         dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
     points_draw(batch, n, sizes, settings.path_alpha, settings.dots);
 
-    axis_tracers_sync(state, path, flags, hovered, sizes);
-    axes_sync(state, path, flags, hovered);
+    const DepthFade *depth_fade = depth_fade_add(state, path, flags, hovered);
+    axis_tracers_sync(state, path, flags, hovered, sizes, depth_fade);
+    axes_sync(state, path, flags, hovered, depth_fade);
+  }
+
+  /** Every draw sets the constant: it stays on the sub pass from the draw before. */
+  static void depth_fade_bind(PassSimple::Sub &pass, const DepthFade *depth_fade)
+  {
+    if (depth_fade) {
+      pass.push_constant("depth_fade", &depth_fade->value);
+    }
+    else {
+      pass.push_constant("depth_fade", float4(0.0f));
+    }
+  }
+
+  /**
+   * The points over whose depth range the rotation display of a path fades: every frame that the
+   * rotation display can be seen at, so the fade does not change with what is drawn there (tracers
+   * on or off, the hovered key). Null without rotation display.
+   */
+  const DepthFade *depth_fade_add(const State &state,
+                                  const ed::motion_view::PathData &path,
+                                  const Span<int> flags,
+                                  const int hovered)
+  {
+    if (!snapshot_->settings.rotation_axes || path.axes.size() != path.positions.size()) {
+      return nullptr;
+    }
+    std::unique_ptr<DepthFade> depth_fade = std::make_unique<DepthFade>();
+    float3 min(FLT_MAX);
+    float3 max(-FLT_MAX);
+    for (const int i : path.positions.index_range()) {
+      if ((flags[i] & 1) && rotation_fade(state, path, hovered, i) > 0.0f) {
+        const float3 &co = path.positions[i];
+        depth_fade->points.append(co);
+        min = math::min(min, co);
+        max = math::max(max, co);
+      }
+    }
+    if (depth_fade->points.is_empty()) {
+      return nullptr;
+    }
+    depth_fade->size = math::distance(min, max);
+    depth_fades_.append(std::move(depth_fade));
+    return depth_fades_.last().get();
+  }
+
+  /**
+   * The nearest and farthest depth in \a view, cheap enough for every redraw, so nothing is
+   * rebuilt when the view moves. A path seen flat-on has no depth to show: the fade sets in
+   * gradually while the depth range grows from 2 to 15 percent of the path's size, so nothing pops
+   * while orbiting.
+   */
+  void depth_fade_update(const View &view)
+  {
+    const float4x4 &viewmat = view.viewmat();
+    const float3 to_viewer(viewmat[0][2], viewmat[1][2], viewmat[2][2]);
+    for (std::unique_ptr<DepthFade> &depth_fade : depth_fades_) {
+      float near = FLT_MAX;
+      float far = -FLT_MAX;
+      for (const float3 &co : depth_fade->points) {
+        const float depth = -(math::dot(to_viewer, co) + viewmat[3][2]);
+        near = std::min(near, depth);
+        far = std::max(far, depth);
+      }
+      const float range = far - near;
+      const float share = depth_fade->size > 0.0f ? range / depth_fade->size : 0.0f;
+      const float t = math::clamp((share - 0.02f) / 0.13f, 0.0f, 1.0f);
+      const float strength = t * t * (3.0f - 2.0f * t);
+      depth_fade->value = strength > 0.0f ? float4(near, 1.0f / range, strength, 0.0f) :
+                                            float4(0.0f);
+    }
   }
 
   /** Which of the local axes are shown (#Settings::rotation_axis_x and so on). */
@@ -524,7 +617,8 @@ class MotionView : Overlay {
                          const ed::motion_view::PathData &path,
                          const Span<int> flags,
                          const int hovered,
-                         const float4 &sizes)
+                         const float4 &sizes,
+                         const DepthFade *depth_fade)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
     const int n = int(path.positions.size());
@@ -564,14 +658,22 @@ class MotionView : Overlay {
         tracer_flags[j] = flags[i] & (1 | 4);
       }
       Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
-      line_draw(batch, count, ROTATION_LINE_WIDTH, settings.path_alpha);
-      points_draw(
-          batch, count, float4(sizes.x, sizes.y, sizes.y, sizes.y), settings.path_alpha, false);
+      line_draw(batch, count, ROTATION_LINE_WIDTH, settings.path_alpha, depth_fade);
+      points_draw(batch,
+                  count,
+                  float4(sizes.x, sizes.y, sizes.y, sizes.y),
+                  settings.path_alpha,
+                  false,
+                  depth_fade);
     }
   }
 
-  void points_draw(
-      Batch *batch, const int points, const float4 &sizes, const float alpha, const bool dots)
+  void points_draw(Batch *batch,
+                   const int points,
+                   const float4 &sizes,
+                   const float alpha,
+                   const bool dots,
+                   const DepthFade *depth_fade = nullptr)
   {
     float4 hover_color = theme_linear(TH_GIZMO_HI);
     hover_color.w = 1.0f;
@@ -584,6 +686,7 @@ class MotionView : Overlay {
     point_ps_->push_constant("axis_pixels", axis_pixels());
     point_ps_->push_constant("show_dots", dots);
     point_ps_->push_constant("smooth_wire", smooth_wire_);
+    depth_fade_bind(*point_ps_, depth_fade);
     point_ps_->draw(batch, 1, uint(points), 0);
   }
 
@@ -597,7 +700,8 @@ class MotionView : Overlay {
   void axes_sync(const State &state,
                  const ed::motion_view::PathData &path,
                  const Span<int> flags,
-                 const int hovered)
+                 const int hovered,
+                 const DepthFade *depth_fade)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
     if (!settings.rotation_axes || path.axes.size() != path.positions.size()) {
@@ -636,7 +740,7 @@ class MotionView : Overlay {
     }
     const Array<int> point_flags(positions.size(), 1);
     Batch *batch = points_batch(positions, colors, point_flags, dirs);
-    line_draw(batch, int(positions.size()), ROTATION_LINE_WIDTH, settings.path_alpha);
+    line_draw(batch, int(positions.size()), ROTATION_LINE_WIDTH, settings.path_alpha, depth_fade);
   }
 
   /* -------------------------------------------------------------------- */
