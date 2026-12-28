@@ -24,6 +24,7 @@ from bpy.app.translations import pgettext_rpt as rpt_
 
 from . import adjust as A
 from . import drop
+from . import heard
 from . import hint
 from . import mirror
 from . import overlay
@@ -177,12 +178,10 @@ def hover_of(context, mouse):
     i = overlay.button_under(context.region, mouse)
     if i is not None:
         return ('button', i)
-    there = _hover_scene(context, mouse)
-    # the guide takes clicks on its buttons only: a handle under it is still a handle; elsewhere on it the mouse opens
-    # its keys and legend
-    if overlay.over(context.region, mouse) and (there is None or there[0] not in ('handle', 'other')):
-        return ('guide', None)
-    return there
+    # nothing under the guide can be clicked: on it the mouse opens its keys and legend, on its mark nothing
+    if overlay.covers(context.region, mouse):
+        return ('guide', None) if overlay.over(context.region, mouse) else None
+    return _hover_scene(context, mouse)
 
 
 def _hover_scene(context, mouse):
@@ -233,12 +232,31 @@ class BFA_RIG_OT_tool_hover(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-def _is_double(context, event, mouse):
+class BFA_RIG_OT_tool_leave(bpy.types.Operator):
+    """Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened
+    guide would stay"""
+    bl_idname = "bfa_rig.tool_leave"
+    bl_label = "Armature Asset Hover End"
+    bl_options = {'INTERNAL'}
+
+    @classmethod
+    def poll(cls, _context):
+        return STATE.get("hover") is not None
+
+    def invoke(self, context, _event):
+        key = STATE.get("hover_region")
+        if context.region is None or context.region.as_pointer() != key:
+            STATE["hover"] = STATE["hover_region"] = None
+            overlay.redraw_views({key})
+        return {'PASS_THROUGH'}
+
+
+def _is_double(context, event, mouse, last="click"):
     """a second click: the event says so, or this press follows the last click soon and in the same place (simulated
     events carry no double click)"""
     if event.value == 'DOUBLE_CLICK':
         return True
-    last = STATE.get("click")
+    last = STATE.get(last)
     return bool(last and time.monotonic() - last[0] <= context.preferences.inputs.mouse_double_click_time / 1000.0
                 and math.hypot(mouse[0] - last[1][0], mouse[1] - last[1][1]) <= 8 * ui())
 
@@ -435,9 +453,16 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
         if context.region_data is None or context.region.type != 'WINDOW':
             return {'PASS_THROUGH'}
         mouse = (event.mouse_region_x, event.mouse_region_y)
-        # a button of the guide; anywhere else on the guide the press is the view's
+        # a button of the guide; anywhere else on the guide the press is taken and does nothing, so that the view
+        # under it is not clicked (no deselecting, no box select)
         if overlay.button_under(context.region, mouse) is not None:
+            # a double click is one click: a second Remove would take the next asset, and after a question came up the
+            # buttons are others
+            if _is_double(context, event, mouse, "button_click"):
+                return {'FINISHED'}
             bpy.ops.bfa_rig.guide_press('INVOKE_DEFAULT')
+            return {'FINISHED'}
+        if overlay.covers(context.region, mouse):
             return {'FINISHED'}
         from . import tool
         if tool.wizard_on(context) and tool.session_here(context):
@@ -515,7 +540,8 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
         elif kind == 'asset':
             A.select(self.act[1])          # no asset was active, or it is the active one
         elif kind == 'other':          # a single click never switches
-            self.report({'INFO'}, rpt_("Double-click to switch to %s") % A.part(self.act[1])["label"])
+            if not overlay.shown():          # the guide's line says the same
+                self.report({'INFO'}, rpt_("Double-click to switch to %s") % A.part(self.act[1])["label"])
         elif kind == 'piece':
             from . import flat_ui
             uid, o, d = self.act[1:]
@@ -734,6 +760,68 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
+# ------------------------------------------------------------------------------------------- the guide's buttons
+class BFA_RIG_OT_guide_press(bpy.types.Operator):
+    """a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go
+    on it, not when dragged off"""
+    bl_idname = "bfa_rig.guide_press"
+    bl_label = "Armature Asset Guide Button"
+    bl_options = {'INTERNAL'}
+
+    def invoke(self, context, event):
+        self.index = overlay.button_under(context.region, (event.mouse_region_x, event.mouse_region_y))
+        if self.index is None:
+            return {'CANCELLED'}
+        self.item = overlay.HIT[context.region.as_pointer()][self.index][4:]
+        if not self.item[2]:          # greyed: takes the click, does nothing
+            return {'FINISHED'}
+        overlay.PRESS[context.region.as_pointer()] = self.index
+        _hovered(context, ('button', self.index))
+        context.window_manager.modal_handler_add(self)
+        context.region.tag_redraw()
+        return {'RUNNING_MODAL'}
+
+    def _on_it(self, context, event):
+        region = context.region
+        return overlay.button_under(region, (event.mouse_x - region.x, event.mouse_y - region.y)) == self.index
+
+    def _let_go(self, context):
+        overlay.PRESS.pop(context.region.as_pointer(), None)
+        context.region.tag_redraw()
+
+    def cancel(self, context):
+        overlay.PRESS.clear()
+
+    def modal(self, context, event):
+        if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
+            self._let_go(context)
+            return {'CANCELLED'}
+        if event.type == 'MOUSEMOVE':
+            _hovered(context, ('button', self.index) if self._on_it(context, event) else None)
+            return {'RUNNING_MODAL'}
+        if event.type != 'LEFTMOUSE' or event.value != 'RELEASE':
+            return {'RUNNING_MODAL'}
+        on = self._on_it(context, event)
+        self._let_go(context)
+        if not on:
+            return {'CANCELLED'}
+        op, kwargs, _enabled = self.item
+        mod, name = op.split(".")
+        fn = getattr(getattr(bpy.ops, mod), name)
+        heard.SAID.clear()
+        try:
+            if fn.poll():
+                fn('INVOKE_DEFAULT', True, **kwargs)
+        except RuntimeError as ex:
+            if not heard.SAID:
+                self.report({'WARNING'}, str(ex))
+        for kind, words in heard.SAID:
+            self.report(kind, words)
+        heard.SAID.clear()
+        STATE["button_click"] = (time.monotonic(), (event.mouse_region_x, event.mouse_region_y))
+        return {'FINISHED'}
+
+
 # --------------------------------------------------------------------------- the optional move gizmo, off by default
 class BFA_RIG_GGT_move(bpy.types.GizmoGroup):
     bl_idname = "BFA_RIG_GGT_move"
@@ -766,7 +854,8 @@ class BFA_RIG_GGT_move(bpy.types.GizmoGroup):
             gz.matrix_basis = Matrix.Translation(mid) @ r
 
 
-classes = (BFA_RIG_OT_tool_hover, BFA_RIG_OT_tool_press, BFA_RIG_OT_tool_grab, BFA_RIG_OT_tool_key, BFA_RIG_GGT_move)
+classes = (BFA_RIG_OT_tool_hover, BFA_RIG_OT_tool_leave, BFA_RIG_OT_tool_press, BFA_RIG_OT_tool_grab,
+           BFA_RIG_OT_tool_key, BFA_RIG_OT_guide_press, BFA_RIG_GGT_move)
 
 
 def register():

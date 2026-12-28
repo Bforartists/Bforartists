@@ -1896,10 +1896,17 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
                 # ends that and is the shelf's again: it was swallowed, and the drag that began with it did nothing
                 self.cancel_drop(context)
                 return {'CANCELLED', 'PASS_THROUGH'}
+            if self.on_guide(context, event):          # the guide at the bottom is not a place to drop on
+                return self.cancel_drop(context)
             self.measuring = None
             self.search(context, event)
             return self.confirm(context)
         return {'RUNNING_MODAL'}
+
+    def on_guide(self, context, event):
+        from . import overlay
+        hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
+        return hit is not None and overlay.covers(hit[1], (event.mouse_x - hit[1].x, event.mouse_y - hit[1].y))
 
     def confirm(self, context):
         st = self.state
@@ -1938,11 +1945,14 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             traceback.print_exc()
             self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
+        from . import overlay
         words = rpt_("%s: check the handles, then %s") % (part["label"], hint.build_text())
         if (st.get("guess") or {}).get("kind") == "default":          # the artist may have meant to hit the mesh
             words = rpt_("%s: no limb here, default shape. Place its handles, then %s") % (
                 part["label"], hint.build_text())
-        self.report({'INFO'}, words + (" (%s)" % note if note else ""))
+        # where the guide has room to say what comes next, the report only adds what the guide does not (a note)
+        if note or not overlay.says_next(context):
+            self.report({'INFO'}, words + (" (%s)" % note if note else ""))
         _redraw_3d(context)
         return {'CANCELLED'}          # nothing in the file changed: no undo step (the tool keeps its own history)
 

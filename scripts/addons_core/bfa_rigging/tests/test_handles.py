@@ -148,7 +148,8 @@ def front_view(size=1000, metres=2.0):
     window = Matrix.Diagonal((2.0 / metres, 2.0 / metres, -0.01, 1.0))
     c = bpy.context
     return types.SimpleNamespace(
-        region=types.SimpleNamespace(width=size, height=size, type='WINDOW', tag_redraw=lambda: None),
+        region=types.SimpleNamespace(width=size, height=size, type='WINDOW', tag_redraw=lambda: None,
+                                     as_pointer=lambda: 0),
         region_data=types.SimpleNamespace(view_matrix=view, window_matrix=window, perspective_matrix=window @ view,
                                           is_perspective=False, view_perspective='ORTHO'),
         scene=c.scene, window_manager=c.window_manager, preferences=c.preferences, workspace=None,
