@@ -852,20 +852,31 @@ static Vector<int> original_vertex_shells(const Object &ob)
  *
  * A body that is not farther from the origin than its own size keeps its matrices, so that it gets
  * the same weights as from Blender's own parenting, bit for bit.
+ *
+ * With a \a scale other than one the body and the rig are also that much larger while this object
+ * lives (see #heat_scale_of_small_mesh).
  */
 class HeatNearOrigin {
  public:
-  HeatNearOrigin(Object &mesh_ob, Object &armature) : objects_{&mesh_ob, &armature}
+  HeatNearOrigin(Object &mesh_ob, Object &armature, const float scale)
+      : scale(scale), objects_{&mesh_ob, &armature}
   {
     const Array<float3> world = world_vertices(mesh_ob);
     const std::optional<Bounds<float3>> bounds = bounds::min_max(world.as_span());
-    if (!bounds || math::length(bounds->center()) <= math::length(bounds->size())) {
+    const bool far_away = bounds && math::length(bounds->center()) > math::length(bounds->size());
+    if (!far_away && scale == 1.0f) {
       return;
     }
-    offset = float3(bounds->center().x, bounds->center().y, bounds->min.z);
+    if (far_away) {
+      offset = float3(bounds->center().x, bounds->center().y, bounds->min.z);
+    }
     for (const int i : IndexRange(2)) {
       old_[i] = objects_[i]->runtime->object_to_world;
-      objects_[i]->runtime->object_to_world.location() -= offset;
+      float4x4 &matrix = objects_[i]->runtime->object_to_world;
+      matrix.location() -= offset;
+      if (scale != 1.0f) {
+        matrix = math::from_scale<float4x4>(float3(scale)) * matrix;
+      }
     }
     moved_ = true;
   }
@@ -880,14 +891,59 @@ class HeatNearOrigin {
   HeatNearOrigin(const HeatNearOrigin &) = delete;
   HeatNearOrigin &operator=(const HeatNearOrigin &) = delete;
 
+  /** Where the solver has a world position. */
+  float3 to_solver(const float3 &world) const
+  {
+    return (world - offset) * scale;
+  }
+
   /** What was taken off every world position, zero for a body near the origin. */
   float3 offset = float3(0.0f);
+  float scale = 1.0f;
 
  private:
   std::array<Object *, 2> objects_;
   std::array<float4x4, 2> old_;
   bool moved_ = false;
 };
+
+/**
+ * BFA - same mesh, same rig (#7373): bone heat on a small mesh. Blender's cotangent helper gives
+ * every triangle below a fixed area (#FLT_EPSILON, about 0.35 mm a side) the weight zero. Such a
+ * triangle conducts no heat, so a figure of 20 cm with the triangles of a character fails and gets
+ * Smooth weights, while the same figure at 2 m gets the bone heat. When the heat failed on a mesh
+ * smaller than a meter that has such triangles, it is solved once more on a copy of this scale.
+ * Returns 1 when a second try is not worth its time. A result that worked is never replaced.
+ */
+static float heat_scale_of_small_mesh(const Object &ob)
+{
+  constexpr float SMALL = 1.0f;
+  constexpr float SOLVE_SIZE = 10.0f;
+  /* The solver needs most of the time of a dense mesh, no second try there. */
+  constexpr int MAX_TRIANGLES = 200000;
+  const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+  const Array<float3> world = world_vertices(ob);
+  const std::optional<Bounds<float3>> bounds = bounds::min_max(world.as_span());
+  const Span<int3> corner_tris = mesh.corner_tris();
+  if (!bounds || corner_tris.size() > MAX_TRIANGLES) {
+    return 1.0f;
+  }
+  const float size = math::length(bounds->size());
+  if (size >= SMALL || size <= 0.0f) {
+    return 1.0f;
+  }
+  const float scale = SOLVE_SIZE / size;
+  const Span<int> corner_verts = mesh.corner_verts();
+  for (const int3 &t : corner_tris) {
+    const float3 &a = world[corner_verts[t.x]];
+    const float area2 = math::length(
+        math::cross(world[corner_verts[t.y]] - a, world[corner_verts[t.z]] - a));
+    if (area2 <= FLT_EPSILON && area2 * scale * scale > FLT_EPSILON) {
+      return scale;
+    }
+  }
+  return 1.0f;
+}
 
 /**
  * BFA - Automatic weights on the merged copy of one object (#7373). Bone heat needs a surface
@@ -907,7 +963,8 @@ static bool merged_heat_weights(Object &mesh_ob,
                                 Object &armature,
                                 const GatheredMesh &gathered,
                                 const int object_index,
-                                const RigResult &rig)
+                                const RigResult &rig,
+                                const float heat_scale)
 {
   Mesh &mesh = *id_cast<Mesh *>(mesh_ob.data);
   const int source_first = gathered.source_offsets[object_index];
@@ -956,7 +1013,7 @@ static bool merged_heat_weights(Object &mesh_ob,
   temp_ob->data = &temp_mesh->id;
 
   /* The deform bones in the order of the rig, with their groups, and the world positions. */
-  const HeatNearOrigin near_origin(mesh_ob, armature);
+  const HeatNearOrigin near_origin(mesh_ob, armature, heat_scale);
   Vector<bDeformGroup *> groups;
   Vector<float3> roots, tips;
   for (const BoneSpec &bone : rig.bones) {
@@ -968,8 +1025,8 @@ static bool merged_heat_weights(Object &mesh_ob,
       continue;
     }
     groups.append(group);
-    roots.append(bone.head - near_origin.offset);
-    tips.append(bone.tail - near_origin.offset);
+    roots.append(near_origin.to_solver(bone.head));
+    tips.append(near_origin.to_solver(bone.tail));
   }
   Array<float3> verts(merged_num);
   const float4x4 object_to_world = mesh_ob.object_to_world();
@@ -1064,7 +1121,8 @@ static void parent_without_evaluation(wmOperator *op,
 /**
  * Parent the mesh to the new armature, with the vertex groups of the mode: empty groups named
  * after the bones, or the bone heat (Blender's own call, which reads the matrices of the mesh and
- * the rig as the last evaluation left them; the mesh has not moved, so they are right).
+ * the rig as the last evaluation left them; the mesh has not moved, so they are right). A failure
+ * of the bone heat is written to \a heat_reports, and to nowhere when that is null.
  */
 static void parent_to_armature(bContext *C,
                                wmOperator *op,
@@ -1073,7 +1131,9 @@ static void parent_to_armature(bContext *C,
                                Object *armature,
                                const float4x4 &armature_world,
                                const ParentRecord &old,
-                               const ed::object::eParentType type)
+                               const ed::object::eParentType type,
+                               ReportList *heat_reports = nullptr,
+                               const float heat_scale = 1.0f)
 {
   parent_without_evaluation(op, CTX_data_main(C), scene, mesh_ob, armature, armature_world, old);
   if (type == ed::object::PAR_ARMATURE_NAME) {
@@ -1081,9 +1141,9 @@ static void parent_to_armature(bContext *C,
         op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_NAME, false);
   }
   else if (type == ed::object::PAR_ARMATURE_AUTO) {
-    const HeatNearOrigin near_origin(*mesh_ob, *armature);
+    const HeatNearOrigin near_origin(*mesh_ob, *armature, heat_scale);
     ED_object_vgroup_calc_from_armature(
-        op->reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
+        heat_reports, nullptr, scene, mesh_ob, armature, ARM_GROUPS_AUTO, false);
   }
 }
 
@@ -3552,17 +3612,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const bool has_map = gathered.source_offsets[1] - gathered.source_offsets[0] ==
                            mesh.verts_num;
       const int merged_num = gathered.object_offsets[1] - gathered.object_offsets[0];
-      if (has_map && merged_num < mesh.verts_num) {
-        parent_with_empty_groups(C, op, scene, body, armature, armature_world, old_parent);
-        if (body->parent == armature && merged_heat_weights(*body, *armature, gathered, 0, rig)) {
-          normalize_bone_weights(*body, rig.bones);
-          done = true;
-        }
-        else {
+      auto solve_heat = [&](const float heat_scale, ReportList *reports) {
+        if (has_map && merged_num < mesh.verts_num) {
+          parent_with_empty_groups(C, op, scene, body, armature, armature_world, old_parent);
+          if (body->parent == armature &&
+              merged_heat_weights(*body, *armature, gathered, 0, rig, heat_scale))
+          {
+            return true;
+          }
           undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
         }
-      }
-      if (!done) {
         parent_to_armature(C,
                            op,
                            scene,
@@ -3570,15 +3629,24 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                            armature,
                            armature_world,
                            old_parent,
-                           ed::object::PAR_ARMATURE_AUTO);
+                           ed::object::PAR_ARMATURE_AUTO,
+                           reports,
+                           heat_scale);
         if (body->parent == armature && all_vertices_weighted(*body, rig.bones)) {
-          normalize_bone_weights(*body, rig.bones);
-          done = true;
+          return true;
         }
-        else {
-          undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
-          fell_back++;
-        }
+        undo_parenting(bmain, scene, body, armature, rig.bones, old_parent);
+        return false;
+      };
+      /* Only the last try may report its failure. */
+      const float small_scale = heat_scale_of_small_mesh(*body);
+      done = solve_heat(1.0f, small_scale == 1.0f ? op->reports : nullptr) ||
+             (small_scale != 1.0f && solve_heat(small_scale, op->reports));
+      if (done) {
+        normalize_bone_weights(*body, rig.bones);
+      }
+      else {
+        fell_back++;
       }
     }
     const bool heat_done = done;
