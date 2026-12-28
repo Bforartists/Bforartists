@@ -525,7 +525,11 @@ bool touching_shells(const TriMeshRef &mesh,
  * between the two centre lines, seen from their surfaces, is at most `gap_factor` times the
  * thinner piece's thickness. Returns the number of joins.
  */
-int join_pieces(Graph &graph, Span<int> face_label, Span<int2> touch, float gap_factor = 1.0f);
+int join_pieces(Graph &graph,
+                Span<int> face_label,
+                Span<int2> touch,
+                float gap_factor = 1.0f,
+                FunctionRef<float(const float3 &, const float3 &)> air_length = {});
 
 /** \} */
 
