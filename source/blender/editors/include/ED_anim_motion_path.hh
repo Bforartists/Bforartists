@@ -226,6 +226,9 @@ bool view_shows_motion(const View3D &v3d);
  * current snapshot has one for the mode of the context. */
 bool path_edit_available(const bContext *C);
 
+/** Whether the path of the point the menu was opened on was pinned then. */
+bool menu_point_pinned();
+
 /* Registration. */
 
 wmKeyMap *path_keymap_ensure(wmKeyConfig *keyconf);
@@ -240,5 +243,7 @@ void ANIM_OT_motion_path_smooth(wmOperatorType *ot);
 void ANIM_OT_motion_path_key_insert(wmOperatorType *ot);
 void ANIM_OT_motion_path_key_delete(wmOperatorType *ot);
 void ANIM_OT_motion_path_handle_type(wmOperatorType *ot);
+void ANIM_OT_motion_path_pin(wmOperatorType *ot);
+void ANIM_OT_motion_path_pin_clear(wmOperatorType *ot);
 
 }  // namespace blender

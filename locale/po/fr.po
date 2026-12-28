@@ -184458,3 +184458,87 @@ msgstr "Déplacé par une bande NLA"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "Il suit son parent"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "Afficher sur"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "Où se trouvent les pelures d'oignon. Avec les images clés, Avant et Après comptent les clés"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "Quels objets ont des pelures d'oignon"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "Pelures d'oignon toutes les quelques images"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "Pelures d'oignon sur les images clés"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "Seulement l'objet ou le personnage actif"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "Chaque objet ou personnage sélectionné, jusqu'à Objets max."
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "Trajectoire épinglée"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "La trajectoire sur laquelle le menu a été ouvert est épinglée"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "Sélectionnez d'abord un os ou un objet"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "La trajectoire est déjà épinglée"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "La trajectoire n'est pas épinglée"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "Aucune trajectoire n'est épinglée"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "aucune image clé"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "Épingler la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "Détacher la trajectoire"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "Effacer les trajectoires épinglées"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "Garde à l'écran la trajectoire des os ou objets sélectionnés même après avoir sélectionné autre chose"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "Détache toutes les trajectoires, seule la sélection garde les siennes"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "Point du menu"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "La trajectoire du point sur lequel le menu a été ouvert"

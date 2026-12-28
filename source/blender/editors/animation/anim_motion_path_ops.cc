@@ -52,6 +52,7 @@
 #include "BKE_global.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_report.hh"
 #include "BKE_wm_runtime.hh"
@@ -98,6 +99,25 @@ KeyRef &menu_point()
 {
   static KeyRef ref;
   return ref;
+}
+
+/** Whether that path was pinned when the menu opened, the menu offers Pin or Unpin by it. */
+bool &menu_pinned()
+{
+  static bool pinned = false;
+  return pinned;
+}
+
+void point_menu_open(bContext *C, const KeyRef &ref)
+{
+  menu_point() = ref;
+  menu_pinned() = false;
+  Main *bmain = CTX_data_main(C);
+  const Object *ob = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, ref.object.c_str()));
+  for (const Pin &pin : pins_resolved(*bmain, *CTX_data_scene(C))) {
+    menu_pinned() |= pin.ob == ob && pin.bone == ref.bone;
+  }
+  WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
 }
 
 bool path_poll(bContext *C)
@@ -194,8 +214,7 @@ wmOperatorStatus select_exec(bContext *C, wmOperator *op)
   /* Opening the menu on a key that is selected keeps the selection, it acts on all of it. */
   const bool changed = select_column(C, ref, RNA_boolean_get(op->ptr, "toggle"), menu);
   if (menu) {
-    menu_point() = ref;
-    WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
+    point_menu_open(C, ref);
   }
   return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
 }
@@ -296,8 +315,7 @@ wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event
     }
     ref_set(op, ref);
     if (hit.kind == PickKind::Dot) {
-      menu_point() = ref;
-      WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
+      point_menu_open(C, ref);
       return OPERATOR_CANCELLED;
     }
   }
@@ -1275,7 +1293,121 @@ wmOperatorStatus handle_type_exec(bContext *C, wmOperator *op)
 
 /** \} */
 
+/* -------------------------------------------------------------------- */
+/** \name Pinned paths
+ * \{ */
+
+enum PinAction { PIN_ACTION_TOGGLE = 0, PIN_ACTION_PIN = 1, PIN_ACTION_UNPIN = 2 };
+
+bool pin_poll(bContext *C)
+{
+  const Scene *scene = CTX_data_scene(C);
+  if (!scene || !enabled_get(*scene)) {
+    CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
+    return false;
+  }
+  if (!ID_IS_EDITABLE(&scene->id)) {
+    CTX_wm_operator_poll_msg_set(C, "Cannot edit external library data");
+    return false;
+  }
+  return true;
+}
+
+/** The paths meant: named ones, the point of the menu, else those of the selection. */
+wmOperatorStatus pin_exec(bContext *C, wmOperator *op)
+{
+  Main *bmain = CTX_data_main(C);
+  Scene *scene = CTX_data_scene(C);
+  KeyRef ref;
+  if (!ref_get(op, ref) && RNA_boolean_get(op->ptr, "point")) {
+    ref = menu_point();
+    ref_set(op, ref);
+  }
+  Vector<std::pair<Object *, std::string>> targets;
+  if (!ref.object.empty()) {
+    if (Object *ob = id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, ref.object.c_str()))) {
+      targets.append({ob, ref.bone});
+    }
+  }
+  else {
+    targets = selected_paths(C);
+  }
+  if (targets.is_empty()) {
+    BKE_report(op->reports, RPT_ERROR, "Select a bone or object first");
+    return OPERATOR_CANCELLED;
+  }
+
+  int action = RNA_enum_get(op->ptr, "action");
+  if (action == PIN_ACTION_TOGGLE) {
+    const Vector<Pin> pins = pins_resolved(*bmain, *scene);
+    const bool all = std::all_of(targets.begin(), targets.end(), [&](const auto &target) {
+      return std::any_of(pins.begin(), pins.end(), [&](const Pin &pin) {
+        return pin.ob == target.first && pin.bone == target.second;
+      });
+    });
+    action = all ? PIN_ACTION_UNPIN : PIN_ACTION_PIN;
+  }
+  bool changed = false;
+  for (const auto &[ob, bone] : targets) {
+    changed |= pin_set(*bmain, *scene, *ob, bone, action == PIN_ACTION_PIN);
+  }
+  if (!changed) {
+    BKE_report(op->reports,
+               RPT_INFO,
+               action == PIN_ACTION_PIN ? "The path is already pinned" : "The path is not pinned");
+    return OPERATOR_CANCELLED;
+  }
+  refresh_now(C);
+  WM_event_add_notifier(C, NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+/** From a key press the path under the pointer is meant, a menu or button has no path there. */
+wmOperatorStatus pin_invoke(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  const ARegion *region = CTX_wm_region(C);
+  if (!RNA_struct_property_is_set(op->ptr, "object") && !RNA_boolean_get(op->ptr, "point") &&
+      ISKEYBOARD(event->type) && region && region->regiontype == RGN_TYPE_WINDOW &&
+      CTX_wm_view3d(C))
+  {
+    KeyRef ref;
+    if (pick_at(C, event_mval(event), ref).kind != PickKind::None && !ref.object.empty()) {
+      ref_set(op, ref);
+    }
+  }
+  return pin_exec(C, op);
+}
+
+bool pin_clear_poll(bContext *C)
+{
+  if (!pin_poll(C)) {
+    return false;
+  }
+  if (!pins_exist(*CTX_data_scene(C))) {
+    CTX_wm_operator_poll_msg_set(C, "No path is pinned");
+    return false;
+  }
+  return true;
+}
+
+wmOperatorStatus pin_clear_exec(bContext *C, wmOperator * /*op*/)
+{
+  if (!pins_clear(*CTX_data_scene(C))) {
+    return OPERATOR_CANCELLED;
+  }
+  refresh_now(C);
+  WM_event_add_notifier(C, NC_SPACE | ND_SPACE_VIEW3D, nullptr);
+  return OPERATOR_FINISHED;
+}
+
+/** \} */
+
 }  // namespace
+
+bool menu_point_pinned()
+{
+  return menu_pinned();
+}
 
 wmKeyMap *path_keymap_ensure(wmKeyConfig *keyconf)
 {
@@ -1438,6 +1570,43 @@ void ANIM_OT_motion_path_key_delete(wmOperatorType *ot)
   ot->poll = path_poll;
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
   ref_properties(ot);
+}
+
+void ANIM_OT_motion_path_pin(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  static const EnumPropertyItem actions[] = {
+      {PIN_ACTION_TOGGLE, "TOGGLE", 0, "Toggle", ""},
+      {PIN_ACTION_PIN, "PIN", 0, "Pin", ""},
+      {PIN_ACTION_UNPIN, "UNPIN", 0, "Unpin", ""},
+  };
+  ot->name = "Pin Path";
+  ot->idname = "ANIM_OT_motion_path_pin";
+  ot->description =
+      "Keep the motion path of the selected bones or objects on screen after you select something "
+      "else";
+  ot->exec = pin_exec;
+  ot->invoke = pin_invoke;
+  ot->poll = pin_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
+  ref_properties(ot);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_enum("action").label("Action").items(actions).default_value(PIN_ACTION_TOGGLE);
+  srna.add_bool("point")
+      .label("Menu Point")
+      .description("The path of the point the menu was opened on")
+      .skip_save();
+}
+
+void ANIM_OT_motion_path_pin_clear(wmOperatorType *ot)
+{
+  using namespace ed::motion_view;
+  ot->name = "Clear Pinned Paths";
+  ot->idname = "ANIM_OT_motion_path_pin_clear";
+  ot->description = "Unpin all motion paths, only the selection keeps its paths";
+  ot->exec = pin_clear_exec;
+  ot->poll = pin_clear_poll;
+  ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
 }
 
 void ANIM_OT_motion_path_handle_type(wmOperatorType *ot)

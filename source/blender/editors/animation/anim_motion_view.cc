@@ -176,9 +176,15 @@ struct KeyInfo {
 struct Subject {
   Object *ob = nullptr;
   mc::Handle handle;
-  /** Pose mode: paths of bones, else one path of the object. */
-  bool pose_mode = false;
+  /** A path of the object itself. */
+  bool object_path = false;
+  /** Paths of these bones: the selected ones and the pinned ones. */
   Vector<std::string> bones;
+  Vector<std::string> selected_bones;
+  Vector<std::string> pinned_bones;
+  bool object_pinned = false;
+  /** Selected (in Pose Mode a posed armature), not only a subject because a path is pinned. */
+  bool selected = false;
   /** The active object (or posed armature): its onion skins show while nothing is hovered. */
   bool active = false;
 };
@@ -189,6 +195,10 @@ struct SubjectState {
   /** Keys per owner: "" is the object, else a bone name. */
   Map<std::string, KeyInfo> keys;
   bool keys_valid = false;
+  /** The key frames for onion skins on keyframes (#subject_key_frames), and the hash of the owners
+   * they were taken from. Empty until they are asked for after a #scan_keys. */
+  std::optional<Vector<int>> onion_keys;
+  uint64_t onion_owners = 0;
   /** #column_editable per owner, the reason for a refusal, empty when editable. Asked once per
    * #keys: it walks all curves of the slot, and the paths are built with every step while the
    * cache fills. */
@@ -538,6 +548,42 @@ bool object_can_move(const Object &ob)
 }
 
 /**
+ * The key frames the onion skins of \a subject are on, sorted: of its selected bones (of a subject
+ * that is only there for a pin, of the pinned ones), of an object the keys of its path. Without
+ * any of those, every key of the assigned action slot.
+ */
+Vector<int> subject_key_frames(const Subject &subject, const SubjectState &state)
+{
+  Vector<int> frames;
+  auto add = [&](const StringRef owner) {
+    if (const KeyInfo *info = state.keys.lookup_ptr_as(owner)) {
+      frames.extend(info->frames);
+    }
+  };
+  if (!subject.selected_bones.is_empty()) {
+    for (const std::string &bone : subject.selected_bones) {
+      add(bone);
+    }
+  }
+  else if (!subject.selected && !subject.pinned_bones.is_empty()) {
+    for (const std::string &bone : subject.pinned_bones) {
+      add(bone);
+    }
+  }
+  else if (subject.ob->type != OB_ARMATURE) {
+    add("");
+  }
+  if (frames.is_empty()) {
+    for (const KeyInfo &info : state.keys.values()) {
+      frames.extend(info.frames);
+    }
+  }
+  std::sort(frames.begin(), frames.end());
+  frames.resize(std::unique(frames.begin(), frames.end()) - frames.begin());
+  return frames;
+}
+
+/**
  * The subject rules:
  * - Pose Mode (also while weight painting with a posed armature): the selected, visible pose bones
  *   of every armature that is in Pose Mode. With ghosts on, the active armature is a subject also
@@ -547,6 +593,8 @@ bool object_can_move(const Object &ob)
  * - Grease Pencil modes: the active Grease Pencil object, its path is shown but not edited there
  *   (a drag draws or sculpts).
  * - Every other mode: nothing.
+ * - Pinned paths (#pins_resolved) come on top in each of these modes: their objects are subjects
+ *   also without being selected, after the selected ones, so the limit leaves pins out first.
  * The "active" subject, whose onion skins show, is the active object, or while weight painting the
  * first posed armature.
  * What moves a subject does not matter (own animation, parent, constraints, drivers). Whether it
@@ -565,17 +613,23 @@ void collect_subjects(
   const int limit = std::max(runtime().settings.max_objects, 1);
   const bool ghosts = runtime().settings.ghosts;
 
+  /* Objects the limit left out, each counted once. */
+  Set<const Object *> over_limit;
+  bool supported = true;
+
   auto add = [&](Object *ob, const bool pose_mode) {
     Subject s;
     s.ob = ob;
-    s.pose_mode = pose_mode;
+    s.object_path = !pose_mode;
+    s.selected = true;
     s.active = ob == active;
     if (pose_mode) {
       for (bPoseChannel &pchan : ob->pose->chanbase) {
         if (animrig::bone_is_selected(*ob, &pchan)) {
-          s.bones.append(pchan.name);
+          s.selected_bones.append(pchan.name);
         }
       }
+      s.bones = s.selected_bones;
       if (s.bones.is_empty() && !(ghosts && s.active)) {
         return;
       }
@@ -604,7 +658,7 @@ void collect_subjects(
       /* Over the limit: counted when it would have had a path. */
       for (bPoseChannel &pchan : ob->pose->chanbase) {
         if (animrig::bone_is_selected(*ob, &pchan)) {
-          r_left_out++;
+          over_limit.add(ob);
           break;
         }
       }
@@ -625,20 +679,63 @@ void collect_subjects(
           add(base.object, false);
         }
         else {
-          r_left_out++;
+          over_limit.add(base.object);
         }
       }
     }
   }
-  else if (active->type == OB_GREASE_PENCIL && object_can_move(*active)) {
-    add(active, false);
+  else if (active->type == OB_GREASE_PENCIL) {
+    if (object_can_move(*active)) {
+      add(active, false);
+    }
   }
+  else {
+    supported = false;
+  }
+
+  if (supported) {
+    for (const Pin &pin : pins_resolved(*bmain, *scene)) {
+      /* A hidden object shows no path, it must not take a place under the limit. */
+      const Base *base = BKE_view_layer_base_find(view_layer, pin.ob);
+      if (!base || !BASE_VISIBLE(static_cast<const View3D *>(nullptr), base) ||
+          (pin.bone.empty() && !object_can_move(*pin.ob)))
+      {
+        continue;
+      }
+      Subject *subject = std::find_if(
+          r_subjects.begin(), r_subjects.end(), [&](const Subject &s) { return s.ob == pin.ob; });
+      if (subject == r_subjects.end()) {
+        if (r_subjects.size() >= limit) {
+          over_limit.add(pin.ob);
+          continue;
+        }
+        Subject s;
+        s.ob = pin.ob;
+        s.handle = mc::ensure(bmain, scene, view_layer, pin.ob);
+        if (s.handle.is_null()) {
+          continue;
+        }
+        r_subjects.append(std::move(s));
+        subject = &r_subjects.last();
+      }
+      if (pin.bone.empty()) {
+        subject->object_path = true;
+        subject->object_pinned = true;
+      }
+      else {
+        subject->bones.append_non_duplicates(pin.bone);
+        subject->pinned_bones.append(pin.bone);
+      }
+    }
+  }
+  r_left_out = int(over_limit.size());
 }
 
 /** One pass over the assigned action: key frames per owner and which owners move by location. */
 void scan_keys(const Object &ob, SubjectState &state)
 {
   state.keys.clear();
+  state.onion_keys.reset();
   state.editable.clear();
   state.keys_valid = true;
   AnimData *adt = BKE_animdata_from_id(&ob.id);
@@ -860,6 +957,8 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   path->label = std::move(label);
   path->use_head = use_head;
   path->bone = bone_index >= 0 ? path->label.substr(strlen(subject.ob->id.name + 2) + 1) : "";
+  path->pinned = bone_index >= 0 ? subject.pinned_bones.contains(path->bone) :
+                                   subject.object_pinned;
   path->frame_start = start;
   const int n = end - start + 1;
   path->positions = Array<float3>(n, float3(0.0f));
@@ -966,8 +1065,9 @@ void build_paths(const Subject &subject,
                  const Snapshot *previous,
                  Vector<std::shared_ptr<const PathData>> &r_paths)
 {
-  const Vector<std::string> cache_bones = subject.pose_mode ? mc::bone_names(subject.handle) :
-                                                              Vector<std::string>();
+  const Vector<std::string> cache_bones = !subject.bones.is_empty() ?
+                                              mc::bone_names(subject.handle) :
+                                              Vector<std::string>();
   auto find_previous = [&](const StringRef label, const bool use_head) -> const PathData * {
     /* Nothing is held for a subject that can't be cached, its points would never be replaced. */
     if (previous && mc::is_cacheable(subject.handle)) {
@@ -990,7 +1090,7 @@ void build_paths(const Subject &subject,
       r_paths.append(std::move(path));
     }
   };
-  if (!subject.pose_mode) {
+  auto add_object_path = [&]() {
     add(build_path(subject,
                    state,
                    -1,
@@ -1000,7 +1100,11 @@ void build_paths(const Subject &subject,
                    find_previous(name, false),
                    start,
                    end));
-    return;
+  };
+  /* The heat map takes the first path of a subject: a selected object's own, else a bone's. */
+  const bool object_first = subject.object_path && subject.selected;
+  if (object_first) {
+    add_object_path();
   }
   for (const std::string &bone : subject.bones) {
     const int bone_index = int(cache_bones.first_index_of_try(bone));
@@ -1026,6 +1130,9 @@ void build_paths(const Subject &subject,
                    find_previous(label, use_head),
                    start,
                    end));
+  }
+  if (subject.object_path && !object_first) {
+    add_object_path();
   }
 }
 
@@ -1214,8 +1321,10 @@ void hover_step(const Span<Subject> subjects)
   }
 }
 
-/** The frames of the onion skins around \a center, without the current frame. */
+/** The frames of the onion skins around \a center, without the current frame. With
+ * #GHOST_ON_KEYFRAMES they are taken from \a keys (sorted) and counted in keys, not frames. */
 void onion_frames(const Settings &settings,
+                  const Span<int> keys,
                   const int center,
                   const int cfra,
                   const int start,
@@ -1228,6 +1337,34 @@ void onion_frames(const Settings &settings,
     }
   };
   const int step = std::max(settings.ghost_step, 1);
+  if (settings.ghost_show_on == GHOST_ON_KEYFRAMES) {
+    /* The keys of the range, without the current frame: it has the mesh itself. */
+    Vector<int> in_range;
+    for (const int key : keys) {
+      if (key >= start && key <= end && key != cfra) {
+        in_range.append(key);
+      }
+    }
+    const int count = int(in_range.size());
+    if (settings.show_all) {
+      const int limit = std::max(settings.show_all_max, 1);
+      for (int i = 0; i < count; i += std::max(1, (count + limit - 1) / limit)) {
+        add(in_range[i]);
+      }
+      return;
+    }
+    const int before = int(std::lower_bound(in_range.begin(), in_range.end(), center) -
+                           in_range.begin());
+    const int after = int(std::upper_bound(in_range.begin(), in_range.end(), center) -
+                          in_range.begin());
+    for (int i = std::max(before - settings.ghosts_before, 0); i < before; i++) {
+      add(in_range[i]);
+    }
+    for (int i = after; i < std::min(after + settings.ghosts_after, count); i++) {
+      add(in_range[i]);
+    }
+    return;
+  }
   if (settings.show_all) {
     const int length = end - start + 1;
     const int limit = std::max(settings.show_all_max, 1);
@@ -1243,6 +1380,8 @@ void onion_frames(const Settings &settings,
     add(center + k * step);
   }
 }
+
+uint64_t hash_mix(uint64_t h, uint64_t v);
 
 /**
  * Ask the cache for the meshes of the ghost frames, and update which ghosts are wanted. The hover
@@ -1275,8 +1414,12 @@ void update_ghosts(const Span<Subject> subjects, const int cfra, const int start
     /* Grease Pencil strokes have their own onion skinning, there is no mesh to show or wait for.
      */
     const bool strokes = s.ob->type == OB_GREASE_PENCIL;
+    /* With all selected objects, the others keep their onion skins while one is hovered. */
+    const bool all_selected = settings.ghost_objects == GHOST_OBJECTS_SELECTED;
     const bool onion = settings.ghosts && !r.ghosts_hidden && !strokes &&
-                       (h.shown.valid ? shown_here : s.active);
+                       (all_selected  ? (s.selected || shown_here) :
+                        h.shown.valid ? shown_here :
+                                        s.active);
     const int center = shown_here ? h.shown.frame : cfra;
     /* Along the whole path the ghosts stay as they are while hovering, only the hovered frame is
      * highlighted: before and after are those of the current frame. */
@@ -1284,7 +1427,27 @@ void update_ghosts(const Span<Subject> subjects, const int cfra, const int start
 
     Vector<int> frames;
     if (onion) {
-      onion_frames(settings, center, cfra, start, end, frames);
+      Span<int> keys;
+      if (settings.ghost_show_on == GHOST_ON_KEYFRAMES) {
+        if (!state.keys_valid) {
+          scan_keys(*s.ob, state);
+        }
+        /* Gathered again only when the keys or their owners changed: the union of the keys of
+         * many bones is too much for every timer step. */
+        uint64_t owners = uint64_t(s.selected);
+        for (const std::string &bone : s.selected_bones) {
+          owners = hash_mix(owners, get_default_hash(bone));
+        }
+        for (const std::string &bone : s.pinned_bones) {
+          owners = hash_mix(owners, ~get_default_hash(bone));
+        }
+        if (!state.onion_keys || state.onion_owners != owners) {
+          state.onion_keys = subject_key_frames(s, state);
+          state.onion_owners = owners;
+        }
+        keys = *state.onion_keys;
+      }
+      onion_frames(settings, keys, center, cfra, start, end, frames);
     }
     if (h.has_current && h.current.subject_id == s.handle.id) {
       frames.remove_if([&](const int f) { return f == h.current.frame; });
@@ -1348,7 +1511,8 @@ void step_ghosts()
   const Settings &settings = r.settings;
   const double now = time_now();
 
-  int max_distance = 1;
+  /* The farthest onion skin of each subject, its fade reaches down to there. */
+  Map<uint64_t, int> max_distances;
   for (auto &[key, ghost] : r.ghosts) {
     if (ghost.wanted) {
       const mc::FrameData data = mc::frame_data(mc::Handle{key.subject_id}, key.frame);
@@ -1360,6 +1524,7 @@ void step_ghosts()
         ghost.lost_since = now;
       }
       if (!key.hover) {
+        int &max_distance = max_distances.lookup_or_add(key.subject_id, 1);
         max_distance = std::max(max_distance, ghost.distance);
       }
     }
@@ -1380,6 +1545,7 @@ void step_ghosts()
     }
     else if (ghost.wanted) {
       base = settings.ghost_opacity;
+      const int max_distance = max_distances.lookup_default(key.subject_id, 1);
       if (settings.ghost_fade && max_distance > 1) {
         base *= 1.0f - settings.ghost_falloff * float(std::max(ghost.distance - 1, 0)) /
                            float(max_distance - 1);
@@ -1440,11 +1606,12 @@ void snapshot_ghosts(const int cfra, Snapshot &snapshot)
   const Settings &settings = r.settings;
   const double now = time_now();
 
-  float count = 0.0f;
+  /* Onion skins per subject. */
+  Map<uint64_t, float> counts;
   Vector<std::pair<int, const std::pair<const GhostKey, Ghost> *>> order;
   for (const auto &item : r.ghosts) {
     if (!item.first.hover && item.second.meshes) {
-      count += item.second.fade.alpha(now);
+      counts.lookup_or_add(item.first.subject_id, 0.0f) += item.second.fade.alpha(now);
     }
     const int rank = item.first.hover ? 1 : -std::abs(item.first.frame - cfra);
     order.append({rank, &item});
@@ -1452,13 +1619,12 @@ void snapshot_ghosts(const int cfra, Snapshot &snapshot)
   std::stable_sort(
       order.begin(), order.end(), [](const auto &a, const auto &b) { return a.first < b.first; });
 
-  const float density = density_factor(count);
-
   for (const auto &entry : order) {
     const GhostKey &key = entry.second->first;
     const Ghost &ghost = entry.second->second;
     const float alpha = ghost.base_alpha(now) * ghost.fade.alpha(now) *
-                        (key.hover ? 1.0f : density);
+                        (key.hover ? 1.0f :
+                                     density_factor(counts.lookup_default(key.subject_id, 0.0f)));
     if (!ghost.meshes || alpha <= 0.002f) {
       continue;
     }
@@ -1686,6 +1852,17 @@ std::string notices_text(const Span<Subject> subjects,
     const bool cacheable = mc::is_cacheable(s.handle);
     if (cacheable && !settings.ghosts) {
       continue;
+    }
+    /* Onion skins on keyframes of something that has none. */
+    const bool onion = settings.ghost_objects == GHOST_OBJECTS_SELECTED ? s.selected : s.active;
+    const SubjectState *state = runtime().subjects.lookup_ptr(s.handle.id);
+    if (cacheable && onion && settings.ghost_show_on == GHOST_ON_KEYFRAMES &&
+        s.ob->type != OB_GREASE_PENCIL && state && state->onion_keys &&
+        state->onion_keys->is_empty())
+    {
+      lines.append(fmt::format(fmt::runtime(IFACE_("No onion skin for {}: {}")),
+                               s.ob->id.name + 2,
+                               IFACE_("no keyframes")));
     }
     for (const mc::Exclusion &exclusion : mc::exclusions(s.handle)) {
       /* When the pose can't be cached there is nothing at all, name the character then. */
@@ -2350,6 +2527,8 @@ void tick(bContext *C)
   int start, end;
   path_frame_range(*scene, r.settings, start, end);
 
+  pins_drop_copies(*CTX_data_main(C), *scene);
+
   Vector<Subject> subjects;
   int left_out = 0;
   ViewLayer *view_layer = WM_window_get_active_view_layer(r.host);
@@ -2404,10 +2583,14 @@ void tick(bContext *C)
       r.dirty = true;
     }
     signature = hash_mix(signature, s.handle.id);
-    signature = hash_mix(signature, uint64_t(s.pose_mode));
+    signature = hash_mix(signature, get_default_hash(StringRef(s.ob->id.name + 2)));
+    signature = hash_mix(signature, uint64_t(s.object_path) | uint64_t(s.object_pinned) << 1);
     signature = hash_mix(signature, uint64_t(s.active));
     for (const std::string &bone : s.bones) {
       signature = hash_mix(signature, get_default_hash(bone));
+    }
+    for (const std::string &bone : s.pinned_bones) {
+      signature = hash_mix(signature, ~get_default_hash(bone));
     }
   }
   for (int i = int(dead.size()) - 1; i >= 0; i--) {
@@ -2717,6 +2900,22 @@ void on_undo_pre(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, voi
 {
   if (bmain) {
     settings_undo_pre(*bmain);
+  }
+}
+
+/** `save_pre`: pins of renamed owners are stored under the new names. */
+void on_save_pre(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
+{
+  if (bmain) {
+    pins_refresh(*bmain);
+  }
+}
+
+/** `load_post`: overrides lost the marks of their pins, see #pins_refresh. */
+void on_file_loaded(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
+{
+  if (bmain) {
+    pins_refresh(*bmain);
   }
 }
 
@@ -3054,6 +3253,8 @@ std::string json_state(Main &bmain)
       }
       s += "],\"editable\":";
       s += path.editable ? "true" : "false";
+      s += ",\"pinned\":";
+      s += path.pinned ? "true" : "false";
       s += ",\"handles\":[";
       for (const int i : path.handles.index_range()) {
         const PathHandle &h = path.handles[i];
@@ -3134,6 +3335,12 @@ std::string json_state(Main &bmain)
                g.heat.y,
                g.heat.z);
       s += buf;
+    }
+    /* The object of each ghost, in the same order. */
+    s += "],\"ghost_owners\":[";
+    for (const int i : snapshot->ghosts.index_range()) {
+      const ID *id = BKE_libblock_find_session_uid(&bmain, ID_OB, snapshot->ghosts[i].object_uid);
+      s += (i ? ",\"" : "\"") + std::string(id ? id->name + 2 : "?") + "\"";
     }
     s += "],\"status\":\"" + snapshot->status + "\",\"mask\":[";
     for (const int i : snapshot->mask_uids.index_range()) {
@@ -3389,7 +3596,7 @@ bool path_edit_available(const bContext *C)
   /* Paths that can't be edited count too, the refusal is part of the editing. */
   return snapshot && snapshot->settings.paths && snapshot->settings.path_edit &&
          std::any_of(snapshot->paths.begin(), snapshot->paths.end(), [&](const auto &path) {
-           return path->bone.empty() != pose;
+           return path->pinned || path->bone.empty() != pose;
          });
 }
 
@@ -3438,7 +3645,9 @@ void register_callbacks()
   static const std::pair<eCbEvent, CallbackFn> events[] = {
       {BKE_CB_EVT_LOAD_PRE, on_data_end},
       {BKE_CB_EVT_EXIT_PRE, on_data_end},
+      {BKE_CB_EVT_LOAD_POST, on_file_loaded},
       {BKE_CB_EVT_LOAD_POST, on_data_new},
+      {BKE_CB_EVT_SAVE_PRE, on_save_pre},
       {BKE_CB_EVT_LOAD_POST_FAIL, on_data_new},
       {BKE_CB_EVT_UNDO_PRE, on_undo_pre},
       {BKE_CB_EVT_REDO_PRE, on_undo_pre},

@@ -116191,3 +116191,87 @@ msgstr "由 NLA 片段帶動"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "跟隨其父級"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "顯示位置"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "洋蔥皮的位置。使用關鍵影格時，之前和之後按關鍵影格數計"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "哪些物體顯示洋蔥皮"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "每隔幾格顯示洋蔥皮"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "在關鍵影格上顯示洋蔥皮"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "僅作用中物體或角色"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "所有選取的物體或角色，最多為最大物體數"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "路徑已固定"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "開啟點選單的路徑已固定"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "請先選取骨骼或物體"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "此路徑已固定"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "此路徑未固定"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "沒有固定的路徑"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "沒有關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "固定路徑"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "取消固定路徑"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "清除固定路徑"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "選取其他項目後，仍在畫面上保留所選骨骼或物體的運動路徑"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "取消固定所有運動路徑，僅選取項保留路徑"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "選單點"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "開啟選單的點所在路徑"

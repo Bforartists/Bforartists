@@ -185822,3 +185822,87 @@ msgstr "Porusza nim pasek NLA"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "Podąża za rodzicem"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "Pokaż na"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "Gdzie są poświaty (onion skin). Przy klatkach kluczowych Przed i Po liczą klucze"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "Które obiekty mają onion skin"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "Onion skin co kilka klatek"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "Onion skin na klatkach kluczowych"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "Tylko aktywny obiekt lub postać"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "Każdy zaznaczony obiekt lub postać, do Maks. obiektów"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "Ścieżka przypięta"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "Ścieżka, na której otwarto menu, jest przypięta"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "Najpierw zaznacz kość lub obiekt"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "Ścieżka jest już przypięta"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "Ścieżka nie jest przypięta"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "Żadna ścieżka nie jest przypięta"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "brak klatek kluczowych"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "Przypnij ścieżkę"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "Odepnij ścieżkę"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "Wyczyść przypięte ścieżki"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "Zostawia na ekranie ścieżkę ruchu zaznaczonych kości lub obiektów, gdy zaznaczysz coś innego"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "Odpina wszystkie ścieżki ruchu, tylko zaznaczenie zachowuje swoje"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "Punkt menu"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "Ścieżka punktu, na którym otwarto menu"

@@ -75753,3 +75753,87 @@ msgstr "Wird von einem NLA-Streifen bewegt"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "Folgt dem übergeordneten Element"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "Anzeigen auf"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "Wo die Zwiebelhäute liegen. Bei Keyframes zählen Davor und Danach die Keys"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "Welche Objekte Zwiebelhäute bekommen"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "Zwiebelhäute alle paar Frames"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "Zwiebelhäute auf den Keyframes"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "Nur das aktive Objekt oder der aktive Charakter"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "Jedes ausgewählte Objekt oder jeder Charakter, bis Max. Objekte"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "Pfad angeheftet"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "Der Pfad, auf dem das Punktmenü geöffnet wurde, ist angeheftet"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "Wähle zuerst einen Knochen oder ein Objekt aus"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "Der Pfad ist bereits angeheftet"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "Der Pfad ist nicht angeheftet"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "Kein Pfad ist angeheftet"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "keine Keyframes"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "Pfad anheften"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "Pfad lösen"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "Angeheftete Pfade entfernen"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "Den Bewegungspfad der ausgewählten Knochen oder Objekte anzeigen, auch wenn du etwas anderes auswählst"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "Alle Bewegungspfade lösen, nur die Auswahl behält ihre Pfade"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "Menüpunkt"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "Der Pfad des Punktes, auf dem das Menü geöffnet wurde"

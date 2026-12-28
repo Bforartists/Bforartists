@@ -169289,3 +169289,87 @@ msgstr "NLA 스트립이 움직입니다"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "부모를 따라 움직입니다"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "표시 위치"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "어니언 스킨의 위치. 키프레임에서는 이전과 이후가 키 개수를 셉니다"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "어니언 스킨을 표시할 오브젝트"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "몇 프레임마다 어니언 스킨"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "키프레임의 어니언 스킨"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "활성 오브젝트 또는 캐릭터만"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "선택한 모든 오브젝트나 캐릭터, 최대 오브젝트 수까지"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "경로 고정됨"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "포인트 메뉴를 연 경로가 고정되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "먼저 본이나 오브젝트를 선택하세요"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "이미 고정된 경로입니다"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "고정되지 않은 경로입니다"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "고정된 경로가 없습니다"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "키프레임 없음"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "경로 고정"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "경로 고정 해제"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "고정한 경로 지우기"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "다른 것을 선택해도 선택한 본이나 오브젝트의 모션 경로를 계속 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "모든 모션 경로의 고정을 해제하고 선택 항목의 경로만 남깁니다"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "메뉴 포인트"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "메뉴를 연 포인트의 경로"

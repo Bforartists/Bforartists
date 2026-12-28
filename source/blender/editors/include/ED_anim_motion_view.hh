@@ -69,6 +69,7 @@ namespace blender {
 struct BLFDrawParams;
 struct BLFStyle;
 struct Main;
+struct Object;
 struct Scene;
 struct bContext;
 struct wmOperatorType;
@@ -99,6 +100,20 @@ enum PathColor : int {
   PATH_COLOR_SPEED = 0,
   PATH_COLOR_EVENNESS = 1,
   PATH_COLOR_PLAIN = 2,
+};
+
+/** Which frames get onion skins (#Settings::ghost_show_on). */
+enum GhostShowOn : int {
+  /** Every #Settings::ghost_step frames. */
+  GHOST_ON_FRAMES = 0,
+  /** At the keyframes, the ones the motion paths show as key points. */
+  GHOST_ON_KEYFRAMES = 1,
+};
+
+/** Which subjects get onion skins (#Settings::ghost_objects). */
+enum GhostObjects : int {
+  GHOST_OBJECTS_ACTIVE = 0,
+  GHOST_OBJECTS_SELECTED = 1,
 };
 
 enum PathRange : int {
@@ -182,6 +197,10 @@ struct Settings {
   bool hover_ghost = true;
   /** Ghosts along the whole path instead of the section around one frame. */
   bool show_all = false;
+  /** #GhostShowOn. With keyframes #ghosts_before and #ghosts_after count keys. */
+  int ghost_show_on = GHOST_ON_FRAMES;
+  /** #GhostObjects. */
+  int ghost_objects = GHOST_OBJECTS_ACTIVE;
   /** Onion skins before and after the centre frame, and the frames between two of them. */
   int ghosts_before = 3;
   int ghosts_after = 3;
@@ -272,6 +291,8 @@ struct PathData {
   bool use_head = false;
   /** Bone name, empty for the path of an object. */
   std::string bone;
+  /** Shown because it is pinned, also while its owner is not selected (#pins_resolved). */
+  bool pinned = false;
   /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
   bool editable = false;
   /** Why not, translated, for the note on the path under the pointer. Only set while editing is on
@@ -356,6 +377,32 @@ bool setting_store_color(Scene &scene, StringRef name, const float3 &value);
 void settings_undo_pre(Main &bmain);
 void settings_undo_post(Main &bmain);
 void settings_undo_clear();
+
+/* Pinned paths, anim_motion_view_settings.cc. A pinned bone or object keeps its path while it is
+ * not selected. */
+
+/** One pinned path whose owner exists. */
+struct Pin {
+  Object *ob = nullptr;
+  /** Empty for the path of the object. */
+  std::string bone;
+};
+
+/** The pins of \a scene whose bone or object exists, in the order they were made, no duplicates.
+ * Those of deleted owners are left out, not removed: undo or a missing library may bring them
+ * back. */
+Vector<Pin> pins_resolved(Main &bmain, const Scene &scene);
+/** True when \a scene stores a pin, also one that resolves to nothing. */
+bool pins_exist(const Scene &scene);
+/** Pin or unpin one path. False when nothing changed. */
+bool pin_set(Main &bmain, Scene &scene, Object &ob, const std::string &bone, bool pinned);
+bool pins_clear(Scene &scene);
+/** Take the marks off the duplicates of pinned objects and bones, while the pinned one is there
+ * to tell them apart: a copy must not take over the pin when the pinned one is deleted. */
+void pins_drop_copies(Main &bmain, const Scene &scene);
+/** After loading and before saving: write the present names of the owners into the pins and mark
+ * the owners again, so that a later rename finds them. */
+void pins_refresh(Main &bmain);
 
 /* Runtime, anim_motion_view.cc. */
 

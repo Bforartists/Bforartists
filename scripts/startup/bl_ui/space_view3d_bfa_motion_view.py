@@ -82,6 +82,12 @@ class VIEW3D_MT_motion_path_point(Menu):
         _draw_path_smooth(layout)
         layout.separator()
         _draw_path_select(layout)
+        layout.separator()
+        pinned = _context.scene.bfa_motion_view.point_pinned
+        pin = layout.operator("anim.motion_path_pin", text="Unpin Path" if pinned else "Pin Path",
+                              icon='UNPINNED' if pinned else 'PINNED')
+        pin.action = 'UNPIN' if pinned else 'PIN'
+        pin.point = True
 
 
 class VIEW3D_MT_motion_path_keys(Menu):
@@ -97,6 +103,10 @@ class VIEW3D_MT_motion_path_keys(Menu):
                         icon='KEYFRAMES_INSERT').current_frame = True
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
         _draw_path_smooth(layout)
+        layout.separator()
+        layout.operator("anim.motion_path_pin", text="Pin Path", icon='PINNED').action = 'PIN'
+        layout.operator("anim.motion_path_pin", text="Unpin Path", icon='UNPINNED').action = 'UNPIN'
+        layout.operator("anim.motion_path_pin_clear", icon='CLEAR')
 
 
 # For the Tool Shelf, which has no enum entries.
@@ -300,8 +310,10 @@ def draw_rotation_settings(col, settings):
 
 
 def draw_onion_settings(col, settings, wide):
+    col.field(settings, "ghost_objects")
     frames = col.section("onion_frames", text="Frames")
     if frames:
+        frames.field(settings, "ghost_show_on")
         frames.switch(settings, "show_all")
         if settings.show_all:
             frames.children().field(settings, "show_all_max")
@@ -310,7 +322,9 @@ def draw_onion_settings(col, settings, wide):
         around = stacked.enabled_if(not settings.show_all)
         around.field(settings, "ghosts_before")
         around.field(settings, "ghosts_after")
-        stacked.field(settings, "ghost_step")
+        # Keyframes have their own spacing.
+        if settings.ghost_show_on == 'FRAMES':
+            stacked.field(settings, "ghost_step")
         frames.layout.prop(settings, "ghosts_playback")
 
     display = col.section("onion_display", default_closed=True, text="Display")

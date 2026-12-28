@@ -504,6 +504,11 @@ class VIEW3D_PT_motion_view_tab_animation(ToolsystemPanel):
                           icon='KEYFRAMES_INSERT', props={"current_frame": True}),
             OperatorEntry("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE'),
             MenuEntry("VIEW3D_MT_motion_path_handle_type", icon='HANDLE_AUTO'),
+            Separator,
+            in_view,
+            OperatorEntry("anim.motion_path_pin", text="Pin Path", icon='PINNED', props={"action": 'PIN'}),
+            OperatorEntry("anim.motion_path_pin", text="Unpin Path", icon='UNPINNED', props={"action": 'UNPIN'}),
+            OperatorEntry("anim.motion_path_pin_clear", icon='CLEAR'),
         )
 
         draw_entries(layout, context, entries)

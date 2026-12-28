@@ -185924,3 +185924,87 @@ msgstr "Движется дорожкой НЛА"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "Следует за родителем"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "Показывать на"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "Где расположены луковые слои. Для ключевых кадров «До» и «После» считают ключи"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "Для каких объектов показывать луковые слои"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "Луковые слои через несколько кадров"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "Луковые слои на ключевых кадрах"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "Только активный объект или персонаж"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "Все выделенные объекты или персонажи, не более «Макс. объектов»"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "Траектория закреплена"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "Траектория, на которой открыто меню, закреплена"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "Сначала выделите кость или объект"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "Траектория уже закреплена"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "Траектория не закреплена"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "Нет закреплённых траекторий"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "нет ключевых кадров"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "Закрепить траекторию"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "Открепить траекторию"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "Очистить закреплённые траектории"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "Оставляет на экране траекторию выделенных костей или объектов, когда вы выделяете другое"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "Открепляет все траектории, свои сохраняет только выделение"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "Точка меню"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "Траектория точки, на которой открыто меню"

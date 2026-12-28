@@ -23,20 +23,50 @@
  *
  * A file can hold anything: a value of another type is ignored and a number out of range is
  * clamped when read.
+ *
+ * Pinned paths
+ * ------------
+ * A second group (#PINS_KEY) on the scene, one child group per pin: the names of the object, its
+ * library and the bone. It is not one of the settings above: pinning is an operator with an undo
+ * step. The pins are on the scene, not on the pinned data, because library overrides drop custom
+ * data of their objects and bones on every load.
+ *
+ * Names alone would lose a pin on a rename, so a pinned object and bone also get a random number
+ * (#MARKER_KEY in their system properties) that the pin repeats:
+ * - a local object or bone is only the pinned one with the number, a new one that takes a deleted
+ *   one's name is not pinned;
+ * - linked data can't store the number and overrides lose it on load: the name counts alone there.
+ *   #pins_refresh stamps overrides again after loading, so that a rename is followed.
+ * A duplicate copies the number: the name decides, the duplicate is not pinned, and
+ * #pins_drop_copies takes the number off it. Between a duplicate and a rename the oldest object
+ * with the number wins. (Duplicating and deleting the pinned one with Motion View off hands the
+ * pin to the duplicate.)
  */
 
 #include <algorithm>
 #include <cmath>
 #include <variant>
 
+#include <fmt/format.h>
+
 #include "DNA_ID.h"
+#include "DNA_action_types.h"
+#include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 
+#include "BLI_hash_c.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
+#include "BLI_time.hh"
 
+#include "BKE_action.hh"
 #include "BKE_idprop.hh"
+#include "BKE_lib_id.hh"
+#include "BKE_library.hh"
 #include "BKE_main.hh"
+
+#include "RNA_access.hh"
+#include "RNA_prototypes.hh"
 
 #include "ED_anim_motion_view.hh"
 
@@ -98,6 +128,8 @@ const Field fields[] = {
     {"ghosts", &Settings::ghosts},
     {"hover_ghost", &Settings::hover_ghost},
     {"show_all", &Settings::show_all},
+    {"ghost_show_on", &Settings::ghost_show_on, GHOST_ON_FRAMES, GHOST_ON_KEYFRAMES},
+    {"ghost_objects", &Settings::ghost_objects, GHOST_OBJECTS_ACTIVE, GHOST_OBJECTS_SELECTED},
     {"ghosts_before", &Settings::ghosts_before, 0, 50},
     {"ghosts_after", &Settings::ghosts_after, 0, 50},
     {"ghost_step", &Settings::ghost_step, 1, 100},
@@ -190,7 +222,341 @@ std::optional<float> read_number(const IDProperty &prop)
   return std::isfinite(value) ? std::optional<float>(value) : std::nullopt;
 }
 
+/* -------------------------------------------------------------------- */
+/* Pinned paths. */
+
+constexpr const char *PINS_KEY = "bfa_motion_view_pins";
+constexpr const char *MARKER_KEY = "bfa_motion_view_pin";
+
+struct StoredPin {
+  /** The child group of the pin. */
+  IDProperty *prop = nullptr;
+  std::string object, library, bone;
+  int object_key = 0, bone_key = 0;
+};
+
+IDProperty *pins_group(const Scene &scene)
+{
+  IDProperty *root = IDP_ID_system_properties_get(&const_cast<ID &>(scene.id));
+  if (!group_is_sound(root)) {
+    return nullptr;
+  }
+  IDProperty *group = IDP_GetPropertyFromGroup(root, PINS_KEY);
+  return group_is_sound(group) ? group : nullptr;
+}
+
+std::string read_string(const IDProperty &group, const char *name)
+{
+  const IDProperty *prop = IDP_GetPropertyFromGroup(&group, name);
+  return prop && prop->type == IDP_STRING ? std::string(IDP_string_get(prop)) : std::string();
+}
+
+int read_key(const IDProperty *group, const char *name)
+{
+  if (!group_is_sound(group)) {
+    return 0;
+  }
+  const IDProperty *prop = IDP_GetPropertyFromGroup(group, name);
+  return prop && prop->type == IDP_INT ? IDP_int_get(prop) : 0;
+}
+
+Vector<StoredPin> pins_read(const Scene &scene)
+{
+  Vector<StoredPin> result;
+  IDProperty *group = pins_group(scene);
+  if (!group) {
+    return result;
+  }
+  for (IDProperty &child : group->data.group) {
+    if (!group_is_sound(&child)) {
+      continue;
+    }
+    StoredPin pin = {&child,
+                     read_string(child, "object"),
+                     read_string(child, "library"),
+                     read_string(child, "bone"),
+                     read_key(&child, "object_key"),
+                     read_key(&child, "bone_key")};
+    if (!pin.object.empty()) {
+      result.append(std::move(pin));
+    }
+  }
+  return result;
+}
+
+/** Linked data is not saved by this file and overrides are made again from it on load: neither
+ * keeps a number of ours. */
+bool keeps_marker(const Object &ob)
+{
+  return !ID_IS_LINKED(&ob.id) && !ID_IS_OVERRIDE_LIBRARY(&ob.id);
+}
+
+int object_marker(const Object &ob)
+{
+  return read_key(IDP_ID_system_properties_get(&const_cast<ID &>(ob.id)), MARKER_KEY);
+}
+
+void marker_store(IDProperty *root, const int key)
+{
+  if (!group_is_sound(root) || read_key(root, MARKER_KEY) == key) {
+    return;
+  }
+  if (IDProperty *old = IDP_GetPropertyFromGroup(root, MARKER_KEY)) {
+    IDP_FreeFromGroup(root, old);
+  }
+  IDP_AddToGroup(root, idprop::create(MARKER_KEY, int32_t(key)).release());
+}
+
+void marker_remove(IDProperty *root)
+{
+  if (read_key(root, MARKER_KEY) != 0) {
+    IDP_FreeFromGroup(root, IDP_GetPropertyFromGroup(root, MARKER_KEY));
+  }
+}
+
+void object_mark(Object &ob, const int key)
+{
+  if (key != 0 && !ID_IS_LINKED(&ob.id)) {
+    marker_store(IDP_ID_system_properties_ensure(&ob.id), key);
+  }
+}
+
+void bone_mark(Object &ob, bPoseChannel &pchan, const int key)
+{
+  if (key != 0 && !ID_IS_LINKED(&ob.id)) {
+    PointerRNA ptr = RNA_pointer_create_discrete(&ob.id, RNA_PoseBone, &pchan);
+    marker_store(RNA_struct_system_idprops(&ptr, true), key);
+  }
+}
+
+int new_key()
+{
+  static uint32_t counter = 0;
+  const uint32_t seed = uint32_t(uint64_t(BLI_time_now_seconds() * 1000.0));
+  return int(BLI_hash_int_2d(seed, ++counter) & 0x7fffffff) | 1;
+}
+
+Object *resolve_object(Main &bmain, const StoredPin &pin)
+{
+  ID *id = pin.library.empty() ?
+               BKE_libblock_find_name(&bmain, ID_OB, pin.object.c_str(), nullptr) :
+               BKE_libblock_find_name_and_library(
+                   &bmain, ID_OB, pin.object.c_str(), pin.library.c_str());
+  Object *by_name = id_cast<Object *>(id);
+  if (by_name && (!keeps_marker(*by_name) || object_marker(*by_name) == pin.object_key)) {
+    return by_name;
+  }
+  /* Renamed. */
+  Object *best = nullptr;
+  if (pin.object_key != 0) {
+    for (Object &ob : bmain.objects) {
+      if (!ID_IS_LINKED(&ob.id) && object_marker(ob) == pin.object_key &&
+          (!best || ob.id.session_uid < best->id.session_uid))
+      {
+        best = &ob;
+      }
+    }
+  }
+  return best;
+}
+
+bPoseChannel *resolve_bone(Object &ob, const StoredPin &pin)
+{
+  if (!ob.pose) {
+    return nullptr;
+  }
+  bPoseChannel *by_name = BKE_pose_channel_find_name(ob.pose, pin.bone.c_str());
+  if (by_name &&
+      (!keeps_marker(ob) || read_key(by_name->system_properties, MARKER_KEY) == pin.bone_key))
+  {
+    return by_name;
+  }
+  if (pin.bone_key != 0) {
+    for (bPoseChannel &pchan : ob.pose->chanbase) {
+      if (read_key(pchan.system_properties, MARKER_KEY) == pin.bone_key) {
+        return &pchan;
+      }
+    }
+  }
+  return nullptr;
+}
+
+/** The pinned object and, for a bone pin, its pose channel. False when one of them is gone. */
+bool resolve(Main &bmain, const StoredPin &pin, Object *&r_ob, bPoseChannel *&r_pchan)
+{
+  r_ob = resolve_object(bmain, pin);
+  r_pchan = r_ob && !pin.bone.empty() ? resolve_bone(*r_ob, pin) : nullptr;
+  return r_ob && (pin.bone.empty() || r_pchan);
+}
+
+/** Add or replace a text of a pin, leaving an equal one. */
+void store_string(IDProperty &group, const char *name, const char *value)
+{
+  IDProperty *old = IDP_GetPropertyFromGroup(&group, name);
+  if (old && old->type == IDP_STRING && STREQ(IDP_string_get(old), value)) {
+    return;
+  }
+  if (old) {
+    IDP_FreeFromGroup(&group, old);
+  }
+  IDP_AddToGroup(&group, idprop::create(name, StringRefNull(value)).release());
+}
+
 }  // namespace
+
+Vector<Pin> pins_resolved(Main &bmain, const Scene &scene)
+{
+  Vector<Pin> result;
+  for (const StoredPin &stored : pins_read(scene)) {
+    Object *ob = nullptr;
+    bPoseChannel *pchan = nullptr;
+    if (!resolve(bmain, stored, ob, pchan)) {
+      continue;
+    }
+    const std::string bone = pchan ? pchan->name : "";
+    if (std::none_of(result.begin(),
+                     result.end(),
+                     [&](const Pin &pin) { return pin.ob == ob && pin.bone == bone; }))
+    {
+      result.append({ob, bone});
+    }
+  }
+  return result;
+}
+
+bool pins_exist(const Scene &scene)
+{
+  return !pins_read(scene).is_empty();
+}
+
+bool pin_set(Main &bmain, Scene &scene, Object &ob, const std::string &bone, const bool pinned)
+{
+  bPoseChannel *pchan = nullptr;
+  if (!bone.empty()) {
+    pchan = ob.pose ? BKE_pose_channel_find_name(ob.pose, bone.c_str()) : nullptr;
+    if (!pchan) {
+      return false;
+    }
+  }
+  Vector<IDProperty *> found;
+  for (const StoredPin &stored : pins_read(scene)) {
+    Object *pin_ob = nullptr;
+    bPoseChannel *pin_pchan = nullptr;
+    if (resolve(bmain, stored, pin_ob, pin_pchan) && pin_ob == &ob && pin_pchan == pchan) {
+      found.append(stored.prop);
+    }
+  }
+  if (!pinned) {
+    IDProperty *group = pins_group(scene);
+    for (IDProperty *prop : found) {
+      IDP_FreeFromGroup(group, prop);
+    }
+    return !found.is_empty();
+  }
+  if (!found.is_empty()) {
+    return false;
+  }
+  IDProperty *root = IDP_ID_system_properties_ensure(&scene.id);
+  if (!group_is_sound(root)) {
+    return false;
+  }
+  IDProperty *group = IDP_GetPropertyFromGroup(root, PINS_KEY);
+  if (group && !group_is_sound(group)) {
+    IDP_FreeFromGroup(root, group);
+    group = nullptr;
+  }
+  if (!group) {
+    group = idprop::create_group(PINS_KEY).release();
+    IDP_AddToGroup(root, group);
+  }
+  std::string name;
+  for (int i = group->len; name.empty() || IDP_GetPropertyFromGroup(group, name); i++) {
+    name = fmt::format("pin{}", i);
+  }
+  /* The number the owner has already stays: its other pins repeat it. */
+  int object_key = ID_IS_LINKED(&ob.id) ? 0 : object_marker(ob);
+  if (object_key == 0 && !ID_IS_LINKED(&ob.id)) {
+    object_key = new_key();
+  }
+  int bone_key = 0;
+  if (pchan && !ID_IS_LINKED(&ob.id)) {
+    bone_key = read_key(pchan->system_properties, MARKER_KEY);
+    bone_key = bone_key ? bone_key : new_key();
+  }
+  object_mark(ob, object_key);
+  if (pchan) {
+    bone_mark(ob, *pchan, bone_key);
+  }
+
+  IDProperty *pin = idprop::create_group(name).release();
+  store_string(*pin, "object", ob.id.name + 2);
+  store_string(*pin, "library", ob.id.lib ? ob.id.lib->id.name + 2 : "");
+  store_string(*pin, "bone", bone.c_str());
+  IDP_AddToGroup(pin, idprop::create("object_key", int32_t(object_key)).release());
+  IDP_AddToGroup(pin, idprop::create("bone_key", int32_t(bone_key)).release());
+  IDP_AddToGroup(group, pin);
+  return true;
+}
+
+bool pins_clear(Scene &scene)
+{
+  IDProperty *root = IDP_ID_system_properties_get(&scene.id);
+  if (!group_is_sound(root)) {
+    return false;
+  }
+  IDProperty *group = IDP_GetPropertyFromGroup(root, PINS_KEY);
+  if (!group) {
+    return false;
+  }
+  IDP_FreeFromGroup(root, group);
+  return true;
+}
+
+void pins_drop_copies(Main &bmain, const Scene &scene)
+{
+  for (const StoredPin &stored : pins_read(scene)) {
+    Object *ob = nullptr;
+    bPoseChannel *pchan = nullptr;
+    if (!resolve(bmain, stored, ob, pchan) || stored.object_key == 0) {
+      continue;
+    }
+    for (Object &other : bmain.objects) {
+      if (&other != ob && !ID_IS_LINKED(&other.id) && object_marker(other) == stored.object_key) {
+        marker_remove(IDP_ID_system_properties_get(&other.id));
+      }
+    }
+    if (pchan && stored.bone_key != 0) {
+      for (bPoseChannel &other : ob->pose->chanbase) {
+        if (&other != pchan && read_key(other.system_properties, MARKER_KEY) == stored.bone_key) {
+          marker_remove(other.system_properties);
+        }
+      }
+    }
+  }
+}
+
+void pins_refresh(Main &bmain)
+{
+  for (Scene &scene : bmain.scenes) {
+    if (!ID_IS_EDITABLE(&scene.id)) {
+      continue;
+    }
+    for (const StoredPin &stored : pins_read(scene)) {
+      Object *ob = nullptr;
+      bPoseChannel *pchan = nullptr;
+      if (!resolve(bmain, stored, ob, pchan)) {
+        continue;
+      }
+      store_string(*stored.prop, "object", ob->id.name + 2);
+      store_string(*stored.prop, "library", ob->id.lib ? ob->id.lib->id.name + 2 : "");
+      object_mark(*ob, stored.object_key);
+      if (pchan) {
+        store_string(*stored.prop, "bone", pchan->name);
+        bone_mark(*ob, *pchan, stored.bone_key);
+      }
+    }
+  }
+}
 
 bool enabled_get(const Scene &scene)
 {

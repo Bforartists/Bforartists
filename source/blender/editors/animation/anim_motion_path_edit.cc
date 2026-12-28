@@ -1075,8 +1075,8 @@ struct Column {
   std::string bone;
 };
 
-/** The bones and objects whose paths are shown: the same rule as the subjects of the runtime. */
-Vector<Column> shown_columns(bContext *C)
+/** The bones and objects whose paths are shown for the selection. */
+Vector<Column> selection_columns(bContext *C)
 {
   Vector<Column> result;
   Main *bmain = CTX_data_main(C);
@@ -1108,6 +1108,32 @@ Vector<Column> shown_columns(bContext *C)
       if (BASE_SELECTED(static_cast<const View3D *>(nullptr), &base)) {
         result.append({base.object, ""});
       }
+    }
+  }
+  return result;
+}
+
+/** All shown paths, the selection's and the pinned ones: the same rule as the subjects of the
+ * runtime. */
+Vector<Column> shown_columns(bContext *C)
+{
+  Vector<Column> result = selection_columns(C);
+  Main *bmain = CTX_data_main(C);
+  Scene *scene = CTX_data_scene(C);
+  ViewLayer *view_layer = CTX_data_view_layer(C);
+  if (!scene || !view_layer) {
+    return result;
+  }
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  for (const Pin &pin : pins_resolved(*bmain, *scene)) {
+    const Base *base = BKE_view_layer_base_find(view_layer, pin.ob);
+    if (base && BASE_VISIBLE(static_cast<const View3D *>(nullptr), base) &&
+        std::none_of(
+            result.begin(),
+            result.end(),
+            [&](const Column &column) { return column.ob == pin.ob && column.bone == pin.bone; }))
+    {
+      result.append({pin.ob, pin.bone});
     }
   }
   return result;
@@ -1229,6 +1255,20 @@ void tag_keys(bContext *C, Object &ob, const float lo, const float hi)
 }
 
 }  // namespace
+
+Vector<std::pair<Object *, std::string>> selected_paths(bContext *C)
+{
+  Vector<std::pair<Object *, std::string>> result;
+  for (const Column &column : selection_columns(C)) {
+    result.append({column.ob, column.bone});
+  }
+  /* The Grease Pencil modes show the path of the active object, it is not editable there. */
+  Object *active = CTX_data_active_object(C);
+  if (result.is_empty() && active && active->type == OB_GREASE_PENCIL) {
+    result.append({active, ""});
+  }
+  return result;
+}
 
 bool select_column(bContext *C, const KeyRef &ref, const bool toggle, const bool keep_selected)
 {
