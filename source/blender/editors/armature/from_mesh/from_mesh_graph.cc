@@ -35,7 +35,6 @@
 #include "from_mesh.hh"
 #include "from_mesh_air.hh"
 #include "from_mesh_intern.hh"
-#include "from_mesh_rig.hh"
 
 namespace blender::ed::armature::from_mesh {
 
@@ -451,8 +450,6 @@ int join_pieces(Graph &g,
     float gap, dist;
     int ia, ib;
     int i, j;
-    /* BFA - the link runs through empty space, see from_mesh_air.hh. */
-    bool air;
   };
   Vector<Best> best;
   /* BFA - two big pieces (a thinned sheet is made of thousands of samples) took 8 s to compare
@@ -565,44 +562,45 @@ int join_pieces(Graph &g,
           row_dist[ia] = bd;
         }
       });
-      Best b = {1e30f, 0.0f, 0, 0, i, j, false};
+      Best b = {1e30f, 0.0f, 0, 0, i, j};
       for (const int ia : A.index_range()) {
         if (row_gap[ia] < b.gap) {
-          b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j, false};
+          b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j};
         }
       }
       /* BFA - gaps (#7373): the closest samples of two parts may face each other across the air
        * (a hand that rests near the hip), while the parts grow into each other elsewhere (the arm
-       * at its shoulder). Then the closest pair whose link stays on the object is taken. */
+       * at its shoulder). Then the closest pair whose link stays on the object is taken.
+       * Only for a pair that is near by the gap rule: its small gap is what lets the wrong link
+       * win. Parts that merely touch have their closest samples far apart (thick blocks), another
+       * pair there took the arms out of the rig of block figures. Without a link that stays on
+       * the object the pair is left as it was: the hands of a skeleton of loose parts float. */
       const float limit = gap_factor * std::max(std::min(thick[i], thick[j]), 1e-9f);
-      bool meshes_touch = false;
-      for (const int a : shells[i]) {
-        for (const int c : shells[j]) {
-          meshes_touch |= touching(a, c);
-        }
-      }
-      if (air_length && (meshes_touch || b.gap <= limit)) {
-        b.air = air_length(A[b.ia], B[b.ib]) > 0.0f;
-        if (b.air) {
-          Vector<int> rows(A.size());
-          for (const int ia : rows.index_range()) {
-            rows[ia] = ia;
+      if (air_length && b.gap <= limit && air_length(A[b.ia], B[b.ib]) > 0.0f) {
+        bool meshes_touch = false;
+        for (const int a : shells[i]) {
+          for (const int c : shells[j]) {
+            meshes_touch |= touching(a, c);
           }
-          std::stable_sort(rows.begin(), rows.end(), [&](const int x, const int y) {
-            return row_gap[x] < row_gap[y];
-          });
-          /* The nearest rows one by one, then a spread of the rest: the shoulder end of an arm can
-           * be far down this list. */
-          const int stride = std::max<int>(1, rows.size() / BRIDGE_TRIES);
-          for (int k = 0; k < rows.size(); k += k < BRIDGE_TRIES ? 1 : stride) {
-            const int ia = rows[k];
-            if (!meshes_touch && row_gap[ia] > limit) {
-              break;
-            }
-            if (air_length(A[ia], B[row_col[ia]]) == 0.0f) {
-              b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j, false};
-              break;
-            }
+        }
+        Vector<int> rows(A.size());
+        for (const int ia : rows.index_range()) {
+          rows[ia] = ia;
+        }
+        std::stable_sort(rows.begin(), rows.end(), [&](const int x, const int y) {
+          return row_gap[x] < row_gap[y];
+        });
+        /* The nearest rows one by one, then a spread of the rest: the shoulder end of an arm can
+         * be far down this list. */
+        const int stride = std::max<int>(1, rows.size() / BRIDGE_TRIES);
+        for (int k = 0; k < rows.size(); k += k < BRIDGE_TRIES ? 1 : stride) {
+          const int ia = rows[k];
+          if (!meshes_touch && row_gap[ia] > limit) {
+            break;
+          }
+          if (air_length(A[ia], B[row_col[ia]]) == 0.0f) {
+            b = {row_gap[ia], row_dist[ia], ia, row_col[ia], i, j};
+            break;
           }
         }
       }
@@ -620,10 +618,8 @@ int join_pieces(Graph &g,
     }
     return x;
   };
-  /* BFA - gaps (#7373): every part is first joined by links that stay on the object. */
-  std::stable_sort(best.begin(), best.end(), [](const Best &a, const Best &b) {
-    return a.air != b.air ? b.air : a.gap < b.gap;
-  });
+  std::stable_sort(
+      best.begin(), best.end(), [](const Best &a, const Best &b) { return a.gap < b.gap; });
   int joins = 0;
   for (const Best &b : best) {
     const bool near = b.gap <= gap_factor * std::max(std::min(thick[b.i], thick[b.j]), 1e-9f);
@@ -655,13 +651,8 @@ int join_pieces(Graph &g,
 /** \name Joining with shells
  * \{ */
 
-/** BFA - gaps (#7373): a mesh this thick or with this many square edges is a figure of blocks. The
- * toy animals and characters of the tests are at 0.11 and more, or have nothing but square edges;
- * the low-poly character whose hand was joined to its hip is at 0.057. */
-constexpr float BLOCK_FIGURE_THICKNESS = 0.1f;
-constexpr float BLOCK_FIGURE_SQUARE_EDGES = 0.11f;
-/** Centre line pieces up to which links are kept out of the air (the figures of the tests have 12
- * at most). */
+/** BFA - gaps (#7373): center line pieces up to which links are kept out of the air. A limit of
+ * the run time only: the figures of the tests have 12 pieces at most, a tree has hundreds. */
 constexpr int AIR_MAX_PIECES = 32;
 
 int join_graph_pieces(Graph &graph, const TriMeshRef &mesh)
@@ -703,15 +694,7 @@ int join_graph_pieces(Graph &graph, const TriMeshRef &mesh)
   if (graph.pieces().size() > AIR_MAX_PIECES) {
     return join_pieces(graph, face_label, touch, 1.0f);
   }
-  /* BFA - gaps (#7373): which links would run through empty space. Not asked for figures made of
-   * thick blocks: their parts grow into each other and the closest pair is the joint, another one
-   * took the arms out of the rig. */
-  const ShapeMeasures measures = measure_shape(mesh);
-  if (measures.thickness >= BLOCK_FIGURE_THICKNESS ||
-      measures.square_edges >= BLOCK_FIGURE_SQUARE_EDGES)
-  {
-    return join_pieces(graph, face_label, touch, 1.0f);
-  }
+  /* BFA - gaps (#7373): which links would run through empty space. */
   const SurfaceBVH bvh(mesh.positions, mesh.tris);
   float3 lo = mesh.positions[0], hi = mesh.positions[0];
   for (const float3 &p : mesh.positions) {
