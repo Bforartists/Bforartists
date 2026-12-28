@@ -223,7 +223,10 @@ static float3 perpendicular(const float3 &z, const float3 &t)
   return math::normalize(r);
 }
 
-/** Auto: one segment per `radius` of length, 8 when the thickness is not known. */
+/**
+ * Auto: one segment per `radius` of length, at least 8. Fewer show as a kink where one bendy bone
+ * meets the next.
+ */
 static int segments_num(const Params &params, const float unit_length, const float radius)
 {
   float n = DEFAULT_SEGMENTS;
@@ -234,7 +237,7 @@ static int segments_num(const Params &params, const float unit_length, const flo
     n = std::nearbyint(unit_length / std::max(params.segment_length, 1e-6f));
   }
   else if (radius > 0.0f) {
-    n = std::nearbyint(unit_length / radius);
+    n = std::max(std::nearbyint(unit_length / radius), float(DEFAULT_SEGMENTS));
   }
   return int(std::clamp(n, float(MIN_SEGMENTS), float(MAX_SEGMENTS)));
 }
