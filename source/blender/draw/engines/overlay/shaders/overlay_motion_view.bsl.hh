@@ -12,6 +12,10 @@
  * to cut segments at the camera. All three read the same batch, one point per frame, and the line
  * and ticks expand it to triangles in the vertex shader, so they work on every GPU backend.
  *
+ * The line and point shaders move a point along its `dir` by `axis_pixels` screen pixels at the
+ * point's depth (#offset_along): the rotation axes and their tracers have one size on screen in
+ * every view, and nothing is rebuilt when the view moves. `dir` is zero for the path itself.
+ *
  * Anti-aliasing: the line, tick and point fragments compute their own coverage from the distance
  * to the line or point in pixels, with the smoothing curve of the overlay anti-aliasing pass, and
  * only when the Overlay Smooth Wires preference is on (`smooth_wire`). That pass itself can't be
@@ -46,6 +50,14 @@ struct FragOut {
   [[frag_color(0)]] float4 color;
 };
 
+/** \a P moved along the unit \a dir by \a pixels screen pixels, as long as they are at \a P. */
+float3 offset_along(ViewMatrices view, float viewport_height, float3 P, float3 dir, float pixels)
+{
+  /* The homogenous w is the view depth in perspective and 1 in orthographic views. */
+  const float w = max(view.point_world_to_homogenous(P).w, 0.0f);
+  return P + dir * (pixels * w * 2.0f / (view.winmat[1][1] * viewport_height));
+}
+
 namespace line {
 
 struct LineOut {
@@ -73,9 +85,13 @@ struct Lines {
 
   [[storage(0, read), frequency(GEOMETRY)]] float (&pos)[];
   [[storage(1, read), frequency(GEOMETRY)]] float (&col)[];
+  [[storage(2, read), frequency(GEOMETRY)]] float (&dir)[];
   [[push_constant]] int2 gpu_attr_0;
   [[push_constant]] int2 gpu_attr_1;
+  [[push_constant]] int2 gpu_attr_2;
 
+  /* Pixels a point is moved along its `dir`. */
+  [[push_constant]] float axis_pixels;
   /* In pixels, before the pixel size factor. */
   [[push_constant]] float line_thickness;
   [[push_constant]] float path_alpha;
@@ -86,10 +102,13 @@ struct Lines {
     float4 color;
   };
 
-  VertIn input_assembly(uint in_vertex_id) const
+  VertIn input_assembly(ViewMatrices view, uint in_vertex_id) const
   {
     uint v_i = indices.load(in_vertex_id);
     float3 P = gpu_attr_load_float3(pos, gpu_attr_0, v_i);
+    float3 axis_dir = gpu_attr_load_float3(dir, gpu_attr_2, v_i);
+    const float height = uni.uniform_buf.size_viewport.y;
+    P = offset_along(view, height, P, axis_dir, axis_pixels);
     uint c_i = gpu_attr_load_index(v_i, gpu_attr_1);
     float4 color = float4(col[c_i + 0], col[c_i + 1], col[c_i + 2], col[c_i + 3]);
     return {.P = P, .color = color};
@@ -248,8 +267,8 @@ void vert_main([[resource_table]] const Lines &srt,
 
   /* Read current and next point. */
   Lines::VertIn vert_in[2];
-  vert_in[0] = srt.input_assembly(in_primitive_first_vertex + 0u);
-  vert_in[1] = srt.input_assembly(in_primitive_first_vertex + 1u);
+  vert_in[0] = srt.input_assembly(view, in_primitive_first_vertex + 0u);
+  vert_in[1] = srt.input_assembly(view, in_primitive_first_vertex + 1u);
 
   Lines::VertOut vert_out[2];
   vert_out[0] = srt.vertex_main(view, vert_in[0]);
@@ -430,6 +449,7 @@ struct VertIn {
   [[attribute(0)]] float3 pos;
   [[attribute(1)]] float4 col;
   [[attribute(2)]] int flag;
+  [[attribute(3)]] float3 dir;
 };
 
 struct Points {
@@ -441,6 +461,8 @@ struct Points {
   [[push_constant]] float4 current_color;
   [[push_constant]] float4 hover_color;
   [[push_constant]] float path_alpha;
+  /* Pixels a point is moved along its `dir`. */
+  [[push_constant]] float axis_pixels;
   [[push_constant]] bool show_dots;
   [[push_constant]] bool smooth_wire;
 };
@@ -490,7 +512,7 @@ void vert_main([[resource_table]] const Points &srt,
   const bool current = (flag & FLAG_CURRENT) != 0;
   const bool hover = (flag & FLAG_HOVER) != 0;
 
-  float3 P = v_in.pos;
+  const float3 P = offset_along(view, theme.size_viewport.y, v_in.pos, v_in.dir, srt.axis_pixels);
   out_pos = view.point_world_to_homogenous(P);
 
   float size = srt.sizes.x;
@@ -674,8 +696,8 @@ void frag_main([[resource_table]] const Resources &srt,
 
 /* The ghost layer onto the overlay when the viewport is anti-aliased: the ghosts were drawn with
  * several samples per pixel, each pixel becomes the average of its own. So an edge covers a pixel
- * by the share of the ghost in it, as anti-aliased geometry does, and nothing spreads to the pixels
- * around it. */
+ * by the share of the ghost in it, as anti-aliased geometry does, and nothing spreads to the
+ * pixels around it. */
 namespace resolve {
 
 struct Resources {

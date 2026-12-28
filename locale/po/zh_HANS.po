@@ -185734,8 +185734,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "显示骨骼或物体的朝向：在关键帧点和鼠标所在帧处绘制坐标轴"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "旋转轴的长度"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "旋转轴的长度，轨迹经过各轴端点"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -185789,10 +185789,6 @@ msgstr "平滑路径"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "显示骨骼或物体各轴端点的路径，使旋转呈现为弧线"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "轴向轨迹的长度，1 为半个骨骼或半个物体"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185861,12 +185857,12 @@ msgid "How the axis tracers are colored"
 msgstr "轴向轨迹的着色方式"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "轴向轨迹的绘制范围"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "旋转轴和轨迹的绘制范围"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "当前帧和悬停帧前后显示轨迹的帧数"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "当前帧和悬停帧前后显示旋转轴和轨迹的帧数"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

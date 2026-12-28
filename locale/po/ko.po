@@ -169100,8 +169100,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "본이나 오브젝트가 어떻게 회전했는지 표시: 키프레임 점과 마우스 아래 프레임에 축을 그립니다"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "회전 축의 길이"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "회전축의 길이. 궤적은 축의 끝을 지납니다"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -169155,10 +169155,6 @@ msgstr "경로 스무스"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "회전이 호로 보이도록 본이나 오브젝트의 축 끝의 경로를 표시합니다"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "축 궤적의 길이. 1은 본이나 오브젝트의 절반입니다"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -169227,12 +169223,12 @@ msgid "How the axis tracers are colored"
 msgstr "축 궤적의 색 지정 방식"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "축 궤적을 그리는 범위"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "회전축과 궤적을 그리는 범위"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "현재 프레임과 호버한 프레임 앞뒤로 궤적을 표시하는 프레임 수"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "현재 프레임과 호버한 프레임 앞뒤로 회전축과 궤적을 표시하는 프레임 수"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

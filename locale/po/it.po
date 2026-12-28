@@ -86547,8 +86547,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Mostra come è ruotato l’osso o l’oggetto: assi sui punti dei fotogrammi chiave e sul fotogramma sotto il mouse"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Lunghezza degli assi di rotazione"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Lunghezza degli assi di rotazione, le tracce passano per le loro punte"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -86606,10 +86606,6 @@ msgstr "Leviga traiettoria"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Traiettorie delle punte degli assi dell'osso o dell'oggetto, così che una rotazione appaia come archi"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Lunghezza delle tracce degli assi, 1 è mezzo osso o mezzo oggetto"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -86678,12 +86674,12 @@ msgid "How the axis tracers are colored"
 msgstr "Come sono colorate le tracce degli assi"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Dove sono disegnate le tracce degli assi"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Dove sono disegnati gli assi di rotazione e le tracce"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Fotogrammi con tracce prima e dopo il fotogramma corrente e quello puntato"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Fotogrammi con assi di rotazione e tracce prima e dopo il fotogramma corrente e quello puntato"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

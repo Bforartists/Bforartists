@@ -185633,8 +185633,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Pokazuje, jak obrócona jest kość lub obiekt: osie w punktach klatek kluczowych i w klatce pod kursorem"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Długość osi obrotu"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Długość osi obrotu, ślady przechodzą przez ich końce"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -185688,10 +185688,6 @@ msgstr "Wygładzanie ścieżki"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Ścieżki końców osi kości lub obiektu, aby obrót był widoczny jako łuki"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Długość śladów osi, 1 to połowa kości lub obiektu"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185760,12 +185756,12 @@ msgid "How the axis tracers are colored"
 msgstr "Jak barwione są ślady osi"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Gdzie rysowane są ślady osi"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Gdzie rysowane są osie obrotu i ślady"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Klatki ze śladami przed i po bieżącej oraz wskazanej klatce"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Klatki z osiami obrotu i śladami przed i po bieżącej oraz wskazanej klatce"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

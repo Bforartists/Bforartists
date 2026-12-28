@@ -75560,8 +75560,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Zeigt, wie der Knochen oder das Objekt gedreht ist: Achsen an den Keyframe-Punkten und am Frame unter der Maus"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Länge der Rotationsachsen"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Länge der Rotationsachsen, die Spuren verlaufen durch ihre Spitzen"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -75619,10 +75619,6 @@ msgstr "Pfad glätten"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Pfade der Spitzen der Achsen des Knochens oder Objekts, damit eine Drehung als Bogen erscheint"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Länge der Achsenspuren, 1 ist ein halber Knochen oder ein halbes Objekt"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -75691,12 +75687,12 @@ msgid "How the axis tracers are colored"
 msgstr "Wie die Achsenspuren gefärbt werden"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Wo die Achsenspuren gezeichnet werden"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Wo die Rotationsachsen und Spuren gezeichnet werden"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Frames mit Spuren vor und nach dem aktuellen und dem überfahrenen Frame"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Frames mit Rotationsachsen und Spuren vor und nach dem aktuellen und dem überfahrenen Frame"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

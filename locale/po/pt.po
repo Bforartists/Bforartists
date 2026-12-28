@@ -158295,8 +158295,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Mostrar como o osso ou objeto está rodado: eixos nos pontos de fotogramas-chave e no fotograma sob o rato"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Comprimento dos eixos de rotação"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Comprimento dos eixos de rotação, os rastos passam pelas suas pontas"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -158350,10 +158350,6 @@ msgstr "Suavizar trajetória"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Trajetórias das pontas dos eixos do osso ou objeto, para que uma rotação apareça como arcos"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Comprimento dos rastos dos eixos, 1 é meio osso ou meio objeto"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -158422,12 +158418,12 @@ msgid "How the axis tracers are colored"
 msgstr "Como os rastos dos eixos são coloridos"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Onde os rastos dos eixos são desenhados"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Onde os eixos de rotação e os rastos são desenhados"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Fotogramas com rastos antes e depois do fotograma atual e do apontado"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Fotogramas com eixos de rotação e rastos antes e depois do fotograma atual e do apontado"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

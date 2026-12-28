@@ -184269,8 +184269,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Montre l’orientation de l’os ou de l’objet : des axes sur les points d’images clés et sur l’image sous la souris"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Longueur des axes de rotation"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Longueur des axes de rotation, les traces passent par leurs extrémités"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -184324,10 +184324,6 @@ msgstr "Lisser la trajectoire"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Trajectoires des extrémités des axes de l'os ou de l'objet, pour qu'une rotation apparaisse comme des arcs"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Longueur des traces d'axes, 1 correspond à la moitié d'un os ou d'un objet"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -184396,12 +184392,12 @@ msgid "How the axis tracers are colored"
 msgstr "Comment les traces d'axes sont colorées"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Où les traces d'axes sont dessinées"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Où les axes de rotation et les traces sont dessinés"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Images avec des traces avant et après l'image courante et l'image survolée"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Images avec des axes de rotation et des traces avant et après l'image courante et l'image survolée"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

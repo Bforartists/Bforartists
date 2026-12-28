@@ -185669,8 +185669,8 @@ msgid "Show how the bone or object is turned: axes at the keyframe points and at
 msgstr "Hiển thị xương hoặc vật thể đang xoay thế nào: trục tại các điểm khung khóa và tại khung dưới chuột"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Độ dài của các trục xoay"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Độ dài các trục xoay, vệt đi qua đầu trục"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -185724,10 +185724,6 @@ msgstr "Làm mượt đường đi"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Đường đi của đầu các trục của xương hoặc đối tượng, để phép xoay hiện ra thành các cung"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Độ dài vệt trục, 1 là nửa xương hoặc nửa đối tượng"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185796,12 +185792,12 @@ msgid "How the axis tracers are colored"
 msgstr "Cách tô màu các vệt trục"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Nơi vẽ các vệt trục"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Nơi vẽ các trục xoay và vệt"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Số khung hình có vệt trước và sau khung hiện tại và khung đang trỏ vào"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Số khung hình có trục xoay và vệt trước và sau khung hiện tại và khung đang trỏ vào"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"
