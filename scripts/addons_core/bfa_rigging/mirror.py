@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """BFA #7405: the armature's own X-Axis Mirror option applied to armature assets, and removing a built asset.
 
-The mirror plane is what Blender's X-Axis Mirror uses, the armature's local X = 0. A flat character is drawn around its own middle, which need not be the armature's origin,
-so there the plane goes through the middle of the character's torso (kept per part as "mirror_c", a local X).
+The mirror plane is what Blender's X-Axis Mirror uses, the armature's own X = 0, on a 3D and on a flat character alike. Where the model stands beside that plane the mirrored
+limb would miss it, so the other side's asset is read from the mesh, as a drop reads one (partner_for), and only where no limb is read it stays the plain mirror. From then on a
+handle moved on one side puts its twin at the exact mirror, as the stock option does with bones; a pair fitted beside the plane keeps the distance it was fitted with (_apart).
 
 Twins: two assets that mirror each other carry each other's uid in part["twin"]. While the option is on, a handle moved on one moves its counterpart, and Remove takes both.
 """
@@ -51,13 +52,37 @@ def follow(p, name):
         return
     q = twin_of(p)
     if q is None:
+        _socket_pair(p, name)
         return
     other = name if name in q["pos"] else _other_name(name)
     if other not in q["pos"]:
         return
-    q["pos"][other] = reflect(A.rig_of(), p["pos"][name], p.get("mirror_c", 0.0))
+    q["pos"][other] = reflect(A.rig_of(), p["pos"][name])
+    if other in (p.get("apart") or {}):          # BFA #7405 (review): a fitted pair: the plain mirror took the twin's joint out of its limb at the first touch
+        q["pos"][other] += p["apart"][other]
     q["moved"].add(other)
     A.sync_part(q)
+
+
+def _apart(rig, p, q):
+    """BFA #7405 (review): remembers on both assets of a pair that stands beside the mirror plane how far each joint is from the exact mirror of its counterpart (world space)"""
+    for a, b in ((p, q), (q, p)):
+        a["apart"] = {n: b["pos"][n] - reflect(rig, a["pos"][n]) for n in a["joint_names"] if n in b["pos"]}
+
+
+def _socket_pair(p, name):
+    """BFA #7405: the left and right socket of one asset (a spine's shoulders, its hips) are a pair too: with X-Axis Mirror the other one follows, and with it what is linked
+    to it (the root of a limb dropped there)"""
+    if not (name.startswith("sock_") and name[-2:] in ("_L", "_R")):
+        return
+    other = name[:-1] + ("R" if name[-1] == "L" else "L")
+    if other not in p["pos"] or (p["uid"], other) in A.ADJ.get("selected", ()):          # both picked and moved: each goes where the drag puts it
+        return
+    rig = A.rig_of()
+    inv = rig.matrix_world.inverted()
+    left, right = inv @ p["pos0"][name], inv @ p["pos0"][other]
+    middle = (left.x + right.x) / 2          # BFA #7405 (review): a spine on a model beside the armature's middle keeps its own middle
+    A.move_anchor(p["uid"], other, reflect(rig, p["pos"][name], middle if abs(middle) > 0.05 * abs(left.x - right.x) else 0.0), mirrored=False)
 
 
 def _length(points):
@@ -122,25 +147,56 @@ def _other_side(side):
     return {"L": "R", "R": "L"}.get(side, side)
 
 
-def _flat_partner(context, rig, p, defn, centre):
-    """the pieces of the other side of a flat character: the drop's own reading at the mirrored place of the limb -> (state or None, reason)"""
+SAMPLES = ((1, 2, 0.5), (0, 1, 0.6), (0, 1, 0.9), (1, 2, 0.15))          # places along a limb a reading is tried at: (from joint, to joint, share)
+SAME_LIMB = 0.3          # a reading is the other limb when its joints lie within this share of the limb's length of the mirrored ones
+
+
+def _read_at(context, defn, variant, goal, direction, allowed, aim=None):
+    """BFA #7405: the drop's own reading of the limb around the joints `goal`, looking along `direction` -> (how far its joints lie from them, state), the closest of a few tries,
+    or None"""
     from . import flat
-    pts = [p["pos"][n] for n in p["joint_names"]]
-    if p.get("model") is not None:
-        n = Vector(p["model"]["F"].n)
-    else:
-        n = Vector(p.get("flat_plane") or (0.0, -1.0, 0.0)).normalized()
-    reason = "nothing drawn on the other side"
-    for a, b, t in ((1, 2, 0.5), (0, 1, 0.6), (0, 1, 0.9), (1, 2, 0.15)):
-        if b >= len(pts):
+    dg = context.evaluated_depsgraph_get()
+    best = None
+    places = [aim] if aim is not None else []          # first where the drop itself looked, mirrored: on a model alike on both sides that reads the same limb
+    places += [goal[a].lerp(goal[b], t) for a, b, t in SAMPLES if b < len(goal)]
+    for at in places:
+        flat.clear()          # BFA #7394 - a flat limb is read anew, not with the pieces the last reading took
+        st = drop.make_state(dg, context.scene, defn, variant, at - direction * 10.0, direction, sockets=[], allowed=allowed)
+        if st.get("kind") != "ok" or not (st.get("tube") or {}).get("joints"):
             continue
-        at = reflect(rig, pts[a].lerp(pts[b], t), centre)
-        flat.clear()
-        st = drop.make_state(context.evaluated_depsgraph_get(), context.scene, defn, p["variant"], at + n * 10.0, -n, sockets=[], allowed=set())
-        if st.get("kind") == "ok" and st.get("flat") is not None:
-            return st, ""
-        reason = st.get("reason") or reason
-    return None, reason
+        got = [Vector(j[1]) for j in st["tube"]["joints"]]
+        if len(got) != len(goal):
+            continue
+        far = max((x - y).length for x, y in zip(got, goal))
+        if far <= SAME_LIMB * _length(goal) and (best is None or far < best[0]):
+            best = (far, st)
+            if far <= 0.05 * _length(goal):
+                break
+    return best
+
+
+def _fitted(context, rig, p, defn, middle):
+    """the other side's limb read from the mesh: first where the model's own middle puts it, then at the plain mirror -> state or None"""
+    inv = rig.matrix_world.inverted().to_3x3()
+    if p.get("model") is not None or p.get("flat_plane") is not None:          # BFA #7394 - a flat limb is looked at face on
+        n = Vector(p["model"]["F"].n) if p.get("model") is not None else Vector(p.get("flat_plane") or (0.0, -1.0, 0.0))
+        direction, allowed = -n.normalized(), set()
+    else:
+        ray = (p.get("state") or {}).get("ray")
+        local = inv @ (Vector(ray[1]) if ray else rig.matrix_world.to_3x3() @ Vector((0.0, 1.0, 0.0)))
+        local.x = -local.x
+        direction = (rig.matrix_world.to_3x3() @ local).normalized()
+        allowed = {o.name for o in _meshes_of(p)}
+        if not allowed:
+            return None
+    ray = (p.get("state") or {}).get("ray")
+    for centre in (middle, 0.0) if middle else (0.0,):
+        goal = [reflect(rig, p["pos"][n], centre) for n in p["joint_names"]]
+        aim = reflect(rig, ray[0], centre) if ray else None          # a point of the mirrored ray; _read_at looks from far before it along `direction`
+        found = _read_at(context, defn, p["variant"], goal, direction, allowed, aim)
+        if found is not None:
+            return found[1]
+    return None
 
 
 def _mesh_state(rig, p, centre):
@@ -163,11 +219,29 @@ def _mesh_state(rig, p, centre):
                                                                                           confidence=0.8, notes={}, confident=True))
 
 
-def _mesh_near(p, pts):
-    """True when the mirrored joints lie on the mesh the limb is on (by its bounding box), or when it is on none"""
+def _meshes_of(p):
     src = p.get("state")
     names = (src.get("targets") or []) if src is not None else [p.get("mesh")]
-    meshes = [bpy.data.objects[n] for n in names if n and n in bpy.data.objects]
+    return [bpy.data.objects[n] for n in names if n and n in bpy.data.objects]
+
+
+def model_middle(rig, meshes, pts):
+    """BFA #7405: the armature-local X of the middle of the model (the bounding box of `meshes`) when it stands beside the armature's X = 0, else 0.0. An object that is the limb
+    itself (a robot's leg) says nothing about the model's middle"""
+    inv = rig.matrix_world.inverted()
+    x = [(inv @ o.matrix_world @ Vector(c)).x for o in meshes for c in o.bound_box]
+    own = [(inv @ q).x for q in pts]
+    if not x:
+        return 0.0
+    width, off = max(x) - min(x), (min(x) + max(x)) / 2
+    if width < 2 * (max(own) - min(own)) or abs(sum(own) / len(own) - off) <= 0.03 * width:
+        return 0.0
+    return off if abs(off) > 0.02 * _length(pts) else 0.0
+
+
+def _on_mesh(p, pts):
+    """True when the mirrored joints lie on the mesh the limb is on (by its bounding box), or when it is on none"""
+    meshes = _meshes_of(p)
     if not meshes:
         return True
     pad = 0.1 * _length(pts)
@@ -188,37 +262,37 @@ def partner_for(context, rig, p):
     if _is_trunk(p["variant"], defn):
         return None, ""
     flat_part = p.get("model") is not None or p.get("flat_plane") is not None
-    centre = 0.0
+    own = [p["pos"][n] for n in p["joint_names"]]
     if p.get("model") is not None:
-        centre = centre_of(rig, p["model"])
-    if not flat_part and is_middle(rig, p, centre):
-        return None, "%s is on the middle: nothing to mirror" % p["label"]
-    pts = [reflect(rig, p["pos"][n], centre) for n in p["joint_names"]]
-    for o in A.parts():          # an asset that is there already on the other side is not doubled
-        if o is not p and o["variant"] == p["variant"] and o["side"] == _other_side(p["side"]) and (o["pos"][o["joint_names"][0]] - pts[0]).length <= 0.2 * max(_length(pts), 1e-6):
-            o["twin"], p["twin"] = p["uid"], o["uid"]
-            o["mirror_c"] = p["mirror_c"] = centre
-            return None, "%s is there already on the other side" % o["label"]
-    if not flat_part and not _mesh_near(p, pts):          # BFA #7405: an armature away from the model's middle mirrors into empty space: said, not built there
-        return None, "%s not mirrored: across the armature's middle there is no mesh (put the armature in the model's middle)" % p["label"]
-    if flat_part:
-        state, why = _flat_partner(context, rig, p, defn, centre)
-        if state is None:
-            return None, "not mirrored: %s" % why
-        if state.get("flat") is not None and p.get("model") is None:
-            centre = centre_of(rig, state["flat"])
-            pts = [reflect(rig, p["pos"][n], centre) for n in p["joint_names"]]
+        middle = centre_of(rig, p["model"])
+        middle = middle if abs(middle) > 0.02 * _length(own) else 0.0
     else:
-        state = _mesh_state(rig, p, centre)
+        middle = model_middle(rig, _meshes_of(p), own)
+    if not flat_part and is_middle(rig, p, middle):
+        return None, "%s is on the model's middle: it has no other side" % p["label"]
+    pts = [reflect(rig, q) for q in own]
+    there = [pts[0], reflect(rig, own[0], middle)]
+    for o in A.parts():          # an asset that is there already on the other side is not doubled
+        if o is not p and o["variant"] == p["variant"] and o["side"] == _other_side(p["side"]) and min((o["pos"][o["joint_names"][0]] - t).length for t in there) <= 0.2 * max(_length(pts), 1e-6):
+            o["twin"], p["twin"] = p["uid"], o["uid"]
+            return None, "%s is there already on the other side" % o["label"]
+    # BFA #7405: beside the middle the plain mirror misses the limb, so it is read from the mesh there; a flat limb needs its pieces read in any case
+    state = _fitted(context, rig, p, defn, middle) if middle or flat_part else None
+    read = state is not None
+    if state is None:
+        if flat_part:
+            return None, "not mirrored: nothing drawn on the other side"
+        state = _mesh_state(rig, p, 0.0)
     q = A._new_record(context, state, defn)
     if p.get("side") in ("L", "R"):
         q["side"] = _other_side(p["side"])
         q["label"] = A.part_label(p["variant"], q["side"])
-    for n, pos in zip(q["joint_names"], pts):
-        q["pos"][n] = pos.copy()
-        q["pos0"][n] = pos.copy()
-        if flat_part:
-            q["moved"].add(n)          # BFA #7394 - a flat limb's handles are read from its pieces again after a click; mirrored ones stay
+    if not (read and middle):          # the plain mirror: the joints are the reflected ones
+        for n, pos in zip(q["joint_names"], pts):
+            q["pos"][n] = pos.copy()
+            q["pos0"][n] = pos.copy()
+            if flat_part:
+                q["moved"].add(n)          # BFA #7394 - a flat limb's handles are read from its pieces again after a click; mirrored ones stay
     q["flip_bend"] = bool(p.get("flip_bend"))
     if p["kind"] == "new":
         q["skin"], q["parent"] = p.get("skin"), p.get("parent")
@@ -228,9 +302,19 @@ def partner_for(context, rig, p):
         if q["skin"]:
             q["skin_info"] = dict(offered=True, default=True, warning="the mesh is skinned to this armature already", reasons=[])
     A.sync_part(q)
+    A.unique_label(q)
     q["twin"], p["twin"] = p["uid"], q["uid"]
-    q["mirror_c"] = p["mirror_c"] = centre
-    return q, "%s mirrored" % q["label"]
+    if read and middle:
+        _apart(rig, p, q)
+    if middle:
+        how = "fitted to its own limb" if read else "mirrored as it is, no limb read there"
+        note = "%s %s: the model stands %.0f cm beside the armature's middle" % (q["label"], how, abs(middle) * 100)
+    elif not flat_part and not _on_mesh(p, pts):
+        note = "%s mirrored as it is: there is no mesh across the armature's middle" % q["label"]
+    else:
+        return q, "%s mirrored" % q["label"]
+    p["mirror_note"] = q["mirror_note"] = note
+    return q, note
 
 
 def pair_built(rig):
@@ -242,17 +326,19 @@ def pair_built(rig):
         if p["side"] != "L":
             continue
         pts = [p["pos"][n] for n in p["joint_names"]]
+        meshes = [bpy.data.objects[p["mesh"]]] if p.get("mesh") in bpy.data.objects else []
         for q in built:
             if q["variant"] != p["variant"] or q["side"] != "R" or q.get("twin") is not None:
                 continue
-            centres = [0.0]
+            centres = [0.0, model_middle(rig, meshes, pts)]          # a pair fitted on a model beside the middle is a pair all the same
             if p.get("flat_plane") is not None:          # a flat character's middle: half way between the two roots
                 inv = rig.matrix_world.inverted()
-                centres = [((inv @ pts[0]).x + (inv @ q["pos"][q["joint_names"][0]]).x) / 2]
+                centres.append(((inv @ pts[0]).x + (inv @ q["pos"][q["joint_names"][0]]).x) / 2)
             for c in centres:
                 if (reflect(rig, pts[0], c) - q["pos"][q["joint_names"][0]]).length <= 0.2 * max(_length(pts), 1e-6):
                     p["twin"], q["twin"] = q["uid"], p["uid"]
-                    p["mirror_c"] = q["mirror_c"] = c
+                    if any(abs(v) > 0.02 * _length(pts) for v in centres[1:]):          # BFA #7405 (review): beside the plane
+                        _apart(rig, p, q)
                     break
 
 
@@ -264,7 +350,7 @@ def remove_built(context, rig, coll_names):
     snap = restore.Snapshot(context, dict(attach=dict(rig=rig.name), tube=dict(objs=meshes)), {})
     try:
         with restore.holding():
-            restore.absorb(rig)          # BFA #7405
+            restore.absorb(rig)          # BFA #7405 (review)
             done = _remove_built(context, rig, coll_names)
             if A.asset_colls(rig):
                 restore.note_left(rig)
@@ -300,7 +386,7 @@ def _remove_built(context, rig, coll_names):
         bones = [b for b in json.loads(coll.get("bfa_rigging_bones", "[]")) if b in rig.data.bones]
         deform = [b for b in bones if rig.data.bones[b].use_deform]
         held = {c.name for b in bones for c in rig.data.bones[b].collections}          # BFA #7405: the collections this asset filled
-        restore.give_back(rig, coll)          # BFA #7405
+        restore.give_back(rig, coll)          # BFA #7405 (review)
         for o, _b in attach.release_children(rig, bones):
             mw = o.matrix_world.copy()
             o.parent, o.parent_type = None, 'OBJECT'

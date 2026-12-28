@@ -29,7 +29,7 @@ class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
 
     @classmethod
     def poll(cls, context):
-        return context.mode == 'EDIT_ARMATURE'
+        return context.mode == 'EDIT_ARMATURE'          # BFA #7405: whatever tool is active, to be seen at once; a drag from it switches to the build tool (drop.py)
 
     @classmethod
     def asset_poll(cls, asset):

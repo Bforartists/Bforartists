@@ -47,7 +47,7 @@ def _enc(x, model):
     if isinstance(x, bpy.types.Object):
         try:
             return {"__": "obj", "v": x.name}
-        except ReferenceError:          # BFA #7405: the mesh was deleted while the asset waits: saving and Build stopped on it
+        except ReferenceError:          # BFA #7405 (review): the mesh was deleted while the asset waits: saving and Build stopped on it
             return None
     if isinstance(x, list):
         return [_enc(v, model) for v in x]
@@ -197,7 +197,7 @@ def _read(rig):
         return None
 
 
-# BFA #7405: after Ctrl+Z of a Build the session is read from the record, without the handle steps: the next Ctrl+Z went past all of them and every waiting asset was gone.
+# BFA #7405 (review): after Ctrl+Z of a Build the session is read from the record, without the handle steps: the next Ctrl+Z went past all of them and every waiting asset was gone.
 # The steps are remembered here (this run of the program only) for the record they led to, and given back with it. Names and positions only, never an object: undo makes new ones
 _STEPS = {}
 
@@ -259,7 +259,7 @@ def load(context, rig):
     A.ADJ["parts"] = [p for p in A.parts() if p["kind"] == "built"] + new
     A.ADJ["snap"] = data.get("snap", [])
     A.compute_links()
-    A.ADJ["undo"] = _steps_back(rig, uid_of)          # BFA #7405
+    A.ADJ["undo"] = _steps_back(rig, uid_of)          # BFA #7405 (review)
     if new:
         i = data.get("sel")
         A.select(new[i if i is not None and i < len(new) else -1]["uid"])

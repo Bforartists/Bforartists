@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""BFA #7405: the one handle editor of the Armature Asset tool, the same straight after a drop, when a built asset is adjusted again and in the wizard's Try it.
+"""BFA #7405: the one handle editor, the same straight after a drop and when a built asset is adjusted again; the clicks of the make tool go through it too.
 
 No handle is an object of its own (no per-handle gizmos): every press is answered from the session as it is at that moment, so an asset dropped a moment ago can be dragged at
 once. A press is answered in this order, and a press on a handle never does anything but the handle:
-  the hint strip's buttons; the wizard or the asset details; a double click on another asset; Move Selected; a handle of the active asset; a piece of the active flat limb; an object of the active 3D drop; a capsule of
+  a button of the guide; the wizard or the asset details; a double click on another asset; Move Selected; a handle of the active asset; a piece of the active flat limb; an object of the active 3D drop; a capsule of
   the active asset; nothing (box select, or pick a bone).
 A single click or drag works on the ACTIVE asset only: on another asset's handle, piece or area it changes nothing; a double click there switches to that asset.
 """
@@ -17,6 +17,8 @@ from mathutils import Matrix, Vector
 
 from . import adjust as A
 from . import drop
+from . import heard
+from . import hint
 from . import mirror
 from . import overlay
 from . import partedit as P
@@ -36,6 +38,11 @@ def busy():
 
 def ui():
     return A.ui_scale()
+
+
+def _making(context):
+    from . import tool
+    return tool.making(context)
 
 
 def _session(context):
@@ -158,23 +165,20 @@ def bone_at(context, mouse):
     return best[1] if best else None
 
 
-def _under_strip(context, mouse, hit):
-    """the hint strip lies over the model: only its buttons take a click. A handle, piece or area of an asset that lies under the rest of it works as anywhere"""
-    if not _session(context) or W.active() or P.active():
-        return False
-    if handle_at(context, mouse) is not None:          # BFA #7405: handles are drawn over the strip, its buttons too: what is seen there is what is clicked
-        return True
-    if hit[0] != "":
-        return False
-    return (handle_at(context, mouse) is not None or asset_at(context, mouse) is not None or piece_at(context, mouse) is not None or object_at(context, mouse) is not None)
-
-
 def hover_of(context, mouse):
     """(what, which) under the mouse, for the hint's lit line and the handle's label"""
-    hit = overlay.hit(context.region, mouse)
-    if hit is not None and not _under_strip(context, mouse, hit):
-        return ('button', hit[0])
-    if not _session(context) or W.active() or P.active():
+    i = overlay.button_under(context.region, mouse)
+    if i is not None:
+        return ('button', i)
+    there = _hover_scene(context, mouse)
+    # BFA #7405: the guide takes clicks on its buttons only: a handle under it is still a handle; elsewhere on it the mouse opens its keys and legend
+    if overlay.over(context.region, mouse) and (there is None or there[0] not in ('handle', 'other')):
+        return ('guide', None)
+    return there
+
+
+def _hover_scene(context, mouse):
+    if not _session(context) or _making(context):
         return None
     other = other_at(context, mouse)
     if other is not None:
@@ -196,7 +200,7 @@ def _hovered(context, h):
     if h != STATE["hover"] or key != STATE.get("hover_region"):
         if key != STATE.get("hover_region"):
             A._redraw()          # the view the mouse left folds its guide again
-        STATE["hover"], STATE["hover_region"] = h, key
+        STATE["hover"], STATE["hover_region"], STATE["hover_since"] = h, key, time.monotonic()
         context.region.tag_redraw()
 
 
@@ -209,12 +213,13 @@ class BFA_RIG_OT_tool_hover(bpy.types.Operator):
     def invoke(self, context, event):
         if context.region_data is None:
             return {'PASS_THROUGH'}
-        if W.active():
+        from . import tool
+        if tool.wizard_on(context):
             if W.BFA_RIG_OT_wizard_hover.poll(context):
                 bpy.ops.bfa_rig.wizard_hover('INVOKE_DEFAULT')
-            hit = overlay.hit(context.region, (event.mouse_region_x, event.mouse_region_y))          # BFA #7405: the strip opens under the mouse
-            h = None if hit is None else ('button', hit[0])
-            _hovered(context, h)
+            mouse = (event.mouse_region_x, event.mouse_region_y)          # BFA #7405: a button of the guide, or the guide itself
+            i = overlay.button_under(context.region, mouse)
+            _hovered(context, ('button', i) if i is not None else ('guide', None) if overlay.over(context.region, mouse) else None)
             return {'PASS_THROUGH'}
         _hovered(context, hover_of(context, (event.mouse_region_x, event.mouse_region_y)))
         return {'PASS_THROUGH'}
@@ -352,14 +357,17 @@ class _Drag:
             b = a.dot(d)
             den = 1.0 - b * b
             at = start + a * ((b * d.dot(w) - a.dot(w)) / den) if den > 1e-6 else start.copy()
-        snapping = event.ctrl != context.scene.tool_settings.use_snap
+        # BFA #7405: the tool's Snap toggle, inverted while Ctrl is held (as the program's own snapping is). Off: the handle moves freely, also beside a socket or a joint.
+        # On: the program's snap settings where its magnet is on, else the sockets, joints and the middle of the mesh
+        snap = context.scene.bfa_rig_snap != event.ctrl
+        program = snap and context.scene.tool_settings.use_snap
         if self.axis is not None:
-            if snapping:
+            if program or snap and event.ctrl:
                 step = _increment(context, at)
                 at = start + Vector(tuple(round(x / step) * step for x in (at - start)))
-        elif snapping:
+        elif program:
             at, word = scene_snap(context, tuple(target), start, at, event.shift)
-        else:
+        elif snap:
             for z in self.zones:
                 q = _project(context, z["pos"])
                 if q is not None and (q - target).length <= ZONE_PX * ui():
@@ -372,11 +380,11 @@ class _Drag:
         shift = at - start
         for key, s in self.starts.items():
             A.move_anchor(key[0], key[1], s + shift)
-        STATE["drag"].update(lit=lit, snapped=word)
+        STATE["drag"].update(lit=lit, snapped=word, zones=self.zones if snap else [])
         ws = context.workspace
         if ws is not None:
-            ws.status_text_set("%s %s: %.3f m%s    Shift: fine    Ctrl: snap%s" % (p["label"], A.friendly(self.primary[1]).lower(), shift.length, ("    snapped to " + word) if word else "",
-                                                                             "    X/Y/Z: axis" if self.grab else ""))
+            ws.status_text_set("%s %s: %.3f m%s    Shift: fine    %s%s" % (p["label"], A.friendly(self.primary[1]).lower(), shift.length, ("    snapped to " + word) if word else "",
+                                                                           hint.ctrl_words(context), "    X/Y/Z: axis" if self.grab else ""))
         context.region.tag_redraw()
 
     def finish(self, context, cancel):
@@ -400,24 +408,15 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
         if context.region_data is None or context.region.type != 'WINDOW':
             return {'PASS_THROUGH'}
         mouse = (event.mouse_region_x, event.mouse_region_y)
-        hit = overlay.hit(context.region, mouse)
-        if hit is not None and not _under_strip(context, mouse, hit):
-            op, kwargs, enabled = hit
-            if op and enabled:
-                mod, name = op.split(".")
-                fn = getattr(getattr(bpy.ops, mod), name)
-                try:
-                    if fn.poll():
-                        fn('INVOKE_DEFAULT', **kwargs)
-                except RuntimeError as ex:
-                    self.report({'WARNING'}, str(ex))
+        if overlay.button_under(context.region, mouse) is not None:          # BFA #7405: a button of the guide; anywhere else on the guide the press is the view's
+            bpy.ops.bfa_rig.guide_press('INVOKE_DEFAULT')
             return {'FINISHED'}
         from . import tool
-        if W.active() and tool.session_here(context):
+        if tool.wizard_on(context) and tool.session_here(context):
             if W.BFA_RIG_OT_wizard_pick.poll(context):
                 bpy.ops.bfa_rig.wizard_pick('INVOKE_DEFAULT', socket=event.shift)
             return {'FINISHED'}
-        if P.active() and tool.session_here(context):
+        if tool.details_on(context) and tool.session_here(context):
             if bpy.ops.bfa_rig.part_pick.poll():
                 return {'PASS_THROUGH'} if 'PASS_THROUGH' in bpy.ops.bfa_rig.part_pick('INVOKE_DEFAULT') else {'FINISHED'}
             return {'PASS_THROUGH'}
@@ -605,7 +604,7 @@ class BFA_RIG_OT_tool_grab(_Drag, bpy.types.Operator):
     axis_from: IntProperty(default=-1, options={'HIDDEN', 'SKIP_SAVE'})          # the optional gizmo: drag one arrow
 
     def invoke(self, context, event):
-        if not _session(context) or W.active() or P.active() or context.region_data is None or not A.ADJ.get("selected"):
+        if not _session(context) or _making(context) or context.region_data is None or not A.ADJ.get("selected"):
             return {'PASS_THROUGH'}
         keys = set(A.ADJ["selected"])
         primary = sorted(keys, key=lambda k: (k[0] != A.ADJ.get("sel"), k))[0]
@@ -645,7 +644,7 @@ class BFA_RIG_OT_tool_grab(_Drag, bpy.types.Operator):
 
 # --------------------------------------------------------------------------------------------- keys
 class BFA_RIG_OT_tool_key(bpy.types.Operator):
-    """The Armature Asset tool's keys"""
+    """The keys of the two armature asset tools"""
     bl_idname = "bfa_rig.tool_key"
     bl_label = "Armature Asset Key"
     bl_options = {'INTERNAL'}
@@ -657,6 +656,13 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
     def execute(self, context):
         from . import tool
         a = self.action
+        if tool.make_on(context) and not tool.making(context) and a == 'ENTER':          # BFA #7405: Edit Asset for bones that are one, else Start
+            from . import states
+            fn = bpy.ops.bfa_rig.part_edit if states.selected_entry(context) else bpy.ops.bfa_rig.make_asset
+            if not fn.poll():
+                return {'PASS_THROUGH'}
+            fn('INVOKE_DEFAULT')
+            return {'FINISHED'}
         if not tool.tool_on(context) or not tool.session_here(context):
             return {'PASS_THROUGH'}
 
@@ -666,7 +672,7 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
                 return {'PASS_THROUGH'}
             fn('INVOKE_DEFAULT', **kw)
             return {'FINISHED'}
-        if W.active():
+        if tool.wizard_on(context):
             if a in ('UNDO', 'BACK'):
                 return run("wizard_step", action='BACK')
             if a == 'ENTER':
@@ -674,7 +680,7 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
             if a == 'ESC':
                 return run("wizard_leave")
             return {'FINISHED'} if a == 'REDO' else {'PASS_THROUGH'}
-        if P.active():
+        if tool.details_on(context):
             name = dict(ENTER="part_done", ESC="part_cancel", REMOVE="part_remove", UNDO="part_undo", REDO="part_redo").get(a)
             if name is None:
                 return {'PASS_THROUGH'}
@@ -697,6 +703,65 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
 
 
 # --------------------------------------------------------------------------------------------- the optional transform gizmo (move), off by default
+class BFA_RIG_OT_guide_press(bpy.types.Operator):
+    """BFA #7405: a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go on it, not when dragged off"""
+    bl_idname = "bfa_rig.guide_press"
+    bl_label = "Armature Asset Guide Button"
+    bl_options = {'INTERNAL'}
+
+    def invoke(self, context, event):
+        self.index = overlay.button_under(context.region, (event.mouse_region_x, event.mouse_region_y))
+        if self.index is None:
+            return {'CANCELLED'}
+        self.item = overlay.HIT[context.region.as_pointer()][self.index][4:]
+        if not self.item[2]:          # greyed: it takes the click and does nothing
+            return {'FINISHED'}
+        overlay.PRESS[context.region.as_pointer()] = self.index
+        _hovered(context, ('button', self.index))
+        context.window_manager.modal_handler_add(self)
+        context.region.tag_redraw()
+        return {'RUNNING_MODAL'}
+
+    def _on_it(self, context, event):
+        region = context.region
+        return overlay.button_under(region, (event.mouse_x - region.x, event.mouse_y - region.y)) == self.index
+
+    def _let_go(self, context):
+        overlay.PRESS.pop(context.region.as_pointer(), None)
+        context.region.tag_redraw()
+
+    def cancel(self, context):
+        overlay.PRESS.clear()
+
+    def modal(self, context, event):
+        if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
+            self._let_go(context)
+            return {'CANCELLED'}
+        if event.type == 'MOUSEMOVE':
+            _hovered(context, ('button', self.index) if self._on_it(context, event) else None)
+            return {'RUNNING_MODAL'}
+        if event.type != 'LEFTMOUSE' or event.value != 'RELEASE':
+            return {'RUNNING_MODAL'}
+        on = self._on_it(context, event)
+        self._let_go(context)
+        if not on:
+            return {'CANCELLED'}
+        op, kwargs, _enabled = self.item
+        mod, name = op.split(".")
+        fn = getattr(getattr(bpy.ops, mod), name)
+        heard.SAID.clear()
+        try:
+            if fn.poll():
+                fn('INVOKE_DEFAULT', True, **kwargs)
+        except RuntimeError as ex:
+            if not heard.SAID:
+                self.report({'WARNING'}, str(ex))
+        for kind, words in heard.SAID:
+            self.report(kind, words)
+        heard.SAID.clear()
+        return {'FINISHED'}
+
+
 class BFA_RIG_GGT_move(bpy.types.GizmoGroup):
     bl_idname = "BFA_RIG_GGT_move"
     bl_label = "Armature Asset move gizmo"
@@ -706,7 +771,7 @@ class BFA_RIG_GGT_move(bpy.types.GizmoGroup):
 
     @classmethod
     def poll(cls, context):
-        return bool(context.window_manager.bfa_rig_adj_gizmo and A.ADJ.get("selected") and _session(context) and not W.active() and not P.active())
+        return bool(context.window_manager.bfa_rig_adj_gizmo and A.ADJ.get("selected") and _session(context) and not _making(context))
 
     def setup(self, context):
         for k in range(3):
@@ -726,7 +791,7 @@ class BFA_RIG_GGT_move(bpy.types.GizmoGroup):
             gz.matrix_basis = Matrix.Translation(mid) @ r
 
 
-classes = (BFA_RIG_OT_tool_hover, BFA_RIG_OT_tool_press, BFA_RIG_OT_tool_grab, BFA_RIG_OT_tool_key, BFA_RIG_GGT_move)
+classes = (BFA_RIG_OT_tool_hover, BFA_RIG_OT_tool_press, BFA_RIG_OT_tool_grab, BFA_RIG_OT_tool_key, BFA_RIG_OT_guide_press, BFA_RIG_GGT_move)
 
 
 def register():

@@ -49,6 +49,62 @@ def plain_error(ex):
     return GENERIC
 
 
+CHANNELS = ("location", "rotation_quaternion", "rotation_axis_angle", "rotation_euler", "scale")
+
+
+class Fresh(set):
+    """names of the bones that start from their rest pose after a Build; `posed` = the bones that had a pose before it"""
+    posed = frozenset()
+
+
+@contextlib.contextmanager
+def at_rest(rig):
+    """BFA #7405 (review): the armature stands in its rest pose while assets are built into it. The pole angle is searched by posing the leg's IK and comparing it with the rest bones, and
+    pieces are hung on bones where they stand: on a posed armature the search found a wrong angle (a posed leg whose bend was changed came out up to 180 degrees twisted) and pieces
+    kept the pose for good. What moves bones from outside the pose is held back too: the action, the NLA and constraints to other objects.
+    X-Axis Mirror is off meanwhile: with it every bone written also moves and rolls its twin, so of a pair the side built first was turned over after its pole angle was found.
+    Yields a set: the pose of the bones named in it is not put back (they stand elsewhere now, so the old channels mean nothing there). After an error every pose comes back."""
+    if rig is None:
+        yield Fresh()
+        return
+    name, stay = rig.name, Fresh()
+    was = {b.name: {c: tuple(getattr(b, c)) for c in CHANNELS} for b in rig.pose.bones}
+    stay.posed = frozenset(b.name for b in rig.pose.bones if any(abs(x - (i == j)) > 1e-5 for i, row in enumerate(b.matrix_basis) for j, x in enumerate(row)))
+    away = [(b.name, c.name) for b in rig.pose.bones for c in b.constraints if not c.mute and getattr(c, "target", None) not in (None, rig)]
+    ad, held = rig.animation_data, None
+    if ad is not None and not ad.use_tweak_mode:          # in tweak mode the action cannot be changed
+        held = (ad.action, ad.action_slot, ad.use_nla)
+        ad.action, ad.use_nla = None, False
+    for b, c in away:
+        rig.pose.bones[b].constraints[c].mute = True
+    mirrored, rig.data.use_mirror_x = rig.data.use_mirror_x, False
+    for b in rig.pose.bones:
+        b.location, b.rotation_quaternion, b.rotation_axis_angle, b.rotation_euler, b.scale = (0, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0), (1, 1, 1)
+    bpy.context.view_layer.update()
+    try:
+        yield stay
+    except Exception:
+        stay.clear()
+        raise
+    finally:
+        rig = bpy.data.objects.get(name)
+        if rig is not None:
+            rig.data.use_mirror_x = mirrored
+            for b, c in away:
+                if b in rig.pose.bones and c in rig.pose.bones[b].constraints:
+                    rig.pose.bones[b].constraints[c].mute = False
+            for b, chans in was.items():
+                if b in rig.pose.bones and b not in stay:
+                    for c, v in chans.items():
+                        setattr(rig.pose.bones[b], c, v)
+            if held is not None and rig.animation_data is not None:
+                rig.animation_data.action = held[0]
+                if held[0] is not None and held[1] is not None:
+                    rig.animation_data.action_slot = held[1]
+                rig.animation_data.use_nla = held[2]
+            bpy.context.view_layer.update()
+
+
 def _drivers(ob):
     ad = ob.animation_data
     return {(f.data_path, f.array_index) for f in ad.drivers} if ad else set()
@@ -227,7 +283,7 @@ class Snapshot:
 
 
 # --------------------------------------------------------------------------------------------- what one asset took from the weights of the others (Remove)
-# BFA #7405: a bind scales the weights around the new bones down. Nothing gave them back when an asset was removed while others stayed (the arm stood still when the
+# BFA #7405 (review): a bind scales the weights around the new bones down. Nothing gave them back when an asset was removed while others stayed (the arm stood still when the
 # spine moved), and the last Remove put the weights of the first day back over what the artist had painted since. Now every asset remembers the difference it made
 TOOK = "bfa_rig_took"          # on the asset's collection
 
@@ -379,7 +435,7 @@ def baseline(context, rig):
 
 
 def absorb(rig):
-    """BFA #7405: before a Build or a Remove: a weight on the armature's own bones that is not the one the kit left there was painted by the artist since: it goes into
+    """BFA #7405 (review): before a Build or a Remove: a weight on the armature's own bones that is not the one the kit left there was painted by the artist since: it goes into
     the record, so that the last Remove does not put the old one back over it"""
     arm = rig.data
     base = json.loads(arm.get(BASE, "{}"))
@@ -397,7 +453,7 @@ def absorb(rig):
 
 
 def note_left(rig):
-    """BFA #7405: after a Build or a Remove: the weights the kit leaves on the armature's own bones (see absorb)"""
+    """BFA #7405 (review): after a Build or a Remove: the weights the kit leaves on the armature's own bones (see absorb)"""
     arm = rig.data
     base = json.loads(arm.get(BASE, "{}"))
     for name, rec in base.get("meshes", {}).items():
@@ -412,7 +468,7 @@ def note_left(rig):
 def note_made(rig, before):
     """BFA #7405: after a Build: which vertex groups the builds have added to each mesh since the baseline (a bind also makes one for a bone that was there before, such as a
     hand-made one), so that the last Remove takes exactly those.
-    BFA #7405: and which parent, mesh data and muted constraints are the Build's own doing (before = Snapshot.objects): Remove took the artist's later ones back too"""
+    BFA #7405 (review): and which parent, mesh data and muted constraints are the Build's own doing (before = Snapshot.objects): Remove took the artist's later ones back too"""
     arm = rig.data
     if BASE not in arm:
         return

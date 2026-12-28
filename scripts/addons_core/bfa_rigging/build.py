@@ -562,10 +562,11 @@ def _keep_place(mesh, rig):
         bpy.context.view_layer.update()
 
 
-def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
+def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None, held=None):
     """7178v2: a new armature: automatic weights for the whole mesh. An armature the mesh is bound to: automatic weights computed
     for the new deform bones alone (on a temporary copy), blended into the mesh within mask_radius of the new bones (full inside,
-    falling to nothing at 1.6 x), and the old weights scaled down by what the new bones took, so the rest of the body keeps its weights."""
+    falling to nothing at 1.6 x), and the old weights scaled down by what the new bones took, so the rest of the body keeps its weights.
+    BFA #7405 (review): held = held_by() from before the bones moved, for an asset that is built again (_rebind)"""
     ctx = bpy.context
     info = {}
     sc = sum(rig.matrix_world.to_scale()) / 3.0       # BFA round 3: rig-local distances to metres (the sculpted arm object is scaled 0.46)
@@ -676,6 +677,10 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
             mesh.vertex_groups.new(name=n)
     changed = 0
     m_all = _mask(mesh, rig, new_deform, mask_radius, region, share=True)         # round 4: numpy, and shared with the rig's other deform bones by who is nearer
+    if held is not None:
+        changed = _rebind(mesh, rig, new_deform, newW, m_all, mask_radius, *held)
+        info.update(mode="the same share, new weights", vertices_changed=changed, vertices=nv, ms=(time.perf_counter() - t) * 1000.0)
+        return info
     for v in mesh.data.vertices:
         m = float(m_all[v.index])
         if m <= 0.0 or not newW[v.index]:
@@ -689,6 +694,59 @@ def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None):
         changed += 1
     info.update(mode="new bones only, blended", vertices_changed=changed, vertices=nv, ms=(time.perf_counter() - t) * 1000.0)
     return info
+
+
+def _points_of(mesh, rig):
+    c = np.empty(len(mesh.data.vertices) * 3, np.float32)
+    mesh.data.vertices.foreach_get("co", c)
+    Mi = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
+    return c.reshape(-1, 3).astype(np.float64) @ Mi[:3, :3].T + Mi[:3, 3]
+
+
+def held_by(mesh, rig, names):
+    """BFA #7405 (review): before a built asset's bones move: how much of every vertex its deform bones hold, and how far the vertex is from them"""
+    own = {mesh.vertex_groups[n].index for n in names if n in mesh.vertex_groups}
+    share = np.array([sum(g.weight for g in v.groups if g.group in own) for v in mesh.data.vertices])
+    return np.clip(share, 0.0, 1.0), _bone_dist(_points_of(mesh, rig), rig, names)
+
+
+def _rebind(mesh, rig, names, new, mask, r, share, was):
+    """BFA #7405 (review): the weights of an asset whose bones moved. The asset keeps the share of every vertex it had (what the finder read as the limb, which the distance alone does
+    not know: the sole of a foot) and only spreads it again over its bones, by the automatic weights `new` of their new places. It lets go of vertices its bones went away from by more
+    than the reach `r`, and takes vertices they came nearer to. Blending the new weights over the old ones, as for an added asset, kept part of the old ones on the bones that had left:
+    the skin came out twisted. What it lets go stands still (the hold bone) where no other bone has a part of it. -> vertices changed"""
+    now = _bone_dist(_points_of(mesh, rig), rig, names)
+    kept = share * np.clip(1.0 - (now - np.maximum(was, r) - r) / (0.6 * r), 0.0, 1.0)
+    take = kept + np.clip(mask - kept, 0.0, None) * np.clip((was - now) / r, 0.0, 1.0)
+    rows = np.nonzero((share > 1e-6) | (take > 1e-6))[0]
+    W = np.array([[new[i].get(n, 0.0) for n in names] for i in rows]).reshape(len(rows), len(names))
+    lost = np.nonzero(W.sum(axis=1) < 1e-4)[0]          # bone heat gave nothing: the nearest bone
+    if len(lost):
+        W[lost, _nearest_index(_points_of(mesh, rig)[rows[lost]], rig, names)] = 1.0
+    W /= W.sum(axis=1)[:, None]
+    if len(mesh.data.vertices) <= SMOOTH_MAX_VERTS:          # softened where the bones meet, as after a first bind; the share is soft already
+        M = np.zeros((len(mesh.data.vertices), len(names) + 1))
+        M[:, -1] = 1.0
+        M[rows] = np.hstack([W, np.zeros((len(rows), 1))])
+        _smooth_seams(M, mesh, names)
+        held_ = M[rows, :-1].sum(axis=1)
+        W = np.where((held_ > 1e-4)[:, None], M[rows, :-1] / np.maximum(held_, 1e-9)[:, None], W)
+    W *= take[rows][:, None]
+    for k, n in enumerate(names):
+        _write_group(mesh, n, rows, W[:, k])
+    others = {g.index: g.name for g in mesh.vertex_groups if g.name not in names and g.name in rig.data.bones and rig.data.bones[g.name].use_deform}
+    rest = {}
+    for i in rows:
+        free, had = 1.0 - take[i], [(g.group, g.weight) for g in mesh.data.vertices[i].groups if g.group in others and g.weight > 1e-6]
+        total = sum(w for _g, w in had)
+        if total > 1e-4:
+            for g, w in had:
+                rest.setdefault(others[g], []).append((i, w * free / total))
+        elif free > 1e-4 and HOLD in rig.data.bones:
+            rest.setdefault(HOLD, []).append((i, free))
+    for n, pairs in rest.items():
+        _write_group(mesh, n, [i for i, _w in pairs], [w for _i, w in pairs])
+    return len(rows)
 
 
 # ----------------------------------------------------------------------------------------------------------- round 4: bind from the proxy

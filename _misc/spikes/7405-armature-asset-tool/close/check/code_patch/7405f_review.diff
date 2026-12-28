@@ -1,0 +1,465 @@
+diff -ruN bfa_rigging/README.md bfa_rigging/README.md
+--- bfa_rigging/README.md	2026-12-28 00:12:24.984030100 -0500
++++ bfa_rigging/README.md	2026-12-28 01:30:44.516513600 -0500
+@@ -3,7 +3,7 @@
+ Two tools in Armature Edit Mode, each with its own tool settings, guide, tool shelf panel (tab "Rig"), sidebar properties and menu entries, all in Armature Edit Mode only:
+ 
+ * **Build Rig from Assets**: an armature asset (an arm, a leg, a spine, or one you made) is dragged from the asset shelf onto a model. Its joints show as handles, you correct what needs correcting,
+-  and **Build** makes the bones, binds the mesh. You stay in Edit Mode, with the Tweak tool. No code and no nodes.
++  and **Build** makes the bones and binds the mesh. You stay in Edit Mode, with the Tweak tool. No code and no nodes.
+ * **Make Armature Asset**: guided steps that turn bones of your own into an asset for the shelf.
+ 
+ Research code for the Bforartists animation and rigging work (issues #7178, #7288, #7324, #7382, #7394, #7405);
+@@ -20,7 +20,7 @@
+    tool settings) a limb gets its other side; added without it, **Mirror to Other Side** (beside that button) does it afterwards. The two follow each other; so do the left and right socket of a spine.
+ 4. A spine's sockets are hot zones while a limb is dragged, also before the spine is built: release on one and the limb starts there and follows the mesh from there. The guide says what it is attached to.
+ 5. Drag handles (**Snap** in the tool settings is on by default and Ctrl turns it the other way while held; Shift: fine, G: move the selected ones, drag over empty space: box select). A **double-click** on another asset switches to it. F flips the root end, X removes the asset. The flips are buttons in the tool settings, the tool shelf and the header menu; the sidebar holds properties.
+-6. **Build** (or Enter) makes all waiting assets in one undo step stays in Edit Mode and picks the Tweak tool; Ctrl+Z goes back to the waiting assets. The mesh is bound by default (not where it already follows another
++6. **Build** (or Enter) makes all waiting assets in one undo step, stays in Edit Mode and picks the Tweak tool; Ctrl+Z goes back to the waiting assets. The mesh is bound by default (not where it already follows another
+    armature or is shared or linked data); the options are in the **Options** popover at the right of the tool settings.
+ 7. A built asset keeps its handles: drag one and **Apply**. **Remove** takes an asset out; removing the last one puts meshes, parents, vertex groups and modifiers back as they were before the first.
+ 
+diff -ruN bfa_rigging/adjust_ui.py bfa_rigging/adjust_ui.py
+--- bfa_rigging/adjust_ui.py	2026-12-28 00:12:29.861385700 -0500
++++ bfa_rigging/adjust_ui.py	2026-12-28 01:54:12.949230500 -0500
+@@ -435,8 +435,8 @@
+     @classmethod
+     def description(cls, context, properties):          # BFA #7405: what Ctrl does depends on the toggle, so the tooltip is made when asked for
+         on = context.scene.bfa_rig_snap
+-        return "Snap dragged handles to sockets, joints and the middle of the mesh: %s. Hold Ctrl while dragging to %s" % (
+-            "on" if on else "off", "move freely" if on else "snap")
++        what = "the program's own snap targets, its magnet is on" if context.scene.tool_settings.use_snap else "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
++        return "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s" % ("on" if on else "off", "move freely" if on else "snap", what)
+ 
+     @classmethod
+     def poll(cls, context):
+@@ -771,7 +771,7 @@
+         return bool(getattr(context.space_data, "show_toolshelf_tabs", False))
+ 
+     def shown(self, context):
+-        """the panel's operators: the same as the tool shows elsewhere while it is active, else the full list, greyed by their polls"""
++        """the panel's operators: the same as the tool shows elsewhere while it is active, else only those that work from here and pick the tool themselves"""
+         raise NotImplementedError
+ 
+     def draw(self, context):
+@@ -789,28 +789,25 @@
+ 
+ class VIEW3D_PT_bfa_rig_tools_build(_ShelfPanel, bpy.types.Panel):
+     bl_idname = "VIEW3D_PT_bfa_rig_tools_build"
+-    bl_label = "Build Rig from Assets"
++    bl_label = "Build Rig"          # short: a narrow tool shelf cuts a longer title
+ 
+     def shown(self, context):
+         from . import tool
+         if tool.build_on(context):
+             return entries(context) + [None, snap_entry(context)] + flip_entries()
+-        return [("bfa_rig.adjust_apply", "Build", 'CHECKMARK', dict(parents='ASK')), ("bfa_rig.adjust_cancel", "Cancel All", 'X', {}), None,
+-                ("bfa_rig.asset_remove", "Remove", 'TRASH', {}), ("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {}),
+-                ("bfa_rig.adjust_flip", "Flip Root", 'ARROW_LEFTRIGHT', {}), ("bfa_rig.adjust_flip_bend", "Flip Bend", 'UV_SYNC_SELECT', {})]
++        return [("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {})]
+ 
+ 
+ class VIEW3D_PT_bfa_rig_tools_make(_ShelfPanel, bpy.types.Panel):
+     bl_idname = "VIEW3D_PT_bfa_rig_tools_make"
+-    bl_label = "Make Armature Asset"
++    bl_label = "Asset"          # "Make Asset" is cut in the middle of the word
+     make = True
+ 
+     def shown(self, context):
+         from . import tool
+         if tool.make_on(context):
+             return make_entries(context)
+-        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}), ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {}), None,
+-                ("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), ("bfa_rig.part_test", "Test Drop", 'PLAY', {})]
++        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}), ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {})]
+ 
+ 
+ # --------------------------------------------------------------------------------------------- properties of the active asset
+diff -ruN bfa_rigging/hint.py bfa_rigging/hint.py
+--- bfa_rigging/hint.py	2026-12-27 23:43:15.554696400 -0500
++++ bfa_rigging/hint.py	2026-12-28 01:33:21.590402700 -0500
+@@ -215,7 +215,9 @@
+ 
+ def state_legend(context):
+     """BFA #7405: the tints of the assets' bones, shown under the guide's words while it is pointed at"""
+-    from . import states
++    from . import entry, states
++    if not entry.disp("states"):          # no legend of tints that are switched off
++        return []
+     seen = {e["state"] for e in states.entries(context.edit_object)}
+     return ["st_" + k for k in ("saved", "changed", "editing") if k in seen]
+ 
+diff -ruN bfa_rigging/overlay.py bfa_rigging/overlay.py
+--- bfa_rigging/overlay.py	2026-12-28 00:14:22.950682700 -0500
++++ bfa_rigging/overlay.py	2026-12-28 01:59:15.691733300 -0500
+@@ -78,6 +78,29 @@
+     _COL.clear()
+ 
+ 
++_KEPT = {}          # name -> (key, batch): shapes that stay the same from redraw to redraw
++
++
++def kept(name, key, draw):
++    """BFA #7405: what `draw()` collects, worked out again only when `key` is different: the tints of a rig with many assets cost more than the rest of the redraw"""
++    flush()
++    was = _KEPT.get(name)
++    if was is None or was[0] != key:
++        sh = gpu.shader.from_builtin('SMOOTH_COLOR')
++        _HELD[0] += 1
++        try:
++            draw()
++            was = _KEPT[name] = (key, batch_for_shader(sh, 'TRIS', {"pos": _POS, "color": _COL}) if _POS else None)
++        finally:
++            _HELD[0] -= 1
++            _POS.clear()
++            _COL.clear()
++    if was[1] is not None:
++        sh = gpu.shader.from_builtin('SMOOTH_COLOR')
++        sh.bind()
++        was[1].draw(sh)
++
++
+ @contextlib.contextmanager
+ def together():
+     """the shapes drawn inside are collected (flush)"""
+@@ -760,7 +783,7 @@
+ 
+ def forget(key):
+     """a view without a guide takes no clicks for one"""
+-    for d in (HIT, HINT, FADE, LAYOUT, LAST_LINE):
++    for d in (_KEPT, HIT, HINT, FADE, LAYOUT, LAST_LINE):
+         d.pop(key, None)
+     FADE.pop((key, "line"), None)
+ 
+@@ -1202,7 +1225,7 @@
+     left = min(x0, g["free"][0] + g["free"][1] - 8 * s - w)          # only a view with no room to the right moves it
+     a0 = y1 + 5 * s
+     rect = (round(left), round(a0), round(left + w), round(a0 + h))
+-    mid = rect[3] - 6 * s - LINE * s / 2 + 1 * s          # the first row's middle
++    mid = rect[3] - 6 * s - LINE * s / 2          # the first row's middle
+     return dict(rect=rect, rows=rows, foot=foot, shown=shown, alpha=alpha, lit=lit, lit_row=bool(one),
+                 icon=(rect[0] + (EDGE + ICON / 2) * s, mid))
+ 
+@@ -1260,7 +1283,7 @@
+             y -= LINE * s
+             # the line for what is under the cursor is in full ink, the others step back: no highlight, nothing looks selected
+             strong = tag_ is not None and tag_ == box["lit"]
+-            text(tx, y, part, small, (*ink[:3], ink_a * (1.0 if strong or not box["lit_row"] else 0.7)), shadow=False)
++            text(tx, y + (LINE * s - 0.7 * small) / 2, part, small, (*ink[:3], ink_a * (1.0 if strong or not box["lit_row"] else 0.7)), shadow=False)
+         for r in box["foot"]:
+             y -= (LINE + 4) * s
+             mx = tx
+@@ -1395,5 +1418,5 @@
+             bpy.app.timers.unregister(t)
+     for c in reversed(classes):
+         bpy.utils.unregister_class(c)
+-    for d in (FADE, LAYOUT, HIT, HINT, LAST_LINE, PRESS, _SHAPES, _PASS, _PASSES):
++    for d in (_KEPT, FADE, LAYOUT, HIT, HINT, LAST_LINE, PRESS, _SHAPES, _PASS, _PASSES):
+         d.clear()
+diff -ruN bfa_rigging/partedit.py bfa_rigging/partedit.py
+--- bfa_rigging/partedit.py	2026-12-27 23:57:50.363016300 -0500
++++ bfa_rigging/partedit.py	2026-12-28 01:30:44.515508700 -0500
+@@ -529,11 +529,11 @@
+     update_finder(c, rig)
+     if PE.get("coll"):
+         rig.data.collections_all[PE["coll"]]["bfa_rigging_contract"] = json.dumps(c, separators=(",", ":"))
++    elif PE.get("subset"):          # BFA #7405: an asset of some of the bones: a record of which and how (states.py). Not the contract of the whole armature
++        from . import states
++        states.note_draft(rig, PE["subset"], copy.deepcopy(c))
+     else:
+         C.write(rig, c)
+-        if PE.get("subset"):          # BFA #7405: an asset of some of the bones: the armature remembers which, for its state (states.py)
+-            from . import states
+-            states.note_draft(rig, PE["subset"], copy.deepcopy(c))
+     return c
+ 
+ 
+@@ -592,7 +592,7 @@
+     if err:
+         return False, err + warn
+     source_description(rig, c)
+-    if c["name"] != rig.name:
++    if c["name"] != rig.name and not (PE.get("coll") or PE.get("subset")):          # BFA #7405: an asset of some of the bones names its copy, never the armature it comes from
+         rig.name = c["name"]
+         c["name"] = rig.name
+         PE["rig"] = rig.name
+@@ -606,8 +606,13 @@
+         source, bones = rig.name, json.loads(rig.data.collections_all[PE["coll"]]["bfa_rigging_bones"]) if PE.get("coll") else sorted(PE["subset"])
+         coll, subset = PE.get("coll"), PE.get("subset")
+         kept = copy.deepcopy(c)          # with the names of the armature it comes from
+-        _replace_saved(rig, bones)
++        old, was = _step_aside(rig, bones)
+         ok, msgs = _mark_dropped_copy(context, rig, c)
++        if old is not None:
++            if ok:
++                _discard(old)
++            else:
++                old.name = was
+         if ok:
+             kept["name"] = LAST["name"]
+             states.note_saved(bpy.data.objects[source], bones, kept, LAST["name"])
+@@ -643,13 +648,20 @@
+     return True, warn
+ 
+ 
+-def _replace_saved(rig, bones):
+-    """BFA #7405: saving an asset of the same bones again replaces the copy made last time, so the shelf keeps one asset of that name and not .001, .002"""
++def _step_aside(rig, bones):
++    """BFA #7405: saving an asset of the same bones again replaces the copy made last time, so the shelf keeps one asset of that name and not .001, .002. The old copy gives up
++    its name first and is removed once the new one is saved. -> (the old copy, its name) or (None, "")"""
+     from . import states
+     rec = states.record_of(rig, bones)
+-    old = bpy.data.objects.get(rec["target"]) if rec and rec["target"] != rig.name else None
+-    if old is None or old.type != 'ARMATURE' or old.asset_data is None or old.mode != 'OBJECT':
+-        return
++    old = states.saved_copy(rec) if rec else None
++    if old is None or old == rig or old.asset_data is None or old.mode != 'OBJECT':
++        return None, ""
++    was = old.name
++    old.name = was + " (replaced)"
++    return old, was
++
++
++def _discard(old):
+     data = old.data
+     bpy.data.objects.remove(old)
+     if data.users == 0:
+diff -ruN bfa_rigging/states.py bfa_rigging/states.py
+--- bfa_rigging/states.py	2026-12-28 00:14:15.074908900 -0500
++++ bfa_rigging/states.py	2026-12-28 01:59:15.691733300 -0500
+@@ -3,12 +3,15 @@
+ 
+ An asset made from selected bones is a copy in an armature of its own, so the armature it came from kept no trace of it. It now carries a record of its assets on its data
+ (KEY, a JSON list): the bone names (empty: all bones), the asset's contract with the names of this armature, and what was saved (the contract's essence and the bones'
+-places). "Unsaved changes" is any difference from that. Assets built into a rig from the shelf are read from their bone collections.
++places, rolls and parents). "Unsaved changes" is a difference from that, or a saved asset that is no longer there; changed constraints and drivers are not noticed. Assets built into a rig from the shelf are read from their bone collections.
+ Make Armature Asset tints the bones by it (draw_tints), lists the assets in its sidebar (draw_list) and offers Edit Asset for a selection that is one (selected_entry).
+ """
+ import json
++import math
++import uuid
+ 
+ import bpy
++import numpy as np
+ from bpy.props import IntProperty
+ from mathutils import Vector
+ 
+@@ -18,6 +21,10 @@
+ from . import wizard as W
+ 
+ KEY = "bfa_rig_made"
++COPY = "bfa_rig_copy"          # on the saved armature object: the uid of the record it was saved from. Its name alone could be another armature's by now
++NEAR = 1e-4          # metres and radians: leaving and entering Edit Mode moves a bone by less
++_PARSED = dict(raw=None, recs=[], essence=[])          # the record as last read: every redraw asks for it several times
++_KEPT = dict(key=None, same=[])          # per asset on record: are its bones as they were saved, for the bones as they were when last asked
+ WORDS = dict(saved="saved", changed="unsaved changes", editing="being edited")
+ ICONS = dict(saved='CHECKMARK', changed='GREASEPENCIL', editing='RECORD_ON')
+ RANK = dict(saved=1, changed=2, editing=3)
+@@ -34,10 +41,15 @@
+ 
+ # --------------------------------------------------------------------------------------------- the record
+ def records(rig):
+-    try:
+-        return json.loads(rig.data.get(KEY, "[]"))
+-    except ValueError:
+-        return []
++    """the assets on record. Shared between calls: a caller that changes one works on a copy"""
++    raw = rig.data.get(KEY, "[]")
++    if raw != _PARSED["raw"]:
++        try:
++            recs = json.loads(raw)
++        except ValueError:
++            recs = []
++        _PARSED.update(raw=raw, recs=recs, essence=[_essence(r["contract"]) for r in recs])
++    return _PARSED["recs"]
+ 
+ 
+ def _write(rig, recs):
+@@ -47,16 +59,26 @@
+         del rig.data[KEY]
+ 
+ 
+-def _places(rig):
+-    """{bone: (head, tail)} in armature space, from the edit data while the armature is edited"""
+-    if rig.mode == 'EDIT':
+-        return {b.name: (b.head, b.tail) for b in rig.data.edit_bones}
+-    return {b.name: (b.head_local, b.tail_local) for b in rig.data.bones}
++def _signature(rig, bones):
++    """[[bone, its parent within the asset, head and tail in armature space, roll]] by name, from the edit data while the armature is edited"""
++    edit = rig.mode == 'EDIT'
++    of = rig.data.edit_bones if edit else rig.data.bones
++    names = sorted(bones or (b.name for b in of))
++    inside = set(names)
++    out = []
++    for n in names:
++        b = of.get(n)
++        if b is None:
++            continue
++        head, tail, roll = (b.head, b.tail, b.roll) if edit else (b.head_local, b.tail_local, bpy.types.Bone.AxisRollFromMatrix(b.matrix_local.to_3x3())[1])
++        out.append([n, b.parent.name if b.parent is not None and b.parent.name in inside else "", [round(x, 6) for x in (*head, *tail)], round(roll, 6)])
++    return out
+ 
+ 
+-def _signature(rig, bones, places=None):
+-    places = places or _places(rig)
+-    return [[n, [round(x, 4) for x in places[n][0]], [round(x, 4) for x in places[n][1]]] for n in sorted(bones or places) if n in places]
++def _same(a, b):
++    """two signatures, but for rounding"""
++    return len(a) == len(b) and all(p[:2] == q[:2] and all(abs(x - y) <= NEAR for x, y in zip(p[2], q[2]))
++                                    and abs(math.remainder(p[3] - q[3], math.tau)) <= NEAR for p, q in zip(a, b))
+ 
+ 
+ def _essence(c):
+@@ -65,6 +87,21 @@
+     return json.dumps([c.get("name"), c.get("kind"), c.get("plug"), v.get("joints"), v.get("sockets", [])], sort_keys=True)
+ 
+ 
++def _bones_kept(rig, recs, names):
++    """[bool] for `recs`. Comparing every bone at every call cost milliseconds with many assets, so it is done again only when a bone or the record is different"""
++    if rig.mode != 'EDIT':
++        return [_same(_signature(rig, r["bones"]), r["sig"]) for r in recs]
++    ebs = rig.data.edit_bones
++    at = np.empty(len(names) * 7, np.float32)
++    ebs.foreach_get("head", at[:len(names) * 3])
++    ebs.foreach_get("tail", at[len(names) * 3:len(names) * 6])
++    ebs.foreach_get("roll", at[len(names) * 6:])
++    key = (_PARSED["raw"], names, [b.parent.name if b.parent is not None else "" for b in ebs], at.tobytes())
++    if key != _KEPT["key"]:
++        _KEPT.update(key=key, same=[_same(_signature(rig, r["bones"]), r["sig"]) for r in recs])
++    return _KEPT["same"]
++
++
+ def record_of(rig, bones):
+     """the record of exactly these bones (None or empty: the whole armature), else None"""
+     key = sorted(bones or ())
+@@ -78,14 +115,32 @@
+ def note_saved(rig, bones, c, target):
+     """the asset of these bones was saved as the armature object `target`"""
+     key = sorted(bones or ())
+-    _put(rig, dict(name=c["name"], bones=key, target=target, contract=c, saved=_essence(c), sig=_signature(rig, key)))
++    uid = uuid.uuid4().hex if key else ""
++    if key:
++        bpy.data.objects[target][COPY] = uid
++    _put(rig, dict(name=c["name"], bones=key, target=target, uid=uid, contract=c, saved=_essence(c), sig=_signature(rig, key)))
++
++
++def saved_copy(rec):
++    """the armature object an asset of selected bones was saved as, also when it was renamed since; None when it is gone"""
++    if not rec["uid"]:
++        return None
++    ob = bpy.data.objects.get(rec["target"])
++    if ob is not None and ob.get(COPY) == rec["uid"]:
++        return ob
++    return next((o for o in bpy.data.objects if o.type == 'ARMATURE' and o.get(COPY) == rec["uid"]), None)
++
++
++def _is_there(rig, rec):
++    """the saved asset still exists and is still an asset"""
++    ob = saved_copy(rec) if rec["bones"] else rig
++    return ob is not None and ob.asset_data is not None
+ 
+ 
+ def note_draft(rig, bones, c):
+     """details of an asset were kept without saving (Done, Test Drop)"""
+-    rec = record_of(rig, bones) or dict(bones=sorted(bones or ()), target="", saved="", sig=[])
+-    rec.update(name=c["name"], contract=c)
+-    _put(rig, rec)
++    rec = record_of(rig, bones) or dict(bones=sorted(bones or ()), target="", uid="", saved="", sig=[])
++    _put(rig, dict(rec, name=c["name"], contract=c))
+ 
+ 
+ # --------------------------------------------------------------------------------------------- the assets of an armature
+@@ -93,18 +148,17 @@
+     """[dict(name, bones (set), whole, state, rec)] of every asset on the armature; `rec` is None for one built into it from the shelf"""
+     if rig is None or rig.type != 'ARMATURE':
+         return []
+-    places = _places(rig)
+-    every = set(places)
++    names = [b.name for b in (rig.data.edit_bones if rig.mode == 'EDIT' else rig.data.bones)]
++    every = set(names)
+     out = []
+     recs = records(rig)
+-    for r in recs:
+-        bones = {n for n in r["bones"] if n in places} if r["bones"] else every
++    for r, now, kept in zip(recs, _PARSED["essence"], _bones_kept(rig, recs, names)):
++        bones = every.intersection(r["bones"]) if r["bones"] else every
+         if not bones:
+             continue
+-        now = r["contract"]
+         if not r["bones"] and C.has(rig):
+-            now = C.read(rig)
+-        state = "saved" if r["saved"] and _essence(now) == r["saved"] and _signature(rig, r["bones"], places) == r["sig"] else "changed"
++            now = _essence(C.read(rig))
++        state = "saved" if r["saved"] and now == r["saved"] and kept and _is_there(rig, r) else "changed"
+         out.append(dict(name=r["name"], bones=bones, whole=not r["bones"], state=state, rec=r))
+     if not recs:          # an asset, or the draft of one, made before the armature kept a record
+         marked = rig.asset_data is not None and any(t.name == "bfa_rig_part" for t in rig.asset_data.tags)
+@@ -113,7 +167,7 @@
+     for coll in rig.data.collections_all:
+         if "bfa_rigging_anchors" not in coll:
+             continue
+-        bones = {n for n in json.loads(coll.get("bfa_rigging_bones", "[]")) if n in places}
++        bones = every.intersection(json.loads(coll.get("bfa_rigging_bones", "[]")))
+         if bones and not any(e["bones"] == bones for e in out):
+             out.append(dict(name=coll.name, bones=bones, whole=False, state="saved", rec=None))
+     _mark_edited(rig, every, out)
+@@ -159,6 +213,7 @@
+                 state[n] = e["state"]
+     s = A.ui_scale()
+     M = rig.matrix_world
++    shapes = []
+     for n in sorted(state, key=lambda n: RANK[state[n]]):
+         b = rig.data.edit_bones.get(n)
+         if b is None or b.hide:
+@@ -167,9 +222,14 @@
+         if a is None or c is None:
+             continue
+         r = max(5.0 * s, min(18.0 * s, 0.14 * ((Vector(c) - Vector(a)).length)))
+-        col = colour(state[n])
+-        fill, edge = ALPHA[state[n]]
+-        overlay.capsule(a, c, r, (*col, fill), (*col, edge), (2.2 if state[n] == 'editing' else 1.3) * s)
++        shapes.append((a, c, r, state[n]))
++    colours = {k: colour(k) for k in set(state.values())}
++
++    def draw():
++        for a, c, r, k in shapes:
++            fill, edge = ALPHA[k]
++            overlay.capsule(a, c, r, (*colours[k], fill), (*colours[k], edge), (2.2 if k == 'editing' else 1.3) * s)
++    overlay.kept(region.as_pointer(), (shapes, colours, s, overlay.smooth()), draw)
+ 
+ 
+ def draw_list(layout, context):
+diff -ruN bfa_rigging/testdrop.py bfa_rigging/testdrop.py
+--- bfa_rigging/testdrop.py	2026-12-27 23:57:50.332385500 -0500
++++ bfa_rigging/testdrop.py	2026-12-28 01:34:22.239334500 -0500
+@@ -95,7 +95,7 @@
+     """from the asset details: -> True when the drop of the test is under way"""
+     from . import tool, entry, drop
+     rig = P.rig_of()
+-    state = dict(asset=rig.name, name=P.PE["c"]["name"], contract=copy.deepcopy(P.PE["c"]), coll=P.PE.get("coll"),
++    state = dict(asset=rig.name, selected=[o.name for o in context.view_layer.objects if o.select_get()], name=P.PE["c"]["name"], contract=copy.deepcopy(P.PE["c"]), coll=P.PE.get("coll"),
+                  subset=sorted(P.PE["subset"]) if P.PE.get("subset") else None, temp=P.PE.get("temp_object"))
+     if context.mode == 'EDIT_ARMATURE':          # one Ctrl+Z from the test leads back here, with this tool
+         tool.flush()
+@@ -156,6 +156,9 @@
+         return True
+     _only(context, rig)
+     bpy.ops.object.mode_set(mode='EDIT')
++    for n in state.get("selected", ()):          # after Edit Mode is entered: a selected armature would be taken into it
++        if n in context.view_layer.objects:
++            context.view_layer.objects[n].select_set(True)
+     LATER.clear()
+     if reopen:
+         open_details(context, rig, state)
+diff -ruN bfa_rigging/tool.py bfa_rigging/tool.py
+--- bfa_rigging/tool.py	2026-12-27 23:43:15.514348000 -0500
++++ bfa_rigging/tool.py	2026-12-28 01:30:44.516011300 -0500
+@@ -437,6 +437,8 @@
+         for w in bpy.context.window_manager.windows:
+             status(w.workspace, False)
+     STATE["on"], STATE["sig"], STATE["words"] = False, None, None
++    from . import testdrop
++    testdrop.LATER.clear()          # BFA #7405: names an armature of the file that is left
+     W.end()
+     P.end_session(quiet=True)
+     A.end_session(quiet=True)

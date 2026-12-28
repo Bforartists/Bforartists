@@ -1,7 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""BFA #7405: the Armature Asset tool, a real tool of the Armature Edit Mode tool shelf (like the puppet tool). It is the one way in: no mode of its own, no mirrored mode keys.
+"""BFA #7405: two tools of the Armature Edit Mode tool shelf, two tasks that are never mixed (after the hands-on test: one tool for both left it unclear what was being edited).
 
-While it is the active tool in Armature Edit Mode:
+  Build Rig from Assets   drop assets from the shelf, adjust the handles (they place THIS drop), Build. Only while it is active: the handle editor and its guide.
+  Make Armature Asset     the guided steps and the asset details (they edit the ASSET itself).
+The asset shelf shows in all of Armature Edit Mode: a drag from it picks Build Rig from Assets, whatever tool was active.
+
+The session of waiting assets belongs to the build tool and stays on the armature while the other tool is used. A suspended guided step is kept the same way.
+
+While one of them is the active tool in Armature Edit Mode:
   * the armature's bones stay Blender's to draw (the Overlays switch is the artist's own); overlay.py lays a light veil over them so the handles stand out;
   * a session (adjust.py) holds the handles of the armature's assets; it is read again when the bones change.
 When another tool is picked or Edit Mode is left, what waits for Build is KEPT and comes back with the tool: leaving a tool must never lose work, and building behind the artist's
@@ -17,8 +23,12 @@ from . import adjust as A
 from . import partedit as P
 from . import wizard as W
 
-TOOL_ID = "bfa_rig.asset_tool"
-ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "asset_tool")
+TOOL_ID = "bfa_rig.asset_tool"          # Build Rig from Assets
+MAKE_ID = "bfa_rig.make_tool"          # Make Armature Asset
+TOOLS = (TOOL_ID, MAKE_ID)
+_ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
+ICON = os.path.join(_ICONS, "ops.armature.rig_build_from_assets")          # BFA #7405: the two tools' own icons, in the format of the tool shelf's (.dat)
+ICON_MAKE = os.path.join(_ICONS, "ops.armature.rig_make_asset")
 STATE = dict(on=False, sig=None, kept=None)
 _handles = []
 
@@ -32,24 +42,61 @@ def _tool_idname(workspace):
     return t.idname if t is not None else ""
 
 
+def which(context):
+    """the id of the active tool of ours in Armature Edit Mode, else "" """
+    if context.mode != 'EDIT_ARMATURE' or context.workspace is None:
+        return ""
+    t = _tool_idname(context.workspace)
+    return t if t in TOOLS else ""
+
+
 def tool_on(context):
-    return context.mode == 'EDIT_ARMATURE' and context.workspace is not None and _tool_idname(context.workspace) == TOOL_ID
+    return bool(which(context))
+
+
+def build_on(context):
+    return which(context) == TOOL_ID
+
+
+def make_on(context):
+    return which(context) == MAKE_ID
+
+
+def wizard_on(context):
+    """the guided steps run and their tool is the active one (with the build tool active they are suspended, not ended)"""
+    return W.active() and make_on(context)
+
+
+def details_on(context):
+    return P.active() and make_on(context)
+
+
+def making(context):
+    return wizard_on(context) or details_on(context)
 
 
 def session_here(context):
-    """True when the armature being edited is the one the session (or the wizard, or the asset details) is about"""
+    """True when the armature being edited is the one the active tool is working on"""
     ob = context.edit_object
     if ob is None:
         return False
-    if W.active():
-        return W.WZ.get("rig") == ob.name
-    if P.active():
-        return P.PE.get("rig") in (ob.name, "")
+    if make_on(context):
+        if W.active():
+            return W.WZ.get("rig") == ob.name
+        if P.active():
+            return P.PE.get("rig") in (ob.name, "")
+        return False
     return A.ADJ.get("rig") == ob.name
 
 
-def activate(context):
-    """pick the tool (from a button, a menu or after a drop) and show what it works with. The artist is in Armature Edit Mode."""
+def icon_value(path):
+    """BFA #7405: a tool icon as a number a button can carry, loaded as the tool shelf loads it"""
+    from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
+    return ToolSelectPanelHelper._icon_value_from_icon_handle(path)
+
+
+def activate(context, idname=TOOL_ID):
+    """pick one of the two tools (from a button, a menu or after a drop) and show what it works with. The artist is in Armature Edit Mode."""
     areas = [context.area] if context.area is not None and context.area.type == 'VIEW_3D' else []
     areas += [a for w in context.window_manager.windows for a in w.screen.areas if a.type == 'VIEW_3D']
     for a in areas:
@@ -58,38 +105,55 @@ def activate(context):
         if region is None or window is None:
             continue
         with context.temp_override(window=window, area=a, region=region):
-            bpy.ops.wm.tool_set_by_id(name=TOOL_ID)
+            bpy.ops.wm.tool_set_by_id(name=idname)
+        a.tag_redraw()
         sync(force=True)
         return True
     return False
 
 
 # --------------------------------------------------------------------------------------------- the life of the session
+def _view_hint(context):
+    """BFA #7405 (review): the mouse button that turns the view in the artist's own keymap (Bforartists: right, Blender: middle; it always said middle), none when it is no plain
+    button"""
+    km = context.window_manager.keyconfigs.user.keymaps.get("3D View")
+    icons = dict(RIGHTMOUSE='MOUSE_RMB', MIDDLEMOUSE='MOUSE_MMB')
+    for k in km.keymap_items if km is not None else ():
+        if k.idname == "view3d.rotate" and k.active and k.type in icons and not (k.shift or k.ctrl or k.alt):
+            return [(icons[k.type], "Rotate view")]
+    return []
+
+
 def _status_hints(header, context):
     """the status bar while the tool is on: the tool's keys, not the armature's stock ones"""
     lay = header.layout
-    if W.active() or P.active():          # BFA #7405: the guided steps and the asset details have other keys
+    if make_on(context) and not (W.active() or P.active()):
+        for icon, text in [('MOUSE_LMB', "Select a bone"), ('MOUSE_LMB_DRAG', "Box select")] + _view_hint(context):
+            lay.label(text=text, icon=icon)
+        return
+    if make_on(context):          # BFA #7405 (review): the guided steps and the asset details have other keys
         done = "Next" if W.active() else "Done"
-        for icon, text in (('MOUSE_LMB', "Pick a joint"), ('EVENT_RETURN', done), ('EVENT_BACKSPACE', "Back"), ('EVENT_ESC', "Leave"), ('MOUSE_MMB', "Rotate view")):
+        for icon, text in [('MOUSE_LMB', "Pick a joint"), ('EVENT_RETURN', done), ('EVENT_BACKSPACE', "Back"), ('EVENT_ESC', "Leave")] + _view_hint(context):
             if text != "Back" or W.active():
                 lay.label(text=text, icon=icon)
         return
     p = A.current()
-    keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"), ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap"), ('EVENT_G', "Move selected")]
+    keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"), ('EVENT_SHIFT', "Fine"),
+            ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"), ('EVENT_G', "Move selected")]
     if p is not None:          # BFA #7405: a key is named only while it does something
         keys.append(('EVENT_X', "Remove asset"))
         if p["kind"] == "new" and len(p["joint_names"]) > 1:
             keys.append(('EVENT_F', "Flip root end"))
     if waiting():
         keys.append(('EVENT_RETURN', "Build" if A.pending_new() else "Apply"))
-    for icon, text in keys + [('EVENT_ESC', "Cancel drag"), ('MOUSE_MMB', "Rotate view")]:
+    for icon, text in keys + [('EVENT_ESC', "Cancel drag")] + _view_hint(context):
         lay.label(text=text, icon=icon)
 
 
 def _status_words():
     """what the words of the status bar depend on"""
     p = A.current()
-    return (W.active(), P.active(), p is not None and (p["kind"], len(p["joint_names"]) > 1), bool(A.ADJ and A.pending()), bool(A.ADJ and A.pending_new()))
+    return (which(bpy.context), bpy.context.scene.bfa_rig_snap, W.active(), P.active(), p is not None and (p["kind"], len(p["joint_names"]) > 1), bool(A.ADJ and A.pending()), bool(A.ADJ and A.pending_new()))
 
 
 def status(workspace, on=None):
@@ -104,7 +168,7 @@ def _open_sidebar():
     if STATE.get("tab_done"):
         return
     for w in bpy.context.window_manager.windows:
-        if _tool_idname(w.workspace) != TOOL_ID:
+        if _tool_idname(w.workspace) not in TOOLS:
             continue
         for a in w.screen.areas:
             if a.type != 'VIEW_3D':
@@ -128,7 +192,7 @@ def _edited_rig():
     """the armature in Edit Mode of the first window whose tool is ours, else None"""
     for w in bpy.context.window_manager.windows:
         ob = w.view_layer.objects.active
-        if ob is not None and ob.type == 'ARMATURE' and ob.mode == 'EDIT' and _tool_idname(w.workspace) == TOOL_ID:
+        if ob is not None and ob.type == 'ARMATURE' and ob.mode == 'EDIT' and _tool_idname(w.workspace) in TOOLS:
             return ob
     return None
 
@@ -151,9 +215,11 @@ def _say(text):
 
 def sync(force=False):
     """called by a timer while the add-on is on: keep the views and the session in step with the tool"""
-    from . import editor
+    from . import editor, testdrop, drop
     if editor.busy():
         return
+    if not bpy.app.background and not drop._session_handles:
+        testdrop.watch()
     rig = _edited_rig()
     if rig is None:
         if STATE["on"]:
@@ -164,7 +230,7 @@ def sync(force=False):
                     status(w.workspace, False)
             n = waiting()
             if n:
-                _say("%d armature asset%s kept, not built: pick the Armature Asset tool to go on" % (n, "" if n == 1 else "s"))
+                _say("%d asset%s still waiting, not built: pick Build Rig from Assets to go on" % (n, "" if n == 1 else "s"))
             elif A.ADJ:
                 A.end_session(quiet=True)
             STATE["sig"] = None
@@ -177,20 +243,26 @@ def sync(force=False):
         if not drop._session_handles:          # a drag from the shelf writes its own words there
             from bl_ui.space_statusbar import STATUSBAR_HT_header
             words = _status_words()
+            words = tuple((_tool_idname(w.workspace),) for w in bpy.context.window_manager.windows) + words
             if words != STATE.get("words") or STATUSBAR_HT_header.draw is not _status_hints:          # BFA #7405: only then: setting it on every tick redrew the bar 7 times a second
                 for w in bpy.context.window_manager.windows:
-                    if _tool_idname(w.workspace) == TOOL_ID:
+                    if _tool_idname(w.workspace) in TOOLS:
                         with bpy.context.temp_override(window=w):          # a timer has no window of its own: given one, so that the bar is redrawn
                             status(w.workspace, True)
                 STATE["words"] = words
         _open_sidebar()
+    picked = tuple(_tool_idname(w.workspace) for w in bpy.context.window_manager.windows)
+    if picked != STATE.get("picked"):          # BFA #7405: the other tool: every place that shows its operators is drawn again (the guided steps return below without one)
+        STATE["picked"] = picked
+        A._redraw()
     for editor_, data in ((W, W.WZ), (P, P.PE)):          # BFA #7394 (recheck fix): the armature of the wizard or the asset details is gone: nothing to come back to
         if editor_.active() and data.get("rig") and data["rig"] not in bpy.data.objects:
             (W.end if editor_ is W else P.end_session)()
             print("BFA_RIG: closed, the armature is gone")
     if W.active() or P.active():
-        return
-    if A.ADJ.get("rig") != rig.name and A.ADJ.get("rig", "") not in bpy.data.objects:          # BFA #7405: renamed: the same armature under a new name; deleted: nothing to wait for
+        if any(_tool_idname(w.workspace) == MAKE_ID for w in bpy.context.window_manager.windows):
+            return          # the guided steps change nothing of the build session; with the build tool active they are suspended and the session goes on
+    if A.ADJ.get("rig") != rig.name and A.ADJ.get("rig", "") not in bpy.data.objects:          # BFA #7405 (review): renamed: the same armature under a new name; deleted: nothing to wait for
         if A.ADJ.get("rig_uid") == rig.session_uid:
             A.ADJ["rig"] = rig.name
         elif not any(o.session_uid == A.ADJ.get("rig_uid") for o in bpy.data.objects):
@@ -263,27 +335,48 @@ def _tick():
 RESUME = "bfa_rig_resume_edit"          # on the armature, inside the two undo steps only: after an undo or redo that lands on one of them, Edit Mode is entered again
 
 
-def _global_step(context, rig, message):
+def _global_step(context, rig, message, marks=()):
     """a whole-file undo step taken in Object Mode, then back into Edit Mode"""
     bpy.ops.object.mode_set(mode='OBJECT')
-    rig[RESUME] = True
+    marks = dict(marks)
+    marks[RESUME] = True
+    for k, v in marks.items():
+        rig[k] = v
     bpy.ops.ed.undo_push(message=message)
-    del rig[RESUME]
+    for k in marks:
+        del rig[k]
     bpy.ops.object.mode_set(mode='EDIT')
 
 
-def file_step(context, message, work):
+TOOL_BACK = "bfa_rig_resume_tool"          # BFA #7405: on the step before: an undo that lands there picks this tool again (the tool is no part of undo)
+TOOL_AFTER = "bfa_rig_redo_tweak"          # BFA #7405: on the step after a Build: redo lands on the Tweak tool again
+TWEAK = "builtin.select"          # the stock Tweak tool of Armature Edit Mode
+
+
+def pick_tool(context, idname):
+    """set the Armature Edit Mode tool in every window where one of ours is active"""
+    for w in context.window_manager.windows:
+        for a in w.screen.areas:
+            region = next((r for r in a.regions if r.type == 'WINDOW'), None) if a.type == 'VIEW_3D' else None
+            if region is not None and _tool_idname(w.workspace) in TOOLS:
+                with context.temp_override(window=w, area=a, region=region):
+                    bpy.ops.wm.tool_set_by_id(name=idname)
+
+
+def file_step(context, message, work, tweak=False, back=""):
     """runs `work`, a change of the armature's bones AND of what Edit Mode's own undo does not keep (bone collections, drivers, weights, parents), so that ONE Ctrl+Z takes it
     back. Edit Mode's undo holds the edit bones only: stepping back over a Build with it left the collections and weights behind and crashed (found in the live test), so a
     whole-file step is taken before and after. The step before holds the waiting assets (keep.py), so Ctrl+Z brings them back. The operator calling this has no 'UNDO' of its own.
     `work` is all or nothing (restore.py) and takes no steps: when it fails, a step is taken here all the same, because an undo step must know the armature data that the
-    restore swapped in. -> what `work` returns"""
+    restore swapped in. -> what `work` returns. BFA #7405: `tweak`: when it worked, the Tweak tool is picked (a Build stays in Edit Mode; Ctrl+Z gives the build tool back);
+    `back`: the tool an undo of this step picks again"""
     from . import keep, restore
     rig = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
     if rig is not None:
         flush()
-        keep.remember_steps(rig)          # BFA #7405
-        _global_step(context, rig, "Before " + message)
+        keep.remember_steps(rig)          # BFA #7405 (review)
+        back = back or (TOOL_ID if tweak else "")
+        _global_step(context, rig, "Before " + message, {TOOL_BACK: back} if back else {})
     done = message
     try:
         with restore.holding():
@@ -295,12 +388,16 @@ def file_step(context, message, work):
         STATE["sig"] = None
         rig = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
         if rig is not None:
-            _global_step(context, rig, done)
+            after = tweak and done == message
+            _global_step(context, rig, done, {TOOL_AFTER: True} if after else {})
+            if after:
+                pick_tool(context, TWEAK)
         else:
             bpy.ops.ed.undo_push(message=done)
 
 
 def _resume():
+    redone = STATE.pop("redone", False)
     for w in bpy.context.window_manager.windows:
         ob = w.view_layer.objects.active
         if ob is not None and ob.type == 'ARMATURE' and ob.get(RESUME):
@@ -309,12 +406,28 @@ def _resume():
                 with bpy.context.temp_override(window=w):
                     bpy.ops.object.mode_set(mode='EDIT')
             STATE["sig"] = None
+        if ob is None or ob.type != 'ARMATURE':
+            continue
+        back, after = ob.get(TOOL_BACK), ob.get(TOOL_AFTER)
+        for k in (TOOL_BACK, TOOL_AFTER):
+            if k in ob:
+                del ob[k]
+        # BFA #7405: undo lands on the step before (the tool that was at work comes back), redo on the step after (Tweak again)
+        idname = TWEAK if redone and after else back if back and not redone else None
+        a = next((a for a in w.screen.areas if a.type == 'VIEW_3D'), None)
+        region = next((r for r in a.regions if r.type == 'WINDOW'), None) if a is not None else None
+        if idname and ob.mode == 'EDIT' and region is not None:
+            with bpy.context.temp_override(window=w, area=a, region=region):
+                bpy.ops.wm.tool_set_by_id(name=idname)
     return None
 
 
 # --------------------------------------------------------------------------------------------- handlers
 @persistent
 def _save_pre(*_a):
+    from . import testdrop          # BFA #7405: a test is never saved: it ends first, as by Back to Make Asset
+    if testdrop.rigs():
+        testdrop.in_view(testdrop.end)
     flush()
 
 
@@ -324,6 +437,8 @@ def _load_pre(*_a):
         for w in bpy.context.window_manager.windows:
             status(w.workspace, False)
     STATE["on"], STATE["sig"], STATE["words"] = False, None, None
+    from . import testdrop
+    testdrop.LATER.clear()          # BFA #7405: names an armature of the file that is left
     W.end()
     P.end_session(quiet=True)
     A.end_session(quiet=True)
@@ -332,9 +447,18 @@ def _load_pre(*_a):
 @persistent
 def _load_post(*_a):
     from . import keep
-    waits = [(o.name, keep.count(o)) for o in bpy.data.objects if o.type == 'ARMATURE' and keep.KEY in o]
+    from . import testdrop
+    if testdrop.rigs() and not bpy.app.background:          # BFA #7405: a file that holds a test (an auto save): it is taken out
+        bpy.app.timers.register(_drop_test, first_interval=0.1)
+    waits = [(o.name, keep.count(o)) for o in bpy.data.objects if o.type == 'ARMATURE' and keep.KEY in o and testdrop.MARK not in o]
     if waits and not bpy.app.background:
-        _say("%d armature asset%s for Build on %s: edit it with the Armature Asset tool" % (waits[0][1], " waits" if waits[0][1] == 1 else "s wait", waits[0][0]))
+        _say("%d asset%s for Build on %s: edit it with Build Rig from Assets" % (waits[0][1], " waits" if waits[0][1] == 1 else "s wait", waits[0][0]))
+
+
+def _drop_test():
+    from . import testdrop
+    testdrop.in_view(lambda context: testdrop.end(context, reopen=False))
+    return None
 
 
 @persistent
@@ -346,10 +470,16 @@ def _after_undo(*_a):
         bpy.app.timers.register(_resume, first_interval=0.0)
 
 
+@persistent
+def _after_redo(*_a):
+    STATE["redone"] = True
+    _after_undo()
+
+
 def _handlers():
     h = bpy.app.handlers
     return [(h.save_pre, _save_pre), (h.load_pre, _load_pre), (h.load_post, _load_post),
-            (h.undo_post, _after_undo), (h.redo_post, _after_undo)]
+            (h.undo_post, _after_undo), (h.redo_post, _after_redo)]
 
 
 # --------------------------------------------------------------------------------------------- the tool
@@ -362,19 +492,50 @@ def _draw_settings(context, layout, tool):
     adjust_ui.draw_settings(layout, context)
 
 
+def _draw_make_settings(context, layout, tool):
+    from . import adjust_ui
+    adjust_ui.draw_make_settings(layout, context)
+
+
+_HANDLE_KEYS = (
+    ("bfa_rig.tool_press", _key('LEFTMOUSE', any=True), None),
+    ("bfa_rig.tool_press", _key('LEFTMOUSE', 'DOUBLE_CLICK', any=True), None),          # or the mode's own double click would take it
+    ("bfa_rig.tool_hover", _key('MOUSEMOVE', 'ANY', any=True), None),
+)
+
+
+class BFA_RIG_WT_make(bpy.types.WorkSpaceTool):
+    bl_space_type = 'VIEW_3D'
+    bl_context_mode = 'EDIT_ARMATURE'
+    bl_idname = MAKE_ID
+    bl_label = "Make Armature Asset"
+    bl_description = ("Turn bones of your own into an armature asset for the shelf.\n"
+                      "Select the bones, then Start: what is it, where it bends, what plugs in, name and picture")
+    bl_icon = ICON_MAKE
+    bl_widget = None
+    bl_keymap = _HANDLE_KEYS + (
+        ("view3d.select_box", _key('LEFTMOUSE', 'CLICK_DRAG'), dict(properties=[("mode", 'SET')])),
+        ("bfa_rig.tool_key", _key('RET'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('NUMPAD_ENTER'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('ESC'), dict(properties=[("action", 'ESC')])),
+        ("bfa_rig.tool_key", _key('BACK_SPACE'), dict(properties=[("action", 'BACK')])),
+        ("bfa_rig.tool_key", _key('X'), dict(properties=[("action", 'REMOVE')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True), dict(properties=[("action", 'UNDO')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True, shift=True), dict(properties=[("action", 'REDO')])),
+    )
+    draw_settings = _draw_make_settings
+
+
 class BFA_RIG_WT_asset(bpy.types.WorkSpaceTool):
     bl_space_type = 'VIEW_3D'
     bl_context_mode = 'EDIT_ARMATURE'
     bl_idname = TOOL_ID
-    bl_label = "Armature Asset"
+    bl_label = "Build Rig from Assets"
     bl_description = ("Drag armature assets from the shelf onto your model, then drag their handles and Build.\n"
                       "Double-click another asset to switch to it; G moves the selected handles")
     bl_icon = ICON
     bl_widget = None
-    bl_keymap = (
-        ("bfa_rig.tool_press", _key('LEFTMOUSE', any=True), None),
-        ("bfa_rig.tool_press", _key('LEFTMOUSE', 'DOUBLE_CLICK', any=True), None),          # or the mode's own double click would take it
-        ("bfa_rig.tool_hover", _key('MOUSEMOVE', 'ANY', any=True), None),
+    bl_keymap = _HANDLE_KEYS + (
         ("bfa_rig.tool_grab", _key('G'), None),
         ("bfa_rig.tool_key", _key('RET'), dict(properties=[("action", 'ENTER')])),
         ("bfa_rig.tool_key", _key('NUMPAD_ENTER'), dict(properties=[("action", 'ENTER')])),
@@ -394,6 +555,7 @@ _screen_keys = []
 
 def register():
     bpy.utils.register_tool(BFA_RIG_WT_asset, separator=True, group=False)
+    bpy.utils.register_tool(BFA_RIG_WT_make, after={TOOL_ID}, group=False)
     for lst, fn in _handlers():
         if fn not in lst:
             lst.append(fn)
@@ -412,7 +574,7 @@ def register():
 
 
 def unregister():
-    for fn in (_tick, _resume):
+    for fn in (_tick, _resume, _drop_test):
         if bpy.app.timers.is_registered(fn):
             bpy.app.timers.unregister(fn)
     for w in bpy.context.window_manager.windows:
@@ -431,11 +593,12 @@ def unregister():
         if fn in lst:
             lst.remove(fn)
     A.end_session(quiet=True)
+    bpy.utils.unregister_tool(BFA_RIG_WT_make)
     bpy.utils.unregister_tool(BFA_RIG_WT_asset)
 
 
-def ensure(context, rig=None):
-    """Armature Edit Mode on `rig` (the armature being edited when None) with the tool active: where the wizard and the asset details run"""
+def ensure(context, rig=None, idname=TOOL_ID):
+    """Armature Edit Mode on `rig` (the armature being edited when None) with the tool `idname` active"""
     if rig is not None and context.edit_object != rig:
         if context.object is not None and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
@@ -443,5 +606,5 @@ def ensure(context, rig=None):
             o.select_set(o == rig)
         context.view_layer.objects.active = rig
         bpy.ops.object.mode_set(mode='EDIT')
-    if context.mode == 'EDIT_ARMATURE' and not tool_on(context):
-        activate(context)
+    if context.mode == 'EDIT_ARMATURE' and which(context) != idname:
+        activate(context, idname)

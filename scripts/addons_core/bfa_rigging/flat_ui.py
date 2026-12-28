@@ -383,12 +383,6 @@ def select(uid):
     A.select(uid)
 
 
-def remove_limb():
-    """take the active limb (and its mirrored twin) out of the session; its pieces are free again. Ctrl+Z brings it back"""
-    from . import adjust as A
-    return A.remove_new(A.ADJ["sel"])
-
-
 def model():
     """the active limb's model, None when the active asset is not a flat one waiting for Build"""
     from . import adjust as A
@@ -540,6 +534,31 @@ def restore(snap):
         else:
             flat_chain.set_from(m, state_)
         m["rev"] = next(_serial)
+
+
+def loose_words():
+    """BFA #7405 (review): "Loose: torso, head (drop a Spine)" for the pieces of the characters under work that no asset holds and no rig carries, else "": Build attaches only
+    what the assets hold, and a body with no Spine looked like a failed attach. The guide says it before Build, the report after (asked before the pieces are attached)"""
+    from . import adjust as A
+    mine = [p for p in limbs() if p.get("parent")]          # with Attach off nothing follows: that is the artist's own choice
+    if not mine:
+        return ""
+    taken = held()
+    names, body = [], False
+    for m in [p["model"] for p in mine]:
+        F = m["F"]
+        if "rigged" not in F.cache:          # asked at every redraw; a Build or an undo ends the session and this reading with it
+            F.cache["rigged"] = rigged(F)[0]
+        out = [F.by_id[i] for i in m["comp"] if i in F.by_id and i not in taken and i not in F.cache["rigged"] and i not in flat_chain.backdrops(F)]
+        torso = flat_chain.torso_of(F, m["comp"]) if out else None
+        body = body or torso in out
+        names += [q.id for q in out if q.id not in names]
+    if not names:
+        return ""
+    rig = A.rig_of()
+    spine = any(p["model"].get("spine") for p in mine) or (rig is not None and any(c.get("bfa_rig_kind") == "spine" for c in rig.data.collections_all))
+    what = ", ".join(names) if len(names) <= 3 else "%d pieces" % len(names)
+    return "Loose: %s (%s)" % (what, "drop a Spine" if body and not spine else "in no asset yet")
 
 
 def parent_questions():

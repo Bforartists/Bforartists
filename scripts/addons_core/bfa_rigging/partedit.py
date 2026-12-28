@@ -20,6 +20,7 @@ import bpy
 from mathutils import Vector
 from bpy_extras import view3d_utils
 
+from . import prefs_aa          # BFA #7405
 from . import contract as C
 from . import adjust as A
 from . import drop
@@ -31,12 +32,10 @@ PICK_PX = 16
 SNAP_PX = 22                  # a dragged handle snaps to the nearest bone end within this many pixels
 DOT_PX = 4
 OWN_SOCKET_MAX = 0.10         # a socket on a bone shorter than this share of the part's length is "own": the bone itself is the socket carrier
-COL_JOINT = (1.0, 0.8, 0.15, 1.0)
 COL_PLUG = (1.0, 0.55, 0.1, 1.0)
 COL_ACTIVE = (1.0, 1.0, 1.0, 1.0)
 COL_SOCKET = (0.45, 0.85, 1.0, 1.0)
 COL_DOT = (0.75, 0.8, 0.9, 0.8)
-COL_LINE = (1.0, 0.95, 0.55, 0.9)
 COL_RO = (0.7, 0.7, 0.75, 1.0)
 LABEL_GAP_PX = 34            # joint labels closer than this (px) to one already drawn are left out unless selected or hot
 LAST = {}                     # numbers of the last Save Armature Asset / save, read by the tests
@@ -459,8 +458,8 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     wizard.end(context)
     end_session(context, quiet=True)
     A.end_session(context, quiet=True)
-    from . import tool          # BFA #7405: the asset details are edited in Armature Edit Mode with the Armature Asset tool, no mode of their own
-    tool.ensure(context, rig)
+    from . import tool          # BFA #7405: the asset details are edited in Armature Edit Mode with Make Armature Asset, no mode of their own
+    tool.ensure(context, rig, tool.MAKE_ID)
     if rig is not None:
         rig.update_from_editmode()
     guessed = False
@@ -530,6 +529,9 @@ def write_draft():
     update_finder(c, rig)
     if PE.get("coll"):
         rig.data.collections_all[PE["coll"]]["bfa_rigging_contract"] = json.dumps(c, separators=(",", ":"))
+    elif PE.get("subset"):          # BFA #7405: an asset of some of the bones: a record of which and how (states.py). Not the contract of the whole armature
+        from . import states
+        states.note_draft(rig, PE["subset"], copy.deepcopy(c))
     else:
         C.write(rig, c)
     return c
@@ -565,9 +567,9 @@ def validate():
 
 def limb_warning():
     """The sentence about bones that are neither on the asset's chain nor its controls (contract.outside_limb), "" when there are none. Read while drawing, so it is kept for
-    the joints it was made for. A cut-out copy of a built rig is left alone: only its own bones are saved."""
+    the joints it was made for. A cut-out copy of a built rig and an asset of selected bones are left alone: only their own bones are saved."""
     rig = rig_of() if PE.get("active") else None
-    if rig is None or PE.get("coll"):
+    if rig is None or PE.get("coll") or PE.get("subset"):          # BFA #7405: an asset of selected bones: only those are saved
         return ""
     js = view()["joints"]
     key = (rig.name, len(rig.data.bones), tuple((j.get("bone"), j.get("end")) for j in js))
@@ -590,7 +592,7 @@ def mark_as_part(context):
     if err:
         return False, err + warn
     source_description(rig, c)
-    if c["name"] != rig.name:
+    if c["name"] != rig.name and not (PE.get("coll") or PE.get("subset")):          # BFA #7405: an asset of some of the bones names its copy, never the armature it comes from
         rig.name = c["name"]
         c["name"] = rig.name
         PE["rig"] = rig.name
@@ -599,8 +601,24 @@ def mark_as_part(context):
     v["id"] = c["id"]
     v["label"] = c.get("label") or c["name"]
     c["tile"] = c["id"] + ".png"
-    if PE.get("coll") or PE.get("subset"):          # BFA #7405: also "Make Asset from Selected Bones"
-        return _mark_dropped_copy(context, rig, c)
+    from . import states          # BFA #7405: the armature keeps a record of which bones are which asset
+    if PE.get("coll") or PE.get("subset"):          # BFA #7405: also "Start New Asset from Selected Bones"
+        source, bones = rig.name, json.loads(rig.data.collections_all[PE["coll"]]["bfa_rigging_bones"]) if PE.get("coll") else sorted(PE["subset"])
+        coll, subset = PE.get("coll"), PE.get("subset")
+        kept = copy.deepcopy(c)          # with the names of the armature it comes from
+        old, was = _step_aside(rig, bones)
+        ok, msgs = _mark_dropped_copy(context, rig, c)
+        if old is not None:
+            if ok:
+                _discard(old)
+            else:
+                old.name = was
+        if ok:
+            kept["name"] = LAST["name"]
+            states.note_saved(bpy.data.objects[source], bones, kept, LAST["name"])
+            # BFA #7405: the details stay open on the source, as for a whole armature: the caller reads them, and Test Drop is there
+            begin(context, bpy.data.objects[source], kept, subset=subset, coll=coll)
+        return ok, msgs
     C.write(rig, c)
     pts = [joint_pos(j) for j in v["joints"]]
     sps = [socket_pos(s) for s in v.get("sockets", [])]
@@ -624,9 +642,30 @@ def mark_as_part(context):
     drop._defs.clear()
     C.activate(c, rig.name)
     picture.clear()
+    states.note_saved(rig, None, C.read(rig), rig.name)          # BFA #7405
     LAST.update(tile=shot or png, picture=bool(shot), name=rig.name, joints=[j["id"] for j in v["joints"]], warnings=warn)
     PE["dirty"] = False
     return True, warn
+
+
+def _step_aside(rig, bones):
+    """BFA #7405: saving an asset of the same bones again replaces the copy made last time, so the shelf keeps one asset of that name and not .001, .002. The old copy gives up
+    its name first and is removed once the new one is saved. -> (the old copy, its name) or (None, "")"""
+    from . import states
+    rec = states.record_of(rig, bones)
+    old = states.saved_copy(rec) if rec else None
+    if old is None or old == rig or old.asset_data is None or old.mode != 'OBJECT':
+        return None, ""
+    was = old.name
+    old.name = was + " (replaced)"
+    return old, was
+
+
+def _discard(old):
+    data = old.data
+    bpy.data.objects.remove(old)
+    if data.users == 0:
+        bpy.data.armatures.remove(data)
 
 
 def _mark_dropped_copy(context, rig, c):
@@ -715,7 +754,8 @@ class BFA_RIG_GT_part_handle(bpy.types.Gizmo):
         return it[self.idx] if self.idx < len(it) else None
 
     def test_select(self, context, location):
-        if not PE.get("active"):
+        from . import overlay
+        if not PE.get("active") or overlay.button_under(context.region, location) is not None:          # BFA #7405: a button of the guide over a joint is the button's
             return -1
         it = self._item()
         if it is None:
@@ -789,7 +829,7 @@ class BFA_RIG_GGT_part(bpy.types.GizmoGroup):
     @classmethod
     def poll(cls, context):
         from . import tool
-        return bool(PE.get("active")) and tool.tool_on(context)
+        return bool(PE.get("active")) and tool.make_on(context)
 
     def _rebuild(self):
         self.gizmos.clear()
@@ -815,7 +855,7 @@ def _circle(c, right, up, r, n=20):
 
 def _shown():
     from . import tool          # BFA #7405
-    return PE.get("active") and tool.tool_on(bpy.context)
+    return PE.get("active") and tool.make_on(bpy.context)
 
 
 def _draw_view():
@@ -846,6 +886,7 @@ def _draw_view():
         r = A.px_world(region, rv3d, c, px * ui_scale())
         b = batch_for_shader(sh_l, 'LINE_STRIP', {"pos": [tuple(v) for v in _circle(c, right, up, r, 24)]})
         sh_l.bind()
+        sh_l.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
         sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
         sh_l.uniform_float("lineWidth", w)
         sh_l.uniform_float("color", col)
@@ -854,6 +895,7 @@ def _draw_view():
     def line(pts, col, w=2.0):
         b = batch_for_shader(sh_l, 'LINE_STRIP', {"pos": [tuple(v) for v in pts]})
         sh_l.bind()
+        sh_l.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
         sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
         sh_l.uniform_float("lineWidth", w)
         sh_l.uniform_float("color", col)
@@ -862,11 +904,13 @@ def _draw_view():
     if not ro and entry.disp("dots"):
         for n, e, p in candidates():                        # the dots: every bone end that could become a joint
             disc(p, DOT_PX, COL_DOT)
+    from . import overlay
+    mine = (*overlay.make_colour(), 1.0)          # BFA #7405: the make tool's own colour
     v = view()
     pts = [joint_pos(j) for j in v["joints"]]
     live = [p for p in pts if p is not None]
     if len(live) > 1:
-        line(live, COL_RO if ro else COL_LINE, 2.0)
+        line(live, COL_RO if ro else mine, 2.0)
     sel, hot = PE.get("sel"), PE.get("hot")
     plug = PE["c"]["plug"].get("joint")
     drag = PE.get("drag")
@@ -874,7 +918,7 @@ def _draw_view():
         is_sel, is_hot = sel == (kind, i), hot == (kind, i)
         if kind == "joint":
             j = v["joints"][i]
-            col = COL_RO if ro else (COL_PLUG if j["id"] == plug else COL_JOINT)
+            col = COL_RO if ro else (COL_PLUG if j["id"] == plug else mine)
             disc(p, HANDLE_PX * (1.25 if j["id"] == plug else 1.0), (col[0], col[1], col[2], 0.55))
             ring(p, HANDLE_PX * (1.5 if is_hot else 1.0), COL_ACTIVE if (is_hot or is_sel) else col, 3.0 if (is_hot or is_sel) else 2.0)
             if j["id"] == plug:
@@ -890,8 +934,12 @@ def _draw_view():
 
 
 def _draw_pixels():
-    if not _shown():
-        return
+    from . import overlay
+    if _shown() and not overlay.in_gizmos(bpy.context):          # BFA #7405: else the guide's canvas draws them, under the guide
+        _draw_labels()
+
+
+def _draw_labels():
     from . import entry
     if not entry.disp("labels"):          # BFA #7382: Display popover
         return

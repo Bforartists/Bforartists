@@ -7,5 +7,6 @@ Research record of the rigging kit's Armature Asset tool. Read in this order:
 3. `finish/FINISH.md`: the last step (stock mirror button, smaller interface script change, corrections to earlier numbers); `finish/second_check/` is its check.
 4. `NATIVE_NEEDS.md`: what a script cannot do well and a built-in version would need (entries 39 to 46).
 5. `intree/space_view3d.diff`: the change to the 3D View interface script against the round before.
+6. `close/CLOSE.md`: the closing round and the state of the code in this branch: two tools (Build Rig from Assets, Make Armature Asset), Build stays in Edit Mode, Snap, test drop and back, asset states, both tools on the tool shelf; `close/SPLIT.md` is the record of the split into two tools, `close/check/` and `close/earlier_checks/` are the independent checks, `close/TRY_ME.md` the hands-on list, `close/icons/` the drawn icons. Where this and an earlier record differ, this one is current.
 
 `tests/` and `sweeptests/` hold the test scripts; the test characters are not part of the record. `TRY_ME.md` lists the hands-on subjects with what to expect. `pictures/` shows the script-made test body only.

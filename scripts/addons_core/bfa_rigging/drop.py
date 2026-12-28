@@ -24,6 +24,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 from bpy.props import EnumProperty, StringProperty, BoolProperty, FloatProperty
 
+from . import prefs_aa          # BFA #7405
 from . import placement
 from . import tube
 from . import limb
@@ -49,8 +50,10 @@ COL_ATTACH = (1.0, 0.75, 0.3, 1.0)        # the line from a new part's root to t
 FINDER = "limb"                          # "limb" (round 3, view independent) or "tube" (round 2 ray walk, kept for comparison only)
 DEFAULT_LIMB_LENGTH = 0.70               # shoulder to fingertip of a part built on a socket with no mesh under it (the biped arm proportions)
 SOCKET_RADIUS = 0.05                     # a socket counts when the drop ray passes within 5 cm
+SNAP_PX = 30          # BFA #7405: a socket's hot zone on the screen during a drag, in interface pixels
 INVOKES = []                             # one record per invoke (tests read the real start event from here)
 _session_handles = []                    # live drop-preview handlers (a leak shows up here)
+STOPPED = [0]                            # BFA #7405: counted up to end a drop that still waits for its click (a test ended under it, testdrop.end)
 LAST_BUILT = {}                          # what the last build made, for "Remove last built part"
 SEARCH_BUDGET_MS = 20.0                  # a search that costs more than this is throttled to the newest mouse position
 MEASURE_VERTS = 20000                    # a mesh with more vertices than this is measured (proxy built) at its first hover, with "measuring..." shown first
@@ -168,10 +171,25 @@ def find_sockets(scene, kind="limb_root"):
     return out
 
 
-def nearest_socket(origin, direction, sockets, radius=SOCKET_RADIUS, t_range=None):
-    """index of the socket nearest to the ray line within `radius` (in front of the origin; t_range limits the depth), else None"""
-    hit = placement.find_socket(origin, direction, [(s["label"], s["pos"]) for s in sockets], radius, t_range)
-    return None if hit is None else hit[0]
+def same_side(sockets, k, point):
+    """BFA #7405: False when socket k is a left or right one and `point` (world: the cursor's hit, the limb's knee) lies clearly on the other side of the armature's middle.
+    Without this a leg dropped on +X could take the other hip when that one was nearer to the ray, and the two legs crossed."""
+    so = sockets[k]
+    rig = bpy.data.objects.get(so["armature"])
+    if so.get("side") not in ("L", "R") or rig is None or point is None:
+        return True
+    inv = rig.matrix_world.inverted()
+    xs = [(inv @ Vector(s["pos"])).x for s in sockets if s["armature"] == so["armature"] and s.get("side") in ("L", "R")]
+    centre = (min(xs) + max(xs)) / 2 if max(xs) - min(xs) > 1e-4 else 0.0
+    mine, theirs = (inv @ Vector(so["pos"])).x - centre, (inv @ Vector(point)).x - centre
+    return mine * theirs >= 0.0 or abs(theirs) < 0.25 * abs(mine)
+
+
+def nearest_socket(origin, direction, sockets, radius=SOCKET_RADIUS, t_range=None, point=None):
+    """index of the socket nearest to the ray line within `radius` (in front of the origin; t_range limits the depth; `point`: only sockets on its side), else None"""
+    ok = [k for k in range(len(sockets)) if same_side(sockets, k, point)]
+    hit = placement.find_socket(origin, direction, [(sockets[k]["label"], sockets[k]["pos"]) for k in ok], radius, t_range)
+    return None if hit is None else ok[hit[0]]
 
 
 # --------------------------------------------------------------------------------------------- geometry (data only)
@@ -380,6 +398,7 @@ def _draw_target(name):
             vp = gpu.state.viewport_get()
             bat = batch_for_shader(sh_l, 'LINES', {"pos": seg})
             sh_l.bind()
+            sh_l.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
             sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
             sh_l.uniform_float("lineWidth", 2.0)
             sh_l.uniform_float("color", (COL_TARGET_LINE[0], COL_TARGET_LINE[1], COL_TARGET_LINE[2], min(1.0, COL_TARGET_LINE[3] * (0.4 + 0.6 * k))))
@@ -407,6 +426,7 @@ def _draw_polylines(polylines):
     for p in polylines:
         batch = batch_for_shader(shader, 'LINE_STRIP', {"pos": [tuple(v) for v in p["points"]]})
         shader.bind()
+        shader.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
         shader.uniform_float("viewportSize", (vp[2], vp[3]))
         shader.uniform_float("lineWidth", p["width"])
         shader.uniform_float("color", p["colour"])
@@ -443,6 +463,7 @@ class DropSession:
 
     def begin(self, window, wm=None, workspace=None):
         self.window, self.wm, self.workspace = window, wm, workspace
+        self.stop_count = STOPPED[0]
         if window is not None:
             window.cursor_modal_set('CROSSHAIR')
         _preview["state"] = {"kind": "outside"}
@@ -587,14 +608,7 @@ def socket_only_tube(socket, variant, flip=False, fs=None):
     bfa_rig_socket_dir, in the socket armature's space) else along the socket bone's local +Y."""
     fs = fs or limb.finder_spec(variant)
     rig = bpy.data.objects.get(socket["armature"])
-    bone = rig.data.bones.get(socket["bone"]) if rig is not None else None
-    if bone is not None and "bfa_rig_socket_dir" in bone:
-        d = rig.matrix_world.to_3x3() @ Vector(tuple(bone["bfa_rig_socket_dir"]))
-    elif bone is not None:
-        d = rig.matrix_world.to_3x3() @ (bone.matrix_local.to_3x3() @ Vector((0, 1, 0)))
-    else:
-        d = Vector((0, 0, 1))
-    d.normalize()
+    d = _socket_dir(socket)
     L = fs["length_expected"] if fs.get("kind") != "trunk" else DEFAULT_LIMB_LENGTH
     pts = [Vector(socket["pos"]) + d * (L * i / 10.0) for i in range(11)]
     rad = [0.035] * 11
@@ -618,6 +632,8 @@ def leg_side_limit(cache, rig, local_point, side=None):
 
 def _socket_dir(so):
     """world direction a part dropped on this socket points (the socket's bfa_rig_socket_dir, else the socket bone's local +Y)"""
+    if so.get("dir") is not None:          # BFA #7405: a socket of an asset that waits for Build has no bone yet
+        return Vector(so["dir"]).normalized()
     rig = bpy.data.objects.get(so["armature"])
     bone = rig.data.bones.get(so["bone"]) if rig is not None else None
     if bone is not None and "bfa_rig_socket_dir" in bone:
@@ -730,9 +746,10 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         rig = _kit_rig_of(body) if body is not None else None
     st = dict(kind="ok" if t["ok"] else "doubtful", tube=t, sockets=sockets, socket_index=None, reason=t["reason"], variant=variant, ray=(o, d),
               target=body.name if body is not None else None, attach=None)
-    i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, t_range) if fs["kind"] != "trunk" else None
+    under = mine[0]["location"] if finder == "limb" and body is not None else None          # BFA #7405: a socket across the middle from the cursor is not meant
+    i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, t_range, under) if fs["kind"] != "trunk" else None
     if i is None and not t["ok"] and finder == "limb" and fs["kind"] != "trunk":
-        i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None)        # a socket under the cursor with no mesh to build into
+        i = nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None, under)        # a socket under the cursor with no mesh to build into
     if i is not None and body is not None and fs["kind"] != "trunk" and finder == "limb":
         # round 4: a socket is under the cursor: the part is the limb that STARTS at it. The cursor ray hits the trunk in front of the socket, so the
         # seed is the surface nearest to a point a little way out along the socket's direction (the limb's own side of the junction). Candidates: three
@@ -789,7 +806,8 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         # root joint. Said in the status bar and in the report line.
         root = t["joints"][0][1]
         near = [(k, (Vector(s["pos"]) - root).length) for k, s in enumerate(sockets) if s["armature"] == rig.name]
-        near = [x for x in near if x[1] <= REACH * max_radius * (get_cache(depsgraph, body).size_scale if body is not None else 1.0) / limb.ARM_RADIUS]
+        knee = t["joints"][1][1] if len(t["joints"]) > 1 else root
+        near = [x for x in near if x[1] <= REACH * max_radius * (get_cache(depsgraph, body).size_scale if body is not None else 1.0) / limb.ARM_RADIUS and same_side(sockets, x[0], knee)]
         if near:
             k = min(near, key=lambda x: x[1])[0]
             st["socket_index"] = k
@@ -1165,7 +1183,7 @@ def side_of(state, obj, fs=None):
 
 
 def _middle_x(obj, inv, joints):
-    """BFA #7405: the X between left and right in the object's own space: its origin, or the middle of the mesh when the origin is clearly beside that (a character
+    """BFA #7405 (review): the X between left and right in the object's own space: its origin, or the middle of the mesh when the origin is clearly beside that (a character
     imported with its origin elsewhere: a right arm was named Arm.L). A mesh that is one limb and no more says nothing about sides: its origin counts"""
     if obj.type != 'MESH':
         return 0.0
@@ -1205,6 +1223,26 @@ def prepare_build(context, state, body=None):
     return prep
 
 
+def _still_near(region, body, were, now, r):
+    """BFA #7405 (review): the limb the finder read, for a waiting asset whose handles were moved: without the vertices the joints moved away from by more than the reach `r`. It was given
+    up altogether after any moved handle, and a leg with a corrected knee left the sole of its foot on the floor"""
+    if region is None or not were or len(were) != len(now):
+        return None
+    c = np.empty(len(body.data.vertices) * 3, np.float32)
+    body.data.vertices.foreach_get("co", c)
+    M = np.array(body.matrix_world)
+    p = c.reshape(-1, 3).astype(np.float64) @ M[:3, :3].T + M[:3, 3]
+
+    def dist(chain):
+        d = np.full(len(p), np.inf)
+        for a, b in zip(chain, chain[1:]):
+            a, ab = np.array(a), np.array(b) - np.array(a)
+            t = np.clip(((p - a) @ ab) / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+            d = np.minimum(d, np.linalg.norm(p - (a + t[:, None] * ab), axis=1))
+        return d
+    return np.asarray(region, bool) & (dist(now) <= dist(were) + r)
+
+
 def build_from_state(context, state, defn, opts=None):
     """BFA #7382: the build, all or nothing: whatever goes wrong, the scene is put back as it was (restore.py) before the error goes on to the operator."""
     snap = restore.Snapshot(context, state, opts or {})
@@ -1233,7 +1271,7 @@ def _build_from_state(context, state, defn, opts=None):
     body = t.get("obj")
     if body is None and len(targets) == 1 and skin:
         body = targets[0]
-    multi_skin = bool(skin and len(targets) >= 2)       # BFA #7288: a group of meshes (a creature arm): the bones are built first, every mesh is skinned to them after
+    multi_skin = bool(skin and len(targets) >= 2)       # BFA #7288: a group of meshes (the alien arm): the bones are built first, every mesh is skinned to them after
     if not skin or multi_skin:
         body = None                       # bones only: nothing of the target is touched (multi_skin: the meshes are bound below)
     rec = defn["recipes"].get(variant)
@@ -1277,7 +1315,7 @@ def _build_from_state(context, state, defn, opts=None):
     weights_before = None
     if rig is not None and body is not None:
         weights_before = build_part.read_dense_weights(body)       # any size (restored for the vertices that changed only)
-    region = prep["region"] if (body is not None and not opts.get("moved")) else None          # the finder's patch gets full weight for every part; BFA #7288: not once an anchor was moved (the patch no longer matches the bones)
+    region = _still_near(prep["region"], body, opts.get("joints_were"), t["points"], 1.2 * max(t["radii"])) if (body is not None and opts.get("moved")) else prep["region"] if body is not None else None          # the finder's patch gets full weight for every part; BFA #7288: not once an anchor was moved (the patch no longer matches the bones)
     lm_ = landmarks_of(state)
     frame_obj = body if body is not None else (targets[0] if (len(targets) == 1 or multi_skin) else None)
     meta = dict(anchors_world={k: list(v) for k, v in lm_.items()}, moved=sorted(opts.get("moved", [])), skin=bool(body is not None or multi_skin), parent=bool(opts.get("parent_objects")),
@@ -1323,7 +1361,7 @@ def _build_from_state(context, state, defn, opts=None):
         for o in targets:
             ex = dict(name=o.name, groups=sorted(o.vertex_groups.keys()), parent=(o.parent.name if o.parent else None, o.parent_type, [list(r) for r in o.matrix_parent_inverse], o.parent_bone),
                       modifiers=[m.name for m in o.modifiers])
-            fresh = not build_part._is_bound(o, out)          # BFA #7405: bound already: only around the new bones, else the weights of the whole mesh were made anew
+            fresh = not build_part._is_bound(o, out)          # BFA #7405 (review): bound already: only around the new bones, else the weights of the whole mesh were made anew
             ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], fresh, mr, None).get("mode")
             ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], fresh, False, None, reach=1.6 * mr)
             extras.append(ex)
@@ -1492,11 +1530,22 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         wm.bfa_rig_variant = _wm_variant(wm, self.defn)
         self.flip_at_start = wm.bfa_rig_flip_root      # F during one drag must not flip the next drop too
         self.edit_rig = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
+        if self.edit_rig is not None and not bpy.app.background:
+            # BFA #7405: the shelf stands in Edit Mode under any tool. A drag or a click from it is the way into Build Rig from Assets: switched now, not on release, so that the
+            # guide, the handles and the keys are there while the asset is carried. Unfinished steps of Make Armature Asset are kept and go on when that tool is picked again
+            from . import tool, wizard, partedit
+            if not tool.build_on(context):
+                for editor_, data in ((wizard, wizard.WZ), (partedit, partedit.PE)):
+                    if editor_.active():
+                        data["kept"] = True
+                tool.activate(context)
         if self.edit_rig is not None:
             # BFA #7382: Armature Edit Mode: the bones the artist has just edited are only in the edit data; flush them to the armature's bones (still in Edit Mode) so the
             # sockets and the build see them, and only the armature being edited counts as a place to plug into
             self.edit_rig.update_from_editmode()
+            from . import adjust as A_
             self.sockets = [s for s in find_sockets(context.scene, self.defn["plug"]) if s["armature"] == self.edit_rig.name]
+            self.sockets += A_.waiting_sockets(self.edit_rig, self.defn["plug"])          # BFA #7405: a spine that waits offers its sockets already
         else:
             self.sockets = find_sockets(context.scene, self.defn["plug"])
         # round 4: mesh objects selected when the drag starts are the only targets; with none selected any mesh can be
@@ -1576,6 +1625,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             self.state = make_state(dg, context.scene, self.defn, _wm_variant(wm, self.defn), o, d, flip=wm.bfa_rig_flip_root, max_radius=wm.bfa_rig_max_radius,
                                     sockets=self.sockets, allowed=self.allowed, picked=picked)
             if self.edit_rig is not None:
+                self.snap_to_socket(context, dg, RegionView(region, rv3d), (event.mouse_x - region.x, event.mouse_y - region.y))
                 self.state["attach"] = None          # BFA #7382: in Armature Edit Mode the part goes into the armature being edited, not into the rig that deforms the mesh
         ensure_highlights(context.evaluated_depsgraph_get(), self.state.get("targets"))
         _preview["state"] = self.state
@@ -1583,6 +1633,31 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         _redraw_3d(context)
         self.last_cost = (time.perf_counter() - t0) * 1000.0
         self.last_end = time.perf_counter()
+
+    def snap_to_socket(self, context, dg, view, xy):
+        """BFA #7405: a socket is a hot zone on the screen: with the cursor on it the limb is the one that STARTS there and is read along the mesh from there, wherever in the
+        zone the release happens. Away from every zone the drop stays as read at the cursor"""
+        wm = context.window_manager
+        fs = limb.finder_spec(_wm_variant(wm, self.defn), (self.defn.get("finders") or {}).get(_wm_variant(wm, self.defn)))
+        if fs["kind"] == "trunk":
+            return
+        best, dist = None, SNAP_PX * context.preferences.system.ui_scale
+        for k, s in enumerate(self.sockets):
+            q = view.project(s["pos"])
+            if q is not None and math.hypot(q[0] - xy[0], q[1] - xy[1]) <= dist:
+                best, dist = k, math.hypot(q[0] - xy[0], q[1] - xy[1])
+        if best is None:
+            return
+        so = self.sockets[best]
+        o, d = view.ray_at(view.project(so["pos"]))
+        st = make_state(dg, context.scene, self.defn, _wm_variant(wm, self.defn), o, d, flip=wm.bfa_rig_flip_root, max_radius=wm.bfa_rig_max_radius, sockets=[so],
+                        allowed=self.allowed, picked=pick_target(dg, o, d, self.allowed))
+        if st.get("kind") != "ok" or st.get("socket_index") is None:          # no limb read from the socket itself: the one under the cursor, its root put on the socket
+            st = self.state
+            if st.get("kind") == "ok" and st.get("flat") is None:
+                st["tube"], _short = _rooted_on(st["tube"], so["pos"], _wm_variant(wm, self.defn), fs, wm.bfa_rig_max_radius)
+        st["sockets"], st["socket_index"], st["attach"], st["snapped"] = self.sockets, best, None, True
+        self.state = st
 
     @staticmethod
     def needs_measuring(body):
@@ -1661,6 +1736,8 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
 
     def _modal(self, context, event):
         wm = context.window_manager
+        if self.session.stop_count != STOPPED[0]:          # BFA #7405
+            return self.cancel_drop(context)
         if event.type in {'MIDDLEMOUSE', 'TRACKPADPAN', 'TRACKPADZOOM'}:
             return {'PASS_THROUGH'}
         if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:
@@ -1682,6 +1759,11 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             self.dirty = False
             self.search(context, event)
         elif event.type == 'LEFTMOUSE' and event.value == ('RELEASE' if self.release_mode else 'PRESS'):
+            if not self.release_mode and view3d_under_mouse(context.window, event.mouse_x, event.mouse_y) is None:
+                # BFA #7405 (review): a click on a tile carries the asset until the next click; a press outside a viewport (the next tile) ends that and is the shelf's again:
+                # it was swallowed, and the drag that began with it did nothing
+                self.cancel_drop(context)
+                return {'CANCELLED', 'PASS_THROUGH'}
             self.measuring = None
             self.search(context, event)
             return self.confirm(context)
@@ -1727,14 +1809,14 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         return {'FINISHED'}
 
     def add_to_tool(self, context, st):
-        """BFA #7405: in Armature Edit Mode nothing is built by the release: the asset gets its handles in the Armature Asset tool and waits for Build. A drop from a script in
+        """BFA #7405: in Armature Edit Mode nothing is built by the release: the asset gets its handles in Build Rig from Assets and waits for Build. A drop from a script in
         another mode that needs a look first goes the same way, into a new armature"""
         from . import adjust, tool, hint
         if context.mode != 'EDIT_ARMATURE':
             bpy.ops.bfa_rig.armature_assets_add()
         try:
             part, note = adjust.add_new(context, st, self.defn)
-            if not tool.tool_on(context):
+            if not tool.build_on(context):
                 tool.activate(context)
         except Exception as ex:
             import traceback

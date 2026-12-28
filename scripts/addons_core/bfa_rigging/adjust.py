@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The handle session of the Armature Asset tool (#7288, reworked #7405): the assets of one armature that have handles, the edits not applied yet, and Build / Apply.
+"""The handle session of Build Rig from Assets (#7288, reworked #7405): the assets of one armature that have handles, the edits not applied yet, and Build / Apply.
 The handles are moved by editor.py, drawn by overlay.py and switched on and off with the tool by tool.py. Nothing in the scene changes until Build / Apply.
 
 BFA #7405: one session for all three situations (straight after a drop, adjusting a built asset, several of both at once). Before this round a drop and a re-adjust were two
@@ -28,7 +28,7 @@ from . import attach
 from . import limb
 
 ADJ = {}              # the session
-GROUP_SKIN_MAX = 4      # a group of at most this many meshes (a creature arm: two) may be skinned; more is a pile of pieces: parenting only
+GROUP_SKIN_MAX = 4      # a group of at most this many meshes (the alien arm: two) may be skinned; more is a pile of pieces: parenting only
 MOVED_EPS = 0.0005    # an anchor that differs from the stored one by more than this (m) counts as changed
 LINK_DISTANCE = 0.002 # anchors of two parts closer than this (m) at the start are one point (a shared socket)
 _uid = itertools.count(1)
@@ -256,12 +256,12 @@ def bend_arrow(part):
 
 
 
-def reskin(rig, coll, mesh, deform_bones, part):
+def reskin(rig, coll, mesh, deform_bones, part, held=None):
     """automatic weights again for the deform bones of a rebuilt part, on the mesh it was skinned to: the new weights are blended in around the part over the old ones (the
     same code a part added to a rig uses: old weights scaled down by what the new bones take), and every vertex is made to sum to 1 again. Weights beyond the part's reach
     are not touched."""
     r = float(coll.get("bfa_rigging_envelope_radius", 0.04))
-    bind = build_part.bind_mesh(mesh, rig, deform_bones, False, 1.5 * r, None)
+    bind = build_part.bind_mesh(mesh, rig, deform_bones, False, 1.5 * r, None, held=held)
     fin = build_part.finalize_weights(mesh, rig, deform_bones, False, limb.preset_of(part["variant"]) == "spine", None, reach=1.6 * 1.5 * r)
     return dict(bind=bind.get("mode"), sum_min=fin.get("sum_min"), sum_max=fin.get("sum_max"))
 
@@ -290,10 +290,6 @@ def parts():
 
 def part(uid):
     return next((p for p in parts() if p["uid"] == uid), None)
-
-
-def index_of(uid):
-    return next((i for i, p in enumerate(parts()) if p["uid"] == uid), None)
 
 
 def current():
@@ -344,8 +340,9 @@ def select(uid, keep_handles=False):
 
 
 def compute_links():
-    """anchors of different assets that start on the same point are one: moving the shared shoulder socket moves the arm's shoulder too"""
-    flat = [(p["uid"], n, p["pos0"][n]) for p in parts() for n in p["joint_names"] + p["sock_names"]]
+    """anchors of different assets on the same point are one: moving the shared shoulder socket moves the arm's shoulder too. BFA #7405 (review): the points where they are now,
+    not where each asset started: a limb dropped on a socket that had been moved first was not linked to it"""
+    flat = [(p["uid"], n, p["pos"][n]) for p in parts() for n in p["joint_names"] + p["sock_names"]]
     links = []
     for i, (ua, na, pa) in enumerate(flat):
         for ub, nb, pb in flat[i + 1:]:
@@ -539,7 +536,7 @@ def _new_record(context, state, defn):
 
 
 def _settle_mesh_pair(p):
-    """BFA #7405: the side is read from the mesh object's own origin, so on a model away from it a left and a right arm dropped one by one were Arm.L and Arm.L.001. When an
+    """BFA #7405 (review): the side is read from the mesh object's own origin, so on a model away from it a left and a right arm dropped one by one were Arm.L and Arm.L.001. When an
     asset of the same kind and side is there on the same mesh and the middle of the mesh lies between the two, the outer one keeps its true side: L is +X, as everywhere"""
     ob = bpy.data.objects.get(p.get("obj_name") or "")
     if ob is None or p["side"] not in ("L", "R"):
@@ -571,10 +568,6 @@ def _record(context, state, defn):
     t = state["tube"]
     p["obj_name"] = t["obj"].name if t.get("obj") is not None else None
     if model is not None:          # BFA #7394 - a flat limb names its pieces in the model
-        used = {q["label"] for q in pending_new() if q.get("model") is not None}
-        base, k = p["label"], 2
-        while p["label"] in used:
-            p["label"], k = "%s %d" % (base, k), k + 1
         p["model"] = model
         p["objs"], p["skin"], p["parent"] = {}, False, True
         p["skin_info"] = dict(offered=False, default=False, warning=None, reasons=["flat target"])
@@ -585,7 +578,7 @@ def _record(context, state, defn):
     if len(objs) == 1:
         skin = attach.skin_info(objs[0], context.evaluated_depsgraph_get(), found, own=context.edit_object if context.mode == 'EDIT_ARMATURE' else None)
     elif 1 < len(objs) <= GROUP_SKIN_MAX:
-        # BFA #7405: off by default where binding would touch somebody else's work, the same rule as for one mesh
+        # BFA #7405 (review): off by default where binding would touch somebody else's work, the same rule as for one mesh
         each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=context.edit_object if context.mode == 'EDIT_ARMATURE' else None) for o in objs]
         why = next((i["warning"] for i in each if not i["default"] and i["warning"]), None) if found else None
         skin = dict(offered=all(i["offered"] for i in each), default=found and why is None, reasons=["several objects"],
@@ -607,6 +600,14 @@ def _record(context, state, defn):
     return p
 
 
+def unique_label(p):
+    """BFA #7405: the same limb dropped twice is two assets with two names, numbered as the program numbers data: Leg.L, Leg.L.001"""
+    used = {q["label"] for q in parts() if q is not p}
+    base, k = p["label"], 1
+    while p["label"] in used:
+        p["label"], k = "%s.%03d" % (base, k), k + 1
+
+
 def add_new(context, state, defn):
     """One more asset from a drop: it gets handles, nothing is built. With the armature's X-Axis Mirror on, the other side comes with it. -> (part, message or "")"""
     from . import mirror
@@ -614,6 +615,7 @@ def add_new(context, state, defn):
     open_session(rig)
     push_history()
     p = _new_record(context, state, defn)
+    unique_label(p)
     ADJ["parts"].append(p)
     note = ""
     if rig is not None and rig.data.use_mirror_x:
@@ -679,7 +681,7 @@ def taken_objects(p):
 
 def root_bone_socket(rig):
     """BFA #7405 (initializer): an armature with no asset yet has no socket; its root bone is offered as the first one -> bone name or None.
-    The untouched starter bone of Add > Armature Assets is not offered: it is removed by the first build."""
+    The untouched starter bone of Add > Armature > Rig from Assets is not offered: it is removed by the first build."""
     from . import entry
     if rig is None or has_assets(rig):
         return None
@@ -692,6 +694,61 @@ def root_bone_socket(rig):
     return roots[0].name
 
 
+def waiting_sockets(rig, kinds):
+    """BFA #7405: the sockets of the assets that wait for Build on `rig`, in the form drop.find_sockets gives for built ones, under the bone name they will be built as: a limb
+    can be dropped on a spine that is not built yet and follows it (the links and _replug do the rest)"""
+    if ADJ.get("rig") != rig.name:
+        return []
+    kinds = [k.strip() for k in kinds.split(",")]
+    out = []
+    for p in pending_new():
+        for n in p["sock_names"]:
+            if p["socket_kinds"].get(n) not in kinds:
+                continue
+            base, _, side = n[5:].rpartition("_")
+            if side not in ("L", "R", "C"):
+                base, side = n[5:], "C"
+            bone = "SOCK-%s.%s" % (base, side) if side in ("L", "R") else "SOCK-%s" % base
+            pos = Vector(p["pos"][n])
+            x = (rig.matrix_world.inverted() @ pos).x
+            aim = Vector((0.0, 0.0, -1.0)) if p["socket_kinds"][n] == "leg_root" or side == "C" else Vector((1.0 if x >= 0 else -1.0, 0.0, 0.0))
+            out.append(dict(label="%s: %s %s" % (p["label"], base.replace("_", " "), side if side != "C" else ""), pos=pos, armature=rig.name, bone=bone, side=side, kind=p["socket_kinds"][n],
+                            dir=rig.matrix_world.to_3x3() @ aim, waiting=p["uid"]))
+    return out
+
+
+def plug_of(p, socks):
+    """BFA #7405: the index in `socks` of the socket a new limb will be parented to at Build, else None (the armature's root bone): the one it was dropped on, else the nearest
+    on its own side within reach"""
+    pos = [p["pos"][n] for n in p["joint_names"]]
+    length = sum((b - a).length for a, b in zip(pos, pos[1:]))
+    k = next((i for i, s in enumerate(socks) if s["bone"] == p.get("socket_ref")), None)
+    if k is None:
+        near = [i for i in range(len(socks)) if drop.same_side(socks, i, pos[1] if len(pos) > 1 else pos[0])]
+        if near:
+            i = min(near, key=lambda i: (Vector(socks[i]["pos"]) - pos[0]).length)
+            if (Vector(socks[i]["pos"]) - pos[0]).length <= max(drop.REACH, 0.3 * length):
+                k = i
+    return k
+
+
+def attached_words(p):
+    """BFA #7405: where a waiting limb will plug in, in the guide's words; "" for a spine and for anything built"""
+    if p is None or p["kind"] != "new" or p["state"] is None:
+        return ""
+    fs = limb.finder_spec(p["variant"], (p["defn"].get("finders") or {}).get(p["variant"]))
+    rig = rig_of()
+    if fs["kind"] == "trunk" or rig is None:
+        return ""
+    plug = p["defn"]["plug"]
+    socks = [s for s in drop.find_sockets(bpy.context.scene, plug) if s["armature"] == rig.name] + waiting_sockets(rig, plug)
+    k = plug_of(p, socks)
+    if k is None:
+        return "%s: no socket, on the root bone" % p["label"]          # BFA #7405 (review): short, it stands in the guide's one row
+    s = socks[k]
+    return "%s attached to %s" % (p["label"], s["label"] if "waiting" in s else "socket %s" % s["bone"].replace("SOCK-", ""))
+
+
 def _replug(context, rig, p, root_bone):
     """BFA #7405: where an asset plugs in is read again just before it is built (the drop was made before the assets built ahead of it existed). The joints do not move."""
     st, defn = p["state"], p["defn"]
@@ -701,13 +758,7 @@ def _replug(context, rig, p, root_bone):
     fs = limb.finder_spec(p["variant"], (defn.get("finders") or {}).get(p["variant"]))
     if fs["kind"] == "trunk":
         return
-    pos = [p["pos"][n] for n in p["joint_names"]]
-    length = sum((b - a).length for a, b in zip(pos, pos[1:]))
-    k = next((i for i, s in enumerate(socks) if s["bone"] == p.get("socket_ref")), None)
-    if k is None and socks:
-        near = min(range(len(socks)), key=lambda i: (Vector(socks[i]["pos"]) - pos[0]).length)
-        if (Vector(socks[near]["pos"]) - pos[0]).length <= max(drop.REACH, 0.3 * length):
-            k = near
+    k = plug_of(p, socks)
     if k is not None:
         st["socket_index"] = k
         st["attach"] = dict(kind="socket", rig=rig.name, bone=socks[k]["bone"], point=None, dist=None)
@@ -721,6 +772,7 @@ def _build_new(context, rig):
     why = flat_ui.blocked()
     if why:
         raise RuntimeError(why)
+    loose = flat_ui.loose_words()
     order = sorted(pending_new(), key=lambda p: limb.finder_spec(p["variant"], (p["defn"].get("finders") or {}).get(p["variant"]))["kind"] != "trunk")
     root_bone = root_bone_socket(rig) if rig is not None else None
     built, reps, made = [], [], []
@@ -751,8 +803,8 @@ def _build_new(context, rig):
                 # BFA #7405: a mesh an earlier asset of this Build skinned to the armature already follows it: parenting it too made the armature its own parent
                 taken = [o for o in taken_objects(p) if not _skinned_to_a_kit_rig(o) and not is_rigged(o)] if p.get("parent") and not skin else []          # nor one an earlier asset took; a skinned object is not parented to a bone as well (it would move twice)
                 opts = dict(skin=skin, skin_foreign_ok=bool(skin and info.get("foreign")), parent_objects=taken,
-                            moved=sorted(p["moved"]), flip_bend=bool(p.get("flip_bend")))
-            had = {o.name: restore.rig_weights(rig, o) for o in restore.skinned_to(rig)} if rig is not None else {}          # BFA #7405: what Remove gives back
+                            moved=sorted(p["moved"]), flip_bend=bool(p.get("flip_bend")), joints_were=[p["pos0"][n].copy() for n in p["joint_names"]])
+            had = {o.name: restore.rig_weights(rig, o) for o in restore.skinned_to(rig)} if rig is not None else {}          # BFA #7405 (review): what Remove gives back
             rep = drop.build_from_state(context, st, defn, opts=opts)
             if m is None and p["kind"] == "new" and len(p.get("objs", {})) > GROUP_SKIN_MAX:          # BFA #7405: a pile of pieces: pieces inside bigger objects follow too
                 left = [bpy.data.objects[n] for n in p["objs"] if n in bpy.data.objects and n not in p.get("out", ())]
@@ -778,10 +830,8 @@ def _build_new(context, rig):
     if fa:
         kept = sum(len(f["kept"]) for f in fa)
         words += ", %d pieces attached%s" % (sum(len(f["pieces"]) for f in fa), (", %d kept their parent and do not follow" % kept) if kept else "")
-        rig_ = bpy.data.objects[reps[0]["armature"]]
-        kinds = [c.get("bfa_rig_kind") for c in rig_.data.collections_all if "bfa_rig_kind" in c]
-        if len(kinds) == 1 and kinds[0] != "spine":          # BFA #7394 - without a spine nothing ties the limbs to one another: said once
-            words += ". Drop a Spine to tie the limbs to the body"
+        if loose:          # BFA #7405 (review): every piece that does not follow is named, not only after a single limb
+            words += ". " + loose
     elif any(r.get("bind") or r.get("bind_extra") for r in reps):
         words += ", skinned"
     else:
@@ -792,8 +842,8 @@ def _build_new(context, rig):
     return words, reps
 
 
-def _apply_built(context, rig, todo):
-    """rebuilds the built assets whose handles changed, in place"""
+def _apply_built(context, rig, todo, fresh):
+    """rebuilds the built assets whose handles changed, in place. `fresh` gets the bones whose old pose is dropped (restore.at_rest)"""
     words, reps = [], []
     if rig.mode == 'EDIT':
         rig.update_from_editmode()
@@ -808,6 +858,8 @@ def _apply_built(context, rig, todo):
             bones = json.loads(coll["bfa_rigging_bones"])
             kids = attach.release_children(rig, bones)
             worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
+            skin = bpy.data.objects.get(p.get("mesh") or "") if p["options"]["skin"] else None
+            held = build_part.held_by(skin, rig, [b for b in bones if b in rig.data.bones and rig.data.bones[b].use_deform]) if skin is not None and build_part._is_bound(skin, rig) else None          # BFA #7405 (review)
             rep = build_part.rebuild_part(rig, coll, p["pos"])
             attach.reseat_children(rig, kids, worlds)
             if p["options"]["parent"]:
@@ -818,13 +870,20 @@ def _apply_built(context, rig, todo):
             if p["options"]["skin"] and p.get("mesh") and p["mesh"] in bpy.data.objects:
                 from . import restore
                 had = {p["mesh"]: restore.rig_weights(rig, bpy.data.objects[p["mesh"]])}
-                rep["reskin"] = reskin(rig, coll, bpy.data.objects[p["mesh"]], rep["deform_bones"], p)
-                restore.note_taken(rig, coll, had)          # BFA #7405
+                rep["reskin"] = reskin(rig, coll, bpy.data.objects[p["mesh"]], rep["deform_bones"], p, held)
+                restore.note_taken(rig, coll, had)          # BFA #7405 (review)
             W2L = rig.matrix_world.inverted()
             coll["bfa_rigging_anchors"] = json.dumps({k: list(W2L @ v) for k, v in p["pos"].items()})
             coll["bfa_rigging_moved"] = json.dumps(sorted(p["moved"]))
             reps.append(rep)
             words.append("%s: %d bones moved" % (p["label"], len(rep.get("really_moved", rep["moved"]))))
+            # BFA #7405 (review): an old pose means nothing on bones that stand and turn differently now: the asset starts from its rest pose, and that is said. The root bone, which
+            # the first asset made for all of them, keeps its pose
+            shared = {b["name"] for b in json.loads(coll["bfa_rigging_recipe"]).get("bones", ()) if b.get("shared")} if "bfa_rigging_recipe" in coll else set()
+            own = set(bones) - shared
+            fresh |= own
+            if own & fresh.posed:
+                words[-1] += ", its pose was cleared"
     finally:
         if edit:
             from . import entry
@@ -845,9 +904,10 @@ def apply(context):
     try:
         with restore.holding():
             if rig is not None:
-                restore.absorb(rig)          # BFA #7405
+                restore.absorb(rig)          # BFA #7405 (review)
                 restore.baseline(context, rig)          # before the first asset: what Remove of the last one gives back (after the snapshot: a failure takes it away again)
-            words = _apply(context, rig, snap.objects)
+            with restore.at_rest(rig) as fresh:          # BFA #7405 (review)
+                words = _apply(context, rig, snap.objects, fresh)
     except Exception:
         for p, flip0, pos0 in was:          # the handles still count as moved: Build can be pressed again
             p["flip0"], p["pos0"] = flip0, pos0
@@ -857,7 +917,7 @@ def apply(context):
     return words
 
 
-def _apply(context, rig, before):
+def _apply(context, rig, before, fresh):
     from . import keep
     todo = [p for p in parts() if changed(p)]
     words = []
@@ -868,7 +928,7 @@ def _apply(context, rig, before):
         if rig is None:
             rig = bpy.data.objects.get(reps[-1]["armature"])
     if todo:
-        text, reps = _apply_built(context, rig_of(), todo)
+        text, reps = _apply_built(context, rig_of(), todo, fresh)
         words.append(text)
         ADJ["last_reports"] = reps
     if rig is not None:

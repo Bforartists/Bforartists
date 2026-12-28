@@ -34,7 +34,7 @@ def skin_info(obj, depsgraph, finder_ok=True, own=None):
     reasons, warn = [], None
     # a rig of this kit that deforms the mesh is the round 4 case (a second part built into it): its modifier and its weights are the kit's own and no warning
     # BFA #7405 - so is the armature being built into (own): a hand-made armature that skins the mesh already is no foreign one
-    # BFA #7405 - while an armature is being edited only that one: a character the kit rigged with ANOTHER armature got a second Armature modifier by default
+    # BFA #7405 (review) - while an armature is being edited only that one: a character the kit rigged with ANOTHER armature got a second Armature modifier by default
     kit_rigs = [m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and (m.object == own if own is not None else "bfa_rig_version" in m.object.data)]
     kit_bones = set(b.name for r in kit_rigs for b in r.data.bones)
     arm_mods = [m.object.name for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None and m.object not in kit_rigs]
@@ -127,7 +127,7 @@ def _loose_pieces(me):
 
 
 def _nearer_to_others(rig, me, comp, pts, segs, theirs):
-    """BFA #7405: the piece has weights on other bones of this armature that lie nearer to it than the new ones: it stays theirs"""
+    """BFA #7405 (review): the piece has weights on other bones of this armature that lie nearer to it than the new ones: it stays theirs"""
     has = {g.group for i in comp for g in me.vertices[i].groups if g.group in theirs and g.weight > 0.0}
     if not has:
         return False
@@ -148,7 +148,7 @@ def follow_pieces(rig, deform_names, objs):
     for o in objs:
         if o.parent == rig and o.parent_type == 'BONE' or o.data.users > 1 or o.data.library is not None:
             continue
-        if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):          # BFA #7405: skinned to another armature: somebody else's work
+        if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):          # BFA #7405 (review): skinned to another armature: somebody else's work
             continue
         theirs = {g.index: rig.data.bones[g.name] for g in o.vertex_groups if g.name in rig.data.bones and rig.data.bones[g.name].use_deform and g.name not in deform_names}
         M, me = o.matrix_world, o.data
@@ -166,7 +166,7 @@ def follow_pieces(rig, deform_names, objs):
             continue
         groups = {}
         for comp in mine:
-            for k in theirs:          # BFA #7405: one owner: a piece an earlier limb took followed both limbs by half
+            for k in theirs:          # BFA #7405 (review): one owner: a piece an earlier limb took followed both limbs by half
                 o.vertex_groups[k].remove(comp)
             for i in comp:
                 n = min(segs, key=lambda s: _seg_dist(P[i], s[1], s[2]))[0]

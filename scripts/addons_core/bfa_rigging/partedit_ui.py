@@ -6,6 +6,7 @@ Header block (replaces the transform settings while the mode is on, as the adjus
 Cancel and a popover with the part's settings. A narrow header gives up Save Armature Asset and Test first (they are in the popover and the sidebar too). Every operator button has an icon;
 labels, panel titles and sub-menu entries have none; the checkbox style of Bforartists (box before the label) is used for the props.
 """
+import copy
 import json
 import os
 import bpy
@@ -14,6 +15,8 @@ from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from . import partedit as P
 from . import contract as C
 from . import drop
+
+from .heard import Heard
 
 PE = P.PE
 
@@ -162,13 +165,13 @@ class BFA_RIG_OT_part_make(bpy.types.Operator):
             P.begin(context, context.object)
         except ValueError as ex:          # a newer or damaged part contract is reported, not raised as a Python error
             P.end_session(context, quiet=True)
-            self.report({'ERROR'}, "Armature Asset Wizard: %s" % ex)
+            self.report({'ERROR'}, "Armature Asset: %s" % ex)
             return {'CANCELLED'}
         self.report({'INFO'}, "Asset Edit Mode: click a bone end to add a joint, then Save Armature Asset")
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_edit(bpy.types.Operator):
+class BFA_RIG_OT_part_edit(Heard, bpy.types.Operator):
     """Open an armature asset in Asset Edit Mode again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"""
     bl_idname = "bfa_rig.part_edit"
     bl_label = "Edit Armature Asset"
@@ -183,12 +186,19 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
         if P.active() or context.mode not in {'OBJECT', 'POSE', 'EDIT_ARMATURE'}:
             return False
         ob = context.object
-        return bool(getattr(context, "asset", None) is not None or (ob is not None and ob.type == 'ARMATURE' and (C.has(ob) or kit_part_rig(context)[0] is not None)))
+        from . import states
+        return bool(getattr(context, "asset", None) is not None or (ob is not None and ob.type == 'ARMATURE' and (C.has(ob) or kit_part_rig(context)[0] is not None))
+                    or states.selected_entry(context) is not None)
 
     def execute(self, context):
         if self.relative_asset_identifier or getattr(context, "asset", None) is not None:
             return self._from_asset(context)
         ob = context.object
+        from . import states          # BFA #7405: selected bones that are an asset of their own open that one
+        e = states.selected_entry(context)
+        if e is not None and e["rec"] is not None and not e["whole"]:
+            P.begin(context, ob, copy.deepcopy(e["rec"]["contract"]), subset=sorted(e["bones"]))
+            return {'FINISHED'}
         rig, cname = kit_part_rig(context)
         if C.has(ob):
             try:
@@ -245,7 +255,7 @@ class BFA_RIG_OT_part_edit(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_duplicate(_Active, bpy.types.Operator):
+class BFA_RIG_OT_part_duplicate(_Active, Heard, bpy.types.Operator):
     """Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"""
     bl_idname = "bfa_rig.part_duplicate"
     bl_label = "Duplicate to Edit"
@@ -313,7 +323,7 @@ def armature_contract_from_built(rig, rep, c0, v):
     return c
 
 
-class BFA_RIG_OT_part_done(_Active, bpy.types.Operator):
+class BFA_RIG_OT_part_done(_Active, Heard, bpy.types.Operator):
     """Leave Asset Edit Mode and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"""
     bl_idname = "bfa_rig.part_done"
     bl_label = "Done"
@@ -324,7 +334,7 @@ class BFA_RIG_OT_part_done(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_cancel(_Active, bpy.types.Operator):
+class BFA_RIG_OT_part_cancel(_Active, Heard, bpy.types.Operator):
     """Leave Asset Edit Mode without keeping the changes made in it"""
     bl_idname = "bfa_rig.part_cancel"
     bl_label = "Cancel Asset Edit Mode"
@@ -335,7 +345,7 @@ class BFA_RIG_OT_part_cancel(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_mark(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_part_mark(_Editing, Heard, bpy.types.Operator):
     """Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once"""
     bl_idname = "bfa_rig.part_mark"
     bl_label = "Save Armature Asset"
@@ -371,8 +381,8 @@ class BFA_RIG_OT_part_mark(_Editing, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_test(_Editing, bpy.types.Operator):
-    """Leave Asset Edit Mode and start the drop of this asset: click a limb, a socket or a mesh to build it there"""
+class BFA_RIG_OT_part_test(_Editing, Heard, bpy.types.Operator):
+    """Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"""
     bl_idname = "bfa_rig.part_test"
     bl_label = "Test Drop"
     bl_options = {'REGISTER'}
@@ -387,9 +397,8 @@ class BFA_RIG_OT_part_test(_Editing, bpy.types.Operator):
             P._redraw()
             return {'CANCELLED'}
         P.write_draft()
-        name = rig.name
-        P.end_session(context, quiet=True)
-        bpy.ops.bfa_rig.drop_part('INVOKE_DEFAULT', asset_library_type='LOCAL', relative_asset_identifier=name, click_start=True)
+        from . import testdrop          # BFA #7405: a test leaves the asset's armature alone and can be taken back
+        testdrop.start(context)
         return {'FINISHED'}
 
 
