@@ -28,9 +28,9 @@ from bfa_rigging import contract, limb, shelf, tube
 
 # object name in parts.blend -> kind, variant ids, joints of the first variant
 ASSETS = {
-    "Part Arm": ("arm", ["arm", "chain2", "chain3"], 4),
-    "Part Leg": ("leg", ["leg"], 4),
-    "Part Spine": ("spine", ["spine"], 5),
+    "Arm": ("arm", ["arm", "chain2", "chain3"], 4),
+    "Leg": ("leg", ["leg"], 4),
+    "Spine": ("spine", ["spine"], 5),
 }
 
 
