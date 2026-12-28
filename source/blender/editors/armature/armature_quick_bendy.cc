@@ -621,7 +621,7 @@ static void write_plan(bArmature &arm,
        * Blender picks them at their center.) Plain B-Bone data, the file looks the same anywhere.
        */
       const float outer = longest_bone_at(arm, b.pos, plan.length, replaced);
-      float width = std::max({1.7f * display, 0.15f * outer, 1e-4f});
+      float width = std::max({1.35f * display, 0.15f * outer, 1e-4f});
       float control_length = std::max({b.control_length, width, 1e-4f});
       if (outer > 0.0f) {
         control_length = std::min(control_length, std::max(0.5f * outer, 1e-4f));
@@ -2086,6 +2086,46 @@ static void remap_weights(Object &mesh_ob,
   DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
 }
 
+/** A vertex group of the object names a bone of the armature. */
+static bool has_bone_group(const Object &ob, const bArmature &arm)
+{
+  for (const bDeformGroup &group : *BKE_object_defgroup_list(&ob)) {
+    if (BKE_armature_find_bone_name(const_cast<bArmature *>(&arm), group.name)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Empty groups for the bendy bones on an object that had groups of the old ones, for when no
+ * weights were moved. They are ready to paint, and they are needed: a mesh or lattice whose groups
+ * name no bone at all does not wait for the pose in the dependency graph, deforms while the pose
+ * is still being built and can crash (`update_depsgraph` in `MOD_armature.cc`, the same in
+ * Blender).
+ */
+static void add_empty_groups(Object &mesh_ob,
+                             const Span<qb::ChainPlan> plans,
+                             const Set<std::string> &old_names)
+{
+  if (std::none_of(old_names.begin(),
+                   old_names.end(),
+                   [&](const std::string &name) {
+                     return BKE_object_defgroup_find_name(&mesh_ob, name) != nullptr;
+                   }))
+  {
+    return;
+  }
+  for (const qb::ChainPlan &plan : plans) {
+    for (const qb::Unit &unit : plan.units) {
+      if (!BKE_object_defgroup_find_name(&mesh_ob, unit.name)) {
+        BKE_object_defgroup_add_name(&mesh_ob, unit.name.c_str());
+      }
+    }
+  }
+  DEG_id_tag_update(static_cast<ID *>(mesh_ob.data), ID_RECALC_GEOMETRY);
+}
+
 /** \} */
 
 /* -------------------------------------------------------------------- */
@@ -2843,10 +2883,15 @@ static void write_convert(Main &bmain, Job &job, const Settings &settings, int &
   VectorSet<std::string> turned;
   redirect_references(bmain, job, true, constraints, modifiers, drivers, turned);
 
-  /* Everything new is selected, the end of the last chain is active. */
-  job.select_names = job.new_names;
-  EditBone *active = params.controls ? controls.last().last() : bendy.last().last();
-  job.active_name = active->name;
+  /* The bendy bones are selected, not the controls: a click on a selected bone takes the one
+   * behind it, so the first click or drag on the tail control would pull the hand or head at that
+   * joint. */
+  for (const Vector<EditBone *> &chain : bendy) {
+    for (const EditBone *eb : chain) {
+      job.select_names.append(eb->name);
+    }
+  }
+  job.active_name = bendy.last().last()->name;
 
   for (const qb::ChainPlan &plan : job.plans) {
     for (const int i : plan.old_bones) {
@@ -3420,8 +3465,28 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
           kept_groups.add(name);
         }
         remap_weights(*mesh, job->plans, job->old_deform_names, in_use);
+        if (!has_bone_group(*mesh, *job->arm)) {
+          add_empty_groups(*mesh, job->plans, job->old_names);
+        }
       }
       find_other_bound(*bmain, job->users, job->old_names, other_bound);
+    }
+    else {
+      for (Object *mesh : job->meshes) {
+        if (ID_IS_EDITABLE(mesh->data) && !ID_IS_OVERRIDE_LIBRARY(mesh->data)) {
+          add_empty_groups(*mesh, job->plans, job->old_names);
+        }
+      }
+    }
+
+    Set<Object *> rigs;
+    rigs.add_multiple(job->users);
+    for (Object &ob : bmain->objects) {
+      if (ob.type == OB_LATTICE && ID_IS_EDITABLE(ob.data) && !ID_IS_OVERRIDE_LIBRARY(ob.data) &&
+          is_deformed_by(ob, rigs) && !has_bone_group(ob, *job->arm))
+      {
+        add_empty_groups(ob, job->plans, job->old_names);
+      }
     }
 
     for (const int u : job->users.index_range()) {
@@ -3882,7 +3947,8 @@ void ARMATURE_OT_quick_bendy_bone(wmOperatorType *ot)
   srna.add_bool("keep_weights")
       .label("Keep Weights")
       .description(
-          "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them")
+          "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. "
+          "Without it the mesh gets empty vertex groups to paint")
       .default_value(true);
   srna.add_bool("follow_curve")
       .label("Children Follow Curve")
@@ -4179,6 +4245,9 @@ static void write_remove(Main &bmain, RemoveJob &job)
     ED_armature_ebone_remove(&arm, eb);
   }
 
+  if (!arm.act_edbone) {
+    arm.act_edbone = units.last();
+  }
   deselect_edit_bones(arm);
   for (EditBone *eb : units) {
     select_edit_bone(*eb);
