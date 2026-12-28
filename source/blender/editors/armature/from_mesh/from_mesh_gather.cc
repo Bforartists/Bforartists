@@ -114,25 +114,46 @@ static float3x3 object_turn(const float4x4 &object_to_world)
   return r;
 }
 
-float3x3 object_heading(const float4x4 &object_to_world)
+float3x3 analysis_axes(const float4x4 &object_to_world)
 {
-  const float3x3 r = object_turn(object_to_world);
-  /* The twist about Z of the rotation: `atan2(r10 - r01, r00 + r11)`. */
-  const double sine = double(r[0][1]) - double(r[1][0]);
-  const double cosine = double(r[0][0]) + double(r[1][1]);
-  /* A half turn about a level axis (upside down) has no heading. */
-  if (std::hypot(sine, cosine) < 1e-3) {
-    return float3x3::identity();
+  const float3x3 turn = object_turn(object_to_world);
+  /* The object's own axis (0 to 2) and its side that points up most. Its own Z wins a tie, so an
+   * object that is not tilted by more than half a quarter turn is never turned here. */
+  int up = 2;
+  double best = std::abs(double(turn[2][2])) + 1e-4;
+  for (const int k : IndexRange(2)) {
+    if (std::abs(double(turn[k][2])) > best) {
+      best = std::abs(double(turn[k][2]));
+      up = k;
+    }
   }
-  const double angle = std::atan2(sine, cosine);
-  /* The noise of an import's quarter turn is not a heading. */
-  if (std::abs(angle) < 1e-4) {
-    return float3x3::identity();
+  const bool down = turn[up][2] < 0.0f;
+  /* The shortest exact quarter or half turn that stands this axis upright, taken off again: column
+   * `k` of the result is where the upright copy's axis `k` lies in the world. */
+  float3x3 axes = turn;
+  if (up == 0) {
+    /* About Y: the object's X is up (or down), its Z lies along X. */
+    axes.z_axis() = down ? -turn.x_axis() : turn.x_axis();
+    axes.x_axis() = down ? turn.z_axis() : -turn.z_axis();
   }
-  float3x3 heading = float3x3::identity();
-  heading.x_axis() = float3(float(std::cos(angle)), float(std::sin(angle)), 0.0f);
-  heading.y_axis() = float3(float(-std::sin(angle)), float(std::cos(angle)), 0.0f);
-  return heading;
+  else if (up == 1) {
+    /* About X, the turn of every "Y is up" import. */
+    axes.z_axis() = down ? -turn.y_axis() : turn.y_axis();
+    axes.y_axis() = down ? turn.z_axis() : -turn.z_axis();
+  }
+  else if (down) {
+    /* Upside down: the half turn about X. */
+    axes.y_axis() = -turn.y_axis();
+    axes.z_axis() = -turn.z_axis();
+  }
+  /* The rounding noise of a quarter turn is not a turn. */
+  float off = 0.0f;
+  for (const int c : IndexRange(3)) {
+    for (const int r : IndexRange(3)) {
+      off = std::max(off, std::abs(axes[c][r] - (c == r ? 1.0f : 0.0f)));
+    }
+  }
+  return off < 1e-5f ? float3x3::identity() : axes;
 }
 
 /**
@@ -474,21 +495,35 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                            const Object *reference)
 {
   GatheredMesh result;
+  /* The vertices in the axes and the unit of the reference object, from `base`. */
   Vector<double3> world;
 
-  /* BFA - same mesh, same rig (#7373): the frame takes the heading of the reference object (the
-   * active one), so a character turned on the spot keeps its left and right. */
+  /* BFA - same mesh, same rig (#7373): the mesh is analyzed in its own stored coordinates, only
+   * stood upright by an exact quarter or half turn (see #analysis_axes) and without the uniform
+   * scale of the object. Several steps (contraction, edge collapse order, shape choice) flip on a
+   * change of one float step, so turning, scaling and importing must not touch the numbers. */
   const Object *ref = (reference != nullptr && objects.contains(const_cast<Object *>(reference))) ?
                           reference :
                           (objects.is_empty() ? nullptr : objects.first());
-  float3x3 heading = float3x3::identity();
+  float3x3 axes = float3x3::identity();
+  double unit = 1.0;
+  double3 base = double3(0.0);
   if (ref != nullptr) {
-    heading = object_heading(DEG_get_evaluated(&depsgraph, ref)->object_to_world());
+    const float4x4 &m = DEG_get_evaluated(&depsgraph, ref)->object_to_world();
+    axes = analysis_axes(m);
+    /* The object's largest scale. A scale of one up to rounding noise is one. */
+    const double size = std::sqrt(std::max({math::length_squared(double3(float3(m.x_axis()))),
+                                            math::length_squared(double3(float3(m.y_axis()))),
+                                            math::length_squared(double3(float3(m.z_axis())))}));
+    if (size > 0.0 && std::abs(size - 1.0) > 1e-5) {
+      unit = size;
+    }
+    if (unit != 1.0 || !(axes == float3x3::identity())) {
+      base = double3(float3(m.location()));
+    }
   }
-  const bool turned = !(heading == float3x3::identity());
-  const double3 ax[3] = {double3(heading.x_axis()),
-                         double3(heading.y_axis()),
-                         double3(heading.z_axis())};
+  const bool moved = unit != 1.0 || !(axes == float3x3::identity());
+  const double3 ax[3] = {double3(axes.x_axis()), double3(axes.y_axis()), double3(axes.z_axis())};
 
   for (const Object *ob : objects) {
     const int offset = world.size();
@@ -500,37 +535,40 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
       continue;
     }
     const float4x4 &object_to_world = ob_eval->object_to_world();
-    /* BFA - same mesh, same rig (#7373): turn and scale are applied to each vertex in float,
-     * exactly as Object > Apply does it, and only the location is added in double. So a mesh with
-     * an unapplied tilt or scale hands the analysis the same numbers, to the last bit, as the same
-     * mesh with them applied. That matters: several steps (contraction, edge collapse order, shape
-     * choice) flip on a change of one float step. An object without turn and scale keeps its
-     * positions exactly. */
-    float3x3 linear(object_to_world);
-    double3 location = double3(float3(object_to_world.location()));
-    if (turned) {
-      /* Into the heading's axes first. The product carries the rounding noise of the turn: round to
-       * 6 digits and zero the entries below 1e-5 of the largest, so a turned object hands over the
-       * numbers of the unturned one. */
-      double m[3][3];
-      double largest = 0.0;
-      for (int c = 0; c < 3; c++) {
+    /* In double: the matrix has float entries, the product and the sums keep full precision.
+     * m[c] is the image of the local axis c (c = 3: the location) in the axes and the unit above.
+     * Only when there is a turn or a scale the entries carry its rounding noise: they are rounded
+     * to 6 digits, and those below 1e-5 of the largest are set to zero (shear that small cannot
+     * be told from noise), so a quarter turn and a uniform scale come out as exact zeros and ones.
+     * An object without turn and scale keeps its matrix, and so its rig, exactly. */
+    double m[4][3];
+    for (int c = 0; c < 4; c++) {
+      const double3 column = double3(float3(object_to_world[c])) - (c == 3 ? base : double3(0.0));
+      for (int k = 0; k < 3; k++) {
+        m[c][k] = math::dot(ax[k], column) / unit;
+      }
+    }
+    bool round = moved;
+    double largest = 0.0;
+    for (int c = 0; c < 3; c++) {
+      for (int k = 0; k < 3; k++) {
+        round |= m[c][k] != (c == k ? 1.0 : 0.0);
+        largest = std::max(largest, std::abs(m[c][k]));
+      }
+    }
+    if (round) {
+      for (int c = 0; c < 4; c++) {
         for (int k = 0; k < 3; k++) {
-          m[c][k] = math::dot(ax[k], double3(float3(linear[c])));
-          largest = std::max(largest, std::abs(m[c][k]));
+          m[c][k] = c < 3 && std::abs(m[c][k]) < 1e-5 * largest ? 0.0 : round_significant(m[c][k]);
         }
       }
-      for (int c = 0; c < 3; c++) {
-        for (int k = 0; k < 3; k++) {
-          linear[c][k] = std::abs(m[c][k]) < 1e-5 * largest ? 0.0f :
-                                                              float(round_significant(m[c][k]));
-        }
-      }
-      location = double3(
-          math::dot(ax[0], location), math::dot(ax[1], location), math::dot(ax[2], location));
     }
     for (const float3 &p : mesh->vert_positions()) {
-      world.append(double3(math::transform_point(linear, p)) + location);
+      double3 q;
+      for (int r = 0; r < 3; r++) {
+        q[r] = m[0][r] * double(p.x) + m[1][r] * double(p.y) + m[2][r] * double(p.z) + m[3][r];
+      }
+      world.append(q);
     }
     /* A mirrored object (negative scale) would turn its triangles inside out. The centre line
      * search shoots rays to the inside, so the winding has to stay correct. */
@@ -554,23 +592,25 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
       hi = math::max(hi, p);
     }
     const double3 centre_own = 0.5 * (lo + hi);
-    frame.scale = std::max(math::length(hi - lo), 1e-30);
+    const double size = std::max(math::length(hi - lo), 1e-30);
+    frame.scale = std::max(size * unit, 1e-30);
     double cos_a = 1.0, sin_a = 0.0;
     long_axis(world, result.tris, cos_a, sin_a);
-    /* The frame's axes in world space: the heading's axes turned about Z by the long axis. Written
+    /* The frame's axes in world space: the axes above, turned about Z by the long axis. Written
      * as sums of those axes on purpose: it keeps the sign of a zero component (`-0.0` in
      * axis[1].z after a half turn), and the analysis is sensitive even to that sign. A mesh
      * without turn and scale must get the rig it always got. */
     frame.axis[0] = cos_a * ax[0] + sin_a * ax[1];
     frame.axis[1] = -sin_a * ax[0] + cos_a * ax[1];
     frame.axis[2] = ax[2];
-    frame.centre = centre_own.x * ax[0] + centre_own.y * ax[1] + centre_own.z * ax[2];
+    frame.centre = unit * (centre_own.x * ax[0] + centre_own.y * ax[1] + centre_own.z * ax[2]) +
+                   base;
     result.positions.reserve(world.size());
     for (const double3 &p : world) {
       const double x = p.x - centre_own.x, y = p.y - centre_own.y;
-      result.positions.append(float3(float((cos_a * x + sin_a * y) / frame.scale),
-                                     float((-sin_a * x + cos_a * y) / frame.scale),
-                                     float((p.z - centre_own.z) / frame.scale)));
+      result.positions.append(float3(float((cos_a * x + sin_a * y) / size),
+                                     float((-sin_a * x + cos_a * y) / size),
+                                     float((p.z - centre_own.z) / size)));
     }
   }
   merge_coincident(result);

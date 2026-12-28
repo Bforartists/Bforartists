@@ -1906,7 +1906,7 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
     }
   }
   return std::make_unique<FollowBody>(
-      positions, tris, std::move(weights), bones, object_heading(matrix));
+      positions, tris, std::move(weights), bones, analysis_axes(matrix));
 }
 
 /**
@@ -2945,7 +2945,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   const double t_start = now_seconds();
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  /* The analysis frame takes the heading of the rigged mesh. */
+  /* The analysis frame takes the axes of the rigged mesh, stood upright. */
   Object *reference = body;
   /* BFA - the active object before the run (the new rig becomes the active one): Remove makes it
    * active again. */
@@ -3004,16 +3004,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
   input.patches_merged = gathered.cleanup.shells_before - gathered.cleanup.shells_after;
-  const float3x3 reference_rotation = object_heading(reference->object_to_world());
+  const float3x3 reference_rotation = analysis_axes(reference->object_to_world());
   {
     const float4x4 m = reference->object_to_world();
-    /* BFA - same mesh, same rig (#7373): not the object's own X, a tilt or a mirroring of the
-     * object is invisible and applying it must not change the rig. */
+    /* BFA - same mesh, same rig (#7373): the X of the analysis axes, not of the object. A quarter
+     * turn of an import and a mirroring are invisible, applying them must not change the rig. */
     input.local_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
     input.object_origin = gathered.frame.point_to_frame(m.location());
   }
-  /* BFA - "world X" is turned by the heading of the reference object, so the candidate stays the
-   * same when the object is turned (it is world X for an object not turned about Z). */
+  /* BFA - "world X" is the X axis of the reference object's analysis axes, so the candidate stays
+   * the same when the object is turned (it is world X for an object without rotation). */
   input.world_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
   input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
   /* BFA - a cursor that is not a number is no cursor (it would poison the root choice). */
@@ -3321,10 +3321,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Past the analysis nothing looks for Esc anymore: the panel stops offering it. */
   panel.update(ANALYSE_SHARE, ProgressStage::Armature);
   float3 origin = rig.bones[0].head;
-  /* BFA - the armature object has the heading of the mesh (the analysis frame's axes), so the rig
-   * sits in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane
-   * is not the heading's X (the world candidate of several objects) the X is the normal and the Z
-   * stays as near to the object's Z as it can. */
+  /* BFA - the armature object is turned like the mesh (#analysis_axes: without the quarter turn of
+   * an import), so the rig sits in the same axes and its local X is the mirror normal of a
+   * symmetric mesh. When the plane is not the X of those axes (the world candidate of several
+   * objects) the X is the normal and the Z stays as near to theirs as it can. */
   float3x3 armature_rotation = reference_rotation;
   if (rig.symmetric) {
     const float3 n = math::normalize(rig.plane_normal);

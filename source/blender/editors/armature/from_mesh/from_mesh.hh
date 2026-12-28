@@ -60,16 +60,17 @@ using ProgressFn = FunctionRef<bool(float)>;
  * The coordinate frame the analysis runs in. The analysis is a long chain of float decisions and
  * a tiny change of the input (the shape moved far from the origin, scaled, turned) used to give
  * another rig. The frame removes everything that is not the shape: origin at the centre of the
- * bounding box, size 1 (box diagonal), axes of the world turned by the heading of the active object
- * (see #object_heading), then turned about Z so that the long axis of the surface is X. All of it
- * is computed in double from the world positions, so the same shape gives the same input numbers
- * wherever it sits in the scene and at whatever scale.
- * `world = centre + scale * (x * axis[0] + y * axis[1] + z * axis[2])`.
+ * bounding box, size 1 (box diagonal), axes of the active object stood upright (#analysis_axes),
+ * then turned about their Z so that the long axis of the surface is X. All of it is computed in
+ * double, so the same shape gives the same input numbers wherever it sits in the scene and at
+ * whatever scale (a turn only to within the float rounding of the object matrix).
+ * `world = centre + scale * (x * axis[0] + y * axis[1] + z * axis[2])`. Every rule of the analysis
+ * that means "up", "lowest" or "front" means these axes.
  *
- * BFA - same mesh, same rig (#7373): "up" is the world's Z, the shape as the user sees it. The
- * object's tilt is not used: it is invisible, and an imported model often carries an unapplied
- * turn (local Y up), which used to make the analysis think it lies on its back. The price: a mesh
- * tipped over in Object Mode is rigged as the lying shape it is.
+ * BFA - same mesh, same rig (#7373): "up" is the axis of the object that points up most in the
+ * world. An imported model often carries an unapplied quarter turn (its own Y is up) and used to
+ * be analyzed lying on its back. The price: a mesh tipped over by a quarter turn in Object Mode is
+ * rigged as the lying shape it is, one that only leans is rigged as if it stood.
  */
 struct AnalysisFrame {
   double3 centre = double3(0.0);
@@ -142,7 +143,7 @@ const Object *find_invalid_input(const Depsgraph &depsgraph, Span<Object *> obje
 
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
- * \a reference is the object whose heading the analysis frame takes (the active object; the
+ * \a reference is the object whose axes the analysis frame takes (the active object; the
  * first one when it is null or not in \a objects).
  * The only step that reads scene data, everything after it works on plain arrays.
  */
@@ -151,12 +152,15 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                            const Object *reference);
 
 /**
- * BFA - same mesh, same rig (#7373): the way an object faces, its turn about the world's Z alone
- * (the twist of its rotation; scale, shear and mirroring taken out). Turning a character in Object
- * Mode must not change which side is left, so this turn is followed. The tilt is not part of it.
- * Exactly the identity for an object that is not turned about Z, also when it is tilted.
+ * BFA - same mesh, same rig (#7373): the turn of an object matrix (scale and shear taken out, a
+ * mirrored matrix gets the proper turn closest to the identity) without the quarter or half turn
+ * that stands the mesh upright: of the object's six directions the one that points up most in the
+ * world becomes Z. Taking it off again only swaps and negates coordinates, which is exact in
+ * float, so an import with its own Y up is analyzed as if the turn had been applied. What is left,
+ * turning on the spot and leaning, is followed: it must not change which side is left. Exactly the
+ * identity for an object without a turn and for a plain import turn.
  */
-float3x3 object_heading(const float4x4 &object_to_world);
+float3x3 analysis_axes(const float4x4 &object_to_world);
 
 /** Borrowed view of a triangle mesh. */
 struct TriMeshRef {
