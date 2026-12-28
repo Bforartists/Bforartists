@@ -38,14 +38,9 @@ def draw_header_button(row, context):
     sub.active = overlay.show_overlays and overlay.show_motion_paths
     sub.prop(settings, "enabled", text="", icon='ONIONSKIN_ON', toggle=True)
     arrow = sub.row(align=True)
-    arrow.active = settings.enabled
+    # Not just greyed: the drop-down has no switch of its own, the button next to it is the one switch.
+    arrow.enabled = settings.enabled
     arrow.popover(panel="VIEW3D_PT_bfa_motion_view_popover", text="")
-
-
-def draw_menu_switch(layout):
-    """The on/off switch as a checkbox, next to the motion path entries of a menu."""
-    # Not an argument: the menus that call this do not use their context, their signature stays Blender's.
-    layout.prop(bpy.context.scene.bfa_motion_view, "enabled")
 
 
 class SwitchEntry:
@@ -61,7 +56,8 @@ class SwitchEntry:
 
 
 def draw_menu_entries(layout):
-    draw_menu_switch(layout)
+    # BFA - No checkbox: menus have operators. The header button is the switch.
+    layout.operator("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON')
     layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
     layout.menu("VIEW3D_MT_motion_path_keys")
 
@@ -428,9 +424,7 @@ class VIEW3D_PT_bfa_motion_view_popover(Panel):
     bl_ui_units_x = 13
 
     def draw(self, context):
-        # The switch is the title: everything about paths and onion skins collapses below it, and the
-        # drop-down needs a way to switch it on then.
-        self.layout.prop(context.scene.bfa_motion_view, "enabled")
+        self.layout.label(text="Motion View")
         # Its region is not the drop-down but what it was opened from.
         draw_all_settings(self.layout, context, self.bl_ui_units_x * 20)
 

@@ -6321,10 +6321,6 @@ class VIEW3D_MT_pose_motion(Menu):
     def draw(self, _context):
         layout = self.layout
 
-        # BFA - Motion View: the live motion paths, switched on next to the baked ones
-        space_view3d_bfa_motion_view.draw_menu_switch(layout)
-        layout.separator()
-
         layout.operator("pose.paths_calculate", text="Calculate", icon="MOTIONPATHS_CALCULATE")
         layout.operator("pose.paths_clear", text="Clear", icon="MOTIONPATHS_CLEAR")
         layout.operator(
