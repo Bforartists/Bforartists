@@ -118,7 +118,7 @@ static bool gizmo2d_generic_poll(const bContext *C, wmGizmoGroupType *gzgt)
     }
     case SPACE_ACTION: {
       const SpaceAction *saction = area->spacedata.first_as<SpaceAction>();
-      return saction->mode != SACTCONT_TIMELINE && (saction->flag & SACTION_GIZMO_HIDE) == 0 && (saction->overlays.flag & ADS_OVERLAY_SHOW_OVERLAYS);
+      return saction->mode != SACTCONT_TIMELINE && (saction->overlays.flag & ADS_GIZMO_HIDE) == 0 && (saction->overlays.flag & ADS_OVERLAY_SHOW_OVERLAYS);
     }
   }
 
@@ -151,7 +151,7 @@ static void gizmo2d_pivot_point_message_subscribe(const bContext *C,
           if (props[i] == nullptr) {
             continue;
           }
-          WM_msg_subscribe_rna(mbus, &ptr, props[i], &msg_sub_value_gz_tag_refresh, __func__);
+          WM_moverlays.flagrna(mbus, &ptr, props[i], &msg_sub_value_gz_tag_refresh, __func__);
         }
       }
       break;
