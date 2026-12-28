@@ -185731,12 +185731,12 @@ msgid "Fade Far Frames"
 msgstr "Ослаблять дальние кадры"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "Показывать, как повёрнута кость или объект: оси в точках ключевых кадров и в кадре под курсором"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "Показывать, как повёрнута кость или объект: оси в точках ключевых кадров, в текущем кадре и в кадре под курсором"
 
 # BFA - machine translated, please review
-msgid "Length of the rotation axes"
-msgstr "Длина осей вращения"
+msgid "Length of the rotation axes, the tracers run through their tips"
+msgstr "Длина осей вращения, следы проходят через их концы"
 
 # BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
@@ -185790,10 +185790,6 @@ msgstr "Сглаживание траектории"
 # BFA - machine translated, please review
 msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
 msgstr "Траектории концов осей кости или объекта, чтобы поворот был виден как дуги"
-
-# BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object"
-msgstr "Длина следов осей, 1 — половина кости или объекта"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185862,12 +185858,12 @@ msgid "How the axis tracers are colored"
 msgstr "Как окрашиваются следы осей"
 
 # BFA - machine translated, please review
-msgid "Where the axis tracers are drawn"
-msgstr "Где рисуются следы осей"
+msgid "Where the rotation axes and tracers are drawn"
+msgstr "Где рисуются оси вращения и следы"
 
 # BFA - machine translated, please review
-msgid "Frames with tracers before and after the current and the hovered frame"
-msgstr "Кадры со следами до и после текущего и наведённого кадра"
+msgid "Frames with rotation axes and tracers before and after the current and the hovered frame"
+msgstr "Кадры с осями вращения и следами до и после текущего и наведённого кадра"
 
 # BFA - machine translated, please review
 msgid "Show the X axis and its tracer"

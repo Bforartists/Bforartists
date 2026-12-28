@@ -115,11 +115,12 @@ enum TracerColor : int {
   TRACER_COLOR_PATH = 1,
 };
 
-enum TracerRange : int {
+/** Where the rotation axes and their tracers are drawn (#Settings::rotation_range). */
+enum RotationRange : int {
   /** Fading out from the current frame, and from the hovered one. */
-  TRACER_RANGE_AROUND = 0,
+  ROTATION_RANGE_AROUND = 0,
   /** Over the whole path. */
-  TRACER_RANGE_PATH = 1,
+  ROTATION_RANGE_PATH = 1,
 };
 
 /**
@@ -153,27 +154,25 @@ struct Settings {
 
   /* Rotation: a path shows only where a point is, not how the subject is turned. */
 
-  /** Axes at the key points and at the hovered frame, the master switch of the rotation display.
-   */
+  /** Axes at the key points, the current and the hovered frame. The master switch of the rotation
+   * display.
+   * Size, range and frames hold for the axes and the tracers alike. */
   bool rotation_axes = false;
   /** Which of the local X, Y and Z axis are shown, for the axes and the tracers alike. */
   bool rotation_axis_x = true;
   bool rotation_axis_y = true;
   bool rotation_axis_z = true;
-  /** Their length in pixels at UI scale 1. */
+  /** Their length in pixels at UI scale 1. The tracers run through their tips. */
   float rotation_axes_size = 20.0f;
-  /** The tips of the shown axes traced through the frames (#PathData::axis_length). */
+  /** #RotationRange. */
+  int rotation_range = ROTATION_RANGE_AROUND;
+  /** Frames before and after the current and the hovered frame with axes and tracers, with
+   * #ROTATION_RANGE_AROUND. */
+  int rotation_frames = 8;
+  /** The tips of the shown axes traced through the frames. */
   bool axis_tracers = false;
-  /** Multiplier of the tracers' world length: half a bone, or half of the largest side of an
-   * object. */
-  float axis_tracers_size = 1.0f;
   /** #TracerColor. */
   int tracer_color = TRACER_COLOR_AXIS;
-  /** #TracerRange. */
-  int tracer_range = TRACER_RANGE_AROUND;
-  /** Frames before and after the current and the hovered frame with tracers, with
-   * #TRACER_RANGE_AROUND. */
-  int tracer_frames = 8;
 
   /* Ghosts. */
 
@@ -287,9 +286,6 @@ struct PathData {
   /** The world directions of the X, Y and Z axis of the bone or object at every frame, unit
    * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes. */
   Array<float3x3> axes;
-  /** World length of the axis tracers, 0: none. The tracer of an axis is
-   * `positions[i] + axes[i][axis] * axis_length`. */
-  float axis_length = 0.0f;
   /** Display (sRGB) colours of the tracers, one per frame. Empty unless they are coloured like the
    * paths (#TRACER_COLOR_PATH). */
   Array<float3> tracer_colors[3];

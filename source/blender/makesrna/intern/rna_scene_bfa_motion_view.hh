@@ -128,10 +128,9 @@ BFA_MV_VALUE(rotation_axis_x, rotation_axis_x, bool)
 BFA_MV_VALUE(rotation_axis_y, rotation_axis_y, bool)
 BFA_MV_VALUE(rotation_axis_z, rotation_axis_z, bool)
 BFA_MV_VALUE(tracer_color, tracer_color, int)
-BFA_MV_VALUE(tracer_range, tracer_range, int)
-BFA_MV_VALUE(tracer_frames, tracer_frames, int)
+BFA_MV_VALUE(rotation_range, rotation_range, int)
+BFA_MV_VALUE(rotation_frames, rotation_frames, int)
 BFA_MV_VALUE(axis_tracers, axis_tracers, bool)
-BFA_MV_VALUE(axis_tracers_size, axis_tracers_size, float)
 BFA_MV_VALUE(hover_fade_in, hover_fade_in, float)
 BFA_MV_VALUE(hover_fade_out, hover_fade_out, float)
 BFA_MV_VALUE(onion_fade, onion_fade, float)
@@ -234,7 +233,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
       {0, "AXIS", 0, "Axis", "The X, Y and Z colors of the theme"},
       {1, "PATH", 0, "Path", "Colored like the motion paths, by the motion of each tracer"},
   };
-  static const EnumPropertyItem tracer_range_items[] = {
+  static const EnumPropertyItem rotation_range_items[] = {
       {0, "AROUND", 0, "Around Frame", "Fading out from the current and the hovered frame"},
       {1, "PATH", 0, "Whole Path", "Along the whole path"},
   };
@@ -410,8 +409,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(rotation_axes,
               false,
               "Rotation Axes",
-              "Show how the bone or object is turned: axes at the keyframe points and at the "
-              "frame under the mouse");
+              "Show how the bone or object is turned: axes at the keyframe points, at the "
+              "current frame and at the frame under the mouse");
   BFA_MV_FLOAT(rotation_axes_size,
                PROP_PIXEL,
                20.0f,
@@ -419,7 +418,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                128.0f,
                64.0f,
                "Axis Size",
-               "Length of the rotation axes");
+               "Length of the rotation axes, the tracers run through their tips");
   BFA_MV_BOOL(rotation_axis_x, true, "X", "Show the X axis and its tracer");
   BFA_MV_BOOL(rotation_axis_y, true, "Y", "Show the Y axis and its tracer");
   BFA_MV_BOOL(rotation_axis_z, true, "Z", "Show the Z axis and its tracer");
@@ -427,27 +426,20 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
               false,
               "Tracers",
               "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs");
-  BFA_MV_FLOAT(axis_tracers_size,
-               PROP_FACTOR,
-               1.0f,
-               0.1f,
-               10.0f,
-               3.0f,
-               "Length",
-               "Length of the axis tracers, 1 is half a bone or half an object");
   BFA_MV_PROP(add_enum, tracer_color, "Color", "How the axis tracers are colored")
       .items(tracer_color_items)
       .default_value(0);
-  BFA_MV_PROP(add_enum, tracer_range, "Range", "Where the axis tracers are drawn")
-      .items(tracer_range_items)
+  BFA_MV_PROP(add_enum, rotation_range, "Range", "Where the rotation axes and tracers are drawn")
+      .items(rotation_range_items)
       .default_value(0);
-  BFA_MV_INT(tracer_frames,
-             8,
-             1,
-             500,
-             60,
-             "Frames",
-             "Frames with tracers before and after the current and the hovered frame");
+  BFA_MV_INT(
+      rotation_frames,
+      8,
+      1,
+      500,
+      60,
+      "Frames",
+      "Frames with rotation axes and tracers before and after the current and the hovered frame");
   BFA_MV_FLOAT(hover_fade_in,
                PROP_TIME_ABSOLUTE,
                0.35f,

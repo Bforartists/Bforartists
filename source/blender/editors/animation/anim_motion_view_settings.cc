@@ -57,6 +57,8 @@ struct Field {
   /** The range of a number, the same as in RNA. */
   float min = 0.0f;
   float max = 1.0f;
+  /** The name an earlier version stored it under, read when #name is not stored. */
+  const char *old_name = nullptr;
 };
 
 const Field fields[] = {
@@ -81,11 +83,15 @@ const Field fields[] = {
     {"rotation_axis_y", &Settings::rotation_axis_y},
     {"rotation_axis_z", &Settings::rotation_axis_z},
     {"rotation_axes_size", &Settings::rotation_axes_size, 4.0f, 128.0f},
+    /* Range and frames were settings of the tracers alone before. */
+    {"rotation_range",
+     &Settings::rotation_range,
+     ROTATION_RANGE_AROUND,
+     ROTATION_RANGE_PATH,
+     "tracer_range"},
+    {"rotation_frames", &Settings::rotation_frames, 1, 500, "tracer_frames"},
     {"axis_tracers", &Settings::axis_tracers},
-    {"axis_tracers_size", &Settings::axis_tracers_size, 0.1f, 10.0f},
     {"tracer_color", &Settings::tracer_color, TRACER_COLOR_AXIS, TRACER_COLOR_PATH},
-    {"tracer_range", &Settings::tracer_range, TRACER_RANGE_AROUND, TRACER_RANGE_PATH},
-    {"tracer_frames", &Settings::tracer_frames, 1, 500},
     {"hover_fade_in", &Settings::hover_fade_in, 0.0f, 2.0f},
     {"hover_fade_out", &Settings::hover_fade_out, 0.0f, 2.0f},
     {"onion_fade", &Settings::onion_fade, 0.0f, 2.0f},
@@ -207,6 +213,9 @@ void settings_read(const Scene &scene, Settings &r_settings)
   const IDProperty *group = stored_group(scene);
   for (const Field &field : fields) {
     const IDProperty *prop = group ? IDP_GetPropertyFromGroup(group, field.name) : nullptr;
+    if (!prop && group && field.old_name) {
+      prop = IDP_GetPropertyFromGroup(group, field.old_name);
+    }
     const std::optional<float> number = prop ? read_number(*prop) : std::nullopt;
     if (const auto *member = std::get_if<bool Settings::*>(&field.member)) {
       r_settings.**member = number ? *number != 0.0f : defaults.**member;

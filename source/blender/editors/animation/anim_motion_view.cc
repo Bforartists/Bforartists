@@ -711,11 +711,12 @@ bool path_is_static(const PathData &path)
 }
 
 /**
- * The world length of the axis tracers at a multiplier of one: half the bone, or half of the
- * largest side of the object's bounds. Taken from the object as it is now, not per frame: an
- * animated scale would otherwise bend the arcs. Nothing is evaluated for it.
+ * The world length at which the motion of an axis tip is measured for the colours of the tracers:
+ * half the bone, or half of the largest side of the object's bounds. The drawn tracers have a size
+ * on screen (#Settings::rotation_axes_size), which differs between views, their colours must not.
+ * Taken from the object as it is now, not per frame. Nothing is evaluated for it.
  */
-float axis_tracer_length(const Object &ob, const int bone_index, const std::string &bone_name)
+float axis_reference_length(const Object &ob, const int bone_index, const std::string &bone_name)
 {
   const float3 scale = math::abs(math::to_scale(ob.object_to_world()));
   if (bone_index >= 0) {
@@ -735,7 +736,7 @@ float axis_tracer_length(const Object &ob, const int bone_index, const std::stri
   return (ob.type == OB_EMPTY ? ob.empty_drawsize : 0.5f) * largest;
 }
 
-/** The orientation of every frame, from the cached poses, and the axis tracers made of it. */
+/** The orientation of every frame, from the cached poses, and the colours of the axis tracers. */
 void build_rotation(const Subject &subject,
                     const int bone_index,
                     const PathData *previous,
@@ -744,10 +745,6 @@ void build_rotation(const Subject &subject,
   const Settings &settings = runtime().settings;
   const int n = int(path.positions.size());
   path.axes = Array<float3x3>(n, float3x3::zero());
-  if (settings.axis_tracers) {
-    path.axis_length = axis_tracer_length(*subject.ob, bone_index, path.bone) *
-                       settings.axis_tracers_size;
-  }
   for (int i = 0; i < n; i++) {
     if (path.flags[i] & PATH_FRAME_HELD) {
       /* Like the position: the last known one until the frame is filled again. */
@@ -776,10 +773,11 @@ void build_rotation(const Subject &subject,
     /* The tracers' own motion, not the path's: a turn on the spot has a speed only out there. */
     Vector<Motion> motions;
     Vector<MutableSpan<float3>> colors;
+    const float length = axis_reference_length(*subject.ob, bone_index, path.bone);
     for (const int axis : IndexRange(3)) {
       Array<float3> tips(n);
       for (const int i : IndexRange(n)) {
-        tips[i] = path.positions[i] + path.axes[i][axis] * path.axis_length;
+        tips[i] = path.positions[i] + path.axes[i][axis] * length;
       }
       motions.append(motion_of(tips, path.flags));
       path.tracer_colors[axis] = Array<float3>(n, float3(1.0f));
@@ -2791,10 +2789,6 @@ std::string json_state(Main &bmain)
         s += buf;
       }
       s += "]";
-      if (path.axis_length > 0.0f) {
-        SNPRINTF(buf, ",\"axis_length\":%.6f", path.axis_length);
-        s += buf;
-      }
       if (!path.tracer_colors[0].is_empty()) {
         s += ",\"tracer_colors\":[";
         for (const int k : IndexRange(3)) {

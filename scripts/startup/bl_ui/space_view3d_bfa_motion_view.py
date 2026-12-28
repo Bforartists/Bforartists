@@ -55,12 +55,13 @@ class VIEW3D_MT_motion_path_point(Menu):
     def draw(self, _context):
         layout = self.layout
         layout.operator_context = 'INVOKE_REGION_WIN'
-        # The handle types are changed often and the menu is short: no sub-menu for them.
-        layout.label(text="Handle Type")
+        # The handle types are changed often and the menu is short: no sub-menu for them, their
+        # icons say what they are.
         layout.operator_enum("anim.motion_path_handle_type", "type")
         layout.separator()
         layout.operator("anim.motion_path_key_insert", text="Insert Key Here", icon='KEYFRAMES_INSERT')
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+        _draw_path_smooth(layout)
         layout.separator()
         _draw_path_select(layout)
 
@@ -71,12 +72,13 @@ class VIEW3D_MT_motion_path_keys(Menu):
     def draw(self, _context):
         layout = self.layout
         layout.operator_context = 'INVOKE_REGION_WIN'
-        _draw_path_select(layout, smooth=True)
+        _draw_path_select(layout)
         layout.separator()
         layout.operator_menu_enum("anim.motion_path_handle_type", "type", text="Handle Type")
         layout.operator("anim.motion_path_key_insert", text="Insert Key at Current Frame",
                         icon='KEYFRAMES_INSERT').current_frame = True
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+        _draw_path_smooth(layout)
 
 
 # For the Tool Shelf, which has no enum entries.
@@ -89,11 +91,13 @@ class VIEW3D_MT_motion_path_handle_type(Menu):
         self.layout.operator_enum("anim.motion_path_handle_type", "type")
 
 
-def _draw_path_select(layout, smooth=False):
+def _draw_path_smooth(layout):
+    # The brush without its Shift-drag, it waits for strokes.
+    layout.operator("anim.motion_path_smooth", text="Smooth Path Keys", icon='SMOOTH_KEYFRAMES')
+
+
+def _draw_path_select(layout):
     layout.operator("anim.motion_path_select_box", icon='BORDER_RECT')
-    if smooth:
-        # The brush without its Shift-drag, it waits for strokes.
-        layout.operator("anim.motion_path_smooth", text="Smooth Path Keys", icon='SMOOTH_KEYFRAMES')
     layout.operator("anim.motion_path_select_all", text="Select All", icon='SELECT_ALL').action = 'SELECT'
     layout.operator("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
 
@@ -141,6 +145,24 @@ class _Options:
         row = self.layout.row()
         row.separator(factor=2.0)
         return _Options(row.column(), self.width - _INDENT, self.line - _INDENT)
+
+    def enabled_if(self, condition):
+        """A column that is greyed out where `condition` is false, its fields stay where they are."""
+        column = self.layout.column()
+        column.active = condition
+        return _Options(column, self.width, self.line, self.number)
+
+    def aligned(self, data, *props):
+        """This column with the fields of `props` starting at one place, also where one of their labels is
+        longer than the others: stacked numbers line up."""
+        rna = (data.bl_rna.properties[prop] for prop in props)
+        widest = max(_text_width(iface_(p.name, p.translation_context)) for p in rna)
+        return _Options(self.layout, self.width, max(self.line, widest + _GAP), self.number)
+
+    def section(self, idname, default_closed=False, data=None, prop=None, text=""):
+        """A collapsible sub-section, see `_section()`. Its options are indented below the header."""
+        body = _section(self.layout, idname, default_closed, data, prop, text)
+        return None if body is None else _Options(body, self.width, self.line).children()
 
     def group(self, text):
         """A plain label with its options indented below it."""
@@ -212,92 +234,90 @@ def _section(layout, idname, default_closed=False, data=None, prop=None, text=""
 
 
 def draw_paths_settings(col, settings, wide):
-    group = col.group("Frames")
-    group.field(settings, "path_range")
-    if settings.path_range == 'AROUND':
-        left, right = group.pair(wide)
+    display = col.section("paths_display", text="Display")
+    if display:
+        display.field(settings, "path_range")
+        # Fields that an enum choice does not use are greyed out, not hidden: the layout stays put.
+        left, right = display.enabled_if(settings.path_range == 'AROUND').pair(wide)
         left.field(settings, "path_before")
         right.field(settings, "path_after")
+        stacked = display.aligned(settings, "path_alpha", "path_thickness")
+        stacked.field(settings, "path_alpha", slider=True)
+        stacked.field(settings, "path_thickness")
+        left, right = display.pair(wide)
+        left.layout.prop(settings, "dots")
+        right.layout.prop(settings, "ticks")
+        left.layout.prop(settings, "keyframes")
 
-    group = col.group("Display")
-    group.field(settings, "path_alpha", slider=True)
-    group.field(settings, "path_thickness")
-    left, right = group.pair(wide)
-    left.layout.prop(settings, "dots")
-    right.layout.prop(settings, "ticks")
-    left.layout.prop(settings, "keyframes")
+    colors = col.section("paths_colors", default_closed=True, text="Colors")
+    if colors:
+        colors.field(settings, "path_color")
+        colors.enabled_if(settings.path_color != 'PLAIN').field(settings, "speed_scale")
 
-    group = col.group("Colors")
-    group.field(settings, "path_color")
-    if settings.path_color != 'PLAIN':
-        group.field(settings, "speed_scale")
-
-    col.switch(settings, "path_edit")
-    if settings.path_edit:
-        sub = col.children()
-        sub.layout.prop(settings, "path_handles")
-        brush = sub.group("Smooth Brush")
+    edit = col.section("paths_edit", default_closed=True, data=settings, prop="path_edit")
+    if edit:
+        edit.layout.prop(settings, "path_handles")
+        brush = edit.group("Smooth Brush")
         brush.field(settings, "smooth_radius", text="Radius")
         brush.field(settings, "smooth_strength", slider=True)
 
-    draw_rotation_settings(col, settings)
+    rotation = col.section("paths_rotation", default_closed=True, data=settings, prop="rotation_axes")
+    if rotation:
+        draw_rotation_settings(rotation, settings)
 
 
 def draw_rotation_settings(col, settings):
-    """How the bone or object is turned: a sub-option of the paths."""
-    col.switch(settings, "rotation_axes")
-    if not settings.rotation_axes:
-        return
-    sub = col.children()
+    """How the bone or object is turned: a sub-option of the paths. Size and range hold for the
+    axes and their tracers alike."""
     # A button row, lined up with the fields below.
-    row = sub.value_row(iface_("Axes"), 3 * _INDENT).row(align=True)
+    row = col.value_row(iface_("Axes"), 3 * _INDENT).row(align=True)
     for axis in ("x", "y", "z"):
         row.prop(settings, "rotation_axis_" + axis, toggle=True)
-    sub.field(settings, "rotation_axes_size", text="Size")
-    sub.switch(settings, "axis_tracers")
+    col.field(settings, "rotation_axes_size", text="Size")
+    col.field(settings, "rotation_range")
+    col.enabled_if(settings.rotation_range == 'AROUND').field(settings, "rotation_frames")
+    col.switch(settings, "axis_tracers")
     if settings.axis_tracers:
-        fields = sub.children()
-        fields.field(settings, "axis_tracers_size")
-        fields.field(settings, "tracer_color")
-        fields.field(settings, "tracer_range")
-        if settings.tracer_range == 'AROUND':
-            fields.field(settings, "tracer_frames")
+        col.children().field(settings, "tracer_color")
 
 
 def draw_onion_settings(col, settings, wide):
-    group = col.group("Frames")
-    if not settings.show_all:
-        left, right = group.pair(wide)
-        left.field(settings, "ghosts_before")
-        right.field(settings, "ghosts_after")
-    group.field(settings, "ghost_step")
-    group.switch(settings, "show_all")
-    if settings.show_all:
-        group.children().field(settings, "show_all_max")
-    group.layout.prop(settings, "ghosts_playback")
+    frames = col.section("onion_frames", text="Frames")
+    if frames:
+        frames.switch(settings, "show_all")
+        if settings.show_all:
+            frames.children().field(settings, "show_all_max")
+        stacked = frames.aligned(settings, "ghosts_before", "ghosts_after", "ghost_step")
+        # Show All has its own frames, before and after do not count then.
+        around = stacked.enabled_if(not settings.show_all)
+        around.field(settings, "ghosts_before")
+        around.field(settings, "ghosts_after")
+        stacked.field(settings, "ghost_step")
+        frames.layout.prop(settings, "ghosts_playback")
 
-    group = col.group("Display")
-    group.field(settings, "ghost_opacity", slider=True)
-    group.field(settings, "onion_fade")
-    group.switch(settings, "ghost_fade", "ghost_falloff")
-    group.switch(settings, "hover_ghost")
-    if settings.hover_ghost:
-        sub = group.children()
-        sub.field(settings, "pick_radius")
-        # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
-        sub.field(settings, "hover_fade_in", text="Fade In")
-        sub.field(settings, "hover_fade_out", text="Fade Out")
+    display = col.section("onion_display", default_closed=True, text="Display")
+    if display:
+        display.field(settings, "ghost_opacity", slider=True)
+        display.field(settings, "onion_fade")
+        display.switch(settings, "ghost_fade", "ghost_falloff")
+        display.switch(settings, "hover_ghost")
+        if settings.hover_ghost:
+            sub = display.children()
+            sub.field(settings, "pick_radius")
+            # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
+            sub.field(settings, "hover_fade_in", text="Fade In")
+            sub.field(settings, "hover_fade_out", text="Fade Out")
 
-    group = col.group("Colors")
-    group.layout.prop(settings, "heat_ghosts")
-    colors = _Options(group.layout.column(), group.width, group.line)
-    # The heat map replaces the before and after colors.
-    colors.layout.active = not settings.heat_ghosts
-    colors.switch(settings, "ghost_custom_colors")
-    if settings.ghost_custom_colors:
-        fields = colors.children()
-        fields.field(settings, "ghost_color_before")
-        fields.field(settings, "ghost_color_after")
+    colors = col.section("onion_colors", default_closed=True, text="Colors")
+    if colors:
+        colors.layout.prop(settings, "heat_ghosts")
+        # The heat map replaces the before and after colors.
+        custom = colors.enabled_if(not settings.heat_ghosts)
+        custom.switch(settings, "ghost_custom_colors")
+        if settings.ghost_custom_colors:
+            fields = custom.children()
+            fields.field(settings, "ghost_color_before")
+            fields.field(settings, "ghost_color_after")
 
 
 def draw_performance_settings(col, settings):
