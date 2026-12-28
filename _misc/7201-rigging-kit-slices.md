@@ -253,6 +253,7 @@ This list comes from a static scan of attribute use. Calls through `getattr` or 
 - **`mirror.py` (157):** `remove_built`, `_remove_built`, constants, plus the inert functions of section 2.2.
 - **`tool.py` (583):** all except `BFA_RIG_WT_make`, `_draw_make_settings` and `_drop_test`. The predicates `make_on`, `wizard_on`, `details_on` and `making` ship now; they return False because the Make tool isn't registered.
 - **Key map guard:** the tool names operators of `editor`, which arrive in slice 6. Ship `bl_keymap = ()` and leave out the two `Screen` keys (line cuts). Slice 6 restores both.
+- **Binding off, second cut:** `adjust._build_new` calls `attach.follow_pieces` for a group of more than `GROUP_SKIN_MAX` meshes whatever the skin option says, and that writes vertex groups and an Armature modifier. Line cut until slice 7.
 - **Interface hunks** in `VIEW3D_HT_header`, for the button beside the mode menu:
 
 ```python
@@ -431,7 +432,7 @@ Check each pair against the code while swapping. Places to change: `entries`, `f
 
 ### 3.2 Unreachable or test-only
 
-- **`remove_last`** with `remove_last_built` and `last_built_valid`: no button, key or test. It also makes every build read dense weights. Remove in slice 4.
+- **`remove_last`** with `remove_last_built` and `last_built_valid`: no button, key or test. It also makes every build read dense weights. Remove in slice 4. `drop.BUILT_EARLIER` goes with them, since nothing else reads it: slices 5 (`adjust._build_new`, two lines), 5 (`mirror.remove_built`) and 11 (`testdrop`) leave out their lines that write it. Each of them lies on a path that every Build, Remove or Back takes, so a forgotten one shows at once.
 - **`part_make`** ("Armature Asset Wizard") and **`wizard_start`**: registered, but no caller. Remove in slices 10 and 11. The contract error text still names the first one; change it.
 - **Drop outside Armature Edit Mode**, building at release: the shelf shows only in Edit Mode, so only a script reaches it. See question 3.
 - **Keep** `adjust_undo`, `adjust_redo`, `part_undo`, `part_redo`. They have no button but the keys run them.
