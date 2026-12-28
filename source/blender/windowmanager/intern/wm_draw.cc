@@ -23,7 +23,6 @@
 
 #include "MEM_guardedalloc.h"
 
-#include "BLI_function_ref.hh" /* BFA - #7301 */
 #include "BLI_listbase.hh"
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_vector_c.hh"
@@ -32,7 +31,6 @@
 #include "BLI_utildefines.hh"
 
 #include "BKE_context.hh"
-#include "BKE_global.hh" /* BFA - #7301 */
 #include "BKE_image.hh"
 #include "BKE_layer.hh"
 #include "BKE_scene.hh"
@@ -1853,131 +1851,6 @@ void wm_draw_update(bContext *C)
 
   CTX_rna_disallow_write_set_p(C, nullptr);
 }
-
-/* BFA - Armature from Mesh (#7301): drawing on top of the last frame while an operator blocks
- * inside its exec callback (its progress panel). #WM_redraw_windows is not used for that: it lays
- * out regions (also the popup whose button may have started the operator), runs region drawing and
- * notifiers in the middle of the operator. Instead the window is composed ONCE from the region
- * buffers that already exist (as #WM_window_pixels_read_from_offscreen does from operators) into
- * an off-screen, and every update only copies that picture to the window, draws on top and swaps.
- * The updates read no screen, scene or depsgraph data. Nothing here runs events or handlers. */
-
-/** Make `win` drawable, run `fn` as one frame of it, restore the drawable and context. */
-static void wm_draw_snapshot_frame(bContext *C, wmWindow *win, const FunctionRef<void()> fn)
-{
-  wmWindowManager *wm = CTX_wm_manager(C);
-  wmWindow *win_prev = CTX_wm_window(C);
-  ScrArea *area_prev = CTX_wm_area(C);
-  ARegion *region_prev = CTX_wm_region(C);
-  wmWindow *drawable_prev = wm->runtime->windrawable;
-
-  GPU_context_main_lock();
-  GPU_render_begin();
-  CTX_wm_window_set(C, win);
-  wm_window_make_drawable(wm, win);
-  GPU_context_begin_frame(static_cast<GPUContext *>(win->runtime->gpuctx));
-
-  fn();
-
-  GPU_context_end_frame(static_cast<GPUContext *>(win->runtime->gpuctx));
-  if (drawable_prev && drawable_prev != win) {
-    wm_window_make_drawable(wm, drawable_prev);
-  }
-  GPU_render_end();
-  GPU_context_main_unlock();
-
-  CTX_wm_window_set(C, win_prev);
-  CTX_wm_area_set(C, area_prev);
-  CTX_wm_region_set(C, region_prev);
-}
-
-static bool wm_draw_snapshot_window_is_shown(const wmWindow *win)
-{
-  if (G.background || win == nullptr || win->runtime->ghostwin == nullptr) {
-    return false;
-  }
-  const GHOST_IWindow *ghost_window = static_cast<GHOST_IWindow *>(win->runtime->ghostwin);
-  return ghost_window->getState() != GHOST_kWindowStateMinimized;
-}
-
-GPUOffScreen *WM_window_snapshot_new(bContext *C, wmWindow *win)
-{
-  /* Stereo windows are composed per eye, they get no snapshot. */
-  if (!wm_draw_snapshot_window_is_shown(win) || WM_stereo3d_enabled(win, false)) {
-    return nullptr;
-  }
-  /* A visible region that was never drawn has no buffer: the picture would have a hole. */
-  const bScreen *screen = WM_window_get_active_screen(win);
-  ED_screen_areas_iter (win, screen, area) {
-    for (const ARegion &region : area->regionbase) {
-      if (region.runtime->visible && region.runtime->draw_buffer == nullptr) {
-        return nullptr;
-      }
-    }
-  }
-
-  GPUOffScreen *offscreen = nullptr;
-  wm_draw_snapshot_frame(C, win, [&]() {
-    const int2 win_size = WM_window_native_pixel_size(win);
-    offscreen = GPU_offscreen_create(win_size[0],
-                                     win_size[1],
-                                     false,
-                                     get_hdr_framebuffer_format(WM_window_get_active_scene(win)),
-                                     GPU_TEXTURE_USAGE_SHADER_READ,
-                                     false,
-                                     nullptr);
-    if (offscreen == nullptr) {
-      return;
-    }
-    GPU_offscreen_bind(offscreen, false);
-    /* Opaque from the start, the alpha is masked while the regions are copied in. */
-    GPU_clear_color(0.0f, 0.0f, 0.0f, 1.0f);
-#ifdef WITH_GHOST_CSD
-    if (WM_window_csd_is_active() && WM_window_is_csd(win)) {
-      WM_window_csd_draw_titlebar(win);
-    }
-#endif
-    wm_draw_window_onscreen(C, win, -1, true);
-    GPU_offscreen_unbind(offscreen, false);
-  });
-  return offscreen;
-}
-
-bool WM_window_snapshot_present(bContext *C,
-                                wmWindow *win,
-                                GPUOffScreen *snapshot,
-                                const FunctionRef<void()> draw_over)
-{
-  if (!wm_draw_snapshot_window_is_shown(win)) {
-    return false;
-  }
-  /* A window resized during the run: the picture no longer fits, leave the window as it is. */
-  const int2 win_size = WM_window_native_pixel_size(win);
-  if (win_size[0] != GPU_offscreen_width(snapshot) ||
-      win_size[1] != GPU_offscreen_height(snapshot))
-  {
-    return false;
-  }
-  wm_draw_snapshot_frame(C, win, [&]() {
-    wm_window_swap_buffer_acquire(win);
-    wmWindowViewport(win);
-    GPU_offscreen_draw_to_screen(snapshot, 0, 0);
-    draw_over();
-#ifdef WITH_GHOST_CSD
-    if (WM_window_csd_is_active() && WM_window_is_csd(win)) {
-      WM_window_csd_draw_corner_mask(win);
-    }
-#endif
-    wm_window_swap_buffer_release(win);
-  });
-  return true;
-}
-
-void WM_window_snapshot_free(bContext *C, wmWindow *win, GPUOffScreen *snapshot)
-{
-  wm_draw_snapshot_frame(C, win, [&]() { GPU_offscreen_free(snapshot); });
-}
-/* BFA - end of the snapshot drawing (#7301). */
 
 void wm_draw_region_clear(wmWindow *win, ARegion * /*region*/)
 {

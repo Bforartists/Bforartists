@@ -12,25 +12,37 @@
 
 #pragma once
 
+#include <memory>
+
 #include "BLI_rect.hh"
 #include "BLI_vector.hh"
 
 namespace blender {
 
+class WindowSnapshot;
 struct bContext;
-struct GPUOffScreen;
 struct wmWindow;
 
 namespace ed::armature::from_mesh {
+
+/** What the operator is doing: the title and the hint line follow it. */
+enum class ProgressStage {
+  /** Can be stopped with Esc. */
+  Analysis,
+  /** The scene is being changed, Esc is no longer looked for. */
+  Armature,
+  /** The weights can take long in one step (bone heat), so the title names them. */
+  Weights,
+};
 
 /**
  * The panel of one run, drawn while the operator blocks inside its exec callback; the busy cursor
  * with it. Both end with the object (every exit path of the operator).
  *
  * The window is composed once, when the object is made, so make it before anything in the scene is
- * changed. The updates only copy that picture and draw the panel on it (see
- * #WM_window_snapshot_present), so they may come at any time. Without a 3D view in the window, or
- * where the window cannot be drawn like this (stereo), only the busy cursor shows.
+ * changed. The updates only copy that picture and draw the panel on it (see #WindowSnapshot), so
+ * they may come at any time. Without a 3D view in the window, or where the window cannot be drawn
+ * like this (stereo), only the busy cursor shows.
  */
 class ProgressPanel {
  public:
@@ -42,26 +54,19 @@ class ProgressPanel {
 
   /**
    * Progress of the whole run, 0..1. The window is redrawn when the whole percentage changed, at
-   * most 5 times a second. \a can_stop false says that Esc no longer stops the run: the hint line
-   * goes away, and it is drawn at once.
+   * most 5 times a second; a new stage is drawn at once.
    */
-  void update(float fraction, bool can_stop = true);
+  void update(float fraction, ProgressStage stage = ProgressStage::Analysis);
 
  private:
-  /** The visible part of one 3D view region, in window pixels. */
-  struct View {
-    rcti region;
-    rcti visible;
-  };
+  void find_places(bContext *C);
 
-  void present(int percent, bool can_stop);
-
-  bContext *C_;
   wmWindow *win_ = nullptr;
-  GPUOffScreen *snapshot_ = nullptr;
-  Vector<View> views_;
+  std::unique_ptr<WindowSnapshot> snapshot_;
+  /** Where the panel is drawn, in window pixels: one per 3D view with room for it. */
+  Vector<rctf> places_;
   int percent_ = -1;
-  bool can_stop_ = true;
+  ProgressStage stage_ = ProgressStage::Analysis;
   double time_ = 0.0;
 };
 

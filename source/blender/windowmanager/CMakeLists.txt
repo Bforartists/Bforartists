@@ -54,6 +54,7 @@ set(SRC
   intern/wm_utils.cc
   intern/wm_window.cc
   intern/wm_window_ime_draw.cc
+  intern/wm_window_snapshot.cc # BFA - progress panel of a blocking operator (#7301)
   gizmo/intern/wm_gizmo.cc
   gizmo/intern/wm_gizmo_group.cc
   gizmo/intern/wm_gizmo_group_type.cc
@@ -70,6 +71,7 @@ set(SRC
   WM_message.hh
   WM_toolsystem.hh
   WM_types.hh
+  WM_window_snapshot.hh # BFA - progress panel of a blocking operator (#7301)
   wm.hh
   wm_cursors.hh
   wm_draw.hh

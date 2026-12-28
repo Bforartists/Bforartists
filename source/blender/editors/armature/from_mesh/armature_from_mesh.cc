@@ -180,9 +180,11 @@ constexpr float EST_SECONDS_PER_KFACE = 0.09f;
 constexpr float PROGRESS_MIN_SECONDS = 1.5f;
 /** Esc is looked for at most this often (seconds) from the progress callback. */
 constexpr double ESC_POLL_SECONDS = 0.05;
-/** Share of the bar used by the analysis; the armature 0.88..0.91, the weights the rest. */
+/** Share of the bar used by the analysis; the armature 0.88..0.91, the weights of the body up to
+ * 0.97, clothes and props the rest. */
 constexpr float ANALYSE_SHARE = 0.88f;
 constexpr float ARMATURE_SHARE = 0.91f;
+constexpr float BODY_SHARE = 0.97f;
 
 /**
  * More triangles than this in the selection (counted as the gather step reads them, see
@@ -3315,7 +3317,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Armature object: its origin is the first bone's head; a symmetric rig has the origin ON the
    * plane and its local X is the plane's normal (X-Mirror works). */
   /* Past the analysis nothing looks for Esc anymore: the panel stops offering it. */
-  panel.update(ANALYSE_SHARE, false);
+  panel.update(ANALYSE_SHARE, ProgressStage::Armature);
   float3 origin = rig.bones[0].head;
   /* BFA - the armature object is turned like the mesh (the analysis frame's axes), so the rig sits
    * in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane is
@@ -3370,7 +3372,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Weights. The depsgraph is evaluated once here: the rig's matrix must be in the object before
    * the weights read it (see #parent_without_evaluation). */
   depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  panel.update(ARMATURE_SHARE, false);
+  const ProgressStage last_stage = weight_mode == WeightMode::None ? ProgressStage::Armature :
+                                                                     ProgressStage::Weights;
+  panel.update(ARMATURE_SHARE, last_stage);
   int fell_back = 0;
   bool heavy_used = false;
   /* The order in which the groups of this rig are made: the bones of the armature depth first. */
@@ -3630,6 +3634,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   };
   bind_body();
   set_face_deform(true);
+  /* The rest are the clothes and props. Bone heat ended the busy cursor, this brings it back. */
+  panel.update(BODY_SHARE, last_stage);
 
   /* BFA - "Selected Objects": decide about all of them first, then bind. */
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
@@ -3753,7 +3759,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - self-check (hardening): a bone of separate pieces whose piece has vertices must carry a
    * weight. Not "done" when it does not. */
   const int missing_weights = piece_bones_without_weights(meshes, rig, gathered, direct_pieces);
-  panel.update(1.0f, false);
+  panel.update(1.0f, last_stage);
 
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);

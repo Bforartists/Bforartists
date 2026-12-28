@@ -6,17 +6,23 @@
  * \ingroup edarmature
  *
  * BFA - Armature from Mesh (#7301): the "Building Armature" panel. A rounded panel in the theme's
- * tooltip colors at the center of every 3D view of the operator's window that shows the active
- * mesh: the title with the percentage, a progress bar and "Esc to stop".
+ * tooltip colors in every 3D view of the operator's window that shows the active mesh: the title
+ * with the percentage, a progress bar and "Esc to stop".
  *
- * The drawing mirrors `hud_draw_build` and its helpers in `puppet_hud.cc` (#7368): same sizes,
- * colors, text layout and UI scale handling. Merge both into one shared helper when both tools are
- * in master. The one difference: the hint line goes away once the run can no longer be stopped.
+ * The look mirrors `hud_draw_build` and its helpers in `puppet_hud.cc` (#7368): same sizes and
+ * colors. Merge both into one shared helper when both tools are in master. The differences:
+ * - The text always has the size of the interface's widget text. In a narrow view the bar gets
+ *   shorter; a view too narrow for the text gets no panel, and when none has room the largest one
+ *   shows it over its sidebars. (The puppet panel shrinks its text until it cannot be read.)
+ * - It is centered, but moves beside the redo panel and open popups instead of covering them, if
+ *   need be over a sidebar: the operator is mostly run again from there, and its settings should
+ *   stay readable meanwhile.
+ * - The hint line goes away once the run can no longer be stopped, and the title names the
+ *   weights, which can take long.
  *
  * How it gets on screen is not the puppet's way: that tool runs as a job and its regions redraw
  * normally. This operator blocks inside exec (the redo panel needs that), so the window is
- * composed once and every update copies that picture and draws on top, see
- * #WM_window_snapshot_present.
+ * composed once and every update copies that picture and draws on top, see #WindowSnapshot.
  *
  * Invariants:
  * - Updates read no screen, view layer or scene data: the constructor takes what they need.
@@ -27,9 +33,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 
 #include "BLI_math_color_c.hh"
-#include "BLI_string.hh"
+#include "BLI_string_utf8.hh"
 #include "BLI_threads.hh"
 #include "BLI_time.hh"
 
@@ -48,13 +55,13 @@
 
 #include "ED_screen.hh"
 
-#include "GPU_state.hh"
-
 #include "UI_interface.hh"
+#include "UI_interface_c.hh"
 #include "UI_resources.hh"
 
 #include "WM_api.hh"
 #include "WM_types.hh"
+#include "WM_window_snapshot.hh"
 
 #include "from_mesh_progress_panel.hh"
 
@@ -66,15 +73,53 @@ static constexpr double PANEL_REDRAW_MIN_INTERVAL = 0.2;
 /** The fill of the bar, the orange of the Puppet panel. */
 static const float3 PANEL_ORANGE(1.0f, 0.55f, 0.0f);
 
-static void panel_rect(const float x0,
-                       const float y0,
-                       const float x1,
-                       const float y1,
-                       const float rad,
-                       const float4 &col)
+/* Sizes at UI scale 1 and the default text size. */
+static constexpr float PANEL_WIDTH = 328.0f, PANEL_HEIGHT = 58.0f;
+/** Left and right of the bar and the text. */
+static constexpr float PANEL_MARGIN = 14.0f;
+/** Kept free around the panel. */
+static constexpr float PANEL_GAP = 8.0f;
+static constexpr float TITLE_SIZE = 13.0f;
+/** The puppet panel has 0.75: too little over the vertices of Edit Mode and over buttons. */
+static constexpr float PANEL_OPACITY = 0.9f;
+
+/* -------------------------------------------------------------------- */
+/** \name Drawing
+ * \{ */
+
+/** Pixels per unit of the sizes above. Follows the UI scale and the widget text size. */
+static float panel_scale()
 {
-  rctf rect;
-  BLI_rctf_init(&rect, x0, x1, y0, y1);
+  return ui::fontstyle_blf(UI_FSTYLE_WIDGET).size / UI_DEFAULT_TEXT_POINTS;
+}
+
+static const char *stage_title(const ProgressStage stage)
+{
+  return stage == ProgressStage::Weights ? IFACE_("Building Armature - Weights") :
+                                           IFACE_("Building Armature");
+}
+
+static float text_width(const char *str, const float size)
+{
+  BLFStyle style = ui::fontstyle_blf(UI_FSTYLE_WIDGET);
+  style.size = size;
+  return BLF_width(style, str);
+}
+
+/** Width of the widest title and hint: no text ever leaves the panel, translated or not. */
+static float text_width_max(const float scale)
+{
+  float width = text_width(IFACE_("Esc to stop"), UI_DEFAULT_TEXT_POINTS * scale);
+  for (const ProgressStage stage : {ProgressStage::Analysis, ProgressStage::Weights}) {
+    char title[256];
+    SNPRINTF_UTF8(title, "%s   %d %%", stage_title(stage), 100);
+    width = std::max(width, text_width(title, TITLE_SIZE * scale));
+  }
+  return width;
+}
+
+static void panel_rect(const rctf &rect, const float rad, const float4 &col)
+{
   ui::draw_roundbox_4fv(&rect, true, rad, col);
 }
 
@@ -85,73 +130,155 @@ static void panel_text(
   BLFStyle style = ui::fontstyle_blf(UI_FSTYLE_WIDGET);
   style.size = size;
   BLFDrawParams params;
-  const float width = BLF_width(style, str);
-  params.position = float3(x - 0.5f * width, y, 0.0f);
+  params.position = float3(x - 0.5f * BLF_width(style, str), y, 0.0f);
   params.color = col;
   BLF_draw(style, params, str);
 }
 
-/** One panel at the center of \a vr (window pixels). */
-static void panel_draw(const rcti &vr, const float progress, const bool can_stop)
+static void panel_draw(const rctf &rect, const int percent, const ProgressStage stage)
 {
-  float scale = UI_SCALE_FAC;
-  const float full_w = 328.0f * scale;
-  /* A small view (Quad View): shrink the panel to fit instead of cutting it. */
-  const float room = float(BLI_rcti_size_x(&vr)) - 8.0f * scale;
-  if (room < full_w) {
-    scale *= std::max(room, 40.0f * scale) / full_w;
-  }
-  const float w = 328.0f * scale;
-  const float h = 58.0f * scale;
-  const float x0 = 0.5f * float(vr.xmin + vr.xmax) - 0.5f * w;
-  const float y0 = 0.5f * float(vr.ymin + vr.ymax) - 0.5f * h;
-  const float cx = x0 + 0.5f * w;
+  const float scale = panel_scale();
+  const float cx = BLI_rctf_cent_x(&rect);
 
   const uiWidgetColors *wcol = &ui::theme::theme_get()->tui.wcol_tooltip;
   float inner[4], text_rgba[4];
   rgba_uchar_to_float(inner, wcol->inner);
   rgba_uchar_to_float(text_rgba, wcol->text);
   const float3 text(text_rgba[0], text_rgba[1], text_rgba[2]);
-  const float rad = std::max(2.0f,
-                             std::min({wcol->roundness * 20.0f * scale, 0.5f * h, 0.5f * w}));
-  panel_rect(x0, y0, x0 + w, y0 + h, rad, float4(inner[0], inner[1], inner[2], 0.75f));
+  const float rad = std::clamp(
+      wcol->roundness * 20.0f * scale, 2.0f, 0.5f * BLI_rctf_size_y(&rect));
+  panel_rect(rect, rad, float4(inner[0], inner[1], inner[2], PANEL_OPACITY));
 
   /* The bar: a track (white, 18 %) and the orange fill. */
-  const float bx0 = cx - 150.0f * scale;
-  const float by0 = y0 + 22.0f * scale;
-  panel_rect(bx0, by0, bx0 + 300.0f * scale, by0 + 6.0f * scale, 0.0f, float4(1, 1, 1, 0.18f));
-  const float fill = 300.0f * scale * std::clamp(progress, 0.0f, 1.0f);
-  if (fill > 0.0f) {
-    panel_rect(bx0, by0, bx0 + fill, by0 + 6.0f * scale, 0.0f, float4(PANEL_ORANGE, 1.0f));
+  rctf bar;
+  bar.xmin = rect.xmin + PANEL_MARGIN * scale;
+  bar.xmax = rect.xmax - PANEL_MARGIN * scale;
+  bar.ymin = rect.ymin + 22.0f * scale;
+  bar.ymax = bar.ymin + 6.0f * scale;
+  panel_rect(bar, 0.0f, float4(1.0f, 1.0f, 1.0f, 0.18f));
+  if (percent > 0) {
+    bar.xmax = bar.xmin + BLI_rctf_size_x(&bar) * 0.01f * float(percent);
+    panel_rect(bar, 0.0f, float4(PANEL_ORANGE, 1.0f));
   }
 
-  char title[64];
-  SNPRINTF(title,
-           "%s   %d %%",
-           IFACE_("Building Armature"),
-           int(std::lround(100.0f * std::clamp(progress, 0.0f, 1.0f))));
-  panel_text(title, cx, y0 + 37.0f * scale, 13.0f * scale, float4(text, 0.95f));
+  char title[256];
+  SNPRINTF_UTF8(title, "%s   %d %%", stage_title(stage), percent);
+  panel_text(title, cx, rect.ymin + 37.0f * scale, TITLE_SIZE * scale, float4(text, 0.95f));
   /* The way out, small and quiet. */
-  if (can_stop) {
-    panel_text(IFACE_("Esc to stop"), cx, y0 + 8.0f * scale, 11.0f * scale, float4(text, 0.6f));
+  if (stage == ProgressStage::Analysis) {
+    panel_text(IFACE_("Esc to stop"),
+               cx,
+               rect.ymin + 8.0f * scale,
+               UI_DEFAULT_TEXT_POINTS * scale,
+               float4(text, 0.6f));
   }
 }
 
-ProgressPanel::ProgressPanel(bContext *C, const bool enabled) : C_(C)
-{
-  wmWindow *win = CTX_wm_window(C);
-  if (!enabled || win == nullptr) {
-    return;
-  }
-  win_ = win;
-  WM_cursor_modal_set(win, WM_CURSOR_WAIT);
+/** \} */
 
-  Scene *scene = WM_window_get_active_scene(win);
-  ViewLayer *view_layer = WM_window_get_active_view_layer(win);
+/* -------------------------------------------------------------------- */
+/** \name Placing
+ * \{ */
+
+/** Size of the panel in pixels: the bar can be shorter than #width, never than #width_min. */
+struct PanelSize {
+  float width;
+  float width_min;
+  float height;
+  float gap;
+};
+
+/** The panel in the middle of \a room, as wide as fits. */
+static std::optional<rctf> place_centered(const rctf &room, const PanelSize &size)
+{
+  const float width = std::min(size.width, BLI_rctf_size_x(&room) - 2.0f * size.gap);
+  if (width < size.width_min || BLI_rctf_size_y(&room) < size.height + 2.0f * size.gap) {
+    return std::nullopt;
+  }
+  const float x = std::round(BLI_rctf_cent_x(&room) - 0.5f * width);
+  const float y = std::round(BLI_rctf_cent_y(&room) - 0.5f * size.height);
+  rctf rect;
+  BLI_rctf_init(&rect, x, x + width, y, y + size.height);
+  return rect;
+}
+
+static bool is_free(const rctf &rect, const Span<rctf> covers)
+{
+  return std::none_of(covers.begin(), covers.end(), [&](const rctf &cover) {
+    return BLI_rctf_isect(&rect, &cover, nullptr);
+  });
+}
+
+/**
+ * The middle of \a room; when that covers one of \a covers (redo panel, popups), the middle of
+ * what is left of the room on one side of a cover, the one nearest to the middle of the room.
+ * Nothing when every side is too small.
+ */
+static std::optional<rctf> place_free(const rctf &room,
+                                      const Span<rctf> covers,
+                                      const PanelSize &size)
+{
+  const std::optional<rctf> middle = place_centered(room, size);
+  if (middle && is_free(*middle, covers)) {
+    return middle;
+  }
+  std::optional<rctf> best;
+  float best_distance = 0.0f;
+  for (const rctf &cover : covers) {
+    rctf sides[4] = {room, room, room, room};
+    sides[0].xmin = std::max(room.xmin, cover.xmax);
+    sides[1].xmax = std::min(room.xmax, cover.xmin);
+    sides[2].ymin = std::max(room.ymin, cover.ymax);
+    sides[3].ymax = std::min(room.ymax, cover.ymin);
+    for (const rctf &side : sides) {
+      const std::optional<rctf> rect = place_centered(side, size);
+      if (!rect || !is_free(*rect, covers)) {
+        continue;
+      }
+      const float distance = std::hypot(BLI_rctf_cent_x(&*rect) - BLI_rctf_cent_x(&room),
+                                        BLI_rctf_cent_y(&*rect) - BLI_rctf_cent_y(&room));
+      if (!best || distance < best_distance) {
+        best = rect;
+        best_distance = distance;
+      }
+    }
+  }
+  return best;
+}
+
+void ProgressPanel::find_places(bContext *C)
+{
+  const float scale = panel_scale();
+  PanelSize size;
+  size.width_min = text_width_max(scale) + 2.0f * PANEL_MARGIN * scale;
+  size.width = std::max(PANEL_WIDTH * scale, size.width_min);
+  size.height = PANEL_HEIGHT * scale;
+  size.gap = PANEL_GAP * scale;
+
+  Scene *scene = WM_window_get_active_scene(win_);
+  ViewLayer *view_layer = WM_window_get_active_view_layer(win_);
   BKE_view_layer_synced_ensure(*CTX_data_main(C), scene, view_layer);
   const Base *base = BKE_view_layer_active_base_get(view_layer);
-  const bScreen *screen = WM_window_get_active_screen(win);
-  ED_screen_areas_iter (win, screen, area) {
+  const bScreen *screen = WM_window_get_active_screen(win_);
+
+  auto add_cover = [](Vector<rctf> &covers, const ARegion &region) {
+    if (region.runtime->visible) {
+      rctf cover;
+      BLI_rctf_rcti_copy(&cover, &region.winrct);
+      covers.append(cover);
+    }
+  };
+  /* Open popups, also the redo panel as a popup (F9). */
+  Vector<rctf> popups;
+  for (const ARegion &region : screen->regionbase) {
+    add_cover(popups, region);
+  }
+
+  /* The largest view, for when none has room. */
+  std::optional<rctf> largest;
+  rctf largest_region = {};
+  Vector<rctf> largest_covers;
+  ED_screen_areas_iter (win_, screen, area) {
     if (area->spacetype != SPACE_VIEW3D) {
       continue;
     }
@@ -160,23 +287,77 @@ ProgressPanel::ProgressPanel(bContext *C, const bool enabled) : C_(C)
     if (base != nullptr && !BKE_base_is_visible(v3d, base)) {
       continue;
     }
+    Vector<rctf> covers = popups;
+    for (const ARegion &region : area->regionbase) {
+      if (region.regiontype == RGN_TYPE_HUD) {
+        add_cover(covers, region);
+      }
+    }
     for (ARegion &region : area->regionbase) {
       if (region.regiontype != RGN_TYPE_WINDOW || !region.runtime->visible) {
         continue;
       }
-      View view;
-      view.region = region.winrct;
       /* Not under the overlapping headers and sidebars. */
-      view.visible = *ED_region_visible_rect(&region);
-      BLI_rcti_translate(&view.visible, region.winrct.xmin, region.winrct.ymin);
-      views_.append(view);
+      rctf room;
+      BLI_rctf_rcti_copy(&room, ED_region_visible_rect(&region));
+      BLI_rctf_translate(&room, float(region.winrct.xmin), float(region.winrct.ymin));
+      rctf whole;
+      BLI_rctf_rcti_copy(&whole, &region.winrct);
+      /* Rather over the sidebars than over the redo panel, rather over that than nowhere. */
+      if (const std::optional<rctf> rect = place_free(room, covers, size)) {
+        places_.append(*rect);
+      }
+      else if (const std::optional<rctf> middle = place_centered(room, size)) {
+        places_.append(place_free(whole, covers, size).value_or(*middle));
+      }
+      if (!largest || BLI_rctf_size_x(&room) * BLI_rctf_size_y(&room) >
+                          BLI_rctf_size_x(&*largest) * BLI_rctf_size_y(&*largest))
+      {
+        largest = room;
+        largest_region = whole;
+        largest_covers = covers;
+      }
     }
   }
-  if (views_.is_empty()) {
+  if (!places_.is_empty() || !largest) {
     return;
   }
-  snapshot_ = WM_window_snapshot_new(C, win);
-  this->update(0.0f);
+  /* No view has room: over the sidebars of the largest one, at last over its neighbors. */
+  if (const std::optional<rctf> free = place_free(largest_region, largest_covers, size)) {
+    places_.append(*free);
+    return;
+  }
+  const float x = BLI_rctf_cent_x(&*largest) - 0.5f * size.width_min;
+  const float y = BLI_rctf_cent_y(&*largest) - 0.5f * size.height;
+  rctf rect;
+  BLI_rctf_init(&rect, x, x + size.width_min, y, y + size.height);
+  rctf window;
+  BLI_rctf_rcti_copy(&window, &snapshot_->rect());
+  float offset[2];
+  BLI_rctf_clamp(&rect, &largest_region, offset);
+  BLI_rctf_clamp(&rect, &window, offset);
+  places_.append(rect);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Progress Panel
+ * \{ */
+
+ProgressPanel::ProgressPanel(bContext *C, const bool enabled)
+{
+  wmWindow *win = CTX_wm_window(C);
+  if (!enabled || win == nullptr) {
+    return;
+  }
+  win_ = win;
+  WM_cursor_modal_set(win, WM_CURSOR_WAIT);
+  snapshot_ = std::make_unique<WindowSnapshot>(C, win);
+  if (snapshot_->is_valid()) {
+    this->find_places(C);
+    this->update(0.0f);
+  }
 }
 
 ProgressPanel::~ProgressPanel()
@@ -184,11 +365,10 @@ ProgressPanel::~ProgressPanel()
   if (win_ == nullptr) {
     return;
   }
-  if (snapshot_ != nullptr) {
-    WM_window_snapshot_free(C_, win_, snapshot_);
+  if (!places_.is_empty()) {
     /* The panel must not stay on screen, and a message of a stopped run is to show at once (the
      * status bar is not tagged by anything else when nothing in the scene changed). */
-    bScreen *screen = WM_window_get_active_screen(win_);
+    const bScreen *screen = WM_window_get_active_screen(win_);
     ED_screen_areas_iter (win_, screen, area) {
       ED_area_tag_redraw(area);
     }
@@ -196,37 +376,34 @@ ProgressPanel::~ProgressPanel()
   WM_cursor_modal_restore(win_);
 }
 
-void ProgressPanel::update(const float fraction, const bool can_stop)
+void ProgressPanel::update(const float fraction, const ProgressStage stage)
 {
-  if (snapshot_ == nullptr || !BLI_thread_is_main()) {
+  if (win_ == nullptr || !BLI_thread_is_main()) {
+    return;
+  }
+  /* Code the operator calls can end the busy cursor early (#WM_cursor_wait around bone heat). */
+  if (win_->modalcursor != WM_CURSOR_WAIT) {
+    WM_cursor_modal_set(win_, WM_CURSOR_WAIT);
+  }
+  if (places_.is_empty()) {
     return;
   }
   const int percent = int(std::lround(100.0f * std::clamp(fraction, 0.0f, 1.0f)));
-  const bool hint_changed = can_stop != can_stop_;
-  if (!hint_changed &&
+  if (stage == stage_ &&
       (percent == percent_ || BLI_time_now_seconds() - time_ < PANEL_REDRAW_MIN_INTERVAL))
   {
     return;
   }
-  this->present(percent, can_stop);
-}
-
-void ProgressPanel::present(const int percent, const bool can_stop)
-{
   percent_ = percent;
-  can_stop_ = can_stop;
+  stage_ = stage;
   time_ = BLI_time_now_seconds();
-  WM_window_snapshot_present(C_, win_, snapshot_, [&]() {
-    for (const View &view : views_) {
-      GPU_scissor_test(true);
-      GPU_scissor(view.region.xmin,
-                  view.region.ymin,
-                  BLI_rcti_size_x(&view.region) + 1,
-                  BLI_rcti_size_y(&view.region) + 1);
-      panel_draw(view.visible, 0.01f * float(percent), can_stop);
-      GPU_scissor_test(false);
+  snapshot_->present([&]() {
+    for (const rctf &rect : places_) {
+      panel_draw(rect, percent, stage);
     }
   });
 }
+
+/** \} */
 
 }  // namespace blender::ed::armature::from_mesh
