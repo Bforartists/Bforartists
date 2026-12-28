@@ -5,8 +5,16 @@ Armature assets to build rigs from. Research code for the Bforartists rigging wo
 Turned on (Preferences > Add-ons > Rigging Kit), it registers its own folder as the asset library **Rig Kit Assets**: an arm, a leg and a spine, listed in the Asset Browser.
 The library entry stays in Preferences when the add-on is turned off; its path is updated each time the add-on is turned on.
 
+## Build Rig from Assets
+
+**Add > Armature > Rig from Assets** makes an armature and picks the tool in Armature Edit Mode. The operators are in the tool shelf (tab **Rig**, panel
+**Build Rig**), in the tool settings and under **Armature > Armature Asset**; the sidebar tab **Rig** holds properties. Assets wait until **Build**, are saved
+with the file, and can be removed, flipped and built. There is no way to add one with the mouse yet: the tests add them by script. Nothing is bound to the mesh.
+
+## Reading and building
+
 The add-on can read a mesh: `limb.py` finds limbs, the trunk and their joints, `guess.py` covers targets that are not one
-skin. Nothing in the interface uses this yet. Dense or messy meshes are measured on a voxel remesh (`proxy.py`); a build
+skin. Dense or messy meshes are measured on a voxel remesh (`proxy.py`); a build
 without the voxel Remesh modifier gives the mesh back unchanged and the finder measures that.
 
 A script can build from a recipe: `build.build_part(variant="arm", landmarks={...})` adds the bones, controls,
@@ -34,4 +42,5 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_build.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_drop_state.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_tool_session.py
 ```

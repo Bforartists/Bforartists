@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Rigging Kit: armature assets and, later, the tools that build rigs from them. Research code, off by default.
+"""Rigging Kit: armature assets and the tool that builds rigs from them. Research code, off by default.
 
 Modules: shelf (the asset library of the shipped assets, and keeping them out of the Object Mode shelf), contract (the
 data of an armature asset: reading, writing, checking), limb (finds limbs and the trunk by measuring a mesh), tube (the
@@ -10,9 +10,12 @@ joints along a limb's centre line), proxy (a voxel remesh of a dense or messy me
 when the target is not one clean skin), placement (rays through the meshes of the scene), build (bones, controls and
 constraints from the recipes in recipes/), refit (an asset's own armature, copied and fitted to joints), drop (from a
 target to a built rig), bias (which end of a limb is the root), attach (which meshes may be skinned, rigid pieces,
-envelopes), restore (a build that fails leaves the scene as it was), entry (the armature a build starts from and the way
-back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines). flat, flat_chain, flat_attach and flat_ui are
-stand-ins until flat characters come.
+envelopes), restore (a build that fails leaves the scene as it was), entry (the way in: the armature a build starts
+from, the menus and the way back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines), adjust (the session of
+waiting assets and Build), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
+tool (the tool of Armature Edit Mode, its handlers and timer), mirror (removing a built asset), hint (words), heard.
+editor, overlay, partedit, wizard, testdrop, states, flat, flat_chain, flat_attach, flat_ui and the mirroring of mirror
+are stand-ins until their features come.
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 
@@ -21,20 +24,26 @@ bl_info = {
     "author": "Bforartists",
     "version": (0, 9, 0),
     "blender": (5, 0, 0),
-    "location": "Asset Browser > Rig Kit Assets",
+    "location": "3D View > Armature Edit Mode > Tool Shelf > Rig",
     "description": "Armature assets to build rigs from: an arm, a leg and a spine",
     "category": "Bforartists",
     "tracker_url": "https://github.com/Bforartists/Bforartists/issues",
 }
 
-from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, prefs_aa, shelf, entry, bias
+from . import flat, flat_chain, flat_attach, flat_ui
+from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, adjust, partedit
+from . import adjust_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay, editor, tool
+from . import states, testdrop
+
+# register() runs in this order, unregister() backwards. tool is last: its keys name operators of the others
+_REGISTER = (drop, adjust_ui, shelf, wizard, entry, states, testdrop, editor, overlay, tool)
 
 
 def register():
-    drop.register()
-    shelf.register()
+    for m in _REGISTER:
+        m.register()
 
 
 def unregister():
-    shelf.unregister()
-    drop.unregister()
+    for m in reversed(_REGISTER):
+        m.unregister()
