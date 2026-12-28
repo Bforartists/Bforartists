@@ -180,6 +180,16 @@ class VIEW3D_HT_tool_header(Header):
             ob = context.object
             _row, sub = row_for_mirror()
             sub.prop(ob.data, "use_mirror_x", icon="MIRROR_X", toggle=True, icon_only=True)
+            # BFA - the Rigging Kit's Mirror to Other Side works with X-Axis Mirror, so it joins that button;
+            # an add-on can only append to the header, which lands after Options
+            if context.preferences.addons.get("bfa_rigging"):
+                try:
+                    from bfa_rigging.adjust_ui import draw_mirror_beside_x
+                    draw_mirror_beside_x(sub, context)
+                except Exception:  # a broken add-on must not take the tool settings away; a warning prints once
+                    import traceback
+                    import warnings
+                    warnings.warn(traceback.format_exc())
         elif mode_string == "POSE":
             ob = context.object
             _row, sub = row_for_mirror()
@@ -973,9 +983,10 @@ class VIEW3D_HT_header(Header):
         for hook in VIEW3D_HT_header.mode_hooks:  # BFA - see mode_hooks
             try:
                 hook(sub, context)
-            except Exception:  # a broken add-on must not take the whole header away
+            except Exception:  # a broken add-on must not take the whole header away; a warning prints once
                 import traceback
-                traceback.print_exc()
+                import warnings
+                warnings.warn(traceback.format_exc())
 
         layout.template_header_3D_mode()
 

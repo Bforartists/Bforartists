@@ -22,7 +22,7 @@ stays in the tool shelf, the tool settings and the menu.
 ## Mirror, snapping and sockets
 
 With the armature's **X-Axis Mirror** on, a drop gives both sides and a handle moved on one side moves its twin.
-**Mirror to Other Side** (tool settings, tool shelf, menu) adds the other side of the active asset. Where the model
+**Mirror to Other Side** (beside the X-Axis Mirror button, tool shelf, menu) adds the other side of the active asset. Where the model
 stands beside the armature's middle, the other limb is read from the mesh.
 
 **Snap** (tool settings, tool shelf, menu, sidebar) makes a dragged handle snap to sockets, joints and the middle of the
