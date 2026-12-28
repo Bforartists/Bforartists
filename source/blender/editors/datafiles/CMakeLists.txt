@@ -1720,6 +1720,8 @@ if(WITH_BLENDER)
       prop_con # bfa - don't change the order of the icons
 
       prop_projected
+      # BFA - own icon for Quick Bendy Bone (#7292).
+      quick_bendy_bone
       propagate
       propagate_marker
       propagate_next
