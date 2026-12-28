@@ -71,6 +71,8 @@ class LimbCache:
         self.health = None
         try:
             self.real_nv = len(me.vertices)
+            if not self.real_nv:
+                raise RuntimeError(rpt_("the mesh has no vertices: there is nothing to measure"))
             use = proxy == "always" or (proxy == "auto" and self.real_nv > P.PROXY_MIN_VERTS)
             if proxy == "auto" and not use:
                 self.health = P.mesh_health(me)             # (edges not shared by two faces, shells)
@@ -100,7 +102,12 @@ class LimbCache:
         self.proxy_info = None
         if self.is_proxy:
             real_bvh = BVHTree.FromObject(obj, depsgraph)
-            pr = P.build(depsgraph, obj, real_bvh=real_bvh)
+            try:
+                pr = P.build(depsgraph, obj, real_bvh=real_bvh)
+            except Exception as ex:
+                # callers report a RuntimeError of one line as it is (restore.plain_error), without a traceback
+                raise RuntimeError(rpt_("the mesh could not be measured: remeshing it failed. "
+                                        "Apply its modifiers or clean it up, then try again")) from ex
             co, tri = pr["co"], pr["tris"]
             if not len(co) or not len(tri):
                 # the voxel remesh of a thin open sheet (a wing, a cape) can leave nothing: measure the mesh itself then
