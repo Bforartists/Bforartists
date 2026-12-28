@@ -75556,8 +75556,8 @@ msgid "Fade Time"
 msgstr "Überblendzeit"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "Zeigt, wie der Knochen oder das Objekt gedreht ist: Achsen an den Keyframe-Punkten und am Frame unter der Maus"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "Zeigt, wie der Knochen oder das Objekt gedreht ist: Achsen an den Keyframe-Punkten, am aktuellen Frame und am Frame unter der Maus"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

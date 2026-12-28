@@ -185665,8 +185665,8 @@ msgid "Fade Far Frames"
 msgstr "Làm mờ khung hình ở xa"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "Hiển thị xương hoặc vật thể đang xoay thế nào: trục tại các điểm khung khóa và tại khung dưới chuột"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "Hiển thị xương hoặc vật thể đang xoay thế nào: trục tại các điểm khung khóa, tại khung hiện tại và tại khung dưới chuột"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

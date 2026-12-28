@@ -86543,8 +86543,8 @@ msgid "Fade Out"
 msgstr "Dissolvenza in Uscita"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "Mostra come è ruotato l’osso o l’oggetto: assi sui punti dei fotogrammi chiave e sul fotogramma sotto il mouse"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "Mostra come è ruotato l’osso o l’oggetto: assi sui punti dei fotogrammi chiave, sul fotogramma corrente e sul fotogramma sotto il mouse"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

@@ -185731,8 +185731,8 @@ msgid "Fade Far Frames"
 msgstr "Ослаблять дальние кадры"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "Показывать, как повёрнута кость или объект: оси в точках ключевых кадров и в кадре под курсором"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "Показывать, как повёрнута кость или объект: оси в точках ключевых кадров, в текущем кадре и в кадре под курсором"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

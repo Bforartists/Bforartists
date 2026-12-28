@@ -185730,8 +185730,8 @@ msgid "Fade Far Frames"
 msgstr "淡化远处帧"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "显示骨骼或物体的朝向：在关键帧点和鼠标所在帧处绘制坐标轴"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "显示骨骼或物体的朝向：在关键帧点、当前帧和鼠标所在帧处绘制坐标轴"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

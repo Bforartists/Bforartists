@@ -186581,8 +186581,8 @@ msgid "Fade Far Frames"
 msgstr "遠いフレームをフェード"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "ボーンやオブジェクトの向きを表示します：キーフレームの点とマウス下のフレームに軸を描きます"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "ボーンやオブジェクトの向きを表示します：キーフレームの点、現在のフレーム、マウス下のフレームに軸を描きます"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

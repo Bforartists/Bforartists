@@ -61,6 +61,7 @@ class VIEW3D_MT_motion_path_point(Menu):
         layout.separator()
         layout.operator("anim.motion_path_key_insert", text="Insert Key Here", icon='KEYFRAMES_INSERT')
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+        _draw_path_smooth(layout)
         layout.separator()
         _draw_path_select(layout)
 
@@ -77,6 +78,7 @@ class VIEW3D_MT_motion_path_keys(Menu):
         layout.operator("anim.motion_path_key_insert", text="Insert Key at Current Frame",
                         icon='KEYFRAMES_INSERT').current_frame = True
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
+        _draw_path_smooth(layout)
 
 
 # For the Tool Shelf, which has no enum entries.
@@ -89,10 +91,13 @@ class VIEW3D_MT_motion_path_handle_type(Menu):
         self.layout.operator_enum("anim.motion_path_handle_type", "type")
 
 
-def _draw_path_select(layout):
-    layout.operator("anim.motion_path_select_box", icon='BORDER_RECT')
+def _draw_path_smooth(layout):
     # The brush without its Shift-drag, it waits for strokes.
     layout.operator("anim.motion_path_smooth", text="Smooth Path Keys", icon='SMOOTH_KEYFRAMES')
+
+
+def _draw_path_select(layout):
+    layout.operator("anim.motion_path_select_box", icon='BORDER_RECT')
     layout.operator("anim.motion_path_select_all", text="Select All", icon='SELECT_ALL').action = 'SELECT'
     layout.operator("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE').action = 'DESELECT'
 
@@ -232,10 +237,10 @@ def draw_paths_settings(col, settings, wide):
     display = col.section("paths_display", text="Display")
     if display:
         display.field(settings, "path_range")
-        if settings.path_range == 'AROUND':
-            left, right = display.pair(wide)
-            left.field(settings, "path_before")
-            right.field(settings, "path_after")
+        # Fields that an enum choice does not use are greyed out, not hidden: the layout stays put.
+        left, right = display.enabled_if(settings.path_range == 'AROUND').pair(wide)
+        left.field(settings, "path_before")
+        right.field(settings, "path_after")
         stacked = display.aligned(settings, "path_alpha", "path_thickness")
         stacked.field(settings, "path_alpha", slider=True)
         stacked.field(settings, "path_thickness")
@@ -247,8 +252,7 @@ def draw_paths_settings(col, settings, wide):
     colors = col.section("paths_colors", default_closed=True, text="Colors")
     if colors:
         colors.field(settings, "path_color")
-        if settings.path_color != 'PLAIN':
-            colors.field(settings, "speed_scale")
+        colors.enabled_if(settings.path_color != 'PLAIN').field(settings, "speed_scale")
 
     edit = col.section("paths_edit", default_closed=True, data=settings, prop="path_edit")
     if edit:

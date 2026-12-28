@@ -169096,8 +169096,8 @@ msgid "Fade Far Frames"
 msgstr "먼 프레임 흐리게"
 
 # BFA - machine translated, please review
-msgid "Show how the bone or object is turned: axes at the keyframe points and at the frame under the mouse"
-msgstr "본이나 오브젝트가 어떻게 회전했는지 표시: 키프레임 점과 마우스 아래 프레임에 축을 그립니다"
+msgid "Show how the bone or object is turned: axes at the keyframe points, at the current frame and at the frame under the mouse"
+msgstr "본이나 오브젝트가 어떻게 회전했는지 표시: 키프레임 점, 현재 프레임, 마우스 아래 프레임에 축을 그립니다"
 
 # BFA - machine translated, please review
 msgid "Length of the rotation axes, the tracers run through their tips"

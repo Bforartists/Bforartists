@@ -154,7 +154,8 @@ struct Settings {
 
   /* Rotation: a path shows only where a point is, not how the subject is turned. */
 
-  /** Axes at the key points and at the hovered frame, the master switch of the rotation display.
+  /** Axes at the key points, the current and the hovered frame. The master switch of the rotation
+   * display.
    * Size, range and frames hold for the axes and the tracers alike. */
   bool rotation_axes = false;
   /** Which of the local X, Y and Z axis are shown, for the axes and the tracers alike. */

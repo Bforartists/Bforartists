@@ -409,8 +409,8 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(rotation_axes,
               false,
               "Rotation Axes",
-              "Show how the bone or object is turned: axes at the keyframe points and at the "
-              "frame under the mouse");
+              "Show how the bone or object is turned: axes at the keyframe points, at the "
+              "current frame and at the frame under the mouse");
   BFA_MV_FLOAT(rotation_axes_size,
                PROP_PIXEL,
                20.0f,

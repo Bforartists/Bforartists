@@ -342,8 +342,7 @@ class MotionView : Overlay {
    * A batch of points, all three path shaders read this layout. The line and point shaders move a
    * point along its \a dirs by the screen size of the rotation axes (#axis_pixels in the draws),
    * so the tips of the axes and the tracers are computed by the same code and fit in every view.
-   * Empty
-   * \a dirs: the points stay where they are.
+   * Empty \a dirs: the points stay where they are.
    */
   Batch *points_batch(const Span<float3> positions,
                       const Span<float4> colors,
@@ -487,10 +486,39 @@ class MotionView : Overlay {
   }
 
   /**
+   * The frames of a path of \a n frames that the tracers can show, in order: all of them along the
+   * whole path, else the windows around the current and the hovered frame (-1: none), so that long
+   * paths cost no more than the part that is seen. Each window keeps the frame without opacity
+   * (#rotation_fade) on both sides, which also keeps the line of one window from joining the next.
+   */
+  Vector<int> tracer_frames(const State &state,
+                            const ed::motion_view::PathData &path,
+                            const int hovered) const
+  {
+    const ed::motion_view::Settings &settings = snapshot_->settings;
+    const int n = int(path.positions.size());
+    const bool around = settings.rotation_range == ed::motion_view::ROTATION_RANGE_AROUND;
+    const int current = state.cfra - path.frame_start;
+    const int other = hovered >= 0 ? hovered : current;
+    const int reach = around ? settings.rotation_frames + 1 : n;
+    const int centers[2] = {around ? std::min(current, other) : 0,
+                            around ? std::max(current, other) : 0};
+    Vector<int> frames;
+    int next = 0;
+    for (const int center : centers) {
+      for (int i = std::max(next, center - reach); i <= std::min(n - 1, center + reach); i++) {
+        frames.append(i);
+        next = i + 1;
+      }
+    }
+    return frames;
+  }
+
+  /**
    * The traced axis tips: one line per shown axis, as wide as the axes, with a dot where the tip
-   * is now. Every frame has an entry, like the path. A frame with no opacity (#rotation_fade) ends
-   * the line: the line shader draws no segment that ends there. Only the snapshot is read, so this
-   * costs nothing while nothing changes.
+   * is now. A frame with no opacity (#rotation_fade) ends the line: the line shader draws no
+   * segment that ends there. Only the snapshot is read, so this costs nothing while nothing
+   * changes.
    */
   void axis_tracers_sync(const State &state,
                          const ed::motion_view::PathData &path,
@@ -503,6 +531,15 @@ class MotionView : Overlay {
     if (!settings.rotation_axes || !settings.axis_tracers || path.axes.size() != n) {
       return;
     }
+    const Vector<int> frames = tracer_frames(state, path, hovered);
+    if (frames.is_empty()) {
+      return;
+    }
+    const int count = int(frames.size());
+    Array<float3> positions(count);
+    for (const int j : frames.index_range()) {
+      positions[j] = path.positions[frames[j]];
+    }
     const float4 axis_colors[3] = {
         theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
     for (const int axis : IndexRange(3)) {
@@ -510,11 +547,12 @@ class MotionView : Overlay {
         continue;
       }
       const bool by_path = path.tracer_colors[axis].size() == n;
-      Array<float3> dirs(n);
-      Array<float4> colors(n);
-      Array<int> tracer_flags(n);
-      for (const int i : IndexRange(n)) {
-        dirs[i] = path.axes[i][axis];
+      Array<float3> dirs(count);
+      Array<float4> colors(count);
+      Array<int> tracer_flags(count);
+      for (const int j : frames.index_range()) {
+        const int i = frames[j];
+        dirs[j] = path.axes[i][axis];
         float4 color = axis_colors[axis];
         if (by_path) {
           const float3 &display = path.tracer_colors[axis][i];
@@ -522,13 +560,13 @@ class MotionView : Overlay {
           srgb_to_linearrgb_v4(color, color);
         }
         color.w = (flags[i] & 1) ? rotation_fade(state, path, hovered, i) : 0.0f;
-        colors[i] = color;
-        tracer_flags[i] = flags[i] & (1 | 4);
+        colors[j] = color;
+        tracer_flags[j] = flags[i] & (1 | 4);
       }
-      Batch *batch = points_batch(path.positions, colors, tracer_flags, dirs);
-      line_draw(batch, n, ROTATION_LINE_WIDTH, settings.path_alpha);
+      Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
+      line_draw(batch, count, ROTATION_LINE_WIDTH, settings.path_alpha);
       points_draw(
-          batch, n, float4(sizes.x, sizes.y, sizes.y, sizes.y), settings.path_alpha, false);
+          batch, count, float4(sizes.x, sizes.y, sizes.y, sizes.y), settings.path_alpha, false);
     }
   }
 
@@ -550,9 +588,11 @@ class MotionView : Overlay {
   }
 
   /**
-   * The rotation axes at the key points and at the hovered frame: three lines in the theme's axis
-   * colours, #axis_pixels long at their point. They share the line shader and its offset with the
-   * tracers: a third point without opacity after each axis ends its segment.
+   * The rotation axes at the key points, the current and the hovered frame: three lines in the
+   * theme's axis colours, #axis_pixels long at their point. The current frame always has them:
+   * with "Around Frame" there may be no key near it, and nothing would show. They share the line
+   * shader and its offset with the tracers: a third point without opacity after each axis ends its
+   * segment.
    */
   void axes_sync(const State &state,
                  const ed::motion_view::PathData &path,
@@ -565,11 +605,13 @@ class MotionView : Overlay {
     }
     const float4 axis_colors[3] = {
         theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
+    const int current = state.cfra - path.frame_start;
     Vector<float3> positions;
     Vector<float3> dirs;
     Vector<float4> colors;
     for (const int i : path.positions.index_range()) {
-      if (!(flags[i] & 1) || (i != hovered && !(path.flags[i] & ed::motion_view::PATH_FRAME_KEY)))
+      if (!(flags[i] & 1) ||
+          (!ELEM(i, current, hovered) && !(path.flags[i] & ed::motion_view::PATH_FRAME_KEY)))
       {
         continue;
       }
