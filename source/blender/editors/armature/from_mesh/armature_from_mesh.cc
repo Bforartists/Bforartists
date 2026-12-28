@@ -9,7 +9,8 @@
  *
  * - `OBJECT_OT_armature_from_mesh`: the active mesh -> gather -> analysis (`analyse_rig`, no scene
  *   access) -> armature object -> weights -> mesh parented -> the other selected objects follow it
- *   as clothes or props (see the block "Selected Objects"). One undo step, every option in the
+ *   as clothes or props (see the block "Selected Objects"). Last, "Apply Transforms"
+ *   (`from_mesh_apply.cc`). One undo step, every option in the
  *   redo panel (custom `ui` callback with a row of Detail presets; options that do nothing in the
  *   last run are not shown). In Mesh Edit Mode it leaves Edit Mode first (the edits are written),
  *   works on the whole mesh, and ends in Object Mode with the armature selected; the undo step
@@ -26,8 +27,9 @@
  *   message. Coordinates that are not numbers or absurdly large are refused first, naming the
  *   object (#find_invalid_input).
  * - The run never moves anything in world space: a mesh keeps its parent chain (the rig takes the
- *   old parent), constraints, odd scales and animation are not touched (no matrix of a mesh is
- *   decomposed).
+ *   old parent), constraints and animation are not touched (no matrix of a mesh is decomposed).
+ *   Only "Apply Transforms" moves rotation and scale from a bound mesh into its data, after the
+ *   rig is built; with it off the mesh data and the object values are never changed.
  * - Only the active mesh is rigged. With a live rig from this tool it is refused; the left-overs
  *   of a rig the user deleted by hand are cleaned and the run goes on. Vertex groups of the user
  *   that are named like a new bone refuse the run (all names listed), except with Weights None.
@@ -120,6 +122,7 @@
 #include "../meshlaplacian.h"
 
 #include "from_mesh.hh"
+#include "from_mesh_apply.hh"
 #include "from_mesh_face.hh"
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
@@ -2982,6 +2985,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const WeightMode requested_weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
   const bool bone_colors = RNA_boolean_get(op->ptr, "bone_colors");
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
+  const bool apply = RNA_boolean_get(op->ptr, "apply_transforms");
   const int display_type = RNA_enum_get(op->ptr, "display_type");
   /* BFA - a heavy mesh (the same total the dialog counts, before Edit Mode is left) gets Smooth
    * weights where Automatic was asked: bone heat cannot be stopped with Esc and takes many
@@ -3710,6 +3714,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - "Selected Objects": decide about all of them first, then bind. */
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
   Vector<const Object *> clothes_objects, prop_objects;
+  /* BFA - Apply Transforms (#7373): everything an Armature modifier deforms, the body first. */
+  Vector<Object *> deformed = {body};
   int constrained = 0, animated = 0;
   if (!followers.is_empty()) {
     depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
@@ -3808,6 +3814,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         put_armature_modifier_first(op, &ob, armature, mirrored_weights);
         remember(&ob, weighted);
         clothes_objects.append(&ob);
+        deformed.append(&ob);
       }
       else {
         const float3 location = DEG_get_evaluated(depsgraph, &ob)->object_to_world().location();
@@ -3830,6 +3837,20 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * weight. Not "done" when it does not. */
   const int missing_weights = piece_bones_without_weights(meshes, rig, gathered, direct_pieces);
   panel.update(1.0f, last_stage);
+
+  /* BFA - Apply Transforms (#7373): after everything is built and weighted, so the rig does not
+   * depend on the option. */
+  Vector<std::string> apply_notes;
+  if (apply) {
+    DEG_relations_tag_update(bmain);
+    ApplyRig apply_rig;
+    apply_rig.armature = armature;
+    apply_rig.armature_world = armature_world;
+    apply_rig.symmetric = rig.symmetric;
+    apply_rig.plane_normal = rig.plane_normal;
+    apply_notes = apply_transforms(
+        C, apply_rig, deformed, {MESH_PARENT_KEYS, ed::armature::from_selection::PARENT_KEYS});
+  }
 
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
@@ -3934,6 +3955,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   add_lines(modifier_notes);
   add_lines(data_notes);
+  add_lines(apply_notes);
   /* BFA - "Selected Objects": what was decided about them and why, then the ones left alone. */
   if (!clothes_objects.is_empty() || !prop_objects.is_empty()) {
     const char *format =
@@ -4270,6 +4292,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   }
   layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout.use_property_split_set(false);
+  layout.prop(ptr, "apply_transforms", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   if (!pieces) {
     layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     /* BFA - smart parts (#7373): checkbox before its label, like the others. */
@@ -5221,6 +5244,14 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .description("How the mesh is weighted to the new bones")
       .items(weight_items)
       .default_value(int(WeightMode::Auto));
+  /* BFA - (#7373): importers leave rotation and scale on objects, which is easily overlooked. */
+  srna.add_bool("apply_transforms")
+      .label("Apply Transforms")
+      .description(
+          "Apply the rotation and scale of the meshes that are bound, so the meshes and the "
+          "armature have clean transforms. Nothing moves, the location stays. Where this is not "
+          "safe, the mesh is left as it is and the Info editor says why")
+      .default_value(true);
   srna.add_bool("symmetry")
       .label("Symmetry")
       .description(
