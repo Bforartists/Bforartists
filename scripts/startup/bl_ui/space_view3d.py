@@ -12572,8 +12572,15 @@ class VIEW3D_AST_object(bpy.types.AssetShelf):
     bl_options = {"STORE_ENABLED_CATALOGS_IN_PREFERENCES"}
     mode = "OBJECT"
 
+    # BFA - add-ons list asset tags here to keep their assets out of the Object Mode shelf:
+    # an armature asset of the rigging kit is not a plain object to drop in the scene.
+    hidden_tags = set()
+
     @classmethod
     def asset_poll(cls, asset):
+        # BFA - see hidden_tags
+        if cls.hidden_tags and any(tag.name in cls.hidden_tags for tag in asset.metadata.tags):
+            return False
         if asset.id_type == "NODETREE" and "Geometry Nodes" in asset.metadata.tags and "3D View" in asset.metadata.tags:
             return True
         return asset.id_type in {"MATERIAL", "OBJECT", "COLLECTION", "WORLD"}
