@@ -5786,8 +5786,9 @@ void node_draw_space(const bContext &C, ARegion &region)
         GPU_matrix_projection_set(original_proj);
       }
 
-      draw_node_gizmos(C, region, WM_GIZMOMAP_DRAWSTEP_2D_TOOLS); // bfa node minimap
       draw_nodetree(C, region, *ntree);
+      /* BFA - Tool gizmos are drawn above, behind the nodes as in Blender. The UI pass (minimap,
+       * Python gizmo-groups) goes on top of the nodes. */
       draw_node_gizmos(C, region, WM_GIZMOMAP_DRAWSTEP_2D_UI);
     }
 

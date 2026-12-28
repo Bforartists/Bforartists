@@ -287,7 +287,8 @@ void NODE_GGT_compositor_transform(wmGizmoGroupType *gzgt)
   gzgt->name = "Transform Widget";
   gzgt->idname = "NODE_GGT_compositor_transform";
 
-  gzgt->flag |= WM_GIZMOGROUPTYPE_PERSISTENT;
+  /* BFA - compositor tool gizmos draw in the 2D tools pass. */
+  gzgt->flag |= WM_GIZMOGROUPTYPE_PERSISTENT | WM_GIZMOGROUPTYPE_2D_TOOL;
 
   gzgt->poll = nodes::gizmos::transform_poll_space_node;
   gzgt->setup = nodes::gizmos::transform_setup;
@@ -307,7 +308,8 @@ void NODE_GGT_compositor_scale(wmGizmoGroupType *gzgt)
   gzgt->name = "Scale Widget";
   gzgt->idname = "NODE_GGT_compositor_scale";
 
-  gzgt->flag |= WM_GIZMOGROUPTYPE_PERSISTENT;
+  /* BFA - compositor tool gizmos draw in the 2D tools pass. */
+  gzgt->flag |= WM_GIZMOGROUPTYPE_PERSISTENT | WM_GIZMOGROUPTYPE_2D_TOOL;
 
   gzgt->poll = nodes::gizmos::scale_poll_space_node;
   gzgt->setup = nodes::gizmos::scale_setup;
