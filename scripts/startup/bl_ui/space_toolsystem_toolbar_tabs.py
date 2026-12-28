@@ -1835,6 +1835,12 @@ class VIEW3D_PT_armature_tab_armature(ToolsystemPanel):
             OperatorEntry("armature.duplicate_move", icon='DUPLICATE'),
             OperatorEntry("armature.fill", icon='FILLBETWEEN'),
             Separator,
+            # BFA - Quick Bendy Bone (#7292)
+            OperatorEntry("armature.quick_bendy_bone", icon='QUICK_BENDY_BONE'),
+            OperatorEntry("armature.quick_bendy_bone", text="Grow Bendy Bone", icon='ADD',
+                          props={"action": 'GROW'}),
+            OperatorEntry("armature.quick_bendy_remove", icon='REMOVE'),
+            Separator,
             OperatorEntry("armature.split", icon='SPLIT'),
             OperatorEntry("armature.separate", icon='SEPARATE'),
             OperatorEntry("armature.symmetrize", icon='SYMMETRIZE'),
@@ -1967,6 +1973,12 @@ class VIEW3D_PT_pose_tab_pose(ToolsystemPanel):
 
         entries = (
             OperatorEntry("pose.quaternions_flip", icon='FLIP'),
+            Separator,
+            # BFA - Quick Bendy Bone (#7292): in Pose Mode it takes the pose selection.
+            OperatorEntry("armature.quick_bendy_bone", icon='QUICK_BENDY_BONE', props={"action": 'CONVERT'}),
+            OperatorEntry("armature.quick_bendy_bone", text="Grow Bendy Bone", icon='ADD',
+                          props={"action": 'GROW'}),
+            OperatorEntry("armature.quick_bendy_remove", icon='REMOVE'),
             Separator,
             SetOperatorContext('INVOKE_AREA'),
             OperatorEntry("armature.move_to_collection", text="Change Bone Layers", icon='GROUP_BONE'),
