@@ -534,7 +534,9 @@ def _draw_settings(context, layout, tool):
     adjust_ui.draw_settings(layout, context)
 
 
-# BFA - slice 10 (#7201): BFA_RIG_WT_make and its settings go here
+def _draw_make_settings(context, layout, tool):
+    from . import adjust_ui
+    adjust_ui.draw_make_settings(layout, context)
 
 
 def _key(type_, value='PRESS', **mods):
@@ -573,12 +575,35 @@ class BFA_RIG_WT_asset(bpy.types.WorkSpaceTool):
     draw_settings = _draw_settings
 
 
+class BFA_RIG_WT_make(bpy.types.WorkSpaceTool):
+    bl_space_type = 'VIEW_3D'
+    bl_context_mode = 'EDIT_ARMATURE'
+    bl_idname = MAKE_ID
+    bl_label = "Make Armature Asset"
+    # BFA - slice 11 (#7201): the guided steps replace the second line
+    bl_description = ("Turn bones of your own into an armature asset for the shelf.\n"
+                      "Select the bones, then Start: correct the joints, name it and save")
+    bl_icon = ICON_MAKE
+    bl_widget = None
+    bl_keymap = _HANDLE_KEYS + (
+        ("view3d.select_box", _key('LEFTMOUSE', 'CLICK_DRAG'), dict(properties=[("mode", 'SET')])),
+        ("bfa_rig.tool_key", _key('RET'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('NUMPAD_ENTER'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('ESC'), dict(properties=[("action", 'ESC')])),
+        ("bfa_rig.tool_key", _key('BACK_SPACE'), dict(properties=[("action", 'BACK')])),
+        ("bfa_rig.tool_key", _key('X'), dict(properties=[("action", 'REMOVE')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True), dict(properties=[("action", 'UNDO')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True, shift=True), dict(properties=[("action", 'REDO')])),
+    )
+    draw_settings = _draw_make_settings
+
+
 _screen_keys = []
 
 
 def register():
     bpy.utils.register_tool(BFA_RIG_WT_asset, separator=True, group=False)
-    # BFA - slice 10 (#7201): register_tool(BFA_RIG_WT_make, after={TOOL_ID}, group=False)
+    bpy.utils.register_tool(BFA_RIG_WT_make, after={TOOL_ID}, group=False)
     for lst, fn in _handlers():
         if fn not in lst:
             lst.append(fn)
@@ -623,7 +648,7 @@ def unregister():
         if fn in lst:
             lst.remove(fn)
     A.end_session(quiet=True)
-    # BFA - slice 10 (#7201): unregister_tool(BFA_RIG_WT_make)
+    bpy.utils.unregister_tool(BFA_RIG_WT_make)
     bpy.utils.unregister_tool(BFA_RIG_WT_asset)
 
 

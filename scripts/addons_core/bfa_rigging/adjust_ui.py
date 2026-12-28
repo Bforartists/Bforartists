@@ -3,17 +3,20 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """
-The operators of Build Rig from Assets and the places that show them.
+The operators of the two armature asset tools and the places that show them (the operators of the asset details are
+in partedit_ui.py).
 
-  tool shelf (tab Rig)   the panel "Build Rig" with the operators, Armature Edit Mode only
-  tool settings          the active asset's name and the same operators as shorthand, Snap and the flips among them;
-                         Mirror to Other Side joined to the X-Axis Mirror button; the options in the stock Options
-                         popover
-  sidebar (tab Rig)      properties only, while the tool is active: the selected asset and the next drop
-  Armature menu          the tool and its operators (sub-menu Armature Asset)
+  tool shelf (tab Rig)   one panel per tool with its operators, Armature Edit Mode only
+  tool settings          each tool's operators in its own group at the left. Build Rig from Assets: the active asset's
+                         name, Snap and the flips; Mirror to Other Side joined to the X-Axis Mirror button; the
+                         options in the stock Options popover
+  sidebar (tab Rig)      properties only, while the matching tool is active: the selected asset and the next drop; the
+                         asset being made, with the list of joints, and the assets of this armature
+  Armature menu          the two tools and the active one's operators (sub-menu Armature Asset)
 
-Every operator is reachable with the sidebar hidden. The session behind them is in adjust.py.
+Every operator is reachable with the sidebar hidden. The session behind Build is in adjust.py.
 """
+import json
 import textwrap
 
 import bpy
@@ -407,7 +410,61 @@ class BFA_RIG_OT_tool_toggle(bpy.types.Operator):
         return {'FINISHED'}
 
 
-# BFA - slice 10 (#7201): BFA_RIG_OT_make_toggle, BFA_RIG_OT_make_asset go here
+class BFA_RIG_OT_make_toggle(bpy.types.Operator):
+    """Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"""
+    bl_idname = "bfa_rig.make_toggle"
+    bl_label = "Make Armature Asset"
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == 'EDIT_ARMATURE'
+
+    def execute(self, context):
+        from . import tool
+        if tool.make_on(context):
+            bpy.ops.wm.tool_set_by_id(name="builtin.select_box")
+            tool.sync()
+        else:
+            tool.activate(context, tool.MAKE_ID)
+        return {'FINISHED'}
+
+
+class BFA_RIG_OT_make_asset(Heard, bpy.types.Operator):
+    # BFA - slice 11 (#7201): "answer where it bends", with the guided steps
+    """Make an armature asset of your own from the selected bones: its details open with a first guess of the joints"""
+    bl_idname = "bfa_rig.make_asset"
+    bl_label = "Start New Asset from Selected Bones"
+    bl_options = {'REGISTER'}
+
+    @classmethod
+    def poll(cls, context):
+        if not (context.mode == 'EDIT_ARMATURE' and not editor_active()):
+            return False
+        if not any(b.select for b in context.edit_object.data.edit_bones):
+            cls.poll_message_set("Select the bones you want to make an asset of")
+            return False
+        return True
+
+    def execute(self, context):
+        from . import restore, tool, wizard
+        rig = context.edit_object
+        if A.pending():
+            self.report({'WARNING'}, rpt_("Assets wait for Build on this armature: Build or Cancel them first "
+                                          "(Build Rig from Assets)"))
+            return {'CANCELLED'}
+        subset = [b.name for b in rig.data.edit_bones if b.select]
+        if len(subset) == len(rig.data.edit_bones):
+            subset = []
+        if not tool.make_on(context):
+            tool.activate(context, tool.MAKE_ID)
+        try:
+            wizard.begin(context, rig, subset=subset)
+        except Exception as ex:          # a sentence in the report, the traceback in the console
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
 class BFA_RIG_OT_snap_toggle(bpy.types.Operator):
     """Snap handles while they are dragged"""
     bl_idname = "bfa_rig.snap_toggle"
@@ -433,7 +490,49 @@ class BFA_RIG_OT_snap_toggle(bpy.types.Operator):
         context.scene.bfa_rig_snap = not context.scene.bfa_rig_snap
         A._redraw()
         return {'FINISHED'}
-# BFA - slice 10 (#7201): BFA_RIG_OT_asset_save goes here
+
+
+class BFA_RIG_OT_asset_save(bpy.types.Operator):
+    """Save the armature asset: finish the one being made, or open the details of the active built asset (name, """ \
+        """joints) to save it to the shelf"""
+    bl_idname = "bfa_rig.asset_save"
+    bl_label = "Save Asset"
+    bl_options = {'REGISTER'}          # part_mark takes the undo steps
+
+    @classmethod
+    def poll(cls, context):
+        if editor_active():
+            return True
+        return context.mode == 'EDIT_ARMATURE' and _asset_of_bone(context) is not None and not A.pending()
+
+    def execute(self, context):
+        from . import partedit
+        # BFA - slice 11 (#7201): with the guided steps on, wizard_save()
+        if partedit.active():
+            return bpy.ops.bfa_rig.part_mark('INVOKE_DEFAULT')
+        rig = context.edit_object
+        coll = rig.data.collections_all[_asset_of_bone(context)]
+        if "bfa_rigging_contract" not in coll:
+            self.report({'WARNING'}, rpt_("%s is built from a shipped recipe: Start New Asset from Selected Bones "
+                                          "makes your own") % coll.name)
+            return {'CANCELLED'}
+        c = json.loads(coll["bfa_rigging_contract"])
+        names = json.loads(coll["bfa_rigging_namemap"]) if "bfa_rigging_namemap" in coll else {}
+        for v in c["variants"]:
+            for j in v["joints"]:
+                j["bone"] = names.get(j["bone"], j["bone"])
+            for s in v.get("sockets", []):
+                s["bone"] = names.get(s.get("bone", ""), s.get("bone", ""))
+        rig.update_from_editmode()
+        partedit.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=coll.name,
+                       notice=rpt_("An asset dropped into a rig: Save copies its bones into a new armature."))
+        return {'FINISHED'}
+
+
+def _asset_of_bone(context):
+    """the name of the built asset the active bone belongs to, else None"""
+    rig = context.edit_object
+    return A._asset_of_active_bone(rig) if rig is not None and rig.type == 'ARMATURE' else None
 
 
 # --------------------------------------------------------------------------------------------- the operators, once
@@ -443,8 +542,9 @@ def snap_entry(context):
 
 def entries(context):
     """[(operator, text, icon name or number, properties)] or None for a gap, in the order every place shows them"""
-    from . import testdrop
-    # BFA - slice 10 (#7201): the Make tool's operators (make_entries) when it is the active one
+    from . import testdrop, tool
+    if tool.make_on(context):
+        return make_entries(context)
     if A.pending() and not here(context):          # what waits is on another armature: only the way there works
         return [("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {})]
     build = "Build" if A.pending_new() or not A.pending() else "Apply"
@@ -467,6 +567,40 @@ def entries(context):
     return out
 
 
+def make_entries(context):
+    """the operators of Make Armature Asset: those of the asset details while one is open, else the ways into one"""
+    from . import partedit, tool
+    # BFA - slice 11 (#7201): the operators of the guided steps (tool.wizard_on), Test Drop, Capture and Load Picture
+    if tool.details_on(context):
+        if partedit.PE.get("readonly"):
+            return [("bfa_rig.part_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
+                    ("bfa_rig.part_cancel", "Close", 'X', {})]
+        out = [("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), None]
+        sel = partedit.selected()
+        if sel:          # what works on the selected joint or socket only shows while one is selected
+            if sel[0] == "joint":
+                out += [("bfa_rig.part_plug", "Set as Plug", 'PINNED', {}),
+                        ("bfa_rig.part_socket_here", "Add Socket", 'ADD', {})]
+            out += [("bfa_rig.part_remove", "Remove", 'TRASH', {}), None]
+        return out + [("bfa_rig.part_done", "Done", 'CHECKMARK', {}), ("bfa_rig.part_cancel", "Cancel", 'X', {})]
+    out = [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
+           ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {}), None]
+    # these two belong to certain armatures only: they show there, instead of standing greyed out everywhere else
+    if BFA_RIG_OT_asset_save.poll(context):
+        out.append(("bfa_rig.asset_save", "Asset Details", 'ASSET_MANAGER', {}))
+    if bpy.types.BFA_RIG_OT_part_save_library.poll(context):
+        out.append(("bfa_rig.part_save_library", "Save to Library", 'EXPORT', {}))
+    return out
+
+
+def emphasised(context):
+    """the operators drawn pressed in, as the default of the moment: Edit Asset when the selected bones are an asset"""
+    from . import states, tool
+    if tool.make_on(context) and not tool.making(context) and states.selected_entry(context):
+        return {"bfa_rig.part_edit"}
+    return set()
+
+
 def flip_entries():
     """the actions on the active asset that depend on what it is"""
     p = A.current()
@@ -487,35 +621,70 @@ def put(layout, idname, text, icon, kwargs, depress=False):
 
 
 def activator(context, make):
-    """the button that picks the tool, with the tool's own icon"""
+    """the button that picks one of the two tools, with the tool's own icon"""
     from . import tool
-    # BFA - slice 10 (#7201): the button of Make Armature Asset when `make`
+    if make:
+        return (("bfa_rig.make_toggle", "Make Armature Asset", tool.icon_value(tool.ICON_MAKE), {}),
+                tool.make_on(context))
     return ("bfa_rig.tool_toggle", "Build Rig from Assets", tool.icon_value(tool.ICON), {}), tool.build_on(context)
 
 
 def draw_menu(layout, context):
-    """Armature > Armature Asset: the tool, then what it offers"""
+    """Armature > Armature Asset: the two tools, then what the active one offers"""
     from . import tool
-    (idname, _text, icon, kwargs), _on = activator(context, False)
-    put(layout, idname, "Build Rig from Assets Tool", icon, kwargs)
-    # BFA - slice 10 (#7201): the entry of the Make tool
+    for make, words in ((False, "Build Rig from Assets Tool"), (True, "Make Armature Asset Tool")):
+        (idname, _text, icon, kwargs), _on = activator(context, make)
+        put(layout, idname, words, icon, kwargs)
     layout.separator()
-    if tool.tool_on(context):
+    if tool.make_on(context):
+        shown = entries(context)
+    elif tool.build_on(context):
         shown = entries(context) + [None, snap_entry(context)] + flip_entries()
-    else:          # what works without the tool
+    else:          # what works without a tool
         shown = [("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {})]
         if A.pending():
             shown.append(("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {}))
-        # BFA - slice 10 (#7201): make_asset
+        shown += [None, ("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
+                  ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {})]
+    down = emphasised(context)
     for e in shown:
         if e is None:
             layout.separator()
         else:
-            put(layout, *e, depress=e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap)
+            put(layout, *e, depress=e[0] in down or (e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap))
+    if tool.details_on(context):
+        draw_menu_details(layout)
+    if tool.make_on(context):
+        layout.menu("BFA_RIG_MT_made_assets")
+
+
+def draw_menu_details(layout):
+    """what the list of the sidebar does with the selected joint, for a hidden sidebar: its order and its name"""
+    from . import partedit, partedit_ui
+    sel = partedit.selected()
+    if not sel or sel[0] != "joint" or partedit.PE.get("readonly"):
+        return
+    layout.separator()
+    for words, icon, delta in (("Move Joint Up", 'TRIA_UP', -1), ("Move Joint Down", 'TRIA_DOWN', 1)):
+        o = layout.operator("bfa_rig.part_move", text=words, icon=icon)
+        o.index, o.delta = sel[1], delta
+    layout.menu("BFA_RIG_MT_part_names", text=partedit_ui.names_title(partedit.PE["c"]), translate=False)
+
+
+class BFA_RIG_MT_made_assets(bpy.types.Menu):
+    """the assets of the armature being edited: picking one selects its bones"""
+    bl_label = "Select Asset Bones"
+
+    def draw(self, context):
+        from . import states
+        for i, e in enumerate(states.entries(context.edit_object)):
+            self.layout.operator("bfa_rig.asset_bones", text=states.words(e), translate=False,
+                                 icon=states.ICONS[e["state"]]).index = i
 
 
 # buttons that keep their words in a narrow tool settings bar
-_WORDS = ("bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.test_back", "bfa_rig.asset_goto")
+_WORDS = ("bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.test_back", "bfa_rig.asset_goto",
+          "bfa_rig.make_asset")
 
 
 def _bar(layout, context):
@@ -575,6 +744,26 @@ def draw_settings(layout, context):
     _bar(layout, context)
 
 
+def draw_make_settings(layout, context):
+    """the tool settings of Make Armature Asset: its operators in the tool's own group, nothing after Options"""
+    # the sidebar's Tool tab and the Properties editor call this too: they hold properties
+    if context.region.type != 'TOOL_HEADER':
+        return
+    w = context.region.width / max(0.5, context.preferences.view.ui_scale)
+    down = emphasised(context)
+    row = layout.row(align=True)
+    for e in entries(context):
+        if e is None:
+            row = layout.row(align=True)
+            continue
+        idname, text, icon, kwargs = e
+        # a narrow bar keeps the start and the default of the moment in words and the rest as icons
+        if w < 1500 and idname not in _WORDS and idname not in down:
+            text = ""
+        put(row, idname, SHORT.get(text, text) if idname == "bfa_rig.make_asset" else text, icon, kwargs,
+            depress=idname in down)
+
+
 def draw_mirror_beside_x(layout, context):
     """Mirror to Other Side in the row of the stock X-Axis Mirror button. space_view3d.py calls this: an add-on can
     only append to the tool header, which lands after Options"""
@@ -607,7 +796,11 @@ def draw_asset_properties(layout, context):
     col.label(text=p["label"], translate=False)
     end = p["side"].split(".")[0]          # "L.001" is a left one too
     side = dict(L="Left", R="Right", C="Middle").get(end, p["side"] or "None")
-    kind = p["variant"].replace("_", " ").title()
+    from . import contract
+    kind = p["variant"]
+    if kind not in contract.SHIPPED_IDS and kind in contract.REG:          # an own asset's variant is its name
+        kind = contract.REG[kind]["contract"]["kind"]
+    kind = kind.replace("_", " ").title()
     col.label(text=iface_("Kind: %s   Side: %s") % (iface_(kind), iface_(side)), translate=False)
     if p.get("model") is not None:          # flat
         from . import flat_ui
@@ -670,7 +863,34 @@ class VIEW3D_PT_bfa_rig_asset(bpy.types.Panel):
         draw_drop_properties(lay, context)
 
 
-# BFA - slice 10 (#7201): VIEW3D_PT_bfa_rig_make goes here
+class VIEW3D_PT_bfa_rig_make(bpy.types.Panel):
+    """properties only: the asset being made with its list of joints, and the assets of this armature"""
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = "Rig"
+    bl_label = "Make Armature Asset"
+
+    @classmethod
+    def poll(cls, context):
+        from . import tool
+        return tool.make_on(context)
+
+    def draw(self, context):
+        from . import partedit_ui, picture, states, tool
+        lay = self.layout
+        # BFA - slice 11 (#7201): the sidebar of the guided steps (wizard.draw_sidebar)
+        if tool.details_on(context):
+            picture.draw(lay, context)
+            partedit_ui.draw_settings(lay, context)
+            lay.separator()
+        states.draw_list(lay, context)
+        lay.separator()
+        addon = context.preferences.addons.get(__package__)          # none in a script run without the add-on enabled
+        lay.label(text="Asset library folder")          # above the field: beside it the words are cut off
+        if addon is not None:
+            lay.prop(addon.preferences, "library_folder", text="")
+        else:
+            lay.prop(context.window_manager, "bfa_rig_library_folder", text="")
 
 
 class _ShelfEntry:
@@ -688,7 +908,7 @@ class _ShelfEntry:
 SHORT = {"Start New Asset from Selected Bones": "Start", "Mirror to Other Side": "Mirror",
          "Duplicate to Edit": "Duplicate", "Save to Library": "To Library", "Build Rig from Assets": "Build Rig",
          "Make Armature Asset": "Make Asset", "Back to Make Asset": "Back", "Undo Handle Step": "Undo",
-         "Redo Handle Step": "Redo", "Go to Armature": "Go to"}
+         "Redo Handle Step": "Redo", "Go to Armature": "Go to", "Set as Plug": "Plug", "Add Socket": "Socket"}
 
 
 class _ShelfPanel:
@@ -711,13 +931,14 @@ class _ShelfPanel:
     def draw(self, context):
         from bl_ui.space_toolsystem_common import draw_entries, Separator
         e, on = activator(context, self.make)
+        down = emphasised(context)
         items = [_ShelfEntry((e[0], SHORT.get(e[1], e[1]), e[2], e[3]), on), Separator]
         for e in self.shown(context):
             if e is None:
                 items.append(Separator)
                 continue
             items.append(_ShelfEntry((e[0], SHORT.get(e[1], e[1]), e[2], e[3]),
-                                     e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap))
+                                     e[0] in down or (e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap)))
         draw_entries(self.layout, context, items)
 
 
@@ -737,7 +958,17 @@ class VIEW3D_PT_bfa_rig_tools_build(_ShelfPanel, bpy.types.Panel):
         return out
 
 
-# BFA - slice 10 (#7201): VIEW3D_PT_bfa_rig_tools_make goes here
+class VIEW3D_PT_bfa_rig_tools_make(_ShelfPanel, bpy.types.Panel):
+    bl_idname = "VIEW3D_PT_bfa_rig_tools_make"
+    bl_label = "Asset"          # "Make Asset" is cut in the middle of the word
+    make = True
+
+    def shown(self, context):
+        from . import tool
+        if tool.make_on(context):
+            return make_entries(context)
+        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
+                ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {})]
 
 
 # --------------------------------------------------------------------------------------------- properties of the asset
@@ -768,7 +999,9 @@ def _set_skin(_wm, v):
 classes = (BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo,
            BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_asset_remove,
            BFA_RIG_OT_asset_mirror, BFA_RIG_OT_asset_adjust, BFA_RIG_OT_tool_toggle, BFA_RIG_OT_snap_toggle,
-           VIEW3D_PT_bfa_rig_asset, VIEW3D_PT_bfa_rig_tools_build, BFA_RIG_OT_asset_goto)
+           BFA_RIG_OT_make_toggle, BFA_RIG_OT_make_asset, BFA_RIG_OT_asset_save, BFA_RIG_MT_made_assets,
+           VIEW3D_PT_bfa_rig_asset, VIEW3D_PT_bfa_rig_make, VIEW3D_PT_bfa_rig_tools_build,
+           VIEW3D_PT_bfa_rig_tools_make, BFA_RIG_OT_asset_goto)
 
 
 def register():

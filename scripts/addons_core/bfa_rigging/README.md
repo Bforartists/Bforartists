@@ -19,6 +19,19 @@ While the tool is active, a slim bar at the bottom of the view says what is ther
 clicks, so nothing under it is selected or dropped on. **Overlays > Armature Assets > Guide** hides it; every action
 stays in the tool shelf, the tool settings and the menu.
 
+## Make Armature Asset
+
+A second tool, beside Build Rig from Assets in the tool shelf, for armature assets of your own. Select bones (or the whole
+armature) and press **Start**: the joints are drawn on the bones, a click on a bone end adds one, and the sidebar tab **Rig**
+holds the name, kind, plug, finder and the list of joints and sockets. **Save Asset** marks the armature as an asset (selected
+bones: a copy of them), **Edit Asset** opens one again, a shipped one read-only. The operators are in the tool settings, the
+tool shelf and under **Armature > Armature Asset**. With the tool on, the bones of an asset are tinted by their state
+(saved, unsaved changes, being edited); **Overlays > Armature Assets > Asset states** hides the tints.
+
+**Save to Library** writes the asset to the folder chosen in the sidebar (or in the add-on's preferences) as `<name>.blend`
+and lists the folder as an asset library. The file is written beside its place, read back and only then moved there. A file
+that exists is replaced only after asking, and only when it holds this asset.
+
 ## Mirror, snapping and sockets
 
 With the armature's **X-Axis Mirror** on, a drop gives both sides and a handle moved on one side moves its twin.
@@ -72,4 +85,6 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_tool_session.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_guide_text.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_states.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_save.py
 ```

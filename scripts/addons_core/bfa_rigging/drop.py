@@ -85,17 +85,19 @@ def read_definition_from_file(path, name):
     key = (os.path.normcase(path), name)
     if key in _defs:
         return _defs[key]
-    with bpy.data.libraries.load(path, link=False) as (src, dst):
-        if name not in src.objects:
-            raise KeyError(rpt_("no object %r in %s") % (name, os.path.basename(path)))
-        dst.objects = [name]
-    obj = dst.objects[0]
-    arm = obj.data
-    defn = definition_from_object(obj, origin=os.path.basename(path))
+    before = set(bpy.data.user_map())
+    try:
+        with bpy.data.libraries.load(path, link=False) as (src, dst):
+            if name not in src.objects:
+                raise KeyError(rpt_("no object %r in %s") % (name, os.path.basename(path)))
+            dst.objects = [name]
+        defn = definition_from_object(dst.objects[0], origin=os.path.basename(path))
+    finally:
+        # an asset of the artist's own brings its custom shapes, constraint targets, materials and actions along
+        bpy.data.batch_remove(set(bpy.data.user_map()) - before)
+    # its name in the file: read beside an object of that name (the armature it was saved from) it came in numbered
+    defn["asset"] = name
     defn["path"] = path          # the armature builder opens the part's own armature again at build time
-    bpy.data.objects.remove(obj)
-    if arm is not None and arm.users == 0:
-        bpy.data.armatures.remove(arm)
     _defs[key] = defn
     return defn
 
