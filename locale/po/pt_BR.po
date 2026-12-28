@@ -84606,3 +84606,11 @@ msgstr "A trajetória do ponto onde o menu foi aberto"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Visão de movimento: Memória (MB) é baixa demais para uma casca de cebola"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "\"Mostrar apetrechos\" está desativado"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Mostre os apetrechos desta vista para editar trajetórias de movimento"

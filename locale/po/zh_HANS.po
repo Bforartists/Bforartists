@@ -186011,3 +186011,11 @@ msgstr "打开菜单的点所在路径"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "运动视图：内存 (MB) 太小，放不下一层洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "“显示操控器”已关闭"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "请在此视图中显示操控器以编辑运动路径"

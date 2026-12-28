@@ -86828,3 +86828,11 @@ msgstr "Il percorso del punto su cui è stato aperto il menu"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Vista movimento: Memoria (MB) è troppo bassa per una onion skin"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "«Mostra gizmo» è disattivato"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Mostra i gizmo di questa vista per modificare i percorsi di movimento"

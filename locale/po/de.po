@@ -75841,3 +75841,11 @@ msgstr "Der Pfad des Punktes, auf dem das Menü geöffnet wurde"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Bewegungsansicht: Speicher (MB) ist zu klein für eine Zwiebelhaut"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "„Gizmos anzeigen“ ist ausgeschaltet"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Zum Bearbeiten von Bewegungspfaden die Gizmos dieser Ansicht einblenden"

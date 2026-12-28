@@ -184546,3 +184546,11 @@ msgstr "La trajectoire du point sur lequel le menu a été ouvert"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Vue du mouvement : Mémoire (Mo) est trop faible pour une pelure d'oignon"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "« Afficher les gizmos » est désactivé"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Affichez les gizmos de cette vue pour modifier les trajectoires"

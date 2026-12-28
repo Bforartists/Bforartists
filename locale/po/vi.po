@@ -185946,3 +185946,11 @@ msgstr "Đường của điểm mà menu được mở trên đó"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Khung Xem Chuyển Động: Bộ nhớ (MB) quá thấp cho một vỏ hành"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "\"Hiển Thị Gizmo\" đang tắt"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Hiện gizmo của khung nhìn này để sửa đường chuyển động"

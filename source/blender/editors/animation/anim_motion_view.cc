@@ -2364,7 +2364,8 @@ std::string pointer_note_at(
   if (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) {
     return "";
   }
-  const bool edit = plan->settings.path_edit;
+  const bool gizmos = view_edits_motion(*v3d);
+  const bool edit = plan->settings.path_edit && gizmos;
   /* The common case costs nothing: every path can be edited. */
   if (edit && std::all_of(plan->paths.begin(),
                           plan->paths.end(),
@@ -2417,7 +2418,8 @@ std::string pointer_note_at(
   if (editable || !locked) {
     return "";
   }
-  const char *reason = !edit                          ? IFACE_("Edit Paths is off") :
+  const char *reason = !gizmos                        ? IFACE_("Show Gizmos is off") :
+                       !edit                          ? IFACE_("Edit Paths is off") :
                        !locked->locked_reason.empty() ? locked->locked_reason.c_str() :
                                                         nullptr;
   if (!reason) {
@@ -2467,8 +2469,13 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
     if (view_shows_motion(*v3d)) {
       const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
       r.hover.over_view = true;
-      if (hover) {
+      /* Nothing lights up in a view where the paths are read-only (#view_edits_motion), the note
+       * on why a path can't be edited still shows. */
+      if (hover && view_edits_motion(*v3d)) {
         pick_update(C, win, region, v3d, mval);
+      }
+      else if (hover) {
+        hover_miss();
       }
       pointer_note_set(C, pointer_note_at(C, win, region, v3d, mval));
       return;
@@ -3637,10 +3644,15 @@ bool view_shows_motion(const View3D &v3d)
   return !(v3d.flag2 & V3D_HIDE_OVERLAYS) && !(v3d.overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS);
 }
 
+bool view_edits_motion(const View3D &v3d)
+{
+  return view_shows_motion(v3d) && !(v3d.gizmo_flag & V3D_GIZMO_HIDE);
+}
+
 bool path_edit_available(const bContext *C)
 {
   const View3D *v3d = CTX_wm_view3d(C);
-  if (v3d && !view_shows_motion(*v3d)) {
+  if (v3d && !view_edits_motion(*v3d)) {
     return false;
   }
   const Runtime &r = runtime();

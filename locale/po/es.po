@@ -185911,3 +185911,11 @@ msgstr "La trayectoria del punto sobre el que se abrió el menú"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Vista de movimiento: Memoria (MB) es demasiado baja para una piel de cebolla"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "«Mostrar manipuladores» está desactivado"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Muestra los manipuladores de esta vista para editar trayectorias de movimiento"

@@ -105666,3 +105666,11 @@ msgstr "Траєкторія точки, на якій відкрито меню
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Огляд руху: Пам'ять (МБ) замала для однієї кальки"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "«Показ гізмо» вимкнено"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Увімкніть гізмо в цьому вікні, щоб редагувати траєкторії руху"

@@ -169377,3 +169377,11 @@ msgstr "메뉴를 연 포인트의 경로"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "모션 뷰: 메모리 (MB)가 너무 작아 어니언 스킨 하나도 담을 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "'기즈모를 표시'가 꺼져 있습니다"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "모션 경로를 편집하려면 이 뷰의 기즈모를 표시하세요"

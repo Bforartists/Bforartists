@@ -132,6 +132,10 @@ bool path_poll(bContext *C)
     CTX_wm_operator_poll_msg_set(C, "Show the overlays and motion paths of this view");
     return false;
   }
+  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_edits_motion(*v3d)) {
+    CTX_wm_operator_poll_msg_set(C, "Show the gizmos of this view to edit motion paths");
+    return false;
+  }
   const Object *ob = CTX_data_active_object(C);
   if (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) {
     CTX_wm_operator_poll_msg_set(C, "Paths can be edited in Object Mode and Pose Mode");
@@ -746,8 +750,9 @@ void brush_cursor_draw(bContext *C, const int2 &xy, const float2 & /*tilt*/, voi
 {
   const Stroke &stroke = *static_cast<const Stroke *>(customdata);
   const View3D *v3d = CTX_wm_view3d(C);
-  /* Overlays switched off: the circle goes at once, the brush itself with its next event. */
-  if (CTX_wm_region(C) != stroke.region || !v3d || !view_shows_motion(*v3d)) {
+  /* Overlays or gizmos switched off: the circle goes at once, the brush itself with its next
+   * event (#view_edits_motion). */
+  if (CTX_wm_region(C) != stroke.region || !v3d || !view_edits_motion(*v3d)) {
     return;
   }
   GPUVertFormat *format = immVertexFormat();
@@ -1040,7 +1045,7 @@ wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
   const Object *ob = CTX_data_active_object(C);
   const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
   if (!drag_view_valid(C) || CTX_wm_region(C) != stroke.region || !scene || !enabled_get(*scene) ||
-      !view_shows_motion(*CTX_wm_view3d(C)) ||
+      !view_edits_motion(*CTX_wm_view3d(C)) ||
       (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) ||
       /* Paths or their editing switched off under a waiting brush. */
       (!stroke.session && snapshot && !(snapshot->settings.paths && snapshot->settings.path_edit)))
@@ -1221,7 +1226,7 @@ bool double_click_point(bContext *C, const wmEvent *event, KeyRef &r_ref)
 {
   const View3D *v3d = CTX_wm_view3d(C);
   ARegion *region = CTX_wm_region(C);
-  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW || !view_shows_motion(*v3d)) {
+  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW || !view_edits_motion(*v3d)) {
     return false;
   }
   const float2 mval = event_mval(event);

@@ -218,12 +218,23 @@ void edit_hold_clear();
 /** One runtime step right away, so the path follows a drag without waiting for the timer. */
 void refresh_now(bContext *C);
 /**
- * Motion View is an overlay: without Show Overlays, or without the Motion Paths checkbox, a view
- * shows nothing of it, so nothing is picked, lit or edited there. Show Gizmos does not matter.
+ * The rule of the two viewport switches, everything else refers to these two functions:
+ *
+ * - DISPLAY follows Show Overlays (and the Motion Paths checkbox in its drop-down): path lines,
+ *   frame dots, ticks, key marks, rotation axes and tracers, onion skins and status notes. Without
+ *   it nothing is drawn, and so nothing is lit or edited either.
+ * - EDITING follows Show Gizmos: handles, highlights, the drags on points, lines and frame dots,
+ *   double click, the smooth brush, the point menu, box select and the key operators. Without it
+ *   the paths are read-only: drawn, with unlit key marks, and every click and drag goes to the
+ *   active tool and to selection as if there was no path.
+ *
+ * Pinning a path is display, it needs no gizmos.
  */
 bool view_shows_motion(const View3D &v3d);
-/** Path editing is on, the view of the context (if it is a 3D view) shows the paths, and the
- * current snapshot has one for the mode of the context. */
+/** The view shows the paths and lets them be edited, see #view_shows_motion. */
+bool view_edits_motion(const View3D &v3d);
+/** Path editing is on, the view of the context (if it is a 3D view) allows it
+ * (#view_edits_motion), and the current snapshot has a path for the mode of the context. */
 bool path_edit_available(const bContext *C);
 
 /** Whether the path of the point the menu was opened on was pinned then. */

@@ -185910,3 +185910,11 @@ msgstr "Ścieżka punktu, na którym otwarto menu"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Widok ruchu: Pamięć (MB) jest za mała na jedną warstwę cebuli"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "Opcja „Pokaż gizmo” jest wyłączona"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Pokaż gizmo w tym widoku, aby edytować ścieżki ruchu"

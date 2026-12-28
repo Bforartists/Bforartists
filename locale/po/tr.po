@@ -138827,3 +138827,11 @@ msgstr "Menünün açıldığı noktanın yolu"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "Hareket Görünümü: Bellek (MB) tek bir soğan zarı için çok düşük"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "\"Gizmo'ları Göster\" kapalı"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Hareket yollarını düzenlemek için bu görünümün gizmolarını gösterin"

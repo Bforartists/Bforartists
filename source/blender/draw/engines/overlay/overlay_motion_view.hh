@@ -77,6 +77,7 @@
 #include "draw_manager_text.hh"
 #include "draw_meshlet.hh"
 
+#include "ED_anim_motion_path.hh"
 #include "ED_anim_motion_view.hh"
 
 #include "overlay_base.hh"
@@ -409,7 +410,10 @@ class MotionView : Overlay {
     }
     /* Flag bits of the shader, see `overlay_motion_view.bsl.hh`. */
     const int current = state.cfra - path.frame_start;
-    const bool hovered_path = path.subject_id == snapshot_->hover_subject &&
+    /* Read-only paths (#ed::motion_view::view_edits_motion): the key marks stay, for the timing,
+     * but unlit, without selection or hover. */
+    const bool edits = ed::motion_view::view_edits_motion(*state.v3d);
+    const bool hovered_path = edits && path.subject_id == snapshot_->hover_subject &&
                               path.label == snapshot_->hover_label;
     const int hovered = hovered_path ? snapshot_->hover_frame - path.frame_start : -1;
     Array<float4> colors(n);
@@ -429,10 +433,11 @@ class MotionView : Overlay {
       if (i == current) {
         flag |= 4;
       }
-      if (settings.keys && (path.flags[i] & ed::motion_view::PATH_FRAME_SELECTED)) {
+      if (edits && settings.keys && (path.flags[i] & ed::motion_view::PATH_FRAME_SELECTED)) {
         flag |= 16;
       }
-      if (settings.path_edit && path.editable) {
+      /* The plain colour of a key that can be edited, also where the view is read-only. */
+      if (!edits || (settings.path_edit && path.editable)) {
         flag |= 32;
       }
       if (i == hovered) {

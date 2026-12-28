@@ -186862,3 +186862,11 @@ msgstr "メニューを開いたポイントのパス"
 # BFA - machine translated, please review
 msgid "Motion View: Memory (MB) is too low for one onion skin"
 msgstr "モーションビュー：メモリ (MB) が小さすぎてオニオンスキンを1つも保持できません"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "「ギズモを表示」がオフです"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "モーションパスを編集するには、このビューのギズモを表示してください"
