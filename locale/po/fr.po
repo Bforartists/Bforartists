@@ -184657,3 +184657,35 @@ msgstr "les blocs ne sont pas des boîtes nettes"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Poids : Rigide - chaque bloc suit ses propres os"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Appliquer la transformation"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Appliquer la rotation et l’échelle des maillages et de l'armature. Rien ne bouge, et un maillage pour lequel ce n'est pas sûr est ignoré"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Appliquer la transformation : ignoré pour %s - ses données de maillage sont partagées ou liées"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Appliquer la transformation : ignoré pour %s - une animation, des contraintes ou la physique utilisent ses transformations"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Appliquer la transformation : ignoré pour %s - son échelle l'aplatit"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Appliquer la transformation : ignoré pour %s - un autre objet utilise sa rotation ou son échelle"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Appliquer la transformation : ignoré pour %s - un modificateur changerait son résultat"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Appliquer la transformation : rotation de %s conservée - Miroir X en a besoin"

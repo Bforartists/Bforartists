@@ -186973,3 +186973,35 @@ msgstr "ブロックがきれいな箱ではありません"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "ウェイト: 剛体 - 各ブロックはそれぞれのボーンに追従します"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "トランスフォームを適用"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "メッシュとアーマチュアの回転とスケールを適用します。何も動きません。安全に適用できないメッシュはスキップします"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "トランスフォームを適用: %s をスキップしました - メッシュデータが共有またはリンクされています"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "トランスフォームを適用: %s をスキップしました - アニメーション、コンストレイント、物理演算がトランスフォームを使用しています"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "トランスフォームを適用: %s をスキップしました - スケールで平らに潰れています"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "トランスフォームを適用: %s をスキップしました - 別のオブジェクトが回転またはスケールを使用しています"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "トランスフォームを適用: %s をスキップしました - モディファイアーの結果が変わってしまいます"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "トランスフォームを適用: %s の回転を維持しました - Xミラーに必要です"

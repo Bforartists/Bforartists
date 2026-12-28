@@ -138934,3 +138934,35 @@ msgstr "bloklar düzgün kutu değil"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Ağırlıklar: Katı - her blok kendi kemiklerini izler"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Dönüşümü Uygula"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Örgülerin ve armatürün döndürme ve ölçeğini uygular. Hiçbir şey yerinden oynamaz, bunun güvenli olmadığı örgü atlanır"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Dönüşümü Uygula: %s atlandı - örgü verisi paylaşılan veya bağlantılı"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Dönüşümü Uygula: %s atlandı - canlandırma, kısıtlamalar veya fizik dönüşümlerini kullanıyor"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Dönüşümü Uygula: %s atlandı - ölçekle yassılaşmış"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Dönüşümü Uygula: %s atlandı - başka bir nesne döndürmesini veya ölçeğini kullanıyor"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Dönüşümü Uygula: %s atlandı - bir değiştiricinin sonucu değişirdi"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Dönüşümü Uygula: %s döndürmesi korundu - X Aynası buna ihtiyaç duyuyor"

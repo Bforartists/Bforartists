@@ -105777,3 +105777,35 @@ msgstr "блоки не є рівними коробками"
 # BFA - machine translated, please review
 msgid "Weights: Rigid - every block follows its own bones"
 msgstr "Вагомості: Жорсткі - кожен блок іде за своїми кістками"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms"
+msgstr "Застосувати Трансформу"
+
+# BFA - machine translated, please review
+msgid "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh where this is not safe is skipped"
+msgstr "Застосувати обертання та масштаб сітей і арматури. Ніщо не рухається, а сіть, для якої це небезпечно, пропускається"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - its mesh data is shared or linked"
+msgstr "Застосувати Трансформу: пропущено %s - дані сітки спільні або зв'язані"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms"
+msgstr "Застосувати Трансформу: пропущено %s - анімація, примуси або фізика використовують його трансформації"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - it is scaled flat"
+msgstr "Застосувати Трансформу: пропущено %s - сплющений масштабом"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - another object uses its rotation or scale"
+msgstr "Застосувати Трансформу: пропущено %s - інший об'єкт використовує його обертання або масштаб"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: skipped for %s - a modifier would change its result"
+msgstr "Застосувати Трансформу: пропущено %s - результат модифікатора змінився б"
+
+# BFA - machine translated, please review
+msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
+msgstr "Застосувати Трансформу: обертання %s збережено - воно потрібне для Дзеркалення X"
