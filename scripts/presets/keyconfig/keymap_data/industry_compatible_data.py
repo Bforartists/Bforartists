@@ -3835,11 +3835,12 @@ def km_3d_view_motion_path(_params):
              {"properties": [("toggle", True)]}),
             ("anim.motion_path_key_insert", {"type": 'LEFTMOUSE', "value": 'CLICK', "ctrl": True}, None),
             # Shift-drag is the smooth brush. Drags of the points: plain moves, Ctrl slips in time, Ctrl+Shift
-            # slides between the neighbors. Alt stays with navigation.
+            # slides between the neighbors: Alt orbits in this keymap.
             ("anim.motion_path_smooth",
              {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True, "direction": 'ANY'}, None),
             ("anim.motion_path_edit",
-             {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "direction": 'ANY'}, None),
+             {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "direction": 'ANY'},
+             {"properties": [("slide_ctrl_shift", True)]}),
             ("anim.motion_path_select", {"type": 'RIGHTMOUSE', "value": 'CLICK'},
              {"properties": [("menu", True)]}),
             ("anim.motion_path_select_box", {"type": 'B', "value": 'PRESS'}, None),

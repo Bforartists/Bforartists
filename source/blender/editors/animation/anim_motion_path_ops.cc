@@ -11,11 +11,14 @@
  * while the mouse is on a path point (the double click that inserts a key is in the "3D View"
  * keymap, it also works between two points and passes on everywhere else), and they can be called
  * with explicit properties (Adjust Last Operation, scripts, tests). Only a running drag or box is
- * modal: an operator that stays on would stop autosave.
+ * modal, as an operator that stays on stops autosave. The one exception is the smooth brush picked
+ * from a menu or the Tool Shelf: it waits for strokes until the user ends it.
  *
  * Drags are told apart by their modifiers: none moves a key or a handle (or spaces frames on a
- * dot), Ctrl slips a key in time, Ctrl+Shift slides it between its neighbours, Shift is the smooth
- * brush wherever on a path it starts.
+ * dot), Ctrl slips a key in time, Alt slides it between its neighbours, Shift is the smooth brush
+ * wherever on a path it starts. Where Alt is navigation (the Industry Compatible keymap, or
+ * Emulate 3 Button Mouse with Alt) Ctrl+Shift slides instead. A drag on the line between two
+ * points acts on the nearer one.
  *
  * Threading: main thread only. Undo: one step for a finished edit, none for a cancelled one or a
  * click that changes nothing.
@@ -28,6 +31,7 @@
 
 #include <fmt/format.h>
 
+#include "BLI_listbase.hh"
 #include "BLI_listbase_iterator.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
@@ -41,13 +45,17 @@
 #include "DNA_userdef_types.h"
 #include "DNA_view3d_types.h"
 #include "DNA_windowmanager_types.h"
+#include "DNA_workspace_types.h"
 
 #include "BKE_action.hh"
 #include "BKE_context.hh"
+#include "BKE_global.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_main.hh"
 #include "BKE_report.hh"
 #include "BKE_wm_runtime.hh"
+#include "BKE_workspace.hh"
 
 #include "BLT_translation.hh"
 
@@ -67,6 +75,7 @@
 #include "ED_outliner.hh"
 #include "ED_screen.hh"
 #include "ED_select_utils.hh"
+#include "ED_undo.hh"
 #include "ED_view3d.hh"
 
 #include "UI_resources.hh"
@@ -94,6 +103,11 @@ bool path_poll(bContext *C)
   const Scene *scene = CTX_data_scene(C);
   if (!scene || !enabled_get(*scene)) {
     CTX_wm_operator_poll_msg_set(C, "Switch Motion View on first");
+    return false;
+  }
+  /* Not in a view that hides Motion View, keys of paths nobody sees must not change. */
+  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_shows_motion(*v3d)) {
+    CTX_wm_operator_poll_msg_set(C, "Show the overlays and motion paths of this view");
     return false;
   }
   const Object *ob = CTX_data_active_object(C);
@@ -139,7 +153,7 @@ void ref_set(wmOperator *op, const KeyRef &ref)
   RNA_int_set(op->ptr, "frame", ref.frame);
 }
 
-/** The path point at region position \a mval. */
+/** The path point at region position \a mval, else the path line under it. */
 PickHit pick_at(bContext *C, const float2 &mval, KeyRef &r_ref)
 {
   const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
@@ -147,7 +161,7 @@ PickHit pick_at(bContext *C, const float2 &mval, KeyRef &r_ref)
   if (!snapshot || !region) {
     return {};
   }
-  const PickHit hit = pick_path_point(C, region, *snapshot, mval);
+  const PickHit hit = pick_path_target(C, region, *snapshot, mval);
   if (pick_to_ref(*snapshot, hit, r_ref)) {
     /* A linked object can have the name of a local one, and references are names: without a match
      * there is no reference, or the keys of the wrong object would be edited. */
@@ -269,10 +283,10 @@ wmOperatorStatus select_invoke(bContext *C, wmOperator *op, const wmEvent *event
       return OPERATOR_PASS_THROUGH;
     }
     const bool menu = RNA_boolean_get(op->ptr, "menu");
-    /* A frame dot has nothing to select, it only reacts to a drag. A plain click goes on to the
-     * normal selection, or objects and bones behind a path could not be clicked: a path has a dot
-     * on every frame. Key points keep the click. */
-    if (hit.kind == PickKind::Dot && !menu) {
+    /* A frame dot and the line between points have nothing to select, they only react to a drag.
+     * A plain click goes on to the normal selection, or objects and bones behind a path could not
+     * be clicked: a path has a dot on every frame. Key points keep the click. */
+    if ((hit.kind == PickKind::Dot || hit.on_line) && !menu) {
       if (!RNA_boolean_get(op->ptr, "toggle") && select_tool_active(C)) {
         return select_behind(C, event);
       }
@@ -554,23 +568,30 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   const PickHit hit = pick_at(C, float2(press), ref);
   const bool shift = event->modifier & KM_SHIFT;
   const bool ctrl = event->modifier & KM_CTRL;
+  /* Ctrl+Shift only slides where Alt can't arrive: the keymap says it uses Alt for navigation, or
+   * the preference turns an Alt-drag into a middle mouse drag. */
+  const bool emulate_alt = (U.flag & USER_TWOBUTTONMOUSE) &&
+                           U.mouse_emulate_3_button_modifier == USER_EMU_MMB_MOD_ALT;
+  const bool slide = (event->modifier & KM_ALT) ||
+                     (ctrl && shift &&
+                      (emulate_alt || RNA_boolean_get(op->ptr, "slide_ctrl_shift")));
   /* Shift alone is the smooth brush (#ANIM_OT_motion_path_smooth), never a drag of the point.
    * Its item comes first, so a Shift-drag arriving here was not for a path that can be edited. */
-  if (shift && !ctrl) {
+  if (shift && !ctrl && !slide) {
     return hit.kind == PickKind::None ? OPERATOR_PASS_THROUGH : tool_press(C, event);
   }
   EditKind kind;
-  if (hit.kind == PickKind::Key) {
-    kind = ctrl ? (shift ? EditKind::Slide : EditKind::Slip) : EditKind::Move;
+  if (hit.kind == PickKind::Key && (slide || !(ctrl && shift))) {
+    kind = slide ? EditKind::Slide : ctrl ? EditKind::Slip : EditKind::Move;
   }
   else if (hit.kind == PickKind::Handle) {
     kind = EditKind::Handle;
   }
-  else if (hit.kind == PickKind::Dot && !shift && !ctrl) {
+  else if (hit.kind == PickKind::Dot && !shift && !ctrl && !slide) {
     kind = EditKind::Spacing;
   }
   else {
-    /* Ctrl and Ctrl+Shift act on key points only: on a frame dot the drag is the tool's. */
+    /* Ctrl and Alt act on key points only: on a frame dot the drag is the tool's. */
     return hit.kind == PickKind::None ? OPERATOR_PASS_THROUGH : tool_press(C, event);
   }
   ref_set(op, ref);
@@ -668,28 +689,45 @@ void edit_cancel_op(bContext *C, wmOperator *op)
 /* -------------------------------------------------------------------- */
 /** \name Smooth brush
  *
- * A modal stroke as in Sculpt Mode: dabs along the way of the mouse, a circle at the cursor. All
- * of it is one edit session, so one undo step, and Esc or the right mouse button put it back.
+ * A modal brush as in Sculpt Mode: dabs along the way of the mouse, a circle at the cursor, the
+ * wheel sets the radius. One stroke is one edit session, so one undo step.
+ *
+ * Started by a Shift-drag it is that one stroke, and Esc or the right mouse button put it back.
+ * Started from a menu or the Tool Shelf (#Stroke::wait) it stays: every left drag in the view is a
+ * stroke of its own with its own undo step, until Esc, the right mouse button or Enter.
+ *
+ * Invariant: between two strokes of the waiting brush there is no session, nothing of the data is
+ * held, so undo and redo may run.
  * \{ */
 
 struct Stroke {
+  /** The stroke that runs, null while a waiting brush has none. */
   EditSessionPtr session;
   const ARegion *region = nullptr;
   wmCursorOverlay *cursor = nullptr;
   /** Mouse position of the last dab, in the region. */
   float2 dab = float2(0.0f);
-  float radius = 40.0f;
+  /** In pixels of the region. */
+  float radius = 80.0f;
   float strength = 0.5f;
   int launch_event = LEFTMOUSE;
+  /** Stays after a stroke for the next one. */
+  bool wait = false;
+  /** Only of a waiting brush: looks for an autosave that is due (#autosave_if_due). */
+  wmTimer *autosave = nullptr;
+  /** The workspace that shows the status text, only compared until it is known to exist. */
+  WorkSpace *workspace = nullptr;
   /** The key nearest the brush: the onion skins follow it. */
   KeyRef held;
 };
 
-/** The brush circle, and inside it one at the share of the strength, as in Sculpt Mode. */
+/** The brush circle. */
 void brush_cursor_draw(bContext *C, const int2 &xy, const float2 & /*tilt*/, void *customdata)
 {
   const Stroke &stroke = *static_cast<const Stroke *>(customdata);
-  if (CTX_wm_region(C) != stroke.region) {
+  const View3D *v3d = CTX_wm_view3d(C);
+  /* Overlays switched off: the circle goes at once, the brush itself with its next event. */
+  if (CTX_wm_region(C) != stroke.region || !v3d || !view_shows_motion(*v3d)) {
     return;
   }
   GPUVertFormat *format = immVertexFormat();
@@ -704,22 +742,18 @@ void brush_cursor_draw(bContext *C, const int2 &xy, const float2 & /*tilt*/, voi
   immUniform1f("lineWidth", line_scale());
   float color[4];
   ui::theme::get_color_4fv(TH_GIZMO_HI, color);
+  color[3] = 0.9f;
+  immUniformColor4fv(color);
   constexpr int SEGMENTS = 64;
-  for (const auto &[radius, alpha] :
-       {std::pair(stroke.radius, 0.9f), std::pair(stroke.radius * stroke.strength, 0.4f)})
-  {
-    color[3] = alpha;
-    immUniformColor4fv(color);
-    immBegin(GPU_PRIM_LINE_STRIP, SEGMENTS + 1);
-    for (const int i : IndexRange(SEGMENTS + 1)) {
-      const float angle = float(i) / float(SEGMENTS) * float(2.0 * M_PI);
-      immVertex3f(pos,
-                  float(xy.x) + radius * std::cos(angle),
-                  float(xy.y) + radius * std::sin(angle),
-                  0.0f);
-    }
-    immEnd();
+  immBegin(GPU_PRIM_LINE_STRIP, SEGMENTS + 1);
+  for (const int i : IndexRange(SEGMENTS + 1)) {
+    const float angle = float(i) / float(SEGMENTS) * float(2.0 * M_PI);
+    immVertex3f(pos,
+                float(xy.x) + stroke.radius * std::cos(angle),
+                float(xy.y) + stroke.radius * std::sin(angle),
+                0.0f);
   }
+  immEnd();
   immUnbindProgram();
   GPU_blend(GPU_BLEND_NONE);
   GPU_line_smooth(line_smooth);
@@ -779,84 +813,244 @@ void stroke_to(bContext *C, Stroke &stroke, const float2 &mval)
   stroke_apply(C, stroke);
 }
 
+/** The status bar while a waiting brush has no stroke. */
+void brush_status(bContext *C)
+{
+  const std::string text = fmt::format("{}  |  {}  |  {}",
+                                       IFACE_("Drag to smooth the motion paths"),
+                                       IFACE_("Mouse wheel: radius"),
+                                       IFACE_("Esc, right mouse or Enter to finish"));
+  ED_workspace_status_text(C, text.c_str());
+}
+
+/** One wheel notch: the radius changes by a tenth and stays in the setting, as brush sizes do. */
+void brush_resize(bContext *C, Stroke &stroke, const bool larger)
+{
+  Scene *scene = CTX_data_scene(C);
+  Settings settings;
+  settings_read(*scene, settings);
+  const float step = larger ? 1.1f : 1.0f / 1.1f;
+  setting_store(*scene, "smooth_radius", std::round(settings.smooth_radius * step));
+  settings_read(*scene, settings);
+  stroke.radius = settings.smooth_radius * UI_SCALE_FAC;
+  WM_event_add_notifier(C, NC_SCENE | NA_EDITED, scene);
+  ED_region_tag_redraw(CTX_wm_region(C));
+}
+
+/**
+ * The window manager writes no autosave while a modal operator runs, it only tries again every 10
+ * ms. A waiting brush can run for hours and holds nothing between its strokes (see the invariant
+ * above), so it writes the autosave itself once the window manager is in that state. Not while
+ * another operator, started over the waiting brush, transforms something.
+ */
+void autosave_if_due(bContext *C)
+{
+  wmWindowManager *wm = CTX_wm_manager(C);
+  if (!wm->autosavetimer || wm->autosavetimer->time_step > 1.0 || G.moving) {
+    return;
+  }
+  /* The conditions of the window manager's own autosave. */
+  if (!wm->file_saved && (ED_undosys_autosave_compatible(wm->runtime->undo_stack) ||
+                          (U.uiflag & USER_GLOBALUNDO) == 0))
+  {
+    WM_autosave_write(wm, CTX_data_main(C), CTX_wm_reports(C));
+  }
+  else {
+    /* Nothing to write now: wait the full time again. */
+    WM_file_autosave_init(wm);
+  }
+}
+
+/** Begin a stroke at \a mval, false with a report when nothing can be brushed. */
+bool stroke_begin(bContext *C, wmOperator *op, Stroke &stroke, const float2 &mval)
+{
+  if (!path_edit_available(C)) {
+    /* Edit Paths can be switched off while the brush waits. */
+    BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
+    return false;
+  }
+  std::string error;
+  stroke.session = smooth_begin(C, error);
+  if (!stroke.session) {
+    BKE_report(op->reports, RPT_WARNING, error.c_str());
+    return false;
+  }
+  stroke.held = {};
+  stroke_dab(C, stroke, mval);
+  stroke_apply(C, stroke);
+  return true;
+}
+
+/** Keep the stroke. Returns false when it changed nothing. */
+bool stroke_finish(bContext *C, wmOperator *op, Stroke &stroke)
+{
+  const std::string reason = smooth_refusal(*stroke.session);
+  const bool changed = edit_finish(C, *stroke.session);
+  stroke.session.reset();
+  edit_hold_clear();
+  if (!reason.empty()) {
+    BKE_report(op->reports, RPT_WARNING, reason.c_str());
+  }
+  return changed;
+}
+
 void stroke_end(bContext *C, wmOperator *op)
 {
   Stroke *stroke = static_cast<Stroke *>(op->customdata);
   WM_cursor_overlay_end(stroke->cursor);
+  if (stroke->autosave) {
+    WM_event_timer_remove(CTX_wm_manager(C), CTX_wm_window(C), stroke->autosave);
+  }
+  /* A waiting brush also ends when its window shows another workspace: the text would stay in the
+   * one it was started in. */
+  if (stroke->workspace != CTX_wm_workspace(C) &&
+      BLI_findindex(&CTX_data_main(C)->workspaces, stroke->workspace) != -1)
+  {
+    BKE_workspace_status_clear(stroke->workspace);
+  }
   MEM_delete(stroke);
   op->customdata = nullptr;
   edit_hold_clear();
   ED_workspace_status_text(C, nullptr);
   refresh_now(C);
-  ED_region_tag_redraw(CTX_wm_region(C));
+  if (CTX_wm_region(C)) {
+    ED_region_tag_redraw(CTX_wm_region(C));
+  }
 }
 
 wmOperatorStatus smooth_invoke(bContext *C, wmOperator *op, const wmEvent *event)
 {
   ARegion *region = CTX_wm_region(C);
   const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
-  if (!region || !CTX_wm_view3d(C) || !snapshot) {
+  if (!region || region->regiontype != RGN_TYPE_WINDOW || !CTX_wm_view3d(C) || !snapshot) {
     return OPERATOR_PASS_THROUGH;
   }
-  float press[2];
-  WM_event_drag_start_mval_fl(event, region, press);
-  /* On or near a path that can be edited: anywhere else the drag belongs to the tool. */
-  KeyRef ref;
-  const PickHit hit = pick_at(C, float2(press), ref);
-  if ((hit.kind == PickKind::None || !snapshot->paths[hit.path]->editable) &&
-      pick_path_segment(C, region, *snapshot, float2(press)).kind == PickKind::None)
-  {
-    return OPERATOR_PASS_THROUGH;
+  /* Only the keymap's Shift-drag brings a drag, everything else is a button or a search. */
+  const bool wait = event->val != KM_PRESS_DRAG;
+  float press[2] = {0.0f, 0.0f};
+  if (wait) {
+    if (WM_operator_find_modal_by_type(CTX_wm_window(C), op->type)) {
+      /* The button clicked again: one brush is enough, a second one would draw a second circle and
+       * need a second Esc. */
+      return OPERATOR_CANCELLED;
+    }
+    if (!path_edit_available(C)) {
+      BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
+      return OPERATOR_CANCELLED;
+    }
   }
-  std::string error;
-  EditSessionPtr session = smooth_begin(C, error);
-  if (!session) {
-    BKE_report(op->reports, RPT_WARNING, error.c_str());
-    return OPERATOR_CANCELLED;
+  else {
+    WM_event_drag_start_mval_fl(event, region, press);
+    /* On or near a path that can be edited: anywhere else the drag belongs to the tool. */
+    KeyRef ref;
+    const PickHit hit = pick_at(C, float2(press), ref);
+    if (hit.kind == PickKind::None || !snapshot->paths[hit.path]->editable) {
+      return OPERATOR_PASS_THROUGH;
+    }
   }
   Stroke *stroke = MEM_new<Stroke>(__func__);
-  stroke->session = std::move(session);
+  stroke->wait = wait;
+  stroke->workspace = CTX_wm_workspace(C);
   stroke->region = region;
   stroke->radius = snapshot->settings.smooth_radius * UI_SCALE_FAC;
   stroke->strength = snapshot->settings.smooth_strength;
-  stroke->launch_event = event->type;
+  stroke->launch_event = wait ? LEFTMOUSE : event->type;
+  op->customdata = stroke;
+  if (!wait && !stroke_begin(C, op, *stroke, float2(press))) {
+    MEM_delete(stroke);
+    op->customdata = nullptr;
+    return OPERATOR_CANCELLED;
+  }
   stroke->cursor = WM_cursor_overlay_activate(
       SPACE_VIEW3D, RGN_TYPE_WINDOW, nullptr, brush_cursor_draw, stroke);
-  op->customdata = stroke;
   WM_event_add_modal_handler(C, op);
-  stroke_dab(C, *stroke, float2(press));
-  stroke_apply(C, *stroke);
-  stroke_to(C, *stroke, event_mval(event));
+  if (wait) {
+    stroke->autosave = WM_event_timer_add(CTX_wm_manager(C), CTX_wm_window(C), TIMER, 1.0);
+    brush_status(C);
+    ED_region_tag_redraw(region);
+  }
+  else {
+    stroke_to(C, *stroke, event_mval(event));
+  }
   return OPERATOR_RUNNING_MODAL;
 }
 
 void smooth_cancel(bContext *C, wmOperator *op)
 {
   Stroke &stroke = *static_cast<Stroke *>(op->customdata);
-  edit_cancel(C, *stroke.session);
+  if (stroke.session) {
+    edit_cancel(C, *stroke.session);
+  }
   stroke_end(C, op);
 }
 
 wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
 {
   Stroke &stroke = *static_cast<Stroke *>(op->customdata);
-  if ((ELEM(event->type, EVT_ESCKEY, RIGHTMOUSE) && event->val == KM_PRESS) ||
-      !drag_view_valid(C) || CTX_wm_region(C) != stroke.region)
+  const Scene *scene = CTX_data_scene(C);
+  const Object *ob = CTX_data_active_object(C);
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  if (!drag_view_valid(C) || CTX_wm_region(C) != stroke.region || !scene || !enabled_get(*scene) ||
+      !view_shows_motion(*CTX_wm_view3d(C)) ||
+      (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) ||
+      /* Paths or their editing switched off under a waiting brush. */
+      (!stroke.session && snapshot && !(snapshot->settings.paths && snapshot->settings.path_edit)))
   {
     smooth_cancel(C, op);
     return OPERATOR_CANCELLED;
   }
+  if (ELEM(event->type, EVT_ESCKEY, RIGHTMOUSE) && event->val == KM_PRESS) {
+    smooth_cancel(C, op);
+    /* The strokes of a waiting brush have their own undo steps, nothing is left to push. */
+    return OPERATOR_CANCELLED;
+  }
+  if (stroke.wait && ELEM(event->type, EVT_RETKEY, EVT_PADENTER) && event->val == KM_PRESS) {
+    if (stroke.session && stroke_finish(C, op, stroke)) {
+      ED_undo_push(C, op->type->name);
+    }
+    stroke_end(C, op);
+    return OPERATOR_CANCELLED;
+  }
+  if (event->type == TIMER && stroke.autosave && event->customdata == stroke.autosave) {
+    if (!stroke.session) {
+      autosave_if_due(C);
+    }
+    return OPERATOR_RUNNING_MODAL;
+  }
+  const bool in_view = ED_area_find_region_xy_visual(CTX_wm_area(C), RGN_TYPE_ANY, event->xy) ==
+                       stroke.region;
+  /* The wheel sizes the brush and never reaches the view. Down is larger, as for the circle of
+   * Circle Select and of proportional editing. While the brush waits the wheel still scrolls the
+   * other regions and editors. */
+  if (ELEM(event->type, WHEELUPMOUSE, WHEELDOWNMOUSE) && (stroke.session || in_view)) {
+    brush_resize(C, stroke, event->type == WHEELDOWNMOUSE);
+    return OPERATOR_RUNNING_MODAL;
+  }
   const float2 mval(float(event->xy[0] - stroke.region->winrct.xmin),
                     float(event->xy[1] - stroke.region->winrct.ymin));
+  if (!stroke.session) {
+    /* Waiting: a press in the view starts a stroke, all else is for whoever wants it. */
+    if (event->type == LEFTMOUSE && event->val == KM_PRESS && in_view) {
+      refresh_now(C);
+      stroke_begin(C, op, stroke, mval);
+      return OPERATOR_RUNNING_MODAL;
+    }
+    return OPERATOR_PASS_THROUGH;
+  }
   if (event->type == stroke.launch_event && event->val == KM_RELEASE) {
     stroke_to(C, stroke, mval);
-    const std::string reason = smooth_refusal(*stroke.session);
-    const bool changed = edit_finish(C, *stroke.session);
-    stroke_end(C, op);
-    if (!reason.empty()) {
-      BKE_report(op->reports, RPT_WARNING, reason.c_str());
+    const bool changed = stroke_finish(C, op, stroke);
+    if (!stroke.wait) {
+      stroke_end(C, op);
+      return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
     }
-    return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+    if (changed) {
+      ED_undo_push(C, op->type->name);
+    }
+    brush_status(C);
+    refresh_now(C);
+    ED_region_tag_redraw(CTX_wm_region(C));
+    return OPERATOR_RUNNING_MODAL;
   }
   if (event->type == MOUSEMOVE) {
     stroke_to(C, stroke, mval);
@@ -874,8 +1068,38 @@ wmOperatorStatus smooth_modal(bContext *C, wmOperator *op, const wmEvent *event)
 /** \name Keys
  * \{ */
 
+/** A key at the current frame on every path that can be edited, for the menu and the Tool Shelf:
+ * they have no point under the mouse. */
+wmOperatorStatus insert_current_frame(bContext *C, wmOperator *op)
+{
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  const Scene *scene = CTX_data_scene(C);
+  if (!snapshot || !scene) {
+    return OPERATOR_CANCELLED;
+  }
+  bool changed = false;
+  for (const int pi : snapshot->paths.index_range()) {
+    const PathData &path = *snapshot->paths[pi];
+    const int i = scene->r.cfra - path.frame_start;
+    KeyRef ref;
+    /* A frame that has a key keeps it as it is. */
+    if (!path.editable || i < 0 || i >= path.positions.size() ||
+        (path.flags[i] & PATH_FRAME_KEY) || !pick_to_ref(*snapshot, {PickKind::Dot, pi, i}, ref))
+    {
+      continue;
+    }
+    changed |= insert_key_column(C, ref, op->reports);
+  }
+  return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
+}
+
 wmOperatorStatus insert_exec(bContext *C, wmOperator *op)
 {
+  if (RNA_boolean_get(op->ptr, "current_frame")) {
+    const wmOperatorStatus status = insert_current_frame(C, op);
+    refresh_now(C);
+    return status;
+  }
   KeyRef ref;
   if (!ref_get(op, ref)) {
     ref = menu_point();
@@ -948,10 +1172,7 @@ bool double_click_point(bContext *C, const wmEvent *event, KeyRef &r_ref)
 {
   const View3D *v3d = CTX_wm_view3d(C);
   ARegion *region = CTX_wm_region(C);
-  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW ||
-      (v3d->flag2 & V3D_HIDE_OVERLAYS) || (v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS) ||
-      (v3d->gizmo_flag & V3D_GIZMO_HIDE))
-  {
+  if (!v3d || !region || region->regiontype != RGN_TYPE_WINDOW || !view_shows_motion(*v3d)) {
     return false;
   }
   const float2 mval = event_mval(event);
@@ -1096,8 +1317,7 @@ void ANIM_OT_motion_path_edit(wmOperatorType *ot)
   ot->name = "Edit Motion Path";
   ot->idname = "ANIM_OT_motion_path_edit";
   ot->description =
-      "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its "
-      "neighbors";
+      "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors";
   ot->exec = edit_exec;
   ot->invoke = edit_invoke;
   ot->modal = edit_modal;
@@ -1112,6 +1332,10 @@ void ANIM_OT_motion_path_edit(wmOperatorType *ot)
       .default_value(int(EditKind::Move))
       .skip_save();
   ref_properties(ot);
+  srna.add_bool("slide_ctrl_shift")
+      .label("Slide with Ctrl Shift")
+      .description("For keymaps that use Alt to navigate: Ctrl and Shift slide the key")
+      .skip_save();
   srna.add_int("side").label("Side").description("Left or right handle").range(0, 1).skip_save();
   srna.add_float_array("delta", 3, PROP_TRANSLATION)
       .label("Move")
@@ -1145,12 +1369,14 @@ void ANIM_OT_motion_path_smooth(wmOperatorType *ot)
   ot->name = "Smooth Motion Path";
   ot->idname = "ANIM_OT_motion_path_smooth";
   ot->description =
-      "Brush over motion paths to even out their keys, the longer the stroke the smoother";
+      "Brush over motion paths to even out their keys, the longer the stroke the smoother. The "
+      "mouse wheel changes the radius";
   ot->invoke = smooth_invoke;
   ot->modal = smooth_modal;
   ot->cancel = smooth_cancel;
   ot->poll = path_poll;
-  ot->flag = OPTYPE_UNDO | OPTYPE_BLOCKING;
+  /* Not blocking: the continuous grab would warp the pointer away from the brush circle. */
+  ot->flag = OPTYPE_UNDO;
 }
 
 void ANIM_OT_motion_path_key_insert(wmOperatorType *ot)
@@ -1164,6 +1390,11 @@ void ANIM_OT_motion_path_key_insert(wmOperatorType *ot)
   ot->poll = path_poll;
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
   ref_properties(ot);
+  rna::StructBuilder srna = ot->srna;
+  srna.add_bool("current_frame")
+      .label("Current Frame")
+      .description("Insert at the current frame on all shown paths")
+      .skip_save();
 }
 
 void ANIM_OT_motion_path_key_delete(wmOperatorType *ot)

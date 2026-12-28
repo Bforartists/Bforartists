@@ -108,6 +108,20 @@ enum PathRange : int {
   PATH_RANGE_AROUND = 1,
 };
 
+enum TracerColor : int {
+  /** The theme's X, Y and Z colours. */
+  TRACER_COLOR_AXIS = 0,
+  /** Coloured like the paths (#PathColor), by the tracer's own motion. */
+  TRACER_COLOR_PATH = 1,
+};
+
+enum TracerRange : int {
+  /** Fading out from the current frame, and from the hovered one. */
+  TRACER_RANGE_AROUND = 0,
+  /** Over the whole path. */
+  TRACER_RANGE_PATH = 1,
+};
+
 /**
  * The settings in use. Those with an RNA property (`Scene.bfa_motion_view`) are stored per scene,
  * see #settings_read. The others (timing of the hover) are fixed.
@@ -124,7 +138,7 @@ struct Settings {
   /** Tangent handles of the selected keys. */
   bool path_handles = true;
   /** The smooth brush (Shift-drag on a path): radius in pixels at UI scale 1, and strength. */
-  float smooth_radius = 40.0f;
+  float smooth_radius = 80.0f;
   float smooth_strength = 0.5f;
   int path_color = PATH_COLOR_SPEED;
   int path_range = PATH_RANGE_SCENE;
@@ -139,19 +153,27 @@ struct Settings {
 
   /* Rotation: a path shows only where a point is, not how the subject is turned. */
 
-  /** Axes at the key points and at the hovered frame. */
+  /** Axes at the key points and at the hovered frame, the master switch of the rotation display.
+   */
   bool rotation_axes = false;
+  /** Which of the local X, Y and Z axis are shown, for the axes and the tracers alike. */
+  bool rotation_axis_x = true;
+  bool rotation_axis_y = true;
+  bool rotation_axis_z = true;
   /** Their length in pixels at UI scale 1. */
   float rotation_axes_size = 20.0f;
-  /** Extra paths of points fixed on the subject. */
-  bool tracers = false;
-  /** Traced points of a mesh object. A bone has its tip and one point beside it. */
-  int tracer_count = 3;
-  /** The tips of the local X, Y and Z axis traced through the frames, in the theme's axis
-   * colours (#PathData::axis_length). Needs no mesh. */
+  /** The tips of the shown axes traced through the frames (#PathData::axis_length). */
   bool axis_tracers = false;
-  /** Multiplier of their length: half a bone, or half of the largest side of an object. */
+  /** Multiplier of the tracers' world length: half a bone, or half of the largest side of an
+   * object. */
   float axis_tracers_size = 1.0f;
+  /** #TracerColor. */
+  int tracer_color = TRACER_COLOR_AXIS;
+  /** #TracerRange. */
+  int tracer_range = TRACER_RANGE_AROUND;
+  /** Frames before and after the current and the hovered frame with tracers, with
+   * #TRACER_RANGE_AROUND. */
+  int tracer_frames = 8;
 
   /* Ghosts. */
 
@@ -164,7 +186,7 @@ struct Settings {
   /** Onion skins before and after the centre frame, and the frames between two of them. */
   int ghosts_before = 3;
   int ghosts_after = 3;
-  int ghost_step = 4;
+  int ghost_step = 2;
   /** Upper number of ghosts of #show_all, the step grows when the range needs more. */
   int show_all_max = 40;
   /** Draw ghosts while an animation plays. Off like Grease Pencil onion skins, paths stay. */
@@ -263,19 +285,14 @@ struct PathData {
   /** Distance per frame, the value the speed colour is made of. */
   Array<float> speed;
   /** The world directions of the X, Y and Z axis of the bone or object at every frame, unit
-   * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes or
-   * #Settings::axis_tracers. */
+   * length (zero where scaled to nothing). Empty unless #Settings::rotation_axes. */
   Array<float3x3> axes;
   /** World length of the axis tracers, 0: none. The tracer of an axis is
-   * `positions[i] + axes[i][axis] * axis_length`, and the rotation axes are drawn with the same
-   * length then, so that their tips lie on the tracers. */
+   * `positions[i] + axes[i][axis] * axis_length`. */
   float axis_length = 0.0f;
-  /** World positions of points fixed on the subject, one array per point and one entry per frame.
-   * They show turns as arcs. Display only. Empty unless #Settings::tracers. */
-  Vector<Array<float3>> tracers;
-  /** Empty: every tracer has one entry per frame, like #positions. Else they have one per frame
-   * listed here (sorted): the tracers of a deforming mesh, only known where its mesh is cached. */
-  Vector<int> tracer_frames;
+  /** Display (sRGB) colours of the tracers, one per frame. Empty unless they are coloured like the
+   * paths (#TRACER_COLOR_PATH). */
+  Array<float3> tracer_colors[3];
   /** The distance per frame of the hot end of the speed colours. */
   float speed_scale = 1.0f;
 };

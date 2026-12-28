@@ -115861,8 +115861,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "框選運動路徑的關鍵點，Shift 新增，Ctrl 移除"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
-msgstr "拖曳運動路徑上的點：移動關鍵影格，按住 Ctrl 改變時間，按住 Ctrl 和 Shift 在相鄰關鍵影格之間滑動"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors"
+msgstr "拖曳運動路徑上的點：移動關鍵影格，按住 Ctrl 改變時間，按住 Alt 在相鄰關鍵影格之間滑動"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -115982,10 +115982,6 @@ msgid "Tracers"
 msgstr "追蹤軌跡"
 
 # BFA - machine translated, please review
-msgid "Tracer Points"
-msgstr "追蹤點數"
-
-# BFA - machine translated, please review
 msgid "Hover Fade In"
 msgstr "懸停淡入"
 
@@ -116010,14 +116006,6 @@ msgid "Length of the rotation axes"
 msgstr "旋轉軸的長度"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
-msgstr "顯示物體或骨骼上各點的額外路徑，使旋轉呈現為弧線。對於變形網格，它們連接帶有洋蔥皮的影格"
-
-# BFA - machine translated, please review
-msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
-msgstr "網格物件上追蹤點的數量。骨骼有一個，當其路徑跟隨頭部時有兩個"
-
-# BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
 msgstr "反白洋蔥皮出現所需的秒數"
 
@@ -116030,8 +116018,8 @@ msgid "Seconds onion skins take to appear and go away"
 msgstr "洋蔥皮出現和消失所需的秒數"
 
 # BFA - machine translated, please review
-msgid "Size of the smooth brush, Shift-drag on a path"
-msgstr "平滑筆刷的大小，在路徑上按住 Shift 拖曳"
+msgid "Size of the smooth brush. The mouse wheel changes it while brushing"
+msgstr "平滑筆刷的大小。刷動時用滑鼠滾輪改變"
 
 # BFA - machine translated, please review
 msgid "How much one pass of the smooth brush evens out the keys"
@@ -116059,25 +116047,107 @@ msgid "Smooth Motion Path"
 msgstr "平滑運動路徑"
 
 # BFA - machine translated, please review
-msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
-msgstr "用筆刷掃過運動路徑以撫平關鍵影格，筆畫越長越平滑"
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother. The mouse wheel changes the radius"
+msgstr "用筆刷掃過運動路徑以撫平關鍵影格，筆畫越長越平滑。滑鼠滾輪改變半徑"
 
 # BFA - machine translated, please review
 msgid "Smooth path"
 msgstr "平滑路徑"
 
 # BFA - machine translated, please review
-msgid "Axis Tracers"
-msgstr "軸向軌跡"
+msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
+msgstr "顯示骨骼或物體各軸端點的路徑，使旋轉呈現為弧線"
 
 # BFA - machine translated, please review
-msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
-msgstr "以軸向顏色顯示骨骼或物體 X、Y、Z 軸端點的路徑，使旋轉呈現為彩色弧線"
+msgid "Length of the axis tracers, 1 is half a bone or half an object"
+msgstr "軸向軌跡的長度，1 為半個骨骼或半個物體"
 
 # BFA - machine translated, please review
-msgid "Tracer Length"
-msgstr "軌跡長度"
+msgctxt "Operator"
+msgid "Smooth Path Keys"
+msgstr "平滑路徑關鍵影格"
 
 # BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
-msgstr "軸向軌跡的長度，1 為半個骨骼或半個物體。顯示旋轉軸時，旋轉軸使用相同長度"
+msgctxt "Operator"
+msgid "Insert Key at Current Frame"
+msgstr "在目前影格插入關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Smooth Brush"
+msgstr "平滑筆刷"
+
+# BFA - machine translated, please review
+msgid "Drag to smooth the motion paths"
+msgstr "拖曳以平滑運動路徑"
+
+# BFA - machine translated, please review
+msgid "Mouse wheel: radius"
+msgstr "滑鼠滾輪：半徑"
+
+# BFA - machine translated, please review
+msgid "Esc, right mouse or Enter to finish"
+msgstr "按 Esc、右鍵或 Enter 結束"
+
+# BFA - machine translated, please review
+msgid "No motion path to smooth, check Edit Paths"
+msgstr "沒有可平滑的運動路徑，請檢查「編輯路徑」"
+
+# BFA - machine translated, please review
+msgid "Slide with Ctrl Shift"
+msgstr "用 Ctrl Shift 滑動"
+
+# BFA - machine translated, please review
+msgid "For keymaps that use Alt to navigate: Ctrl and Shift slide the key"
+msgstr "用於以 Alt 導覽的鍵位：Ctrl 和 Shift 滑動關鍵影格"
+
+# BFA - machine translated, please review
+msgid "Insert at the current frame on all shown paths"
+msgstr "在所有顯示路徑的目前影格插入"
+
+# BFA - machine translated, please review
+msgid "The X, Y and Z colors of the theme"
+msgstr "主題的 X、Y、Z 顏色"
+
+# BFA - machine translated, please review
+msgid "Colored like the motion paths, by the motion of each tracer"
+msgstr "與運動路徑的著色方式相同，依據每條軌跡的運動"
+
+# BFA - machine translated, please review
+msgid "Fading out from the current and the hovered frame"
+msgstr "從目前影格和懸停影格向外淡出"
+
+# BFA - machine translated, please review
+msgid "Whole Path"
+msgstr "整條路徑"
+
+# BFA - machine translated, please review
+msgid "Along the whole path"
+msgstr "沿整條路徑"
+
+# BFA - machine translated, please review
+msgid "How the axis tracers are colored"
+msgstr "軸向軌跡的著色方式"
+
+# BFA - machine translated, please review
+msgid "Where the axis tracers are drawn"
+msgstr "軸向軌跡的繪製範圍"
+
+# BFA - machine translated, please review
+msgid "Frames with tracers before and after the current and the hovered frame"
+msgstr "目前影格和懸停影格前後顯示軌跡的影格數"
+
+# BFA - machine translated, please review
+msgid "Show the X axis and its tracer"
+msgstr "顯示 X 軸及其軌跡"
+
+# BFA - machine translated, please review
+msgid "Show the Y axis and its tracer"
+msgstr "顯示 Y 軸及其軌跡"
+
+# BFA - machine translated, please review
+msgid "Show the Z axis and its tracer"
+msgstr "顯示 Z 軸及其軌跡"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "請在此檢視中顯示覆蓋層與運動路徑"

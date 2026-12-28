@@ -186444,8 +186444,8 @@ msgid "Select the key points of the motion paths in a box, Shift adds, Ctrl take
 msgstr "矩形内のモーションパスのキーポイントを選択します。Shift で追加、Ctrl で除外"
 
 # BFA - machine translated, please review
-msgid "Drag a motion path point: move the key, with Ctrl in time, with Ctrl and Shift between its neighbors"
-msgstr "モーションパスの点をドラッグ: キーを移動、Ctrlで時間方向、Ctrl+Shiftで隣り合うキーの間を移動"
+msgid "Drag a motion path point: move the key, with Ctrl in time, with Alt between its neighbors"
+msgstr "モーションパスの点をドラッグ: キーを移動、Ctrlで時間方向、Altで隣り合うキーの間を移動"
 
 # BFA - machine translated, please review
 msgid "What the drag changes"
@@ -186565,10 +186565,6 @@ msgid "Tracers"
 msgstr "トレーサー"
 
 # BFA - machine translated, please review
-msgid "Tracer Points"
-msgstr "トレーサーの点数"
-
-# BFA - machine translated, please review
 msgid "Hover Fade In"
 msgstr "ホバー時のフェードイン"
 
@@ -186593,14 +186589,6 @@ msgid "Length of the rotation axes"
 msgstr "回転軸の長さ"
 
 # BFA - machine translated, please review
-msgid "Extra paths of points on the object or bone, so that a turn shows as an arc. On a deforming mesh they join the frames that have an onion skin"
-msgstr "回転が弧として見えるように、オブジェクトやボーン上の点の追加パスを表示します。変形するメッシュではオニオンスキンのあるフレームを結びます"
-
-# BFA - machine translated, please review
-msgid "Number of traced points on a mesh object. A bone has one, or two when its path follows its head"
-msgstr "メッシュオブジェクトで追跡する点の数。ボーンは 1 つ、軌跡がヘッドを追う場合は 2 つです"
-
-# BFA - machine translated, please review
 msgid "Seconds the highlighted onion skin takes to appear"
 msgstr "ハイライトされたオニオンスキンが現れるまでの秒数"
 
@@ -186613,8 +186601,8 @@ msgid "Seconds onion skins take to appear and go away"
 msgstr "オニオンスキンが現れる・消えるまでの秒数"
 
 # BFA - machine translated, please review
-msgid "Size of the smooth brush, Shift-drag on a path"
-msgstr "スムーズブラシの大きさ。パス上でShift+ドラッグします"
+msgid "Size of the smooth brush. The mouse wheel changes it while brushing"
+msgstr "スムーズブラシの大きさ。ブラシ中はマウスホイールで変更します"
 
 # BFA - machine translated, please review
 msgid "How much one pass of the smooth brush evens out the keys"
@@ -186642,25 +186630,107 @@ msgid "Smooth Motion Path"
 msgstr "モーションパスをスムーズ"
 
 # BFA - machine translated, please review
-msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother"
-msgstr "モーションパスをブラシでなぞってキーをならします。長くなぞるほど滑らかになります"
+msgid "Brush over motion paths to even out their keys, the longer the stroke the smoother. The mouse wheel changes the radius"
+msgstr "モーションパスをブラシでなぞってキーをならします。長くなぞるほど滑らかになります。マウスホイールで半径を変更します"
 
 # BFA - machine translated, please review
 msgid "Smooth path"
 msgstr "パスをスムーズ"
 
 # BFA - machine translated, please review
-msgid "Axis Tracers"
-msgstr "軸の軌跡"
+msgid "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs"
+msgstr "回転が弧として見えるように、ボーンやオブジェクトの軸の先端の軌跡を表示します"
 
 # BFA - machine translated, please review
-msgid "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, so that a turn shows as colored arcs"
-msgstr "ボーンやオブジェクトのX、Y、Z軸の先端の軌跡を軸の色で表示し、回転が色付きの弧として見えるようにします"
+msgid "Length of the axis tracers, 1 is half a bone or half an object"
+msgstr "軸の軌跡の長さ。1はボーンまたはオブジェクトの半分です"
 
 # BFA - machine translated, please review
-msgid "Tracer Length"
-msgstr "軌跡の長さ"
+msgctxt "Operator"
+msgid "Smooth Path Keys"
+msgstr "パスのキーをスムーズ"
 
 # BFA - machine translated, please review
-msgid "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes take the same length while they are shown"
-msgstr "軸の軌跡の長さ。1はボーンまたはオブジェクトの半分です。回転軸を表示している間は同じ長さになります"
+msgctxt "Operator"
+msgid "Insert Key at Current Frame"
+msgstr "現在のフレームにキーを挿入"
+
+# BFA - machine translated, please review
+msgid "Smooth Brush"
+msgstr "スムーズブラシ"
+
+# BFA - machine translated, please review
+msgid "Drag to smooth the motion paths"
+msgstr "ドラッグしてモーションパスをスムーズ"
+
+# BFA - machine translated, please review
+msgid "Mouse wheel: radius"
+msgstr "マウスホイール: 半径"
+
+# BFA - machine translated, please review
+msgid "Esc, right mouse or Enter to finish"
+msgstr "Esc、右クリック、Enterで終了"
+
+# BFA - machine translated, please review
+msgid "No motion path to smooth, check Edit Paths"
+msgstr "スムーズするモーションパスがありません。パスを編集を確認してください"
+
+# BFA - machine translated, please review
+msgid "Slide with Ctrl Shift"
+msgstr "Ctrl Shiftでスライド"
+
+# BFA - machine translated, please review
+msgid "For keymaps that use Alt to navigate: Ctrl and Shift slide the key"
+msgstr "Altで視点を操作するキーマップ用: Ctrl+Shiftでキーをスライドします"
+
+# BFA - machine translated, please review
+msgid "Insert at the current frame on all shown paths"
+msgstr "表示中のすべてのパスの現在のフレームに挿入します"
+
+# BFA - machine translated, please review
+msgid "The X, Y and Z colors of the theme"
+msgstr "テーマのX、Y、Zの色"
+
+# BFA - machine translated, please review
+msgid "Colored like the motion paths, by the motion of each tracer"
+msgstr "各軌跡の動きに応じて、モーションパスと同じように色分けします"
+
+# BFA - machine translated, please review
+msgid "Fading out from the current and the hovered frame"
+msgstr "現在のフレームとホバー中のフレームから離れるほどフェードします"
+
+# BFA - machine translated, please review
+msgid "Whole Path"
+msgstr "パス全体"
+
+# BFA - machine translated, please review
+msgid "Along the whole path"
+msgstr "パス全体にわたって"
+
+# BFA - machine translated, please review
+msgid "How the axis tracers are colored"
+msgstr "軸の軌跡の色の付け方"
+
+# BFA - machine translated, please review
+msgid "Where the axis tracers are drawn"
+msgstr "軸の軌跡を描く範囲"
+
+# BFA - machine translated, please review
+msgid "Frames with tracers before and after the current and the hovered frame"
+msgstr "現在のフレームとホバー中のフレームの前後で軌跡を表示するフレーム数"
+
+# BFA - machine translated, please review
+msgid "Show the X axis and its tracer"
+msgstr "X軸とその軌跡を表示します"
+
+# BFA - machine translated, please review
+msgid "Show the Y axis and its tracer"
+msgstr "Y軸とその軌跡を表示します"
+
+# BFA - machine translated, please review
+msgid "Show the Z axis and its tracer"
+msgstr "Z軸とその軌跡を表示します"
+
+# BFA - machine translated, please review
+msgid "Show the overlays and motion paths of this view"
+msgstr "このビューのオーバーレイとモーションパスを表示してください"

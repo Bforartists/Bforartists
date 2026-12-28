@@ -22,8 +22,9 @@
  *   layer is blended and there is no depth test between ghosts that could flicker.
  * - A fragment behind the scene depth is dropped (not in X-ray and wireframe, which have no
  *   reliable scene depth).
- * - With viewport anti-aliasing on in the Preferences the ghosts go to a layer of their own that
- *   is added to the overlay with its edges averaged, else straight into the overlay.
+ * - With viewport anti-aliasing on in the Preferences the ghosts are drawn with several samples
+ *   per pixel into a layer of their own that is averaged down into the overlay (supersampling, so
+ *   their edges are as crisp as those of anti-aliased geometry), else straight into the overlay.
  *
  * Preferences > Viewport > Quality: Overlay Smooth Wires smooths the paths, ticks, points, axes
  * and tracers (as it does the other overlay wires), Viewport Anti-Aliasing (anything but none)
@@ -58,6 +59,7 @@
 #include "BLI_vector.hh"
 
 #include "GPU_batch.hh"
+#include "GPU_capabilities.hh"
 #include "GPU_index_buffer.hh"
 #include "GPU_vertex_buffer.hh"
 
@@ -112,6 +114,14 @@ class MotionView : Overlay {
   TextureFromPool ghost_color_tx_ = {"motion_view_ghost_color_tx"};
   Framebuffer resolve_fb_ = {"motion_view.resolve_fb"};
   bool resolve_ = false;
+  /** Ghost samples per viewport pixel along each axis, more than one only with anti-aliasing. */
+  int supersample_ = 1;
+  /** Four samples a pixel: the ghost layer and its depth take four times the memory of a viewport
+   * sized one while they are drawn. */
+  static constexpr int SUPERSAMPLE = 2;
+  /** Larger regions are drawn with one sample: at 4K the two supersampled textures would take
+   * about 400 MB of GPU memory, and their pixels are small enough to need it less. */
+  static constexpr int64_t SUPERSAMPLE_MAX_PIXELS = 4 * 1024 * 1024;
   TextureFromPool ghost_depth_tx_ = {"motion_view_ghost_depth_tx"};
   TextureFromPool mask_tx_ = {"motion_view_mask_depth_tx"};
   Framebuffer ghost_fb_ = {"motion_view.ghost_fb"};
@@ -265,14 +275,18 @@ class MotionView : Overlay {
       return;
     }
     GPU_debug_group_begin("MotionViewGhosts");
+    const int2 size = int2(res.depth_tx.size());
+    const bool fits = math::reduce_max(size) * SUPERSAMPLE <= GPU_max_texture_size() &&
+                      int64_t(size.x) * size.y <= SUPERSAMPLE_MAX_PIXELS;
+    supersample_ = (U.viewport_aa != SCE_DISPLAY_AA_OFF && fits) ? SUPERSAMPLE : 1;
     ghost_sync(res, state, view);
 
-    const int2 size = int2(res.depth_tx.size());
     const eGPUTextureUsage usage = GPU_TEXTURE_USAGE_SHADER_READ | GPU_TEXTURE_USAGE_ATTACHMENT;
-    ghost_depth_tx_.acquire_2d(size, gpu::TextureFormat::SFLOAT_32_DEPTH_UINT_8, usage);
+    ghost_depth_tx_.acquire_2d(
+        size * supersample_, gpu::TextureFormat::SFLOAT_32_DEPTH_UINT_8, usage);
     mask_tx_.acquire_2d(size, gpu::TextureFormat::SFLOAT_32_DEPTH_UINT_8, usage);
     if (resolve_) {
-      ghost_color_tx_.acquire_2d(size, gpu::TextureFormat::SRGBA_8_8_8_8, usage);
+      ghost_color_tx_.acquire_2d(size * supersample_, gpu::TextureFormat::SRGBA_8_8_8_8, usage);
       ghost_fb_.ensure(GPU_ATTACHMENT_TEXTURE(ghost_depth_tx_),
                        GPU_ATTACHMENT_TEXTURE(ghost_color_tx_));
       resolve_fb_.ensure(GPU_ATTACHMENT_NONE, GPU_ATTACHMENT_TEXTURE(res.overlay_tx));
@@ -418,90 +432,80 @@ class MotionView : Overlay {
         dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
     points_draw(batch, n, sizes, settings.path_alpha, settings.dots);
 
-    /* Tracers: thinner and see-through, with a dot where the traced point is now. */
-    for (const Array<float3> &tracer : path.tracers) {
-      if (!path.tracer_frames.is_empty()) {
-        sampled_tracer_sync(path, tracer, colors, flags, sizes);
-        continue;
-      }
-      if (tracer.size() != n) {
-        continue;
-      }
-      Array<int> tracer_flags(n);
-      for (const int i : IndexRange(n)) {
-        tracer_flags[i] = flags[i] & (1 | 4);
-      }
-      Batch *trace = points_batch(tracer, colors, tracer_flags);
-      line_draw(trace, n, 1.0f, settings.path_alpha * 0.65f);
-      points_draw(trace, n, float4(dot, key, key, key), settings.path_alpha, false);
-    }
-
-    axis_tracers_sync(path, flags, sizes);
+    axis_tracers_sync(state, path, flags, hovered, sizes);
     axes_sync(state, path, hovered);
   }
 
-  /** The traced axis tips (#PathData::axis_length): one thin line per axis in the theme's axis
-   * colour, with a dot where the tip is now. Every frame has an entry, like the path. */
-  void axis_tracers_sync(const ed::motion_view::PathData &path,
+  /** Which of the local axes are shown (#Settings::rotation_axis_x and so on). */
+  bool axis_shown(const int axis) const
+  {
+    const ed::motion_view::Settings &settings = snapshot_->settings;
+    return axis == 0 ? settings.rotation_axis_x :
+           axis == 1 ? settings.rotation_axis_y :
+                       settings.rotation_axis_z;
+  }
+
+  /**
+   * The traced axis tips (#PathData::axis_length): one thin line per shown axis, with a dot where
+   * the tip is now. Every frame has an entry, like the path.
+   *
+   * With "Around Frame" the alpha of a frame falls off in a straight line with its distance from
+   * the current frame or the hovered one, like the far onion skins fade, and is zero just past
+   * #Settings::tracer_frames: the line shader draws no segment that ends there. Only the snapshot
+   * is read, so this costs nothing while nothing changes.
+   */
+  void axis_tracers_sync(const State &state,
+                         const ed::motion_view::PathData &path,
                          const Span<int> flags,
+                         const int hovered,
                          const float4 &sizes)
   {
+    const ed::motion_view::Settings &settings = snapshot_->settings;
     const int n = int(path.positions.size());
     if (path.axis_length <= 0.0f || path.axes.size() != n) {
       return;
     }
+    const bool around = settings.tracer_range == ed::motion_view::TRACER_RANGE_AROUND;
+    const int current = state.cfra - path.frame_start;
+    const float reach = float(settings.tracer_frames + 1);
+    auto fade = [&](const int i) {
+      if (!around) {
+        return 1.0f;
+      }
+      int distance = std::abs(i - current);
+      /* #hovered is -1 while the mouse is on no frame of this path. */
+      if (hovered >= 0) {
+        distance = std::min(distance, std::abs(i - hovered));
+      }
+      return std::max(0.0f, 1.0f - float(distance) / reach);
+    };
     const float4 axis_colors[3] = {
         theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
     for (const int axis : IndexRange(3)) {
-      float4 color = axis_colors[axis];
-      color.w = 1.0f;
+      if (!axis_shown(axis)) {
+        continue;
+      }
+      const bool by_path = path.tracer_colors[axis].size() == n;
       Array<float3> tracer(n);
+      Array<float4> colors(n);
       Array<int> tracer_flags(n);
       for (const int i : IndexRange(n)) {
         tracer[i] = path.positions[i] + path.axes[i][axis] * path.axis_length;
+        float4 color = axis_colors[axis];
+        if (by_path) {
+          const float3 &display = path.tracer_colors[axis][i];
+          color = float4(display.x, display.y, display.z, 1.0f);
+          srgb_to_linearrgb_v4(color, color);
+        }
+        color.w = (flags[i] & 1) ? fade(i) : 0.0f;
+        colors[i] = color;
         tracer_flags[i] = flags[i] & (1 | 4);
       }
-      const Array<float4> colors(n, color);
       Batch *batch = points_batch(tracer, colors, tracer_flags);
-      line_draw(batch, n, 1.0f, snapshot_->settings.path_alpha * 0.85f);
-      points_draw(batch,
-                  n,
-                  float4(sizes.x, sizes.y, sizes.y, sizes.y),
-                  snapshot_->settings.path_alpha,
-                  false);
+      line_draw(batch, n, 1.0f, settings.path_alpha * 0.85f);
+      points_draw(
+          batch, n, float4(sizes.x, sizes.y, sizes.y, sizes.y), settings.path_alpha, false);
     }
-  }
-
-  /** The tracer of a deforming mesh: it only has the frames whose mesh is cached, joined by
-   * straight lines, with a dot on each. */
-  void sampled_tracer_sync(const ed::motion_view::PathData &path,
-                           const Span<float3> tracer,
-                           const Span<float4> colors,
-                           const Span<int> flags,
-                           const float4 &sizes)
-  {
-    if (tracer.size() != path.tracer_frames.size()) {
-      return;
-    }
-    Array<float4> sample_colors(tracer.size());
-    Array<int> sample_flags(tracer.size());
-    for (const int i : tracer.index_range()) {
-      const int index = path.tracer_frames[i] - path.frame_start;
-      if (index < 0 || index >= colors.size()) {
-        return;
-      }
-      sample_colors[i] = colors[index];
-      /* The mesh is there also while the pose of the frame is not. */
-      sample_colors[i].w = 1.0f;
-      sample_flags[i] = (flags[index] & 4) | 1;
-    }
-    Batch *batch = points_batch(tracer, sample_colors, sample_flags);
-    line_draw(batch, int(tracer.size()), 1.0f, snapshot_->settings.path_alpha * 0.65f);
-    points_draw(batch,
-                int(tracer.size()),
-                float4(sizes.x * 0.8f, sizes.y, sizes.y, sizes.y),
-                snapshot_->settings.path_alpha,
-                true);
   }
 
   void points_draw(
@@ -522,10 +526,9 @@ class MotionView : Overlay {
 
   /**
    * The rotation axes at the key points and at the hovered frame: three lines in the theme's axis
-   * colours, #Settings::rotation_axes_size pixels long at their point (with axis tracers their
-   * world length). Built for this view, the
-   * length of a pixel differs between views. They share the line shader: a third point without
-   * alpha after each axis ends its segment.
+   * colours, #Settings::rotation_axes_size pixels long at their point, whatever the length of the
+   * axis tracers is. Built for this view, the length of a pixel differs between views. They share
+   * the line shader: a third point without alpha after each axis ends its segment.
    */
   void axes_sync(const State &state, const ed::motion_view::PathData &path, const int hovered)
   {
@@ -554,9 +557,11 @@ class MotionView : Overlay {
       if (w <= 0.0f) {
         continue;
       }
-      /* With axis tracers on the tips lie on them. */
-      const float length = path.axis_length > 0.0f ? path.axis_length : pixels * w * per_pixel;
+      const float length = pixels * w * per_pixel;
       for (const int axis : IndexRange(3)) {
+        if (!axis_shown(axis)) {
+          continue;
+        }
         float4 color = axis_colors[axis];
         color.w = 1.0f;
         const float3 end = co + path.axes[i][axis] * length;
@@ -693,7 +698,7 @@ class MotionView : Overlay {
     PassSimple &pass = ghost_ps_;
     pass.init();
     pass.framebuffer_set(&ghost_fb_);
-    resolve_ = U.viewport_aa != SCE_DISPLAY_AA_OFF;
+    resolve_ = supersample_ > 1;
     if (resolve_) {
       pass.clear_color(float4(0.0f));
     }
@@ -714,6 +719,7 @@ class MotionView : Overlay {
     /* Edges of the wireframe shading are lines of about two UI pixels centred on the edge. */
     const int mask_radius = state.is_wireframe_mode ? 1 + int(std::ceil(U.pixelsize)) : 1;
     pass.push_constant("mask_radius", mask_radius);
+    pass.push_constant("supersample", supersample_);
     if (resolve_) {
       resolve_ps_.init();
       resolve_ps_.framebuffer_set(&resolve_fb_);
@@ -723,6 +729,7 @@ class MotionView : Overlay {
       resolve_ps_.bind_texture("mask_tx", &mask_tx_);
       resolve_ps_.push_constant("use_mask", !mask_objects_.is_empty());
       resolve_ps_.push_constant("mask_radius", mask_radius);
+      resolve_ps_.push_constant("supersample", supersample_);
       resolve_ps_.draw_procedural(GPU_PRIM_TRIS, 1, 3);
     }
 

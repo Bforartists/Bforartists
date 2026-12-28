@@ -78,6 +78,8 @@ struct PickHit {
   /** Handles: 0 left, 1 right. */
   int side = 0;
   float distance = 0.0f;
+  /** Picked on the line between two points, not on a point: #point is the nearer end. */
+  bool on_line = false;
 };
 
 /** `ID::session_uid` of the objects the 3D view of \a C shows. The paths of other objects (hidden,
@@ -101,6 +103,16 @@ PickHit pick_path_segment(bContext *C,
                           ARegion *region,
                           const Snapshot &snapshot,
                           const float2 &mval);
+/** What a drag at \a mval edits: the point under it, else the line under it. */
+PickHit pick_path_target(bContext *C,
+                         ARegion *region,
+                         const Snapshot &snapshot,
+                         const float2 &mval);
+/**
+ * The path gizmo tells what it decided at \a mval, so that the hover highlights the same point.
+ * \param blocked: a handle of the transform gizmo comes first there, nothing is to light up.
+ */
+void edit_pick_report(const ARegion *region, const float2 &mval, const PickHit &hit, bool blocked);
 /** The hit as a name reference, false for no hit. */
 bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref);
 
@@ -116,7 +128,7 @@ enum class EditKind : int8_t {
   Move = 0,
   /** Ctrl-drag a key point: the key moves in time, the path keeps its shape. */
   Slip = 1,
-  /** Ctrl+Shift-drag a key point: the key takes a pose further along the arc. */
+  /** Alt-drag a key point: the key takes a pose further along the arc. */
   Slide = 2,
   /** Drag a tangent handle. */
   Handle = 3,
@@ -205,7 +217,13 @@ void edit_hold_set(const KeyRef &ref, const std::string &label);
 void edit_hold_clear();
 /** One runtime step right away, so the path follows a drag without waiting for the timer. */
 void refresh_now(bContext *C);
-/** Path editing is on and the current snapshot has a path for the mode of the context. */
+/**
+ * Motion View is an overlay: without Show Overlays, or without the Motion Paths checkbox, a view
+ * shows nothing of it, so nothing is picked, lit or edited there. Show Gizmos does not matter.
+ */
+bool view_shows_motion(const View3D &v3d);
+/** Path editing is on, the view of the context (if it is a 3D view) shows the paths, and the
+ * current snapshot has one for the mode of the context. */
 bool path_edit_available(const bContext *C);
 
 /* Registration. */

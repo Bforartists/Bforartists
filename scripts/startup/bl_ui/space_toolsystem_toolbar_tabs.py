@@ -460,6 +460,38 @@ class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
         entries = (
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
             OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
+        )
+
+        draw_entries(layout, context, entries)
+
+
+# BFA - Motion View: the operators of its motion paths, in the Animation tab while it is switched on
+class VIEW3D_PT_motion_view_tab_animation(ToolsystemPanel):
+    bl_label = "Motion View"
+    bl_category = "Animation"
+    bl_options = {'HIDE_BG'}
+
+    @classmethod
+    def poll(cls, context):
+        view = context.space_data
+        return (view.show_toolshelf_tabs == True and context.mode in {'OBJECT', 'POSE'}
+                and context.scene.bfa_motion_view.enabled)
+
+    def draw(self, context):
+        layout = self.layout
+
+        entries = (
+            # The operators work in the view, not in the Tool Shelf they are clicked in.
+            SetOperatorContext('INVOKE_REGION_WIN'),
+            OperatorEntry("anim.motion_path_select_box", icon='BORDER_RECT'),
+            OperatorEntry("anim.motion_path_select_all", text="Select All", icon='SELECT_ALL',
+                          props={"action": 'SELECT'}),
+            OperatorEntry("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE',
+                          props={"action": 'DESELECT'}),
+            Separator,
+            OperatorEntry("anim.motion_path_smooth", text="Smooth Path Keys", icon='SMOOTH_KEYFRAMES'),
+            OperatorEntry("anim.motion_path_key_insert", text="Insert Key at Current Frame",
+                          icon='KEYFRAMES_INSERT', props={"current_frame": True}),
             OperatorEntry("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE'),
             MenuEntry("VIEW3D_MT_motion_path_handle_type", icon='HANDLE_AUTO'),
         )
@@ -2098,8 +2130,6 @@ class VIEW3D_PT_pose_tab_motion_paths(ToolsystemPanel):
             # BFA - Motion View: live motion paths and onion skins
             OperatorEntry("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON'),
             OperatorEntry("anim.bfa_motion_view_bake", icon='BAKE'),
-            OperatorEntry("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE'),
-            MenuEntry("VIEW3D_MT_motion_path_handle_type", icon='HANDLE_AUTO'),
             Separator,
             OperatorEntry("pose.paths_calculate", text="Calculate", icon='MOTIONPATHS_CALCULATE'),
             OperatorEntry("pose.paths_clear", text="Clear", icon='MOTIONPATHS_CLEAR'),
@@ -2178,6 +2208,9 @@ classes = (
     VIEW3D_PT_object_tab_snap,
     VIEW3D_PT_object_tab_shading,
     VIEW3D_PT_object_tab_motion_paths,  # BFA - Motion View
+
+    # Animation
+    VIEW3D_PT_motion_view_tab_animation,  # BFA - Motion View
 
     # Utility
     VIEW3D_PT_utility_tab_parent,

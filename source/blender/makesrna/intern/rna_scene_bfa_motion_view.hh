@@ -124,8 +124,12 @@ BFA_MV_VALUE(status_text, status_text, bool)
 BFA_MV_VALUE(pick_radius, pick_radius, float)
 BFA_MV_VALUE(rotation_axes, rotation_axes, bool)
 BFA_MV_VALUE(rotation_axes_size, rotation_axes_size, float)
-BFA_MV_VALUE(tracers, tracers, bool)
-BFA_MV_VALUE(tracer_count, tracer_count, int)
+BFA_MV_VALUE(rotation_axis_x, rotation_axis_x, bool)
+BFA_MV_VALUE(rotation_axis_y, rotation_axis_y, bool)
+BFA_MV_VALUE(rotation_axis_z, rotation_axis_z, bool)
+BFA_MV_VALUE(tracer_color, tracer_color, int)
+BFA_MV_VALUE(tracer_range, tracer_range, int)
+BFA_MV_VALUE(tracer_frames, tracer_frames, int)
 BFA_MV_VALUE(axis_tracers, axis_tracers, bool)
 BFA_MV_VALUE(axis_tracers_size, axis_tracers_size, float)
 BFA_MV_VALUE(hover_fade_in, hover_fade_in, float)
@@ -226,6 +230,14 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
       {0, "SCENE", 0, "Scene Range", "The whole playback range"},
       {1, "AROUND", 0, "Around Frame", "Only frames near the current frame"},
   };
+  static const EnumPropertyItem tracer_color_items[] = {
+      {0, "AXIS", 0, "Axis", "The X, Y and Z colors of the theme"},
+      {1, "PATH", 0, "Path", "Colored like the motion paths, by the motion of each tracer"},
+  };
+  static const EnumPropertyItem tracer_range_items[] = {
+      {0, "AROUND", 0, "Around Frame", "Fading out from the current and the hovered frame"},
+      {1, "PATH", 0, "Whole Path", "Along the whole path"},
+  };
   static const EnumPropertyItem subdiv_items[] = {
       {-1, "SCENE", 0, "As in Scene", "Use the viewport subdivision of the modifiers"},
       {0, "0", 0, "Off", "No Subdivision Surface or Multires levels"},
@@ -288,12 +300,12 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(path_handles, true, "Handles", "Tangent handles of the selected keyframe points");
   BFA_MV_FLOAT(smooth_radius,
                PROP_PIXEL,
-               40.0f,
+               80.0f,
                5.0f,
                500.0f,
                200.0f,
                "Brush Radius",
-               "Size of the smooth brush, Shift-drag on a path");
+               "Size of the smooth brush. The mouse wheel changes it while brushing");
   BFA_MV_FLOAT(smooth_strength,
                PROP_FACTOR,
                0.5f,
@@ -315,7 +327,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_INT(
       ghosts_before, 3, 0, 50, 12, "Before", "Number of onion skins before the current frame");
   BFA_MV_INT(ghosts_after, 3, 0, 50, 12, "After", "Number of onion skins after the current frame");
-  BFA_MV_INT(ghost_step, 4, 1, 100, 24, "Frame Step", "Frames between two onion skins");
+  BFA_MV_INT(ghost_step, 2, 1, 100, 24, "Frame Step", "Frames between two onion skins");
   BFA_MV_BOOL(show_all,
               false,
               "Show All",
@@ -408,34 +420,34 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                64.0f,
                "Axis Size",
                "Length of the rotation axes");
-  BFA_MV_BOOL(tracers,
+  BFA_MV_BOOL(rotation_axis_x, true, "X", "Show the X axis and its tracer");
+  BFA_MV_BOOL(rotation_axis_y, true, "Y", "Show the Y axis and its tracer");
+  BFA_MV_BOOL(rotation_axis_z, true, "Z", "Show the Z axis and its tracer");
+  BFA_MV_BOOL(axis_tracers,
               false,
               "Tracers",
-              "Extra paths of points on the object or bone, so that a turn shows as an arc. On a "
-              "deforming mesh they join the frames that have an onion skin");
-  BFA_MV_INT(tracer_count,
-             3,
-             1,
-             8,
-             8,
-             "Tracer Points",
-             "Number of traced points on a mesh object. A bone has one, or two when its path "
-             "follows its head");
-  BFA_MV_BOOL(
-      axis_tracers,
-      false,
-      "Axis Tracers",
-      "Paths of the tips of the X, Y and Z axis of the bone or object, in the axis colors, "
-      "so that a turn shows as colored arcs");
+              "Paths of the tips of the axes of the bone or object, so that a turn shows as arcs");
   BFA_MV_FLOAT(axis_tracers_size,
                PROP_FACTOR,
                1.0f,
                0.1f,
                10.0f,
                3.0f,
-               "Tracer Length",
-               "Length of the axis tracers, 1 is half a bone or half an object. The rotation axes "
-               "take the same length while they are shown");
+               "Length",
+               "Length of the axis tracers, 1 is half a bone or half an object");
+  BFA_MV_PROP(add_enum, tracer_color, "Color", "How the axis tracers are colored")
+      .items(tracer_color_items)
+      .default_value(0);
+  BFA_MV_PROP(add_enum, tracer_range, "Range", "Where the axis tracers are drawn")
+      .items(tracer_range_items)
+      .default_value(0);
+  BFA_MV_INT(tracer_frames,
+             8,
+             1,
+             500,
+             60,
+             "Frames",
+             "Frames with tracers before and after the current and the hovered frame");
   BFA_MV_FLOAT(hover_fade_in,
                PROP_TIME_ABSOLUTE,
                0.35f,

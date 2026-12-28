@@ -93,8 +93,6 @@
 #include "DNA_action_types.h"
 #include "DNA_anim_types.h"
 #include "DNA_armature_types.h"
-#include "DNA_mesh_types.h"
-#include "DNA_modifier_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
@@ -113,8 +111,6 @@
 #include "BKE_lib_id.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
-#include "BKE_mesh.hh"
-#include "BKE_modifier.hh"
 #include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
@@ -197,13 +193,6 @@ struct SubjectState {
   uint64_t revision_seen = 0;
   uint64_t selection_seen = 0;
   uint64_t locks_seen = 0;
-  /** Traced vertices of a deforming mesh and the vertex count they were picked for. */
-  Vector<int> mesh_tracer_verts;
-  int mesh_tracer_verts_num = 0;
-  int mesh_tracer_count = 0;
-  /** The traced points of an object in its own space, picked once (#object_tracer_points). */
-  Vector<float3> tracer_points;
-  int tracer_points_count = 0;
   /* What the cache was last asked for. Asking again with the same values is not free: the cache
    * then forgets that its byte budget is full and tries to fill the refused meshes again. */
   Vector<int> wanted_meshes;
@@ -334,6 +323,17 @@ struct Hold {
   std::string label;
 };
 
+/** What the path gizmo of a view decided at the last mouse position it tested
+ * (#edit_pick_report). The pointers are only compared, never followed. */
+struct GizmoPick {
+  const ARegion *region = nullptr;
+  const Snapshot *snapshot = nullptr;
+  float2 mval = float2(-1.0f);
+  /** A transform gizmo handle comes first there. */
+  bool blocked = false;
+  PickHit hit;
+};
+
 struct Runtime {
   std::mutex mutex;
   /** Guarded by the mutex. */
@@ -368,6 +368,7 @@ struct Runtime {
   /** All paths of the subjects, also those that are not published (#Settings::paths off). */
   Vector<std::shared_ptr<const PathData>> paths;
   Hover hover;
+  GizmoPick gizmo_pick;
   Hold hold;
   std::map<GhostKey, Ghost> ghosts;
   /** The current frame of the last step. */
@@ -422,6 +423,83 @@ float ramp_scale(Vector<float> &values, const float fixed)
   const int hi = std::min(lo + 1, int(values.size()) - 1);
   const float p = values[lo] + (values[hi] - values[lo]) * (pos - float(lo));
   return p > 1e-9f ? p : 1.0f;
+}
+
+/** What the colour of a path is made of, one value per frame of a track of points. */
+struct Motion {
+  /** The mean length of the two segments that meet at a frame. */
+  Array<float> speed;
+  /** The change of the step from one segment to the next. */
+  Array<float> evenness;
+};
+
+/** Frames that are not cached or held take no part. */
+Motion motion_of(const Span<float3> positions, const Span<uint8_t> flags)
+{
+  const int n = int(positions.size());
+  auto cached = [&](const int i) {
+    return i >= 0 && i < n && (flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD));
+  };
+  Motion motion = {Array<float>(n, 0.0f), Array<float>(n, 0.0f)};
+  for (int i = 0; i < n; i++) {
+    if (!cached(i)) {
+      continue;
+    }
+    float sum = 0.0f;
+    int segments = 0;
+    for (const int other : {i - 1, i + 1}) {
+      if (cached(other)) {
+        sum += math::distance(positions[i], positions[other]);
+        segments++;
+      }
+    }
+    motion.speed[i] = segments ? sum / float(segments) : 0.0f;
+    if (cached(i - 1) && cached(i + 1)) {
+      motion.evenness[i] = math::length(positions[i + 1] - 2.0f * positions[i] + positions[i - 1]);
+    }
+  }
+  if (n >= 3) {
+    motion.evenness[0] = motion.evenness[1];
+    motion.evenness[n - 1] = motion.evenness[n - 2];
+  }
+  return motion;
+}
+
+/**
+ * The colours of \a tracks by #Settings::path_color. They share one scale, so that among the axis
+ * tracers the tip that barely moves stays cool. \a plain is used with "Plain". Returns the scale.
+ */
+float color_tracks(const Settings &settings,
+                   const Span<Motion> tracks,
+                   const Span<uint8_t> flags,
+                   const float3 &plain,
+                   const Span<MutableSpan<float3>> r_colors)
+{
+  const bool by_evenness = settings.path_color == PATH_COLOR_EVENNESS;
+  Vector<float> sorted;
+  for (const Motion &motion : tracks) {
+    for (const int i : flags.index_range()) {
+      if (flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)) {
+        sorted.append(by_evenness ? motion.evenness[i] : motion.speed[i]);
+      }
+    }
+  }
+  const float scale = ramp_scale(sorted, settings.speed_scale);
+  /* #ramp_scale sorted the values. With an even speed and an automatic scale every value equals
+   * the scale, which would paint a calm move in the hottest colour. */
+  const bool even_speed = !by_evenness && settings.speed_scale <= 0.0f && !sorted.is_empty() &&
+                          sorted.last() - sorted.first() <= EVEN_SPEED_RANGE * sorted.last();
+  for (const int t : tracks.index_range()) {
+    const Span<float> values = by_evenness ? tracks[t].evenness.as_span() :
+                                             tracks[t].speed.as_span();
+    for (const int i : flags.index_range()) {
+      r_colors[t][i] = settings.path_color == PATH_COLOR_PLAIN ?
+                           plain :
+                           ramp_color(by_evenness ? ramp_evenness : ramp_speed,
+                                      even_speed ? 0.5f : values[i] / scale);
+    }
+  }
+  return scale;
 }
 
 /** \} */
@@ -633,161 +711,6 @@ bool path_is_static(const PathData &path)
 }
 
 /**
- * Up to \a count of \a verts far from the origin and from each other (farthest point sampling, the
- * first of equal ones wins, so the same mesh gives the same ones).
- */
-Vector<int> spread_vertices(const Span<float3> verts, const int count)
-{
-  Vector<int> result;
-  Array<float> nearest(verts.size());
-  for (const int64_t i : verts.index_range()) {
-    nearest[i] = math::length_squared(verts[i]);
-  }
-  while (result.size() < count) {
-    int64_t best = -1;
-    float distance = 1e-12f;
-    for (const int64_t i : verts.index_range()) {
-      if (nearest[i] > distance) {
-        distance = nearest[i];
-        best = i;
-      }
-    }
-    if (best < 0) {
-      break;
-    }
-    result.append(int(best));
-    for (const int64_t i : verts.index_range()) {
-      nearest[i] = std::min(nearest[i], math::distance_squared(verts[i], verts[best]));
-    }
-  }
-  return result;
-}
-
-/**
- * The traced points of a mesh object, in object space (#spread_vertices). Vertices of the mesh
- * data, they only follow the object. So a mesh that a modifier, shape keys or a parent armature
- * deforms, or whose geometry a modifier generates anew, has none here: they would float beside the
- * shown surface, for a character by the whole pose. #mesh_tracers takes those from the cached
- * meshes. Empty for other types.
- */
-Vector<float3> object_tracer_points(const Object &ob, const int count)
-{
-  Vector<float3> result;
-  if (ob.type != OB_MESH || !ob.data) {
-    return result;
-  }
-  /* The virtual modifiers are the shape keys and the deforming parents. */
-  VirtualModifierData virtual_data;
-  for (const ModifierData *md = BKE_modifiers_get_virtual_modifierlist(&ob, &virtual_data); md;
-       md = md->next)
-  {
-    const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md->type));
-    /* The two that only write normals are typed as constructive, the surface stays. */
-    if (info && info->type != ModifierTypeType::NonGeometrical &&
-        !ELEM(md->type, eModifierType_NormalEdit, eModifierType_WeightedNormal) &&
-        (md->mode & eModifierMode_Realtime))
-    {
-      return result;
-    }
-  }
-  const Span<float3> verts = id_cast<const Mesh *>(ob.data)->vert_positions();
-  for (const int i : spread_vertices(verts, count)) {
-    result.append(verts[i]);
-  }
-  return result;
-}
-
-/**
- * True when the first vertices of the evaluated mesh are those of the mesh data, in their order:
- * nothing but deforming and normal modifiers, or subdivision surfaces, which keep the vertices of
- * the cage in front.
- */
-bool keeps_vertex_order(const Object &ob)
-{
-  VirtualModifierData virtual_data;
-  for (const ModifierData *md = BKE_modifiers_get_virtual_modifierlist(&ob, &virtual_data); md;
-       md = md->next)
-  {
-    const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md->type));
-    if (info && (md->mode & eModifierMode_Realtime) &&
-        !ELEM(info->type, ModifierTypeType::OnlyDeform, ModifierTypeType::NonGeometrical) &&
-        !ELEM(md->type,
-              eModifierType_Subsurf,
-              eModifierType_Multires,
-              eModifierType_NormalEdit,
-              eModifierType_WeightedNormal))
-    {
-      return false;
-    }
-  }
-  return true;
-}
-
-/**
- * Tracers of a mesh that deforms or is generated: points of the meshes the cache holds anyway
- * (those of the onion skins), nothing is evaluated for them. The vertices are picked once and
- * followed by their index. They stay picked when the cache is filled again, else they would jump
- * to other points with the frame the refill starts on. They are picked on the mesh data where its
- * indices still hold (#keeps_vertex_order), so no frame has a say: Motion View switched off and
- * on again elsewhere traces the same points. Other generated meshes pick on the first cached
- * frame. None when the vertex count is not the same on all cached frames: an index means another
- * point then.
- */
-void mesh_tracers(const Subject &subject, SubjectState &state, PathData &path)
-{
-  const int count = runtime().settings.tracer_count;
-  const Vector<std::string> targets = mc::mesh_target_names(subject.handle);
-  const int target = int(targets.first_index_of_try(subject.ob->id.name + 2));
-  if (target < 0) {
-    return;
-  }
-  const int end = path.frame_start + int(path.positions.size()) - 1;
-  Vector<int> frames;
-  Vector<mc::MeshPtr> blocks;
-  int verts_num = 0;
-  for (const int frame : mc::cached_frames(subject.handle, mc::Level::PosesAndMeshes)) {
-    if (frame < path.frame_start || frame > end) {
-      continue;
-    }
-    mc::MeshPtr block = mc::frame_data(subject.handle, frame).meshes;
-    if (!block || target >= block->meshes.size() || !block->meshes[target].topology) {
-      continue;
-    }
-    const int num = int(block->meshes[target].positions.size());
-    if (num == 0 || (verts_num != 0 && num != verts_num)) {
-      return;
-    }
-    verts_num = num;
-    frames.append(frame);
-    blocks.append(std::move(block));
-  }
-  if (frames.is_empty()) {
-    return;
-  }
-  if (state.mesh_tracer_verts_num != verts_num || state.mesh_tracer_count != count) {
-    Span<float3> from = blocks.first()->meshes[target].positions;
-    const Mesh *mesh = id_cast<const Mesh *>(subject.ob->data);
-    if (mesh && mesh->verts_num > 0 && mesh->verts_num <= verts_num &&
-        keeps_vertex_order(*subject.ob))
-    {
-      from = mesh->vert_positions();
-    }
-    state.mesh_tracer_verts = spread_vertices(from, count);
-    state.mesh_tracer_verts_num = verts_num;
-    state.mesh_tracer_count = count;
-  }
-  for (const int vert : state.mesh_tracer_verts) {
-    Array<float3> tracer(frames.size());
-    for (const int i : frames.index_range()) {
-      const mc::MeshFrame &mesh = blocks[i]->meshes[target];
-      tracer[i] = math::transform_point(mesh.object_to_world, mesh.positions[vert]);
-    }
-    path.tracers.append(std::move(tracer));
-  }
-  path.tracer_frames = std::move(frames);
-}
-
-/**
  * The world length of the axis tracers at a multiplier of one: half the bone, or half of the
  * largest side of the object's bounds. Taken from the object as it is now, not per frame: an
  * animated scale would otherwise bend the arcs. Nothing is evaluated for it.
@@ -812,44 +735,15 @@ float axis_tracer_length(const Object &ob, const int bone_index, const std::stri
   return (ob.type == OB_EMPTY ? ob.empty_drawsize : 0.5f) * largest;
 }
 
-/** The orientation and the traced points of every frame, from the cached poses. */
+/** The orientation of every frame, from the cached poses, and the axis tracers made of it. */
 void build_rotation(const Subject &subject,
-                    SubjectState &state,
                     const int bone_index,
-                    const bool use_head,
                     const PathData *previous,
                     PathData &path)
 {
   const Settings &settings = runtime().settings;
   const int n = int(path.positions.size());
-  /* Points in the space of the bone or object. */
-  Vector<float3> points;
-  if (settings.tracers) {
-    if (bone_index >= 0) {
-      const bPoseChannel *pchan = BKE_pose_channel_find_name(subject.ob->pose, path.bone.c_str());
-      if (const Bone *bone = pchan ? pchan->bone_get(*subject.ob) : nullptr) {
-        /* The tip, unless the path already follows it, and a point beside the tip: that one also
-         * turns when the bone rolls around itself. */
-        if (use_head) {
-          points.append(float3(0.0f, bone->length, 0.0f));
-        }
-        points.append(float3(0.5f * bone->length, bone->length, 0.0f));
-      }
-    }
-    else {
-      if (state.tracer_points_count != settings.tracer_count) {
-        state.tracer_points = object_tracer_points(*subject.ob, settings.tracer_count);
-        state.tracer_points_count = settings.tracer_count;
-      }
-      points = state.tracer_points;
-    }
-    for (int i = 0; i < points.size(); i++) {
-      path.tracers.append(Array<float3>(n, float3(0.0f)));
-    }
-  }
-  if (settings.rotation_axes || settings.axis_tracers) {
-    path.axes = Array<float3x3>(n, float3x3::zero());
-  }
+  path.axes = Array<float3x3>(n, float3x3::zero());
   if (settings.axis_tracers) {
     path.axis_length = axis_tracer_length(*subject.ob, bone_index, path.bone) *
                        settings.axis_tracers_size;
@@ -858,13 +752,8 @@ void build_rotation(const Subject &subject,
     if (path.flags[i] & PATH_FRAME_HELD) {
       /* Like the position: the last known one until the frame is filled again. */
       const int64_t old = path.frame_start + i - previous->frame_start;
-      if (!path.axes.is_empty() && old < previous->axes.size()) {
+      if (old < previous->axes.size()) {
         path.axes[i] = previous->axes[old];
-      }
-      for (const int k : path.tracers.index_range()) {
-        const bool have = previous->tracer_frames.is_empty() && k < previous->tracers.size() &&
-                          old < previous->tracers[k].size();
-        path.tracers[k][i] = have ? previous->tracers[k][old] : path.positions[i];
       }
       continue;
     }
@@ -876,18 +765,27 @@ void build_rotation(const Subject &subject,
     if (bone_index >= 0) {
       matrix = matrix * pose->pose_mats[bone_index];
     }
-    if (!path.axes.is_empty()) {
-      for (const int axis : IndexRange(3)) {
-        path.axes[i][axis] = math::normalize(float3(matrix[axis]));
-      }
-    }
-    for (const int k : path.tracers.index_range()) {
-      path.tracers[k][i] = math::transform_point(matrix, points[k]);
+    for (const int axis : IndexRange(3)) {
+      path.axes[i][axis] = math::normalize(float3(matrix[axis]));
     }
   }
-  /* A mesh object whose data points would not lie on its surface. */
-  if (settings.tracers && bone_index < 0 && subject.ob->type == OB_MESH && points.is_empty()) {
-    mesh_tracers(subject, state, path);
+  /* A plain path has one colour, the tracers would look alike: they keep the axis colours. */
+  if (settings.axis_tracers && settings.tracer_color == TRACER_COLOR_PATH &&
+      settings.path_color != PATH_COLOR_PLAIN)
+  {
+    /* The tracers' own motion, not the path's: a turn on the spot has a speed only out there. */
+    Vector<Motion> motions;
+    Vector<MutableSpan<float3>> colors;
+    for (const int axis : IndexRange(3)) {
+      Array<float3> tips(n);
+      for (const int i : IndexRange(n)) {
+        tips[i] = path.positions[i] + path.axes[i][axis] * path.axis_length;
+      }
+      motions.append(motion_of(tips, path.flags));
+      path.tracer_colors[axis] = Array<float3>(n, float3(1.0f));
+      colors.append(path.tracer_colors[axis]);
+    }
+    color_tracks(settings, motions, path.flags, float3(0.85f, 0.85f, 0.9f), colors);
   }
 }
 
@@ -895,14 +793,8 @@ void build_rotation(const Subject &subject,
  * spot has a path to show although its point never moves. */
 bool rotation_changes(const PathData &path)
 {
-  if (!path.tracer_frames.is_empty()) {
-    for (const Array<float3> &tracer : path.tracers) {
-      for (const float3 &point : tracer) {
-        if (math::distance_squared(point, tracer.first()) > 1e-10f) {
-          return true;
-        }
-      }
-    }
+  if (path.axes.is_empty()) {
+    return false;
   }
   int first = -1;
   for (const int i : path.flags.index_range()) {
@@ -913,18 +805,9 @@ bool rotation_changes(const PathData &path)
       first = i;
       continue;
     }
-    if (path.tracer_frames.is_empty()) {
-      for (const Array<float3> &tracer : path.tracers) {
-        if (math::distance_squared(tracer[i], tracer[first]) > 1e-10f) {
-          return true;
-        }
-      }
-    }
-    if (!path.axes.is_empty()) {
-      for (const int axis : IndexRange(3)) {
-        if (math::distance_squared(path.axes[i][axis], path.axes[first][axis]) > 1e-8f) {
-          return true;
-        }
+    for (const int axis : IndexRange(3)) {
+      if (math::distance_squared(path.axes[i][axis], path.axes[first][axis]) > 1e-8f) {
+        return true;
       }
     }
   }
@@ -954,7 +837,6 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   path->positions = Array<float3>(n, float3(0.0f));
   path->colors = Array<float3>(n, float3(1.0f));
   path->flags = Array<uint8_t>(n, 0);
-  path->speed = Array<float>(n, 0.0f);
 
   for (int i = 0; i < n; i++) {
     const mc::PosePtr pose = mc::frame_data(subject.handle, start + i).poses;
@@ -995,66 +877,23 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   /* While a path of the object is dragged none of its paths may vanish. */
   const bool held = runtime().hold.active && previous &&
                     runtime().hold.ref.object == subject.ob->id.name + 2;
-  if (settings.rotation_axes || settings.tracers || settings.axis_tracers) {
-    build_rotation(subject, state, bone_index, use_head, previous, *path);
+  if (settings.rotation_axes) {
+    build_rotation(subject, bone_index, previous, *path);
   }
   if (!held && path_is_static(*path) && !rotation_changes(*path)) {
     /* Held points keep a moving path here while it is refilled, so this does not blink. */
     return nullptr;
   }
 
-  /* Speed: the mean length of the two segments that meet at a frame. Evenness: the change of the
-   * step from one segment to the next. Frames that are not cached yet take no part. */
-  auto cached = [&](const int i) {
-    return i >= 0 && i < n && (path->flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD));
-  };
-  Array<float> evenness(n, 0.0f);
-  for (int i = 0; i < n; i++) {
-    if (!cached(i)) {
-      continue;
-    }
-    float sum = 0.0f;
-    int segments = 0;
-    for (const int other : {i - 1, i + 1}) {
-      if (cached(other)) {
-        sum += math::distance(path->positions[i], path->positions[other]);
-        segments++;
-      }
-    }
-    path->speed[i] = segments ? sum / float(segments) : 0.0f;
-    if (cached(i - 1) && cached(i + 1)) {
-      evenness[i] = math::length(path->positions[i + 1] - 2.0f * path->positions[i] +
-                                 path->positions[i - 1]);
-    }
-  }
-  if (n >= 3) {
-    evenness[0] = evenness[1];
-    evenness[n - 1] = evenness[n - 2];
-  }
-
-  const bool by_evenness = settings.path_color == PATH_COLOR_EVENNESS;
-  const Span<float> values = by_evenness ? evenness.as_span() : path->speed.as_span();
-  Vector<float> sorted;
-  for (int i = 0; i < n; i++) {
-    if (cached(i)) {
-      sorted.append(values[i]);
-    }
-  }
-  const float scale = ramp_scale(sorted, settings.speed_scale);
-  path->speed_scale = scale;
-  /* #ramp_scale sorted the values. With an even speed and an automatic scale every value equals
-   * the scale, which would paint a calm move in the hottest colour. */
-  const bool even_speed = !by_evenness && settings.speed_scale <= 0.0f && !sorted.is_empty() &&
-                          sorted.last() - sorted.first() <= EVEN_SPEED_RANGE * sorted.last();
-  for (int i = 0; i < n; i++) {
-    if (settings.path_color == PATH_COLOR_PLAIN) {
-      path->colors[i] = use_head ? float3(0.85f, 0.85f, 0.9f) : float3(0.7f, 0.9f, 0.7f);
-    }
-    else {
-      path->colors[i] = ramp_color(by_evenness ? ramp_evenness : ramp_speed,
-                                   even_speed ? 0.5f : values[i] / scale);
-    }
-  }
+  const Motion motion = motion_of(path->positions, path->flags);
+  path->speed = motion.speed;
+  MutableSpan<float3> colors = path->colors;
+  path->speed_scale = color_tracks(settings,
+                                   Span(&motion, 1),
+                                   path->flags,
+                                   use_head ? float3(0.85f, 0.85f, 0.9f) :
+                                              float3(0.7f, 0.9f, 0.7f),
+                                   Span(&colors, 1));
 
   if (settings.path_edit) {
     /* Editability does not change during a drag. */
@@ -1228,6 +1067,13 @@ void fade_to(Ghost &ghost, const bool on, const float seconds)
   ghost.fade = {on, ghost.fade.alpha(now), now, duration_of(seconds)};
 }
 
+/** The mouse over a path shows something: the onion skin of the frame, or its rotation axes and
+ * the axis tracers around it. */
+bool hover_wanted(const Settings &settings)
+{
+  return settings.paths && (settings.hover_ghost || settings.rotation_axes);
+}
+
 /** Let the current hover ghost fade out. None is cut short, a cut shows as a flash. */
 void hover_ghost_leave()
 {
@@ -1273,7 +1119,7 @@ void hover_step(const Span<Subject> subjects)
   }
 
   if (h.picked && !r.hold.active &&
-      (!settings.hover_ghost || !settings.paths || !alive(h.pick.subject_id) ||
+      (!hover_wanted(settings) || !alive(h.pick.subject_id) ||
        (h.miss_since >= 0.0 && now - h.miss_since > settings.grace)))
   {
     h.picked = false;
@@ -1291,7 +1137,7 @@ void hover_step(const Span<Subject> subjects)
    * crossed a path is in its grace time and shows nothing), or when the mouse has left the path.
    * In between, while it travels, the shown frame holds. */
   HoverFrame shown = h.shown;
-  if (!candidate.valid || !settings.ghosts || r.ghosts_hidden) {
+  if (!candidate.valid || !settings.ghosts || !settings.hover_ghost || r.ghosts_hidden) {
     shown = {};
   }
   else if (h.miss_since < 0.0 && now - h.candidate_since >= settings.dwell) {
@@ -2024,10 +1870,28 @@ void pick_update(
   const PickHit hit = pick_in(
       region, *plan, visible, mval, radius, false, active_scene ? active_scene->r.cfra : 0);
   int best_path = hit.path, best_point = hit.point;
+  /* Where paths can be edited, what lights up is what a drag takes: the gizmo of this view has
+   * decided that for this very position (the window manager runs it before this handler). Paths
+   * that can't be edited have nothing to drag, they keep lighting up for their onion skins. */
+  const GizmoPick &gizmo = r.gizmo_pick;
+  const bool decided = gizmo.region == region && gizmo.snapshot == plan.get() &&
+                       math::distance_squared(gizmo.mval, mval) < 0.25f;
+  if (decided) {
+    if (gizmo.hit.kind != PickKind::None) {
+      best_path = gizmo.hit.path;
+      best_point = gizmo.hit.point;
+    }
+    else if (gizmo.blocked || (best_path >= 0 && plan->paths[best_path]->editable)) {
+      best_path = best_point = -1;
+      h.picked = false;
+    }
+  }
   const eV3DProjTest project_flag = eV3DProjTest(V3D_PROJ_TEST_CLIP_NEAR | V3D_PROJ_TEST_CLIP_BB);
   /* Preserve an existing point hover while crossing either adjacent visible segment.
-   * This is retention only: clicking or entering from off path still needs a point hit. */
-  if (best_path < 0 && h.picked) {
+   * Only where the path gizmo has not decided (paths that can't be edited): it is retention only,
+   * entering from off path still needs a point hit there. On editable paths the gizmo takes the
+   * lines too (#pick_path_target). */
+  if (best_path < 0 && h.picked && !decided) {
     const float retain_radius = settings.pick_radius * UI_SCALE_FAC;
     for (const int pi : plan->paths.index_range()) {
       const PathData &pd = *plan->paths[pi];
@@ -2109,7 +1973,7 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
     r.hover.mouse_speed = 0.0f;
   }
   r.hover.mouse_xy = int2(xy);
-  if (!r.settings.hover_ghost || !r.settings.paths) {
+  if (!hover_wanted(r.settings)) {
     return;
   }
   const bScreen *screen = WM_window_get_active_screen(win);
@@ -2122,9 +1986,7 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
   ARegion *region = area ? ED_area_find_region_xy_visual(area, RGN_TYPE_ANY, xy) : nullptr;
   if (region && region->regiontype == RGN_TYPE_WINDOW && region->regiondata) {
     const View3D *v3d = area->spacedata.first_as<View3D>();
-    /* The same switches that hide the paths. */
-    if (!(v3d->flag2 & V3D_HIDE_OVERLAYS) && !(v3d->overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS))
-    {
+    if (view_shows_motion(*v3d)) {
       const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
       pick_update(C, win, region, v3d, mval);
       return;
@@ -2278,10 +2140,6 @@ void tick(bContext *C)
     if (report.animation_changed || report.all_frames) {
       SubjectState &changed_state = r.subjects.lookup_or_add_default(s.handle.id);
       changed_state.keys_valid = false;
-      if (report.all_frames) {
-        /* Not for a changed key: every step of a drag would read the whole mesh again. */
-        changed_state.tracer_points_count = 0;
-      }
       r.dirty = true;
     }
     /* Selecting keys and locking channels changes no key and tags nothing the cache sees. */
@@ -2937,22 +2795,19 @@ std::string json_state(Main &bmain)
         SNPRINTF(buf, ",\"axis_length\":%.6f", path.axis_length);
         s += buf;
       }
-      s += ",\"tracer_frames\":[";
-      for (const int i : path.tracer_frames.index_range()) {
-        SNPRINTF(buf, "%s%d", i ? "," : "", path.tracer_frames[i]);
-        s += buf;
-      }
-      s += "],\"tracers\":[";
-      for (const int k : path.tracers.index_range()) {
-        s += k ? ",[" : "[";
-        for (const int i : path.tracers[k].index_range()) {
-          const float3 &co = path.tracers[k][i];
-          SNPRINTF(buf, "%s[%.6f,%.6f,%.6f]", i ? "," : "", co.x, co.y, co.z);
-          s += buf;
+      if (!path.tracer_colors[0].is_empty()) {
+        s += ",\"tracer_colors\":[";
+        for (const int k : IndexRange(3)) {
+          s += k ? ",[" : "[";
+          for (const int i : path.tracer_colors[k].index_range()) {
+            const float3 &col = path.tracer_colors[k][i];
+            SNPRINTF(buf, "%s[%.3f,%.3f,%.3f]", i ? "," : "", col.x, col.y, col.z);
+            s += buf;
+          }
+          s += "]";
         }
         s += "]";
       }
-      s += "]";
       s += ",\"axes\":[";
       for (const int i : path.axes.index_range()) {
         const float3x3 &m = path.axes[i];
@@ -3159,11 +3014,39 @@ PickHit pick_path_segment(bContext *C,
         best = d;
         const int point = u < 0.5f ? i : i + 1;
         const bool key = snapshot.settings.keys && (path.flags[point] & PATH_FRAME_KEY);
-        result = {key ? PickKind::Key : PickKind::Dot, pi, point, 0, d};
+        result = {key ? PickKind::Key : PickKind::Dot, pi, point, 0, d, true};
       }
     }
   }
+  /* As for a dot (#pick_path_point): a bone beside the line keeps its click. */
+  if (result.kind == PickKind::Dot && result.distance > 2.0f * U.pixelsize + 2.0f &&
+      bone_near(region, snapshot, *CTX_data_main(C), mval, PICK_BONE_WINS * UI_SCALE_FAC))
+  {
+    return {};
+  }
   return result;
+}
+
+PickHit pick_path_target(bContext *C,
+                         ARegion *region,
+                         const Snapshot &snapshot,
+                         const float2 &mval)
+{
+  const PickHit hit = pick_path_point(C, region, snapshot, mval);
+  return hit.kind != PickKind::None ? hit : pick_path_segment(C, region, snapshot, mval);
+}
+
+void edit_pick_report(const ARegion *region,
+                      const float2 &mval,
+                      const PickHit &hit,
+                      const bool blocked)
+{
+  GizmoPick &pick = runtime().gizmo_pick;
+  pick.region = region;
+  pick.mval = mval;
+  pick.blocked = blocked;
+  pick.hit = hit;
+  pick.snapshot = snapshot_get().get();
 }
 
 bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref)
@@ -3203,8 +3086,17 @@ void refresh_now(bContext *C)
   }
 }
 
+bool view_shows_motion(const View3D &v3d)
+{
+  return !(v3d.flag2 & V3D_HIDE_OVERLAYS) && !(v3d.overlay.flag & V3D_OVERLAY_HIDE_MOTION_PATHS);
+}
+
 bool path_edit_available(const bContext *C)
 {
+  const View3D *v3d = CTX_wm_view3d(C);
+  if (v3d && !view_shows_motion(*v3d)) {
+    return false;
+  }
   const Runtime &r = runtime();
   const Object *ob = CTX_data_active_object(C);
   const Scene *scene = CTX_data_scene(C);
