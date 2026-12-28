@@ -148,6 +148,10 @@ void vgroup_data_clamp_range(ID *id, const int total)
         }
       }
     }
+    /* BFA - the pointer array was never freed: "Parent with Empty Groups" on a mesh that already
+     * has a deform vertex layer leaked 8 bytes per vertex (seen through Armature from Mesh,
+     * #7373). Upstream has the same leak; drop this hunk when upstream frees it. */
+    MEM_delete(dvert_arr);
   }
 }
 

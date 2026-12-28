@@ -489,6 +489,33 @@ class VIEW3D_PT_utility_tab_parent(ToolsystemPanel):
         draw_entries(layout, context, entries)
 
 
+# BFA - Armature from Mesh (#7301): Object Mode and Mesh Edit Mode only
+class VIEW3D_PT_utility_tab_armature(ToolsystemPanel):
+    bl_label = "Armature"
+    bl_category = "Utility"
+    bl_options = {'HIDE_BG', 'DEFAULT_CLOSED'}
+
+    # just show when the toolshelf tabs toggle in the view menu is on.
+    @classmethod
+    def poll(cls, context):
+        view = context.space_data
+        return view.show_toolshelf_tabs == True and context.mode in {'OBJECT', 'EDIT_MESH'}
+
+    def draw(self, context):
+        layout = self.layout
+
+        # BFA - the panel is already called Armature, so the entries do not repeat the word.
+        entries = (
+            # BFA - own icons for the two generators (#7373).
+            OperatorEntry("object.armature_from_mesh", text="From Mesh", icon='ARMATURE_FROM_MESH'),
+            # BFA - Armature from Selection (#7381), Object Mode only
+            OperatorEntry("object.armature_from_selection", text="From Selection", icon='ARMATURE_FROM_SELECTION',
+                          poll=context.mode == 'OBJECT'),
+        )
+
+        draw_entries(layout, context, entries)
+
+
 class VIEW3D_PT_utility_tab_object_data(ToolsystemPanel):
     bl_label = "Object Data"
     bl_category = "Utility"
@@ -2150,6 +2177,7 @@ classes = (
 
     # Utility
     VIEW3D_PT_utility_tab_parent,
+    VIEW3D_PT_utility_tab_armature,  # BFA - Armature from Mesh (#7301)
     VIEW3D_PT_utility_tab_object_data,
     VIEW3D_PT_utility_tab_assets,
     VIEW3D_PT_utility_tab_constraints,
