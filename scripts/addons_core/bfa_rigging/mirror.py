@@ -67,10 +67,15 @@ def follow(p, name):
     other = name if name in q["pos"] else _other_name(name)
     if other not in q["pos"]:
         return
+    names = q["joint_names"]
+    if other in names and bool(p.get("turned")) != bool(q.get("turned")):
+        # only one of the two was turned by Flip Root (the twin is built, or the mirror was off): the joint in the
+        # mirrored place has the name from the other end. By name the twin's shoulder would be put on its hand
+        other = names[len(names) - 1 - names.index(other)]
     q["pos"][other] = reflect(A.rig_of(), p["pos"][name])
     # a fitted pair: the plain mirror would take the twin's joint out of its limb at the first touch
-    if other in (p.get("apart") or {}):
-        q["pos"][other] += p["apart"][other]
+    if name in (p.get("apart") or {}):
+        q["pos"][other] += p["apart"][name]
     q["moved"].add(other)
     A.sync_part(q)
 
@@ -422,6 +427,7 @@ def partner_for(context, rig, p):
                 # a flat limb's handles are read from its pieces again after a click; mirrored ones stay
                 q["moved"].add(n)
     q["flip_bend"] = bool(p.get("flip_bend"))
+    q["turned"] = bool(p.get("turned"))          # the other side of a turned limb is turned: it leaves sockets alike
     if p["kind"] == "new":
         q["skin"], q["parent"] = p.get("skin"), p.get("parent")
     else:
