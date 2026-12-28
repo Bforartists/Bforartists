@@ -28,10 +28,12 @@ sys.dont_write_bytecode = True          # no __pycache__ beside the sources
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bpy
+import numpy as np
 from mathutils import Euler, Matrix, Vector
+from mathutils.kdtree import KDTree
 
 import kit_test as T
-from bfa_rigging import build, contract, refit
+from bfa_rigging import build, contract, proxy, refit
 
 EXPECTED = os.path.join(T.DATA, "build_expected.json")
 RECORD = os.environ.get("BFA_RIG_TEST_RECORD") == "1"
@@ -406,6 +408,38 @@ def armature_builder():
 
 
 @T.section
+def an_asset_with_its_own_bones_binds():
+    """the armature builder binds the mesh as the recipe builder does, directly and through a proxy"""
+    for how in ("auto", "proxy"):
+        empty_scene()
+        src, c = source_asset("arm")
+        lm = placed("arm", 1.0, 0)
+        a, b = lm[JOINTS["arm"][0]], lm[JOINTS["arm"][3]]
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=48, location=(a + b) / 2)
+        body = bpy.context.object
+        body.rotation_euler = (b - a).to_track_quat('Z', 'Y').to_euler()
+        body.scale = (0.08, 0.08, 0.6 * (b - a).length)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        px = None
+        if how == "proxy":
+            px = proxy.build(bpy.context.evaluated_depsgraph_get(), body)
+            tree = KDTree(len(px["co"]))
+            for i, co in enumerate(px["co"]):
+                tree.insert(co, i)
+            tree.balance()
+            px["nn"] = np.array([tree.find(v.co)[1] for v in body.data.vertices])
+        rep = refit.build_armature_part(c, c["variants"][0]["id"], src, lm, side="L", seed=2, name="Fitted", mesh=body,
+                                        bind_mode=how, proxy=px, mask_radius=0.15)
+        rig = bpy.data.objects[rep["armature"]]
+        own = {g.index for g in body.vertex_groups if g.name in rig.data.bones}
+        sums = [sum(g.weight for g in v.groups if g.group in own) for v in body.data.vertices]
+        T.check("own bones, %s: the mesh is bound, the weights sum to one" % how,
+                [m.object for m in body.modifiers if m.type == 'ARMATURE'] == [rig]
+                and 0.98 < min(sums) and max(sums) < 1.02 and ("proxy" in rep["bind"]["mode"]) == (how == "proxy"),
+                sums=(min(sums), max(sums)), bind=rep.get("bind"))
+
+
+@T.section
 def sockets_and_names():
     empty_scene()
     rig, _rep = made("arm")
@@ -436,9 +470,11 @@ def sockets_and_names():
             (rig.matrix_world.translation - Vector((0.5, 0, 0))).length < TOL)
     d = ((rig.matrix_world @ rig.data.bones["fk_upper_arm.L"].head_local) - placed("arm", 1.0, 0)["shoulder"]).length
     T.check("and the joints stay where they were given", d < TOL, distance=d)
-    T.check("the mesh is not bound", not body.modifiers and not body.vertex_groups and body.parent is None)
-    T.check("no bind in the report", "bind" not in rep and "weights" not in rep)
+    modifiers = [m for m in body.modifiers if m.type == 'ARMATURE']
+    T.check("the mesh is bound", len(modifiers) == 1 and modifiers[0].object == rig and body.parent == rig)
+    T.check("the bind is in the report", "bind" in rep and abs(rep["weights"]["sum_min"] - 1.0) < 1e-3, report=rep)
 
+    body.vertex_groups.clear()
     hold = build.ensure_hold(rig)
     build._write_group(body, "DEF-hand.L", [0, 1], [0.5, 0.0])
     build._write_group(body, hold, list(range(3)) * 7000, [1.0] * 21000)          # the path for many vertices

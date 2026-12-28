@@ -212,7 +212,8 @@ class Snapshot:
                        # not the world matrix: on an object with constraints that one holds what they add
                        inverse=o.matrix_parent_inverse.copy(), basis=o.matrix_basis.copy(),
                        modifiers=[m.name for m in o.modifiers],
-                       groups=[g.name for g in o.vertex_groups] if o.type == 'MESH' else [], weights=None, **_own(o))
+                       groups=[g.name for g in o.vertex_groups] if o.type == 'MESH' else [], weights=None,
+                       active_group=o.vertex_groups.active_index if o.type == 'MESH' else -1, **_own(o))
             if o.type == 'MESH' and o.name in weighed and len(o.vertex_groups):
                 rec["weights"] = _weights(o)
             self.objects[o.name] = rec
@@ -242,6 +243,8 @@ class Snapshot:
                     o.vertex_groups.remove(g)
                 if rec["weights"] is not None:
                     _restore_weights(o, rec["weights"])
+                if o.vertex_groups.active_index != rec["active_group"] >= 0:
+                    o.vertex_groups.active_index = rec["active_group"]
             parent = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
             if o.parent != parent or o.parent_type != rec["parent_type"] or o.parent_bone != rec["parent_bone"]:
                 o.parent = parent
@@ -597,7 +600,7 @@ def to_baseline(context, rig):
             o.vertex_groups.remove(g)
         for gname, packed in rec.get("weights", {}).items():
             g, w = o.vertex_groups.get(gname), _unpack(packed)
-            if g is None or len(w) != len(o.data.vertices):
+            if g is None or g.lock_weight or len(w) != len(o.data.vertices):
                 continue
             now = np.full(len(w), -1.0, np.float32)
             for v in o.data.vertices:

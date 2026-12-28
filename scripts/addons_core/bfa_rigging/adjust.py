@@ -281,7 +281,16 @@ def bend_arrow(part):
     return [[e.copy(), tip], [tip - back + side, tip, tip - back - side]]
 
 
-# BFA - slice 7 (#7201): reskin() goes here
+def reskin(rig, coll, mesh, deform_bones, part, held=None):
+    """automatic weights again for the deform bones of a rebuilt asset, on the mesh it was skinned to: the new weights
+    are blended in around the asset over the old ones (the same code an asset added to a rig uses: old weights scaled
+    down by what the new bones take), and every vertex is made to sum to 1 again. Weights beyond the asset's reach are
+    not touched."""
+    r = float(coll.get("bfa_rigging_envelope_radius", 0.04))
+    bind = build_part.bind_mesh(mesh, rig, deform_bones, False, 1.5 * r, None, held=held)
+    fin = build_part.finalize_weights(mesh, rig, deform_bones, False, limb.preset_of(part["variant"]) == "spine", None,
+                                      reach=1.6 * 1.5 * r)
+    return dict(bind=bind.get("mode"), sum_min=fin.get("sum_min"), sum_max=fin.get("sum_max"))
 
 
 # --------------------------------------------------------------------------------------------- the session
@@ -627,7 +636,9 @@ def _record(context, state, defn):
         # off by default where binding would touch somebody else's work, the same rule as for one mesh
         each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=own) for o in objs]
         why = next((i["warning"] for i in each if not i["default"] and i["warning"]), None) if found else None
+        refused = next((i["refused"] for i in each if i["refused"]), None)
         skin = dict(offered=all(i["offered"] for i in each), default=found and why is None, reasons=["several objects"],
+                    refused=refused,
                     warning=why or rpt_("several objects: each is skinned on its own, "
                                         "weights are not shared across them"))
     elif len(objs) > 1:
@@ -844,7 +855,7 @@ def _build_new(context, rig):
 
     order = sorted(pending_new(), key=trunk_first)
     root_bone = root_bone_socket(rig) if rig is not None else None
-    reps, made = [], []
+    reps, made, refused = [], [], set()
     try:
         for p in order:
             sync_part(p)
@@ -872,6 +883,12 @@ def _build_new(context, rig):
                     _replug(context, rig, p, root_bone)
                 info = p.get("skin_info") or {}
                 skin = bool(p.get("skin") and info.get("offered", False))
+                # read again now: the mesh data may be shared or linked only since the drop
+                if p.get("skin") or info.get("refused"):
+                    for o in [st["tube"]["obj"]] + st["tube"]["objs"]:
+                        why = attach.bind_refusal(o) if o is not None else None
+                        if why:
+                            refused.add(why)
                 # a mesh an earlier asset of this Build skinned to the armature already follows it (parenting it too
                 # would move it twice and make the armature its own parent); nor one an earlier asset took
                 taken = [o for o in taken_objects(p) if not _skinned_to_a_kit_rig(o)
@@ -882,7 +899,10 @@ def _build_new(context, rig):
             # what Remove gives back
             had = {o.name: restore.rig_weights(rig, o) for o in restore.skinned_to(rig)} if rig is not None else {}
             rep = drop.build_from_state(context, st, defn, opts=opts)
-            # BFA - slice 7 (#7201): attach.follow_pieces() makes the pieces inside bigger objects follow a pile too
+            # a pile of pieces: pieces inside bigger objects follow too
+            if m is None and p["kind"] == "new" and len(p.get("objs", {})) > GROUP_SKIN_MAX:
+                left = [bpy.data.objects[n] for n in p["objs"] if n in bpy.data.objects and n not in p.get("out", ())]
+                rep["pieces"] = attach.follow_pieces(bpy.data.objects[rep["armature"]], rep["deform_bones"], left)
             reps.append(rep)
             out = bpy.data.objects[rep["armature"]]
             coll = out.data.collections_all.get(rep["part_collection"])
@@ -914,6 +934,8 @@ def _build_new(context, rig):
         if pieces:
             said.append(rpt_("%d loose pieces weighted") % pieces)
         words += ", " + (", ".join(said) or rpt_("bones only"))
+    if refused:
+        words += rpt_(". Not bound: %s") % "; ".join(sorted(refused))
     return words, reps
 
 
@@ -934,7 +956,15 @@ def _apply_built(context, rig, todo, fresh):
             bones = json.loads(coll["bfa_rigging_bones"])
             kids = attach.release_children(rig, bones)
             worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
-            # BFA - slice 7 (#7201): the weights held by the mesh's own groups, read before the rebuild (build.held_by)
+            skin = bpy.data.objects.get(p.get("mesh") or "") if p["options"]["skin"] else None
+            refused = attach.bind_refusal(skin) if skin is not None else None
+            if refused:
+                skin = None
+            # the share of every vertex the asset holds, read before the bones move
+            held = None
+            if skin is not None and build_part._is_bound(skin, rig):
+                names = [b for b in bones if b in rig.data.bones and rig.data.bones[b].use_deform]
+                held = build_part.held_by(skin, rig, names)
             rep = build_part.rebuild_part(rig, coll, p["pos"])
             attach.reseat_children(rig, kids, worlds)
             if p["options"]["parent"]:
@@ -944,7 +974,11 @@ def _apply_built(context, rig, todo, fresh):
                 meshes = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent is None and o.name in snap]
                 if meshes:
                     attach.parent_objects(rig, rep["deform_bones"], meshes)
-            # BFA - slice 7 (#7201): the mesh the asset was skinned to is weighted again (reskin)
+            if skin is not None:
+                from . import restore
+                had = {skin.name: restore.rig_weights(rig, skin)}
+                rep["reskin"] = reskin(rig, coll, skin, rep["deform_bones"], p, held)
+                restore.note_taken(rig, coll, had)
             W2L = rig.matrix_world.inverted()
             coll["bfa_rigging_anchors"] = json.dumps({k: list(W2L @ v) for k, v in p["pos"].items()})
             coll["bfa_rigging_moved"] = json.dumps(sorted(p["moved"]))
@@ -960,6 +994,8 @@ def _apply_built(context, rig, todo, fresh):
             fresh |= own
             if own & fresh.posed:
                 words[-1] += rpt_(", its pose was cleared")
+            if refused:
+                words[-1] += rpt_(", the mesh was not weighted again: %s") % refused
     finally:
         if edit:
             from . import entry

@@ -12,7 +12,8 @@ constraints from the recipes in recipes/), refit (an asset's own armature, copie
 target to a built rig), bias (which end of a limb is the root), attach (which meshes may be skinned, rigid pieces,
 envelopes), restore (a build that fails leaves the scene as it was), entry (the way in: the armature a build starts
 from, the menus and the way back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines), adjust (the session of
-waiting assets and Build), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
+waiting assets and Build), ops (IK/FK switch and snap of a built rig, with their tool shelf panel and Pose menu
+entries), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
 tool (the tool of Armature Edit Mode, its handlers and timer), mirror (removing a built asset), hint (words), heard.
 editor (the handles: hover, press, drag, move, keys), overlay (what the tools draw in the viewport).
 partedit, wizard, testdrop, states, flat, flat_chain, flat_attach, flat_ui and the mirroring of mirror are stand-ins
@@ -25,7 +26,7 @@ bl_info = {
     "author": "Bforartists",
     "version": (0, 9, 0),
     "blender": (5, 0, 0),
-    "location": "3D View > Armature Edit Mode > Tool Shelf > Rig",
+    "location": "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig",
     "description": "Armature assets to build rigs from: an arm, a leg and a spine",
     "category": "Bforartists",
     "tracker_url": "https://github.com/Bforartists/Bforartists/issues",
@@ -33,11 +34,11 @@ bl_info = {
 
 from . import flat, flat_chain, flat_attach, flat_ui
 from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, adjust, partedit
-from . import adjust_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay, editor, tool
+from . import ops, adjust_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay, editor, tool
 from . import states, testdrop
 
 # register() runs in this order, unregister() backwards. tool is last: its keys name operators of the others
-_REGISTER = (drop, adjust_ui, shelf, wizard, entry, states, testdrop, editor, overlay, tool)
+_REGISTER = (drop, ops, adjust_ui, shelf, wizard, entry, states, testdrop, editor, overlay, tool)
 
 
 def register():

@@ -1,0 +1,927 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Authors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+"""
+Skin and pose. Guards: a Build binds the mesh with weights that sum to one; vertex groups that are not bones of the rig
+and groups the artist locked are not written; shared and linked mesh data is left alone; the Armature modifier is added
+once; Remove takes out what Build added; a failed bind leaves the mesh as it was; a dense mesh is bound through its
+proxy; a built leg that is posed and built again comes out right; and built rigs (bones at rest and posed, every weight,
+modifiers) are those of the prototype the add-on was cut from, except that the Armature modifier stands before a
+Subdivision modifier.
+
+    bforartists -b --factory-startup --python-exit-code 1 --python test_binding.py
+
+The last comparison reads data/binding_expected.json, so it needs no prototype. The file is written from the prototype:
+BFA_RIG_BASELINE=<folder that holds the prototype's bfa_rigging> BFA_RIG_TEST_RECORD=1.
+
+BFA_RIG_BASELINE   compare with that add-on, run beside this one, in place of the data file
+BFA_RIG_MESHES     a folder with more .blend bodies for that comparison, beside the test body
+"""
+
+import base64
+import contextlib
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+import zlib
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+import kit_test as T
+from kit_test import check, section
+import kit_tool as kit
+from kit_tool import A, drop
+import rebend_kit as R
+
+EXPECTED = os.path.join(T.DATA, "binding_expected.json")
+BASELINE = os.environ.get("BFA_RIG_BASELINE")
+MESHES = os.environ.get("BFA_RIG_MESHES")
+RECORD = os.environ.get("BFA_RIG_TEST_RECORD") == "1"
+DUMP = os.environ.get("BFA_RIG_DUMP")          # set in the baseline's own run: write its rigs there, check nothing else
+
+
+def module(name):
+    return __import__("bfa_rigging." + name, fromlist=[name])
+
+
+# --------------------------------------------------------------------------------------------- what a Build made
+def pack(a, kind):
+    return base64.b64encode(zlib.compress(np.asarray(a, kind).tobytes(), 9)).decode("ascii")
+
+
+def unpack(s, kind):
+    return np.frombuffer(zlib.decompress(base64.b64decode(s)), kind)
+
+
+def set_ik(rig, v):
+    for pb in rig.pose.bones:
+        if "ik" in pb.keys():
+            pb["ik"] = float(v)
+    rig.update_tag()
+    bpy.context.scene.frame_set(bpy.context.scene.frame_current)
+    bpy.context.view_layer.update()
+
+
+def described(rig):
+    """bones at rest and posed with IK and with FK, every weight, modifiers and parents of the meshes"""
+    out = dict(bones={"rest " + b.name: [round(x, 6) for row in b.matrix_local for x in row] for b in rig.data.bones},
+               meshes={})
+    for ik in (1.0, 0.0):
+        set_ik(rig, ik)
+        out["bones"].update({"pose%d %s" % (ik, pb.name): [round(x, 5) for row in pb.matrix for x in row]
+                             for pb in rig.pose.bones})
+    for o in bpy.context.scene.objects:
+        if o.type != 'MESH':
+            continue
+        groups = {}
+        for name, w in weights(o).items():
+            groups[name] = [pack(list(w), np.int32), pack(list(w.values()), np.float32)]
+        out["meshes"][o.name] = dict(groups=groups, parent=o.parent.name if o.parent else "",
+                                     modifiers=["%s %s" % (m.type, getattr(m, "object", None) and m.object.name)
+                                                for m in o.modifiers])
+    return out
+
+
+def build_on(path, kinds, paint=False):
+    """the limbs `kinds` dropped on the body of a file and built at once -> described(), or None without a drop"""
+    if path is None:
+        kit.open_body3d()
+    else:
+        kit.open_file(path)          # read only: nothing is saved
+    ms = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.visible_get()]
+    if paint:
+        body = kit.body()
+        body.vertex_groups.new(name="mine").add(list(range(0, len(body.data.vertices), 3)), 0.37, 'REPLACE')
+    if path is None:
+        kit.new_armature()
+        for kind in kinds:
+            kit.add(kind, "L" if kind != "spine" else None)
+    else:
+        corners = np.array([tuple(o.matrix_world @ Vector(c)) for o in ms for c in o.bound_box])
+        lo, hi = corners.min(0), corners.max(0)
+        d, done = kit.definition(kinds[0]), False
+        for fz in (0.75, 0.3, 0.55, 0.65, 0.4):
+            for fx in (0.8, 0.62, 0.5, 0.7):
+                if done:
+                    break
+                o = Vector((lo[0] + (hi[0] - lo[0]) * fx, lo[1] - 20.0, lo[2] + (hi[2] - lo[2]) * fz))
+                st = kit.state(d, kinds[0], o, Vector((0, 1, 0)))
+                if st["kind"] == "ok":
+                    drop.prepare_build(bpy.context, st)
+                    A.add_new(bpy.context, st, d)
+                    done = True
+        if not done:
+            return None
+    kit.build_all()
+    rep = A.ADJ["last_report"]
+    A.end_session(bpy.context)
+    rig = bpy.data.objects[rep["armature"]]
+    if bpy.context.object is not None and bpy.context.object.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    return described(rig)
+
+
+def all_rigs():
+    """arm, leg and spine alone and the three together, on the test body and on the extra bodies"""
+    with bpy.data.libraries.load(kit.PARTS) as (src, _dst):
+        names = list(src.objects)
+    if "Arm" not in names:          # the prototype's assets are named "Part Arm"
+        kit.PART.update({k: "Part " + v for k, v in dict(arm="Arm", leg="Leg", spine="Spine").items()})
+    out = {}
+    for path in [None] + (sorted(glob.glob(os.path.join(MESHES, "*.blend"))) if MESHES else []):
+        tag = "body3d" if path is None else os.path.splitext(os.path.basename(path))[0]
+        sets = [("arm", ("arm",), False), ("leg", ("leg",), False), ("spine", ("spine",), False)]
+        if path is None:
+            sets += [("three", ("spine", "arm", "leg"), False), ("painted", ("spine", "arm", "leg"), True)]
+        for name, kinds, paint in sets:
+            made = build_on(path, kinds, paint)
+            if made is not None:
+                out["%s %s" % (tag, name)] = made
+    return out
+
+
+def baseline_rigs():
+    path = os.path.join(kit.TMP, "baseline.json")
+    env = dict(os.environ, BFA_RIG_ADDON=BASELINE, BFA_RIG_DUMP=path)
+    r = subprocess.run([bpy.app.binary_path, "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                        os.path.abspath(__file__), "--", "as_the_prototype"],
+                       env=env, capture_output=True, text=True, errors="replace", timeout=900)
+    if not check("the baseline builds", r.returncode == 0 and os.path.exists(path), code=r.returncode,
+                 out=r.stdout[-900:]):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+def armature_first(modifiers):
+    """the stack with the Armature modifier before a Subdivision modifier: the prototype appends it after"""
+    out = list(modifiers)
+    arm = next((i for i, m in enumerate(out) if m.startswith("ARMATURE ")), None)
+    sub = next((i for i, m in enumerate(out) if m.startswith("SUBSURF ")), None)
+    if arm is not None and sub is not None and arm > sub:
+        out.insert(sub, out.pop(arm))
+    return out
+
+
+def compare(a, b, painted):
+    """-> (differences, values compared) of two described() rigs; painted: the artist's group "mine" is left out"""
+    out, n = [], 0
+    for k in sorted(set(a["bones"]) | set(b["bones"])):
+        x, y = a["bones"].get(k), b["bones"].get(k)
+        n += 16
+        if x is None or y is None or max(abs(p - q) for p, q in zip(x, y)) > 2e-4:
+            out.append("bone " + k)
+    for name in sorted(set(a["meshes"]) | set(b["meshes"])):
+        x, y = a["meshes"][name], b["meshes"][name]
+        for key in ("parent", "modifiers"):
+            n += 1
+            if (armature_first(x[key]) if key == "modifiers" else x[key]) != y[key]:
+                out.append("%s %s: %s / %s" % (name, key, x[key], y[key]))
+        for g in sorted(set(x["groups"]) | set(y["groups"])):
+            if painted and g == "mine":
+                continue
+            u, v = ({} if d is None else dict(zip(unpack(d[0], np.int32).tolist(), unpack(d[1], np.float32).tolist()))
+                    for d in (x["groups"].get(g), y["groups"].get(g)))
+            n += len(set(u) | set(v))
+            far = [i for i in set(u) | set(v) if i not in u or i not in v or abs(u[i] - v[i]) > 1e-3]
+            if far:
+                out.append("%s group %s: %d vertices" % (name, g, len(far)))
+    return out, n
+
+
+@section
+def as_the_prototype():
+    if DUMP:
+        with open(DUMP, "w") as f:
+            json.dump(all_rigs(), f)
+        check("baseline written", True)
+        return
+    if BASELINE:
+        a = baseline_rigs()
+        if a is None:
+            return
+        if RECORD:
+            with open(EXPECTED, "w", newline="\n") as f:
+                json.dump({k: v for k, v in a.items() if k.startswith("body3d ")}, f, separators=(",", ":"))
+    else:
+        with open(EXPECTED) as f:
+            a = json.load(f)
+    b = json.loads(json.dumps(all_rigs()))
+    check("rigs to compare", len(a) >= 5 and set(a) <= set(b), baseline=sorted(a), here=sorted(b))
+    total = differ = 0
+    for k in sorted(set(a) & set(b)):
+        painted = k.endswith(" painted")
+        out, n = compare(a[k], b[k], painted)
+        total, differ = total + n, differ + len(out)
+        check("%s: bones, weights and modifiers as the prototype's" % k, not out, compared=n, differences=out[:8])
+        if painted:          # the one difference: the prototype scales the artist's own group when limbs share a Build
+            mine = [m for m in a[k]["meshes"]
+                    if a[k]["meshes"][m]["groups"].get("mine") != b[k]["meshes"][m]["groups"].get("mine")]
+            check("painted: the artist's group differs from the prototype's, which scaled it", mine, meshes=mine)
+    print("COMPARED %d values in %d rigs, %d differences" % (total, len(set(a) & set(b)), differ),
+          file=sys.__stderr__)
+
+
+# --------------------------------------------------------------------------------------------- helpers
+def weights(obj):
+    """{group name: {vertex: weight}}, exactly"""
+    names = [g.name for g in obj.vertex_groups]
+    out = {n: {} for n in names}
+    for v in obj.data.vertices:
+        for g in v.groups:
+            out[names[g.group]][v.index] = g.weight
+    return out
+
+
+def sums_one(rig, body, off=0.001):
+    own = {g.index for g in body.vertex_groups if g.name in rig.data.bones and rig.data.bones[g.name].use_deform}
+    s = np.array([sum(g.weight for g in v.groups if g.group in own) for v in body.data.vertices])
+    return 1 - off < s.min() and s.max() < 1 + off, (round(float(s.min()), 4), round(float(s.max()), 4))
+
+
+def paint(body, name, value=0.37, step=3, lock=False):
+    g = body.vertex_groups.new(name=name)
+    g.add(list(range(0, len(body.data.vertices), step)), value, 'REPLACE')
+    g.lock_weight = lock
+    return g
+
+
+def arms_of(body, rig=None):
+    return [m for m in body.modifiers if m.type == 'ARMATURE' and (rig is None or m.object == rig)]
+
+
+def object_mode():
+    if bpy.context.object is not None and bpy.context.object.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def built(*kinds):
+    """a new armature with the limbs built on the body that is open -> the rig, in Edit Mode"""
+    kit.new_armature()
+    bpy.context.edit_object.data.use_mirror_x = False
+    for kind in kinds:
+        kit.add(kind, "L" if kind != "spine" else None)
+    kit.build_all()
+    return bpy.context.edit_object or bpy.context.object
+
+
+def add_to(rig, *kinds):
+    R.to_edit(rig)
+    for kind in kinds:
+        kit.add(kind, "L" if kind != "spine" else None)
+    return kit.build_all()
+
+
+def flip(rig, variant):
+    R.to_edit(rig)
+    p = next(x for x in A.parts() if x["kind"] == "built" and x["variant"] == variant)
+    A.select(p["uid"])
+    bpy.ops.bfa_rig.adjust_flip_bend()
+    return kit.build_all()
+
+
+def removed(rig, name):
+    R.to_edit(rig)
+    module("mirror").remove_built(bpy.context, rig, [name])
+    object_mode()
+
+
+@contextlib.contextmanager
+def failing(mod, attr, after=True):
+    """mod.attr raises at its call; after: the real function has run by then"""
+    real, raised = getattr(mod, attr), []
+
+    def stand_in(*args, **kw):
+        if after:
+            real(*args, **kw)
+        raised.append(True)
+        raise ValueError("made to fail")
+
+    setattr(mod, attr, stand_in)
+    try:
+        yield raised
+    finally:
+        setattr(mod, attr, real)
+
+
+def fails(action):
+    try:
+        action()
+    except Exception as ex:
+        return module("restore").plain_error(ex)
+    return None
+
+
+# --------------------------------------------------------------------------------------------- the artist's mesh
+@section
+def skinned():
+    body = kit.open_body3d()
+    rig = built("spine", "arm", "leg")
+    object_mode()
+    check("bound: one Armature modifier of the rig", len(arms_of(body)) == 1 and arms_of(body)[0].object == rig)
+    ok, span = sums_one(rig, body)
+    check("every vertex: the deform weights sum to one", ok, lowest_and_highest=span)
+
+
+@section
+def foreign_groups():
+    cases = (("one limb", ("arm",), ()), ("three limbs in one Build", ("spine", "arm", "leg"), ()),
+             ("limbs added in later Builds", ("arm",), ("spine", "leg")))
+    for tag, first, later in cases:
+        for proxied in (False, True):
+            tag_ = tag + (", proxy" if proxied else "")
+            body = kit.open_body3d()
+            paint(body, "mine")
+            was = weights(body)["mine"]
+            drop.FORCE_BIND = "proxy" if proxied else None
+            try:
+                rig = built(*first)
+                if later:
+                    add_to(rig, *later)
+            finally:
+                drop.FORCE_BIND = None
+            object_mode()
+            now = weights(body)["mine"]
+            changed = [v for v in set(was) | set(now) if was.get(v) != now.get(v)]
+            check("%s: the artist's own group keeps every weight bit for bit" % tag_, not changed and len(was) > 100,
+                  changed=len(changed), of=len(was))
+            ok, span = sums_one(rig, body)
+            check("%s: deform weights sum to one" % tag_, ok, lowest_and_highest=span)
+
+
+@section
+def locked_groups():
+    body = kit.open_body3d()
+    paint(body, "mine", lock=True)
+    rig = built("arm")
+    object_mode()
+    name = next(n for n in ("DEF-forearm.L", "DEF-hand.L") if n in body.vertex_groups)
+    body.vertex_groups[name].lock_weight = True
+
+    def of():
+        w = weights(body)
+        return w[name], w["mine"]
+
+    was = of()
+    steps = (("another limb added", lambda: add_to(rig, "spine", "leg")),
+             ("its asset built again with a flipped bend", lambda: flip(rig, "arm")),
+             ("another asset removed", lambda: removed(rig, "Leg.L")))
+    for tag, step in steps:
+        step()
+        object_mode()
+        now = of()
+        check("locked: %s, the locked groups are as they were" % tag, now == was,
+              changed=sum(now[0].get(v) != w for v, w in was[0].items()), of=len(was[0]))
+        s = np.array([sum(g.weight for g in v.groups
+                          if body.vertex_groups[g.group].name in rig.data.bones) for v in body.data.vertices])
+        check("locked: %s, the weights still sum to one" % tag, 0.999 < s.min() and s.max() < 1.001,
+              lowest_and_highest=(float(s.min()), float(s.max())))
+
+    # pieces that follow a pile: a piece with a locked weight stays as it is
+    body = kit.open_body3d()
+    rig = built("arm")
+    object_mode()
+    bone = rig.data.bones["DEF-hand.L"]
+    mid = rig.matrix_world @ ((bone.head_local + bone.tail_local) / 2)
+    me = bpy.data.meshes.new("cuff")
+    me.from_pydata([mid + Vector(c) for c in ((0, 0, 0), (0.02, 0, 0), (0, 0.02, 0))], [], [(0, 1, 2)])
+    cuff = bpy.data.objects.new("cuff", me)
+    bpy.context.scene.collection.objects.link(cuff)
+    other = cuff.vertex_groups.new(name="DEF-forearm.L")
+    other.add([0, 1, 2], 1.0, 'REPLACE')
+    other.lock_weight = True
+    bpy.context.view_layer.update()
+    got = module("attach").follow_pieces(rig, ["DEF-hand.L"], [cuff])
+    check("locked: a piece with a locked weight is not taken", got == (0, 0) and len(cuff.vertex_groups) == 1
+          and not cuff.modifiers, got=got)
+    other.lock_weight = False
+    got = module("attach").follow_pieces(rig, ["DEF-hand.L"], [cuff])
+    check("unlocked: the same piece is taken", got == (1, 1), got=got)
+
+
+def twin_of(body):
+    other = body.copy()          # the same mesh data
+    other.name = "Twin of the body"
+    bpy.context.scene.collection.objects.link(other)
+    other.location.x += 4.0
+    bpy.context.view_layer.update()
+    return other
+
+
+def refused(tag, body, word):
+    """a Build on a mesh that must not be written: the bones are built, the mesh is not touched and that is said"""
+    was = weights(body)
+    kit.new_armature()
+    part = kit.add("leg", "L")[0]
+    info = part["skin_info"]
+    check(tag + ": the reason is given before the Build", word in (info.get("refused") or "")
+          and word in (info.get("warning") or "") and not info["offered"] and not part["skin"], info=info)
+    part["skin"] = True          # a script or an old setting: still not written
+    said = kit.build_all()
+    object_mode()
+    rig = bpy.context.object
+    check(tag + ": built", bool(A.asset_colls(rig)))
+    check(tag + ": the report says why the mesh is not bound", word in said, said=said)
+    check(tag + ": no group, weight, modifier or parent added",
+          weights(body) == was and not arms_of(body) and body.parent is None, groups=body.vertex_groups.keys()[:6])
+
+
+@section
+def shared_mesh_data():
+    body = kit.open_body3d()
+    other = twin_of(body)
+    refused("shared mesh data", body, "shared")
+    check("shared mesh data: the other object is not touched either", not arms_of(other) and body.data.users == 2)
+    # shared between the drop and the Build
+    body = kit.open_body3d()
+    kit.new_armature()
+    kit.add("leg", "L")
+    twin_of(body)
+    said = kit.build_all()
+    object_mode()
+    check("data shared after the drop: not written and that is said",
+          not body.vertex_groups and not arms_of(body) and "shared" in said, said=said)
+    # shared only after the first Build
+    body = kit.open_body3d()
+    rig = built("leg")
+    object_mode()
+    other = twin_of(body)
+    was = weights(body)
+    said = flip(rig, "leg")
+    object_mode()
+    check("data shared later: built again, the mesh is not weighted again and that is said",
+          weights(body) == was and "shared" in said, said=said)
+
+
+def library():
+    """the test body saved as a library -> its path"""
+    kit.open_body3d()
+    lib = os.path.join(kit.TMP, "lib.blend")
+    kit.body().data.name = "LibMesh"
+    kit.body().name = "LibBody"
+    bpy.ops.wm.save_as_mainfile(filepath=lib, copy=True)
+    return lib
+
+
+@section
+def linked_and_overridden():
+    lib = library()
+    body = kit.open_body3d()
+    with bpy.data.libraries.load(lib, link=True) as (_src, dst):
+        dst.meshes = ["LibMesh"]
+    body.data = dst.meshes[0]
+    bpy.context.view_layer.update()
+    refused("linked mesh data", body, "library")
+    kit.open_body3d()
+    bpy.data.objects.remove(kit.body())
+    with bpy.data.libraries.load(lib, link=True) as (_src, dst):
+        dst.objects = ["LibBody"]
+    linked = dst.objects[0]
+    bpy.context.scene.collection.objects.link(linked)
+    body = linked.override_create(remap_local_usages=True)
+    bpy.context.view_layer.update()
+    refused("library override", body, "library")
+
+
+@section
+def shape_keys_mirror_subdivision_hidden():
+    body = kit.open_body3d()
+    body.shape_key_add(name="Basis")
+    key = body.shape_key_add(name="Wide")
+    for d in key.data:
+        d.co.x *= 1.1
+    was = [tuple(d.co) for d in key.data]
+    rig = built("arm")
+    object_mode()
+    ok, span = sums_one(rig, body)
+    check("shape keys: bound, the keys untouched",
+          ok and len(arms_of(body, rig)) == 1 and [tuple(d.co) for d in key.data] == was, sums=span)
+
+    # a Mirror modifier: the finder asks for it to be applied first, so nothing is dropped and nothing is written
+    body = kit.open_body3d()
+    body.modifiers.new("Mirror", 'MIRROR')
+    bpy.context.view_layer.update()
+    kit.new_armature()
+    snap = kit.shot()
+    d = kit.definition("leg")
+    lo, hi = kit.bounds()
+    H = hi[2] - lo[2]
+    st = kit.state(d, "leg", Vector((0.06 * H, lo[1] - 20.0, lo[2] + 0.30 * H)), Vector((0, 1, 0)), sockets=[])
+    check("Mirror: the drop says to apply the modifier first, the mesh is untouched",
+          st["kind"] != "ok" and "Mirror" in st.get("reason", "") and not kit.diff(snap, kit.shot()),
+          kind=st["kind"], reason=st.get("reason"))
+
+    body = kit.open_body3d()
+    rig = built("leg")
+    add_to(rig, "spine")
+    object_mode()
+    kinds = [m.type for m in body.modifiers]
+    check("Subdivision: one Armature modifier, before it, after a second Build too",
+          kinds == ['ARMATURE', 'SUBSURF'], modifiers=kinds)
+
+    body = kit.open_body3d()
+    z = [v.co.z for v in body.data.vertices]
+    top = min(z) + 0.8 * (max(z) - min(z))
+    for v in body.data.vertices:
+        v.hide = v.co.z > top
+    hidden = sum(v.hide for v in body.data.vertices)
+    rig = built("spine", "arm")
+    object_mode()
+    ok, span = sums_one(rig, body)
+    check("a hidden part: bound like the rest, and still hidden",
+          ok and hidden > 50 and sum(v.hide for v in body.data.vertices) == hidden, sums=span, hidden=hidden)
+
+
+@section
+def remove_takes_what_build_added():
+    body = kit.open_body3d()
+    paint(body, "mine")
+    was = weights(body)
+    mods = [m.name for m in body.modifiers]
+    rig = built("arm")
+    removed(rig, "Arm.L")
+    check("the only asset removed: groups, weights, modifiers and parent as before",
+          weights(body) == was and [m.name for m in body.modifiers] == mods and body.parent is None,
+          groups=body.vertex_groups.keys(), modifiers=[m.name for m in body.modifiers])
+
+    body = kit.open_body3d()
+    paint(body, "mine")
+    was = weights(body)["mine"]
+    rig = built("spine", "arm")
+    removed(rig, "Arm.L")
+    ok, span = sums_one(rig, body)
+    check("one of two removed: painted group kept, its groups gone, the rest still sums to one",
+          weights(body)["mine"] == was and ok and len(arms_of(body, rig)) == 1
+          and not [g for g in body.vertex_groups.keys() if "arm" in g or "hand" in g], sums=span)
+
+
+@section
+def groups_an_armature_left():
+    """the armature was deleted by hand and its vertex groups stayed: another limb is held by its own bones alone"""
+    body = kit.open_body3d()
+    rig = built("arm")
+    object_mode()
+    bpy.data.objects.remove(rig)
+    rig = built("leg")
+    object_mode()
+    ok, span = sums_one(rig, body)
+    check("groups of a deleted armature: the weights of a new limb sum to one", ok, lowest_and_highest=span)
+
+
+@section
+def a_failed_bind():
+    build = module("build")
+    cases = (("first Build, after the weights", "finalize_weights", None, True, False),
+             ("first Build, in the bind", "bind_mesh", None, False, False),
+             ("proxy bind", "bind_via_proxy", "proxy", True, False),
+             ("second Build, after the weights", "finalize_weights", None, True, True),
+             ("a flipped bend, after the new weights", "finalize_weights", None, True, "flip"))
+    for tag, attr, force, after, mode in cases:
+        body = kit.open_body3d()
+        paint(body, "mine")
+        paint(body, "other")
+        body.vertex_groups.active_index = 0
+        rig = built("arm") if mode else kit.new_armature()
+        if mode == "flip":
+            p = next(x for x in A.parts() if x["kind"] == "built")
+            R.to_edit(rig)
+            A.select(p["uid"])
+            bpy.ops.bfa_rig.adjust_flip_bend()
+        else:
+            if mode:
+                R.to_edit(rig)
+            kit.add("leg", "L")
+        drop.FORCE_BIND = force
+        for p in A.pending_new():
+            p["state"].pop("_prep", None)
+            drop.prepare_build(bpy.context, p["state"])
+        was, snap, active = weights(body), kit.shot(), body.vertex_groups.active_index
+        with failing(build, attr, after) as raised:
+            said = fails(kit.build_all)
+        drop.FORCE_BIND = None
+        check(tag + ": it failed with a message", bool(raised) and bool(said), said=said)
+        check(tag + ": the mesh and the scene are as before",
+              weights(body) == was and not kit.diff(snap, kit.shot()) and body.vertex_groups.active_index == active,
+              differences=kit.diff(snap, kit.shot())[:6], active=body.vertex_groups.active_index)
+
+
+# --------------------------------------------------------------------------------------------- dense meshes
+def dense_body():
+    """the test body, subdivided beyond the size that is bound through a proxy"""
+    body = kit.open_body3d()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    while len(bm.verts) <= module("build").BIND_PROXY_MIN_VERTS:
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True, smooth=1.0)
+    bm.to_mesh(body.data)
+    bm.free()
+    body.modifiers.clear()
+    bpy.context.view_layer.update()
+    return body
+
+
+@section
+def dense_mesh():
+    if not (bpy.app.build_options.mod_remesh and bpy.app.build_options.openvdb):
+        T.SKIPPED.append("dense meshes: this build has no voxel Remesh")
+        return
+    made = {}
+    for how in ("proxy", "direct"):
+        body = dense_body()
+        n = len(body.data.vertices)
+        paint(body, "mine", step=7)
+        was = weights(body)["mine"]
+        drop.FORCE_BIND = None if how == "proxy" else "auto"          # None: by size
+        try:
+            t = time.perf_counter()
+            rig = built("spine", "arm", "leg")
+            seconds = time.perf_counter() - t
+        finally:
+            drop.FORCE_BIND = None
+        reps = A.ADJ["last_reports"]
+        object_mode()
+        # above 20000 vertices the weights are written in steps of 1/64, so the sum is 1 only about
+        ok, span = sums_one(rig, body, 0.025)
+        check("dense, %s: bound, sums to one, the artist's group untouched" % how,
+              ok and weights(body)["mine"] == was, sums=span, vertices=n)
+        modes = [r["bind"]["mode"] for r in reps]
+        check("dense, %s: the way it was bound" % how, all(("proxy" in m) == (how == "proxy") for m in modes),
+              modes=modes)
+        names = sorted(b.name for b in rig.data.bones if b.use_deform)
+        W = np.zeros((n, len(names)))
+        column = {g.index: names.index(g.name) for g in body.vertex_groups if g.name in names}
+        for v in body.data.vertices:
+            for g in v.groups:
+                if g.group in column:
+                    W[v.index, column[g.group]] = g.weight
+        made[how] = (names, W, seconds, sum(r["bind"]["ms"] for r in reps) / 1000.0, n)
+    (na, A_, ta, ba, n), (nb, B_, tb, bb, _n) = made["proxy"], made["direct"]
+    if check("dense: the same bones both ways", na == nb):
+        same = float((A_.argmax(axis=1) == B_.argmax(axis=1)).mean())
+        diff = float(np.abs(A_ - B_).max(axis=1).mean())
+        line = ("DENSE %d vertices: Build %.2f s through the proxy (bind %.2f s), %.2f s direct (bind %.2f s); "
+                "same strongest bone on %.1f %% of the vertices, mean largest weight difference %.3f"
+                % (n, ta, ba, tb, bb, 100 * same, diff))
+        print(line, file=sys.__stderr__)
+        check("dense: the proxy bind is close to the direct one", same > 0.9 and diff < 0.1, result=line)
+
+
+@section
+def many_vertices_let_go():
+    """above 20000 vertices weights are written in steps: one that becomes 0 has to leave the group there as well, or a
+    hand of a very dense mesh keeps the whole weight of the spine beside its own and follows by half"""
+    n = 21000
+    me = bpy.data.meshes.new("many")
+    me.from_pydata([(0.0, 0.0, 0.001 * i) for i in range(n)], [], [])
+    ob = bpy.data.objects.new("many", me)
+    ob.vertex_groups.new(name="g").add(list(range(n)), 1.0, 'REPLACE')
+    module("build")._write_group(ob, "g", list(range(n)), [0.0, 0.5, 1.0] * (n // 3))
+    w = weights(ob)["g"]
+    check("many vertices: a weight of 0 leaves the group", len(w) == n // 3 * 2 and w.get(1) == 0.5 and w.get(2) == 1.0,
+          left=len(w))
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+
+
+@section
+def proxy_failure():
+    proxy, build = module("proxy"), module("build")
+    for tag, mod, attr in (("the remesh", proxy, "build"), ("the proxy bind", build, "bind_via_proxy")):
+        body = kit.open_body3d()
+        paint(body, "mine")
+        kit.new_armature()
+        drop.FORCE_BIND = "proxy"
+        snap = kit.shot()
+        with failing(mod, attr, after=False) as raised:
+            said = fails(lambda: (kit.add("leg", "L"), kit.build_all()))
+        drop.FORCE_BIND = None
+        check("proxy, %s raises: a message" % tag, bool(raised) and bool(said) and "\n" not in said, said=said)
+        check("proxy, %s raises: the mesh is untouched" % tag, not kit.diff(snap, kit.shot()),
+              differences=kit.diff(snap, kit.shot())[:6])
+
+
+# --------------------------------------------------------------------------------------------------------- posing
+@section
+def buttons_after_a_switch():
+    """a switch hides the bones of the mode it leaves: the buttons stay usable, so the way back is open"""
+    kit.open_body3d()
+    rig = built("spine", "arm", "leg")
+    object_mode()
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode='POSE')
+    rig.data.bones.active = rig.data.bones["fk_forearm.L"]
+    ran = []
+    for mode in ('FK', 'IK', 'FK', 'IK'):
+        bpy.context.view_layer.update()
+        if not bpy.ops.bfa_rig.switch_ikfk.poll():
+            break
+        bpy.ops.bfa_rig.switch_ikfk(mode=mode)
+        ran.append(mode)
+    check("switch to and fro with the same bone active", ran == ['FK', 'IK', 'FK', 'IK'], ran=ran)
+    object_mode()
+
+
+def deform_matrices(rig):
+    bpy.context.view_layer.update()
+    return {b.name: rig.matrix_world @ b.matrix for b in rig.pose.bones if b.bone.use_deform}
+
+
+def jump(a, b):
+    """largest shift (mm) and turn (degrees) of a deform bone"""
+    mm = max((a[n].translation - b[n].translation).length for n in a) * 1000
+    turn = max(a[n].to_quaternion().rotation_difference(b[n].to_quaternion()).angle for n in a)
+    return mm, np.degrees(min(turn, 2 * np.pi - turn))
+
+
+@section
+def snaps_keep_the_pose():
+    """switching and snapping both ways: no deform bone moves, and with Auto Keying the switch and the controls get
+    keys"""
+    ops = module("ops")
+    for kind, ik, fk in (("arm", "ik_hand.L", ("fk_upper_arm.L", "fk_forearm.L")),
+                         ("leg", "ik_foot.L", ("fk_thigh.L", "fk_shin.L"))):
+        kit.open_body3d()
+        rig = built("spine", kind)
+        object_mode()
+        bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode='POSE')
+        pb = rig.pose.bones
+        rig.data.bones.active = rig.data.bones[ik]
+        part = ops.active_part(bpy.context)[1]
+        holder, path, fk_value, ik_value = ops.switch_info(ops.Desc(rig), part)
+        worst = [0.0, 0.0]
+        modes = []
+
+        def run(action):
+            was = deform_matrices(rig)
+            action()
+            worst[:] = [max(x, y) for x, y in zip(worst, jump(was, deform_matrices(rig)))]
+            modes.append(float(ops.read_path(holder, path)))
+
+        for at, turned in (((0, 0, 0), (0, 0, 0)), ((-0.05, -0.15, 0.1), (0.2, 0.3, 0.1)),
+                           ((-0.1, -0.1, 0.2), (-0.3, 0.1, 0.4))):
+            pb[ik].location = pb[ik].bone.matrix_local.to_3x3().inverted() @ Vector(at)
+            pb[ik].rotation_mode = 'XYZ'
+            pb[ik].rotation_euler = turned
+            run(lambda: bpy.ops.bfa_rig.snap_fk_to_ik())
+            pb[ik].rotation_euler.z += 0.2          # the switch has to snap by itself
+            run(lambda: bpy.ops.bfa_rig.switch_ikfk(mode='FK'))
+            pb[fk[0]].rotation_mode = 'XYZ'
+            pb[fk[0]].rotation_euler.x += 0.3
+            run(lambda: bpy.ops.bfa_rig.snap_ik_to_fk())
+            pb[fk[0]].rotation_euler.y += 0.1
+            run(lambda: bpy.ops.bfa_rig.switch_ikfk(mode='IK'))
+        check(kind + ": switch and snap keep the pose", worst[0] < 0.1 and worst[1] < 0.1, mm_and_degrees=worst)
+        check(kind + ": a switch moves the switch, a snap does not",
+              modes == [ik_value, fk_value, fk_value, ik_value] * 3, modes=modes)
+
+        bpy.context.scene.tool_settings.use_keyframe_insert_auto = True
+        bpy.ops.bfa_rig.switch_ikfk(mode='FK')
+        bpy.context.scene.tool_settings.use_keyframe_insert_auto = False
+        keyed = {f.data_path for layer in rig.animation_data.action.layers for strip in layer.strips
+                 for bag in strip.channelbags for f in bag.fcurves}
+        wanted = {'pose.bones["%s"]%s' % (holder.name, path)}
+        check(kind + ": Auto Keying keys the switch and the FK controls",
+              wanted <= keyed and all(any('"%s"' % n in k for k in keyed) for n in fk), keyed=sorted(keyed))
+        check(kind + ": an exact switch says so", ops.LAST["exact"] is True)
+
+        # bent about the wrong axis: an IK chain cannot show that
+        upper, lower = pb[fk[0]], pb[fk[1]]
+        lower.rotation_mode = 'XYZ'
+        M = lower.matrix.copy()
+        side = (upper.tail - upper.head).cross(lower.tail - lower.head).cross(lower.tail - lower.head).normalized()
+        turn = (Matrix.Translation(lower.head) @ Matrix.Rotation(0.7, 4, side) @ Matrix.Translation(-lower.head))
+        lower.matrix = turn @ M
+        bpy.context.view_layer.update()
+        was = deform_matrices(rig)
+        bpy.ops.bfa_rig.switch_ikfk(mode='IK')
+        off = jump(was, deform_matrices(rig))
+        check(kind + ": a pose IK cannot take is warned about", off[1] > 1.0 and ops.LAST["exact"] is False,
+              mm_and_degrees=off)
+        object_mode()
+
+
+@section
+def nothing_for_other_armatures():
+    ops = module("ops")
+    kit.open_body3d()
+    bpy.ops.object.armature_add()
+    bpy.ops.object.mode_set(mode='POSE')
+    check("a hand-made armature: no panel and no usable operator",
+          not ops.VIEW3D_PT_bfa_rig.poll(bpy.context) and ops.active_rig(bpy.context) is None
+          and not any(o.poll() for o in (bpy.ops.bfa_rig.switch_ikfk, bpy.ops.bfa_rig.snap_fk_to_ik,
+                                         bpy.ops.bfa_rig.snap_ik_to_fk, bpy.ops.bfa_rig.switch_parent)))
+    object_mode()
+
+
+# ------------------------------------------------------------------------------------------ built, posed, built again
+@section
+def rebend():
+    for ch in ("flip", "side", "back", "place"):
+        for how in ("none", "ik", "ik+pole"):
+            R.case(ch, how)
+    R.case("flip", "ik+pole", skin=False)
+    R.case("flip", "ik+pole", two=True)
+    R.case("ends", "none")
+    T.SKIPPED.append("10 re-bend checks with X-Axis Mirror wait for mirroring")
+
+
+def built_leg():
+    body, rig, V, lo, H = R.scene()
+    rig.data.use_mirror_x = False
+    R.drop_leg(V, lo, H)
+    kit.build_all()
+    rig = R.built_rig()
+    R.to_pose(rig)
+    return body, rig, V, lo, H
+
+
+def again(rig):
+    R.to_edit(rig)
+    p = next(x for x in A.parts() if x["kind"] == "built" and x["side"] == "L")
+    A.select(p["uid"])
+    R.change("flip", p, 0.7)
+    out = kit.build_all()
+    rig = R.built_rig()
+    R.to_pose(rig)
+    return rig, out
+
+
+@section
+def rebend_more():
+    body, rig, V, lo, H = R.scene()
+    p = R.drop_leg(V, lo, H)
+    A.select(p["uid"])
+    a = {n: v.copy() for n, v in p["pos"].items()}
+    bpy.ops.bfa_rig.adjust_flip_bend()
+    far = {n: round((p["pos"][n] - a[n]).length * 1000, 1) for n in a}
+    check("Flip Bend moves the knee and nothing else", all((v > 1) == ("knee" in n) for n, v in far.items()),
+          moved_mm=far)
+    # a keyed leg
+    body, rig, V, lo, H = built_leg()
+    f = rig.pose.bones["ik_foot.L"]
+    f.keyframe_insert("location", frame=1)
+    f.location = (0, 0.2, 0.2)
+    f.keyframe_insert("location", frame=20)
+    bpy.context.scene.frame_set(20)
+    act, slot = rig.animation_data.action, rig.animation_data.action_slot
+    rig, said = again(rig)
+    kept = rig.animation_data.action == act and rig.animation_data.action_slot == slot
+    bpy.context.scene.frame_set(1)
+    r1 = R.rest_state(rig, body, V)
+    bpy.context.scene.frame_set(20)
+    far = rig.pose.bones["ik_foot.L"].location.length
+    check("a keyed leg: the action is back, frame 1 at rest, the keys play",
+          kept and r1[0] < 0.01 and r1[1][0] < 0.1 and far > 0.2, rest=r1, said=said)
+    # an artist's constraint on the foot control, to another object
+    body, rig, V, lo, H = built_leg()
+    e = bpy.data.objects.new("T", None)
+    bpy.context.scene.collection.objects.link(e)
+    e.location = (0.5, 0.5, 1)
+    c = rig.pose.bones["ik_foot.L"].constraints.new('COPY_LOCATION')
+    c.target = e
+    bpy.context.view_layer.update()
+    rig, said = again(rig)
+    c = rig.pose.bones["ik_foot.L"].constraints[-1]
+    on = not c.mute
+    c.mute = True
+    r = R.rest_state(rig, body, V)
+    check("a foot control held by another object: the constraint is on again, the leg right without it",
+          on and r[0] < 0.01 and r[1][0] < 0.1, rest=r)
+    # an asset added to a posed armature, and what that does to the posed one
+    body, rig, V, lo, H = built_leg()
+    R.pose_it(rig, "ik+pole")
+    was = {b.name: b.matrix_basis.copy() for b in rig.pose.bones}
+    R.to_edit(rig)
+    s = V[(np.abs(V[:, 2] - lo[2] - 0.3 * H) < 0.02 * H) & (V[:, 0] < 0) & (V[:, 0] > -0.2 * H)]
+    R.drop_leg(V, lo, H, x=(s[:, 0].min() + s[:, 0].max()) / 2)
+    kit.build_all()
+    rig = R.built_rig()
+    R.to_pose(rig)
+    kept = all((rig.pose.bones[n].matrix_basis - m).to_translation().length < 1e-6
+               for n, m in was.items() if n in rig.pose.bones)
+    turn = max(np.degrees((b.bone.matrix_local.inverted() @ b.matrix).to_quaternion().angle)
+               for b in rig.pose.bones if b.name.startswith("DEF-") and b.name.endswith(".R"))
+    check("a second leg built while the first is posed: the first keeps its pose, the second stands at rest",
+          kept and turn < 0.1, kept=kept, turn=round(float(turn), 2))
+    # built again and again
+    body, rig, V, lo, H = built_leg()
+    pts = []
+    for _ in range(4):
+        rig, said = again(rig)
+        pts.append(R.posed_mesh(rig, body))
+    mm = float(np.linalg.norm(pts[1] - pts[3], axis=1).max()) * 1000
+    check("flipped four times: the same skin every second time", mm < 20.0, mm=round(mm, 1), sums=R.sums(rig, body))
+
+
+T.main("test_binding")

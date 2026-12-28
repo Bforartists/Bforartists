@@ -8,6 +8,7 @@ on any failure, and the test body.
 
 Environment:
     BFA_RIG_TEST_VERBOSE   1: show what the add-on prints and every check
+    BFA_RIG_ADDON          the folder that holds bfa_rigging (default: the one this tests folder is part of)
 
 Arguments after "--" name the sections to run; without them all run.
 """
@@ -21,7 +22,7 @@ import traceback
 sys.dont_write_bytecode = True          # no __pycache__ beside the sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ADDON = os.path.dirname(os.path.dirname(HERE))          # the folder that holds bfa_rigging
+ADDON = os.path.abspath(os.environ.get("BFA_RIG_ADDON") or os.path.dirname(os.path.dirname(HERE)))
 DATA = os.path.join(HERE, "data")
 VERBOSE = os.environ.get("BFA_RIG_TEST_VERBOSE") == "1"
 sys.path.insert(0, ADDON)

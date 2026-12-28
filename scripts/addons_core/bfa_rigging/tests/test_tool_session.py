@@ -514,15 +514,15 @@ def numbered_names():
 
 
 @section
-def nothing_bound():
-    """until binding arrives a Build writes nothing on the mesh"""
-    def of(body):
-        return ([g.name for g in body.vertex_groups], [m.type for m in body.modifiers], body.parent,
-                body.data.name, body.data.users)
-
-    was = of(kit.open_body3d())
+def one_modifier():
+    """a Build binds the mesh with one Armature modifier before the Subdivision modifier"""
+    kit.open_body3d()
     built(THREE)
-    check("no vertex groups, no new modifier, no parent", of(kit.body()) == was, was=was, got=of(kit.body()))
+    body = kit.body()
+    kinds = [m.type for m in body.modifiers]
+    check("bound: one Armature modifier, before the Subdivision modifier", kinds == ['ARMATURE', 'SUBSURF'],
+          modifiers=kinds)
+    check("bound: groups for the deform bones", bool(body.vertex_groups) and body.parent is not None)
 
 
 @section

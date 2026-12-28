@@ -53,7 +53,7 @@ def parent_line():
     return rpt_("Replace %d parents? Kept pieces will not follow") % len(q)
 
 
-def _wrapped(layout, text, width=44):
+def _wrapped(layout, text, width=28):          # what the sidebar shows at its default width
     for line in textwrap.wrap(text, width):
         layout.label(text=line, translate=False)
 
@@ -516,6 +516,8 @@ def draw_asset_properties(layout, context):
                 _wrapped(col, sk["warning"])
             elif not sk.get("default") and sk.get("reasons"):
                 _wrapped(col, iface_("Binding is off: %s") % "; ".join(sk["reasons"]))
+        elif sk.get("refused"):
+            _wrapped(col, iface_("The mesh is not bound: %s") % sk["refused"])
         if p.get("guess_text"):
             _wrapped(col, iface_("Guess: %s") % p["guess_text"])
 

@@ -311,13 +311,16 @@ def refusals():
 
 
 @T.section
-def skin_left_out():
-    """a caller that says nothing about skin gets bones only, on one mesh and on a group of meshes"""
-    for name, opts in (("no opts", {}), ("opts without skin", dict(envelopes=True)), ("skin asked", dict(skin=True))):
-        body = open_body()
-        _st, rep = build("Arm", AIM["arm_L"], opts=opts)
-        T.check(name + ": built", len(rep["deform_bones"]) > 0 and rep.get("bind") is None)
-        untouched(name, body)
+def skin_option():
+    """skin=False gives bones only; a caller that says nothing about skin gets the mesh bound"""
+    body = open_body()
+    _st, rep = build("Arm", AIM["arm_L"], opts=dict(skin=False))
+    T.check("skin off: built", len(rep["deform_bones"]) > 0 and rep.get("bind") is None)
+    untouched("skin off", body)
+    body = open_body()
+    _st, rep = build("Arm", AIM["arm_L"], opts={})
+    T.check("no skin option: bound", rep.get("bind") is not None and body.vertex_groups
+            and len([m for m in body.modifiers if m.type == 'ARMATURE']) == 1)
     body = open_body()
     other = body.copy()
     other.data = body.data.copy()
@@ -329,10 +332,10 @@ def skin_left_out():
     st["tube"]["objs"] = [body, other]
     rig = hand_made_rig()
     drop.build_from_state(bpy.context, st, d, opts={})
-    T.check("a group of meshes: nothing bound", not body.vertex_groups and not other.vertex_groups
-            and not body.modifiers.get("Armature") and not other.modifiers.get("Armature"), rig=rig.name)
+    T.check("a group of meshes: each is bound", all(o.vertex_groups and o.modifiers.get("Armature")
+                                                    for o in (body, other)), rig=rig.name)
     info = drop.skin_info_of(bpy.context.evaluated_depsgraph_get(), body)
-    T.check("skin info: nothing offered yet", info["offered"] is False and info["default"] is False, info=info)
+    T.check("skin info: offered", info["offered"] is True and info["refused"] is None, info=info)
 
 
 @T.section

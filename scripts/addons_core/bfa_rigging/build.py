@@ -9,7 +9,9 @@ build_part() adds the bones of the recipe to an existing armature, or to a new o
 constraints, custom properties, drivers, the rig description and the asset's own sockets. It holds no limb-specific
 logic: names, parents, roles and sockets all come from the recipe. rebuild_part() moves the bones of a built asset to
 new landmarks, in place. refit.py, which copies an asset's own armature, writes the same data through this module.
-Binding a mesh to the new bones is not part of the add-on yet: a `mesh` only gives the new armature its frame.
+With a `mesh` the new deform bones are bound to it: bone heat weights (on a voxel proxy for a dense mesh), limited to
+the neighbourhood of the asset, then made to sum to one. Vertex groups that are not named after a bone of the armature,
+and groups the artist locked, are never written.
 """
 import ast
 import copy
@@ -18,6 +20,7 @@ import math
 import operator
 import os
 import random
+import re
 import time
 
 import bpy
@@ -119,7 +122,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     armature: an existing armature object to add to (Edit Mode on it); None = a new armature at the mesh's frame.
     socket_bone: name of the bone the root bones are parented to (the socket); None = the recipe's shared root bone.
     mesh: the target object; a new armature stands in its frame and goes into its collection. region, bind_mode,
-    proxy, mask_radius (metres) and fresh_skin are for binding the mesh and have no effect yet. frame = the world
+    proxy, mask_radius (metres) and fresh_skin are for binding the mesh (bind_mesh, bind_via_proxy). frame = the world
     matrix of a NEW armature when there is no mesh to bind (bones only: the rig then stands in the frame of the single
     target object, or at the origin); meta = dict stored on the asset's collection as bfa_rigging_* (anchors, options,
     guess), so the asset can be adjusted again.
@@ -318,7 +321,7 @@ def build_part(recipe=None, landmarks=None, *, armature=None, socket_bone=None, 
     report["deform_bones"] = deform_new
     report["sockets_out"] = sockets_out
     report["part_collection"] = part_collection.name if part_collection else None
-    if False:          # BFA - slice 7 (#7201): if mesh is not None and deform_new:
+    if mesh is not None and deform_new:
         if bind_mode == "proxy" and proxy is not None:
             report["bind"] = bind_via_proxy(mesh, rig, deform_new, new_skin, mask_radius if mask_radius else 0.05,
                                             region, proxy)
@@ -593,28 +596,459 @@ def _is_bound(mesh, rig):
     return any(m.type == 'ARMATURE' and m.object == rig for m in mesh.modifiers)
 
 
+def locked_groups(mesh):
+    """names of the vertex groups the artist locked: a bind never writes them"""
+    return {g.name for g in mesh.vertex_groups if g.lock_weight}
+
+
+def _keep_place(mesh, rig):
+    """The bind operator swaps the mesh's parent without keeping its place: a character under a moved, turned or scaled
+    parent (an import with an empty on top) would jump away. Taken out of the old parent first, where it stands."""
+    if mesh.parent is not None and mesh.parent != rig:
+        world = mesh.matrix_world.copy()
+        mesh.parent = None
+        mesh.matrix_world = world
+        bpy.context.view_layer.update()
+
+
+def _order_modifier(mesh, rig):
+    """the Armature modifier of the rig before a Subdivision modifier: the subdivided surface follows the posed cage"""
+    mods = mesh.modifiers
+    ours = next((i for i, m in enumerate(mods) if m.type == 'ARMATURE' and m.object == rig), None)
+    subsurf = next((i for i, m in enumerate(mods) if m.type in ('SUBSURF', 'MULTIRES')), None)
+    if ours is not None and subsurf is not None and ours > subsurf and mods[subsurf].type == 'SUBSURF':
+        mods.move(ours, subsurf)
+
+
+def bind_mesh(mesh, rig, new_deform, new_armature, mask_radius, region=None, held=None):
+    """A new armature: automatic weights for the whole mesh. An armature the mesh is bound to: automatic weights
+    computed for the new deform bones alone (on a temporary copy), blended into the mesh within mask_radius of the new
+    bones (full inside, falling to nothing at 1.6 x), and the weights of the rig's other bones scaled down by what the
+    new bones took, so the rest of the body keeps its weights. held = held_by() from before the bones moved, for an
+    asset that is built again (_rebind)"""
+    ctx = bpy.context
+    info = {}
+    sc = sum(rig.matrix_world.to_scale()) / 3.0       # rig-local distances to metres
+    locked = locked_groups(mesh)
+    if new_armature or not _is_bound(mesh, rig):
+        for o in ctx.view_layer.objects:
+            o.select_set(False)
+        mesh.select_set(True)
+        rig.select_set(True)
+        ctx.view_layer.objects.active = rig
+        t = time.perf_counter()
+        _keep_place(mesh, rig)
+        with ctx.temp_override(active_object=rig, object=rig, selected_objects=[mesh, rig],
+                               selected_editable_objects=[mesh, rig]):
+            bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+        info.update(mode="whole mesh", ms=(time.perf_counter() - t) * 1000.0)
+        # bone heat fails on parts of a bad mesh (open or self-touching surfaces) and leaves vertices without any
+        # weight: those take the nearest new deform bone with weight 1, so the whole mesh follows the asset
+        segs = [(n, Vector(rig.data.bones[n].head_local), Vector(rig.data.bones[n].tail_local)) for n in new_deform]
+        Mi = rig.matrix_world.inverted() @ mesh.matrix_world
+        fixed = 0
+        # only the new bones' groups count; the user's own groups (masks, pins) say nothing about the bind
+        bone_groups = {mesh.vertex_groups[n].index for n in new_deform if n in mesh.vertex_groups}
+        for v in mesh.data.vertices:
+            if any(g.weight > 0.0 and g.group in bone_groups for g in v.groups):
+                continue
+            p = Mi @ v.co
+
+            def dist(sg):
+                ab = sg[2] - sg[1]
+                along = max(0.0, min(1.0, (p - sg[1]).dot(ab) / max(ab.length_squared, 1e-12)))
+                return (p - (sg[1] + ab * along)).length
+
+            best = min(segs, key=dist)
+            if best[0] in locked:
+                continue
+            if best[0] not in mesh.vertex_groups:
+                mesh.vertex_groups.new(name=best[0])
+            mesh.vertex_groups[best[0]].add([v.index], 1.0, 'REPLACE')
+            fixed += 1
+        info["vertices_without_heat_weights_fixed"] = fixed
+        if new_armature and mask_radius:
+            # a new armature must not take the whole body along. Weights fall off from full inside mask_radius of the
+            # new bones to nothing at 1.6 x; vertices beyond have no weight and stay still (the body keeps its place
+            # when the arm moves). `region` (the limb patch the finder grew, one bool per vertex) keeps full weight
+            # whatever the distance: a limb mesh with thick parts is bound whole.
+            Mi2 = rig.matrix_world.inverted() @ mesh.matrix_world
+            segs2 = [(Vector(rig.data.bones[n].head_local), Vector(rig.data.bones[n].tail_local)) for n in new_deform]
+            r1, r2 = mask_radius, 1.6 * mask_radius
+            unweighted = 0
+            # the falloff touches only the new bones' groups, not the artist's own
+            bone_groups = {mesh.vertex_groups[n].index for n in new_deform
+                           if n in mesh.vertex_groups and n not in locked}
+            for v in mesh.data.vertices:
+                p = Mi2 @ v.co
+                d = 1e9
+                for a, b in segs2:
+                    ab = b - a
+                    tt = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-12)))
+                    d = min(d, (p - (a + ab * tt)).length)
+                d *= sc
+                if d <= r1 or (region is not None and region[v.index]):
+                    m = 1.0
+                else:
+                    m = max(0.0, (r2 - d) / (r2 - r1)) if d < r2 else 0.0
+                if m >= 1.0:
+                    continue
+                for g in [(g.group, g.weight) for g in v.groups if g.group in bone_groups]:
+                    if m <= 0.0:
+                        mesh.vertex_groups[g[0]].remove([v.index])
+                    else:
+                        mesh.vertex_groups[g[0]].add([v.index], g[1] * m, 'REPLACE')
+                if m <= 0.0:
+                    unweighted += 1
+            info["vertices_unweighted_beyond_mask"] = unweighted
+            # only the asset's neighbourhood keeps weights: the report must not say "whole mesh"
+            info["mode"] = "around the part: %d of %d vertices" % (len(mesh.data.vertices) - unweighted,
+                                                                   len(mesh.data.vertices))
+        _order_modifier(mesh, rig)
+        return info
+    # a temporary armature with the new deform bones only, and a copy of the mesh without groups
+    t = time.perf_counter()
+    tmp_arm = bpy.data.armatures.new("tmp_part")
+    tmp_rig = bpy.data.objects.new("tmp_part", tmp_arm)
+    ctx.scene.collection.objects.link(tmp_rig)
+    tmp_rig.matrix_world = rig.matrix_world.copy()
+    ctx.view_layer.objects.active = tmp_rig
+    for o in ctx.view_layer.objects:
+        o.select_set(False)
+    tmp_rig.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    for n in new_deform:
+        b = rig.data.bones[n]
+        e = tmp_arm.edit_bones.new(n)
+        e.head, e.tail = b.head_local, b.tail_local
+        e.roll = 0.0
+        e.matrix = b.matrix_local
+        e.use_connect = False
+    bpy.ops.object.mode_set(mode='OBJECT')
+    tmp_me = mesh.data.copy()
+    tmp_me.name = "tmp_part_mesh"
+    tmp_mo = bpy.data.objects.new("tmp_part_mesh", tmp_me)
+    ctx.scene.collection.objects.link(tmp_mo)
+    tmp_mo.matrix_world = mesh.matrix_world.copy()
+    tmp_mo.vertex_groups.clear()
+    tmp_mo.select_set(True)
+    tmp_rig.select_set(True)
+    ctx.view_layer.objects.active = tmp_rig
+    with ctx.temp_override(active_object=tmp_rig, object=tmp_rig, selected_objects=[tmp_mo, tmp_rig],
+                           selected_editable_objects=[tmp_mo, tmp_rig]):
+        bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    gname = {g.index: g.name for g in tmp_mo.vertex_groups}
+    nv = len(tmp_me.vertices)
+    newW = [dict((gname[g.group], g.weight) for g in v.groups if g.weight > 1e-4) for v in tmp_me.vertices]
+    bpy.data.objects.remove(tmp_mo)
+    bpy.data.objects.remove(tmp_rig)
+    bpy.data.meshes.remove(tmp_me)
+    bpy.data.armatures.remove(tmp_arm)
+    # mask: distance of each vertex (mesh local) to the new bones
+    Mi = rig.matrix_world.inverted() @ mesh.matrix_world       # mesh local -> rig local
+    segs = [(Vector(rig.data.bones[n].head_local), Vector(rig.data.bones[n].tail_local)) for n in new_deform]
+    r1, r2 = mask_radius, 1.6 * mask_radius
+    for n in new_deform:
+        if n not in mesh.vertex_groups:
+            mesh.vertex_groups.new(name=n)
+    changed = 0
+    # shared with the rig's other deform bones by who is nearer
+    m_all = _mask(mesh, rig, new_deform, mask_radius, region, share=True)
+    if held is not None:
+        changed = _rebind(mesh, rig, new_deform, newW, m_all, mask_radius, *held)
+        info.update(mode="the same share, new weights", vertices_changed=changed,
+                    vertices=nv, ms=(time.perf_counter() - t) * 1000.0)
+        return info
+    for v in mesh.data.vertices:
+        m = float(m_all[v.index])
+        if m <= 0.0 or not newW[v.index]:
+            continue
+        took = min(1.0, m * sum(newW[v.index].values()))
+        # the other bones' weights give way to what the new bones take. Groups that are not bones of the rig are the
+        # artist's (masks, pins)
+        for gi, gw in [(g.group, g.weight) for g in v.groups]:
+            name = mesh.vertex_groups[gi].name
+            if name not in new_deform and name in rig.data.bones and name not in locked:
+                mesh.vertex_groups[gi].add([v.index], gw * (1.0 - took), 'REPLACE')
+        for n, w in newW[v.index].items():
+            if n not in locked:
+                mesh.vertex_groups[n].add([v.index], w * m, 'REPLACE')
+        changed += 1
+    info.update(mode="new bones only, blended", vertices_changed=changed,
+                vertices=nv, ms=(time.perf_counter() - t) * 1000.0)
+    return info
+
+
+def _points_of(mesh, rig):
+    c = np.empty(len(mesh.data.vertices) * 3, np.float32)
+    mesh.data.vertices.foreach_get("co", c)
+    Mi = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
+    return c.reshape(-1, 3).astype(np.float64) @ Mi[:3, :3].T + Mi[:3, 3]
+
+
+def held_by(mesh, rig, names):
+    """before a built asset's bones move: how much of every vertex its deform bones hold, and how far the vertex is from
+    them"""
+    own = {mesh.vertex_groups[n].index for n in names if n in mesh.vertex_groups}
+    share = np.array([sum(g.weight for g in v.groups if g.group in own) for v in mesh.data.vertices])
+    return np.clip(share, 0.0, 1.0), _bone_dist(_points_of(mesh, rig), rig, names)
+
+
+def _rebind(mesh, rig, names, new, mask, r, share, was):
+    """the weights of an asset whose bones moved. The asset keeps the share of every vertex it had (what the finder read
+    as the limb, which the distance alone does not know: the sole of a foot) and only spreads it again over its bones,
+    by the automatic weights `new` of their new places. It lets go of vertices its bones went away from by more than the
+    reach `r`, and takes vertices they came nearer to. Blending the new weights over the old ones, as for an added
+    asset, would keep part of the old ones on the bones that have left and twist the skin. What it lets go stands still
+    (the hold bone) where no other bone has a part of it. -> vertices changed"""
+    now = _bone_dist(_points_of(mesh, rig), rig, names)
+    kept = share * np.clip(1.0 - (now - np.maximum(was, r) - r) / (0.6 * r), 0.0, 1.0)
+    take = kept + np.clip(mask - kept, 0.0, None) * np.clip((was - now) / r, 0.0, 1.0)
+    rows = np.nonzero((share > 1e-6) | (take > 1e-6))[0]
+    W = np.array([[new[i].get(n, 0.0) for n in names] for i in rows]).reshape(len(rows), len(names))
+    lost = np.nonzero(W.sum(axis=1) < 1e-4)[0]          # bone heat gave nothing: the nearest bone
+    if len(lost):
+        W[lost, _nearest_index(_points_of(mesh, rig)[rows[lost]], rig, names)] = 1.0
+    W /= W.sum(axis=1)[:, None]
+    # softened where the bones meet, as after a first bind; the share is soft already
+    if len(mesh.data.vertices) <= SMOOTH_MAX_VERTS:
+        M = np.zeros((len(mesh.data.vertices), len(names) + 1))
+        M[:, -1] = 1.0
+        M[rows] = np.hstack([W, np.zeros((len(rows), 1))])
+        _smooth_seams(M, mesh, names)
+        held_ = M[rows, :-1].sum(axis=1)
+        W = np.where((held_ > 1e-4)[:, None], M[rows, :-1] / np.maximum(held_, 1e-9)[:, None], W)
+    W *= take[rows][:, None]
+    for k, n in enumerate(names):
+        _write_group(mesh, n, rows, W[:, k])
+    others = {g.index: g.name for g in mesh.vertex_groups
+              if g.name not in names and g.name in rig.data.bones and rig.data.bones[g.name].use_deform}
+    rest = {}
+    for i in rows:
+        groups = mesh.data.vertices[i].groups
+        free, had = 1.0 - take[i], [(g.group, g.weight) for g in groups if g.group in others and g.weight > 1e-6]
+        total = sum(w for _g, w in had)
+        if total > 1e-4:
+            for g, w in had:
+                rest.setdefault(others[g], []).append((i, w * free / total))
+        elif free > 1e-4 and HOLD in rig.data.bones:
+            rest.setdefault(HOLD, []).append((i, free))
+    for n, pairs in rest.items():
+        _write_group(mesh, n, [i for i, _w in pairs], [w for _i, w in pairs])
+    return len(rows)
+
+
 BIND_PROXY_MIN_VERTS = 40000        # a mesh with more vertices than this is bound from its proxy
 # weights are written in steps of 1/64 (one vertex-group call per step and group instead of one per vertex)
 WEIGHT_STEPS = 64
 
 
+def _bone_dist(p, rig, names):
+    """distance (rig-local metres times the rig's scale) of every point p (n x 3, rig local) to the nearest of the named
+    bones"""
+    d = np.full(len(p), np.inf)
+    for nm in names:
+        a = np.array(rig.data.bones[nm].head_local)
+        ab = np.array(rig.data.bones[nm].tail_local) - a
+        t = np.clip(((p - a) @ ab) / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+        d = np.minimum(d, np.linalg.norm(p - (a + t[:, None] * ab), axis=1))
+    return d * (sum(rig.matrix_world.to_scale()) / 3.0)
+
+
 DILATE_HOPS = 14
+
+
+def _dilate(mesh, mask, hops):
+    """bool mask grown by `hops` steps over the mesh edges (returned as 0/1 floats)"""
+    ne = len(mesh.data.edges)
+    ed = np.empty(ne * 2, np.int32)
+    mesh.data.edges.foreach_get("vertices", ed)
+    ed = ed.reshape(ne, 2)
+    m = mask.copy()
+    for _ in range(hops):
+        new = m.copy()
+        new[ed[:, 0]] |= m[ed[:, 1]]
+        new[ed[:, 1]] |= m[ed[:, 0]]
+        m = new
+    return m.astype(float)
+
+
+def _mask(mesh, rig, new_deform, mask_radius, region, share=False):
+    """per vertex of `mesh` (original coordinates) the factor m in [0, 1]: 1 within mask_radius of the new deform bones
+    (or inside `region`, a bool array), falling to 0 at 1.6 x mask_radius (distances in metres: the rig's scale is
+    applied).
+    share (an asset added to a rig that already has deform bones): the factor is also scaled by who is nearer, the new
+    bones or the rig's other deform bones: 1 where the new bones are nearer by at least mask_radius, 0.5 where equally
+    near, 0 where the others are nearer by that much. Without it the asset built LAST takes the weights of the
+    neighbourhood both reach (the inner thighs of two legs that touch)."""
+    n = len(mesh.data.vertices)
+    c = np.empty(n * 3, np.float32)
+    mesh.data.vertices.foreach_get("co", c)
+    Mi = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
+    p = c.reshape(n, 3).astype(np.float64) @ Mi[:3, :3].T + Mi[:3, 3]
+    d = _bone_dist(p, rig, new_deform)
+    r1, r2 = mask_radius, 1.6 * mask_radius
+    m = np.where(d <= r1, 1.0, np.clip((r2 - d) / (r2 - r1), 0.0, 1.0))
+    if share:
+        others = [b.name for b in rig.data.bones if b.use_deform and b.name not in new_deform]
+        if others:
+            do = _bone_dist(p, rig, others)
+            # a vertex much nearer to the new bones than to any old one is the asset's even beyond the falloff radius
+            # (the fingertips of a hand lying against a thigh: the finder's patch stops at the thigh and the hand bone
+            # ends short of the fingers)
+            own_only = np.clip((do - d - 2.0 * r1) / r1, 0.0, 1.0)
+            if region is not None:
+                # only within a few edges of the patch: the other foot is not this leg's
+                own_only = own_only * _dilate(mesh, region, DILATE_HOPS)
+            else:
+                own_only = 0.0
+            m = np.maximum(m * np.clip(0.5 + (do - d) / (2.0 * r1), 0.0, 1.0), own_only)
+    if region is not None:
+        m[region] = 1.0
+    return m
 
 
 def _set_weights(mesh, gname, idx, w):
     """write weights w (float array) at vertex indices idx into group gname, in steps of 1/WEIGHT_STEPS: one call per
-    distinct step"""
+    distinct step. What rounds to 0 leaves the group: an old weight left there would hold the vertex back"""
     vg = mesh.vertex_groups[gname] if gname in mesh.vertex_groups else mesh.vertex_groups.new(name=gname)
+    if vg.lock_weight:
+        return
     q = np.rint(np.clip(w, 0.0, 1.0) * WEIGHT_STEPS).astype(int)
     for k in np.unique(q):
         if k > 0:
             vg.add(idx[q == k].tolist(), float(k) / WEIGHT_STEPS, 'REPLACE')
+        else:
+            vg.remove(idx[q == k].tolist())
+
+
+def bind_via_proxy(mesh, rig, new_deform, new_armature, mask_radius, region, proxy):
+    """Automatic (bone heat) weights computed on the PROXY mesh (watertight, a few thousand vertices: a fraction of the
+    time a dense mesh takes) and written to the real mesh at the nearest proxy vertex. The same falloff as bind_mesh
+    (full within mask_radius of the new bones or inside the asset's patch, nothing beyond 1.6 x); on an armature the
+    mesh is already bound to, the weights of the rig's other bones are scaled down by what the new bones took. proxy =
+    dict(co, tris, nn (real vertex -> nearest proxy vertex index)). Returns the same kind of info dict as bind_mesh."""
+    ctx = bpy.context
+    t0 = time.perf_counter()
+    co, tris, nn = proxy["co"], proxy["tris"], proxy["nn"]
+    info = {}
+    locked = locked_groups(mesh)
+    # 1. heat weights on the proxy: a temporary mesh object and a temporary armature with the new deform bones
+    pm = bpy.data.meshes.new("tmp_proxy_mesh")
+    pm.from_pydata(co.tolist(), [], tris.tolist())
+    pm.update()
+    po = bpy.data.objects.new("tmp_proxy_mesh", pm)
+    ctx.scene.collection.objects.link(po)
+    po.matrix_world = mesh.matrix_world.copy()
+    tmp_arm = bpy.data.armatures.new("tmp_part")
+    tmp_rig = bpy.data.objects.new("tmp_part", tmp_arm)
+    ctx.scene.collection.objects.link(tmp_rig)
+    tmp_rig.matrix_world = rig.matrix_world.copy()
+    ctx.view_layer.objects.active = tmp_rig
+    for o in ctx.view_layer.objects:
+        o.select_set(False)
+    tmp_rig.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    for n in new_deform:
+        b = rig.data.bones[n]
+        e = tmp_arm.edit_bones.new(n)
+        e.head, e.tail = b.head_local, b.tail_local
+        e.roll = 0.0
+        e.matrix = b.matrix_local
+        e.use_connect = False
+    bpy.ops.object.mode_set(mode='OBJECT')
+    po.select_set(True)
+    tmp_rig.select_set(True)
+    ctx.view_layer.objects.active = tmp_rig
+    t1 = time.perf_counter()
+    with ctx.temp_override(active_object=tmp_rig, object=tmp_rig, selected_objects=[po, tmp_rig],
+                           selected_editable_objects=[po, tmp_rig]):
+        bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    heat_ms = (time.perf_counter() - t1) * 1000.0
+    names = list(new_deform)
+    info["heat_groups"] = [g.name for g in po.vertex_groups]
+    W = np.zeros((len(names), len(co)), np.float32)
+    gidx = {g.index: names.index(g.name) for g in po.vertex_groups if g.name in names}
+    for v in pm.vertices:
+        for g in v.groups:
+            k = gidx.get(g.group)
+            if k is not None:
+                W[k, v.index] = g.weight
+    # bone heat fails on some meshes ("failed to find solution") and leaves vertices without weight: those take the
+    # nearest new deform bone with weight 1 (the same fallback bind_mesh has), counted in the report
+    nob = W.sum(axis=0) <= 1e-6
+    info["proxy_vertices_without_heat_weights"] = int(nob.sum())
+    if nob.any():
+        a_ = np.array([np.array(rig.data.bones[n].head_local) for n in names])
+        b_ = np.array([np.array(rig.data.bones[n].tail_local) for n in names])
+        Mi_ = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
+        pv = co[nob] @ Mi_[:3, :3].T + Mi_[:3, 3]
+        dd = np.empty((len(pv), len(names)))
+        for k in range(len(names)):
+            ab = b_[k] - a_[k]
+            tt = np.clip(((pv - a_[k]) @ ab) / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+            dd[:, k] = np.linalg.norm(pv - (a_[k] + tt[:, None] * ab), axis=1)
+        W[dd.argmin(axis=1), np.nonzero(nob)[0]] = 1.0
+    bpy.data.objects.remove(po)
+    bpy.data.objects.remove(tmp_rig)
+    bpy.data.meshes.remove(pm)
+    bpy.data.armatures.remove(tmp_arm)
+    # 2. mask and transfer
+    m = _mask(mesh, rig, new_deform, mask_radius, region, share=not (new_armature or not _is_bound(mesh, rig)))
+    if new_armature or not _is_bound(mesh, rig):
+        for o in ctx.view_layer.objects:
+            o.select_set(False)
+        mesh.select_set(True)
+        rig.select_set(True)
+        ctx.view_layer.objects.active = rig
+        _keep_place(mesh, rig)
+        with ctx.temp_override(active_object=rig, object=rig, selected_objects=[mesh, rig],
+                               selected_editable_objects=[mesh, rig]):
+            # the Armature modifier, the parent and empty groups: the weights come from below
+            bpy.ops.object.parent_set(type='ARMATURE_NAME')
+        _order_modifier(mesh, rig)
+        bound_before = False
+    else:
+        bound_before = True
+    WR = W[:, nn] * m[None, :]
+    took = np.minimum(1.0, WR.sum(axis=0))
+    for k, nme in enumerate(names):
+        sel = np.nonzero(WR[k] >= 0.5 / WEIGHT_STEPS)[0]
+        if len(sel):
+            _set_weights(mesh, nme, sel, WR[k][sel])
+        elif nme not in mesh.vertex_groups:
+            mesh.vertex_groups.new(name=nme)
+    changed = int((took > 0).sum())
+    if bound_before:
+        # the other bones' weights give way to what the new bones took (the rest of the body keeps its weights). Groups
+        # that are not bones of the rig are the artist's
+        new_g = {mesh.vertex_groups[n].index for n in names if n in mesh.vertex_groups}
+        idx = np.nonzero(took > 0)[0]
+        for vi in idx.tolist():
+            tk = float(took[vi])
+            for g in [(g.group, g.weight) for g in mesh.data.vertices[vi].groups if g.group not in new_g]:
+                name = mesh.vertex_groups[g[0]].name
+                if name in rig.data.bones and name not in locked:
+                    mesh.vertex_groups[g[0]].add([vi], g[1] * (1.0 - tk), 'REPLACE')
+    info.update(mode="from proxy (%d vertices): %d of %d real vertices weighted" % (len(co), changed, len(m)),
+                vertices_changed=changed, vertices=len(m), heat_ms=heat_ms, ms=(time.perf_counter() - t0) * 1000.0)
+    if not bound_before:
+        # a new armature has no other weights: finalize_weights needs no read of the mesh
+        info["dense"] = (names, WR.T)
+    return info
 
 
 # --------------------------------------------------------------------------------------------- weights that sum to 1
 # The Armature modifier divides by the total weight of a vertex, so a vertex with 0.04 of one bone moves FULLY with it,
 # and a vertex with no weight does not move at all: both tear the mesh when a control is posed. What an asset does not
-# take of a vertex therefore has to belong to somebody: the hold bone, a deform bone that never moves.
+# take of a vertex therefore has to belong to somebody. finalize_weights() makes every vertex of the bound mesh sum to 1
+# over the rig's deform bones:
+#   first asset of a rig: the spine gives the rest to its own nearest bone (the whole body follows the trunk until limbs
+#     take over); any other asset gives it to the hold bone, a deform bone that never moves, also to vertices it does
+#     not reach at all;
+#   later asset: its weights were blended in over the old ones (old scaled by 1 - taken), so sums stay 1; vertices still
+#     short of 1 (never reached) go to the nearest deform bone of the rig; a spine built into a rig that has a hold bone
+#     takes the hold weight over to the nearest bone (a trunk now exists).
 HOLD = "DEF-hold"
 
 
@@ -640,10 +1074,127 @@ def ensure_hold(rig):
     return HOLD
 
 
+def _nearest_index(p, rig, names, with_dist=False):
+    """index into `names` of the bone nearest to each point p (n x 3, rig local) (and that distance with with_dist)"""
+    best = np.full(len(p), np.inf)
+    arg = np.zeros(len(p), np.int64)
+    for k, nm in enumerate(names):
+        a = np.array(rig.data.bones[nm].head_local)
+        ab = np.array(rig.data.bones[nm].tail_local) - a
+        t = np.clip(((p - a) @ ab) / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+        d = np.linalg.norm(p - (a + t[:, None] * ab), axis=1)
+        better = d < best
+        best[better] = d[better]
+        arg[better] = k
+    return (arg, best) if with_dist else arg
+
+
 PRUNE_K, PRUNE_SLACK = 4.0, 0.10
 SMOOTH_MAX_VERTS, SMOOTH_ITER, SMOOTH_HOPS = 60000, 30, 5
 # metres either side of the midline where a vertex may carry the weights of both sides' bones
 SIDE_MARGIN = 0.04
+
+
+def _smooth_seams(W, mesh, dnames):
+    """in place: where neighbouring vertices belong mainly to different bones (the crotch between two legs that touch,
+    the root of an arm) the weights are averaged over the mesh edges a few times, within SMOOTH_HOPS edges of the seam,
+    so the owner changes over a few edges and not over one (which would stretch badly when a foot is lifted). Weights
+    below 1 % are dropped. -> number of vertices smoothed"""
+    n = len(W)
+    ne = len(mesh.data.edges)
+    ed = np.empty(ne * 2, np.int32)
+    mesh.data.edges.foreach_get("vertices", ed)
+    ed = ed.reshape(ne, 2)
+    own = W.argmax(axis=1)
+    seam = np.zeros(n, bool)
+    diff = own[ed[:, 0]] != own[ed[:, 1]]
+    seam[ed[diff, 0]] = True
+    seam[ed[diff, 1]] = True
+    for _ in range(SMOOTH_HOPS):
+        new = seam.copy()
+        new[ed[:, 0]] |= seam[ed[:, 1]]
+        new[ed[:, 1]] |= seam[ed[:, 0]]
+        seam = new
+    if not seam.any():
+        return 0
+    cnt = np.zeros(n)
+    np.add.at(cnt, ed[:, 0], 1.0)
+    np.add.at(cnt, ed[:, 1], 1.0)
+    cnt = np.maximum(cnt, 1.0)
+    rows = np.nonzero(seam)[0]
+    for _ in range(SMOOTH_ITER):
+        acc = np.zeros_like(W)
+        np.add.at(acc, ed[:, 0], W[ed[:, 1]])
+        np.add.at(acc, ed[:, 1], W[ed[:, 0]])
+        W[rows] = 0.5 * W[rows] + 0.5 * acc[rows] / cnt[rows, None]
+    sub = W[rows]
+    sub[sub < 0.01] = 0.0
+    tot = sub.sum(axis=1)
+    sub[tot > 0] /= tot[tot > 0, None]
+    W[rows] = sub
+    return int(len(rows))
+
+
+def _prune_far(W, p, rig, dnames, scale=1.0):
+    """in place: weights of bones farther than PRUNE_K x (distance to the nearest deform bone) + PRUNE_SLACK metres are
+    moved to the vertex's other bones (in proportion); a vertex that would be left with nothing goes wholly to its
+    nearest bone. -> number of weights pruned"""
+    idx = [k for k, nm in enumerate(dnames) if nm != HOLD]
+    A = np.array([np.array(rig.data.bones[dnames[k]].head_local) for k in idx])
+    B = np.array([np.array(rig.data.bones[dnames[k]].tail_local) for k in idx])
+    AB = B - A
+    L2 = np.maximum((AB * AB).sum(axis=1), 1e-12)
+    pruned = 0
+    for a0 in range(0, len(p), 4000):
+        pc = p[a0:a0 + 4000]
+        t = np.clip(((pc[:, None, :] - A[None]) * AB[None]).sum(axis=2) / L2[None], 0.0, 1.0)
+        D = np.linalg.norm(pc[:, None, :] - (A[None] + t[..., None] * AB[None]), axis=2) * scale
+        near = D.min(axis=1)
+        far = D > (PRUNE_K * near + PRUNE_SLACK)[:, None]
+        sub = W[a0:a0 + 4000][:, idx]
+        kill = far & (sub > 1e-6)
+        if not kill.any():
+            continue
+        rows = np.nonzero(kill.any(axis=1))[0]
+        total = sub[rows].sum(axis=1)
+        sub[kill] = 0.0
+        left = sub[rows].sum(axis=1)
+        for j, r in enumerate(rows):
+            if left[j] > 1e-6:
+                sub[r] *= total[j] / left[j]
+            else:
+                sub[r, D[r].argmin()] = total[j]
+        W[a0:a0 + 4000][:, idx] = sub
+        pruned += int(kill.sum())
+    return pruned
+
+
+def _side_lock(W, p, rig, dnames, scale=1.0):
+    """in place: a vertex more than SIDE_MARGIN to the left of the body's midline keeps no weight of a bone whose name
+    says .R (and the other way round): the smoothing and the heat solve let one foot take the other's weights where the
+    feet touch. The weight goes to the vertex's remaining bones (a vertex left with none keeps what it had). The midline
+    is the spine's (bfa_rig_trunk_xc) or the median x of the mesh; nothing is done for a rig with no side bones."""
+    L = [k for k, nm in enumerate(dnames) if re.search(r"\.L(\.\d+)?$", nm) or ".L." in nm]
+    Rr = [k for k, nm in enumerate(dnames) if re.search(r"\.R(\.\d+)?$", nm) or ".R." in nm]
+    if not L or not Rr:
+        return 0
+    xc = float(rig.data["bfa_rig_trunk_xc"]) if "bfa_rig_trunk_xc" in rig.data else float(np.median(p[:, 0]))
+    m = SIDE_MARGIN / max(scale, 1e-9)
+    left = p[:, 0] > xc + m
+    right = p[:, 0] < xc - m
+    n = 0
+    for rows, kill in ((left, Rr), (right, L)):
+        sub = W[rows]
+        tot = sub.sum(axis=1)
+        sub2 = sub.copy()
+        sub2[:, kill] = 0.0
+        left_ = sub2.sum(axis=1)
+        ok = left_ > 1e-6
+        sub2[ok] *= (tot[ok] / left_[ok])[:, None]
+        sub2[~ok] = sub[~ok]
+        n += int(((sub[:, kill] > 1e-6).any(axis=1) & ok).sum())
+        W[rows] = sub2
+    return n
 
 
 def arg_head(rig, nm):
@@ -658,6 +1209,8 @@ def _write_group(mesh, gname, idx, w):
     """set the weight of group gname at vertex indices idx to w (a weight of 0 removes the vertex from the group).
     Exact per vertex up to 20,000 vertices, in steps otherwise."""
     vg = mesh.vertex_groups[gname] if gname in mesh.vertex_groups else mesh.vertex_groups.new(name=gname)
+    if vg.lock_weight:
+        return
     idx = np.asarray(idx)
     if len(idx) > 20000:
         _set_weights(mesh, gname, idx, np.asarray(w))
@@ -670,6 +1223,151 @@ def _write_group(mesh, gname, idx, w):
                 pass
         else:
             vg.add([i], x, 'REPLACE')
+
+
+def _keep_locked(W, p, mesh, rig, dnames, locked):
+    """in place: the locked groups' columns of W are what the mesh holds, and the other deform bones of a vertex share
+    what is left of 1. A vertex with nothing to share it gives the rest to its nearest free bone"""
+    vg = mesh.vertex_groups
+    column = {vg[nm].index: dnames.index(nm) for nm in locked}
+    kept = list(column.values())
+    W[:, kept] = 0.0
+    for v in mesh.data.vertices:
+        for g in v.groups:
+            k = column.get(g.group)
+            if k is not None:
+                W[v.index, k] = g.weight
+    free = [k for k in range(len(dnames)) if k not in kept]
+    if not free:
+        return
+    target = np.clip(1.0 - W[:, kept].sum(axis=1), 0.0, 1.0)
+    have = W[:, free].sum(axis=1)
+    some = have > 1e-6
+    W[np.ix_(some, free)] *= (target[some] / have[some])[:, None]
+    rows = np.nonzero(~some & (target > 1e-6))[0]
+    cand = [dnames[k] for k in free if dnames[k] != HOLD] or [dnames[k] for k in free]
+    if len(rows):
+        arg = _nearest_index(p[rows], rig, cand)
+        for i, nm in enumerate(cand):
+            at = rows[arg == i]
+            W[at, dnames.index(nm)] = target[at]
+
+
+def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, reach=0.0):
+    """Make every vertex of `mesh` sum to 1 over the deform bones of `rig` (see the block comment above). dense =
+    (names, matrix n x len(names)) when the caller has the whole weight matrix already (the first asset of a dense
+    mesh). Locked groups keep their weights; the other bones of a vertex share what is left. Returns a report dict."""
+    t0 = time.perf_counter()
+    arm = rig.data
+    n = len(mesh.data.vertices)
+    dnames = [b.name for b in arm.bones if b.use_deform]
+    c = np.empty(n * 3, np.float32)
+    mesh.data.vertices.foreach_get("co", c)
+    Mi = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
+    p = c.reshape(n, 3).astype(np.float64) @ Mi[:3, :3].T + Mi[:3, 3]
+    if dense is not None:
+        names0, M0 = dense
+        W = np.zeros((n, len(dnames)))
+        for k, nm in enumerate(names0):
+            if nm in dnames:
+                W[:, dnames.index(nm)] = M0[:, k]
+    else:
+        col = {g.index: dnames.index(g.name) for g in mesh.vertex_groups if g.name in dnames}
+        W = np.zeros((n, len(dnames)))
+        for v in mesh.data.vertices:
+            for g in v.groups:
+                k = col.get(g.group)
+                if k is not None:
+                    W[v.index, k] = g.weight
+    W0 = W.copy()
+    s = W.sum(axis=1)
+    short = s < 1.0 - 1e-3
+    out = dict(vertices=n, short_before=int(short.sum()), unreached_before=int((s < 1e-4).sum()), hold_used=False)
+    hold_i = dnames.index(HOLD) if HOLD in dnames else None
+    if new_armature and not is_spine:
+        ensure_hold(rig)
+        dnames = [b.name for b in arm.bones if b.use_deform]
+        unread = dense is not None or W.shape[1] < len(dnames)
+        if W.shape[1] < len(dnames):                      # the hold bone is a new column
+            W = np.hstack([W, np.zeros((n, len(dnames) - W.shape[1]))])
+            W0 = np.hstack([W0, np.zeros((n, len(dnames) - W0.shape[1]))])
+        hold_i = dnames.index(HOLD)
+        old = mesh.vertex_groups.get(HOLD)
+        if unread and old is not None:
+            # a hold group left by an armature that was deleted: its weights are replaced. Unseen, they would stay on
+            # the new limb and hold it back
+            for v in mesh.data.vertices:
+                for g in v.groups:
+                    if g.group == old.index:
+                        W0[v.index, hold_i] = g.weight
+        W[short, hold_i] += 1.0 - s[short]
+        out["hold_used"] = True
+    elif short.any():
+        cand = [nm for nm in (new_deform if (new_armature and is_spine) else dnames) if nm != HOLD and nm in dnames]
+        arg = _nearest_index(p[short], rig, cand)
+        for k, nm in enumerate(cand):
+            rows = np.nonzero(short)[0][arg == k]
+            W[rows, dnames.index(nm)] += 1.0 - s[rows]
+    if is_spine and not new_armature and hold_i is not None and W[:, hold_i].any():
+        cand = [nm for nm in dnames if nm != HOLD]
+        hv = np.nonzero(W[:, hold_i] > 1e-6)[0]
+        arg = _nearest_index(p[hv], rig, cand)
+        for k, nm in enumerate(cand):
+            rows = hv[arg == k]
+            W[rows, dnames.index(nm)] += W[rows, hold_i]
+        W[hv, hold_i] = 0.0
+        out["hold_moved_vertices"] = int(len(hv))
+    # vertices that belong wholly to one bone but lie much nearer to another one (a sole left on the hips by the spine's
+    # "nearest own bone" rule, before a leg existed) go to the nearer bone; the hold bone's vertices stay (they are held
+    # on purpose). Only to a bone of THIS asset and only within its reach (1.6 x the mask radius): a vertex of the other
+    # foot must not go to the first leg just because that is the only leg there is yet
+    cand = [nm for nm in new_deform if nm != HOLD and nm in dnames]
+    single = np.nonzero(W.max(axis=1) >= 0.99)[0]
+    if len(single) and cand and reach > 0:
+        own = W[single].argmax(axis=1)
+        arg, dn = _nearest_index(p[single], rig, cand, with_dist=True)
+        do = np.zeros(len(single))
+        for k in np.unique(own):
+            sel = own == k
+            nm = dnames[k]
+            if nm == HOLD:
+                do[sel] = 0.0
+                continue
+            a = np.array(arg_head(rig, nm))
+            ab = np.array(arg_tail(rig, nm)) - a
+            t = np.clip(((p[single][sel] - a) @ ab) / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+            do[sel] = np.linalg.norm(p[single][sel] - (a + t[:, None] * ab), axis=1)
+        scl = sum(rig.matrix_world.to_scale()) / 3.0
+        other = np.array([cand[i] for i in arg]) != np.array([dnames[k] for k in own])
+        move = (do > 0) & (dn < 0.5 * do) & (dn * scl <= reach) & other
+        for j in np.nonzero(move)[0]:
+            r = single[j]
+            W[r, :] = 0.0
+            W[r, dnames.index(cand[arg[j]])] = 1.0
+        out["rehomed_single_owner_vertices"] = int(move.sum())
+    # locality: a bone much farther from a vertex than the nearest bone is should not move it (a sole keeping the hips'
+    # weight because the foot's falloff is thin there). Its weight goes to the other bones in proportion; the hold bone
+    # is exempt.
+    out["pruned_far_weights"] = _prune_far(W, p, rig, dnames, scale=sum(rig.matrix_world.to_scale()) / 3.0)
+    out["seam_vertices_smoothed"] = _smooth_seams(W, mesh, dnames) if n <= SMOOTH_MAX_VERTS else 0
+    if not new_armature and not is_spine and reach > 0 and new_deform:
+        # an asset added later changes weights only around itself (the smoothing and the pruning above looked at the
+        # whole mesh): the rest keeps what it had
+        far_rows = _bone_dist(p, rig, [nm for nm in new_deform if nm in arm.bones]) > 2.5 * reach
+        W[far_rows] = W0[far_rows][:, :W.shape[1]] if W0.shape[1] == W.shape[1] else W[far_rows]
+    out["side_locked"] = _side_lock(W, p, rig, dnames, scale=sum(rig.matrix_world.to_scale()) / 3.0)
+    locked = [nm for nm in dnames if nm in locked_groups(mesh)]
+    if locked:
+        _keep_locked(W, p, mesh, rig, dnames, locked)
+    changed = np.nonzero(np.abs(W - W0).max(axis=1) > 1e-6)[0]
+    for k in range(W.shape[1]):
+        rows = changed[np.abs(W[changed, k] - W0[changed, k]) > 1e-6]
+        if len(rows):
+            _write_group(mesh, dnames[k], rows, W[rows, k])
+    s2 = W.sum(axis=1)
+    out.update(changed_vertices=int(len(changed)), sum_min=round(float(s2.min()), 4),
+               sum_max=round(float(s2.max()), 4), ms=(time.perf_counter() - t0) * 1000.0)
+    return out
 
 
 def adopt_attached_parts(rig, sockets_out):
