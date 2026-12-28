@@ -3321,9 +3321,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (rig.symmetric) {
     const float3 n = math::normalize(rig.plane_normal);
     origin -= n * (math::dot(n, origin) - rig.plane_d);
-    float3 z = float3(0.0f, 0.0f, 1.0f) - n * n.z;
+    const float3 up(0.0f, 0.0f, 1.0f), back(0.0f, 1.0f, 0.0f);
+    float3 z = up - n * math::dot(n, up);
     if (math::length_squared(z) < 1e-6f) {
-      z = float3(0.0f, 1.0f, 0.0f) - n * n.y;
+      z = back - n * math::dot(n, back);
     }
     z = math::normalize(z);
     armature_rotation.x_axis() = n;

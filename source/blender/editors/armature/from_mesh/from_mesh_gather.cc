@@ -433,11 +433,15 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> obje
     frame.scale = std::max(math::length(hi - lo), 1e-30);
     double cos_a = 1.0, sin_a = 0.0;
     long_axis(world, result.tris, cos_a, sin_a);
-    /* The frame's axes in world space: the world's axes turned about Z by the long axis. */
-    frame.axis[0] = double3(cos_a, sin_a, 0.0);
-    frame.axis[1] = double3(-sin_a, cos_a, 0.0);
-    frame.axis[2] = double3(0.0, 0.0, 1.0);
-    frame.centre = centre_own;
+    /* The frame's axes in world space: the world's axes turned about Z by the long axis. Written
+     * as sums of the world's axes on purpose: it keeps the sign of a zero component (`-0.0` in
+     * axis[1].z after a half turn), and the analysis is sensitive even to that sign. A mesh
+     * without turn and scale must get the rig it always got. */
+    const double3 ax[3] = {double3(1.0, 0.0, 0.0), double3(0.0, 1.0, 0.0), double3(0.0, 0.0, 1.0)};
+    frame.axis[0] = cos_a * ax[0] + sin_a * ax[1];
+    frame.axis[1] = -sin_a * ax[0] + cos_a * ax[1];
+    frame.axis[2] = ax[2];
+    frame.centre = centre_own.x * ax[0] + centre_own.y * ax[1] + centre_own.z * ax[2];
     result.positions.reserve(world.size());
     for (const double3 &p : world) {
       const double x = p.x - centre_own.x, y = p.y - centre_own.y;
