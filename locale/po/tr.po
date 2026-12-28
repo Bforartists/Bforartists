@@ -137947,8 +137947,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Kısıtlamalar: dönüşü kontrol edin - yeni kemik eskisinden farklı bir yöne bakıyor: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Alt Ögeler: bükülebilir kemiğin eğrisini değil uçlarını izliyor - onlara bir kontrol vermek için daha çok bükülebilir kemik kullanın: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Alt Ögeler: bükülebilir kemiğin eğrisini değil uçlarını izliyor - Alt Ögeler Eğriyi İzlesin seçeneğini açın: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -137979,8 +137979,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Anahtarlar: taşınmadı - eylemi şu da kullanıyor: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Anahtarlar: her karede bir anahtar - kontrol eski kemikten farklı bir yöne bakıyor: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Anahtarlar: aralarındaki hareket biraz farklı olabilir - kontrol eski kemikten farklı bir yöne bakıyor: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -138043,16 +138043,16 @@ msgid "One per Bone"
 msgstr "Kemik Başına Bir"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Zincirin her kemiği için bir bükülebilir kemik. Zincirin animasyonunu korumak için bunu seçin"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Zincirin her kemiği için bir bükülebilir kemik, zincirin animasyonunu korur. Bir kontrol yalnızca yanındaki kemikleri büker, tek bir geniş ve yumuşak bükülme için Bir seçin"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Zinciri bu sayıda bükülebilir kemiğe eşit olarak böl"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Yumuşak bir bükülme için yeterli segment, ince örgüler daha fazlasını alır. Örgü yoksa 8 tanedir"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "En az 8 segment, ince örgülerdeki uzun bükülebilir kemikler daha fazlasını alır"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -138171,8 +138171,8 @@ msgid "Keep Weights"
 msgstr "Ağırlıkları Koru"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Örgü onları izlesin diye eski kemiklerin vertex ağırlıklarını bükülebilir kemiklere aktar"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Örgü onları izlesin diye eski kemiklerin vertex ağırlıklarını bükülebilir kemiklere aktar. Bu olmadan örgü boyanacak boş tepe grupları alır"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -138215,8 +138215,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Kemikler: %d bükülebilir kemik düz kemiklere dönüştürüldü"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "Düz Kemiklere Dönüştür"
+msgid "Bendy to Plain Bones"
+msgstr "Bükülebilirden Düz Kemiklere"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -138233,10 +138233,54 @@ msgstr "Hızlı Bükülebilir Kemik"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "Düz Kemiklere Dönüştür"
+msgid "Bendy to Plain Bones"
+msgstr "Bükülebilirden Düz Kemiklere"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "Bükülebilir Kemik Büyüt"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: bu oluşturulmuş bir rig - yeniden oluşturmak yeni kemikleri kaldırır"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Seçim: %d kemik atlandı - Rigify bunlara ihtiyaç duyuyor"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Seçim: iptal edildi - Rigify bu kemiklere oldukları gibi ihtiyaç duyuyor, kendi eklediğiniz kemikleri dönüştürün"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Değiştiriciler: %d kemik hedefi yeni kemiklere taşındı"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Sürücüler: %d değişken artık yeni kemikleri okuyor"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Çapalar: Bendy Anchors koleksiyonuna %d gizli kemik eklendi - zincir boyunca bağlı olanları taşırlar"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Ağırlıklar: eski tepe grupları da tutuldu - başka bir şey onları kullanıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Değiştiriciler: taşınmadı - hâlâ değiştirilen kemikleri kullanıyorlar: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Alt Ögeler Eğriyi İzlesin"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "Zincir boyunca bağlı olan şeyler, örneğin omurgadaki kollar, zincirin eğrisi üzerinde hareket eder. O zaman zincirin kendisine değil, Bendy Anchors koleksiyonundaki gizli bir kemiğe bağlanır"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Değiştiriciler: taşınmadı - hâlâ kaldırılan kontrolleri kullanıyorlar: %s"

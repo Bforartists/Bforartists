@@ -185136,8 +185136,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Ограничители: проверьте вращение - новая кость направлена иначе, чем старая: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Потомки: следуют за концами сгибаемой кости, а не за её кривой - используйте больше сгибаемых костей, чтобы дать им контроллер: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Потомки: следуют за концами сгибаемой кости, а не за её кривой - включите «Потомки следуют по кривой»: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -185168,8 +185168,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Ключи: не перенесены - действие используется также: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Ключи: по ключу на каждом кадре - контроллер направлен иначе, чем старая кость: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Ключи: движение между ними может немного отличаться - контроллер направлен иначе, чем старая кость: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -185232,16 +185232,16 @@ msgid "One per Bone"
 msgstr "Одна на кость"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Одна сгибаемая кость на каждую кость цепочки. Выберите это, чтобы сохранить анимацию цепочки"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Одна сгибаемая кость на каждую кость цепочки, сохраняет анимацию цепочки. Контроллер изгибает только соседние кости, для одного широкого плавного изгиба выберите «Одна»"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Разделить цепочку поровну на столько сгибаемых костей"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Достаточно сегментов для плавного изгиба, тонкие меши получают больше. Без меша их 8"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "Не менее 8 сегментов, длинные сгибаемые кости на тонких мешах получают больше"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -185352,8 +185352,8 @@ msgid "Keep Weights"
 msgstr "Сохранить веса"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Передать веса вершин старых костей сгибаемым костям, чтобы меш следовал за ними"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Передать веса вершин старых костей сгибаемым костям, чтобы меш следовал за ними. Без этого меш получает пустые группы вершин для рисования"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -185396,8 +185396,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Кости: сгибаемых костей преобразовано в простые: %d"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "Преобразовать в простые кости"
+msgid "Bendy to Plain Bones"
+msgstr "Сгибаемые в простые кости"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -185414,10 +185414,54 @@ msgstr "Быстрая сгибаемая кость"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "Преобразовать в простые кости"
+msgid "Bendy to Plain Bones"
+msgstr "Сгибаемые в простые кости"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "Нарастить сгибаемую кость"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: это сгенерированный риг - повторная генерация удалит новые кости"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Выделение: пропущено костей: %d - они нужны Rigify"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Выделение: отменено - Rigify нужны эти кости как есть, преобразуйте кости, добавленные вами"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Модификаторы: целей-костей перенесено на новые кости: %d"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Драйверы: переменных, которые теперь читают новые кости: %d"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Якоря: добавлено скрытых костей в коллекцию Bendy Anchors: %d - они несут то, что было прикреплено вдоль цепочки"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Веса: старые группы вершин тоже сохранены - их использует что-то ещё: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Модификаторы: не перенесены - они всё ещё используют заменённые кости: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Потомки следуют по кривой"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "То, что прикреплено вдоль цепочки, движется по её кривой, например руки на позвоночнике. Тогда оно держится на скрытой кости в коллекции Bendy Anchors, а не на самой цепочке"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Модификаторы: не перенесены - они всё ещё используют удалённые контроллеры: %s"

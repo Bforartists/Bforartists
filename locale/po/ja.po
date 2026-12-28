@@ -185986,8 +185986,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "コンストレイント: 回転を確認してください - 新しいボーンは古いボーンと向きが異なります: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "子: ベンディボーンのカーブではなく両端に追従します - コントロールを与えるにはベンディボーンを増やしてください: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "子: ベンディボーンのカーブではなく両端に追従します - 「子がカーブに追従」を有効にしてください: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -186018,8 +186018,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "キー: 移動していません - このアクションは次でも使用されています: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "キー: 全フレームにキーを打ちました - コントロールは古いボーンと向きが異なります: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "キー: キーの間の動きが少し異なる場合があります - コントロールは古いボーンと向きが異なります: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -186082,16 +186082,16 @@ msgid "One per Bone"
 msgstr "ボーンごとに1本"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "チェーンのボーン1本につきベンディボーン1本。チェーンのアニメーションを保持する場合はこれを選びます"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "チェーンのボーン1本につきベンディボーン1本で、チェーンのアニメーションを保持します。コントロールは隣のボーンだけを曲げます。大きくなめらかに曲げるには「1本」を選びます"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "チェーンをこの本数のベンディボーンに均等に分割します"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "なめらかに曲がるだけのセグメント数にします。細いメッシュでは多くなります。メッシュがない場合は8です"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "セグメントは最低8つ。細いメッシュ上の長いベンディボーンでは多くなります"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -186202,8 +186202,8 @@ msgid "Keep Weights"
 msgstr "ウェイトを維持"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "古いボーンの頂点ウェイトをベンディボーンに引き継ぎ、メッシュが追従するようにします"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "古いボーンの頂点ウェイトをベンディボーンに引き継ぎ、メッシュが追従するようにします。無効にすると、メッシュにはペイント用の空の頂点グループができます"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -186246,8 +186246,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "ボーン: %d 本のベンディボーンを通常のボーンに変換しました"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "通常のボーンに変換"
+msgid "Bendy to Plain Bones"
+msgstr "ベンディを通常のボーンに変換"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -186264,10 +186264,54 @@ msgstr "クイックベンディボーン"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "通常のボーンに変換"
+msgid "Bendy to Plain Bones"
+msgstr "ベンディを通常のボーンに変換"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "ベンディボーンを伸長"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: これは生成されたリグです - 再生成すると新しいボーンは削除されます"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "選択: %d 本のボーンをスキップしました - Rigify に必要なボーンです"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "選択: 中止しました - Rigify はこれらのボーンをそのまま必要とします。自分で追加したボーンを変換してください"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "モディファイアー: %d 個のボーンターゲットを新しいボーンに移しました"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "ドライバー: %d 個の変数が新しいボーンを参照するようになりました"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "アンカー: コレクション Bendy Anchors に非表示ボーンを %d 本追加しました - チェーンの途中に付いていたものを支えます"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "ウェイト: 古い頂点グループも残しました - ほかで使用されています: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "モディファイアー: 移動していません - 置き換えられたボーンをまだ使用しています: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "子がカーブに追従"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "チェーンの途中に付いているもの（背骨の腕など）がチェーンのカーブに乗って動きます。その場合はチェーン自体ではなく、コレクション Bendy Anchors の非表示ボーンに付きます"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "モディファイアー: 移動していません - 削除されたコントロールをまだ使用しています: %s"

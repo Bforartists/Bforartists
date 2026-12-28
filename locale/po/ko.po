@@ -168501,8 +168501,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "제약: 회전을 확인하세요 - 새 뼈대는 이전 뼈대와 다른 방향을 가리킵니다: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "자식: 벤디 뼈대의 커브가 아닌 양 끝을 따름 - 컨트롤을 주려면 벤디 뼈대를 더 사용하세요: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "자식: 벤디 뼈대의 커브가 아닌 양 끝을 따름 - 자식이 커브 따라가기를 켜세요: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -168533,8 +168533,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "키: 옮기지 않음 - 액션을 다음에서도 사용합니다: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "키: 모든 프레임에 키 생성 - 컨트롤이 이전 뼈대와 다른 방향을 가리킵니다: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "키: 키 사이의 움직임이 약간 다를 수 있습니다 - 컨트롤이 이전 뼈대와 다른 방향을 가리킵니다: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -168597,16 +168597,16 @@ msgid "One per Bone"
 msgstr "뼈대당 하나"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "체인의 뼈대마다 벤디 뼈대 하나. 체인의 애니메이션을 유지하려면 이것을 선택하세요"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "체인의 뼈대마다 벤디 뼈대 하나, 체인의 애니메이션이 유지됩니다. 컨트롤은 옆의 뼈대만 휘게 합니다, 넓고 부드럽게 휘려면 하나를 선택하세요"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "체인을 이 개수의 벤디 뼈대로 균등하게 나눕니다"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "부드럽게 휘기에 충분한 세그먼트, 가는 메쉬는 더 많아집니다. 메쉬가 없으면 8개입니다"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "세그먼트는 최소 8개, 가는 메쉬의 긴 벤디 뼈대는 더 많아집니다"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -168717,8 +168717,8 @@ msgid "Keep Weights"
 msgstr "웨이트 유지"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "이전 뼈대의 버텍스 웨이트를 벤디 뼈대에 넘겨 메쉬가 따라가게 합니다"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "이전 뼈대의 버텍스 웨이트를 벤디 뼈대에 넘겨 메쉬가 따라가게 합니다. 끄면 메쉬에 칠할 수 있는 빈 버텍스 그룹이 생깁니다"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -168761,8 +168761,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "뼈대: 벤디 뼈대 %d개를 일반 뼈대로 변환함"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "일반 뼈대로 변환"
+msgid "Bendy to Plain Bones"
+msgstr "벤디를 일반 뼈대로"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -168779,10 +168779,54 @@ msgstr "빠른 벤디 뼈대"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "일반 뼈대로 변환"
+msgid "Bendy to Plain Bones"
+msgstr "벤디를 일반 뼈대로"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "벤디 뼈대 성장"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: 생성된 리그입니다 - 다시 생성하면 새 뼈대가 제거됩니다"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "선택: 뼈대 %d개 건너뜀 - Rigify에 필요합니다"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "선택: 취소됨 - Rigify는 이 뼈대가 그대로 필요합니다, 직접 추가한 뼈대를 변환하세요"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "모디파이어: 뼈대 타깃 %d개를 새 뼈대로 옮김"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "드라이버: 변수 %d개가 이제 새 뼈대를 읽습니다"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "앵커: Bendy Anchors 컬렉션에 숨겨진 뼈대 %d개를 추가함 - 체인 중간에 붙어 있던 것을 지탱합니다"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "웨이트: 이전 버텍스 그룹도 유지함 - 다른 곳에서 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "모디파이어: 옮기지 않음 - 아직 대체된 뼈대를 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "자식이 커브 따라가기"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "척추의 팔처럼 체인 중간에 붙은 것이 체인의 커브를 타고 움직입니다. 그러면 체인 자체가 아니라 Bendy Anchors 컬렉션의 숨겨진 뼈대에 붙습니다"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "모디파이어: 옮기지 않음 - 아직 제거된 컨트롤을 사용합니다: %s"

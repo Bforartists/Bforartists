@@ -185070,8 +185070,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Ràng Buộc: hãy kiểm tra phép xoay - xương mới hướng khác xương cũ: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Con Cái: đi theo hai đầu của xương dẻo, không theo đường cong của nó - dùng thêm xương dẻo để cho chúng một điều khiển: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Con Cái: đi theo hai đầu của xương dẻo, không theo đường cong của nó - bật Con Cái Đi Theo Đường Cong: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -185102,8 +185102,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Khóa: không chuyển - hành động còn được dùng bởi: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Khóa: một khóa trên mỗi khung hình - điều khiển hướng khác xương cũ: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Khóa: chuyển động ở giữa có thể hơi khác - điều khiển hướng khác xương cũ: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -185166,16 +185166,16 @@ msgid "One per Bone"
 msgstr "Một cho mỗi Xương"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Một xương dẻo cho mỗi xương của chuỗi. Chọn mục này để giữ hoạt họa của chuỗi"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Một xương dẻo cho mỗi xương của chuỗi, giữ hoạt họa của chuỗi. Một điều khiển chỉ uốn các xương bên cạnh, để uốn rộng và mượt hãy chọn Một"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Chia đều chuỗi thành số xương dẻo này"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Đủ phân đoạn để uốn mượt, khung lưới mảnh được nhiều hơn. Không có khung lưới thì là 8"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "Ít nhất 8 phân đoạn, xương dẻo dài trên khung lưới mảnh được nhiều hơn"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -185286,8 +185286,8 @@ msgid "Keep Weights"
 msgstr "Giữ Trọng Số"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Chuyển trọng số điểm đỉnh của xương cũ sang xương dẻo để khung lưới đi theo chúng"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Chuyển trọng số điểm đỉnh của xương cũ sang xương dẻo để khung lưới đi theo chúng. Nếu tắt, khung lưới nhận các nhóm điểm đỉnh trống để sơn"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -185330,8 +185330,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Xương: đã chuyển đổi %d xương dẻo thành xương thường"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "Chuyển Thành Xương Thường"
+msgid "Bendy to Plain Bones"
+msgstr "Xương Dẻo Thành Xương Thường"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -185348,10 +185348,54 @@ msgstr "Xương Dẻo Nhanh"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "Chuyển Thành Xương Thường"
+msgid "Bendy to Plain Bones"
+msgstr "Xương Dẻo Thành Xương Thường"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "Mọc Dài Xương Dẻo"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: đây là rig đã sinh - sinh lại sẽ gỡ các xương mới"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Lựa Chọn: bỏ qua %d xương - Rigify cần chúng"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Lựa Chọn: đã hủy - Rigify cần các xương này giữ nguyên, hãy chuyển đổi xương do bạn tự thêm"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Bộ Điều Chỉnh: đã chuyển %d mục tiêu xương sang các xương mới"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Điều Vận: %d biến số giờ đọc các xương mới"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Điểm Neo: đã thêm %d xương ẩn trong bộ sưu tập Bendy Anchors - chúng giữ những gì được gắn dọc theo chuỗi"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Trọng Số: giữ cả các nhóm điểm đỉnh cũ - thứ khác đang dùng chúng: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Bộ Điều Chỉnh: không chuyển - chúng vẫn dùng các xương bị thay thế: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Con Cái Đi Theo Đường Cong"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "Những gì gắn dọc theo chuỗi sẽ đi trên đường cong của nó, ví dụ cánh tay trên cột sống. Khi đó nó treo trên một xương ẩn trong bộ sưu tập Bendy Anchors, không phải trên chính chuỗi"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Bộ Điều Chỉnh: không chuyển - chúng vẫn dùng các điều khiển đã gỡ: %s"

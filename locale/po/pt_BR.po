@@ -83702,8 +83702,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Restrições: verifique a rotação - o novo osso aponta para outra direção que o antigo: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Crianças: seguem as extremidades do osso maleável, não a curva dele - use mais ossos maleáveis para dar a elas um controle: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Crianças: seguem as extremidades do osso maleável, não a curva dele - ative Crianças seguem a curva: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -83734,8 +83734,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Chaves: não movidas - a ação também é usada por: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Chaves: uma chave em cada quadro - o controle aponta para outra direção que o osso antigo: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Chaves: o movimento entre elas pode diferir um pouco - o controle aponta para outra direção que o osso antigo: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -83798,16 +83798,16 @@ msgid "One per Bone"
 msgstr "Um por osso"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Um osso maleável para cada osso da cadeia. Escolha isto para manter a animação da cadeia"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Um osso maleável para cada osso da cadeia, mantém a animação da cadeia. Um controle curva apenas os ossos ao lado, para uma curva ampla e suave escolha Um"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Dividir a cadeia igualmente nesta quantidade de ossos maleáveis"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Segmentos suficientes para uma curva suave, malhas finas recebem mais. Sem malha são 8"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "Pelo menos 8 segmentos, ossos maleáveis longos em malhas finas recebem mais"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -83926,8 +83926,8 @@ msgid "Keep Weights"
 msgstr "Manter pesos de influência"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Passar os pesos dos vértices dos ossos antigos para os ossos maleáveis, para que a malha os siga"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Passar os pesos dos vértices dos ossos antigos para os ossos maleáveis, para que a malha os siga. Sem isso a malha recebe grupos de vértices vazios para pintar"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -83970,8 +83970,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Ossos: %d osso(s) maleáveis convertidos em ossos simples"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "Converter em ossos simples"
+msgid "Bendy to Plain Bones"
+msgstr "Maleáveis para ossos simples"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -83988,10 +83988,54 @@ msgstr "Osso maleável rápido"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "Converter em ossos simples"
+msgid "Bendy to Plain Bones"
+msgstr "Maleáveis para ossos simples"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "Fazer crescer osso maleável"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: este é um rig gerado - gerá-lo novamente remove os novos ossos"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Seleção: %d osso(s) ignorados - o Rigify precisa deles"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Seleção: cancelado - o Rigify precisa destes ossos como estão, converta ossos que você mesmo adicionou"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Modificadores: %d alvo(s) de osso movidos para os novos ossos"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Controladores: %d variável(eis) agora leem os novos ossos"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Âncoras: %d osso(s) ocultos adicionados na coleção Bendy Anchors - eles sustentam o que estava preso ao longo da cadeia"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Pesos de influência: grupo(s) de vértices antigos também mantidos - outra coisa os usa: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Modificadores: não movidos - ainda usam os ossos substituídos: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Crianças seguem a curva"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "O que está preso ao longo da cadeia acompanha a curva dela, por exemplo braços em uma coluna. Passa então a ficar em um osso oculto na coleção Bendy Anchors, não na própria cadeia"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Modificadores: não movidos - ainda usam os controles removidos: %s"

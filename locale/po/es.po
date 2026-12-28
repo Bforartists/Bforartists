@@ -185035,8 +185035,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Restricciones: compruebe la rotación - el hueso nuevo apunta en otra dirección que el anterior: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Subordinados: siguen los extremos del hueso flexible, no su curva - use más huesos flexibles para darles un control: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Subordinados: siguen los extremos del hueso flexible, no su curva - active Subordinados siguen la curva: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -185067,8 +185067,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Claves: no se movieron - la acción también la usa: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Claves: una clave en cada fotograma - el control apunta en otra dirección que el hueso anterior: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Claves: el movimiento intermedio puede variar un poco - el control apunta en otra dirección que el hueso anterior: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -185131,16 +185131,16 @@ msgid "One per Bone"
 msgstr "Uno por hueso"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Un hueso flexible por cada hueso de la cadena. Elija esta opción para conservar la animación de la cadena"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Un hueso flexible por cada hueso de la cadena, conserva la animación de la cadena. Un control solo curva los huesos contiguos, para una curva amplia y suave elija Uno"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Dividir la cadena en partes iguales en esta cantidad de huesos flexibles"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Segmentos suficientes para una curva suave, las mallas finas reciben más. Sin malla son 8"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "Al menos 8 segmentos, los huesos flexibles largos en mallas finas reciben más"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -185251,8 +185251,8 @@ msgid "Keep Weights"
 msgstr "Conservar influencias"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Pasar las influencias de vértices de los huesos anteriores a los huesos flexibles, para que la malla los siga"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Pasar las influencias de vértices de los huesos anteriores a los huesos flexibles, para que la malla los siga. Sin esto la malla recibe grupos de vértices vacíos para pintar"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -185295,8 +185295,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Huesos: %d hueso(s) flexibles convertidos en huesos simples"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "Convertir en huesos simples"
+msgid "Bendy to Plain Bones"
+msgstr "Huesos flexibles a huesos simples"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -185313,10 +185313,54 @@ msgstr "Hueso flexible rápido"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "Convertir en huesos simples"
+msgid "Bendy to Plain Bones"
+msgstr "Huesos flexibles a huesos simples"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "Hacer crecer hueso flexible"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: este es un esqueleto generado - generarlo de nuevo quita los huesos nuevos"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Selección: %d hueso(s) omitidos - Rigify los necesita"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Selección: cancelado - Rigify necesita estos huesos tal como están, convierta huesos que haya añadido usted"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Modificadores: %d objetivo(s) de hueso movidos a los huesos nuevos"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Controladores: %d variable(s) leen ahora los huesos nuevos"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Anclajes: se añadieron %d hueso(s) ocultos en la colección Bendy Anchors - sostienen lo que estaba unido a lo largo de la cadena"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Influencias: se conservaron también grupo(s) de vértices anteriores - algo más los usa: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Modificadores: no se movieron - todavía usan los huesos reemplazados: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Subordinados siguen la curva"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "Lo que está unido a lo largo de la cadena se mueve sobre su curva, por ejemplo los brazos en una columna. Entonces cuelga de un hueso oculto en la colección Bendy Anchors, no de la propia cadena"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Modificadores: no se movieron - todavía usan los controles quitados: %s"

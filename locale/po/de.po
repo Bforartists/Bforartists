@@ -74941,8 +74941,8 @@ msgid "Constraints: check the rotation - the new bone points another way than th
 msgstr "Beschränkungen: Drehung prüfen - der neue Knochen zeigt in eine andere Richtung als der alte: %s"
 
 # BFA - machine translated, please review
-msgid "Children: follow the ends of the bendy bone, not its curve - use more bendy bones to give them a control: %s"
-msgstr "Kinder: folgen den Enden des B-Knochens, nicht seiner Kurve - mehr B-Knochen verwenden, um ihnen einen Steuerknochen zu geben: %s"
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "Kinder: folgen den Enden des B-Knochens, nicht seiner Kurve - Kinder folgen Kurve einschalten: %s"
 
 # BFA - machine translated, please review
 msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
@@ -74973,8 +74973,8 @@ msgid "Keys: not moved - the action is also used by: %s"
 msgstr "Schlüssel: nicht verschoben - die Aktion wird auch verwendet von: %s"
 
 # BFA - machine translated, please review
-msgid "Keys: one key on every frame - the control points another way than the old bone: %s"
-msgstr "Schlüssel: ein Schlüssel auf jedem Einzelbild - der Steuerknochen zeigt in eine andere Richtung als der alte Knochen: %s"
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "Schlüssel: die Bewegung dazwischen kann leicht abweichen - der Steuerknochen zeigt in eine andere Richtung als der alte Knochen: %s"
 
 # BFA - machine translated, please review
 msgid "Scale: not moved - the control points another way than the old bone: %s"
@@ -75037,16 +75037,16 @@ msgid "One per Bone"
 msgstr "Einer pro Knochen"
 
 # BFA - machine translated, please review
-msgid "One bendy bone for each bone of the chain. Choose this to keep the animation of the chain"
-msgstr "Ein B-Knochen für jeden Knochen der Kette. Wählen Sie dies, um die Animation der Kette zu behalten"
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "Ein B-Knochen für jeden Knochen der Kette, behält die Animation der Kette. Ein Steuerknochen biegt nur die Knochen neben sich, für eine weite weiche Biegung Einer wählen"
 
 # BFA - machine translated, please review
 msgid "Split the chain evenly into this many bendy bones"
 msgstr "Die Kette gleichmäßig in so viele B-Knochen aufteilen"
 
 # BFA - machine translated, please review
-msgid "Enough segments for a smooth bend, thin meshes get more. Without a mesh there are 8"
-msgstr "Genug Segmente für eine weiche Biegung, dünne Maschen bekommen mehr. Ohne Masche sind es 8"
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "Mindestens 8 Segmente, lange B-Knochen an dünnen Maschen bekommen mehr"
 
 # BFA - machine translated, please review
 msgid "As many segments as fit, all about the same length"
@@ -75169,8 +75169,8 @@ msgid "Keep Weights"
 msgstr "Gewichtungen behalten"
 
 # BFA - machine translated, please review
-msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them"
-msgstr "Die Vertex-Gewichtungen der alten Knochen an die B-Knochen übergeben, damit die Masche ihnen folgt"
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "Die Vertex-Gewichtungen der alten Knochen an die B-Knochen übergeben, damit die Masche ihnen folgt. Ohne dies erhält die Masche leere Punktgruppen zum Malen"
 
 # BFA - machine translated, please review
 msgid "Grow From"
@@ -75213,8 +75213,8 @@ msgid "Bones: converted %d bendy bone(s) into plain bones"
 msgstr "Knochen: %d B-Knochen in einfache Knochen umgewandelt"
 
 # BFA - machine translated, please review
-msgid "Convert to Plain Bones"
-msgstr "In einfache Knochen umwandeln"
+msgid "Bendy to Plain Bones"
+msgstr "B-Knochen in einfache Knochen"
 
 # BFA - machine translated, please review
 msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
@@ -75231,10 +75231,54 @@ msgstr "Schneller B-Knochen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Convert to Plain Bones"
-msgstr "In einfache Knochen umwandeln"
+msgid "Bendy to Plain Bones"
+msgstr "B-Knochen in einfache Knochen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Grow Bendy Bone"
 msgstr "B-Knochen wachsen lassen"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: Dies ist ein erzeugtes Rig - erneutes Erzeugen entfernt die neuen Knochen"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "Auswahl: %d Knochen übersprungen - Rigify benötigt sie"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "Auswahl: abgebrochen - Rigify benötigt diese Knochen unverändert, wandeln Sie selbst hinzugefügte Knochen um"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "Modifikatoren: %d Knochenziel(e) auf die neuen Knochen verschoben"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "Treiber: %d Variable(n) lesen jetzt die neuen Knochen"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "Anker: %d versteckte(n) Knochen in der Sammlung Bendy Anchors hinzugefügt - sie tragen, was entlang der Kette angebracht war"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "Gewichtungen: auch alte Punktgruppe(n) behalten - sie werden noch anderweitig verwendet: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "Modifikatoren: nicht verschoben - sie verwenden noch die ersetzten Knochen: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "Kinder folgen Kurve"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "Was entlang der Kette angebracht ist, folgt ihrer Kurve, zum Beispiel Arme an einer Wirbelsäule. Es hängt dann an einem versteckten Knochen in der Sammlung Bendy Anchors, nicht an der Kette selbst"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "Modifikatoren: nicht verschoben - sie verwenden noch die entfernten Steuerknochen: %s"
