@@ -415,7 +415,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
              65536,
              4096,
              "Memory (MB)",
-             "Memory for the onion skins of one character, 0 is no limit");
+             "Memory for all onion skins together, 0 is no limit");
   BFA_MV_INT(max_objects, 32, 1, 256, 256, "Max Objects", "Most objects that get paths at once");
   BFA_MV_BOOL(status_text,
               true,

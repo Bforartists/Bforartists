@@ -199,6 +199,8 @@ struct SubjectState {
    * they were taken from. Empty until they are asked for after a #scan_keys. */
   std::optional<Vector<int>> onion_keys;
   uint64_t onion_owners = 0;
+  /** Part of another selected subject that shows onion skins of it (#update_ghosts). */
+  bool carried = false;
   /** #column_editable per owner, the reason for a refusal, empty when editable. Asked once per
    * #keys: it walks all curves of the slot, and the paths are built with every step while the
    * cache fills. */
@@ -1407,15 +1409,52 @@ void update_ghosts(const Span<Subject> subjects, const int cfra, const int start
     item.second.wanted = false;
   }
 
-  for (const Subject &s : subjects) {
+  /* With all selected objects a character is often selected with its meshes, or a parent with its
+   * children. The skins of the first show the second already: a second set in the same place would
+   * be twice as strong and take the memory twice. The one with more parts comes first. */
+  const bool all_selected = settings.ghost_objects == GHOST_OBJECTS_SELECTED;
+  Vector<Vector<uint32_t>> parts;
+  Vector<int> order;
+  for (const int i : subjects.index_range()) {
+    parts.append(all_selected && subjects.size() > 1 ? mc::part_uids(subjects[i].handle) :
+                                                       Vector<uint32_t>());
+    order.append(i);
+  }
+  std::stable_sort(order.begin(), order.end(), [&](const int a, const int b) {
+    return parts[a].size() > parts[b].size();
+  });
+
+  /* The memory limit is for all onion skins together, each object that shows its own gets the same
+   * share: a limit per object would grow with the selection, up to #Settings::max_objects times.
+   */
+  int sharing = 0;
+  if (all_selected) {
+    for (const Subject &s : subjects) {
+      const SubjectState *state = r.subjects.lookup_ptr(s.handle.id);
+      sharing += s.selected && s.ob->type != OB_GREASE_PENCIL && !(state && state->carried);
+    }
+  }
+  const int64_t limit = int64_t(std::max(settings.mesh_budget_mb, 0)) * 1024 * 1024;
+  const int64_t budget = limit / std::max(sharing, 1);
+
+  for (const int subject_i : order) {
+    const Subject &s = subjects[subject_i];
     SubjectState &state = r.subjects.lookup_or_add_default(s.handle.id);
     const bool shown_here = h.shown.valid && h.shown.subject_id == s.handle.id;
+    Vector<uint64_t, 4> carriers;
+    for (const int i : subjects.index_range()) {
+      if (i != subject_i && subjects[i].selected && parts[i].contains(s.ob->id.session_uid) &&
+          !parts[subject_i].contains(subjects[i].ob->id.session_uid))
+      {
+        carriers.append(subjects[i].handle.id);
+      }
+    }
+    state.carried = !carriers.is_empty();
     /* The section: the onion skins belong to the hovered subject while there is one. */
     /* Grease Pencil strokes have their own onion skinning, there is no mesh to show or wait for.
      */
     const bool strokes = s.ob->type == OB_GREASE_PENCIL;
     /* With all selected objects, the others keep their onion skins while one is hovered. */
-    const bool all_selected = settings.ghost_objects == GHOST_OBJECTS_SELECTED;
     const bool onion = settings.ghosts && !r.ghosts_hidden && !strokes &&
                        (all_selected  ? (s.selected || shown_here) :
                         h.shown.valid ? shown_here :
@@ -1448,6 +1487,17 @@ void update_ghosts(const Span<Subject> subjects, const int cfra, const int start
         keys = *state.onion_keys;
       }
       onion_frames(settings, keys, center, cfra, start, end, frames);
+      frames.remove_if([&](const int frame) {
+        return std::any_of(carriers.begin(), carriers.end(), [&](const uint64_t id) {
+          for (const int side : {-1, 1}) {
+            const auto it = r.ghosts.find(GhostKey{false, id, frame, side});
+            if (it != r.ghosts.end() && it->second.wanted) {
+              return true;
+            }
+          }
+          return false;
+        });
+      });
     }
     if (h.has_current && h.current.subject_id == s.handle.id) {
       frames.remove_if([&](const int f) { return f == h.current.frame; });
@@ -1479,7 +1529,6 @@ void update_ghosts(const Span<Subject> subjects, const int cfra, const int start
     mc::set_center(s.handle, center);
     mc::set_mesh_subdiv_cap(s.handle, settings.ghost_subdiv_cap);
     mc::set_mesh_normals(s.handle, settings.ghost_shading != GHOST_SHADING_FLAT);
-    const int64_t budget = int64_t(std::max(settings.mesh_budget_mb, 0)) * 1024 * 1024;
     if (state.mesh_budget != budget) {
       state.mesh_budget = budget;
       mc::set_mesh_budget(s.handle, budget);
@@ -1694,9 +1743,11 @@ std::string status_text(const Span<Subject> subjects, const int start, const int
     /* Meshes the byte budget refused are not waited for. */
     if (state && !state->wanted_meshes.is_empty()) {
       const mc::Stats stats = mc::stats(s.handle);
-      const bool full = stats.mesh_budget_bytes > 0 && stats.mesh_frames > 0 &&
-                        stats.mesh_bytes + stats.mesh_bytes / stats.mesh_frames >
-                            stats.mesh_budget_bytes;
+      /* Not even one fits: a small share of the limit, or a heavy mesh. */
+      const bool none_fits = stats.mesh_frames == 0 && stats.mesh_full;
+      const bool full = none_fits || (stats.mesh_budget_bytes > 0 && stats.mesh_frames > 0 &&
+                                      stats.mesh_bytes + stats.mesh_bytes / stats.mesh_frames >
+                                          stats.mesh_budget_bytes);
       for (const int frame : state->wanted_meshes) {
         const bool ready = mc::frame_ready(s.handle, mc::Level::PosesAndMeshes, frame);
         have += ready;
@@ -1857,7 +1908,7 @@ std::string notices_text(const Span<Subject> subjects,
     const bool onion = settings.ghost_objects == GHOST_OBJECTS_SELECTED ? s.selected : s.active;
     const SubjectState *state = runtime().subjects.lookup_ptr(s.handle.id);
     if (cacheable && onion && settings.ghost_show_on == GHOST_ON_KEYFRAMES &&
-        s.ob->type != OB_GREASE_PENCIL && state && state->onion_keys &&
+        s.ob->type != OB_GREASE_PENCIL && state && !state->carried && state->onion_keys &&
         state->onion_keys->is_empty())
     {
       lines.append(fmt::format(fmt::runtime(IFACE_("No onion skin for {}: {}")),
@@ -1872,6 +1923,15 @@ std::string notices_text(const Span<Subject> subjects,
       lines.append_non_duplicates(
           fmt::format(fmt::runtime(format), name, exclusion_reason_text(exclusion.reason)));
     }
+  }
+  /* The share of the memory limit is smaller than one onion skin: say so, or they are just
+   * missing without a reason. */
+  if (settings.ghosts && std::any_of(subjects.begin(), subjects.end(), [](const Subject &s) {
+        const SubjectState *state = runtime().subjects.lookup_ptr(s.handle.id);
+        return state && !state->wanted_meshes.is_empty() && mc::mesh_over_budget(s.handle);
+      }))
+  {
+    lines.append(IFACE_("Motion View: Memory (MB) is too low for one onion skin"));
   }
   /* An exclusion says more than the general line. */
   if (lines.is_empty() && !nothing_shown.empty()) {
@@ -2915,6 +2975,7 @@ void on_save_pre(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, voi
 void on_file_loaded(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
 {
   if (bmain) {
+    pins_drop_dead(*bmain);
     pins_refresh(*bmain);
   }
 }

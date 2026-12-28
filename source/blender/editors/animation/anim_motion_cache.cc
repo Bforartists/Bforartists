@@ -2715,6 +2715,12 @@ static const Slot &pose_slot(const Cache &c)
   return c.slots[c.slots[0].graph ? 0 : 1];
 }
 
+bool mesh_over_budget(const Handle handle)
+{
+  const Cache *c = lookup(handle);
+  return c && c->mesh_budget > 0 && c->mesh_frame_bytes_est > c->mesh_budget;
+}
+
 bool is_cacheable(const Handle handle)
 {
   const Cache *c = lookup(handle);
@@ -3253,6 +3259,7 @@ Stats stats(const Handle handle)
   st.weight_captures = c.weight_captures;
   st.graph_has_nla = c.graph_has_nla;
   st.mesh_budget_bytes = c.mesh_budget;
+  st.mesh_full = c.mesh_full;
   st.capture_weights = c.capture_weights;
   return st;
 }

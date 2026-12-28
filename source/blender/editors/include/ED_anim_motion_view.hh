@@ -403,6 +403,9 @@ void pins_drop_copies(Main &bmain, const Scene &scene);
 /** After loading and before saving: write the present names of the owners into the pins and mark
  * the owners again, so that a later rename finds them. */
 void pins_refresh(Main &bmain);
+/** After loading: remove the pins of owners that were deleted, there is no undo that could bring
+ * them back. Those of missing libraries stay. */
+void pins_drop_dead(Main &bmain);
 
 /* Runtime, anim_motion_view.cc. */
 

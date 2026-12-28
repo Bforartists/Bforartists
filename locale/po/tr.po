@@ -138059,8 +138059,8 @@ msgid "Memory (MB)"
 msgstr "Bellek (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the onion skins of one character, 0 is no limit"
-msgstr "Bir karakterin soğan zarları için bellek, 0 sınırsız"
+msgid "Memory for all onion skins together, 0 is no limit"
+msgstr "Tüm soğan zarları için toplam bellek, 0 sınırsız"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -138823,3 +138823,7 @@ msgstr "Menü noktası"
 # BFA - machine translated, please review
 msgid "The path of the point the menu was opened on"
 msgstr "Menünün açıldığı noktanın yolu"
+
+# BFA - machine translated, please review
+msgid "Motion View: Memory (MB) is too low for one onion skin"
+msgstr "Hareket Görünümü: Bellek (MB) tek bir soğan zarı için çok düşük"

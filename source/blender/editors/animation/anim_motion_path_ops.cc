@@ -1591,7 +1591,11 @@ void ANIM_OT_motion_path_pin(wmOperatorType *ot)
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
   ref_properties(ot);
   rna::StructBuilder srna = ot->srna;
-  srna.add_enum("action").label("Action").items(actions).default_value(PIN_ACTION_TOGGLE);
+  srna.add_enum("action")
+      .label("Action")
+      .items(actions)
+      .default_value(PIN_ACTION_TOGGLE)
+      .skip_save();
   srna.add_bool("point")
       .label("Menu Point")
       .description("The path of the point the menu was opened on")

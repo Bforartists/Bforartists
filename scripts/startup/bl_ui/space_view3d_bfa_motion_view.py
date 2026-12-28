@@ -331,13 +331,15 @@ def draw_onion_settings(col, settings, wide):
         display.field(settings, "ghost_opacity", slider=True)
         display.field(settings, "onion_fade")
         display.switch(settings, "ghost_fade", "ghost_falloff")
-        display.switch(settings, "hover_ghost")
-        if settings.hover_ghost:
-            sub = display.children()
-            sub.field(settings, "pick_radius")
-            # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
-            sub.field(settings, "hover_fade_in", text="Fade In")
-            sub.field(settings, "hover_fade_out", text="Fade Out")
+        # It is shown for the point of a path under the mouse.
+        if settings.paths:
+            display.switch(settings, "hover_ghost")
+            if settings.hover_ghost:
+                sub = display.children()
+                sub.field(settings, "pick_radius")
+                # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
+                sub.field(settings, "hover_fade_in", text="Fade In")
+                sub.field(settings, "hover_fade_out", text="Fade Out")
 
     colors = col.section("onion_colors", default_closed=True, text="Colors")
     if colors:
@@ -352,10 +354,12 @@ def draw_onion_settings(col, settings, wide):
 
 
 def draw_performance_settings(col, settings):
-    col.field(settings, "ghost_shading")
-    col.field(settings, "ghost_subdiv_cap")
+    if settings.ghosts:
+        col.field(settings, "ghost_shading")
+        col.field(settings, "ghost_subdiv_cap")
     col.field(settings, "max_objects")
-    col.field(settings, "mesh_budget_mb")
+    if settings.ghosts:
+        col.field(settings, "mesh_budget_mb")
     col.layout.prop(settings, "status_text")
 
 
@@ -401,7 +405,7 @@ def draw_all_settings(layout, context, width):
 
     # The drop-down and a widened sidebar have room for two columns, a sidebar at its default width not.
     wide = width >= 200
-    # Switched off there is nothing to set up for the paths and onion skins.
+    # Switched off there is nothing to set up, only Blender's own motion paths work without it.
     if settings.enabled:
         col = _section(layout, "paths", data=settings, prop="paths")
         if col:
@@ -409,9 +413,9 @@ def draw_all_settings(layout, context, width):
         col = _section(layout, "onion", data=settings, prop="ghosts")
         if col:
             draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
-    col = _section(layout, "performance", default_closed=True, text="Performance")
-    if col:
-        draw_performance_settings(_Options(col, width, width * _LINE), settings)
+        col = _section(layout, "performance", default_closed=True, text="Performance")
+        if col:
+            draw_performance_settings(_Options(col, width, width * _LINE), settings)
     col = _section(layout, "legacy", default_closed=True, text="Legacy Motion Path")
     if col:
         draw_legacy_settings(col, context)

@@ -168609,8 +168609,8 @@ msgid "Memory (MB)"
 msgstr "메모리 (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the onion skins of one character, 0 is no limit"
-msgstr "캐릭터 하나의 어니언 스킨에 쓰는 메모리, 0은 무제한"
+msgid "Memory for all onion skins together, 0 is no limit"
+msgstr "모든 어니언 스킨에 쓰는 전체 메모리, 0은 무제한"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -169373,3 +169373,7 @@ msgstr "메뉴 포인트"
 # BFA - machine translated, please review
 msgid "The path of the point the menu was opened on"
 msgstr "메뉴를 연 포인트의 경로"
+
+# BFA - machine translated, please review
+msgid "Motion View: Memory (MB) is too low for one onion skin"
+msgstr "모션 뷰: 메모리 (MB)가 너무 작아 어니언 스킨 하나도 담을 수 없습니다"
