@@ -127,6 +127,7 @@
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_jaw.hh"
+#include "from_mesh_mouth.hh"
 #include "from_mesh_parent.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_progress_panel.hh"
@@ -3252,6 +3253,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         }
       }
     }
+    /* BFA - puppet jaws (#7373): the two jaws get their vertices after this. */
+    for (const int i : mouth_bones(rig)) {
+      used[i] = true;
+    }
     const Vector<int> remap = dissolve_unused_bones(rig.bones, used);
     dissolved_bones = remap.size() - rig.bones.size();
     if (dissolved_bones > 0) {
@@ -3679,7 +3684,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         /* BFA - heads round 2 (#7373): a jaw that is split off below gets no weights here. It
          * shares no joint with the head, so its region would end in a hard edge: a torn neck when
          * the head turns. */
-        const Set<int> split_jaws = rig.method != "PIECES" ? jaws_to_split(rig) : Set<int>();
+        Set<int> split_jaws = rig.method != "PIECES" ? jaws_to_split(rig) : Set<int>();
+        /* BFA - puppet jaws (#7373): filled by #apply_mouth_weights. */
+        for (const int i : mouth_bones(rig)) {
+          split_jaws.add(i);
+        }
         Vector<WeightBone> smooth_capsules;
         Vector<int> smooth_ids;
         for (const int k : capsules.index_range()) {
@@ -3703,6 +3712,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     if (weight_mode != WeightMode::Rigid && rig.method != "PIECES") {
       split_jaw_weights(*body, rig, weight_mode == WeightMode::Automatic && heat_done);
     }
+    /* BFA - puppet jaws (#7373): an open mouth is cut at the mouth line, with any weights. */
+    apply_mouth_weights(*body, rig, weight_mode == WeightMode::Rigid);
     /* BFA - face extras (#7373): after every other weight. Separate pieces and Blocks have no
      * face bones. */
     if (rig.method != "PIECES") {
@@ -3795,6 +3806,34 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                                    -1 :
                                    bone_under_head(rig, *body, ob);
       follower.clothes = follower.clothes && head_carrier < 0;
+      /* BFA - puppet jaws (#7373): teeth, a tongue or gums in the mouth follow their jaw, as a
+       * whole. Upper and lower teeth in one object follow by weights. */
+      VertexWeights mouth_weights;
+      int mouth_bone = -1;
+      if (follow_mode != FollowMode::Clothes && eyes == 0 && ob.type == OB_MESH) {
+        const Mesh &part = *id_cast<const Mesh *>(ob.data);
+        const Array<float3> points = world_vertices(ob);
+        /* The edges of the mesh as it is, a modifier that adds vertices has none for them. */
+        if (points.size() == part.verts_num) {
+          mouth_bone = mouth_bone_holding(
+              rig, ob.id.name + 2, points, part.edges(), mouth_weights);
+        }
+      }
+      if (mouth_bone == MOUTH_BOTH) {
+        const Mesh &part = *id_cast<const Mesh *>(ob.data);
+        if (weight_mode == WeightMode::None || !ID_IS_EDITABLE(&part.id) ||
+            ID_IS_OVERRIDE_LIBRARY(&part.id) || ID_REAL_USERS(&part.id) > 1)
+        {
+          /* No weights of its own: it stays on the skull as before. */
+          mouth_bone = -1;
+        }
+        else {
+          follower.clothes = true;
+        }
+      }
+      else if (mouth_bone >= 0) {
+        follower.clothes = false;
+      }
       if (follower.clothes) {
         const bool weighted = weight_mode != WeightMode::None;
         const bool mirrored_weights = weighted && check_modifiers(ob, rig, modifier_notes);
@@ -3809,12 +3848,14 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             const int a = corner_verts[tri.x], b = corner_verts[tri.y], c = corner_verts[tri.z];
             original.tris.append(mirrored ? int3(a, c, b) : int3(a, b, c));
           }
-          write_weights(
-              ob,
-              rig.bones,
-              follow->clothes_weights(original, mesh.edges(), weight_mode == WeightMode::Rigid),
-              mirrored_weights,
-              group_order);
+          write_weights(ob,
+                        rig.bones,
+                        mouth_bone == MOUTH_BOTH ?
+                            std::move(mouth_weights) :
+                            follow->clothes_weights(
+                                original, mesh.edges(), weight_mode == WeightMode::Rigid),
+                        mirrored_weights,
+                        group_order);
           /* BFA - face extras (#7373): two eyeballs in one object, each follows its own. */
           apply_face_weights(ob, rig, original_vertex_shells(ob), false);
           remove_unused_bone_groups(ob, rig.bones, mirrored_weights);
@@ -3831,6 +3872,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
           bone = eyes == 1 && rig.bones[i].name == eye_bone ? i : bone;
         }
         bone = head_carrier >= 0 ? head_carrier : bone;
+        bone = mouth_bone >= 0 ? mouth_bone : bone;
         parent_to_bone(
             bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {
