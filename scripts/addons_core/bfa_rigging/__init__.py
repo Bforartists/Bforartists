@@ -1,30 +1,30 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Rigging Kit (prototype): drag an armature asset from the asset shelf onto a socket, a mesh or a group of objects; it is built on release, or the adjust mode opens (#7178 rounds 3 and 4, #7288).
 
-Modules: entry (the way in: Add > Armature > Armature Assets, the Asset Edit Mode entry, menus, tool settings bar, display options), shelf (our asset shelf, Armature Edit Mode
-only), drop (the modal drop operator, preview data and drawing), bias (which end of a guess is the root), guess (the guesses that are not one clean mesh: object tree, group,
-shape, default), limb (view-independent limb and trunk finder), proxy (a voxel proxy of a dense or messy target mesh), tube (round 2 ray-walk finder, comparison only),
-placement (ray helpers), attach (rigid parenting to bones, skin rules, envelopes), build (builds an asset from a recipe and moves it again in place), contract (what the drop,
-the guesses and the adjust mode read), refit (the asset's own armature copied and refitted to the joints), tile (the tile picture), partedit and partedit_ui (Asset Edit Mode:
-make an armature asset from an armature), wizard (the bend point wizard: the same asset by clicking where the rig bends), adjust (the adjust mode: session, handles, snapping, drawing, Build/Apply), adjust_ui (header block, operators, panels), ops (snap
-and switch operators of #7179 and their panel), recipes/ (part recipes).
+Modules: entry (the way in: Add > Armature > Rig from Assets, the header button, menu, display options), tool (the two tools, Build Rig from Assets and Make Armature Asset, and the life
+of the session), editor (the handles: drag, select, snap, keys), overlay (what the tools draw, the guide and its buttons), hint (the words of the guide), prefs_aa (anti-aliasing as the
+preferences say), heard (what the operators of the guide's buttons report), adjust (the session and Build/Apply), adjust_ui (operators and the panel family), keep (what waits for Build is stored in the file), mirror (X-Axis Mirror for assets,
+removing an asset), picture (the asset's picture), shelf (our asset shelf, Armature Edit Mode only), drop (the modal drop operator),
+bias, guess, limb, proxy, tube, placement, attach, restore (a failed or removed build leaves the scene as it was), build, contract, refit, tile, partedit and partedit_ui (the asset's details), wizard (the bend point wizard),
+ops (snap and switch operators of #7179 and their panel), states (which bones are an asset, saved or not), testdrop (Test Drop and the way back), flat*, recipes/ (part recipes).
 Nothing runs at import: register() is the only entry point.
 """
 bl_info = {
     "name": "Rigging Kit (prototype)",
     "author": "Bforartists research",
-    "version": (0, 7, 0),
+    "version": (0, 9, 0),
     "blender": (5, 0, 0),
-    "location": "Add > Armature > Armature Assets; Armature Edit Mode shelf; 3D View > Sidebar > Rig",
-    "description": "Drag an armature asset from the shelf onto a socket, a limb or a group of objects; it builds on release or opens the adjust mode",
+    "location": "Add > Armature > Rig from Assets; Armature Edit Mode shelf; 3D View > Sidebar > Rig",
+    "description": "Build a rig from armature assets dragged onto a model, or make an armature asset of your own",
     "category": "Rigging",
 }
 
 import importlib
 from . import flat, flat_chain, flat_attach, flat_ui          # BFA #7394 - flat rigs
-from . import placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard
+from . import restore, placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard
+from . import prefs_aa, heard, keep, mirror, hint, overlay, editor, tool, picture, states, testdrop          # BFA #7405
 
-_modules = (flat, flat_chain, flat_attach, flat_ui, placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard)
+_modules = (flat, flat_chain, flat_attach, flat_ui, restore, placement, tube, proxy, build, limb, guess, attach, contract, tile, refit, drop, ops, adjust, partedit, partedit_ui, adjust_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay, editor, tool, picture, states, testdrop)
 
 
 def register():
@@ -34,10 +34,22 @@ def register():
     partedit_ui.register()
     shelf.register()
     wizard.register()
-    entry.register()          # BFA #7382: the way in, the mode entry, the places of the operators (after the classes it refers to)
+    entry.register()          # BFA #7382: the way in, the places of the operators (after the classes it refers to)
+    picture.register()
+    states.register()
+    testdrop.register()
+    editor.register()
+    overlay.register()          # BFA #7405: the guide's buttons
+    tool.register()          # BFA #7405: after the operators its keymap names
 
 
 def unregister():
+    tool.unregister()
+    overlay.unregister()
+    editor.unregister()
+    testdrop.unregister()
+    states.unregister()
+    picture.unregister()
     entry.unregister()
     wizard.unregister()
     shelf.unregister()

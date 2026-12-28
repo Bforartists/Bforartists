@@ -1,0 +1,13 @@
+t_colls exit 0 pass 2 fail 5 tb 0
+t_finish exit 0 pass 14 fail 0 tb 0
+t_tool exit 0 pass 34 fail 0 tb 0
+t_join exit 0 pass 26 fail 0 tb 3
+rh1 exit 0 pass 13 fail 0 tb 0
+t_scale exit 0 pass 12 fail 0 tb 0
+t_undo exit 0 pass 0 fail 0 tb 0
+t_older exit 1 pass 0 fail 0 tb 1
+t_mirror_op exit 0 pass 2 fail 0 tb 0
+h0_register exit 0 pass 0 fail 0 tb 0
+t_same exit 0
+RES final built 21 rigs
+RES compare: 21 rigs, 1080 matrices, rigs that differ 4 ['mesh__biped_heavy leg', 'mesh__biped_light leg', 'mesh__body_female_stylized arm', 'mesh__body_female_stylized leg'], largest difference 6.3468000

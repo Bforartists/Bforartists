@@ -791,10 +791,7 @@ def draw_topbar_grease_pencil_layer_panel(context, layout):
 
 class VIEW3D_HT_header(Header):
     bl_space_type = "VIEW_3D"
-    mode_hooks = []  # BFA - add-ons append fn(layout, context): a small button joined to the mode dropdown (the rigging kit's Asset Edit Mode), empty = no change
-    # BFA - the operator behind the mode dropdown and the mode pie. An add-on with a mode of its own (Asset Edit Mode) puts its own here while that mode is on, so that
-    # picking a mode leaves it first: picking "Object Mode" in Object Mode changes nothing an add-on could notice
-    mode_operator = "object.mode_set"
+    mode_hooks = []  # BFA - add-ons append fn(layout, context): a small button joined to the mode dropdown (the rigging kit's Armature Asset tool), empty = no change
 
     @staticmethod
     def draw_xform_template(layout, context):
@@ -967,7 +964,7 @@ class VIEW3D_HT_header(Header):
 
         sub = row.row(align=True)
         sub.operator_menu_enum(
-            VIEW3D_HT_header.mode_operator,  # BFA - see mode_operator above
+            "object.mode_set",
             "mode",
             text=iface_(act_mode_item.name, act_mode_i18n_context),
             icon=act_mode_item.icon,
@@ -8601,7 +8598,7 @@ class VIEW3D_MT_object_mode_pie(Menu):
         layout = self.layout
 
         pie = layout.menu_pie()
-        pie.operator_enum(VIEW3D_HT_header.mode_operator, "mode")  # BFA - see VIEW3D_HT_header.mode_operator
+        pie.operator_enum("object.mode_set", "mode")
 
 
 class VIEW3D_MT_view_pie(Menu):
