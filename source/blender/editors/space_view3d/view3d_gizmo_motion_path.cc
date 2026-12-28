@@ -522,7 +522,8 @@ void draw_view_status(const bContext *C,
     return;
   }
   std::string text = snapshot->status;
-  for (const std::string &notes : {notices_get(*scene), pointer_note_get(*scene)}) {
+  for (const std::string &notes : {notices_get(*scene), pointer_note_get(*scene, CTX_wm_area(C))})
+  {
     if (!notes.empty()) {
       text += (text.empty() ? "" : "\n") + notes;
     }

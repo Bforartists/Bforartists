@@ -120,6 +120,33 @@ void point_menu_open(bContext *C, const KeyRef &ref)
   WM_menu_name_call(C, "VIEW3D_MT_motion_path_point", wm::OpCallContext::InvokeRegionWin);
 }
 
+/**
+ * The view of the context has to pass \a test. Without one (the Properties editor, an animation
+ * editor) the 3D views of the window answer, one has to pass, or keys would change on paths that
+ * can't be edited anywhere in sight. A window without any 3D view passes, the paths can be in
+ * another window.
+ */
+static bool view_allows(const bContext *C, bool (*test)(const View3D &))
+{
+  if (const View3D *v3d = CTX_wm_view3d(C)) {
+    return test(*v3d);
+  }
+  const bScreen *screen = CTX_wm_screen(C);
+  if (!screen) {
+    return true;
+  }
+  bool found = false;
+  for (const ScrArea &area : screen->areabase) {
+    if (area.spacetype == SPACE_VIEW3D) {
+      if (test(*area.spacedata.first_as<View3D>())) {
+        return true;
+      }
+      found = true;
+    }
+  }
+  return !found;
+}
+
 bool path_poll(bContext *C)
 {
   const Scene *scene = CTX_data_scene(C);
@@ -128,11 +155,11 @@ bool path_poll(bContext *C)
     return false;
   }
   /* Not in a view that hides Motion View, keys of paths nobody sees must not change. */
-  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_shows_motion(*v3d)) {
+  if (!view_allows(C, view_shows_motion)) {
     CTX_wm_operator_poll_msg_set(C, "Show the overlays and motion paths of this view");
     return false;
   }
-  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_edits_motion(*v3d)) {
+  if (!view_allows(C, view_edits_motion)) {
     CTX_wm_operator_poll_msg_set(C, "Show the gizmos of this view to edit motion paths");
     return false;
   }
@@ -343,6 +370,11 @@ wmOperatorStatus box_exec(bContext *C, wmOperator *op)
   const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
   ARegion *region = CTX_wm_region(C);
   if (!snapshot || !region) {
+    return OPERATOR_CANCELLED;
+  }
+  /* The gizmos or overlays can be switched off by a script while the box waits, after the poll:
+   * the paths are read-only then (#view_edits_motion). */
+  if (const View3D *v3d = CTX_wm_view3d(C); v3d && !view_edits_motion(*v3d)) {
     return OPERATOR_CANCELLED;
   }
   rcti rect;

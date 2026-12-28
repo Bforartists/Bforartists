@@ -754,9 +754,24 @@ static void reset_weight_topologies(Cache &c)
   }
 }
 
+/**
+ * Forget how large a mesh frame is, the next one built tells again. Needed when all meshes are
+ * dropped, as the meshes can be lighter now (a lower Subdivision, a modifier removed): a frame
+ * that was too large for the budget keeps every later one from being built, so the old size
+ * would never be corrected and the onion skins would stay away.
+ *
+ * Not for a range of frames (#drop_range): that is a key edit, which changes no mesh size, and a
+ * mesh over the budget must not be built again with every step of a drag.
+ */
+static void forget_mesh_size(Cache &c)
+{
+  c.mesh_frame_bytes_est = 0;
+}
+
 static void clear_frames(Cache &c, const bool layout)
 {
   reset_weight_topologies(c);
+  forget_mesh_size(c);
   if (c.frames.is_empty() && !layout) {
     return;
   }
@@ -771,6 +786,7 @@ static void clear_frames(Cache &c, const bool layout)
 static void drop_all_meshes(Cache &c)
 {
   reset_weight_topologies(c);
+  forget_mesh_size(c);
   bool any = false;
   for (FrameSlot &fs : c.frames.values()) {
     if (fs.meshes) {
@@ -2909,8 +2925,7 @@ void set_mesh_normals(const Handle handle, const bool enable)
     t.topo_by_id.clear();
     t.last.reset();
   }
-  /* The frames are smaller or larger now. */
-  c->mesh_frame_bytes_est = 0;
+  /* The frames are smaller or larger now, #drop_all_meshes forgets their size. */
   c->mesh_full = false;
   drop_all_meshes(*c);
 }

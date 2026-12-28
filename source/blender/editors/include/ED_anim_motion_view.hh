@@ -71,6 +71,7 @@ struct BLFStyle;
 struct Main;
 struct Object;
 struct Scene;
+struct ScrArea;
 struct bContext;
 struct wmOperatorType;
 
@@ -415,8 +416,10 @@ void settings_changed(bContext *C, Scene &scene);
  * Empty when nothing is missing or Motion View does not run. */
 std::string notices_get(const Scene &scene);
 /** Why the path under the pointer can't be edited, translated, empty over an editable path or
- * none. Apart from #notices_get: it follows the mouse and would make the sidebar panel jump. */
-std::string pointer_note_get(const Scene &scene);
+ * none. Apart from #notices_get: it follows the mouse and would make the sidebar panel jump.
+ * Only for the \a area under the pointer: the reason can be a switch of that view (Show Gizmos),
+ * in another view with other switches it would be wrong. */
+std::string pointer_note_get(const Scene &scene, const ScrArea *area);
 /**
  * The cache state and the notices (#notices_get) as lines of the 3D view's text at the top left,
  * below the view name and statistics, drawn over the paths. Called once, by a hook in

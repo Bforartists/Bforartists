@@ -308,6 +308,11 @@ struct Hover {
   int2 mouse_xy = int2(0);
   /** That position is in a 3D view that shows Motion View, not over another editor or a menu. */
   bool over_view = false;
+  /** That position is in a 3D view, one with Motion View hidden too: the tick compares its
+   * switches with #over_view and #over_edits, to look again when one is switched back on. */
+  bool over_view3d = false;
+  /** That view let the paths be edited at the last look (#view_edits_motion). */
+  bool over_edits = false;
   double mouse_time = 0.0;
   /** Smoothed, in pixels per second. */
   float mouse_speed = 0.0f;
@@ -398,6 +403,8 @@ struct Runtime {
   std::string notices;
   /** See #pointer_note_get. */
   std::string pointer_note;
+  /** The 3D view the note is about. Only compared, never read: the area can be closed. */
+  const ScrArea *pointer_note_area = nullptr;
   Counters counters;
 };
 
@@ -2429,11 +2436,13 @@ std::string pointer_note_at(
       fmt::runtime(IFACE_("Path of {} can't be edited: {}")), locked->label, reason);
 }
 
-void pointer_note_set(bContext *C, std::string note)
+void pointer_note_set(bContext *C, const ScrArea *area, std::string note)
 {
   Runtime &r = runtime();
-  if (note != r.pointer_note) {
+  /* The same note in another view has to move there. */
+  if (note != r.pointer_note || (!note.empty() && area != r.pointer_note_area)) {
     r.pointer_note = std::move(note);
+    r.pointer_note_area = area;
     tag_view3d_areas(CTX_wm_manager(C));
   }
 }
@@ -2450,10 +2459,12 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
   }
   r.hover.mouse_xy = int2(xy);
   r.hover.over_view = false;
+  r.hover.over_view3d = false;
+  r.hover.over_edits = false;
   /* The note on a locked path does not depend on the hover options. */
   const bool hover = hover_wanted(r.settings);
   if (!r.settings.paths) {
-    pointer_note_set(C, "");
+    pointer_note_set(C, nullptr, "");
     return;
   }
   const bScreen *screen = WM_window_get_active_screen(win);
@@ -2466,9 +2477,11 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
   ARegion *region = area ? ED_area_find_region_xy_visual(area, RGN_TYPE_ANY, xy) : nullptr;
   if (region && region->regiontype == RGN_TYPE_WINDOW && region->regiondata) {
     const View3D *v3d = area->spacedata.first_as<View3D>();
+    r.hover.over_view3d = true;
     if (view_shows_motion(*v3d)) {
       const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
       r.hover.over_view = true;
+      r.hover.over_edits = view_edits_motion(*v3d);
       /* Nothing lights up in a view where the paths are read-only (#view_edits_motion), the note
        * on why a path can't be edited still shows. */
       if (hover && view_edits_motion(*v3d)) {
@@ -2477,14 +2490,14 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
       else if (hover) {
         hover_miss();
       }
-      pointer_note_set(C, pointer_note_at(C, win, region, v3d, mval));
+      pointer_note_set(C, area, pointer_note_at(C, win, region, v3d, mval));
       return;
     }
   }
   if (hover) {
     hover_miss();
   }
-  pointer_note_set(C, "");
+  pointer_note_set(C, nullptr, "");
 }
 
 /** \} */
@@ -2662,6 +2675,32 @@ void tick(bContext *C)
   }
   for (int i = int(dead.size()) - 1; i >= 0; i--) {
     subjects.remove(dead[i]);
+  }
+
+  /* Show Gizmos or Show Overlays switched by a hotkey or script under a resting mouse: it sends no
+   * event, so a lit point, its onion skin and the note would stay as they were. Look again, once
+   * per switch: what is remembered changes here and not in the mouse handler, because a modal
+   * operator can keep the event to itself and it would be sent again with every step. */
+  if (r.hover.over_view3d && !r.hold.active && wm) {
+    for (wmWindow &win : wm->windows) {
+      const wmEvent *last = win.runtime->eventstate;
+      if (win.winid != r.hover.winid || !last || int2(last->xy) != r.hover.mouse_xy) {
+        continue;
+      }
+      const ScrArea *area = BKE_screen_find_area_xy(
+          WM_window_get_active_screen(&win), SPACE_VIEW3D, r.hover.mouse_xy);
+      if (!area) {
+        continue;
+      }
+      const View3D *v3d = area->spacedata.first_as<View3D>();
+      const bool shows = view_shows_motion(*v3d);
+      const bool edits = view_edits_motion(*v3d);
+      if (shows != r.hover.over_view || edits != r.hover.over_edits) {
+        r.hover.over_view = shows;
+        r.hover.over_edits = edits;
+        WM_event_add_mousemove(&win);
+      }
+    }
   }
 
   /* A modal operator or a menu keeps the mouse moves for itself: the mouse is not on the point any
@@ -3706,10 +3745,12 @@ std::string notices_get(const Scene &scene)
   return (r.running && r.scene_uid == scene.id.session_uid) ? r.notices : std::string();
 }
 
-std::string pointer_note_get(const Scene &scene)
+std::string pointer_note_get(const Scene &scene, const ScrArea *area)
 {
   const Runtime &r = runtime();
-  return (r.running && r.scene_uid == scene.id.session_uid) ? r.pointer_note : std::string();
+  return (r.running && r.scene_uid == scene.id.session_uid && area == r.pointer_note_area) ?
+             r.pointer_note :
+             std::string();
 }
 
 void register_callbacks()

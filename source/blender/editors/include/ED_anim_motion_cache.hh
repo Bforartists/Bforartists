@@ -355,7 +355,8 @@ int caches_num();
 bool is_cacheable(Handle handle);
 
 /** True when the last mesh frame built was larger than the whole budget: no onion skin of the
- * subject can be kept. Stays true until the budget grows or the meshes are dropped. */
+ * subject can be kept. Stays true until the budget grows or all meshes are dropped (a change to
+ * the whole mesh, a key edit drops only its range), the next frame built then tells again. */
 bool mesh_over_budget(Handle handle);
 /** The objects left out of the meshes, or the reasons why the subject is not cacheable. */
 Vector<Exclusion> exclusions(Handle handle);

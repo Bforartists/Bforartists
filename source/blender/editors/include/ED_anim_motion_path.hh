@@ -220,13 +220,16 @@ void refresh_now(bContext *C);
 /**
  * The rule of the two viewport switches, everything else refers to these two functions:
  *
- * - DISPLAY follows Show Overlays (and the Motion Paths checkbox in its drop-down): path lines,
- *   frame dots, ticks, key marks, rotation axes and tracers, onion skins and status notes. Without
- *   it nothing is drawn, and so nothing is lit or edited either.
- * - EDITING follows Show Gizmos: handles, highlights, the drags on points, lines and frame dots,
- *   double click, the smooth brush, the point menu, box select and the key operators. Without it
- *   the paths are read-only: drawn, with unlit key marks, and every click and drag goes to the
- *   active tool and to selection as if there was no path.
+ * - DISPLAY is what is drawn without the pointer, it follows Show Overlays (and the Motion Paths
+ *   checkbox in its drop-down): path lines, frame dots, ticks, key marks, rotation axes and
+ *   tracers, onion skins and status notes. Without it nothing is drawn, and so nothing is lit or
+ *   edited either.
+ * - Everything that reacts to the pointer follows Show Gizmos: handles, highlights, the drags on
+ *   points, lines and frame dots, double click, the smooth brush, the point menu, box select and
+ *   the key operators, and the hover display too (the hover onion skin, the rotation axes and
+ *   tracers around the hovered frame), as it needs the pick under the pointer, which is part of
+ *   editing. Without it the paths are read-only: drawn, with unlit key marks, and every click and
+ *   drag goes to the active tool and to selection as if there was no path.
  *
  * Pinning a path is display, it needs no gizmos.
  */
