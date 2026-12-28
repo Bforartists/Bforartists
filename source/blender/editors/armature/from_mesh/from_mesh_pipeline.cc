@@ -250,12 +250,7 @@ struct CentreMemo {
     bool thin;
   };
   Vector<Entry> entries;
-  /** #is_body of the mesh of this run, asked once. */
-  std::optional<bool> body;
 };
-
-/* Defined with the rules of Auto below, whose measures it shares. */
-static bool is_body(const AnalysisInput &in);
 
 namespace {
 
@@ -1433,8 +1428,6 @@ static RigResult analyse_once(const AnalysisInput &in,
     }
     const std::string prefix = multi ? letters(oi) + "." : "";
     bool has_roles = false;
-    /* BFA - body names (#7373): a table has no head and a fork no legs, see #is_body. */
-    const bool body = is_body(in);
     if (symmetric) {
       Vector<float> radii;
       for (const Chain &c : ch) {
@@ -1467,12 +1460,7 @@ static RigResult analyse_once(const AnalysisInput &in,
         }
       }
     }
-    /* BFA - body names (#7373): on a thing only the names go. The roles stay for the steps below,
-     * the bones lie where they lay. */
-    if (!body && !ch.is_empty()) {
-      ch[0].tail_from = -1;
-    }
-    name_chains(ch, prefix, has_roles && body);
+    name_chains(ch, prefix, has_roles);
     total_chains += ch.size();
     /* BFA - review 20 (#7373): with a body bone the limbs can join the main line beside the root
      * (ears of a head), the root keeps its bone to the ground then. */
@@ -1518,12 +1506,10 @@ static RigResult analyse_once(const AnalysisInput &in,
        * before the parts existed. */
       shape_limb_joints(pc, ch, pb, joints);
       /* BFA - shoulders (#7373): the arm chain starts where it meets the body's centre line, the
-       * shoulder is measured on the surface. Shoulders and heads are for bodies only. */
-      if (body) {
-        place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
-      }
+       * shoulder is measured on the surface. */
+      place_shoulders(pc, symmetric ? *bvh_f : bvh, ch, pb, joints);
       /* BFA - heads (#7373): the head of a standing body stands above its shoulders. */
-      if (body && symmetric) {
+      if (symmetric) {
         const int64_t heads_before = R.heads.size();
         place_heads(pc, ch, std::nullopt, pb, joints, R.heads);
         if (R.heads.size() == heads_before) {
@@ -1531,7 +1517,7 @@ static RigResult analyse_once(const AnalysisInput &in,
           place_animal_head(pc, ch, pb, joints, R.heads);
         }
       }
-      else if (body) {
+      else {
         /* BFA - heads round 2 (#7373): a posed body or one with a weapon. */
         place_plain_body(pc, in.local_x, ch, pb, joints, R.heads);
       }
@@ -2511,16 +2497,6 @@ constexpr float THING_PARTS_SQUARE_EDGES = 0.22f;
  * surface (the same share #detect_assembly asks for). Head, arms and legs that float apart are a
  * body with hidden joints: one stiff bone ran from hand to hand. A sword is at 0.75. */
 constexpr float THING_GROUP_SHARE = 0.6f;
-/** A mesh this thin gets no body names, if it also has square edges: a chandelier is at 0.017, a
- * battle axe and a garden fork at 0.019. The thinnest character of the tests, a low-poly woman, is
- * at 0.028. Square edges alone say nothing, a voxel character has as many as a chair. */
-constexpr float NO_BODY_THICKNESS = 0.025f;
-/** Smooth thin forms (insects, stick figures, single-sided sheets) keep their names: they are at
- * 0.01 and below, the things above at 0.08 and more. */
-constexpr float NO_BODY_SQUARE_EDGES = 0.05f;
-/** Clothes and the loose parts of a figure cut into pieces are as thin, but open surfaces: they
- * are at 0.057 and more, the built things above at 0.03 and less. */
-constexpr float NO_BODY_OPEN_EDGES = 0.045f;
 /** A box-like mesh needs this many parts to be taken apart without being a figure. Large ones: the
  * eyes and the mouth on one box are its decoration (a bee has 2 large parts of 9). */
 constexpr int BOX_PARTS_MIN = 8;
@@ -2647,27 +2623,6 @@ static bool loses_outer_shells(const TriMeshRef &mesh,
     }
   }
   return lost >= 2;
-}
-
-/**
- * BFA - body names (#7373): false for a thing. A very thin, closed built one gets no names like `spine`,
- * `head` or `leg`, and no shoulders and head bones: its mirrored pairs are not arms and legs.
- * Measured on the mesh, not on the rig: the bones of an anvil or a fork look like those of an
- * animal. Thicker things still get names, no measure tells them from a blocky character.
- */
-static bool is_body(const AnalysisInput &in)
-{
-  if (in.memo != nullptr && in.memo->body.has_value()) {
-    return *in.memo->body;
-  }
-  const ShapeMeasures measures = measure_shape(in.mesh);
-  const bool body = !(measures.thickness <= NO_BODY_THICKNESS &&
-                      measures.square_edges >= NO_BODY_SQUARE_EDGES &&
-                      measures.open_edges < NO_BODY_OPEN_EDGES);
-  if (in.memo != nullptr) {
-    in.memo->body = body;
-  }
-  return body;
 }
 
 /** BFA - Auto rules (#7373): share of the surface in the largest group of touching parts. */
