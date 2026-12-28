@@ -1052,10 +1052,13 @@ def built_asset_snaps():
 
 # --------------------------------------------------------------------------------------------- the interface
 class Layout:
-    """takes every call a draw function makes and records the words, the operators and the properties"""
+    """takes every call a draw function makes and records the words, the operators, the properties and widths kept"""
 
     def __init__(self, log):
-        self.log = log
+        self.__dict__["log"] = log
+
+    def __setattr__(self, name, value):
+        self.log.append((name, [], {"value": value}))
 
     def __getattr__(self, name):
         def call(*a, **k):
@@ -1128,22 +1131,58 @@ def interface():
     shelf = adjust_ui.VIEW3D_PT_bfa_rig_tools_build.shown(None, context)
     ids = [e[0] for e in shelf if e]
     check("the tool shelf has Mirror and Snap", "bfa_rig.asset_mirror" in ids and "bfa_rig.snap_toggle" in ids, ids=ids)
-    log = []
-    header = types.SimpleNamespace(layout=Layout(log))
     wide = types.SimpleNamespace(type='TOOL_HEADER', width=1600)
     view = types.SimpleNamespace(region=wide, preferences=context.preferences, mode=context.mode, scene=context.scene,
                                  edit_object=context.edit_object, workspace=context.workspace,
                                  window_manager=context.window_manager)
-    adjust_ui.draw_side_header(header, view)
-    ops_ = operators(log)
-    check("appended to the tool settings: Snap and the flips, no Mirror",
-          ops_[:1] == ["bfa_rig.snap_toggle"] and "bfa_rig.adjust_flip" in ops_
-          and "bfa_rig.asset_mirror" not in ops_, ops=ops_)
-    check("the Snap button is drawn pressed as Snap is on",
-          [k.get("depress") for m, w, k in log if m == "operator"][:1] == [context.scene.bfa_rig_snap])
     log = []
-    adjust_ui._bar(Layout(log), view)
-    check("Mirror is not drawn twice in the tool settings", "bfa_rig.asset_mirror" not in operators(log))
+    adjust_ui.draw_settings(Layout(log), view)
+    ops_ = operators(log)
+    check("the tool's own group in order: Snap and the flips after the handle steps, Remove last, no Mirror",
+          ops_ == ["bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.adjust_undo", "bfa_rig.adjust_redo",
+                   "bfa_rig.snap_toggle", "bfa_rig.adjust_flip", "bfa_rig.adjust_flip_bend", "bfa_rig.asset_adjust",
+                   "bfa_rig.asset_remove"], ops=ops_)
+    buttons = [(a[0], k) for n, a, k in log if n == "operator"]
+    snap = dict(buttons).get("bfa_rig.snap_toggle", {})
+    check("the Snap button is an icon, drawn pressed as Snap is on",
+          snap.get("text") == "" and snap.get("depress") == context.scene.bfa_rig_snap, snap=snap)
+    words = {i: k.get("text") for i, k in buttons}
+    check("a wide bar: the flips in words", (words.get("bfa_rig.adjust_flip"), words.get("bfa_rig.adjust_flip_bend"))
+          == ("Flip Root", "Flip Bend"), words=words)
+    appended = [f.__name__ for f in getattr(bpy.types.VIEW3D_HT_tool_header.draw, "_draw_funcs", [])
+                if f.__module__.startswith("bfa_rigging")]
+    check("nothing of the add-on is appended after Options", not appended, appended=appended)
+    narrow = types.SimpleNamespace(**vars(view))
+    narrow.region = types.SimpleNamespace(type='TOOL_HEADER', width=700)
+    log = []
+    adjust_ui.draw_settings(Layout(log), narrow)
+    words = {a[0]: k.get("text") for n, a, k in log if n == "operator"}
+    check("a narrow bar: the answers in words, the flips as icons",
+          (words.get("bfa_rig.adjust_apply"), words.get("bfa_rig.adjust_cancel"), words.get("bfa_rig.adjust_flip"),
+           words.get("bfa_rig.adjust_flip_bend")) == ("Build", "Cancel", "", ""), words=words)
+    for place, region_type in (("the sidebar's Tool tab", 'UI'), ("the Properties editor", 'WINDOW')):
+        other = types.SimpleNamespace(**vars(view))
+        other.region = types.SimpleNamespace(type=region_type, width=300)
+        log = []
+        adjust_ui.draw_settings(Layout(log), other)
+        check("%s: no operators, it holds properties only" % place, not log, log=log)
+
+    def kept(log):          # the room Cancel keeps, in buttons' heights
+        return [k["value"] for n, _a, k in log if n == "ui_units_x"]
+    log = []
+    adjust_ui.draw_settings(Layout(log), view)
+    one = kept(log)
+    kit.add("arm", "R")
+    said = {}
+    for bar in (view, narrow):
+        log = []
+        adjust_ui.draw_settings(Layout(log), bar)
+        if bar is view:
+            check("a wide bar: Cancel keeps the room of Cancel All, so undo and redo stay under the pointer",
+                  len(one) == 1 and one[0] > 3.0 and one == kept(log), one=one, two=kept(log))
+        said[bar.region.width] = {a[0]: k.get("text") for n, a, k in log if n == "operator"}["bfa_rig.adjust_cancel"]
+    check("two waiting: Cancel All, but a narrow bar keeps the width of Cancel",
+          said == {1600: "Cancel All", 700: "Cancel"}, said=said)
     mirror_beside_x(view)
     context.scene.bfa_rig_snap = True
     log = []

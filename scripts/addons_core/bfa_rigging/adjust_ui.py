@@ -6,8 +6,8 @@
 The operators of Build Rig from Assets and the places that show them.
 
   tool shelf (tab Rig)   the panel "Build Rig" with the operators, Armature Edit Mode only
-  tool settings          the active asset's name and the same operators as shorthand; Mirror to Other Side joined to
-                         the X-Axis Mirror button; Snap and the flips after Options; the options in the stock Options
+  tool settings          the active asset's name and the same operators as shorthand, Snap and the flips among them;
+                         Mirror to Other Side joined to the X-Axis Mirror button; the options in the stock Options
                          popover
   sidebar (tab Rig)      properties only, while the tool is active: the selected asset and the next drop
   Armature menu          the tool and its operators (sub-menu Armature Asset)
@@ -448,7 +448,7 @@ def entries(context):
 
 
 def flip_entries():
-    """the actions on the active asset that have their own button after Options"""
+    """the actions on the active asset that depend on what it is"""
     p = A.current()
     if p is None:
         return []
@@ -499,23 +499,51 @@ _WORDS = ("bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.test_back", 
 
 
 def _bar(layout, context):
-    """the operators as buttons of the tool settings bar"""
+    """the operators as buttons of the tool settings bar. Snap and the flips follow the handle steps; Remove is last
+    and apart, as it is destructive"""
+    from . import overlay
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
+    shown = entries(context)
+    own = [snap_entry(context)] + (flip_entries() if here(context) else [])
+    ids = [e[0] if e else None for e in shown]
+    if "bfa_rig.asset_remove" in ids:
+        shown.insert(ids.index("bfa_rig.asset_remove"), None)
+        i = ids.index("bfa_rig.asset_adjust")
+        shown[i:i] = own + [None]
+    else:          # what waits is on another armature
+        shown += [None] + own
     row = layout.row(align=True)
-    for e in entries(context):
+    for e in shown:
         if e is None:
             row = layout.row(align=True)
             continue
         idname, text, icon, kwargs = e
         if idname == "bfa_rig.asset_mirror":          # beside the X-Axis Mirror button: draw_mirror_beside_x
             continue
-        # a narrow bar keeps the answers in words and the rest as icons
-        put(row, idname, text if (w >= 1500 or idname in _WORDS) else "", icon, kwargs)
+        snap = idname == "bfa_rig.snap_toggle"
+        # a narrow bar keeps the answers in words and the rest as icons; Snap is an icon everywhere, as a magnet is
+        if snap or (w < 1500 and idname not in _WORDS):
+            text = ""
+        where = row
+        # a word that grows to "Cancel All" would push the buttons after it away from under the pointer: a second click
+        # on undo would land on redo. The button keeps the room of the longer word, as in the guide; a bar with no room
+        # to spare keeps the shorter word
+        if idname == "bfa_rig.adjust_cancel":
+            if w < 800:
+                text = "Cancel"
+            else:
+                where = row.row(align=True)
+                where.ui_units_x = overlay.width_of(iface_("Cancel All"), overlay.font()) / overlay.unit() + 1.8
+        put(where, idname, text, icon, kwargs, depress=snap and context.scene.bfa_rig_snap)
 
 
 def draw_settings(layout, context):
     """the tool settings of Build Rig from Assets: the active asset's name and the operators as shorthand. Options are
     in the stock Options popover (draw_options)"""
+    # the sidebar's Tool tab and the Properties editor call this too: they hold properties, and their Options panel
+    # has those
+    if context.region.type != 'TOOL_HEADER':
+        return
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
     p = A.current() if here(context) else None
     if p is not None and w >= 800:
@@ -535,21 +563,6 @@ def draw_mirror_beside_x(layout, context):
         return
     if here(context) and A.current() is not None:
         put(layout, "bfa_rig.asset_mirror", "", 'MOD_MIRROR', {})
-
-
-def draw_side_header(self, context):
-    """appended to the tool header, after Options: Snap and the active asset's flips"""
-    from . import tool
-    if not tool.build_on(context) or context.region.type != 'TOOL_HEADER':
-        return
-    w = context.region.width / max(0.5, context.preferences.view.ui_scale)
-    row = self.layout.row(align=True)
-    idname, _text, icon, kwargs = snap_entry(context)
-    put(row, idname, "", icon, kwargs, depress=context.scene.bfa_rig_snap)
-    if not here(context):
-        return
-    for idname, text, icon, kwargs in flip_entries():
-        put(row, idname, text if w >= 1500 else "", icon, kwargs)
 
 
 def draw_options(self, context):
@@ -767,12 +780,10 @@ def register():
                 'TRANSFORM_MOVE', 1)])
     for c in classes:
         bpy.utils.register_class(c)
-    bpy.types.VIEW3D_HT_tool_header.append(draw_side_header)
     bpy.types.VIEW3D_PT_tools_armatureedit_options.append(draw_options)
 
 
 def unregister():
-    bpy.types.VIEW3D_HT_tool_header.remove(draw_side_header)
     bpy.types.VIEW3D_PT_tools_armatureedit_options.remove(draw_options)
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
