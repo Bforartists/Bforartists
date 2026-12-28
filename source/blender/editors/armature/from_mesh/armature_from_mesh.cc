@@ -3853,7 +3853,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     DEG_relations_tag_update(bmain);
     ApplyRig apply_rig;
     apply_rig.armature = armature;
-    apply_rig.armature_world = armature_world;
     apply_rig.symmetric = rig.symmetric;
     apply_rig.plane_normal = rig.plane_normal;
     apply_notes = apply_transforms(
@@ -5256,9 +5255,8 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
   srna.add_bool("apply_transforms")
       .label("Apply Transforms")
       .description(
-          "Apply the rotation and scale of the meshes that are bound, so the meshes and the "
-          "armature have clean transforms. Nothing moves, the location stays. Where this is not "
-          "safe, the mesh is left as it is and the Info editor says why")
+          "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh "
+          "where this is not safe is skipped")
       .default_value(true);
   srna.add_bool("symmetry")
       .label("Symmetry")

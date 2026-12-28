@@ -12,7 +12,6 @@
 
 #include <string>
 
-#include "BLI_math_matrix_types.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_span.hh"
 #include "BLI_vector.hh"
@@ -27,9 +26,7 @@ struct Object;
 namespace ed::armature::from_mesh {
 
 struct ApplyRig {
-  /** The new armature and the world matrix it has after the run. */
   Object *armature = nullptr;
-  float4x4 armature_world = float4x4::identity();
   /** A symmetric rig: X-Mirror needs the armature's local X along this world normal. */
   bool symmetric = false;
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);

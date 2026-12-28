@@ -18,7 +18,9 @@
  *   changes: parent, parent inverse, location. Children and stored old parents (Remove gives them
  *   back) get the same matrix put in front of their parent inverse. No matrix is decomposed.
  * - A mesh is skipped with a notice, never an error, when that promise can not be kept. A mesh
- *   with modifiers is measured before and after and put back bit for bit when they differ.
+ *   with modifiers is measured before and after and put back bit for bit when they differ. What
+ *   can not be measured (another object reads the mesh, physics, a modifier that only renders or
+ *   is animated) is skipped by rule, see #reason_to_keep.
  */
 
 #include <algorithm>
@@ -48,10 +50,12 @@
 #include "BKE_fcurve_driver.h"
 #include "BKE_geometry_set.hh"
 #include "BKE_lib_id.hh"
+#include "BKE_lib_query.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
+#include "BKE_node.hh"
 #include "BKE_object.hh"
 #include "BKE_object_types.hh"
 
@@ -61,7 +65,9 @@
 #include "DNA_key_types.h"
 #include "DNA_mesh_types.h"
 #include "DNA_modifier_types.h"
+#include "DNA_object_force_types.h"
 #include "DNA_object_types.h"
+#include "DNA_particle_types.h"
 
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_query.hh"
@@ -161,6 +167,45 @@ bool has_enabled_constraint(const Object &ob)
   return false;
 }
 
+/** Rigid bodies and force fields read the object's axes and size. */
+bool has_physics(const Object &ob)
+{
+  return ob.rigidbody_object != nullptr || ob.rigidbody_constraint != nullptr ||
+         (ob.pd != nullptr && ob.pd->forcefield != PFIELD_NULL);
+}
+
+/** The scale of \a ob is the same in all directions. */
+bool is_scaled_evenly(const Object &ob)
+{
+  const float3x3 m = rotation_scale(ob);
+  const float3 lengths(
+      math::length(m.x_axis()), math::length(m.y_axis()), math::length(m.z_axis()));
+  return math::reduce_max(lengths) - math::reduce_min(lengths) <=
+         1e-4f * math::reduce_max(lengths);
+}
+
+/**
+ * The modifier \a md of another object gives the same result when rotation and scale of the mesh
+ * it reads move into the data. Shrinkwrap and Data Transfer search in the space of that mesh, so
+ * only without a distance and with an even scale. Not Surface Deform: it keeps the matrix of the
+ * bind, and Data Transfer may ignore the matrices.
+ */
+bool reads_only_the_surface(const ModifierData &md, const bool even_scale)
+{
+  if (md.type == eModifierType_Boolean) {
+    return true;
+  }
+  if (md.type == eModifierType_Shrinkwrap) {
+    return even_scale && reinterpret_cast<const ShrinkwrapModifierData &>(md).keepDist == 0.0f;
+  }
+  if (md.type == eModifierType_DataTransfer) {
+    const int flags = reinterpret_cast<const DataTransferModifierData &>(md).flags;
+    return even_scale && (flags & MOD_DATATRANSFER_OBSRC_TRANSFORM) &&
+           !(flags & MOD_DATATRANSFER_MAP_MAXDIST);
+  }
+  return false;
+}
+
 struct IdSearch {
   const ID *wanted;
   bool found;
@@ -168,12 +213,13 @@ struct IdSearch {
 
 /**
  * Something outside the object reads its rotation or scale: a constraint, a driver or a modifier
- * of another object (a Mirror or an Array that uses it). Modifiers that only read the other
- * object's surface in world space are fine.
+ * of another object (a Mirror or an Array that uses it), a node (Object Info, Texture Coordinate)
+ * or particles that make instances of it.
  */
 bool transform_is_used(Main &bmain, Object &ob)
 {
   IdSearch search = {&ob.id, false};
+  const bool even_scale = is_scaled_evenly(ob);
   auto constraint_cb = [](bConstraint * /*con*/, ID **idpoin, bool /*is_reference*/, void *data) {
     IdSearch &s = *static_cast<IdSearch *>(data);
     s.found |= *idpoin == s.wanted;
@@ -189,12 +235,7 @@ bool transform_is_used(Main &bmain, Object &ob)
       }
     }
     for (ModifierData &md : other.modifiers) {
-      if (ELEM(md.type,
-               eModifierType_Boolean,
-               eModifierType_Shrinkwrap,
-               eModifierType_DataTransfer,
-               eModifierType_SurfaceDeform))
-      {
+      if (reads_only_the_surface(md, even_scale)) {
         continue;
       }
       const ModifierTypeInfo *info = BKE_modifier_get_info(ModifierType(md.type));
@@ -209,6 +250,17 @@ bool transform_is_used(Main &bmain, Object &ob)
             &search);
       }
     }
+  }
+  auto link_cb = [&](LibraryIDLinkCallbackData *cb_data) {
+    search.found |= *cb_data->id_pointer == search.wanted;
+    return IDWALK_RET_NOP;
+  };
+  FOREACH_NODETREE_BEGIN (&bmain, ntree, owner) {
+    BKE_library_foreach_ID_link(&bmain, &ntree->id, link_cb, nullptr, IDWALK_READONLY);
+  }
+  FOREACH_NODETREE_END;
+  for (ParticleSettings &part : bmain.particles) {
+    BKE_library_foreach_ID_link(&bmain, &part.id, link_cb, nullptr, IDWALK_READONLY);
   }
   if (search.found) {
     return true;
@@ -237,59 +289,98 @@ bool transform_is_used(Main &bmain, Object &ob)
   return driven;
 }
 
-/** Why the values of \a ob stay, or null. Modifiers are measured later, see #apply_to_mesh. */
+const char *modifier_reason()
+{
+  return RPT_("Apply Transforms: skipped for %s - a modifier would change its result");
+}
+
+/** The settings of a modifier change over time: one measurement proves nothing. */
+bool has_animated_modifier(Object &ob)
+{
+  bool found = false;
+  BKE_fcurves_id_cb(&ob.id, [&](ID * /*id*/, FCurve *fcu) {
+    found |= StringRef(fcu->rna_path()).startswith("modifiers");
+  });
+  return found;
+}
+
+/**
+ * The effect of the modifier can not be measured by the vertices in the viewport: it only renders
+ * (a few of these give the same shape either way), or it changes something else in the space of
+ * the object.
+ */
+bool is_unmeasurable(const ModifierData &md)
+{
+  if (!(md.mode & (eModifierMode_Realtime | eModifierMode_Render))) {
+    return false;
+  }
+  if (md.type == eModifierType_NormalEdit) {
+    return true;
+  }
+  if (md.type == eModifierType_DataTransfer &&
+      !(reinterpret_cast<const DataTransferModifierData &>(md).flags &
+        MOD_DATATRANSFER_OBSRC_TRANSFORM))
+  {
+    return true;
+  }
+  return !(md.mode & eModifierMode_Realtime) && !ELEM(md.type,
+                                                      eModifierType_Armature,
+                                                      eModifierType_Subsurf,
+                                                      eModifierType_Triangulate,
+                                                      eModifierType_EdgeSplit,
+                                                      eModifierType_WeightedNormal);
+}
+
+/** Another object hangs on \a ob in a way #compensate can not make up for. */
+bool holds_others(Main &bmain, const Object &ob)
+{
+  if (ob.transflag & (OB_DUPLIVERTS | OB_DUPLIFACES)) {
+    /* The instances take the matrices of the children. */
+    return true;
+  }
+  for (const Object &child : bmain.objects) {
+    if (child.parent == &ob && (child.partype == PARVERT3 ||
+                                (parented_as_object(child.partype) && !ID_IS_EDITABLE(&child.id))))
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Why the values of \a ob stay, or null. Modifiers are measured later, see #apply_to_mesh. BFA -
+ * rare cases share a line, each line is translated.
+ */
 const char *reason_to_keep(Main &bmain, Object &ob)
 {
-  Mesh &mesh = *id_cast<Mesh *>(ob.data);
+  const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
   int users = 0;
   for (const Object &other : bmain.objects) {
     users += other.data == ob.data;
   }
-  if (users > 1) {
-    return RPT_("Apply Transforms: skipped for %s - its mesh data is used by other objects");
-  }
-  if (!ID_IS_EDITABLE(&ob.id) || !ID_IS_EDITABLE(&mesh.id) || ID_IS_OVERRIDE_LIBRARY(&ob.id) ||
-      ID_IS_OVERRIDE_LIBRARY(&mesh.id))
+  if (users > 1 || !ID_IS_EDITABLE(&ob.id) || !ID_IS_EDITABLE(&mesh.id) ||
+      ID_IS_OVERRIDE_LIBRARY(&ob.id) || ID_IS_OVERRIDE_LIBRARY(&mesh.id))
   {
-    return RPT_("Apply Transforms: skipped for %s - it is linked or a library override");
+    return RPT_("Apply Transforms: skipped for %s - its mesh data is shared or linked");
   }
-  if (has_animated_transform(ob)) {
-    return RPT_("Apply Transforms: skipped for %s - its rotation or scale is animated or driven");
-  }
-  if (has_enabled_constraint(ob)) {
-    return RPT_("Apply Transforms: skipped for %s - it has constraints");
+  if (has_animated_transform(ob) || has_enabled_constraint(ob) || has_physics(ob)) {
+    return RPT_(
+        "Apply Transforms: skipped for %s - animation, constraints or physics use its transforms");
   }
   if (from_selection::is_flat(float4x4(rotation_scale(ob)))) {
     return RPT_("Apply Transforms: skipped for %s - it is scaled flat");
   }
-  if (!BLI_listbase_is_empty(&ob.particlesystem)) {
-    return RPT_("Apply Transforms: skipped for %s - it has a particle system");
-  }
-  for (const ModifierData &md : ob.modifiers) {
-    if (md.type == eModifierType_Multires) {
-      return RPT_("Apply Transforms: skipped for %s - it has a Multiresolution modifier");
-    }
-  }
-  if (ob.transflag & (OB_DUPLIVERTS | OB_DUPLIFACES)) {
-    return RPT_("Apply Transforms: skipped for %s - it instances its children");
-  }
-  for (const Object &child : bmain.objects) {
-    if (child.parent != &ob) {
-      continue;
-    }
-    if (child.partype == PARVERT3) {
-      return RPT_(
-          "Apply Transforms: skipped for %s - an object is parented to three of its "
-          "vertices");
-    }
-    if (parented_as_object(child.partype) && !ID_IS_EDITABLE(&child.id)) {
-      return RPT_("Apply Transforms: skipped for %s - a linked object is parented to it");
-    }
-  }
-  if (transform_is_used(bmain, ob)) {
+  if (holds_others(bmain, ob) || transform_is_used(bmain, ob)) {
     return RPT_("Apply Transforms: skipped for %s - another object uses its rotation or scale");
   }
-  return nullptr;
+  /* Hair is stored against the faces. Multires: a failed check could not put the sculpted levels
+   * back exactly. */
+  bool keep = !BLI_listbase_is_empty(&ob.particlesystem) || has_animated_modifier(ob);
+  for (const ModifierData &md : ob.modifiers) {
+    keep |= md.type == eModifierType_Multires || is_unmeasurable(md);
+  }
+  return keep ? modifier_reason() : nullptr;
 }
 
 /**
@@ -300,26 +391,6 @@ bool needs_measure(const Object &ob)
 {
   for (const ModifierData &md : ob.modifiers) {
     if (md.type != eModifierType_Armature && (md.mode & eModifierMode_Realtime)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-/** A modifier that only renders can not be measured; these few give the same shape either way. */
-bool has_unmeasurable_modifier(const Object &ob)
-{
-  for (const ModifierData &md : ob.modifiers) {
-    if ((md.mode & eModifierMode_Realtime) || !(md.mode & eModifierMode_Render)) {
-      continue;
-    }
-    if (!ELEM(md.type,
-              eModifierType_Armature,
-              eModifierType_Subsurf,
-              eModifierType_Triangulate,
-              eModifierType_EdgeSplit,
-              eModifierType_WeightedNormal))
-    {
       return true;
     }
   }
@@ -510,11 +581,6 @@ const char *apply_to_mesh(bContext *C,
   if (const char *reason = reason_to_keep(bmain, ob)) {
     return reason;
   }
-  const char *modifier_reason = RPT_(
-      "Apply Transforms: skipped for %s - a modifier would change its result");
-  if (has_unmeasurable_modifier(ob)) {
-    return modifier_reason;
-  }
   Mesh &mesh = *id_cast<Mesh *>(ob.data);
   if (!needs_measure(ob)) {
     transform_mesh(ob, mesh, matrix);
@@ -522,7 +588,7 @@ const char *apply_to_mesh(bContext *C,
   else {
     const std::optional<Array<float3>> before = evaluated_world_vertices(C, ob);
     if (!before) {
-      return modifier_reason;
+      return modifier_reason();
     }
     const MeshBackup backup(ob, mesh);
     const bool flipped = transform_mesh(ob, mesh, matrix);
@@ -531,7 +597,7 @@ const char *apply_to_mesh(bContext *C,
       backup.restore(ob, mesh, flipped);
       DEG_id_tag_update(&mesh.id, ID_RECALC_GEOMETRY);
       DEG_id_tag_update(&ob.id, ID_RECALC_TRANSFORM | ID_RECALC_GEOMETRY);
-      return modifier_reason;
+      return modifier_reason();
     }
   }
   compensate(bmain, ob, float4x4(matrix), record_keys);
@@ -539,19 +605,9 @@ const char *apply_to_mesh(bContext *C,
   return nullptr;
 }
 
-/** What a bone parent contributes besides the armature: the bone at rest, at its head or tail. */
-float4x4 bone_matrix(const Bone &bone, const float head_tail_factor)
-{
-  float4x4 m(bone.arm_mat);
-  m.location() += float3(m.y_axis()) * bone.length * head_tail_factor;
-  return m;
-}
-
 /**
  * The new armature: it has no animation and no constraints, only values when it took over the
- * parent of the mesh or the heading of a mesh turned in Object Mode. X-Mirror works about the
- * local X of an armature, so a symmetric rig whose plane is not the X it would get keeps its
- * rotation and applies only its scale.
+ * parent of the mesh or the heading of a mesh turned in Object Mode.
  */
 void apply_to_armature(Main &bmain,
                        const ApplyRig &rig,
@@ -559,28 +615,31 @@ void apply_to_armature(Main &bmain,
                        Vector<std::string> &r_lines)
 {
   Object &ob = *rig.armature;
-  bArmature &arm = *id_cast<bArmature *>(ob.data);
-  const float3x3 full = rotation_scale(ob);
-  if (is_identity_3x3(full) || from_selection::is_flat(float4x4(full)) ||
-      math::determinant(full) < 0.0f)
-  {
-    /* Negative: under a mirrored parent. Bones can not be mirrored by their matrix. */
+  const float3x3 matrix = rotation_scale(ob);
+  if (is_identity_3x3(matrix)) {
     return;
   }
-  float3x3 matrix = full;
-  bool keep_rotation = false;
-  if (rig.symmetric) {
-    float4x4 basis;
-    BKE_object_to_mat4(&ob, basis.ptr());
-    const float4x4 without = rig.armature_world * math::invert(basis) *
-                             math::from_location<float4x4>(basis.location());
-    keep_rotation = std::abs(math::dot(math::normalize(float3(without.x_axis())),
-                                       math::normalize(rig.plane_normal))) < 0.9999f;
+  if (ob.parent != nullptr) {
+    /* The values only make up for the parent. The parent inverse takes them, so the matrix of the
+     * rig in the world does not change: moved into the bones, the scale of the parent would show
+     * in the rig, and an uneven one shears every posed bone. */
+    const float4x4 place = math::from_location<float4x4>(float3(ob.loc));
+    const float4x4 inverse = float4x4(ob.parentinv) * place * float4x4(matrix) *
+                             math::invert(place);
+    copy_m4_m4(ob.parentinv, inverse.ptr());
+    clear_rotation(ob);
+    clear_scale(ob);
+    DEG_id_tag_update(&ob.id, ID_RECALC_TRANSFORM);
+    return;
   }
-  if (keep_rotation) {
-    float scale[3][3];
-    BKE_object_scale_to_mat3(&ob, scale);
-    matrix = float3x3(scale);
+  /* Without a parent there is only a rotation. X-Mirror works about the local X of the armature,
+   * which is the X of the world once the rotation is gone. A symmetric rig with another plane
+   * keeps it. Turning the bones can not help, they have to stay where the mesh is. Measured as
+   * the sine of the angle: half a degree already puts the hands of a grown figure 15 mm off when
+   * a side is mirrored in Edit Mode. */
+  if (rig.symmetric && math::length(math::cross(float3(1.0f, 0.0f, 0.0f),
+                                                math::normalize(rig.plane_normal))) > 1e-4f)
+  {
     /* Without a mesh that had values, the rotation does not come from the user's: a shape that
      * faces along X is mirrored across Y. Nothing to tell then. */
     if (tell) {
@@ -588,32 +647,12 @@ void apply_to_armature(Main &bmain,
           RPT_("Apply Transforms: rotation of %s kept - X-Mirror needs it"),
           from_selection::short_name(ob)));
     }
-    if (is_identity_3x3(matrix)) {
-      return;
-    }
+    return;
   }
-  /* Bone matrices hold no scale: children of bones need the difference. */
-  Vector<std::pair<Object *, float4x4>> on_bones;
-  for (Object &child : bmain.objects) {
-    if (child.parent == &ob && child.partype == PARBONE) {
-      if (const Bone *bone = BKE_armature_find_bone_name(&arm, child.parsubstr)) {
-        on_bones.append(
-            {&child, float4x4(matrix) * bone_matrix(*bone, child.parent_bone_head_tail_factor)});
-      }
-    }
-  }
+  bArmature &arm = *id_cast<bArmature *>(ob.data);
   BKE_armature_transform(&arm, float4x4(matrix).ptr(), true);
-  if (!keep_rotation) {
-    clear_rotation(ob);
-  }
-  clear_scale(ob);
-  for (const auto &[child, before] : on_bones) {
-    const Bone *bone = BKE_armature_find_bone_name(&arm, child->parsubstr);
-    multiply_parent_inverse(math::invert(bone_matrix(*bone, child->parent_bone_head_tail_factor)) *
-                                before,
-                            child->parentinv);
-    DEG_id_tag_update(&child->id, ID_RECALC_TRANSFORM);
-  }
+  clear_rotation(ob);
+  /* What hangs on a bone stays: the bones turned with the matrix. */
   for (Object &child : bmain.objects) {
     if (child.parent == &ob && parented_as_object(child.partype)) {
       multiply_parent_inverse(float4x4(matrix), child.parentinv);
