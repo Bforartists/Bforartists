@@ -1,19 +1,38 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg version="1.1" width="1600" height="1600" viewBox="0 0 1600 1600" xmlns="http://www.w3.org/2000/svg">
-  <!-- Quick Bendy Bone: the bone shape of the other bone icons, bent along a curve, in active orange. -->
-  <!-- Dark outline: the same shapes, wider. -->
-  <g fill="#323232" stroke="#323232">
-    <path d="M 420,1180 C 420,720 720,420 1180,420" fill="none" stroke-width="400" stroke-linecap="round"/>
-    <circle cx="300" cy="1180" r="290" stroke="none"/>
-    <circle cx="580" cy="1270" r="290" stroke="none"/>
-    <circle cx="1180" cy="300" r="290" stroke="none"/>
-    <circle cx="1270" cy="580" r="290" stroke="none"/>
+  <!-- Quick Bendy Bone: the white bone of bone_data.svg, bent, with the curve and handle dots of bend.svg. -->
+  <g transform="translate(0,0)" fill="#323232">
+    <path d="M 330,950 C 330,560 560,330 950,330" fill="none" stroke="#323232" stroke-width="380" stroke-linecap="round"/>
+    <circle cx="240" cy="940" r="240"/>
+    <circle cx="420" cy="1030" r="240"/>
+    <circle cx="940" cy="240" r="240"/>
+    <circle cx="1030" cy="420" r="240"/>
   </g>
-  <g fill="#fea900">
-    <path d="M 420,1180 C 420,720 720,420 1180,420" fill="none" stroke="#fea900" stroke-width="240" stroke-linecap="round"/>
-    <circle cx="300" cy="1180" r="200"/>
-    <circle cx="580" cy="1270" r="200"/>
-    <circle cx="1180" cy="300" r="200"/>
-    <circle cx="1270" cy="580" r="200"/>
+  <g transform="translate(60,60)" fill="#323232">
+    <path d="M 330,950 C 330,560 560,330 950,330" fill="none" stroke="#323232" stroke-width="380" stroke-linecap="round"/>
+    <circle cx="240" cy="940" r="240"/>
+    <circle cx="420" cy="1030" r="240"/>
+    <circle cx="940" cy="240" r="240"/>
+    <circle cx="1030" cy="420" r="240"/>
   </g>
+  <g transform="translate(60,60)" fill="#999999">
+    <path d="M 330,950 C 330,560 560,330 950,330" fill="none" stroke="#999999" stroke-width="200" stroke-linecap="round"/>
+    <circle cx="240" cy="940" r="150"/>
+    <circle cx="420" cy="1030" r="150"/>
+    <circle cx="940" cy="240" r="150"/>
+    <circle cx="1030" cy="420" r="150"/>
+  </g>
+  <g transform="translate(0,0)" fill="#fefefe">
+    <path d="M 330,950 C 330,560 560,330 950,330" fill="none" stroke="#fefefe" stroke-width="200" stroke-linecap="round"/>
+    <circle cx="240" cy="940" r="150"/>
+    <circle cx="420" cy="1030" r="150"/>
+    <circle cx="940" cy="240" r="150"/>
+    <circle cx="1030" cy="420" r="150"/>
+  </g>
+    <path d="M 900,1350 C 900,1130 1130,900 1350,900" fill="none" stroke="#323232" stroke-width="310"/>
+    <path d="M 900,1350 C 900,1130 1130,900 1350,900" fill="none" stroke="#98cbfe" stroke-width="150"/>
+    <circle cx="900" cy="1350" r="200" fill="#653200"/>
+    <circle cx="900" cy="1350" r="130" fill="#fe9832"/>
+    <circle cx="1350" cy="900" r="200" fill="#653200"/>
+    <circle cx="1350" cy="900" r="130" fill="#fe9832"/>
 </svg>

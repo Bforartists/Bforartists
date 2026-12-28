@@ -1584,8 +1584,6 @@ DEF_ICON_COLOR(PROP_ON)  /*bfa- don't change the order of the prop icons*/
 DEF_ICON_COLOR(PROP_CON) /*bfa- don't change the order of the prop icons*/
 
 DEF_ICON_COLOR(PROP_PROJECTED)
-/* BFA - own icon for Quick Bendy Bone, see space_view3d.py (#7292). */
-DEF_ICON_COLOR(QUICK_BENDY_BONE)
 DEF_ICON_COLOR(PROTECT)
 DEF_ICON_COLOR(PUSH_POSE)
 DEF_ICON_COLOR(PUSH_PULL)
@@ -1595,6 +1593,8 @@ DEF_ICON_COLOR(PUSH_PULL)
 DEF_ICON_COLOR(QUADVIEW)
 DEF_ICON_COLOR(QUATERNION_TO_ROTATION)
 DEF_ICON_COLOR(QUESTION)
+/* BFA - own icon for Quick Bendy Bone, see space_view3d.py (#7292). */
+DEF_ICON_COLOR(QUICK_BENDY_BONE)
 DEF_ICON_COLOR(QUIT)
 
 /* letter R */
