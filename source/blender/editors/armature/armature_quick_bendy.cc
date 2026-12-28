@@ -29,8 +29,10 @@
  *   handles) goes on with a new bone at the same place. What cannot follow is named in a report.
  * - Where no new bone can stand in for a replaced one without a change (a point on the curve
  * between two controls, or other axes), a hidden anchor bone holds the old place and rides on the
- * bendy bone through an Armature constraint. An anchor has NO parent: the constraint carries the
- * whole transform of the bendy bone, a parent would add it twice.
+ * bendy bone through an Armature constraint. Follow B-Bone on the constraint of the user itself is
+ * not enough: the curve of a merged chain misses the old joints, so its target would jump at rest.
+ * Anchors are only made for something that needs one. An anchor has NO parent: the constraint
+ * carries the whole transform of the bendy bone, a parent would add it twice.
  * - Only the bendy bones deform. A bendy bone is never the parent of its tail control (Stretch To
  *   would depend on itself).
  */
@@ -45,6 +47,7 @@
 #include "BLI_function_ref.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
+#include "BLI_math_base.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_matrix_c.hh"
 #include "BLI_math_rotation_c.hh"
@@ -73,6 +76,7 @@
 #include "BKE_library.hh"
 #include "BKE_main.hh"
 #include "BKE_modifier.hh"
+#include "BKE_node.hh"
 #include "BKE_object.hh"
 #include "BKE_object_deform.h"
 #include "BKE_report.hh"
@@ -85,7 +89,9 @@
 #include "DNA_mesh_types.h"
 #include "DNA_meshdata_types.h"
 #include "DNA_modifier_types.h"
+#include "DNA_node_types.h"
 #include "DNA_object_types.h"
+#include "DNA_particle_types.h"
 
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_build.hh"
@@ -120,7 +126,9 @@ static constexpr const char *COLLECTION_DEFORM = "Bendy Deform";
 static constexpr const char *COLLECTION_ANCHORS = "Bendy Anchors";
 static constexpr const char *FOLLOW_NAME = "Bendy Follow";
 static constexpr const char *STRETCH_NAME = "Bendy Stretch";
-static constexpr int CONTROL_PALETTE = 4; /* Theme color set 04, green. */
+/* Theme color sets, the same meaning as in Armature from Mesh: center orange, left blue, right
+ * red. Not green: that is how Pose Mode draws the bendy bones, as bones with a constraint. */
+static constexpr int PALETTE_CENTER = 2, PALETTE_LEFT = 4, PALETTE_RIGHT = 1;
 
 enum class Action : int { Auto = 0, Convert = 1, Grow = 2 };
 enum class GrowFrom : int { Tail = 0, Head = 1 };
@@ -465,6 +473,17 @@ struct NewBone {
   bool control = false;
 };
 
+/** The color set of a control, by the side its name ends with. */
+static int control_palette(const StringRef name)
+{
+  std::string base, side;
+  qb::split_side(name, base, side);
+  if (side.size() < 2) {
+    return PALETTE_CENTER;
+  }
+  return ELEM(side[1], 'L', 'l') ? PALETTE_LEFT : PALETTE_RIGHT;
+}
+
 /** The new bone nearest to `point`. A control wins a tie: what hung on a joint hangs on it. */
 static EditBone *nearest_new(const Span<NewBone> bones, const float3 &point)
 {
@@ -610,7 +629,7 @@ static void write_plan(bArmature &arm,
       EditBone *eb = add_bone(arm, b.name, b.pos, b.pos + b.tangent * control_length, b.zref);
       eb->flag |= BONE_NO_DEFORM;
       eb->xwidth = eb->zwidth = width;
-      eb->color.palette_index = CONTROL_PALETTE;
+      eb->color.palette_index = control_palette(b.name);
       eb->drawtype = ARM_DRAW_TYPE_B_BONE;
       ANIM_armature_bonecoll_assign_editbone(control_collection, eb);
       eb->parent = j == 0 ? control_parent : r_controls[j - 1];
@@ -963,10 +982,10 @@ static FCurve &new_curve(animrig::Channelbag &channels,
 }
 
 /**
- * The new curves of a property whose new components are sums of the old ones (location, quaternion:
- * a turned rest frame is a linear map on both). Keys, handles and segment types are those of the
- * old curves, so the motion is the same at every frame. `missing` are the values of the components
- * that have no curve.
+ * The new curves of a property whose new components are sums of the old ones (location,
+ * quaternion: a turned rest frame is a linear map on both). Keys, handles and segment types are
+ * those of the old curves, so the motion is the same at every frame. `missing` are the values of
+ * the components that have no curve.
  */
 static void sum_curves(animrig::Channelbag &channels,
                        Main &bmain,
@@ -1054,15 +1073,16 @@ static bool same_cycles(const Span<const FCurve *> curves)
  * New keys on the given frames. The handles are fitted to the slope that `value_at` has on each
  * side of a key, so the motion between the keys stays close to the converted motion.
  */
-static void set_keys(animrig::Channelbag &channels,
-                     Main &bmain,
-                     const std::string &path,
-                     const PropertySubType subtype,
-                     const std::string &group,
-                     const Span<KeyFrame> frames,
-                     const int components,
-                     const FunctionRef<void(float frame, const float *near, float *r_value)> value_at,
-                     const FCurve *model)
+static Vector<FCurve *> set_keys(
+    animrig::Channelbag &channels,
+    Main &bmain,
+    const std::string &path,
+    const PropertySubType subtype,
+    const std::string &group,
+    const Span<KeyFrame> frames,
+    const int components,
+    const FunctionRef<void(float frame, const float *near, float *r_value)> value_at,
+    const FCurve *model)
 {
   const int keys_num = int(frames.size());
   Vector<float> values(keys_num * components);
@@ -1083,8 +1103,10 @@ static void set_keys(animrig::Channelbag &channels,
       }
     }
   }
+  Vector<FCurve *> curves;
   for (const int i : IndexRange(components)) {
     FCurve &fcu = new_curve(channels, bmain, path, i, subtype, group, keys_num);
+    curves.append(&fcu);
     for (const int k : IndexRange(keys_num)) {
       BezTriple &bezt = fcu.bezt[k];
       const float frame = frames[k].frame;
@@ -1113,6 +1135,7 @@ static void set_keys(animrig::Channelbag &channels,
     }
     BKE_fcurve_handles_recalc(fcu);
   }
+  return curves;
 }
 
 /**
@@ -1244,7 +1267,7 @@ static void move_keys(Main &bmain,
       /* Euler orders are the positive rotation modes. */
       const int components = is_location ? 3 : (st->rotmode > 0) ? 3 : 4;
       const Vector<const FCurve *> curves = curves_of(property, components);
-      const PropertySubType subtype = is_location                     ? PROP_TRANSLATION :
+      const PropertySubType subtype = is_location                  ? PROP_TRANSLATION :
                                       st->rotmode == ROT_MODE_QUAT ? PROP_QUATERNION :
                                       st->rotmode > 0              ? PROP_EULER :
                                                                      PROP_AXISANGLE;
@@ -1261,21 +1284,21 @@ static void move_keys(Main &bmain,
                    subtype,
                    move.new_name,
                    curves,
-                   is_location ? Span<float>(st->loc, 3) :
+                   is_location                  ? Span<float>(st->loc, 3) :
                    st->rotmode == ROT_MODE_QUAT ? Span<float>(st->quat, 4) :
                                                   Span<float>(axis_angle, 4),
                    is_location ? moved_location : linear,
                    cycles);
         continue;
       }
-      resampled = true;
       const FCurve *model = nullptr;
       for (const FCurve *fcu : curves) {
         model = model ? model : fcu;
       }
 
-      /* The key frames. Where Euler angles turn more than 90 degrees between two of them, frames in
-       * between every 45 degrees: a turned frame mixes the angles, two keys would not hold it. */
+      /* The key frames. Where Euler angles turn more than 90 degrees between two of them, frames
+       * in between every 45 degrees: a turned frame mixes the angles, two keys would not hold it.
+       */
       Vector<KeyFrame> at = {frames.first()};
       for (const int k : IndexRange(1, std::max<int64_t>(frames.size() - 1, 0))) {
         const float from = frames[k - 1].frame;
@@ -1342,15 +1365,50 @@ static void move_keys(Main &bmain,
           copy_v3_v3(r_value, euler);
         }
       };
-      set_keys(*channels,
-               bmain,
-               new_prefix + property,
-               subtype,
-               move.new_name,
-               at,
-               components,
-               value_at,
-               cycles ? model : nullptr);
+      const Vector<FCurve *> written = set_keys(*channels,
+                                                bmain,
+                                                new_prefix + property,
+                                                subtype,
+                                                move.new_name,
+                                                at,
+                                                components,
+                                                value_at,
+                                                cycles ? model : nullptr);
+
+      /* Report a difference between the keys only where it can be seen: half a degree, or half a
+       * percent of the way a location moves. */
+      const float from = at.first().frame, to = at.last().frame;
+      const int samples_num = std::clamp(int(to - from), 1, 1000);
+      float difference = 0.0f, largest = 0.0f;
+      for (const int k : IndexRange(samples_num + 1)) {
+        const float frame = from + (to - from) * float(k) / float(samples_num);
+        float expected[4] = {}, found[4] = {};
+        value_at(frame, nullptr, expected);
+        for (const int i : IndexRange(components)) {
+          found[i] = evaluate_fcurve(written[i], frame);
+        }
+        if (is_location) {
+          difference = std::max(difference, len_v3v3(expected, found));
+          largest = std::max(largest, len_v3(expected));
+          continue;
+        }
+        float a[4], b[4];
+        for (const bool is_found : {false, true}) {
+          const float *value = is_found ? found : expected;
+          float *quat = is_found ? b : a;
+          if (st->rotmode == ROT_MODE_QUAT) {
+            normalize_qt_qt(quat, value);
+          }
+          else if (st->rotmode == ROT_MODE_AXISANGLE) {
+            axis_angle_to_quat(quat, value + 1, value[0]);
+          }
+          else {
+            eulO_to_quat(quat, value, st->rotmode);
+          }
+        }
+        difference = std::max(difference, 2.0f * math::safe_acos(std::abs(dot_qtqt(a, b))));
+      }
+      resampled |= difference > (is_location ? 0.005f * largest : DEG2RADF(0.5f));
     }
     for (FCurve *fcu : used) {
       channels->fcurve_remove(*fcu);
@@ -1418,9 +1476,9 @@ enum class Need : int {
   Point,
   /** A point and the directions of the axes. */
   Frame,
-  /** The whole rest matrix: hooks and drivers reading where the bone is. */
+  /** The whole rest matrix: UV Warp, Warp and drivers reading where the bone is. */
   Matrix,
-  /** Follows the bone as if parented to it (Child Of). */
+  /** Follows the bone as if parented to it, with an inverse to correct (Child Of, Hook). */
   Rigid,
   /** The Armature constraint, it binds to the curve of a bendy bone by itself. */
   Armature,
@@ -1433,10 +1491,7 @@ using BoneTargetFn = FunctionRef<BoneTarget(StringRef bone, float head_tail, Nee
 
 static Need constraint_need(const bConstraint &con)
 {
-  if (!ELEM(con.tarspace,
-            CONSTRAINT_SPACE_WORLD,
-            CONSTRAINT_SPACE_POSE,
-            CONSTRAINT_SPACE_CUSTOM))
+  if (!ELEM(con.tarspace, CONSTRAINT_SPACE_WORLD, CONSTRAINT_SPACE_POSE, CONSTRAINT_SPACE_CUSTOM))
   {
     return Need::Local;
   }
@@ -1549,7 +1604,10 @@ static void redirect_constraints(Main &bmain,
   }
 }
 
-/** Point the bone targets of Hook, UV Warp and Warp modifiers at the new bones. */
+/**
+ * Point the bone targets of Hook, UV Warp and Warp modifiers at the new bones. An empty name from
+ * `target_of` leaves the modifier as it is, #find_references names it.
+ */
 static void redirect_modifiers(Main &bmain,
                                const Set<Object *> &users,
                                const Map<std::string, float4x4> &old_rests,
@@ -1562,12 +1620,22 @@ static void redirect_modifiers(Main &bmain,
       continue;
     }
     bool changed = false;
-    const auto redirect = [&](const Object *target_ob, char *bone, const size_t bone_maxncpy) {
-      if (!users.contains(const_cast<Object *>(target_ob)) || !old_rests.contains(bone)) {
+    const auto redirect = [&](const Object *target_ob,
+                              char *bone,
+                              const size_t bone_maxncpy,
+                              float (*inverse)[4] = nullptr) {
+      const float4x4 *old_rest = users.contains(const_cast<Object *>(target_ob)) ?
+                                     old_rests.lookup_ptr(bone) :
+                                     nullptr;
+      if (!old_rest) {
         return;
       }
-      const BoneTarget target = target_of(bone, 0.0f, Need::Matrix);
-      if (!dry_run) {
+      const BoneTarget target = target_of(bone, 0.0f, inverse ? Need::Rigid : Need::Matrix);
+      if (!dry_run && !target.name.empty()) {
+        if (inverse) {
+          const float4x4 corrected = math::invert(target.rest) * *old_rest * float4x4(inverse);
+          copy_m4_m4(inverse, corrected.ptr());
+        }
         BLI_strncpy_utf8(bone, target.name.c_str(), bone_maxncpy);
         changed = true;
         r_count++;
@@ -1576,7 +1644,7 @@ static void redirect_modifiers(Main &bmain,
     for (ModifierData &md : ob.modifiers) {
       if (md.type == eModifierType_Hook) {
         HookModifierData &hook = reinterpret_cast<HookModifierData &>(md);
-        redirect(hook.object, hook.subtarget, sizeof(hook.subtarget));
+        redirect(hook.object, hook.subtarget, sizeof(hook.subtarget), hook.parentinv);
       }
       else if (md.type == eModifierType_UVWarp) {
         UVWarpModifierData &warp = reinterpret_cast<UVWarpModifierData &>(md);
@@ -1692,11 +1760,12 @@ static void redirect_drivers(Main &bmain,
   });
 }
 
-/** Constraints and drivers anywhere that name one of `bones` of one of `users`. */
+/** Constraints, modifiers and drivers anywhere that name one of `bones` of one of `users`. */
 static void find_references(Main &bmain,
                             const Set<Object *> &users,
                             const Set<std::string> &bones,
                             VectorSet<std::string> &r_constraints,
+                            VectorSet<std::string> &r_modifiers,
                             VectorSet<std::string> &r_drivers)
 {
   const auto check_constraints = [&](ListBaseT<bConstraint> &constraints, const char *owner) {
@@ -1716,11 +1785,26 @@ static void find_references(Main &bmain,
   for (Object &ob : bmain.objects) {
     check_constraints(ob.constraints, ob.id.name + 2);
     for (const ModifierData &md : ob.modifiers) {
+      const auto names_bone = [&](Object *target_ob, const char *bone) {
+        return users.contains(target_ob) && bones.contains(bone);
+      };
+      bool hit = false;
       if (md.type == eModifierType_Hook) {
         const HookModifierData &hook = reinterpret_cast<const HookModifierData &>(md);
-        if (users.contains(hook.object) && bones.contains(hook.subtarget)) {
-          r_constraints.add(std::string(ob.id.name + 2) + " > " + md.name);
-        }
+        hit = names_bone(hook.object, hook.subtarget);
+      }
+      else if (md.type == eModifierType_UVWarp) {
+        const UVWarpModifierData &warp = reinterpret_cast<const UVWarpModifierData &>(md);
+        hit = names_bone(warp.object_src, warp.bone_src) ||
+              names_bone(warp.object_dst, warp.bone_dst);
+      }
+      else if (md.type == eModifierType_Warp) {
+        const WarpModifierData &warp = reinterpret_cast<const WarpModifierData &>(md);
+        hit = names_bone(warp.object_from, warp.bone_from) ||
+              names_bone(warp.object_to, warp.bone_to);
+      }
+      if (hit) {
+        r_modifiers.add(std::string(ob.id.name + 2) + " > " + md.name);
       }
     }
     if (ob.pose) {
@@ -1785,6 +1869,26 @@ static void string_properties(const IDProperty &prop, const FunctionRef<void(con
   }
 }
 
+/** Every text typed into a node of a tree and its groups: a Named Attribute can read a group. */
+static void node_strings(const bNodeTree *tree,
+                         Set<const bNodeTree *> &seen,
+                         const FunctionRef<void(const char *)> fn)
+{
+  if (!tree || !seen.add(tree)) {
+    return;
+  }
+  for (const bNode &node : tree->nodes) {
+    for (const bNodeSocket &socket : node.inputs) {
+      if (socket.type == SOCK_STRING && socket.default_value) {
+        fn(static_cast<const bNodeSocketValueString *>(socket.default_value)->value);
+      }
+    }
+    if (node.type_legacy == NODE_GROUP) {
+      node_strings(reinterpret_cast<const bNodeTree *>(node.id), seen, fn);
+    }
+  }
+}
+
 /**
  * The names among `bones` that something reads as a vertex group of this mesh: modifiers of the
  * objects using it (Mask, Hook, ...), Geometry Nodes inputs, shape keys and constraints that
@@ -1830,8 +1934,7 @@ static void groups_in_use(Main &bmain,
     if (ob.data != mesh_ob.data) {
       continue;
     }
-    for (ModifierData &md : ob.modifiers) {
-      PointerRNA ptr = RNA_pointer_create_discrete(&ob.id, RNA_Modifier, &md);
+    const auto use_groups_of = [&](PointerRNA &ptr) {
       RNA_STRUCT_BEGIN (&ptr, prop) {
         if (RNA_property_type(prop) == PROP_STRING &&
             StringRef(RNA_property_identifier(prop)).find("vertex_group") != StringRef::not_found)
@@ -1840,8 +1943,30 @@ static void groups_in_use(Main &bmain,
         }
       }
       RNA_STRUCT_END;
-      if (md.type == eModifierType_Nodes && md.system_properties) {
-        string_properties(*md.system_properties, use);
+    };
+    for (ParticleSystem &psys : ob.particlesystem) {
+      PointerRNA ptr = RNA_pointer_create_discrete(&ob.id, RNA_ParticleSystem, &psys);
+      use_groups_of(ptr);
+    }
+    for (ModifierData &md : ob.modifiers) {
+      PointerRNA ptr = RNA_pointer_create_discrete(&ob.id, RNA_Modifier, &md);
+      use_groups_of(ptr);
+      /* Cloth, soft body and fluid keep their groups (a pinned cape) one level down. */
+      for (const char *name : {"settings", "collision_settings", "flow_settings"}) {
+        PropertyRNA *prop = RNA_struct_find_property(&ptr, name);
+        if (prop && RNA_property_type(prop) == PROP_POINTER) {
+          PointerRNA settings = RNA_property_pointer_get(&ptr, prop);
+          if (settings.data) {
+            use_groups_of(settings);
+          }
+        }
+      }
+      if (md.type == eModifierType_Nodes) {
+        if (md.system_properties) {
+          string_properties(*md.system_properties, use);
+        }
+        Set<const bNodeTree *> seen;
+        node_strings(reinterpret_cast<const NodesModifierData &>(md).node_group, seen, use);
       }
     }
   }
@@ -2174,10 +2299,14 @@ static EditBone *anchor_bone(Job &job, const EditBone &old, const float head_tai
   eb->flag &= ~BONE_TIPSEL;
   eb->flag |= BONE_NO_DEFORM;
   eb->xwidth = eb->zwidth = old.xwidth;
-  BoneCollection *collection = ensure_collection(arm, COLLECTION_ANCHORS);
+  /* The artist does not pose anchors: hidden, and not made solo as the collections of the other
+   * new bones are. An existing collection keeps the visibility the artist gave it. */
+  BoneCollection *collection = ANIM_armature_bonecoll_get_by_name(&arm, COLLECTION_ANCHORS);
+  if (!collection) {
+    collection = ANIM_armature_bonecoll_new(&arm, COLLECTION_ANCHORS, -1);
+    ANIM_bonecoll_hide(&arm, collection);
+  }
   ANIM_armature_bonecoll_assign_editbone(collection, eb);
-  /* The artist does not pose anchors. */
-  ANIM_bonecoll_hide(&arm, collection);
   job.anchors.append({key, name, unit->name, rest_matrix(*eb)});
   return eb;
 }
@@ -2212,8 +2341,8 @@ static BoneTarget resolve_target(Job &job,
   const bool straight = job.straight[old.plan];
   const auto same_axes_as_old = [&]() {
     for (const int i : IndexRange(3)) {
-      if (math::dot(math::normalize(float3(old_rest[i])), math::normalize(float3(target.rest[i]))) <
-          std::cos(0.002f))
+      if (math::dot(math::normalize(float3(old_rest[i])),
+                    math::normalize(float3(target.rest[i]))) < std::cos(0.002f))
       {
         return false;
       }
@@ -2232,9 +2361,8 @@ static BoneTarget resolve_target(Job &job,
       direct = target.control;
       break;
     case Need::Matrix:
-      direct = same_axes_as_old() &&
-               math::distance(float3(old_rest[3]), float3(target.rest[3])) <
-                   1e-4f * math::distance(old.head, old.tail);
+      direct = same_axes_as_old() && math::distance(float3(old_rest[3]), float3(target.rest[3])) <
+                                         1e-4f * math::distance(old.head, old.tail);
       break;
     default:
       break;
@@ -2270,8 +2398,7 @@ static void redirect_references(Main &bmain,
   const auto target_of = [&](const StringRef bone, const float head_tail, const Need need) {
     return resolve_target(job, bone, head_tail, need, dry_run);
   };
-  redirect_constraints(
-      bmain, users, job.old_rests, target_of, dry_run, r_constraints, r_turned);
+  redirect_constraints(bmain, users, job.old_rests, target_of, dry_run, r_constraints, r_turned);
   redirect_modifiers(bmain, users, job.old_rests, target_of, dry_run, r_modifiers);
   redirect_drivers(
       bmain,
@@ -2300,7 +2427,7 @@ static bool has_own_settings(const bPoseChannel &pchan)
 
 struct Settings {
   qb::Params params;
-  bool follow_curve = false;
+  bool follow_curve = true;
   GrowFrom grow_from = GrowFrom::Tail;
   float grow_length = 0.0f;
 };
@@ -2320,13 +2447,84 @@ static qb::Namer make_namer(const Job &job)
   return namer;
 }
 
+static bool is_rigify_rig(const bArmature &arm)
+{
+  return arm.id.properties && IDP_GetPropertyFromGroup(arm.id.properties, "rig_id");
+}
+
+/**
+ * Bones Rigify needs as they are. In a generated rig its deform, original and mechanism bones, and
+ * the controls those read: converting one takes its constraints away and the limb stops working,
+ * without a trace in the viewport. In a meta-rig the bones of a part with a Rigify type: the rig
+ * does not generate any more. What the artist added to either rig is not in the list.
+ */
+static void rigify_bones(const Object &ob,
+                         const bArmature &arm,
+                         const Span<EditBone *> ebones,
+                         const Span<qb::BoneSnap> snaps,
+                         Set<std::string> &r_names)
+{
+  const auto has_prefix = [](const StringRef name) {
+    return name.startswith("DEF-") || name.startswith("ORG-") || name.startswith("MCH-");
+  };
+  if (is_rigify_rig(arm)) {
+    for (const EditBone *eb : ebones) {
+      const StringRef name = eb->name;
+      if (!has_prefix(name)) {
+        continue;
+      }
+      r_names.add(name);
+      if (name.startswith("ORG-")) {
+        r_names.add(name.drop_prefix(4));
+      }
+      if (eb->parent) {
+        r_names.add(eb->parent->name);
+      }
+      bPoseChannel *pchan = BKE_pose_channel_find_name(ob.pose, eb->name);
+      if (!pchan) {
+        continue;
+      }
+      for (bConstraint &con : pchan->constraints) {
+        ListBaseT<bConstraintTarget> targets = {nullptr, nullptr};
+        if (BKE_constraint_targets_get(&con, &targets)) {
+          for (const bConstraintTarget &ct : targets) {
+            if (ct.tar == &ob) {
+              r_names.add(ct.subtarget);
+            }
+          }
+          BKE_constraint_targets_flush(&con, &targets, true);
+        }
+      }
+    }
+    return;
+  }
+  const auto has_type = [&](const char *name) {
+    const bPoseChannel *pchan = BKE_pose_channel_find_name(ob.pose, name);
+    if (!pchan || !pchan->system_properties) {
+      return false;
+    }
+    const IDProperty *type = IDP_GetPropertyFromGroup(pchan->system_properties, "rigify_type");
+    return type && type->type == IDP_STRING && IDP_string_get(type)[0] != '\0';
+  };
+  for (const int i : snaps.index_range()) {
+    /* A part is its typed bone and the chain connected to it. */
+    for (int b = i; b != -1; b = snaps[b].connected ? snaps[b].parent : -1) {
+      if (has_type(snaps[b].name.c_str())) {
+        r_names.add(snaps[i].name);
+        break;
+      }
+    }
+  }
+}
+
 /** Plan the conversion of the selected chains of one armature. */
 static void plan_convert(Job &job,
                          const Settings &settings,
                          const Set<std::string> *pose_selection,
                          int &r_locked,
                          int &r_done,
-                         int &r_short)
+                         int &r_short,
+                         int &r_rigify)
 {
   const bArmature &arm = *job.arm;
   Vector<EditBone *> bones = selected_bones(arm, pose_selection);
@@ -2338,6 +2536,8 @@ static void plan_convert(Job &job,
   for (const int i : job.ebones.index_range()) {
     index.add(job.ebones[i], i);
   }
+  Set<std::string> rigify;
+  rigify_bones(*job.ob, arm, job.ebones, job.snaps, rigify);
   Array<bool> selected(job.ebones.size(), false);
   for (EditBone *eb : bones) {
     if (eb->flag & BONE_EDITMODE_LOCKED) {
@@ -2345,6 +2545,9 @@ static void plan_convert(Job &job,
     }
     else if (is_part_of_unit(arm, *eb)) {
       r_done++;
+    }
+    else if (rigify.contains(eb->name)) {
+      r_rigify++;
     }
     else {
       selected[index.lookup(eb)] = true;
@@ -3068,7 +3271,7 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
   }
 
   /* Plan. Pose Mode has no edit bones, make them for the time of the operator. */
-  int locked = 0, done = 0, too_short = 0;
+  int locked = 0, done = 0, too_short = 0, rigify = 0;
   bool taken = false;
   Vector<Object *> planned;
   Vector<Job *> work;
@@ -3079,7 +3282,8 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
       ED_armature_to_edit(job->arm);
     }
     if (action == Action::Convert) {
-      plan_convert(*job, settings, from_edit ? nullptr : &pose_selection, locked, done, too_short);
+      plan_convert(
+          *job, settings, from_edit ? nullptr : &pose_selection, locked, done, too_short, rigify);
     }
     else {
       plan_grow(*job, settings, !from_edit, taken);
@@ -3092,8 +3296,9 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
 
   Messages messages;
   for (const Job *job : work) {
-    if (job->arm->id.properties && IDP_GetPropertyFromGroup(job->arm->id.properties, "rig_id")) {
-      messages.warning(RPT_("Rigify: this is a generated rig, generating it again undoes this"));
+    if (is_rigify_rig(*job->arm)) {
+      messages.warning(
+          RPT_("Rigify: this is a generated rig - generating it again removes the new bones"));
       break;
     }
   }
@@ -3105,6 +3310,9 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
   if (locked) {
     messages.warning(
         format(RPT_("Selection: %d bone(s) skipped - locked bones are not changed"), locked));
+  }
+  if (rigify) {
+    messages.warning(format(RPT_("Selection: %d bone(s) skipped - Rigify needs them"), rigify));
   }
   if (too_short) {
     messages.warning(
@@ -3124,6 +3332,9 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
                                      "grow from the last control of the chain") :
                          action != Action::Convert ?
                                  RPT_("Active Bone: cancelled - click a bone to grow from first") :
+                         rigify ? RPT_(
+                                      "Selection: cancelled - Rigify needs these bones as they "
+                                      "are, convert bones you added yourself") :
                          done   ? RPT_("Selection: cancelled - the bones are already bendy") :
                          locked ? RPT_("Selection: cancelled - the bones are locked") :
                          too_short ?
@@ -3154,7 +3365,7 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
   VectorSet<std::string> moved, resampled, scale, other, modifiers, lost;
   VectorSet<std::string> constraints, drivers, constrained_old, shared_action;
   VectorSet<std::string> turned, posed, with_settings, on_line, other_bound;
-  VectorSet<std::string> kept_groups;
+  VectorSet<std::string> kept_groups, modifiers_left;
   int chains = 0, units = 0, children = 0, redirected = 0, was_connected = 0;
   int modifier_targets = 0, driver_targets = 0, anchors = 0;
   bool merged = false, nla = false;
@@ -3236,12 +3447,11 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
     apply_children(job->children);
     children += int(job->children.size());
 
-    redirect_references(
-        *bmain, *job, false, redirected, modifier_targets, driver_targets, turned);
+    redirect_references(*bmain, *job, false, redirected, modifier_targets, driver_targets, turned);
     anchors += int(job->anchors.size());
     Set<Object *> users;
     users.add_multiple(job->users);
-    find_references(*bmain, users, job->old_names, constraints, drivers);
+    find_references(*bmain, users, job->old_names, constraints, modifiers_left, drivers);
     with_settings.add_multiple(job->with_settings);
     on_line.add_multiple(job->on_line);
     was_connected += int(job->was_connected.size());
@@ -3283,18 +3493,18 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
         format(RPT_("Modifiers: %d bone target(s) moved to the new bones"), modifier_targets));
   }
   if (driver_targets) {
-    messages.info(
-        format(RPT_("Drivers: %d variable(s) read the new bones now"), driver_targets));
+    messages.info(format(RPT_("Drivers: %d variable(s) read the new bones now"), driver_targets));
   }
   if (anchors) {
     messages.info(format(
-        RPT_("Anchors: added %d hidden bone(s) that ride on the bendy bones, for what needs the "
-             "old place"),
+        RPT_("Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what "
+             "was attached along the chain"),
         anchors));
   }
   if (!kept_groups.is_empty()) {
-    messages.info(format(RPT_("Weights: kept old vertex group(s) too, something else uses them: %s"),
-                         name_list(kept_groups.as_span())));
+    messages.info(
+        format(RPT_("Weights: kept old vertex group(s) too, something else uses them: %s"),
+               name_list(kept_groups.as_span())));
   }
   if (!turned.is_empty()) {
     messages.warning(format(RPT_("Constraints: check the rotation - the new bone points another "
@@ -3327,6 +3537,10 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
   if (!constraints.is_empty()) {
     messages.warning(format(RPT_("Constraints: not moved - they still use the replaced bones: %s"),
                             name_list(constraints.as_span())));
+  }
+  if (!modifiers_left.is_empty()) {
+    messages.warning(format(RPT_("Modifiers: not moved - they still use the replaced bones: %s"),
+                            name_list(modifiers_left.as_span())));
   }
   if (!drivers.is_empty()) {
     messages.warning(format(RPT_("Drivers: not moved - they still use the replaced bones: %s"),
@@ -3508,8 +3722,8 @@ void ARMATURE_OT_quick_bendy_bone(wmOperatorType *ot)
        "PER_BONE",
        0,
        "One per Bone",
-       "One bendy bone for each bone of the chain. Choose this to keep the animation of the "
-       "chain"},
+       "One bendy bone for each bone of the chain, keeps the animation of the chain. A control "
+       "bends only the bones beside it, for one wide smooth bend choose One"},
       {int(qb::Units::Number),
        "NUMBER",
        0,
@@ -3650,9 +3864,9 @@ void ARMATURE_OT_quick_bendy_bone(wmOperatorType *ot)
   srna.add_bool("follow_curve")
       .label("Children Follow Curve")
       .description(
-          "Bones and objects parented along the chain ride on the curve of the bendy bone, on a "
-          "hidden anchor bone. They are then no longer below the chain's parent in the hierarchy")
-      .default_value(false);
+          "What is attached along the chain rides on its curve, for example arms on a spine. It "
+          "hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself")
+      .default_value(true);
   srna.add_enum("grow_from")
       .label("Grow From")
       .description("End of the active bone where the new bendy bone starts")
@@ -3787,9 +4001,10 @@ static bool plan_remove(RemoveJob &job,
       job.gone.add(control->name);
     }
   }
-  /* Anchors ride on their bendy bone and go with it. */
+  /* Anchors ride on their bendy bone and go with it. Known by their constraint, so they are found
+   * when their collection was renamed or deleted too. */
   for (const EditBone &eb : *arm.edbo) {
-    if (!is_anchor(eb)) {
+    if (!(eb.flag & BONE_NO_DEFORM)) {
       continue;
     }
     if (const bPoseChannel *pchan = BKE_pose_channel_find_name(job.ob->pose, eb.name)) {
@@ -3952,7 +4167,9 @@ static void write_remove(Main &bmain, RemoveJob &job)
 static void finish_remove(Main &bmain,
                           RemoveJob &job,
                           VectorSet<std::string> &r_constraints,
-                          VectorSet<std::string> &r_drivers)
+                          VectorSet<std::string> &r_modifiers,
+                          VectorSet<std::string> &r_drivers,
+                          VectorSet<std::string> &r_turned)
 {
   bArmature &arm = *job.arm;
   apply_children(job.children);
@@ -3978,21 +4195,34 @@ static void finish_remove(Main &bmain,
   Set<Object *> users;
   users.add_multiple(job.users);
   int redirected = 0;
-  VectorSet<std::string> turned;
-  redirect_constraints(
-      bmain,
-      users,
-      job.old_rests,
-      [&](const StringRef bone, const float /*head_tail*/, const Need /*need*/) {
-        return job.targets.lookup_as(bone);
-      },
-      false,
-      redirected,
-      turned);
-  find_references(bmain, users, job.gone, r_constraints, r_drivers);
+  /* A plain bone is one straight line. What reads the exact place of a removed bone (a driver, UV
+   * Warp, Warp) only goes on with one at the same place, else it is left and reported. */
+  const auto target_of = [&](const StringRef bone, const float /*head_tail*/, const Need need) {
+    const BoneTarget &target = job.targets.lookup_as(bone);
+    if (need == Need::Matrix &&
+        !compare_m4m4(job.old_rests.lookup_as(bone).ptr(), target.rest.ptr(), 1e-4f))
+    {
+      return BoneTarget{};
+    }
+    return target;
+  };
+  const auto none = [](const StringRef /*bone*/) { return std::string(); };
+  redirect_constraints(bmain, users, job.old_rests, target_of, false, redirected, r_turned);
+  redirect_modifiers(bmain, users, job.old_rests, target_of, false, redirected);
+  redirect_drivers(bmain, users, arm, job.old_rests, target_of, none, none, false, redirected);
+  find_references(bmain, users, job.gone, r_constraints, r_modifiers, r_drivers);
 
   /* Drop ".bendy" so the plain bones read like plain bones. The rename takes vertex groups,
    * keys and bone parented objects along. */
+  const Vector<Object *> meshes = bound_meshes(bmain, job.users);
+  /* An old vertex group that was kept for a Mask or the like has the plain name too. A bone of
+   * that name would deform the mesh with it. */
+  const auto is_taken = [&](const char *name) {
+    return BKE_armature_find_bone_name(&arm, name) ||
+           std::any_of(meshes.begin(), meshes.end(), [&](const Object *mesh) {
+             return BKE_object_defgroup_find_name(mesh, name) != nullptr;
+           });
+  };
   Vector<std::string> names;
   for (const std::string &name : job.plain) {
     std::string base, side;
@@ -4004,11 +4234,9 @@ static void finish_remove(Main &bmain,
     base.resize(base.size() - strlen(".bendy"));
     char new_name[MAXBONENAME];
     STRNCPY_UTF8(new_name, (base + side).c_str());
-    if (BKE_armature_find_bone_name(&arm, new_name)) {
-      /* Keep the side at the end when numbering. */
-      for (int i = 1; BKE_armature_find_bone_name(&arm, new_name); i++) {
-        SNPRINTF_UTF8(new_name, "%s.%03d%s", base.c_str(), i, side.c_str());
-      }
+    /* Keep the side at the end when numbering. */
+    for (int i = 1; is_taken(new_name); i++) {
+      SNPRINTF_UTF8(new_name, "%s.%03d%s", base.c_str(), i, side.c_str());
     }
     ED_armature_bone_rename(&bmain, &arm, name.c_str(), new_name);
     names.append(new_name);
@@ -4107,10 +4335,10 @@ static wmOperatorStatus quick_bendy_remove_exec(bContext *C, wmOperator *op)
   flush_and_pose_mode(C, touched, from_edit);
 
   int units = 0;
-  VectorSet<std::string> constraints, drivers;
+  VectorSet<std::string> constraints, modifiers, drivers, turned;
   for (RemoveJob *job : work) {
     units += int(job->units.size());
-    finish_remove(*bmain, *job, constraints, drivers);
+    finish_remove(*bmain, *job, constraints, modifiers, drivers, turned);
   }
   finish(C);
 
@@ -4128,6 +4356,15 @@ static wmOperatorStatus quick_bendy_remove_exec(bContext *C, wmOperator *op)
         format(RPT_("Constraints: not moved - they still use the removed controls: %s"),
                name_list(constraints.as_span())));
   }
+  if (!turned.is_empty()) {
+    messages.warning(format(RPT_("Constraints: check the rotation - the new bone points another "
+                                 "way than the old one: %s"),
+                            name_list(turned.as_span())));
+  }
+  if (!modifiers.is_empty()) {
+    messages.warning(format(RPT_("Modifiers: not moved - they still use the removed controls: %s"),
+                            name_list(modifiers.as_span())));
+  }
   if (!drivers.is_empty()) {
     messages.warning(format(RPT_("Drivers: not moved - they still use the removed controls: %s"),
                             name_list(drivers.as_span())));
@@ -4139,7 +4376,7 @@ static wmOperatorStatus quick_bendy_remove_exec(bContext *C, wmOperator *op)
 
 void ARMATURE_OT_quick_bendy_remove(wmOperatorType *ot)
 {
-  ot->name = "Convert to Plain Bones";
+  ot->name = "Bendy to Plain Bones"; /* With "bendy" in it: found beside the others in search. */
   ot->idname = "ARMATURE_OT_quick_bendy_remove";
   ot->description =
       "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays "
