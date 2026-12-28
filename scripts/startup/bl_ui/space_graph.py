@@ -261,6 +261,8 @@ class GRAPH_PT_properties_view_options(Panel):
             col.prop(st, "show_markers")
         if context.space_data.mode != "DRIVERS":
             col.prop(tool_settings, "lock_markers")
+        col = layout.column(align=True)
+        col.prop(st, "show_gizmo")
 
 
 class GRAPH_PT_snapping(Panel):

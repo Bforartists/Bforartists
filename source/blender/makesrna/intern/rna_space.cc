@@ -8106,6 +8106,12 @@ static void rna_def_space_graph(BlenderRNA *brna)
       .label("Auto Normalization")
       .description("Automatically recalculate curve normalization on every curve edit")
       .update(NC_SPACE | ND_SPACE_GRAPH);
+
+  srna.add_bool("show_gizmo")
+      .sdna("flag", SIPO_GIZMO_HIDE)
+      .label("Show Gizmo")
+      .description("Show gizmos of all types")
+      .update(NC_SPACE | ND_SPACE_GRAPH);
 }
 
 static void rna_def_space_nla(BlenderRNA *brna)
