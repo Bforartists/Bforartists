@@ -186069,6 +186069,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Форма: Комок - персонаж из нескольких крупных частей"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Создание арматуры"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Создание арматуры - Веса"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc для остановки"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Форма: Блоки - некоторые изменённые параметры не действуют"
 

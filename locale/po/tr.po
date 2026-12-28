@@ -138880,6 +138880,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Şekil: Küme - birkaç büyük parçadan oluşan bir karakter"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Armatür Oluşturuluyor"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Armatür Oluşturuluyor - Ağırlıklar"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Durdurmak için Esc"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Şekil: Bloklar - değiştirilen bazı seçenekler uygulanmaz"
 

@@ -105723,6 +105723,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Форма: Брила - персонаж із кількох великих частин"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Створення арматури"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Створення арматури - Вагомості"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc для зупинки"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Форма: Блоки - деякі змінені параметри не діють"
 

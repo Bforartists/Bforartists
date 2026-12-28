@@ -185968,6 +185968,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Forma: Masa - un personaje de varias piezas grandes"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Creando esqueleto"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Creando esqueleto - Influencias"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc para detener"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Forma: Bloques - algunas opciones cambiadas no se aplican"
 

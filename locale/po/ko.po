@@ -169434,6 +169434,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "셰이프: 덩어리 - 여러 개의 큰 부분으로 이루어진 캐릭터"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "아마츄어 생성 중"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "아마츄어 생성 중 - 웨이트"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc 중지"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "셰이프: 블록 - 변경한 일부 옵션은 적용되지 않음"
 

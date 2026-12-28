@@ -186003,6 +186003,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Hình Dạng: Khối - một nhân vật gồm nhiều phần lớn"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Đang Dựng Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Đang Dựng Khung Rối - Trọng Số"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc để dừng"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Hình Dạng: Khối Hộp - một số tùy chọn đã đổi không áp dụng"
 
