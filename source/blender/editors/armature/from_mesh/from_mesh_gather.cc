@@ -63,6 +63,78 @@ float3 AnalysisFrame::dir_to_world(const float3 &frame) const
   return float3(double(frame.x) * axis[0] + double(frame.y) * axis[1] + double(frame.z) * axis[2]);
 }
 
+/** The rotation of an object matrix: orthonormal axes of its columns. */
+static float3x3 object_turn(const float4x4 &object_to_world)
+{
+  const double3 c0 = double3(float3(object_to_world.x_axis()));
+  const double3 c1 = double3(float3(object_to_world.y_axis()));
+  const double3 c2 = double3(float3(object_to_world.z_axis()));
+  /* Gram-Schmidt on the columns: scale and shear drop out, the turn stays. */
+  if (math::length(c0) <= 0.0) {
+    return float3x3::identity();
+  }
+  const double3 x = math::normalize(c0);
+  double3 y = c1 - math::dot(c1, x) * x;
+  if (math::length(y) <= 1e-12 * math::length(c1) || math::length(y) <= 0.0) {
+    return float3x3::identity();
+  }
+  y = math::normalize(y);
+  double3 z = c2 - math::dot(c2, x) * x - math::dot(c2, y) * y;
+  if (math::length(z) <= 1e-12 * math::length(c2) || math::length(z) <= 0.0) {
+    z = math::cross(x, y);
+  }
+  z = math::normalize(z);
+  double3 q[3] = {x, y, z};
+  if (math::dot(math::cross(x, y), z) < 0.0) {
+    /* A mirrored matrix (negative scale): which axis is the negative one cannot be known, so the
+     * proper turn closest to the identity is taken (a flipped axis, or all three). An object that
+     * is only mirrored gives exactly the identity. */
+    double best = -1e30;
+    int best_mask = 0;
+    for (const int mask : {1, 2, 4, 7}) {
+      double trace = 0.0;
+      for (int k = 0; k < 3; k++) {
+        trace += ((mask >> k) & 1) ? -q[k][k] : q[k][k];
+      }
+      if (trace > best) {
+        best = trace;
+        best_mask = mask;
+      }
+    }
+    for (int k = 0; k < 3; k++) {
+      if ((best_mask >> k) & 1) {
+        q[k] = -q[k];
+      }
+    }
+  }
+  float3x3 r;
+  r.x_axis() = float3(q[0]);
+  r.y_axis() = float3(q[1]);
+  r.z_axis() = float3(q[2]);
+  return r;
+}
+
+float3x3 object_heading(const float4x4 &object_to_world)
+{
+  const float3x3 r = object_turn(object_to_world);
+  /* The twist about Z of the rotation: `atan2(r10 - r01, r00 + r11)`. */
+  const double sine = double(r[0][1]) - double(r[1][0]);
+  const double cosine = double(r[0][0]) + double(r[1][1]);
+  /* A half turn about a level axis (upside down) has no heading. */
+  if (std::hypot(sine, cosine) < 1e-3) {
+    return float3x3::identity();
+  }
+  const double angle = std::atan2(sine, cosine);
+  /* The noise of an import's quarter turn is not a heading. */
+  if (std::abs(angle) < 1e-4) {
+    return float3x3::identity();
+  }
+  float3x3 heading = float3x3::identity();
+  heading.x_axis() = float3(float(std::cos(angle)), float(std::sin(angle)), 0.0f);
+  heading.y_axis() = float3(float(-std::sin(angle)), float(std::cos(angle)), 0.0f);
+  return heading;
+}
+
 /**
  * Angle of the long horizontal axis of the surface: area weighted second moments of the triangle
  * centroids (the surface, not the vertices, so the tessellation does not matter much). The axis
@@ -382,10 +454,41 @@ const Object *find_invalid_input(const Depsgraph &depsgraph, const Span<Object *
   return nullptr;
 }
 
-GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> objects)
+/**
+ * Round to 6 significant digits, then to the nearest float. The float entries of a turned object
+ * matrix carry noise of 1e-7 (the turn of 37 degrees is not exact in float); this gives back the
+ * float the unturned object has when its scale is a plain number (1, 1.7, 0.01), so a turned and
+ * an unturned object hand the analysis the same input.
+ */
+static double round_significant(const double x)
+{
+  if (x == 0.0 || !std::isfinite(x)) {
+    return x;
+  }
+  const double step = std::pow(10.0, std::floor(std::log10(std::abs(x))) - 5.0);
+  return double(float(std::round(x / step) * step));
+}
+
+GatheredMesh gather_meshes(const Depsgraph &depsgraph,
+                           const Span<Object *> objects,
+                           const Object *reference)
 {
   GatheredMesh result;
   Vector<double3> world;
+
+  /* BFA - same mesh, same rig (#7373): the frame takes the heading of the reference object (the
+   * active one), so a character turned on the spot keeps its left and right. */
+  const Object *ref = (reference != nullptr && objects.contains(const_cast<Object *>(reference))) ?
+                          reference :
+                          (objects.is_empty() ? nullptr : objects.first());
+  float3x3 heading = float3x3::identity();
+  if (ref != nullptr) {
+    heading = object_heading(DEG_get_evaluated(&depsgraph, ref)->object_to_world());
+  }
+  const bool turned = !(heading == float3x3::identity());
+  const double3 ax[3] = {double3(heading.x_axis()),
+                         double3(heading.y_axis()),
+                         double3(heading.z_axis())};
 
   for (const Object *ob : objects) {
     const int offset = world.size();
@@ -399,12 +502,33 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> obje
     const float4x4 &object_to_world = ob_eval->object_to_world();
     /* BFA - same mesh, same rig (#7373): turn and scale are applied to each vertex in float,
      * exactly as Object > Apply does it, and only the location is added in double. So a mesh with
-     * an unapplied turn or scale hands the analysis the same numbers, to the last bit, as the same
+     * an unapplied tilt or scale hands the analysis the same numbers, to the last bit, as the same
      * mesh with them applied. That matters: several steps (contraction, edge collapse order, shape
      * choice) flip on a change of one float step. An object without turn and scale keeps its
      * positions exactly. */
-    const float3x3 linear(object_to_world);
-    const double3 location = double3(float3(object_to_world.location()));
+    float3x3 linear(object_to_world);
+    double3 location = double3(float3(object_to_world.location()));
+    if (turned) {
+      /* Into the heading's axes first. The product carries the rounding noise of the turn: round to
+       * 6 digits and zero the entries below 1e-5 of the largest, so a turned object hands over the
+       * numbers of the unturned one. */
+      double m[3][3];
+      double largest = 0.0;
+      for (int c = 0; c < 3; c++) {
+        for (int k = 0; k < 3; k++) {
+          m[c][k] = math::dot(ax[k], double3(float3(linear[c])));
+          largest = std::max(largest, std::abs(m[c][k]));
+        }
+      }
+      for (int c = 0; c < 3; c++) {
+        for (int k = 0; k < 3; k++) {
+          linear[c][k] = std::abs(m[c][k]) < 1e-5 * largest ? 0.0f :
+                                                              float(round_significant(m[c][k]));
+        }
+      }
+      location = double3(
+          math::dot(ax[0], location), math::dot(ax[1], location), math::dot(ax[2], location));
+    }
     for (const float3 &p : mesh->vert_positions()) {
       world.append(double3(math::transform_point(linear, p)) + location);
     }
@@ -433,11 +557,10 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph, const Span<Object *> obje
     frame.scale = std::max(math::length(hi - lo), 1e-30);
     double cos_a = 1.0, sin_a = 0.0;
     long_axis(world, result.tris, cos_a, sin_a);
-    /* The frame's axes in world space: the world's axes turned about Z by the long axis. Written
-     * as sums of the world's axes on purpose: it keeps the sign of a zero component (`-0.0` in
+    /* The frame's axes in world space: the heading's axes turned about Z by the long axis. Written
+     * as sums of those axes on purpose: it keeps the sign of a zero component (`-0.0` in
      * axis[1].z after a half turn), and the analysis is sensitive even to that sign. A mesh
      * without turn and scale must get the rig it always got. */
-    const double3 ax[3] = {double3(1.0, 0.0, 0.0), double3(0.0, 1.0, 0.0), double3(0.0, 0.0, 1.0)};
     frame.axis[0] = cos_a * ax[0] + sin_a * ax[1];
     frame.axis[1] = -sin_a * ax[0] + cos_a * ax[1];
     frame.axis[2] = ax[2];

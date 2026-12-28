@@ -109,11 +109,10 @@ struct AnalysisInput {
   /** First vertex of every object and the total at the end, and the object names (piece bones). */
   Span<int> object_offsets;
   Span<std::string> object_names;
-  /** World X and the object's origin (plane candidate), in the analysis frame. BFA - same mesh,
-   * same rig (#7373): the object's own X is not used, see the operator. */
+  /** The X axis of the object's heading and its origin (plane candidate), in the analysis frame. */
   float3 local_x = float3(1.0f, 0.0f, 0.0f);
   float3 object_origin = float3(0.0f);
-  /** World X and the world origin, a second candidate. */
+  /** World X turned by the object's heading, and the world origin, a second candidate. */
   float3 world_x = float3(1.0f, 0.0f, 0.0f);
   float3 world_origin = float3(0.0f);
   bool has_cursor = false;
