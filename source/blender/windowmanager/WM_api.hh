@@ -38,6 +38,7 @@ class GHOST_IContext;
 namespace blender {
 
 struct ARegion;
+struct GPUOffScreen; /* BFA - #7301 */
 struct GPUViewport;
 struct ID;
 struct IDProperty;
@@ -2266,6 +2267,17 @@ void WM_draw_cb_exit(wmWindow *win, void *handle);
  * explicitly redrawing should be avoided, see: #92704, #93950, #97627 & #98462.
  */
 void WM_redraw_windows(bContext *C);
+
+/* BFA - Armature from Mesh (#7301): drawing on top of the last frame from inside an operator's
+ * exec, see `wm_draw.cc`. The snapshot is null when the window cannot show it (background,
+ * minimized, stereo, a region never drawn). `present` swaps the window and returns false without
+ * drawing when the window was minimized or resized meanwhile. */
+GPUOffScreen *WM_window_snapshot_new(bContext *C, wmWindow *win);
+bool WM_window_snapshot_present(bContext *C,
+                                wmWindow *win,
+                                GPUOffScreen *snapshot,
+                                FunctionRef<void()> draw_over);
+void WM_window_snapshot_free(bContext *C, wmWindow *win, GPUOffScreen *snapshot);
 
 void WM_draw_region_viewport_ensure(Scene *scene, ARegion *region, short space_type);
 void WM_draw_region_viewport_bind(ARegion *region);

@@ -33,7 +33,8 @@
  *   that are named like a new bone refuse the run (all names listed), except with Weights None.
  * - The analysis uses the evaluated meshes (what you see), the weights go to the original
  *   vertices.
- * - Progress at the cursor for runs estimated at 1.5 s or more; ended on every exit path.
+ * - For runs estimated at 1.5 s or more a progress panel in the 3D views and the busy cursor
+ *   (`from_mesh_progress_panel.cc`); ended on every exit path.
  *
  * Weights: Smooth (own, from the distance to the bones), Automatic (bone heat through the
  * existing parenting code; every vertex must get a weight, else the mesh falls back to
@@ -125,6 +126,7 @@
 #include "from_mesh_jaw.hh"
 #include "from_mesh_parent.hh"
 #include "from_mesh_parts.hh"
+#include "from_mesh_progress_panel.hh"
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
 #include "../from_selection/from_selection.hh"
 #include "from_mesh_rig.hh"
@@ -633,46 +635,6 @@ static void restore_parent_without_rig(Depsgraph *depsgraph,
     apply_record(*ob, ParentRecord());
   }
 }
-
-/** \} */
-
-/* -------------------------------------------------------------------- */
-/** \name Cursor progress
- * \{ */
-
-/** Percentage at the cursor, always ended (destructor). Only whole percent changes are sent. */
-class CursorProgress {
- public:
-  CursorProgress(wmWindow *win, const bool enabled)
-      : win_(win), enabled_(enabled && win != nullptr)
-  {
-    if (enabled_) {
-      WM_cursor_progress(win_, 0.0f);
-    }
-  }
-  ~CursorProgress()
-  {
-    if (enabled_) {
-      WM_cursor_modal_restore(win_);
-    }
-  }
-  CursorProgress(const CursorProgress &) = delete;
-  CursorProgress &operator=(const CursorProgress &) = delete;
-
-  void update(const float fraction)
-  {
-    const int percent = int(std::lround(100.0f * std::min(std::max(fraction, 0.0f), 1.0f)));
-    if (enabled_ && percent != last_) {
-      last_ = percent;
-      WM_cursor_progress(win_, 0.01f * float(percent));
-    }
-  }
-
- private:
-  wmWindow *win_;
-  bool enabled_;
-  int last_ = -1;
-};
 
 /** \} */
 
@@ -3027,8 +2989,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* Estimate of the whole run: 0.09 s per 1000 faces. */
   const float estimate = EST_SECONDS_PER_KFACE * float(gathered.tris.size()) / 1000.0f;
-  /* No cursor without a window system (background runs). */
-  CursorProgress cursor(CTX_wm_window(C), estimate >= PROGRESS_MIN_SECONDS && !G.background);
+  /* No panel without a window system (background runs). Made here, before anything in the scene
+   * is changed: it takes its picture of the window now. */
+  ProgressPanel panel(C, estimate >= PROGRESS_MIN_SECONDS && !G.background);
 
   Vector<std::string> names;
   for (const Object *ob : meshes) {
@@ -3087,7 +3050,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   bool stopped_by_user = false;
   double last_poll = now_seconds();
   auto progress = [&](const float f) {
-    cursor.update(ANALYSE_SHARE * f);
+    panel.update(ANALYSE_SHARE * f);
     /* A stop stays a stop: a call inside the poll interval must not answer "go on" again. */
     if (stopped_by_user) {
       return false;
@@ -3351,7 +3314,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* Armature object: its origin is the first bone's head; a symmetric rig has the origin ON the
    * plane and its local X is the plane's normal (X-Mirror works). */
-  cursor.update(ANALYSE_SHARE);
+  /* Past the analysis nothing looks for Esc anymore: the panel stops offering it. */
+  panel.update(ANALYSE_SHARE, false);
   float3 origin = rig.bones[0].head;
   /* BFA - the armature object is turned like the mesh (the analysis frame's axes), so the rig sits
    * in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane is
@@ -3406,7 +3370,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Weights. The depsgraph is evaluated once here: the rig's matrix must be in the object before
    * the weights read it (see #parent_without_evaluation). */
   depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  cursor.update(ARMATURE_SHARE);
+  panel.update(ARMATURE_SHARE, false);
   int fell_back = 0;
   bool heavy_used = false;
   /* The order in which the groups of this rig are made: the bones of the armature depth first. */
@@ -3789,7 +3753,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* BFA - self-check (hardening): a bone of separate pieces whose piece has vertices must carry a
    * weight. Not "done" when it does not. */
   const int missing_weights = piece_bones_without_weights(meshes, rig, gathered, direct_pieces);
-  cursor.update(1.0f);
+  panel.update(1.0f, false);
 
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
