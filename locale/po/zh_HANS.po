@@ -185879,3 +185879,47 @@ msgstr "显示 Z 轴及其轨迹"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "请在此视图中显示叠加层和运动路径"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "运动视图：路径和洋葱皮已关闭"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing moves in the selection"
+msgstr "运动视图：所选内容中没有任何移动"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "运动视图：洋葱皮需要网格"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "运动视图：请选择有动画的骨骼"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "运动视图：请选择有动画的物体"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "运动视图：所选内容在此帧范围内没有移动"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "运动视图：显示 {} / 共 {} 个物体（最大物体数）"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "“编辑路径”已关闭"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "无法编辑 {} 的路径：{}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "由 NLA 片段带动"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "跟随其父级"

@@ -185778,3 +185778,47 @@ msgstr "Pokaż oś Z i jej ślad"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Pokaż nakładki i ścieżki ruchu w tym widoku"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Widok ruchu: ścieżki i warstwy cebuli są wyłączone"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing moves in the selection"
+msgstr "Widok ruchu: w zaznaczeniu nic się nie porusza"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Widok ruchu: warstwy cebuli wymagają siatki"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Widok ruchu: zaznacz animowaną kość"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Widok ruchu: zaznacz animowany obiekt"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Widok ruchu: zaznaczenie nie porusza się w tym zakresie klatek"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Widok ruchu: pokazano {} z {} obiektów (Maks. obiektów)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "Opcja „Edycja ścieżek” jest wyłączona"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "Nie można edytować ścieżki {}: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Porusza nim pasek NLA"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Podąża za rodzicem"

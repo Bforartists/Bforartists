@@ -93,6 +93,7 @@
 #include "DNA_action_types.h"
 #include "DNA_anim_types.h"
 #include "DNA_armature_types.h"
+#include "DNA_key_types.h"
 #include "DNA_object_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
@@ -107,6 +108,7 @@
 #include "BKE_callbacks.hh"
 #include "BKE_context.hh"
 #include "BKE_global.hh"
+#include "BKE_key.hh"
 #include "BKE_layer.hh"
 #include "BKE_lib_id.hh"
 #include "BKE_library.hh"
@@ -187,9 +189,10 @@ struct SubjectState {
   /** Keys per owner: "" is the object, else a bone name. */
   Map<std::string, KeyInfo> keys;
   bool keys_valid = false;
-  /** #column_editable per owner, asked once per #keys: it walks all curves of the slot, and the
-   * paths are built with every step while the cache fills. */
-  Map<std::string, bool> editable;
+  /** #column_editable per owner, the reason for a refusal, empty when editable. Asked once per
+   * #keys: it walks all curves of the slot, and the paths are built with every step while the
+   * cache fills. */
+  Map<std::string, std::string> editable;
   uint64_t revision_seen = 0;
   uint64_t selection_seen = 0;
   uint64_t locks_seen = 0;
@@ -291,6 +294,8 @@ struct Hover {
    * the position in it. */
   int winid = -1;
   int2 mouse_xy = int2(0);
+  /** That position is in a 3D view that shows Motion View, not over another editor or a menu. */
+  bool over_view = false;
   double mouse_time = 0.0;
   /** Smoothed, in pixels per second. */
   float mouse_speed = 0.0f;
@@ -327,7 +332,9 @@ struct Hold {
  * (#edit_pick_report). The pointers are only compared, never followed. */
 struct GizmoPick {
   const ARegion *region = nullptr;
-  const Snapshot *snapshot = nullptr;
+  /** The snapshot #hit indexes. Not a plain pointer: a new snapshot can get the address of a freed
+   * one, and #hit.path would then reach past its paths. */
+  std::weak_ptr<const Snapshot> snapshot;
   float2 mval = float2(-1.0f);
   /** A transform gizmo handle comes first there. */
   bool blocked = false;
@@ -377,6 +384,8 @@ struct Runtime {
   bool frame_changed = false;
   /** See #notices_get. */
   std::string notices;
+  /** See #pointer_note_get. */
+  std::string pointer_note;
   Counters counters;
 };
 
@@ -508,12 +517,24 @@ float color_tracks(const Settings &settings,
 /** \name Subjects and keys
  * \{ */
 
-/** True when something can move the origin of the object over time. An object without any of
- * these has one and the same point on every frame, so it needs no cache. */
+/** True when the data has an action, NLA tracks or drivers. Animation data left over after its
+ * action was taken away does not count: the subject rules and the notes have to agree, else onion
+ * skins of something that never moves come with a note saying that nothing moves. */
+bool id_is_animated(const ID *id)
+{
+  const AnimData *adt = id ? BKE_animdata_from_id(id) : nullptr;
+  return adt && (adt->action || !BLI_listbase_is_empty(&adt->nla_tracks) ||
+                 !BLI_listbase_is_empty(&adt->drivers));
+}
+
+/** True when something can move the origin of the object over time, or change its shape with
+ * animated shape keys: such an object has no path but it has onion skins. An object without any of
+ * these looks the same on every frame, so it needs no cache. */
 bool object_can_move(const Object &ob)
 {
-  return BKE_animdata_from_id(&ob.id) || ob.parent || !BLI_listbase_is_empty(&ob.constraints) ||
-         ob.rigidbody_object;
+  const Key *key = BKE_key_from_object(const_cast<Object *>(&ob));
+  return id_is_animated(&ob.id) || ob.parent || !BLI_listbase_is_empty(&ob.constraints) ||
+         ob.rigidbody_object || (key && id_is_animated(&key->id));
 }
 
 /**
@@ -530,12 +551,11 @@ bool object_can_move(const Object &ob)
  * first posed armature.
  * What moves a subject does not matter (own animation, parent, constraints, drivers). Whether it
  * moves at all is only known from the cached points, a path that stays in one place is not
- * published (#build_path). At most #Settings::max_objects objects are subjects.
+ * published (#build_path). At most #Settings::max_objects objects are subjects, \a r_left_out
+ * counts those the limit left out (for the notice).
  */
-void collect_subjects(Main *bmain,
-                      Scene *scene,
-                      ViewLayer *view_layer,
-                      Vector<Subject> &r_subjects)
+void collect_subjects(
+    Main *bmain, Scene *scene, ViewLayer *view_layer, Vector<Subject> &r_subjects, int &r_left_out)
 {
   if (!bmain || !scene || !view_layer) {
     return;
@@ -574,11 +594,19 @@ void collect_subjects(Main *bmain,
   }
   if (!posed.is_empty()) {
     for (Object *ob : posed) {
-      if (r_subjects.size() >= limit) {
-        break;
+      if (ob->type != OB_ARMATURE || !ob->pose) {
+        continue;
       }
-      if (ob->type == OB_ARMATURE && ob->pose) {
+      if (r_subjects.size() < limit) {
         add(ob, true);
+        continue;
+      }
+      /* Over the limit: counted when it would have had a path. */
+      for (bPoseChannel &pchan : ob->pose->chanbase) {
+        if (animrig::bone_is_selected(*ob, &pchan)) {
+          r_left_out++;
+          break;
+        }
       }
     }
     if (!r_subjects.is_empty() && std::none_of(r_subjects.begin(),
@@ -590,13 +618,15 @@ void collect_subjects(Main *bmain,
   }
   else if (!active || active->mode == OB_MODE_OBJECT) {
     for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
-      if (r_subjects.size() >= limit) {
-        break;
-      }
       if (BASE_SELECTED(static_cast<const View3D *>(nullptr), &base) &&
           object_can_move(*base.object))
       {
-        add(base.object, false);
+        if (r_subjects.size() < limit) {
+          add(base.object, false);
+        }
+        else {
+          r_left_out++;
+        }
       }
     }
   }
@@ -895,11 +925,17 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
 
   if (settings.path_edit) {
     /* Editability does not change during a drag. */
-    path->editable = held ? previous->editable :
-                            state.editable.lookup_or_add_cb(path->bone, [&]() {
-                              std::string reason;
-                              return column_editable(*subject.ob, path->bone, reason);
-                            });
+    if (held) {
+      path->editable = previous->editable;
+      path->locked_reason = previous->locked_reason;
+    }
+    else {
+      path->locked_reason = state.editable.lookup_or_add_cb(path->bone, [&]() {
+        std::string reason;
+        return column_editable(*subject.ob, path->bone, reason) ? std::string() : reason;
+      });
+      path->editable = path->locked_reason.empty();
+    }
   }
   return path;
 }
@@ -1539,8 +1575,109 @@ const char *exclusion_reason_text(const mc::ExclusionReason reason)
   return "";
 }
 
-/** One line per object that has no ghost, or no path at all, with the reason. */
-std::string notices_text(const Span<Subject> subjects)
+/** True when something is set up that can change the object or its bones over time. */
+bool has_animation(const Object &ob)
+{
+  for (const Object *o = &ob; o; o = o->parent) {
+    const Key *key = BKE_key_from_object(const_cast<Object *>(o));
+    if (id_is_animated(&o->id) || id_is_animated(static_cast<const ID *>(o->data)) ||
+        (key && id_is_animated(&key->id)) || !BLI_listbase_is_empty(&o->constraints) ||
+        o->rigidbody_object)
+    {
+      return true;
+    }
+    if (o->pose) {
+      for (const bPoseChannel &pchan : o->pose->chanbase) {
+        if (!BLI_listbase_is_empty(&pchan.constraints)) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Why nothing at all shows although Motion View is on, translated. Empty when something shows,
+ * when it may still come (\a filled false), or in a mode Motion View does not draw in.
+ */
+std::string nothing_shown_text(Main *bmain,
+                               Scene *scene,
+                               ViewLayer *view_layer,
+                               const Span<Subject> subjects,
+                               const bool has_paths,
+                               const bool filled)
+{
+  const Settings &settings = runtime().settings;
+  const bool switched_off = !settings.paths && !settings.ghosts;
+  BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
+  const Object *active = BKE_view_layer_active_object_get(view_layer);
+  /* While drawing, sculpting or painting the artist is not asking about motion. */
+  const bool painting = active && !ELEM(active->mode, OB_MODE_OBJECT, OB_MODE_POSE);
+  const char *nothing_moves = painting ? "" :
+                                         IFACE_("Motion View: nothing moves in the selection");
+  if (subjects.is_empty()) {
+    /* The same cases as in #collect_subjects. */
+    const bool posed = active &&
+                       !BKE_object_pose_array_get(*bmain, scene, view_layer, nullptr).is_empty();
+    const bool object_mode = !active || active->mode == OB_MODE_OBJECT;
+    if (!posed && !object_mode && active->type != OB_GREASE_PENCIL) {
+      return "";
+    }
+    if (switched_off) {
+      return IFACE_("Motion View: paths and onion skins are switched off");
+    }
+    if (posed) {
+      return IFACE_("Motion View: select an animated bone");
+    }
+    if (object_mode) {
+      for (Base &base : *BKE_view_layer_object_bases_get(view_layer)) {
+        if (BASE_SELECTED(static_cast<const View3D *>(nullptr), &base)) {
+          return nothing_moves;
+        }
+      }
+      return IFACE_("Motion View: select an animated object");
+    }
+    return nothing_moves;
+  }
+  if (switched_off) {
+    return IFACE_("Motion View: paths and onion skins are switched off");
+  }
+  if (!has_paths && std::none_of(subjects.begin(),
+                                 subjects.end(),
+                                 [](const Subject &s) { return has_animation(*s.ob); }))
+  {
+    return nothing_moves;
+  }
+  /* Onion skins alone, of the active subject. They are made of mesh objects only (itself, or what
+   * it moves), without one there is nothing to see at all. The targets are known once the meshes
+   * graph exists. */
+  if (!settings.paths && !painting) {
+    for (const Subject &s : subjects) {
+      if (!s.active || !has_animation(*s.ob)) {
+        continue;
+      }
+      const mc::Stats stats = mc::stats(s.handle);
+      if (stats.slot_alive[1] && stats.mesh_target_count == 0) {
+        return IFACE_("Motion View: onion skins need a mesh");
+      }
+    }
+  }
+  if (has_paths) {
+    return "";
+  }
+  /* With onion skins the rest of the character may well move. */
+  if (!settings.ghosts && filled) {
+    return IFACE_("Motion View: the selection does not move in this frame range");
+  }
+  return "";
+}
+
+/** One line per object that has no ghost, or no path at all, with the reason. Before them the
+ * notes on what shows nothing at all and on the limit of #Settings::max_objects. */
+std::string notices_text(const Span<Subject> subjects,
+                         const std::string &nothing_shown,
+                         const int left_out)
 {
   constexpr int MAX_LINES = 6;
   const Settings &settings = runtime().settings;
@@ -1558,6 +1695,17 @@ std::string notices_text(const Span<Subject> subjects)
       lines.append_non_duplicates(
           fmt::format(fmt::runtime(format), name, exclusion_reason_text(exclusion.reason)));
     }
+  }
+  /* An exclusion says more than the general line. */
+  if (lines.is_empty() && !nothing_shown.empty()) {
+    lines.append(nothing_shown);
+  }
+  if (left_out > 0) {
+    lines.insert(0,
+                 fmt::format(fmt::runtime(IFACE_("Motion View: showing {} of {} objects "
+                                                 "(Max Objects)")),
+                             subjects.size(),
+                             subjects.size() + left_out));
   }
   std::string text;
   for (const int i : lines.index_range().take_front(MAX_LINES)) {
@@ -1872,7 +2020,7 @@ void pick_update(
    * decided that for this very position (the window manager runs it before this handler). Paths
    * that can't be edited have nothing to drag, they keep lighting up for their onion skins. */
   const GizmoPick &gizmo = r.gizmo_pick;
-  const bool decided = gizmo.region == region && gizmo.snapshot == plan.get() &&
+  const bool decided = gizmo.region == region && gizmo.snapshot.lock() == plan &&
                        math::distance_squared(gizmo.mval, mval) < 0.25f;
   if (decided) {
     if (gizmo.hit.kind != PickKind::None) {
@@ -1960,6 +2108,97 @@ void hover_miss()
   }
 }
 
+/**
+ * Why the path at \a mval can't be edited, translated; empty over an editable path or none. An
+ * editable path within reach wins, a drag takes that one.
+ */
+std::string pointer_note_at(
+    bContext *C, const wmWindow *win, const ARegion *region, const View3D *v3d, const float2 &mval)
+{
+  const std::shared_ptr<const Snapshot> plan = snapshot_get();
+  const Scene *scene = WM_window_get_active_scene(win);
+  if (!plan || !scene || plan->scene_uid != scene->id.session_uid || runtime().hold.active) {
+    return "";
+  }
+  ViewLayer *view_layer = WM_window_get_active_view_layer(win);
+  BKE_view_layer_synced_ensure(*CTX_data_main(C), scene, view_layer);
+  const Object *ob = BKE_view_layer_active_object_get(view_layer);
+  /* In the paint, sculpt and edit modes a drag belongs to the mode, by design: no note there. */
+  if (ob && !ELEM(ob->mode, OB_MODE_OBJECT, OB_MODE_POSE)) {
+    return "";
+  }
+  const bool edit = plan->settings.path_edit;
+  /* The common case costs nothing: every path can be edited. */
+  if (edit && std::all_of(plan->paths.begin(),
+                          plan->paths.end(),
+                          [](const auto &p) { return p->editable; }))
+  {
+    return "";
+  }
+  const Set<uint32_t> visible = visible_uids(C, win, v3d);
+  float best = plan->settings.pick_radius * UI_SCALE_FAC;
+  float best_editable = best;
+  const PathData *locked = nullptr;
+  bool editable = false;
+  const uint8_t have = PATH_FRAME_CACHED | PATH_FRAME_HELD;
+  for (const std::shared_ptr<const PathData> &path : plan->paths) {
+    if (!visible.contains(path->object_uid)) {
+      continue;
+    }
+    const bool can_edit = edit && path->editable;
+    float nearest = FLT_MAX;
+    float2 last;
+    bool has_last = false;
+    /* Points and the lines between them: a fast part has its frame dots far apart. */
+    for (const int i : path->positions.index_range()) {
+      float2 screen;
+      if (!(path->flags[i] & have) || !project_point(region, path->positions[i], screen)) {
+        has_last = false;
+        continue;
+      }
+      float2 closest = screen;
+      if (has_last) {
+        const float2 segment = screen - last;
+        const float length_sq = math::dot(segment, segment);
+        if (length_sq > 0.0f) {
+          closest = last +
+                    segment * std::clamp(math::dot(mval - last, segment) / length_sq, 0.0f, 1.0f);
+        }
+      }
+      nearest = std::min(nearest, math::distance(closest, mval));
+      last = screen;
+      has_last = true;
+    }
+    if (can_edit) {
+      editable |= nearest < best_editable;
+    }
+    else if (nearest < best) {
+      best = nearest;
+      locked = path.get();
+    }
+  }
+  if (editable || !locked) {
+    return "";
+  }
+  const char *reason = !edit                          ? IFACE_("Edit Paths is off") :
+                       !locked->locked_reason.empty() ? locked->locked_reason.c_str() :
+                                                        nullptr;
+  if (!reason) {
+    return "";
+  }
+  return fmt::format(
+      fmt::runtime(IFACE_("Path of {} can't be edited: {}")), locked->label, reason);
+}
+
+void pointer_note_set(bContext *C, std::string note)
+{
+  Runtime &r = runtime();
+  if (note != r.pointer_note) {
+    r.pointer_note = std::move(note);
+    tag_view3d_areas(CTX_wm_manager(C));
+  }
+}
+
 /** A mouse move in window \a win: pick in the 3D view under it, else the mouse has left. */
 void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
 {
@@ -1971,7 +2210,11 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
     r.hover.mouse_speed = 0.0f;
   }
   r.hover.mouse_xy = int2(xy);
-  if (!hover_wanted(r.settings)) {
+  r.hover.over_view = false;
+  /* The note on a locked path does not depend on the hover options. */
+  const bool hover = hover_wanted(r.settings);
+  if (!r.settings.paths) {
+    pointer_note_set(C, "");
     return;
   }
   const bScreen *screen = WM_window_get_active_screen(win);
@@ -1986,11 +2229,18 @@ void mouse_moved(bContext *C, const wmWindow *win, const int xy[2])
     const View3D *v3d = area->spacedata.first_as<View3D>();
     if (view_shows_motion(*v3d)) {
       const float2 mval(float(xy[0] - region->winrct.xmin), float(xy[1] - region->winrct.ymin));
-      pick_update(C, win, region, v3d, mval);
+      r.hover.over_view = true;
+      if (hover) {
+        pick_update(C, win, region, v3d, mval);
+      }
+      pointer_note_set(C, pointer_note_at(C, win, region, v3d, mval));
       return;
     }
   }
-  hover_miss();
+  if (hover) {
+    hover_miss();
+  }
+  pointer_note_set(C, "");
 }
 
 /** \} */
@@ -2073,6 +2323,7 @@ void tick(bContext *C)
       free_unused({});
       clear_ghosts();
       r.notices.clear();
+      r.pointer_note.clear();
       r.dirty = true;
       publish(nullptr);
       tag_view3d_areas(wm);
@@ -2100,7 +2351,9 @@ void tick(bContext *C)
   path_frame_range(*scene, r.settings, start, end);
 
   Vector<Subject> subjects;
-  collect_subjects(CTX_data_main(C), scene, WM_window_get_active_view_layer(r.host), subjects);
+  int left_out = 0;
+  ViewLayer *view_layer = WM_window_get_active_view_layer(r.host);
+  collect_subjects(CTX_data_main(C), scene, view_layer, subjects, left_out);
   follow_subjects(subjects);
   free_unused(subjects);
 
@@ -2163,7 +2416,7 @@ void tick(bContext *C)
 
   /* A modal operator or a menu keeps the mouse moves for itself: the mouse is not on the point any
    * more, or it does something else there. The same when its window is gone. */
-  if (r.hover.picked && !r.hold.active && wm) {
+  if ((r.hover.picked || !r.pointer_note.empty()) && !r.hold.active && wm) {
     bool moved_away = true;
     for (const wmWindow &win : wm->windows) {
       if (win.winid == r.hover.winid) {
@@ -2173,6 +2426,10 @@ void tick(bContext *C)
     }
     if (moved_away) {
       hover_miss();
+      if (!r.pointer_note.empty()) {
+        r.pointer_note.clear();
+        tag_view3d_areas(wm);
+      }
     }
   }
   hover_step(subjects);
@@ -2184,12 +2441,6 @@ void tick(bContext *C)
 
   mc::advance_all(r.hold.active ? FILL_BUDGET_EDIT_MS : FILL_BUDGET_MS);
   step_ghosts();
-  /* After the fill: what is left out is only known once the private graph is built. */
-  if (std::string notices = notices_text(subjects); notices != r.notices) {
-    r.notices = std::move(notices);
-    tag_view3d_areas(wm);
-  }
-
   bool changed = r.dirty || signature != r.signature;
   for (const Subject &s : subjects) {
     SubjectState &state = r.subjects.lookup_or_add_default(s.handle.id);
@@ -2232,6 +2483,23 @@ void tick(bContext *C)
       build_paths(s, state, path_start, path_end, &held, r.paths);
     }
   }
+  /* After the fill and the paths: what is left out is only known once the private graph is
+   * built, and whether anything moves once the paths are. */
+  {
+    const bool filled = !r.paths.is_empty() || status_text(subjects, path_start, path_end).empty();
+    const std::string nothing_shown = nothing_shown_text(
+        CTX_data_main(C), scene, view_layer, subjects, !r.paths.is_empty(), filled);
+    if (std::string notices = notices_text(subjects, nothing_shown, left_out);
+        notices != r.notices)
+    {
+      r.notices = std::move(notices);
+      tag_view3d_areas(wm);
+    }
+  }
+  if (r.paths.is_empty() && !r.pointer_note.empty()) {
+    r.pointer_note.clear();
+    tag_view3d_areas(wm);
+  }
   if (r.settings.paths) {
     snapshot->paths = r.paths;
   }
@@ -2266,6 +2534,19 @@ void tick(bContext *C)
     publish(std::move(snapshot));
     r.counters.publishes++;
     tag_view3d_regions(wm);
+    /* The paths changed under a mouse that may rest on them (undo, a script, a key edited in
+     * another editor, a setting): it sends no event, so what was lit would stay lit while a drag
+     * there goes to the tool, or the other way round. Look again. Not during a drag, the hold says
+     * there what is lit. Only where there is something to light: other editors, menus and modal
+     * operators must not get a mouse move with every frame that plays. */
+    if (changed && !r.hold.active && r.hover.over_view && wm) {
+      for (wmWindow &win : wm->windows) {
+        const wmEvent *last = win.runtime->eventstate;
+        if (win.winid == r.hover.winid && last && int2(last->xy) == r.hover.mouse_xy) {
+          WM_event_add_mousemove(&win);
+        }
+      }
+    }
   }
   r.counters.tick_ms_max = std::max(r.counters.tick_ms_max, (BLI_time_now_seconds() - t0) * 1e3);
 }
@@ -2307,6 +2588,7 @@ void move_host(wmWindowManager *wm, wmWindow *win)
   /* Fade the hover ghost out first: forgotten by the reset, it would stay for good. */
   hover_ghost_leave();
   r.hover = {};
+  r.pointer_note.clear();
   attach(wm, win);
 }
 
@@ -2341,6 +2623,7 @@ void stop(wmWindowManager *wm)
   free_unused({});
   clear_ghosts();
   r.notices.clear();
+  r.pointer_note.clear();
   r.signature = 0;
   r.dirty = true;
   publish(nullptr);
@@ -2824,6 +3107,7 @@ std::string json_state(Main &bmain)
   }
   s += "]";
   s += ",\"edit_label\":\"" + (snapshot ? snapshot->edit_label : std::string()) + "\"";
+  s += ",\"pointer_note\":\"" + r.pointer_note + "\"";
   const Hover &h = r.hover;
   SNPRINTF(buf,
            ",\"time\":%.4f,\"picks\":%lld,\"picked\":%s,\"pick_frame\":%d,\"missing\":%s,"
@@ -3040,7 +3324,7 @@ void edit_pick_report(const ARegion *region,
   pick.mval = mval;
   pick.blocked = blocked;
   pick.hit = hit;
-  pick.snapshot = snapshot_get().get();
+  pick.snapshot = snapshot_get();
 }
 
 bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref)
@@ -3140,6 +3424,12 @@ std::string notices_get(const Scene &scene)
 {
   const Runtime &r = runtime();
   return (r.running && r.scene_uid == scene.id.session_uid) ? r.notices : std::string();
+}
+
+std::string pointer_note_get(const Scene &scene)
+{
+  const Runtime &r = runtime();
+  return (r.running && r.scene_uid == scene.id.session_uid) ? r.pointer_note : std::string();
 }
 
 void register_callbacks()

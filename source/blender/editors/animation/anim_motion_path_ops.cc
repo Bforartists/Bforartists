@@ -83,6 +83,8 @@
 #include "GPU_immediate.hh"
 #include "GPU_state.hh"
 
+#include "wm_event_system.hh" /* #wmEventHandler_Op, see #autosave_if_due. */
+
 #include "anim_motion_path_intern.hh"
 
 namespace blender {
@@ -838,15 +840,44 @@ void brush_resize(bContext *C, Stroke &stroke, const bool larger)
 }
 
 /**
+ * The window manager's own rule, with the waiting brush as the one exception: true while any other
+ * modal operator runs in any window (a pose slider, a gesture, a transform that does not set
+ * `G.moving`), or a brush of another window is in the middle of a stroke. Such a state must not be
+ * written to the autosave.
+ */
+bool other_modal_running(const wmWindowManager &wm)
+{
+  for (const wmWindow &win : wm.windows) {
+    for (const wmEventHandler &handler_base : win.runtime->modalhandlers) {
+      if (handler_base.type != WM_HANDLER_TYPE_OP) {
+        continue;
+      }
+      const wmOperator *op = reinterpret_cast<const wmEventHandler_Op &>(handler_base).op;
+      if (!op) {
+        continue;
+      }
+      if (!STREQ(op->type->idname, "ANIM_OT_motion_path_smooth") || !op->customdata ||
+          static_cast<const Stroke *>(op->customdata)->session)
+      {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * The window manager writes no autosave while a modal operator runs, it only tries again every 10
  * ms. A waiting brush can run for hours and holds nothing between its strokes (see the invariant
  * above), so it writes the autosave itself once the window manager is in that state. Not while
- * another operator, started over the waiting brush, transforms something.
+ * anything else is half done, see #other_modal_running.
  */
 void autosave_if_due(bContext *C)
 {
   wmWindowManager *wm = CTX_wm_manager(C);
-  if (!wm->autosavetimer || wm->autosavetimer->time_step > 1.0 || G.moving) {
+  if (!wm->autosavetimer || wm->autosavetimer->time_step > 1.0 || G.moving ||
+      other_modal_running(*wm))
+  {
     return;
   }
   /* The conditions of the window manager's own autosave. */

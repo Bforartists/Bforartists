@@ -184414,3 +184414,47 @@ msgstr "Afficher l'axe Z et sa trace"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Affichez les surimpressions et les trajectoires de cette vue"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Vue du mouvement : les trajectoires et les pelures d'oignon sont désactivées"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing moves in the selection"
+msgstr "Vue du mouvement : rien ne bouge dans la sélection"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Vue du mouvement : les pelures d'oignon nécessitent un maillage"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Vue du mouvement : sélectionnez un os animé"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Vue du mouvement : sélectionnez un objet animé"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Vue du mouvement : la sélection ne bouge pas dans cet intervalle d'images"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Vue du mouvement : {} objets affichés sur {} (Objets max.)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "« Modifier les trajectoires » est désactivé"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "La trajectoire de {} ne peut pas être modifiée : {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Déplacé par une bande NLA"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Il suit son parent"

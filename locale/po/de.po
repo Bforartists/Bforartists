@@ -75709,3 +75709,47 @@ msgstr "Die Z-Achse und ihre Spur anzeigen"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Die Overlays und Bewegungspfade dieser Ansicht einblenden"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Bewegungsansicht: Pfade und Zwiebelhäute sind ausgeschaltet"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing moves in the selection"
+msgstr "Bewegungsansicht: In der Auswahl bewegt sich nichts"
+
+# BFA - machine translated, please review
+msgid "Motion View: onion skins need a mesh"
+msgstr "Bewegungsansicht: Zwiebelhäute benötigen ein Mesh"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Bewegungsansicht: Wähle einen animierten Knochen aus"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Bewegungsansicht: Wähle ein animiertes Objekt aus"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Bewegungsansicht: Die Auswahl bewegt sich in diesem Framebereich nicht"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Bewegungsansicht: {} von {} Objekten werden angezeigt (Max. Objekte)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "„Pfade bearbeiten“ ist ausgeschaltet"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "Der Pfad von {} kann nicht bearbeitet werden: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Wird von einem NLA-Streifen bewegt"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Folgt dem übergeordneten Element"
