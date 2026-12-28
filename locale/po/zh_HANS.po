@@ -186068,6 +186068,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "外形：团块 - 由几个大部件组成的角色"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "正在生成骨架"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "正在生成骨架 - 权重"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc 停止"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "外形：方块 - 部分更改的选项不适用"
 

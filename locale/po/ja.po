@@ -186919,6 +186919,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "シェイプ: 塊 - 複数の大きなパーツからなるキャラクター"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "アーマチュアを作成中"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "アーマチュアを作成中 - ウェイト"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc:中止"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "シェイプ: ブロック - 変更した一部のオプションは適用されません"
 

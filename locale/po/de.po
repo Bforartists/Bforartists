@@ -75894,6 +75894,18 @@ msgid "Shape: Blob - a character of several large parts"
 msgstr "Form: Klumpen - eine Figur aus mehreren großen Teilen"
 
 # BFA - machine translated, please review
+msgid "Building Armature"
+msgstr "Skelett wird erstellt"
+
+# BFA - machine translated, please review
+msgid "Building Armature - Weights"
+msgstr "Skelett wird erstellt - Gewichtungen"
+
+# BFA - machine translated, please review
+msgid "Esc to stop"
+msgstr "Esc zum Abbrechen"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Form: Blöcke - einige geänderte Optionen gelten nicht"
 
