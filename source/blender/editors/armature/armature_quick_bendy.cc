@@ -3016,6 +3016,24 @@ static void plan_grow(Job &job, const Settings &settings, const bool from_pose, 
   }
 }
 
+/**
+ * The thickness of a grown unit: as thick as the bendy bone it continues, otherwise a tenth of its
+ * length. There is no mesh to measure, and the thickness of a long chain leaves one bone on its
+ * own too thin to click.
+ */
+static float grow_radius(const bArmature &arm, const EditBone &source, const float length)
+{
+  if (!is_control(arm, source) && source.segments > 1) {
+    return source.xwidth * 2.0f;
+  }
+  for (const EditBone &eb : *arm.edbo) {
+    if (eb.segments > 1 && ELEM(&source, eb.bbone_next, eb.bbone_prev)) {
+      return eb.xwidth * 2.0f;
+    }
+  }
+  return length * 0.1f;
+}
+
 static void write_grow(Job &job, const Settings &settings)
 {
   bArmature &arm = *job.arm;
@@ -3028,7 +3046,7 @@ static void write_grow(Job &job, const Settings &settings)
     write_plan(arm,
                plan,
                settings.params,
-               0.0f,
+               grow_radius(arm, *job.grow_sources[p], plan.length),
                reuse ? nullptr : job.grow_sources[p],
                reuse,
                {},
