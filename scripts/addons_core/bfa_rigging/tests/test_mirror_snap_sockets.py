@@ -1,0 +1,1124 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Authors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+"""
+X-Axis Mirror, Mirror to Other Side, snapping and sockets (#7201). Guards: a drop on either side gives both sides; the
+other limb is fitted to the model when it stands beside the armature's middle or is turned against it, and nothing is
+left in the air where the model has no limb; handles and sockets follow as pairs; the built bones match on both sides,
+names and rolls as the program's own Symmetrize gives them, also on moved, turned and scaled bodies; the weights of one
+side stay on it; a limb on a spine's socket becomes its child; a dragged handle snaps as the Snap toggle, Ctrl and the
+program's snap settings say. The drags are made on a stand-in of a 3D view; the pointer itself needs a window.
+
+    bforartists -b --factory-startup --python-exit-code 1 --python test_mirror_snap_sockets.py
+"""
+
+import json
+import math
+import os
+import sys
+import types
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit_tool as kit
+from kit_tool import check, section
+import rebend_kit as R
+
+import bmesh
+import bpy
+import numpy as np
+from bpy_extras import view3d_utils
+from mathutils import Euler, Matrix, Vector
+
+from bfa_rigging import adjust as A
+from bfa_rigging import adjust_ui, drop, editor, entry, keep, mirror
+
+
+def put(kind, origin, direction=Vector((0, 1, 0)), sockets=()):
+    d = kit.definition(kind)
+    st = kit.state(d, kind, origin, direction, sockets=list(sockets))
+    if st.get("kind") != "ok":
+        return None, st.get("reason")
+    st["attach"] = None
+    drop.prepare_build(bpy.context, st)
+    return A.add_new(bpy.context, st, d)
+
+
+def arm_names():
+    return sorted(c.name for c in A.asset_colls(bpy.context.edit_object))
+
+
+# --------------------------------------------------------------------------------------------- one drop, both sides
+@section
+def sides():
+    """X-Axis Mirror: a drop on +X and a drop on -X both give both sides"""
+    for kind, side in (("leg", "L"), ("leg", "R"), ("arm", "L"), ("arm", "R")):
+        kit.open_body3d()
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        kit.add(kind, side)
+        name = kind.title()
+        check("drop %s.%s with mirror gives both sides" % (kind, side), kit.labels() == [name + ".L", name + ".R"],
+              labels=kit.labels())
+
+
+@section
+def mirrored_pair():
+    """a handle moved on one side, remove, Ctrl Z and Build of a mirrored pair"""
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    kit.add("spine")
+    p, note = kit.add("leg", "L")
+    legs = [q for q in A.pending_new() if q["variant"] == "leg"]
+    check("mirror adds the other side", len(legs) == 2 and {q.get("side") for q in legs} == {"L", "R"},
+          parts=kit.labels(), note=note)
+    a, b = legs
+    n = a["joint_names"][1]
+    x0 = b["pos"][n].copy()
+    A.push_history()
+    A.move_anchor(a["uid"], n, a["pos"][n] + Vector((0.02, 0, 0)))
+    check("mirrored edit", abs((b["pos"][n] - x0).x + 0.02) < 2e-3, d=tuple(round(v, 4) for v in b["pos"][n] - x0))
+    A.remove_new(a["uid"])
+    check("remove removes both", not [q for q in A.pending_new() if q["variant"] == "leg"], parts=kit.labels())
+    A.history_undo()
+    check("ctrl z brings both back", len([q for q in A.pending_new() if q["variant"] == "leg"]) == 2)
+    words = kit.build_all()
+    rig = bpy.context.edit_object
+    check("mirrored build", len(A.asset_colls(rig)) == 3, words=words,
+          names=sorted(c.name for c in A.asset_colls(rig)))
+
+
+@section
+def two_legs():
+    kit.open_body3d()
+    kit.new_armature()
+    kit.add("leg", "L")
+    kit.add("leg", "R")
+    got = [q.get("side") for q in A.pending_new()]
+    check("two legs: one L one R", sorted(got) == ["L", "R"], sides=got, parts=kit.labels())
+    kit.build_all()
+    thighs = sorted(b.name for b in bpy.context.edit_object.data.edit_bones if "thigh" in b.name)
+    check("no .001 names", bool(thighs) and not [n for n in thighs if n.endswith(".001")], names=thighs[:8])
+
+
+@section
+def mirror_to_other_side():
+    kit.open_body3d()
+    kit.new_armature()
+    kit.add("leg", "L")
+    kit.build_op()
+    kit.back_to_edit()
+    p = next(x for x in A.parts() if x["kind"] == "built")
+    A.select(p["uid"])
+    check("Mirror to Other Side is offered", bpy.ops.bfa_rig.asset_mirror.poll())
+    bpy.ops.bfa_rig.asset_mirror()
+    waiting = [q["label"] for q in A.pending_new()]
+    check("a mirror of a built asset waits for Build", waiting == ["Leg.R"], waiting=waiting)
+    A.select(p["uid"])
+    check("greyed once the other side is there", not bpy.ops.bfa_rig.asset_mirror.poll())
+    kit.build_op()
+    kit.back_to_edit()
+    rig = bpy.context.edit_object
+    check("Mirror to Other Side", arm_names() == ["Leg.L", "Leg.R"], colls=arm_names())
+
+
+# --------------------------------------------------------------------------------------------- remove
+def built_pair(mirrored):
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    kit.add("arm", "L")
+    kit.build_op()
+    kit.back_to_edit()
+    rig = bpy.context.edit_object
+    rig.data.use_mirror_x = mirrored
+    A.select(next(p for p in A.parts() if p["label"] == "Arm.L")["uid"])
+    return rig
+
+
+@section
+def remove_one_side_and_both():
+    built_pair(True)
+    bpy.ops.bfa_rig.asset_remove()
+    rig = bpy.context.edit_object
+    left = [b.name for b in rig.data.edit_bones if b.name.endswith((".L", ".R"))]
+    check("mirror on: Remove takes both sides", arm_names() == [] and not left, colls=arm_names(),
+          bones=left[:6])
+    built_pair(False)
+    bpy.ops.bfa_rig.asset_remove()
+    rig = bpy.context.edit_object
+    names = [b.name for b in rig.data.edit_bones]
+    check("mirror off: Remove takes one side", arm_names() == ["Arm.R"]
+          and not [n for n in names if n.endswith(".L")] and [n for n in names if n.endswith(".R")],
+          colls=arm_names())
+    A.select(next(p for p in A.parts())["uid"])
+    bpy.ops.bfa_rig.asset_remove()
+    rig = bpy.context.edit_object
+    left = sorted(k for k in rig.data.keys() if k.startswith("bfa_rig_trunk"))
+    check("then the other: no asset, no leftover", arm_names() == [] and not left, keys=left)
+
+
+# --------------------------------------------------------------------------------------------- beside the middle, turned
+def placed(loc=(0, 0, 0), rot=0.0, scale=(1.0, 1.0, 1.0), shift=0.0):
+    """the test body moved, turned about Z and scaled as an object; shift: the mesh itself moved off its origin"""
+    b = kit.open_body3d(centre=False)
+    V = kit.body_points()
+    cx = (V[:, 0].min() + V[:, 0].max()) / 2
+    b.data.transform(Matrix.Translation((shift, 0, 0)) @ Matrix.Translation((-cx, 0, 0)) @ b.matrix_world)
+    b.matrix_world = Matrix.LocRotScale(Vector(loc), Euler((0, 0, rot)), Vector(scale))
+    bpy.context.view_layer.update()
+    return b
+
+
+def drop_on_side(b, kind, sx, shift=0.0):
+    """a drop on the limb on side sx of the body, from its front, wherever it stands"""
+    V = np.array([tuple(v.co) for v in b.data.vertices])
+    V[:, 0] -= shift
+    H = V[:, 2].max() - V[:, 2].min()
+    if kind == "arm":
+        s = V[np.abs(V[:, 0] - sx * 0.27 * H) < 0.015 * H]
+        p = Vector((sx * 0.27 * H + shift, 0, float((s[:, 2].min() + s[:, 2].max()) / 2)))
+    else:
+        p = Vector((sx * 0.06 * H + shift, 0, V[:, 2].min() + 0.3 * H))
+    o = b.matrix_world @ (p + Vector((0, -5 * H, 0)))
+    d = (b.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
+    rig = bpy.context.edit_object
+    dd = kit.definition(kind)
+    return put(kind, o, d, kit.sockets_of(rig, dd))
+
+
+def inside_share(b, points):
+    """how far the points (world) are from the body's surface, the farthest of them, in units of the body"""
+    inv = b.matrix_world.inverted()
+    V = np.array([tuple(v.co) for v in b.data.vertices])
+    return max(float(np.linalg.norm(V - np.array(tuple(inv @ q)), axis=1).min()) for q in points)
+
+
+@section
+def beside_the_middle_and_turned():
+    """the armature stays at the origin and unturned; the body moves and turns: the other limb must be the fitted one,
+    never the same side twice"""
+    for label, kw in (("0.5 m beside", dict(loc=(0.5, 0, 0))), ("2 m beside", dict(loc=(2.0, 0, 0))),
+                      ("2 m to the other side", dict(loc=(-2.0, 0, 0))), ("turned 20 degrees", dict(rot=20)),
+                      ("turned -20 degrees", dict(rot=-20)), ("0.5 m beside and turned", dict(loc=(0.5, 0, 0), rot=20)),
+                      ("2 m beside and turned", dict(loc=(2.0, 0, 0), rot=20))):
+        kw = dict(kw, rot=math.radians(kw.get("rot", 0)))
+        for kind in ("arm", "leg"):
+            for sx in (1, -1):
+                tag = "%s, %s on side %+d" % (label, kind, sx)
+                b = placed(**kw)
+                rig = kit.new_armature()
+                rig.data.use_mirror_x = True
+                p, note = drop_on_side(b, kind, sx)
+                q = mirror.twin_of(p) if p is not None else None
+                if q is None:
+                    check(tag, False, note=note)
+                    continue
+                inv = b.matrix_world.inverted()
+                xp = [(inv @ p["pos"][n]).x for n in p["joint_names"]]
+                xq = [(inv @ q["pos"][n]).x for n in q["joint_names"]]
+                far = max((Vector((-v.x, v.y, v.z)) - inv @ q["pos"][n]).length
+                          for n, v in ((n, inv @ p["pos"][n]) for n in p["joint_names"]))
+                other = all(x * sx > 0 for x in xp) and all(x * sx < 0 for x in xq)
+                check(tag + ": the limb of the other side", other and far < 0.02 and q["side"] != p["side"],
+                      far_m=round(far, 4), x=[round(v, 3) for v in xq], note=note)
+
+
+@section
+def built_off_the_middle_pair_again():
+    """a pair fitted on a turned body is a pair again after Build, and its handles follow by as much"""
+    b = placed(loc=(0.5, 0, 0), rot=math.radians(20))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    drop_on_side(b, "arm", 1)
+    kit.build_all()
+    kit.back_to_edit()
+    ps = [x for x in A.parts() if x["kind"] == "built"]
+    p = next((x for x in ps if x["side"] == "L"), None)
+    q = mirror.twin_of(p)
+    if q is None:
+        check("turned body: built, still a pair", False, parts=[(x["label"], x["side"]) for x in ps])
+        return
+    n = p["joint_names"][1]
+    a = q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0)))
+    off = (q["pos"][n] - a - Vector((-0.01, -0.02, 0))).length
+    check("turned body: built, the twin follows by as much", off < 1e-4, off_mm=round(off * 1000, 2))
+
+
+@section
+def built_asset_of_a_turned_model():
+    """Mirror to Other Side of a built asset on a model turned far: the other limb, bound, and a pair after Build"""
+    for deg in (45, 90):
+        b = placed(rot=math.radians(deg))
+        kit.new_armature()
+        drop_on_side(b, "arm", 1)
+        A.parts()[0]["skin"] = True
+        kit.build_all()
+        kit.back_to_edit()
+        p = A.parts()[0]
+        A.select(p["uid"])
+        q, note = mirror.partner_for(bpy.context, A.rig_of(), p)
+        inv = b.matrix_world.inverted()
+        off = max((Vector((-v.x, v.y, v.z)) - inv @ q["pos"][n]).length
+                  for n, v in ((n, inv @ p["pos"][n]) for n in p["joint_names"])) if q else None
+        check("built, turned %d degrees: the other arm" % deg, q is not None and off < 0.03, off=off, note=note)
+        if q is None:
+            continue
+        check("built, turned %d degrees: it is bound as the first" % deg, q["skin"] is True)
+        A.ADJ["parts"].append(q)
+        kit.build_all()
+        kit.back_to_edit()
+        check("built, turned %d degrees: a pair" % deg,
+              len(A.parts()) == 2 and all(mirror.twin_of(x) is not None for x in A.parts()), parts=kit.labels())
+
+
+@section
+def pair_rules():
+    """what a pair shares and what it does not"""
+    kit.open_body3d()
+    rig = kit.new_armature()
+    p, _note = kit.add("leg", "L")
+    p["flip_bend"] = True
+    A.select(p["uid"])
+    bpy.ops.bfa_rig.asset_mirror()
+    q = mirror.twin_of(p)
+    check("the bend's flip is mirrored", q is not None and q["flip_bend"] is True)
+    n = p["joint_names"][1]
+    was = q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.0, -0.03, 0.0)))
+    check("X-Axis Mirror off: the twin stays", (q["pos"][n] - was).length < 1e-6)
+    rig.data.use_mirror_x = True
+    view = front_view()
+    twins = [z["key"] for z in editor._zones(view, [(p["uid"], n)], (p["uid"], n)) if q["uid"] in z["key"]]
+    check("X-Axis Mirror on: the twin that follows is no snap place", twins == [], twins=twins)
+    rig.data.use_mirror_x = False
+    A.history_undo()
+    check("one step back takes the mirrored side away", kit.labels() == ["Leg.L"], parts=kit.labels())
+    kit.add("leg", "R")
+    p["twin"] = None
+    p = next(x for x in A.parts() if x["side"] == "L")
+    p["twin"] = None
+    q, note = mirror.partner_for(bpy.context, rig, p)
+    check("a limb that is there on the other side is not doubled, the two are a pair",
+          q is None and mirror.twin_of(p) is not None and mirror.twin_of(p)["side"] == "R", note=note)
+    state = dict(tube=dict(joints=[(n, p["pos"][n].copy(), 0.0) for n in p["joint_names"]]))
+    moved_state = dict(tube=dict(joints=[(n, p["pos"][n] + Vector((-0.2, 0, 0)), 0.0) for n in p["joint_names"]]))
+    check("the limb itself read again is told from the other one",
+          mirror._same_limb(state, p) and not mirror._same_limb(moved_state, p))
+
+
+# --------------------------------------------------------------------------------------------- nothing on the other side
+def cut_body(side_x, above=None, below=None, dx=0.0):
+    """the body without what lies beyond `side_x` (a share of its height, towards -X) above or below a height"""
+    body = kit.open_body3d()
+    body.location.x = dx
+    bpy.context.view_layer.update()
+    lo, hi = kit.bounds()
+    H = hi[2] - lo[2]
+    cx = (lo[0] + hi[0]) / 2
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    gone = []
+    for v in bm.verts:
+        w = body.matrix_world @ v.co
+        if w.x < cx - side_x * H and (above is None or w.z > lo[2] + above * H) \
+                and (below is None or w.z < lo[2] + below * H):
+            gone.append(v)
+    bmesh.ops.delete(bm, geom=gone, context='VERTS')
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    return body, lo, hi
+
+
+@section
+def nothing_on_the_other_side():
+    for label, kind, kw in (("one arm", "arm", dict(side_x=0.11, above=0.55)),
+                            ("one arm with a stump", "arm", dict(side_x=0.27, above=0.6)),
+                            ("one arm, 0.5 m beside", "arm", dict(side_x=0.11, above=0.55, dx=0.5)),
+                            ("one leg", "leg", dict(side_x=0.005, below=0.42))):
+        body, lo, hi = cut_body(**kw)
+        H = hi[2] - lo[2]
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        cx = body.location.x
+        if kind == "arm":
+            V = kit.body_points()
+            s = V[np.abs(V[:, 0] - cx - 0.27 * H) < 0.015 * H]
+            o = Vector((cx + 0.27 * H, -20, float((s[:, 2].min() + s[:, 2].max()) / 2)))
+        else:
+            o = Vector((cx + 0.06 * H, -20, lo[2] + 0.30 * H))
+        p, note = put(kind, o)
+        check("%s: one asset, a clear message" % label,
+              p is not None and len(A.pending_new()) == 1 and "no limb found on the other side" in note
+              and p.get("mirror_note") == note, parts=kit.labels(), note=note)
+        if p is not None:
+            A.select(p["uid"])
+            try:
+                out = str(list(bpy.ops.bfa_rig.asset_mirror()))
+            except RuntimeError as ex:
+                out = str(ex)
+            check("%s: Mirror to Other Side says so and adds nothing" % label,
+                  "no limb found on the other side" in out or out == "['CANCELLED']", out=out)
+            check("%s: still one asset" % label, len(A.pending_new()) == 1, parts=kit.labels())
+
+
+@section
+def limb_there_is_found():
+    """a limb that is there is never refused: a body in other units, clothes over the skin, holes, faces turned
+    inside out, and a limb that stands a little differently on the other side"""
+    def second_skin(b):
+        bm = bmesh.new()
+        bm.from_mesh(b.data)
+        bm.normal_update()
+        for v in bm.verts:
+            v.co += v.normal * 0.008
+        me = bpy.data.meshes.new("skin")
+        bm.to_mesh(me)
+        bm.from_mesh(b.data)
+        bm.to_mesh(b.data)
+        bm.free()
+
+    def holes(b):
+        bm = bmesh.new()
+        bm.from_mesh(b.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index % 5 == 0], context='FACES')
+        bm.to_mesh(b.data)
+        bm.free()
+
+    def leg_forward(b):
+        V = np.array([tuple(v.co) for v in b.data.vertices])
+        hip = Vector((0.0, 0.0, (V[:, 2].min() + V[:, 2].max()) / 2))
+        turn = Matrix.Rotation(math.radians(10), 3, 'X')
+        for v in b.data.vertices:
+            if v.co.x < -0.004 and v.co.z < hip.z:
+                v.co = hip + turn @ (v.co - hip)
+
+    for label, scale, change in (("scale 0.01", 0.01, None), ("scale 100", 100.0, None),
+                                 ("a second skin", 1.0, second_skin), ("holes", 1.0, holes),
+                                 ("inside out", 1.0, lambda b: b.data.flip_normals()),
+                                 ("other leg 10 degrees forward", 1.0, leg_forward)):
+        for kind in ("arm", "leg"):
+            b = placed(scale=(scale,) * 3)
+            if change is not None:
+                change(b)
+                b.data.update()
+                bpy.context.view_layer.update()
+            kit.new_armature().data.use_mirror_x = True
+            p, note = drop_on_side(b, kind, 1)
+            q = mirror.twin_of(p) if p is not None else None
+            off = max((mirror.reflect(A.rig_of(), p["pos"][n]) - q["pos"][n]).length / scale
+                      for n in p["joint_names"]) if q else None
+            tilted = change is leg_forward and kind == "leg"
+            check("%s, %s: both sides" % (label, kind),
+                  q is not None and (0.05 < off < 0.2 if tilted else off < 1e-3), off=off, note=note)
+
+
+# --------------------------------------------------------------------------------------------- uneven legs
+def uneven_scene(dx, uneven):
+    body = kit.open_body3d()
+    body.location = Vector((dx, 0, 0))
+    bpy.context.view_layer.update()
+    V = kit.body_points()
+    lo, hi = V.min(0), V.max(0)
+    H = hi[2] - lo[2]
+    cx = (lo[0] + hi[0]) / 2
+    if uneven:          # the right leg stands further out
+        inv = body.matrix_world.inverted()
+        top = lo[2] + 0.45 * H
+        for v in body.data.vertices:
+            w = body.matrix_world @ v.co
+            if w.x < cx - 0.004 and w.z < top:
+                d = w.z - top
+                t = min(1.0, -d / (0.05 * H))
+                v.co = inv @ Vector((w.x + d * math.tan(math.radians(uneven)) * t, w.y, w.z))
+        body.data.update()
+        bpy.context.view_layer.update()
+        V = kit.body_points()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    return body, rig, V, lo, hi, cx, H
+
+
+def slice_mid(V, cx, side, z, H):
+    s = V[(np.abs(V[:, 2] - z) < 0.02 * H) & ((V[:, 0] - cx) * side > 0) & (np.abs(V[:, 0] - cx) < 0.2 * H)]
+    return (s[:, 0].min() + s[:, 0].max()) / 2 if len(s) else None
+
+
+def moved_by(body, rig, base, name, dist):
+    pb = rig.pose.bones[name]
+    old = pb.matrix_basis.copy()
+    pb.location = pb.bone.matrix_local.to_3x3().inverted() @ Vector((0, -dist, dist))
+    bpy.context.view_layer.update()
+    d = np.linalg.norm(kit.points()[body.name] - base, axis=1)
+    pb.matrix_basis = old
+    bpy.context.view_layer.update()
+    return d
+
+
+@section
+def uneven_legs():
+    """dropped from both sides, a handle moved, built, posed: each limb moves its own side only"""
+    for dx, uneven, sign in ((0.05, 0, 1), (0.05, 0, -1), (0.05, 6, 1), (0.05, 6, -1), (0.3, 6, 1), (0.3, 6, -1),
+                             (0.0, 6, 1), (-0.15, 0, 1)):
+        tag = "%d cm beside%s, drop on %sX" % (dx * 100, ", legs differ" if uneven else "", "+" if sign > 0 else "-")
+        try:
+            body, rig, V, lo, hi, cx, H = uneven_scene(dx, uneven)
+            z = lo[2] + 0.30 * H
+            p, note = put("leg", Vector((slice_mid(V, cx, sign, z, H), lo[1] - 20, z)))
+            q = mirror.twin_of(p)
+            off = [round((q["pos"][n].x - slice_mid(V, cx, -sign, q["pos"][n].z, H)) * 1000)
+                   for n in q["joint_names"][1:3]] if q else None
+            a = {n: q["pos"][n].copy() for n in q["joint_names"]}
+            n = p["joint_names"][1]
+            A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0.0)))
+            jump = (q["pos"][n] - a[n] - Vector((-0.01, -0.02, 0))).length * 1000
+            check("%s: knee and ankle of the other leg in its middle" % tag,
+                  q is not None and (not dx or max(map(abs, off)) < 25), off_mm=off, note=note)
+            check("%s: a knee moved 22 mm moves the twin's by as much" % tag, jump < 0.5 or not dx,
+                  jump_mm=round(jump, 1))
+            kit.build_all()
+            rig = R.built_rig()
+            if rig.mode != 'OBJECT':
+                bpy.ops.object.mode_set(mode='OBJECT')
+            bpy.context.view_layer.update()
+            base = kit.points()[body.name]
+            out = {}
+            for b in sorted(x.name for x in rig.pose.bones if x.name.startswith("ik_") and "pole" not in x.name):
+                m = moved_by(body, rig, base, b, 0.12)
+                own = 1 if b.endswith(("L", "l")) else -1
+                low = base[:, 2] < lo[2] + 0.25 * H
+                mine = low & ((base[:, 0] - cx) * own > 0)
+                other = low & ((base[:, 0] - cx) * own < 0)
+                out[b] = (round(float((m[mine] > 0.01).mean()), 2), round(float((m[other] > 0.01).mean()), 2))
+            check("%s: built, each foot control moves its own lower leg and not the other" % tag,
+                  all(out["ik_foot." + k][0] > 0.9 and out["ik_foot." + k][1] < 0.02 for k in "LR"),
+                  own_and_other={k: v for k, v in out.items() if k in ("ik_foot.L", "ik_foot.R")})
+            # built, the handles again
+            bpy.ops.object.mode_set(mode='EDIT')
+            kit.tool_on()
+            ps = [x for x in A.parts() if x["kind"] == "built"]
+            p = next((x for x in ps if x["side"] == ("L" if sign > 0 else "R")), None)
+            q = mirror.twin_of(p)
+            if q is None:
+                check("%s: built, still a pair" % tag, False, parts=[(x["label"], x["side"]) for x in ps])
+                continue
+            a = q["pos"][n].copy()
+            A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0.0)))
+            jump = (q["pos"][n] - a - Vector((-0.01, -0.02, 0))).length * 1000
+            check("%s: built, the twin's knee follows by as much" % tag, jump < 0.5 or not dx, jump_mm=round(jump, 1))
+        except Exception:
+            import traceback
+            check(tag + " raised", False, err=traceback.format_exc()[-600:])
+
+
+@section
+def beside_spine_and_saved_pair():
+    """a waiting spine's sockets, and a fitted pair kept in a saved file"""
+    body, rig, V, lo, hi, cx, H = uneven_scene(0.05, 0)
+    p, _note = put("spine", Vector((cx, lo[1] - 20, lo[2] + 0.6 * H)))
+    n, m = [next(x for x in p["sock_names"] if "hip" in x and x.endswith(e)) for e in ("_L", "_R")]
+    a = p["pos"][m].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0)))
+    off = (p["pos"][m] - a - Vector((-0.01, -0.02, 0))).length
+    check("a waiting spine 5 cm beside: the other hip socket moves by as much", off < 0.002,
+          off_mm=round(off * 1000, 1))
+    body, rig, V, lo, hi, cx, H = uneven_scene(0.05, 0)
+    put("leg", Vector((slice_mid(V, cx, 1, lo[2] + 0.3 * H, H), lo[1] - 20, lo[2] + 0.3 * H)))
+    keep.write(rig)
+    path = os.path.join(kit.TMP, "saved_pair.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+    kit.open_file(path)
+    if bpy.context.mode != 'EDIT_ARMATURE':
+        bpy.context.view_layer.objects.active = next(x for x in bpy.data.objects if x.type == 'ARMATURE')
+        bpy.ops.object.mode_set(mode='EDIT')
+    kit.tool_on()
+    ps = A.pending_new()
+    p = ps[0]
+    q = mirror.twin_of(p)
+    n = p["joint_names"][1]
+    a = q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0)))
+    off = (q["pos"][n] - a - Vector((-0.01, -0.02, 0))).length
+    check("a fitted pair saved, opened: the twin follows by as much", len(ps) == 2 and off < 5e-4,
+          off_mm=round(off * 1000, 1))
+
+
+# --------------------------------------------------------------------------------------------- names and rolls
+@section
+def side_names():
+    """arms dropped one by one, also on a mesh far from its own origin"""
+    cases = (("origin", {}), ("object moved 3 m", dict(loc=(3, 0, 0))), ("mesh off its own origin", dict(shift=3.0)),
+             ("mesh off its own origin, other way", dict(shift=-3.0)))
+    for name, kw in cases:
+        for order in ((1, -1), (-1, 1)):
+            b = placed(**kw)
+            kit.new_armature()
+            for s in order:
+                drop_on_side(b, "arm", s, kw.get("shift", 0.0))
+            shown = [p["label"] for p in A.parts()]
+            A.apply(bpy.context)
+            cs = sorted(c.name for c in A.asset_colls(bpy.context.edit_object))
+            left = next((e for e in bpy.context.edit_object.data.edit_bones if e.name.endswith(".L") and e.use_deform),
+                        None)
+            c_x = (b.matrix_world @ Vector((kw.get("shift", 0.0), 0, 0))).x
+            check("arms one by one, %s, order %s" % (name, order),
+                  cs == ["Arm.L", "Arm.R"] and (bpy.context.edit_object.matrix_world @ left.head).x > c_x,
+                  shown=shown, built=cs)
+
+
+def bones_of(rig, side):
+    """{name: (head, tail, matrix)} of the edit bones of one side"""
+    return {e.name: (e.head.copy(), e.tail.copy(), e.matrix.to_quaternion())
+            for e in rig.data.edit_bones if e.name.endswith("." + side)}
+
+
+@section
+def mirrored_build_like_symmetrize():
+    """the right side a mirrored Build gives against the program's Symmetrize of the left side"""
+    for side in ("L", "R"):
+        kit.open_body3d()
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        kit.add("spine")
+        kit.add("arm", side)
+        kit.add("leg", side)
+        kit.build_all()
+        rig = bpy.context.edit_object
+        ours = bones_of(rig, "R")
+        ebs = rig.data.edit_bones
+        for e in [e for e in ebs if e.name.endswith(".R")]:
+            ebs.remove(e)
+        rig.data.animation_data_clear()          # the IK/FK drivers hide bones
+        for c in rig.data.collections_all:          # hidden bones cannot be selected
+            c.is_visible = True
+        for e in ebs:
+            e.hide = e.hide_select = False
+        for e in ebs:
+            e.select = e.select_head = e.select_tail = e.name.endswith(".L")
+        rig.data.use_mirror_x = False
+        bpy.ops.armature.symmetrize(direction='NEGATIVE_X')
+        stock = bones_of(rig, "R")
+        both = sorted(set(ours) & set(stock))
+        at = max(max((ours[n][0] - stock[n][0]).length, (ours[n][1] - stock[n][1]).length) for n in both)
+        turn = max(math.degrees(ours[n][2].rotation_difference(stock[n][2]).angle) for n in both)
+        turn = min(turn, 360 - turn)
+        check("dropped on %s: the same .R bones as Symmetrize makes" % side, set(ours) == set(stock),
+              only_built=sorted(set(ours) - set(stock))[:5], only_stock=sorted(set(stock) - set(ours))[:5])
+        check("dropped on %s: heads and tails within 0.1 mm of Symmetrize" % side, at < 1e-4,
+              mm=round(at * 1000, 4), bones=len(both))
+        check("dropped on %s: rolls within 0.1 degree of Symmetrize" % side, turn < 0.1, degrees=round(turn, 4),
+              worst=max(both, key=lambda n: ours[n][2].rotation_difference(stock[n][2]).angle))
+
+
+# --------------------------------------------------------------------------------------------- weights
+@section
+def weights_stay_on_their_side():
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    kit.add("spine")
+    kit.add("arm", "L")
+    kit.add("leg", "L")
+    for p in A.parts():
+        p["skin"] = True
+    radius = {p["variant"]: p["radius"] for p in A.parts()}
+    kit.build_all()
+    rig = bpy.context.edit_object
+    bpy.ops.object.mode_set(mode='OBJECT')
+    body = kit.body()
+    V = kit.body_points()
+    cx = (V[:, 0].min() + V[:, 0].max()) / 2
+    limbs = {c.name: set(json.loads(c["bfa_rigging_bones"])) for c in rig.data.collections_all
+             if "bfa_rigging_bones" in c and c.name.startswith(("Arm", "Leg"))}
+    worst = {}
+    for name, bones in limbs.items():
+        groups = {body.vertex_groups[n].index for n in bones if n in body.vertex_groups}
+        sign = 1 if name.endswith(".L") else -1
+        r = radius["arm" if name.startswith("Arm") else "leg"]
+        beyond = np.nonzero((V[:, 0] - cx) * sign < -r)[0]
+        largest = 0.0
+        for i in beyond:
+            largest = max([largest] + [g.weight for g in body.data.vertices[int(i)].groups if g.group in groups])
+        worst[name] = (round(largest, 4), len(groups))
+    check("both sides of a mirrored Build are bound", sorted(worst) == ["Arm.L", "Arm.R", "Leg.L", "Leg.R"]
+          and all(g > 0 for _w, g in worst.values()), limbs=worst)
+    check("no weight of a limb beyond the middle by more than its radius", all(w < 0.05 for w, _g in worst.values()),
+          largest_weight_and_groups=worst, radius={k: round(v, 3) for k, v in radius.items()})
+    print("largest weight beyond the middle:", worst, flush=True)
+
+
+# --------------------------------------------------------------------------------------------- scaled bodies
+@section
+def mirror_turned_and_scaled():
+    """the armature turned and moved with the body, the object scaled"""
+    for name, kw in (("at the origin", {}), ("off", dict(loc=(3, 1, 0))),
+                     ("rotated 40 deg", dict(loc=(1, 0, 0), rot=0.7)), ("scaled 2.5", dict(scale=(2.5,) * 3)),
+                     ("scaled 0.1", dict(scale=(0.1,) * 3)), ("scaled 0.01", dict(scale=(0.01,) * 3)),
+                     ("scaled 100", dict(scale=(100.0,) * 3)), ("scaled unevenly", dict(scale=(1.0, 1.3, 0.8)))):
+        b = placed(**kw)
+        bpy.context.scene.cursor.location = b.matrix_world.translation
+        rig = kit.new_armature(tooled=False)
+        rig.rotation_euler.z = kw.get("rot", 0.0)
+        bpy.context.view_layer.update()
+        rig.data.use_mirror_x = True
+        kit.tool_on()
+        p, note = drop_on_side(b, "arm", 1)
+        if p is None:
+            check("mirror " + name, False, why=note)
+            continue
+        q = mirror.twin_of(p)
+        if q is None:
+            check("mirror " + name, False, note=note)
+            continue
+        size = max(kw.get("scale", (1.0,))[0], 0.01)
+        A.move_anchor(p["uid"], p["joint_names"][1], p["pos"][p["joint_names"][1]] + Vector((0.01, 0, 0.03)) * size)
+        inv = rig.matrix_world.inverted()
+
+        def flipped(v):
+            return Vector((-v.x, v.y, v.z))
+        worst = max((flipped(inv @ p["pos"][n]) - inv @ q["pos"][n]).length for n in p["joint_names"])
+        A.apply(bpy.context)
+        r = bpy.context.edit_object
+        pairs = [(e, r.data.edit_bones.get(e.name[:-2] + ".R")) for e in r.data.edit_bones if e.name.endswith(".L")]
+        off = max((flipped(e.head) - f.head).length for e, f in pairs if f)
+        check("mirror " + name, worst < 1e-5 * size and off < 1e-3 * size and all(f for _e, f in pairs),
+              handles=round(worst, 7), bones_m=round(off, 6), colls=arm_names())
+
+
+@section
+def scaled_bodies():
+    """Mirror to Other Side and the X-Axis Mirror drop on a body scaled 0.1, 1 and 10, with the object scale kept and
+    applied"""
+    for applied in (True, False):
+        for k in (0.1, 1.0, 10.0):
+            for mirrored_drop in (True, False):
+                body = kit.open_body3d(centre=False)
+                body.matrix_world = Matrix.Scale(k, 4) @ body.matrix_world
+                bpy.context.view_layer.update()
+                if applied:
+                    for o in bpy.context.view_layer.objects:
+                        o.select_set(o == body)
+                    bpy.context.view_layer.objects.active = body
+                    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+                vs = kit.body_points()
+                lo, hi = vs.min(0), vs.max(0)
+                H = hi[2] - lo[2]
+                bpy.context.scene.cursor.location = ((lo[0] + hi[0]) / 2, 0, 0)
+                rig = kit.new_armature()
+                rig.data.use_mirror_x = mirrored_drop
+                tag = "scale %g%s %s" % (k, "" if applied else " unapplied",
+                                         "x-mirror drop" if mirrored_drop else "mirror to other side")
+                got = []
+                for kind, x, z in (("arm", 0.30, 0.66), ("leg", 0.06, 0.30)):
+                    d = kit.definition(kind)
+                    st = None
+                    if kind == "arm":          # where the arm is, measured: the middle of the mesh at that x
+                        sl = vs[np.abs(vs[:, 0] - ((lo[0] + hi[0]) / 2 + x * H)) < 0.05 * H]
+                        z = (float((sl[:, 2].min() + sl[:, 2].max()) / 2) - lo[2]) / H
+                    for dx, dz in ((a, b) for a in (0, 0.03, -0.03, 0.06, -0.06) for b in (0, 0.04, -0.04, 0.08)):
+                        o = Vector(((lo[0] + hi[0]) / 2 + (x + dx) * H, -5 * k, lo[2] + (z + dz) * H))
+                        st = kit.state(d, kind, o, Vector((0, 1, 0)), sockets=[])
+                        if st.get("kind") == "ok":
+                            break
+                    if st.get("kind") != "ok":
+                        got.append((kind, "no drop", st.get("reason")))
+                        continue
+                    st["attach"] = None
+                    drop.prepare_build(bpy.context, st)
+                    note = A.add_new(bpy.context, st, d)[1]
+                    if not mirrored_drop:
+                        p = A.current()
+                        A.apply(bpy.context)
+                        done = next(q for q in A.parts() if q["kind"] == "built" and q["variant"] == p["variant"])
+                        A.select(done["uid"])
+                        try:
+                            note = str(list(bpy.ops.bfa_rig.asset_mirror()))
+                        except RuntimeError as ex:
+                            note = str(ex).strip()
+                    got.append((kind, (st.get("guess") or {}).get("kind"),
+                                len([q for q in A.parts() if q["variant"] == kind]), note))
+                check(tag, len(got) == 2 and all(len(g) == 4 and g[2] == 2 for g in got), got=got)
+
+
+# --------------------------------------------------------------------------------------------- undo and redo
+@section
+def undo_and_redo():
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    bpy.ops.ed.undo_push(message="empty")
+    kit.add("arm", "L")
+    keep.write(rig)
+    bpy.ops.ed.undo_push(message="drop")
+    dropped = kit.waiting()
+    check("a mirrored drop: two wait", len(dropped) == 2, waiting=[w[0] for w in dropped])
+    kit.step()
+    check("Ctrl Z takes the mirrored drop back", kit.waiting() == [], waiting=[w[0] for w in kit.waiting()])
+    kit.step(redo=True)
+    back = kit.waiting()
+    check("redo brings both back where they were", back == dropped, waiting=[w[0] for w in back])
+    p = next(x for x in A.parts() if x["label"] == "Arm.L")
+    check("and still a pair", mirror.twin_of(p) is not None)
+    kit.build_op()
+    built = arm_names()
+    check("Build makes both", built == ["Arm.L", "Arm.R"], colls=built)
+    kit.step()
+    check("Ctrl Z takes the Build back, both wait again",
+          arm_names() == [] and [w[0] for w in kit.waiting()] == ["Arm.L", "Arm.R"],
+          colls=arm_names(), waiting=[w[0] for w in kit.waiting()])
+    kit.step(redo=True)
+    both = arm_names() == ["Arm.L", "Arm.R"] and kit.waiting() == []
+    check("redo builds both again", both, colls=arm_names())
+
+
+# --------------------------------------------------------------------------------------------- sockets
+@section
+def socket_pair_and_waiting_socket():
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    lo, hi = kit.bounds()
+    put("spine", Vector((0, -20, lo[2] + 0.6 * (hi[2] - lo[2]))))
+    spine = A.parts()[0]
+    names = sorted(spine["sock_names"])
+    left = next(n for n in names if n.endswith("_L") and "hip" in n)
+    right = left[:-1] + "R"
+    d = kit.definition("leg")
+    rig.update_from_editmode()
+    socks = A.waiting_sockets(rig, d["plug"])
+    st = kit.state(d, "leg", spine["pos"]["sock_" + left[5:]] + Vector((0, -20, 0)), Vector((0, 1, 0)), sockets=socks)
+    check("a waiting spine offers its sockets", len(socks) >= 2 and all("waiting" in s for s in socks),
+          socks=[s["bone"] for s in socks])
+    got = st.get("socket_index") is not None and st["sockets"][st["socket_index"]]["bone"]
+    check("a leg on the waiting hip socket takes it", got == "SOCK-hip.L", got=got, kind=st.get("kind"),
+          reason=st.get("reason"))
+    st["attach"] = None
+    drop.prepare_build(bpy.context, st)
+    leg, _note = A.add_new(bpy.context, st, d)
+    root = leg["joint_names"][0]
+    off = (leg["pos"][root] - spine["pos"][left]).length
+    check("its root sits on the socket", off < 1e-4, off=off)
+    A.select(leg["uid"])
+    # the socket's handle moves, its pair and both legs' roots follow
+    move = Vector((0.03, 0.0, 0.02))
+    before = spine["pos"][right].copy()
+    A.move_anchor(spine["uid"], left, spine["pos"][left] + move)
+    want = mirror.reflect(rig, spine["pos"][left], 0.0)
+    check("the other socket follows as a mirror",
+          (spine["pos"][right] - want).length < 1e-4 and (spine["pos"][right] - before).length > 0.5 * move.length,
+          off=(spine["pos"][right] - want).length)
+    twin = mirror.twin_of(leg)
+    check("both legs' roots go with their sockets", (leg["pos"][root] - spine["pos"][left]).length < 1e-4
+          and twin is not None and (twin["pos"][twin["joint_names"][0]] - spine["pos"][right]).length < 1e-4)
+    kit.build_op()
+    check("Build stays in Edit Mode, the Tweak tool picked",
+          bpy.context.mode == 'EDIT_ARMATURE' and kit.tool()._tool_idname(bpy.context.workspace) == kit.tool().TWEAK,
+          mode=bpy.context.mode, tool=kit.tool()._tool_idname(bpy.context.workspace))
+    rig = bpy.context.object
+    parents = {}
+    for c in rig.data.collections_all:
+        if "bfa_rigging_bones" in c and c.get("bfa_rig_kind") != "spine":
+            bs = [b for b in json.loads(c["bfa_rigging_bones"]) if b in rig.data.bones]
+            parents[c.name] = sorted({rig.data.bones[b].parent.name for b in bs
+                                      if rig.data.bones[b].parent and rig.data.bones[b].parent.name not in bs})
+    check("after Build each leg hangs on the socket of its side",
+          "SOCK-hip.L" in parents.get("Leg.L", []) and "SOCK-hip.R" in parents.get("Leg.R", []), parents=parents)
+
+
+# --------------------------------------------------------------------------------------------- snapping
+def front_view():
+    """what the drag reads of a 3D view: 1000 x 1000 pixels, orthographic, from the front, 2 m wide around 1 m up"""
+    view = Matrix.Rotation(math.radians(-90.0), 4, 'X') @ Matrix.Translation((0, 0, -1.0))
+    window = Matrix.Diagonal((1.0, 1.0, -0.01, 1.0))
+    c = bpy.context
+    return types.SimpleNamespace(
+        region=types.SimpleNamespace(width=1000, height=1000, type='WINDOW', tag_redraw=lambda: None),
+        region_data=types.SimpleNamespace(view_matrix=view, window_matrix=window, perspective_matrix=window @ view,
+                                          is_perspective=False, view_perspective='ORTHO'),
+        scene=c.scene, window_manager=c.window_manager, preferences=c.preferences, workspace=None,
+        edit_object=c.edit_object, evaluated_depsgraph_get=c.evaluated_depsgraph_get)
+
+
+def pixel(view, point):
+    q = view3d_utils.location_3d_to_region_2d(view.region, view.region_data, point)
+    return q.x, q.y
+
+
+def at(xy, ctrl=False):
+    return types.SimpleNamespace(mouse_region_x=xy[0], mouse_region_y=xy[1], mouse_x=xy[0], mouse_y=xy[1], shift=False,
+                                 ctrl=ctrl, alt=False, type='MOUSEMOVE', value='NOTHING')
+
+
+class Gesture(editor._Drag):
+    grab = False
+
+
+def drag(view, p, name, target, ctrl=False):
+    """drags the handle to near the world point `target` -> (the gesture, where the handle is, what is lit)"""
+    d = Gesture()
+    key = (p["uid"], name)
+    d.start_drag(view, pixel(view, p["pos"][name]), key, {key})
+    d.move_to(view, at(pixel(view, target), ctrl))
+    return d, p["pos"][name].copy(), editor.STATE["drag"]["lit"]
+
+
+def snapping_on_socket(built):
+    """an arm dropped away from the spine's socket, its root dragged to it and away again"""
+    kit.open_body3d()
+    rig = kit.new_armature()
+    kit.add("spine")
+    if built:
+        kit.build_all()
+        kit.back_to_edit()
+        rig = bpy.context.edit_object
+    arm, _note = kit.add("arm", "L", sockets=[])
+    arm["socket_ref"] = None
+    spine_socks = [s for s in drop.find_sockets(bpy.context.scene, arm["defn"]["plug"]) + A.waiting_sockets(
+        rig, arm["defn"]["plug"]) if s["armature"] == rig.name and s["pos"].x > 0]
+    sock = spine_socks[0]
+    root = arm["joint_names"][0]
+    # away from every socket, so that nothing holds it at the start
+    away = sock["pos"] + Vector((0.35, 0.0, -0.45))
+    A.move_anchor(arm["uid"], root, away)
+    A.ADJ["links"] = []
+    view = front_view()
+    near = sock["pos"] + Vector((0.012, 0.0, 0.008))          # a few pixels beside the socket
+    tag = "a built spine" if built else "a waiting spine"
+    s = view.scene
+    s.tool_settings.use_snap = False
+    for snap, ctrl, snaps in ((True, False, True), (False, False, False), (True, True, False), (False, True, True)):
+        s.bfa_rig_snap = snap
+        d, where, lit = drag(view, arm, root, near, ctrl)
+        hit = (where - sock["pos"]).length < 1e-4
+        check("%s, Snap %s, Ctrl %s: the socket %s" % (tag, snap, ctrl, "snaps" if snaps else "does not snap"),
+              hit == snaps and (lit is not None) == snaps, lit=lit, off=(where - sock["pos"]).length)
+        d.finish(view, True)
+    s.bfa_rig_snap = True
+    d, where, lit = drag(view, arm, root, near)
+    d.finish(view, False)
+    words = A.attached_words(arm)
+    name = sock["label"] if "waiting" in sock else "socket " + sock["bone"].replace("SOCK-", "")
+    check("%s: released on the socket, the arm plugs in" % tag, words.endswith(name), words=words, socket=name)
+    d, where, lit = drag(view, arm, root, away)
+    d.finish(view, False)
+    words = A.attached_words(arm)
+    check("%s: dragged away it unplugs" % tag, "no socket" in words, words=words)
+    # one that was dropped on the socket lets go as well
+    arm["socket_ref"] = sock["bone"]
+    words = A.attached_words(arm)
+    check("%s: dropped on it and dragged away it unplugs" % tag, "no socket" in words, words=words)
+    d, where, lit = drag(view, arm, root, near)
+    d.finish(view, False)
+    kit.build_all()
+    rig = bpy.context.edit_object
+    bs = [b for c in rig.data.collections_all if c.name == "Arm.L" for b in json.loads(c["bfa_rigging_bones"])]
+    parents = sorted({rig.data.edit_bones[b].parent.name for b in bs
+                      if rig.data.edit_bones[b].parent and rig.data.edit_bones[b].parent.name not in bs})
+    check("%s: after Build the arm hangs on that socket" % tag, sock["bone"] in parents, parents=parents,
+          socket=sock["bone"])
+
+
+@section
+def socket_snaps_and_plugs():
+    snapping_on_socket(False)
+    snapping_on_socket(True)
+
+
+@section
+def nearest_zone_and_own_armature():
+    """of two places within reach the nearer one wins; the sockets of another armature are none"""
+    kit.open_body3d()
+    kit.new_armature()
+    kit.add("spine")
+    kit.build_all()
+    bpy.ops.object.mode_set(mode='OBJECT')
+    other = bpy.context.object
+    kit.new_armature()
+    arm, _note = kit.add("arm", "L", sockets=[])
+    view = front_view()
+    view.scene.bfa_rig_snap, view.scene.tool_settings.use_snap = True, False
+    name = arm["joint_names"][1]
+    zones = editor._zones(view, [(arm["uid"], name)], (arm["uid"], name))
+    theirs = [s["bone"] for s in drop.find_sockets(bpy.context.scene, "limb_root") if s["armature"] == other.name]
+    check("no zone at a socket of another armature", theirs and not [z for z in zones if z["key"][0] == "socket"],
+          theirs=theirs, zones=[z["key"] for z in zones])
+    free = arm["pos"][name] + Vector((0.0, 0.0, 0.4))
+    places = [dict(key=(k,), pos=free + Vector((x, 0.0, 0.0)), label=k) for k, x in (("far", 0.02), ("near", -0.008))]
+    zones_of, editor._zones = editor._zones, lambda *_a: places
+    try:
+        for order in ("far first", "near first"):
+            d, where, lit = drag(view, arm, name, free)
+            check("the nearer of two zones wins, %s" % order, lit == ("near",), lit=lit)
+            d.finish(view, True)
+            places.reverse()
+        d, where, lit = drag(view, arm, name, free + Vector((0.045, 0.0, 0.0)))
+        check("12 px beside a zone it snaps", lit == ("far",), lit=lit)
+        d.finish(view, True)
+        d, where, lit = drag(view, arm, name, free + Vector((0.06, 0.0, 0.0)))
+        check("20 px beside a zone it does not", lit is None, lit=lit)
+        d.finish(view, True)
+    finally:
+        editor._zones = zones_of
+
+
+@section
+def scene_snap_settings():
+    """with the program's magnet on, the handle snaps as the scene's snap settings say"""
+    kit.open_body3d()
+    kit.new_armature()
+    arm, _note = kit.add("arm", "L", sockets=[])
+    view = front_view()
+    s = view.scene
+    s.bfa_rig_snap, s.tool_settings.use_snap = True, True
+    name = arm["joint_names"][1]
+    start = arm["pos"][name].copy()
+    target = start + Vector((0.0, 0.0, 0.33))          # beside the body: nothing under the pointer
+    step = 10.0 ** round(math.log10(A.px_world(view.region, view.region_data, start, 25.0)))
+    s.tool_settings.snap_elements_base = {'INCREMENT'}
+    d, where, lit = drag(view, arm, name, target)
+    moved = where - start
+    check("increment: in whole steps of the view from where it started", lit is None and abs(moved.z - 0.3) < 1e-4
+          and "%g" % step in editor.STATE["drag"]["snapped"], moved=moved, word=editor.STATE["drag"]["snapped"],
+          step=step)
+    d.finish(view, True)
+    s.tool_settings.snap_elements_base = {'GRID'}
+    d, where, lit = drag(view, arm, name, target)
+    check("grid: on the world's grid", all(abs(v / step - round(v / step)) < 1e-4 for v in where), at=where,
+          step=step)
+    d.finish(view, True)
+    s.tool_settings.snap_elements_base = {'VERTEX'}
+    V = kit.body_points()
+    front = V[np.abs(V[:, 0] - start.x) < 0.04]          # a vertex of the arm's front, seen from the front
+    front = front[np.abs(front[:, 2] - start.z) < 0.1]
+    front = front[np.argmin(front[:, 1])]
+    d, where, lit = drag(view, arm, name, Vector(front))
+    near = float(np.linalg.norm(V - np.array(tuple(where)), axis=1).min())
+    check("vertex: on a vertex of the mesh", near < 1e-5, off=near, word=editor.STATE["drag"]["snapped"])
+    d.finish(view, True)
+    s.tool_settings.snap_elements_base = {'EDGE'}
+    d, where, lit = drag(view, arm, name, start + Vector((0.013, 0.0, 0.007)))
+    check("edge: on an edge of the mesh", editor.STATE["drag"]["snapped"] == "edge", at=where,
+          word=editor.STATE["drag"]["snapped"])
+    d.finish(view, True)
+    s.tool_settings.snap_elements_base = {'INCREMENT'}
+    _at, coarse = editor.scene_snap(view, pixel(view, target), start, target, False)
+    _at, fine = editor.scene_snap(view, pixel(view, target), start, target, True)
+    check("Shift makes the steps ten times finer", "%g" % step in coarse and "%g" % (step / 10) in fine,
+          coarse=coarse, fine=fine)
+    s.tool_settings.use_snap, s.tool_settings.snap_elements_base = False, {'INCREMENT'}
+    d, where, lit = drag(view, arm, name, target)
+    check("magnet off: no steps", (where - target).length < 1e-3, off=(where - target).length)
+    d.finish(view, True)
+
+
+@section
+def built_asset_snaps():
+    """the handles of a built asset snap as those of a waiting one, and the status bar says what Ctrl does"""
+    kit.open_body3d()
+    kit.new_armature()
+    kit.add("spine")
+    kit.add("arm", "L", sockets=[])
+    kit.build_all()
+    kit.back_to_edit()
+    arm = next(x for x in A.parts() if x["kind"] == "built" and x["variant"] == "arm")
+    A.select(arm["uid"])
+    view = front_view()
+    view.scene.bfa_rig_snap, view.scene.tool_settings.use_snap = True, False
+    rig = bpy.context.edit_object
+    sock = next(s for s in drop.find_sockets(bpy.context.scene, "limb_root") if s["armature"] == rig.name
+                and s["pos"].x > 0)
+    root = arm["joint_names"][0]
+    A.move_anchor(arm["uid"], root, sock["pos"] + Vector((0.3, 0, -0.4)))
+    d, where, lit = drag(view, arm, root, sock["pos"] + Vector((0.01, 0, 0.0)))
+    check("a built arm's handle snaps to the socket", (where - sock["pos"]).length < 1e-4 and lit is not None, lit=lit)
+    d.finish(view, True)
+    words = []
+
+    class Lay:
+        def label(self, text="", icon='NONE'):
+            words.append(text)
+
+    kit.tool()._status_keys(Lay(), bpy.context)
+    check("the status bar names Ctrl for a built asset", "Snap off" in words, words=words)
+
+
+# --------------------------------------------------------------------------------------------- the interface
+class Layout:
+    """takes every call a draw function makes and records the words, the operators and the properties"""
+
+    def __init__(self, log):
+        self.log = log
+
+    def __getattr__(self, name):
+        def call(*a, **k):
+            self.log.append((name, [x for x in a if isinstance(x, str)], k))
+            return Layout(self.log)
+        return call
+
+
+def operators(log):
+    return [a[0] for n, a, _k in log if n == "operator"]
+
+
+def props(log):
+    return [a[0] for n, a, _k in log if n == "prop"]
+
+
+@section
+def interface():
+    kit.open_body3d()
+    kit.new_armature()
+    kit.add("arm", "L")
+    context = bpy.context
+    listed = {e[0]: e for e in adjust_ui.entries(context) if e}
+    check("Mirror to Other Side is listed with its icon",
+          listed.get("bfa_rig.asset_mirror", ("", "", ""))[2] == 'MOD_MIRROR')
+    log = []
+    adjust_ui.draw_menu(Layout(log), context)
+    check("the Armature menu has Mirror and Snap",
+          {"bfa_rig.asset_mirror", "bfa_rig.snap_toggle"} <= set(operators(log)), ops=operators(log))
+    shelf = adjust_ui.VIEW3D_PT_bfa_rig_tools_build.shown(None, context)
+    ids = [e[0] for e in shelf if e]
+    check("the tool shelf has Mirror and Snap", "bfa_rig.asset_mirror" in ids and "bfa_rig.snap_toggle" in ids, ids=ids)
+    log = []
+    header = types.SimpleNamespace(layout=Layout(log))
+    wide = types.SimpleNamespace(type='TOOL_HEADER', width=1600)
+    view = types.SimpleNamespace(region=wide, preferences=context.preferences, mode=context.mode, scene=context.scene,
+                                 edit_object=context.edit_object, workspace=context.workspace,
+                                 window_manager=context.window_manager)
+    adjust_ui.draw_side_header(header, view)
+    ops_ = operators(log)
+    check("tool settings: Snap, then the flips, then Mirror beside the mirror button",
+          ops_[:1] == ["bfa_rig.snap_toggle"] and ops_[-1:] == ["bfa_rig.asset_mirror"], ops=ops_)
+    check("the Snap button is drawn pressed as Snap is on",
+          [k.get("depress") for m, w, k in log if m == "operator"][:1] == [context.scene.bfa_rig_snap])
+    log = []
+    adjust_ui._bar(Layout(log), view)
+    check("Mirror is not drawn twice in the tool settings", "bfa_rig.asset_mirror" not in operators(log))
+    context.scene.bfa_rig_snap = True
+    log = []
+    adjust_ui.draw_tool_properties(Layout(log), context)
+    on = props(log)
+    check("sidebar: the Snap checkbox and its child", on[:2] == ["bfa_rig_snap", "bfa_rig_adj_snap"], props=on)
+    was = context.scene.bfa_rig_snap
+    bpy.ops.bfa_rig.snap_toggle()
+    log = []
+    adjust_ui.draw_tool_properties(Layout(log), context)
+    off = props(log)
+    check("the button toggles Snap; off, the child collapses",
+          was and not context.scene.bfa_rig_snap and "bfa_rig_adj_snap" not in off, props=off)
+    check("no mirror toggle of the tool's own", "use_mirror_x" not in on + off)
+    with open(adjust_ui.__file__, encoding="utf-8") as f:
+        check("no use_mirror_x drawn anywhere in the tool's interface", '"use_mirror_x"' not in f.read())
+    with open(entry.__file__, encoding="utf-8") as f:
+        check("no mirror hook asked for", "tools_with_own_mirror" not in f.read())
+    classes = {c.bl_idname: c for c in adjust_ui.classes if hasattr(c, "bl_idname")}
+    check("no icon on a panel title", all("icon" not in getattr(c, "bl_label", "").lower() for c in classes.values()))
+
+
+kit.main("test_mirror_snap_sockets")

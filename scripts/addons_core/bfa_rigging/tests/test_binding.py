@@ -833,7 +833,8 @@ def rebend():
     R.case("flip", "ik+pole", skin=False)
     R.case("flip", "ik+pole", two=True)
     R.case("ends", "none")
-    T.SKIPPED.append("10 re-bend checks with X-Axis Mirror wait for mirroring")
+    R.case("flip", "ik+pole", mir=True)
+    R.case("side", "ik+pole", mir=True)
 
 
 def built_leg():

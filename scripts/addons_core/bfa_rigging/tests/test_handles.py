@@ -192,13 +192,17 @@ def dragging():
     d, (a, b) = moved({one, two}, at(530, 460))
     check("two selected handles move alike", (a - b).length < 1e-5 and a.length > 0.09, one=a, two=b)
     d.finish(view, True)
-    for snap in (False, True):
-        for magnet in (False, True):
-            view.scene.bfa_rig_snap, view.scene.tool_settings.use_snap = snap, magnet
-            d, (a, b) = moved({one}, at(530, 463, ctrl=True), axis=2)
-            check("along Z, free, without steps (Snap %s, magnet %s)" % (snap, magnet),
-                  (a - Vector((0.0, 0.0, -0.074))).length < 1e-4, by=a)
-            d.finish(view, True)
+    # along an axis: in steps of the view (0.1 m here) with the program's magnet, or with Ctrl turning Snap on
+    free, stepped = Vector((0.0, 0.0, -0.074)), Vector((0.0, 0.0, -0.1))
+    for snap, magnet, ctrl, want in ((False, False, False, free), (False, True, False, free),
+                                     (True, False, False, free), (True, True, False, stepped),
+                                     (False, False, True, stepped), (False, True, True, stepped),
+                                     (True, False, True, free), (True, True, True, free)):
+        view.scene.bfa_rig_snap, view.scene.tool_settings.use_snap = snap, magnet
+        d, (a, b) = moved({one}, at(530, 463, ctrl=ctrl), axis=2)
+        check("along Z (Snap %s, magnet %s, Ctrl %s): %s" %
+              (snap, magnet, ctrl, "steps" if want == stepped else "free"), (a - want).length < 1e-4, by=a)
+        d.finish(view, True)
     view.scene.bfa_rig_snap, view.scene.tool_settings.use_snap = True, False
 
 

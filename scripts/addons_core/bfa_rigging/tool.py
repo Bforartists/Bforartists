@@ -158,8 +158,6 @@ def _status_keys(lay, context):
     keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"),
             ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"),
             ('EVENT_G', "Move selected")]
-    if p is not None and p["kind"] == "built":          # BFA - slice 8 (#7201): goes, a built asset snaps as well then
-        keys = [k for k in keys if k[0] != 'EVENT_CTRL']
     if p is not None:          # a key is named only while it does something
         keys.append(('EVENT_X', "Remove asset"))
         if p["kind"] == "new" and len(p["joint_names"]) > 1:

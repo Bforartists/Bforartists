@@ -12,6 +12,16 @@ The library entry stays in Preferences when the add-on is turned off; its path i
 with the file, and can be removed, flipped and built. Drag an asset from the shelf onto a mesh to add one. **Build**
 binds the mesh with automatic weights (checkbox **Bind mesh** in the sidebar, on for a simple mesh).
 
+## Mirror, snapping and sockets
+
+With the armature's **X-Axis Mirror** on, a drop gives both sides and a handle moved on one side moves its twin.
+**Mirror to Other Side** (tool settings, tool shelf, menu) adds the other side of the active asset. Where the model
+stands beside the armature's middle, the other limb is read from the mesh.
+
+**Snap** (tool settings, tool shelf, menu, sidebar) makes a dragged handle snap to sockets, joints and the middle of the
+mesh, or to the program's own snap targets while its magnet is on; Ctrl inverts it during a drag. A limb whose root is
+dropped or dragged onto a socket of a spine plugs into it at **Build**.
+
 ## Skin and pose
 
 The weights of the deform bones sum to one on every bound vertex. Vertex groups that are not named after a bone of the
