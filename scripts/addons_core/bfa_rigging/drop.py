@@ -3,20 +3,26 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """
-From a target to a built rig: the drop state (which limb lies under a ray, which socket takes it, which guess it is)
-and the build of that state, all or nothing (restore.py). Also the arrays of the target highlight, which are computed
-with the finder's cache.
+From a target to a built rig: the drop state (which limb lies under a ray, which socket takes it, which guess it is),
+the build of that state, all or nothing (restore.py), and the drag from the asset shelf that asks for the state at every
+mouse move and leaves the asset waiting for Build on release.
 
-The geometry is plain data, so everything here runs headless. The limb finder is limb.py, the guesses are guess.py, the
-builders are build.py and refit.py.
+While dragging: the wheel changes the asset's variant, F flips which end of the limb is the root, Esc or the right
+button cancels. A dense or messy mesh is searched on a proxy (proxy.py). Mesh objects selected when the drag starts are
+the only targets.
+
+The geometry is plain data (preview_geometry), so it runs headless; the draw functions only turn it into GPU batches and
+never run headless. The limb finder is limb.py, the guesses are guess.py, the builders are build.py and refit.py.
 """
 import bpy
+import math
 import os
 import time
 import numpy as np
 from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_iface as iface_
 from mathutils import Vector, Matrix
-from bpy.props import EnumProperty, BoolProperty, FloatProperty
+from bpy.props import EnumProperty, BoolProperty, FloatProperty, StringProperty
 
 from . import placement
 from . import tube
@@ -26,14 +32,38 @@ from . import guess as guesses
 from . import attach
 from . import build as build_part
 from . import restore
+from . import prefs_aa
 
 # shoulder to fingertip of a part built on a socket with no mesh under it (the biped arm proportions)
 DEFAULT_LIMB_LENGTH = 0.70
 SOCKET_RADIUS = 0.05                     # a socket counts when the drop ray passes within 5 cm
 _session_handles = []                    # live drop-preview handlers (a leak shows up here)
+_sessions = []                           # the drops under way: turning the add-on off ends them (unregister)
 LAST_BUILT = {}                          # what the last build made
 # a socket of the existing rig within this distance (m) of the found root is used without the cursor being on it
 REACH = 0.18
+COL_DOUBT = (1.0, 0.55, 0.1, 1.0)        # no limb: the ray misses, is too thick, or runs along the limb
+COL_SOCKET = (0.3, 0.8, 1.0, 0.55)       # a socket of the right kind somewhere in the scene
+COL_SOCKET_HOT = (0.6, 1.0, 1.0, 1.0)    # the socket the drop will use
+COL_ROOT = (1.0, 0.85, 0.2, 1.0)         # the root end
+COL_BONE = (0.9, 0.9, 0.95, 0.95)        # ghost bone joints
+COL_BONE_EDGE = (1.0, 0.95, 0.55, 1.0)   # ghost bone outlines: bright yellow-white so they read over a grey mesh
+COL_RING = (0.25, 1.0, 0.45, 0.55)       # the limb's centre line and its far end
+COL_PATCH = (0.25, 1.0, 0.45, 0.30)      # the area of the target mesh the part will be built into
+# the target under the cursor: one silhouette line around it ...
+COL_TARGET_LINE = (1.0, 1.0, 1.0, 0.85)
+COL_TARGET_FILL = (1.0, 1.0, 1.0, 0.14)   # ... and a soft white area fill
+# the sockets the dragged part (the spine) will have: small rings where they will be
+COL_PLANNED_SOCKET = (0.55, 0.85, 1.0, 0.9)
+# the line from a new part's root to the bone of the existing rig it will be parented to
+COL_ATTACH = (1.0, 0.75, 0.3, 1.0)
+SNAP_PX = 30          # a socket's hot zone on the screen during a drag, in interface pixels
+INVOKES = []                             # the last drops as they were started (tests read the start event here)
+STOPPED = [0]                            # counted up to end a drop that still waits for its click
+SEARCH_BUDGET_MS = 20.0                  # a search that costs more than this is throttled to the newest mouse position
+# a mesh with more vertices than this is measured (proxy built) at its first hover, with "measuring..." shown first
+MEASURE_VERTS = 20000
+MEASURE_DELAY_S = 0.0                    # tests: keep "measuring..." on screen at least this long; 0 in normal use
 
 
 # --------------------------------------------------------------------------------------------- part definition
@@ -111,6 +141,25 @@ class RegionView:
         return None if p is None else (p.x, p.y)
 
 
+def view3d_under_mouse(window, mx, my):
+    """(area, region, rv3d) of the 3D View WINDOW region under window coordinates, else None. Points over the shelf,
+    sidebar, toolbar and headers do not count (the WINDOW region lies under them with region overlap)."""
+    if window is None:
+        return None
+
+    def inside(r):
+        return r.x <= mx < r.x + r.width and r.y <= my < r.y + r.height
+    for area in window.screen.areas:
+        if area.type != 'VIEW_3D':
+            continue
+        if any(r.type != 'WINDOW' and r.width > 1 and r.height > 1 and inside(r) for r in area.regions):
+            continue
+        for r in area.regions:
+            if r.type == 'WINDOW' and inside(r):
+                return area, r, r.data
+    return None
+
+
 def find_sockets(scene, kind="limb_root"):
     """Sockets of `kind`: bones with the custom property bfa_rig_socket on an armature whose data has bfa_rig_version.
     socket is a POINT: the bone head plus bfa_rig_socket_offset (float[3], in the bone's rest space). -> list of
@@ -155,11 +204,124 @@ def nearest_socket(origin, direction, sockets, radius=SOCKET_RADIUS, t_range=Non
     return None if hit is None else ok[hit[0]]
 
 
+# --------------------------------------------------------------------------------------------- geometry (data only)
+def _circle(centre, right, up, radius, n=16):
+    turns = [2 * math.pi * i / n for i in range(n + 1)]
+    return [centre + (right * math.cos(a) + up * math.sin(a)) * radius for a in turns]
+
+
+def preview_geometry(state, view_axes=None):
+    """What the drop preview draws, as data. state = dict(kind, tube, sockets, socket_index, reason, ray, target,
+    attach). Returns dict(kind, doubtful, message, target, polylines=[dict(points, colour, width, role)],
+    faces=[dict(tris, colour, role)]). Roles: socket (every matching socket), socket_hot (the one the drop uses),
+    centre_line, root, tip, joint:<name>, bone:<a>-<b> (a ghost bone: a line along the limb between two joints plus a
+    small diamond), seed (doubtful: where the ray went), planned_socket:<name> (where a part's own sockets will be),
+    attach (the line to the bone of the existing rig)."""
+    right, up = (Vector(view_axes[0]), Vector(view_axes[1])) if view_axes else (Vector((1, 0, 0)), Vector((0, 0, 1)))
+    out = dict(kind=state.get("kind", "outside"), doubtful=False, message=state.get("reason", ""),
+               polylines=[], faces=[], target=state.get("target"), targets=state.get("targets"))
+    pl = out["polylines"]
+    hot = state.get("socket_index")
+    for i, so in enumerate(state.get("sockets", [])):
+        if i == hot:
+            for radius, width in ((0.045, 4.0), (0.028, 2.0)):
+                ring = _circle(so["pos"], right, up, radius)
+                pl.append(dict(points=ring, colour=COL_SOCKET_HOT, width=width, role="socket_hot"))
+        else:
+            pl.append(dict(points=_circle(so["pos"], right, up, 0.04), colour=COL_SOCKET, width=2.0, role="socket"))
+    t = state.get("tube")
+    if out["kind"] in ("outside", "measuring") or not t:
+        return out
+    if not t.get("ok"):
+        out["doubtful"] = True
+        c0 = t.get("c0")
+        if c0 is not None:
+            pl.append(dict(points=_circle(c0, right, up, 0.03), colour=COL_DOUBT, width=3.0, role="seed"))
+            for flip in (1.0, -1.0):          # a cross
+                arm = right * 0.03 * flip + up * 0.03
+                pl.append(dict(points=[c0 - arm, c0 + arm], colour=COL_DOUBT, width=3.0, role="seed"))
+        return out
+    pts = t["points"]
+    if str(t.get("finder", "")).startswith("guess:") or t.get("finder") == "adjust":
+        # a guess: one line per bone of the chain and a small ring at each joint
+        for (na, pa, _sa), (nb, pb_, _sb) in zip(t["joints"], t["joints"][1:]):
+            line = [pa.copy(), pb_.copy()]
+            pl.append(dict(points=line, colour=COL_BONE_EDGE, width=3.0, role="bone:%s-%s" % (na, nb)))
+        for name, p, _s in t["joints"]:
+            pl.append(dict(points=_circle(p, right, up, 0.014), colour=COL_BONE, width=3.0, role="joint:" + name))
+        for name, p, _kind, _side, est in t.get("socket_points", []):
+            pl.append(dict(points=_circle(p, right, up, 0.03), colour=COL_PLANNED_SOCKET,
+                           width=3.0 if not est else 1.5, role="planned_socket:" + name))
+        return out
+    cache = _caches.get(t["obj"].name) if t.get("obj") is not None else None
+    if t.get("acc") is not None and cache is not None:
+        # the patch as triangles, once per found limb (a drag over one limb draws the same array)
+        if "_tris" not in t:
+            t["_tris"] = limb.patch_triangles(cache, t["acc"], None if t.get("finder") == "trunk" else t.get("points"))
+        out["faces"].append(dict(tris=t["_tris"], colour=COL_PATCH, role="patch"))
+    pl.append(dict(points=[p.copy() for p in pts], colour=COL_RING, width=1.5, role="centre_line"))
+    root = pts[0]
+    pl.append(dict(points=_circle(root, right, up, 0.035), colour=COL_ROOT, width=4.0, role="root"))
+    pl.append(dict(points=[root - right * 0.045, root + right * 0.045], colour=COL_ROOT, width=3.0, role="root"))
+    pl.append(dict(points=[root - up * 0.045, root + up * 0.045], colour=COL_ROOT, width=3.0, role="root"))
+    pl.append(dict(points=_circle(pts[-1], right, up, 0.012), colour=COL_RING, width=2.0, role="tip"))
+    joints = t["joints"]
+    for name, p, _s in joints:
+        pl.append(dict(points=_circle(p, right, up, 0.014), colour=COL_BONE, width=3.0, role="joint:" + name))
+    for (na, pa, _sa), (nb, pb_, _sb) in zip(joints, joints[1:]):
+        if (pb_ - pa).length < 1e-6:
+            continue
+        # one centre line per planned bone: nothing is drawn as a wireframe
+        pl.append(dict(points=[pa.copy(), pb_.copy()], colour=COL_BONE_EDGE, width=3.0, role="bone:%s-%s" % (na, nb)))
+    # the part's own sockets, small rings where they will be
+    for name, p, _kind, _side, est in t.get("socket_points", []):
+        for radius, width, thin in ((0.03, 3.0, 1.5), (0.016, 2.0, 1.0)):
+            pl.append(dict(points=_circle(p, right, up, radius), colour=COL_PLANNED_SOCKET,
+                           width=width if not est else thin, role="planned_socket:" + name))
+    at = state.get("attach")
+    # parented to a bone of the existing rig: show which
+    if at and at.get("kind") == "bone" and at.get("point") is not None:
+        pl.append(dict(points=[root.copy(), Vector(at["point"])], colour=COL_ATTACH, width=2.5, role="attach"))
+        ring = _circle(Vector(at["point"]), right, up, 0.02)
+        pl.append(dict(points=ring, colour=COL_ATTACH, width=2.5, role="attach"))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- drawing (needs a window)
+_face_batches = {}      # id(tris array) -> (array, batch); cleared when the drop ends
+# object name -> (silhouette data, fill batch, signature): the GPU side of a highlight; cleared when the drop ends
+_hl_batches = {}
 # object name -> dict(lines (Nx3 float32, world, pairs), tris (Mx3 float32), sig); numpy data of the target highlight
 _highlights = {}
 # a new number per highlight built (the signature was id(cache), which a later cache can reuse: a moved mesh was drawn
 # white where it stood)
 _hl_serial = [0]
+
+
+def _draw_faces(faces):
+    """The limb patch: translucent triangles lying 1.5 mm over the surface, depth tested so the far side of the body
+    does not show them."""
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    shader = gpu.shader.from_builtin('UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('LESS_EQUAL')
+    gpu.state.face_culling_set('NONE')
+    for f in faces:
+        tris = f["tris"]
+        if len(tris) == 0:
+            continue
+        hit = _face_batches.get(id(tris))
+        if hit is None or hit[0] is not tris:
+            _face_batches.clear()
+            hit = (tris, batch_for_shader(shader, 'TRIS', {
+                   "pos": np.ascontiguousarray(tris.reshape(-1, 3), dtype=np.float32)}))
+            _face_batches[id(tris)] = hit
+        shader.bind()
+        shader.uniform_float("color", f["colour"])
+        hit[1].draw(shader)
+    gpu.state.depth_test_set('NONE')
+    gpu.state.blend_set('NONE')
 
 
 def silhouette_prepare(w, tri):
@@ -187,6 +349,190 @@ def silhouette_prepare(w, tri):
     n = n / np.maximum(ln, 1e-20)[:, None]
     return dict(ea=w[ev[:, 0]].astype(np.float32), eb=w[ev[:, 1]].astype(np.float32), f0=f0, f1=f1, fn=n,
                 fc=(p0 + p1 + p2) / 3.0, T=T)
+
+
+def silhouette_edges(sil, eye=None, view_dir=None):
+    """the silhouette as line-segment vertices (2k, 3) float32 for an eye position (perspective) or a view direction
+    (orthographic)"""
+    if eye is not None:
+        facing = ((np.asarray(eye, np.float64) - sil["fc"]) * sil["fn"]).sum(1) > 0.0
+    else:
+        facing = (-(sil["fn"] @ np.asarray(view_dir, np.float64))) > 0.0
+    f0, f1 = sil["f0"], sil["f1"]
+    m = (f1 < 0) | (facing[f0] != facing[np.maximum(f1, 0)])
+    out = np.empty((int(m.sum()) * 2, 3), np.float32)
+    out[0::2] = sil["ea"][m]
+    out[1::2] = sil["eb"][m]
+    return out
+
+
+def _is_flat_name(name):
+    """is this object a flat cutout (its own highlight comes from flat_ui.py)"""
+    from . import flat
+    return flat.is_flat(bpy.data.objects.get(name))
+
+
+# a target with more triangles than this gets the fill only (the silhouette would cost more than a redraw can spend)
+SIL_MAX_TRIS = 400000
+
+
+def _draw_target(name):
+    """The target under the cursor: a soft white area fill (depth tested, drawn under the patch) and one silhouette
+    line around it, never a wireframe. The Overlays switch can turn the highlight off and set its strength."""
+    from . import entry
+    if not entry.disp("highlight"):
+        return
+    hl = _highlights.get(name)
+    # a flat cutout's white fill and outline would be the picture's whole rectangle
+    if hl is None or _is_flat_name(name):
+        return
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    k = entry.disp("opacity")
+    b = _hl_batches.get(name)
+    if b is None or b[2] != hl["sig"]:
+        sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+        sil = None
+        if hl.get("w") is not None and hl["tri_idx"].shape[0] <= SIL_MAX_TRIS:
+            sil = silhouette_prepare(hl["w"], hl["tri_idx"])
+        b = (sil, batch_for_shader(sh_f, 'TRIS', {"pos": hl["tris"]}), hl["sig"])
+        _hl_batches[name] = b
+    sh_l = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+    sh_f = gpu.shader.from_builtin('UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('LESS_EQUAL')
+    gpu.state.face_culling_set('NONE')
+    sh_f.bind()
+    sh_f.uniform_float("color", (COL_TARGET_FILL[0], COL_TARGET_FILL[1], COL_TARGET_FILL[2], COL_TARGET_FILL[3] * k))
+    b[1].draw(sh_f)
+    rv3d = bpy.context.region_data
+    if b[0] is not None and rv3d is not None:
+        vi = rv3d.view_matrix.inverted()
+        t0 = time.perf_counter()
+        if rv3d.is_perspective:
+            seg = silhouette_edges(b[0], eye=vi.translation)
+        else:
+            seg = silhouette_edges(b[0], view_dir=-(vi.to_3x3() @ Vector((0, 0, 1))))
+        SIL_LOG[:] = [(name, len(seg) // 2, (time.perf_counter() - t0) * 1000.0)]
+        if len(seg):
+            vp = gpu.state.viewport_get()
+            bat = batch_for_shader(sh_l, 'LINES', {"pos": seg})
+            sh_l.bind()
+            sh_l.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
+            sh_l.uniform_float("viewportSize", (vp[2], vp[3]))
+            sh_l.uniform_float("lineWidth", 2.0)
+            sh_l.uniform_float("color", (COL_TARGET_LINE[0], COL_TARGET_LINE[1],
+                               COL_TARGET_LINE[2], min(1.0, COL_TARGET_LINE[3] * (0.4 + 0.6 * k))))
+            bat.draw(sh_l)
+    gpu.state.depth_test_set('NONE')
+    gpu.state.blend_set('NONE')
+
+
+SIL_LOG = []           # (target name, silhouette segments, ms) of the last draw: the live tests read it
+
+
+# the "Lines" display option hides these; joints, roots and sockets stay
+LINE_ROLES = ("bone:", "centre_line", "attach", "tip")
+
+
+def _draw_polylines(polylines):
+    from . import entry
+    if not entry.disp("lines"):
+        polylines = [p for p in polylines if not str(p.get("role", "")).startswith(LINE_ROLES)]
+    import gpu
+    from gpu_extras.batch import batch_for_shader
+    shader = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
+    gpu.state.blend_set('ALPHA')
+    gpu.state.depth_test_set('NONE')                 # the limb lies inside the mesh: keep it visible
+    vp = gpu.state.viewport_get()
+    for p in polylines:
+        batch = batch_for_shader(shader, 'LINE_STRIP', {"pos": [tuple(v) for v in p["points"]]})
+        shader.bind()
+        shader.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
+        shader.uniform_float("viewportSize", (vp[2], vp[3]))
+        shader.uniform_float("lineWidth", p["width"])
+        shader.uniform_float("color", p["colour"])
+        batch.draw(shader)
+    gpu.state.blend_set('NONE')
+
+
+_preview = {"state": {"kind": "outside"}}
+# (target name or None, faces, polylines) of the last draws: tests of the live window read what was drawn
+DRAW_LOG = []
+
+
+def _draw_preview():
+    rv3d = bpy.context.region_data
+    axes = None
+    if rv3d is not None:
+        m = rv3d.view_matrix.inverted().to_3x3()
+        axes = (m @ Vector((1, 0, 0)), m @ Vector((0, 1, 0)))
+    g = preview_geometry(_preview["state"], axes)
+    # area fills of the visible pieces
+    if _preview["state"].get("flat") is not None or _preview["state"].get("flat_fills"):
+        from . import flat_ui
+        flat_ui.draw_state(_preview["state"])
+    DRAW_LOG[:] = [(g["target"], len(g["faces"]), len(g["polylines"]))]
+    # a guess can have many target objects (the pieces of a robot arm)
+    for n_ in (g["targets"] or ([g["target"]] if g["target"] else [])):
+        _draw_target(n_)
+    _draw_faces(g["faces"])
+    _draw_polylines(g["polylines"])
+
+
+class DropSession:
+    """Handler, cursor, status text and timer of one drop, apart from the operator so it can be tested headless."""
+
+    def __init__(self):
+        self.handle, self.window, self.timer, self.wm, self.workspace = None, None, None, None, None
+        self.pixel = None          # the capsules of the bones to come
+
+    def begin(self, window, wm=None, workspace=None):
+        self.window, self.wm, self.workspace = window, wm, workspace
+        _sessions.append(self)
+        self.stop_count = STOPPED[0]
+        if window is not None:
+            window.cursor_modal_set('CROSSHAIR')
+        _preview["state"] = {"kind": "outside"}
+        _verified.clear()
+        self.handle = bpy.types.SpaceView3D.draw_handler_add(_draw_preview, (), 'WINDOW', 'POST_VIEW')
+        _session_handles.append(self.handle)
+        # capsules, the same shape the handle editor shows after the drop
+        if wm is not None and window is not None:
+            from . import overlay
+            self.pixel = bpy.types.SpaceView3D.draw_handler_add(overlay.draw_drop, (), 'WINDOW', 'POST_PIXEL')
+        if wm is not None and window is not None:
+            self.timer = wm.event_timer_add(0.03, window=window)
+
+    def end(self):
+        if self in _sessions:
+            _sessions.remove(self)
+        if self.handle is not None:
+            if self.handle in _session_handles:
+                bpy.types.SpaceView3D.draw_handler_remove(self.handle, 'WINDOW')
+                _session_handles.remove(self.handle)
+            self.handle = None
+        if self.pixel is not None:
+            bpy.types.SpaceView3D.draw_handler_remove(self.pixel, 'WINDOW')
+            self.pixel = None
+        if self.timer is not None and self.wm is not None:
+            self.wm.event_timer_remove(self.timer)
+            self.timer = None
+        if self.window is not None:
+            self.window.cursor_modal_restore()
+            self.window = None
+        if self.workspace is not None:
+            self.workspace.status_text_set(None)
+            self.workspace = None
+        _preview["state"] = {"kind": "outside"}
+        # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept and checked by signature
+        for k in [k for k, c in _caches.items() if not c.is_proxy]:
+            del _caches[k]
+        _face_batches.clear()
+        _hl_batches.clear()          # GPU batches of the white highlight live for one drag
+        _guess_memo.clear()          # the tree / shape guesses live for one drag
+        from . import flat_ui          # the flat reading lives for one drag too (a repainted picture is read again)
+        flat_ui._batches.clear()
 
 
 def variant_ids(defn):
@@ -355,7 +701,7 @@ def pick_target(depsgraph, origin, direction, allowed=None):
     body = placement.pick_body(depsgraph, use, None)
     if body is None:
         if allowed and any(h["obj"] is not None and h["obj"].type == 'MESH' for h in hits):
-            return hits, None, rpt_("target: selected meshes only (the mesh under the cursor is not selected)")
+            return hits, None, _selected_only()
         return hits, None, rpt_("the ray hits no mesh")
     return use, body, ""
 
@@ -1216,7 +1562,416 @@ def _build_from_state(context, state, defn, opts=None):
     return rep
 
 
-classes = ()          # BFA - slice 6 (#7201): classes = (BFA_RIG_OT_drop_part,)
+# --------------------------------------------------------------------------------------------- operators
+def _redraw_3d(context):
+    for w in context.window_manager.windows:
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D':
+                a.tag_redraw()
+
+
+def _selected_only():
+    """why a mesh under the cursor is no target while others are selected (pick_target); the drag tells that reason
+    apart from the others"""
+    return rpt_("target: selected meshes only (the mesh under the cursor is not selected)")
+
+
+def _wm_variant(wm, defn):
+    ids = variant_ids(defn)
+    return wm.bfa_rig_variant if wm.bfa_rig_variant in ids else defn["default"]
+
+
+class BFA_RIG_OT_drop_part(bpy.types.Operator):
+    """Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for
+    Build"""
+    bl_idname = "bfa_rig.drop_part"
+    bl_label = "Place Armature Asset"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    # the shelf writes the C integer (eAssetLibraryType: LOCAL 1, ALL 2, ESSENTIALS 3, ONLINE_ESSENTIALS 4, CUSTOM 100)
+    # with RNA_enum_set
+    asset_library_type: EnumProperty(
+        items=[('ALL', "All", "", 2), ('LOCAL', "Local", "", 1), ('ESSENTIALS', "Essentials", "", 3),
+               ('ONLINE_ESSENTIALS', "Online Essentials", "", 4), ('CUSTOM', "Custom", "", 100)],
+        default='LOCAL', options={'HIDDEN', 'SKIP_SAVE'})
+    asset_library_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    relative_asset_identifier: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    release_confirm: BoolProperty(
+        default=False, options={'HIDDEN', 'SKIP_SAVE'}, description="Confirm when the start button is released")
+    click_start: BoolProperty(
+        default=False, options={'HIDDEN', 'SKIP_SAVE'},
+        description="Started from a button, not by a drag: a later click places the asset")
+
+    @classmethod
+    def poll(cls, context):
+        # the shelf is in Armature Edit Mode only, and the drop goes into the armature being edited
+        return context.mode == 'EDIT_ARMATURE'
+
+    def invoke(self, context, event):
+        try:
+            self.defn, self.asset_name = resolve_definition(
+                context, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier)
+        except Exception as ex:
+            # a sentence, never a traceback text
+            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+        wm = context.window_manager
+        wm.bfa_rig_variant = _wm_variant(wm, self.defn)
+        self.flip_at_start = wm.bfa_rig_flip_root      # F during one drag must not flip the next drop too
+        self.edit_rig = context.edit_object
+        if not bpy.app.background:
+            # the shelf stands in Edit Mode under any tool. A drag or a click from it is the way into Build Rig from
+            # Assets: switched now, not on release, so that the handles and the keys are there while the asset is
+            # carried. Unfinished steps of Make Armature Asset are kept and go on when that tool is picked again
+            from . import tool, wizard, partedit
+            if not tool.build_on(context):
+                for editor_, data in ((wizard, wizard.WZ), (partedit, partedit.PE)):
+                    if editor_.active():
+                        data["kept"] = True
+                tool.activate(context)
+        # the bones the artist has just edited are only in the edit data; flush them to the armature's bones (still in
+        # Edit Mode) so the sockets and the build see them. Only the armature being edited is a place to plug into
+        self.edit_rig.update_from_editmode()
+        from . import adjust as A_
+        self.sockets = [s for s in find_sockets(context.scene, self.defn["plug"])
+                        if s["armature"] == self.edit_rig.name]
+        # a spine that waits offers its sockets already
+        self.sockets += A_.waiting_sockets(self.edit_rig, self.defn["plug"])
+        # mesh objects selected when the drag starts are the only targets; with none selected any mesh can be
+        self.allowed = set(o.name for o in context.selected_objects if o.type == 'MESH')
+        self.skinned_only = False
+        # what waits for Build on another armature is never thrown away
+        if A_.pending() and A_.ADJ.get("rig") != self.edit_rig.name:
+            self.report({'WARNING'}, rpt_("Build or Cancel the assets that wait on %s first") % A_.ADJ.get("rig"))
+            return {'CANCELLED'}
+        if not self.allowed and not A_.has_assets(self.edit_rig) and not A_.pending():
+            # the first asset of a hand-made armature: the mesh skinned to it guides the drop; with none, the mesh under
+            # the cursor as always
+            self.allowed = set(o.name for o in context.view_layer.objects if o.type == 'MESH' and o.visible_get()
+                               and any(m.type == 'ARMATURE' and m.object == self.edit_rig for m in o.modifiers))
+            self.skinned_only = bool(self.allowed)
+        # drag from the shelf: the start button is still down, release places the asset. Click on the shelf: a later
+        # click places it.
+        self.release_mode = (self.release_confirm or event.value in {'CLICK_DRAG', 'PRESS'}) and not self.click_start
+        INVOKES.append(dict(type=event.type, value=event.value,
+                            context_asset=getattr(context, "asset", None) is not None,
+                            library_type=self.asset_library_type, library_id=self.asset_library_identifier,
+                            relative_id=self.relative_asset_identifier, mouse=(event.mouse_x, event.mouse_y),
+                            allowed=sorted(self.allowed)))
+        del INVOKES[:-50]
+        from . import flat          # a new drag reads the pictures again
+        flat.clear()
+        self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
+        self.last_xy, self.dirty, self.last_cost, self.last_end = None, False, 0.0, 0.0
+        # name of a mesh whose proxy is about to be built (shown as "measuring <name>..." for one timer tick)
+        self.measuring = None
+        self.session = DropSession()
+        self.session.begin(context.window, wm, getattr(context, "workspace", None))
+        try:
+            self.update(context, event, force=True)
+        except Exception as ex:
+            self.session.end()
+            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+        wm.modal_handler_add(self)
+        return {'RUNNING_MODAL'}
+
+    def search(self, context, event):
+        """one search at the event's mouse position; the cost decides whether later moves are throttled. The target mesh
+        under the cursor is chosen FIRST and written into the state at once, so the white highlight and the status
+        bar follow the cursor even when the limb search that follows is slow, throttled or deferred."""
+        t0 = time.perf_counter()
+        wm = context.window_manager
+        hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
+        self.view_hit = hit          # a release over the viewport with nothing under it uses the default shape
+        if hit is None:
+            self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
+        else:
+            area, region, rv3d = hit
+            o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+            self.last_ray = (o, d)
+            dg = context.evaluated_depsgraph_get()
+            picked = pick_target(dg, o, d, self.allowed)
+            body = picked[1]
+            name = body.name if body is not None else None
+            if name != self.state.get("target") and name not in (self.state.get("targets") or ()):
+                # a different mesh (or none): the old limb is dropped now, not when the new search is done
+                self.state = {"kind": "outside", "sockets": self.sockets, "target": name, "reason": picked[2]}
+                _preview["state"] = self.state
+            if body is not None and self.needs_measuring(body):
+                if self.measuring != name:
+                    # a dense mesh: its proxy is built at this first hover; say so first and build on the next timer
+                    # tick so the words are drawn
+                    self.measuring = name
+                    self.state = {"kind": "measuring", "sockets": self.sockets, "target": name,
+                                  "reason": rpt_("measuring %s...") % name}
+                    _preview["state"] = self.state
+                    self.set_status(context)
+                    _redraw_3d(context)
+                    self.dirty = True
+                    self.measure_not_before = time.perf_counter() + MEASURE_DELAY_S
+                    return
+                if time.perf_counter() < getattr(self, "measure_not_before", 0.0):
+                    self.dirty = True
+                    return
+                self.measuring = None
+            self.state = make_state(dg, context.scene, self.defn, _wm_variant(wm, self.defn), o, d,
+                                    flip=wm.bfa_rig_flip_root, max_radius=wm.bfa_rig_max_radius,
+                                    sockets=self.sockets, allowed=self.allowed, picked=picked)
+            self.snap_to_socket(context, dg, RegionView(region, rv3d),
+                                (event.mouse_x - region.x, event.mouse_y - region.y))
+            # the asset goes into the armature being edited, not into the rig that deforms the mesh
+            self.state["attach"] = None
+        ensure_highlights(context.evaluated_depsgraph_get(), self.state.get("targets"))
+        _preview["state"] = self.state
+        self.set_status(context)
+        _redraw_3d(context)
+        self.last_cost = (time.perf_counter() - t0) * 1000.0
+        self.last_end = time.perf_counter()
+
+    def snap_to_socket(self, context, dg, view, xy):
+        """a socket is a hot zone on the screen: with the cursor on it the limb is the one that STARTS there and is read
+        along the mesh from there, wherever in the zone the release happens. Away from every zone the drop stays as
+        read at the cursor"""
+        wm = context.window_manager
+        variant = _wm_variant(wm, self.defn)
+        fs = limb.finder_spec(variant, (self.defn.get("finders") or {}).get(variant))
+        if fs["kind"] == "trunk":
+            return
+        best, dist = None, SNAP_PX * context.preferences.system.ui_scale
+        for k, s in enumerate(self.sockets):
+            q = view.project(s["pos"])
+            if q is not None and math.hypot(q[0] - xy[0], q[1] - xy[1]) <= dist:
+                best, dist = k, math.hypot(q[0] - xy[0], q[1] - xy[1])
+        if best is None:
+            return
+        so = self.sockets[best]
+        o, d = view.ray_at(view.project(so["pos"]))
+        st = make_state(dg, context.scene, self.defn, variant, o, d, flip=wm.bfa_rig_flip_root,
+                        max_radius=wm.bfa_rig_max_radius, sockets=[so], allowed=self.allowed,
+                        picked=pick_target(dg, o, d, self.allowed))
+        # no limb read from the socket itself: the one under the cursor, its root put on the socket
+        if st.get("kind") != "ok" or st.get("socket_index") is None:
+            st = self.state
+            if st.get("kind") == "ok" and st.get("flat") is None:
+                st["tube"], _short = _rooted_on(st["tube"], so["pos"], variant, fs, wm.bfa_rig_max_radius)
+        st["sockets"], st["socket_index"], st["attach"], st["snapped"] = self.sockets, best, None, True
+        self.state = st
+
+    @staticmethod
+    def needs_measuring(body):
+        c = _caches.get(body.name)
+        if not (c is None or (c.is_proxy and body.name not in _verified)):
+            return False
+        # also the evaluated mesh, else a Multires body freezes the window without a word
+        ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        return max(len(body.data.vertices), len(ev.data.vertices)) > MEASURE_VERTS
+
+    def set_status(self, context):
+        ws = getattr(context, "workspace", None)
+        if ws is None:
+            return
+        st = self.state
+        v = [x for x in self.defn["variants"] if x["id"] == _wm_variant(context.window_manager, self.defn)]
+        label = iface_(v[0]["label"]) if v else ""
+        tgt = st.get("target")
+        keys = rpt_("F: flip root    Esc: cancel")
+        if len(self.defn["variants"]) > 1:
+            keys = rpt_("Wheel: variant") + "    " + keys
+        tail = "    " + keys
+        flt = "  " + rpt_("(target: selected meshes only)") if self.allowed else ""
+        if st.get("reason", "").startswith(_selected_only()):
+            flt = ""                 # the reason already says it
+        if self.skinned_only:
+            flt = "  " + rpt_("(on the mesh skinned to %s)") % self.edit_rig.name
+        if st["kind"] == "measuring":
+            ws.status_text_set(rpt_("measuring %s...") % tgt + flt)
+        elif st["kind"] == "ok":
+            t = st["tube"]
+            if st.get("socket_index") is not None:
+                where = rpt_("socket %s") % st["sockets"][st["socket_index"]]["label"]
+            elif st.get("flat") is not None:
+                from . import flat_ui
+                where = flat_ui.status_text(st, "flat")
+            elif (st.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
+                where = rpt_("%s, %.0f cm: %s. Release to adjust") % (
+                    st["guess"]["kind"], t["length"] * 100, st["guess"]["text"])
+            elif st.get("attach"):
+                where = rpt_("limb (%.0f cm) (parented to bone %s)") % (t["length"] * 100, st["attach"]["bone"])
+            else:
+                where = rpt_("%s (%.0f cm, root: %s)") % (
+                    rpt_("trunk") if t.get("finder") == "trunk" else rpt_("limb"), t["length"] * 100, t["root_end"])
+            on = (rpt_("%s on %s - %s") % (label, tgt, where)) if tgt else "%s %s" % (label, where)
+            ws.status_text_set(on + flt + tail)
+        elif st["kind"] == "doubtful":
+            words = st.get("reason", "")
+            if tgt:
+                words = rpt_("target: %s - %s") % (tgt, words)
+            if not st.get("refused") and not st.get("flat_refused"):
+                # what the release does here (confirm)
+                then = rpt_("release places the default shape")
+                if self.default_for_empty(context, st) is None:
+                    then = rpt_("release places nothing")
+                words += " - " + then
+            ws.status_text_set("%s: %s%s%s" % (label, words, flt, tail))
+        else:
+            ws.status_text_set(rpt_("%s: move over a mesh or a socket") % label + flt + tail)
+
+    def update(self, context, event, force=False):
+        self.last_xy = (event.mouse_x, event.mouse_y)
+        # the last search is still "fresh": wait for the timer
+        busy = (time.perf_counter() - self.last_end) * 1000.0 < self.last_cost
+        if force or not (self.last_cost > SEARCH_BUDGET_MS and busy):
+            self.dirty = False
+            self.search(context, event)
+        else:
+            self.dirty = True
+            # even a throttled move updates WHICH mesh is the target (a few ray casts): the highlight never lags behind
+            # the cursor
+            self.refresh_target_only(context, event)
+
+    def refresh_target_only(self, context, event):
+        hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
+        name = None
+        if hit is not None:
+            area, region, rv3d = hit
+            o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
+            picked = pick_target(context.evaluated_depsgraph_get(), o, d, self.allowed)
+            name = picked[1].name if picked[1] is not None else None
+        if name != self.state.get("target") and name not in (self.state.get("targets") or ()):
+            self.state = {"kind": "outside", "sockets": self.sockets, "target": name}
+            _preview["state"] = self.state
+            self.set_status(context)
+            _redraw_3d(context)
+
+    def modal(self, context, event):
+        try:
+            return self._modal(context, event)
+        except Exception as ex:
+            self.session.end()
+            # F of a failed drag must not turn the next drop over
+            context.window_manager.bfa_rig_flip_root = self.flip_at_start
+            _redraw_3d(context)
+            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+
+    def _modal(self, context, event):
+        wm = context.window_manager
+        if self.session.stop_count != STOPPED[0]:
+            return self.cancel_drop(context)
+        if event.type in {'MIDDLEMOUSE', 'TRACKPADPAN', 'TRACKPADZOOM'}:
+            return {'PASS_THROUGH'}
+        if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:
+            ids = variant_ids(self.defn)
+            if len(ids) > 1:
+                i = ids.index(_wm_variant(wm, self.defn))
+                wm.bfa_rig_variant = ids[(i + (1 if event.type == 'WHEELUPMOUSE' else -1)) % len(ids)]
+                self.search(context, event)
+            return {'RUNNING_MODAL'}
+        if event.type == 'F' and event.value == 'PRESS':
+            wm.bfa_rig_flip_root = not wm.bfa_rig_flip_root
+            self.search(context, event)
+            return {'RUNNING_MODAL'}
+        if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
+            return self.cancel_drop(context)
+        if event.type == 'MOUSEMOVE':
+            self.update(context, event)
+            if (not self.release_mode
+                    and view3d_under_mouse(context.window, event.mouse_x, event.mouse_y) is None):
+                # carried by a click: the shelf must see which tile is under the mouse, else a drag that begins on
+                # another tile brings the clicked asset again
+                return {'PASS_THROUGH'}
+        elif event.type == 'TIMER' and self.dirty:
+            self.dirty = False
+            self.search(context, event)
+        elif event.type == 'LEFTMOUSE' and event.value == ('RELEASE' if self.release_mode else 'PRESS'):
+            if not self.release_mode and view3d_under_mouse(context.window, event.mouse_x, event.mouse_y) is None:
+                # a click on a tile carries the asset until the next click; a press outside a viewport (the next tile)
+                # ends that and is the shelf's again: it was swallowed, and the drag that began with it did nothing
+                self.cancel_drop(context)
+                return {'CANCELLED', 'PASS_THROUGH'}
+            self.measuring = None
+            self.search(context, event)
+            return self.confirm(context)
+        return {'RUNNING_MODAL'}
+
+    def confirm(self, context):
+        st = self.state
+        if st.get("flat_refused"):          # refuse, do not guess: no default shape on a flat character
+            self.report({'WARNING'}, rpt_("Nothing built: %s") % st["flat_refused"])
+            return self.cancel_drop(context)
+        if st.get("refused"):
+            self.report({'WARNING'}, rpt_("Nothing built: %s") % st["refused"])
+            return self.cancel_drop(context)
+        if st.get("kind") != "ok":
+            st = self.default_for_empty(context, st)
+            if st is None:
+                self.report({'WARNING'}, rpt_("No limb or socket under the cursor: nothing built"))
+                return self.cancel_drop(context)
+        try:
+            # the caches are still alive here; the session clears the real-mesh ones when it ends
+            prepare_build(context, st)
+        except Exception as ex:
+            self.session.end()
+            context.window_manager.bfa_rig_flip_root = self.flip_at_start
+            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start      # the state already holds the flipped limb
+        return self.add_to_tool(context, st)
+
+    def add_to_tool(self, context, st):
+        """nothing is built by the release: the asset gets its handles in Build Rig from Assets and waits for Build"""
+        from . import adjust, tool, hint
+        try:
+            part, note = adjust.add_new(context, st, self.defn)
+            if not tool.build_on(context):
+                tool.activate(context)
+        except Exception as ex:
+            import traceback
+            traceback.print_exc()
+            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            return {'CANCELLED'}
+        words = rpt_("%s: check the handles, then %s") % (part["label"], hint.build_text())
+        if (st.get("guess") or {}).get("kind") == "default":          # the artist may have meant to hit the mesh
+            words = rpt_("%s: no limb here, default shape. Place its handles, then %s") % (
+                part["label"], hint.build_text())
+        self.report({'INFO'}, words + (" (%s)" % note if note else ""))
+        _redraw_3d(context)
+        return {'CANCELLED'}          # nothing in the file changed: no undo step (the tool keeps its own history)
+
+    def default_for_empty(self, context, st):
+        """the release over the viewport with no mesh or socket under the cursor: the asset's default shape at the point
+        on the view's focus plane, facing the view. Not when the reason is the selection filter (a mesh is there but not
+        selected: the artist did not mean to drop on the empty air)."""
+        view = getattr(self, "view_hit", None)
+        if view is None or st.get("reason", "").startswith(_selected_only()):
+            return None
+        area, region, rv3d = view
+        o, d = self.last_ray
+        focus = rv3d.view_location
+        dist = (focus - o).dot(d)
+        point = o + d * (dist if dist > 0 else 1.0)
+        m = rv3d.view_matrix.inverted().to_3x3()
+        size = max(0.2, min(5.0, rv3d.view_distance * 0.45))
+        return default_state(self.state_variant(context), self.defn, point, m @
+                             Vector((1, 0, 0)), m @ Vector((0, 1, 0)), size, self.sockets)
+
+    def state_variant(self, context):
+        return _wm_variant(context.window_manager, self.defn)
+
+    def cancel_drop(self, context):
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start
+        _redraw_3d(context)
+        return {'CANCELLED'}
+
+    def cancel(self, context):
+        self.session.end()
+        context.window_manager.bfa_rig_flip_root = self.flip_at_start
+
+
+classes = (BFA_RIG_OT_drop_part,)
 
 
 _VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the IK arm"),
@@ -1256,9 +2011,9 @@ def register():
 
 
 def unregister():
-    for h in list(_session_handles):
-        bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
-        _session_handles.remove(h)
+    # the program drops a running operator without telling it: its draw handlers, timer, cursor and status text go here
+    for session in list(_sessions):
+        session.end()
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
     wm = bpy.types.WindowManager

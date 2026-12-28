@@ -63,8 +63,7 @@ def _wm_props():
 
 def draw_display(self, context):
     """appended to the Overlays popover, in Armature Edit Mode only: the header gets no button of its own"""
-    from . import tool
-    if context.mode != 'EDIT_ARMATURE' or not tool.HANDLES:          # BFA - slice 6 (#7201): without HANDLES
+    if context.mode != 'EDIT_ARMATURE':
         return
     lay = self.layout
     wm = context.window_manager
@@ -125,9 +124,8 @@ def new_armature(context, name):
 
 
 class BFA_RIG_OT_armature_assets_add(bpy.types.Operator):
-    # BFA - slice 6 (#7201): "Build a rig from armature assets, dragged from the asset shelf onto your model: adds ..."
-    """Build a rig from armature assets: adds an armature at the 3D cursor, or goes on with the one you edit, pose """\
-        """or left assets waiting on"""
+    """Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D """\
+        """cursor, or goes on with the one you edit, pose or left assets waiting on"""
     bl_idname = "bfa_rig.armature_assets_add"
     bl_label = "Rig from Assets"
     bl_options = {'REGISTER', 'UNDO'}
@@ -139,7 +137,7 @@ class BFA_RIG_OT_armature_assets_add(bpy.types.Operator):
             from . import tool
             waits = len(A.pending()) if A.rig_of() == rig else 0
             tool.ensure(context, rig)
-            # BFA - slice 6 (#7201): show_shelf(context), there is no armature asset shelf to show yet
+            show_shelf(context)
             words = rpt_("Build Rig from Assets on %s") % rig.name
             if waits:
                 words += rpt_(": %d waiting for Build") % waits
@@ -148,12 +146,11 @@ class BFA_RIG_OT_armature_assets_add(bpy.types.Operator):
         if context.object is not None and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         rig = new_armature(context, "Armature")
-        # BFA - slice 6 (#7201): show_shelf(context), there is no armature asset shelf to show yet
+        show_shelf(context)
         if not bpy.app.background:
             from . import tool
             tool.activate(context)
-        # BFA - slice 6 (#7201): "Build Rig from Assets: drag an armature asset from the shelf onto your model"
-        self.report({'INFO'}, rpt_("Build Rig from Assets on %s") % rig.name)
+        self.report({'INFO'}, rpt_("Build Rig from Assets: drag an armature asset from the shelf onto your model"))
         return {'FINISHED'}
 
 

@@ -117,8 +117,7 @@ class BFA_RIG_OT_adjust_cancel(Heard, bpy.types.Operator):
     def invoke(self, context, event):
         n = len(A.pending())
         if n > 1 and not A.ADJ.get("ask_parent"):          # several assets' worth of work is not dropped by one click
-            # BFA - slice 6 (#7201): "Ctrl+Z brings them back"
-            message = rpt_("Give up the %d assets that are not built? Undo Handle Step brings them back") % n
+            message = rpt_("Give up the %d assets that are not built? Ctrl+Z brings them back") % n
             return context.window_manager.invoke_confirm(self, event, title="Cancel All", message=message,
                                                          confirm_text="Cancel All", icon='WARNING')
         return self.execute(context)
@@ -129,8 +128,7 @@ class BFA_RIG_OT_adjust_cancel(Heard, bpy.types.Operator):
             A._redraw()
             return {'FINISHED'}
         n = A.cancel()
-        # BFA - slice 6 (#7201): "(Ctrl+Z brings them back)"
-        self.report({'INFO'}, rpt_("Cancelled: %d not built (Undo Handle Step brings them back)") % n)
+        self.report({'INFO'}, rpt_("Cancelled: %d not built (Ctrl+Z brings them back)") % n)
         return {'FINISHED'}
 
 
@@ -276,8 +274,7 @@ class BFA_RIG_OT_asset_remove(Heard, bpy.types.Operator):
     def execute(self, context):
         p = A.current()
         if p["kind"] == "new":
-            # BFA - slice 6 (#7201): "(Ctrl+Z brings it back)"
-            self.report({'INFO'}, rpt_("%s removed (Undo Handle Step brings it back)") % A.remove_new(p["uid"]))
+            self.report({'INFO'}, rpt_("%s removed (Ctrl+Z brings it back)") % A.remove_new(p["uid"]))
             _next_asset()
             A._redraw()
             return {'FINISHED'}
@@ -335,9 +332,8 @@ class BFA_RIG_OT_asset_adjust(bpy.types.Operator):
 
 
 class BFA_RIG_OT_tool_toggle(bpy.types.Operator):
-    # BFA - slice 6 (#7201): "drag assets from the shelf onto your model, adjust their handles, Build"
-    """Build Rig from Assets: build, flip or remove the assets that wait on this armature (click again for the """ \
-        """Select tool)"""
+    """Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again """ \
+        """for the Select tool)"""
     bl_idname = "bfa_rig.tool_toggle"
     bl_label = "Build Rig from Assets"
 
@@ -352,7 +348,8 @@ class BFA_RIG_OT_tool_toggle(bpy.types.Operator):
             tool.sync()
         else:
             tool.activate(context)
-            # BFA - slice 6 (#7201): entry.show_shelf(context), there is no armature asset shelf to show yet
+            from . import entry
+            entry.show_shelf(context)
         return {'FINISHED'}
 
 
@@ -491,8 +488,7 @@ def draw_options(self, context):
     if here(context):
         draw_asset_properties(lay, context)
         lay.separator()
-    if tool.HANDLES:          # BFA - slice 6 (#7201): without HANDLES
-        draw_tool_properties(lay, context)
+    draw_tool_properties(lay, context)
 
 
 def draw_asset_properties(layout, context):
@@ -550,17 +546,13 @@ class VIEW3D_PT_bfa_rig_asset(bpy.types.Panel):
     @classmethod
     def poll(cls, context):
         from . import tool
-        # BFA - slice 6 (#7201): return tool.build_on(context); without HANDLES there is nothing else to show
-        return tool.build_on(context) and (tool.HANDLES or (here(context) and A.current() is not None))
+        return tool.build_on(context)
 
     def draw(self, context):
-        from . import tool
         lay = self.layout
         if here(context) and A.current() is not None:
             draw_asset_properties(lay, context)
             lay.separator()
-        if not tool.HANDLES:          # BFA - slice 6 (#7201): without HANDLES
-            return
         draw_tool_properties(lay, context)
         lay.separator()
         lay.label(text="For the next asset dropped")

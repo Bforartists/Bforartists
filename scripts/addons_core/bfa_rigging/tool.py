@@ -36,8 +36,6 @@ _ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
 # the tools' own icons, in the format of the tool shelf's (.dat), loaded by absolute path
 ICON = os.path.join(_ICONS, "ops.armature.rig_build_from_assets")
 ICON_MAKE = os.path.join(_ICONS, "ops.armature.rig_make_asset")
-# the handles, their keys and what is drawn of them; until then nothing that is about them is shown to the artist
-HANDLES = False          # BFA - slice 6 (#7201): goes, with every condition that reads it
 STATE = dict(on=False, sig=None, kept=None)
 _handles = []
 
@@ -133,8 +131,17 @@ def _view_hint(context):
 
 
 def _status_hints(header, context):
-    """the status bar while the tool is on: the tool's keys, not the armature's stock ones"""
+    """the status bar while the tool is on: the tool's keys, not the armature's stock ones. A function set as the status
+    text replaces the whole bar, so its messages are drawn here as well: without them no refusal of the tool is
+    seen"""
     lay = header.layout
+    _status_keys(lay, context)
+    lay.separator_spacer()
+    lay.template_reports_banner()
+    lay.template_running_jobs()
+
+
+def _status_keys(lay, context):
     if make_on(context) and not (W.active() or P.active()):
         for icon, text in [('MOUSE_LMB', "Select a bone"), ('MOUSE_LMB_DRAG', "Box select")] + _view_hint(context):
             lay.label(text=text, icon=icon)
@@ -151,6 +158,8 @@ def _status_hints(header, context):
     keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"),
             ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"),
             ('EVENT_G', "Move selected")]
+    if p is not None and p["kind"] == "built":          # BFA - slice 8 (#7201): goes, a built asset snaps as well then
+        keys = [k for k in keys if k[0] != 'EVENT_CTRL']
     if p is not None:          # a key is named only while it does something
         keys.append(('EVENT_X', "Remove asset"))
         if p["kind"] == "new" and len(p["joint_names"]) > 1:
@@ -173,8 +182,7 @@ def status(workspace, on=None):
     """our hints while the tool is on, else Blender's own"""
     if workspace is None:
         return
-    on = HANDLES and (STATE["on"] if on is None else on)          # BFA - slice 6 (#7201): without HANDLES
-    workspace.status_text_set(_status_hints if on else None)
+    workspace.status_text_set(_status_hints if (STATE["on"] if on is None else on) else None)
 
 
 def _open_sidebar():
@@ -257,7 +265,7 @@ def sync(force=False):
         return
     fresh = not STATE["on"]
     STATE["on"] = True
-    if HANDLES and not bpy.app.background:          # BFA - slice 6 (#7201): without HANDLES
+    if not bpy.app.background:
         from . import drop
         if not drop._session_handles:          # a drag from the shelf writes its own words there
             from bl_ui.space_statusbar import STATUSBAR_HT_header
@@ -531,18 +539,43 @@ def _draw_settings(context, layout, tool):
 # BFA - slice 10 (#7201): BFA_RIG_WT_make and its settings go here
 
 
+def _key(type_, value='PRESS', **mods):
+    return dict(type=type_, value=value, **mods)
+
+
+_HANDLE_KEYS = (
+    ("bfa_rig.tool_press", _key('LEFTMOUSE', any=True), None),
+    # or the mode's own double click would take it
+    ("bfa_rig.tool_press", _key('LEFTMOUSE', 'DOUBLE_CLICK', any=True), None),
+    ("bfa_rig.tool_hover", _key('MOUSEMOVE', 'ANY', any=True), None),
+)
+
+
 class BFA_RIG_WT_asset(bpy.types.WorkSpaceTool):
     bl_space_type = 'VIEW_3D'
     bl_context_mode = 'EDIT_ARMATURE'
     bl_idname = TOOL_ID
     bl_label = "Build Rig from Assets"
-    # BFA - slice 6 (#7201): "Drag armature assets from the shelf onto your model, then drag their handles and Build.\n"
-    # "Double-click another asset to switch to it; G moves the selected handles"
-    bl_description = "Build, flip or remove the armature assets that wait on this armature"
+    bl_description = ("Drag armature assets from the shelf onto your model, then drag their handles and Build.\n"
+                      "Double-click another asset to switch to it; G moves the selected handles")
     bl_icon = ICON
     bl_widget = None
-    bl_keymap = ()          # BFA - slice 6 (#7201): the handle keys, which name operators of the editor
+    bl_keymap = _HANDLE_KEYS + (
+        ("bfa_rig.tool_grab", _key('G'), None),
+        ("bfa_rig.tool_key", _key('RET'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('NUMPAD_ENTER'), dict(properties=[("action", 'ENTER')])),
+        ("bfa_rig.tool_key", _key('ESC'), dict(properties=[("action", 'ESC')])),
+        ("bfa_rig.tool_key", _key('BACK_SPACE'), dict(properties=[("action", 'BACK')])),
+        ("bfa_rig.tool_key", _key('X'), dict(properties=[("action", 'REMOVE')])),
+        ("bfa_rig.tool_key", _key('DEL'), dict(properties=[("action", 'REMOVE')])),
+        ("bfa_rig.tool_key", _key('F'), dict(properties=[("action", 'FLIP')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True), dict(properties=[("action", 'UNDO')])),
+        ("bfa_rig.tool_key", _key('Z', ctrl=True, shift=True), dict(properties=[("action", 'REDO')])),
+    )
     draw_settings = _draw_settings
+
+
+_screen_keys = []
 
 
 def register():
@@ -556,7 +589,15 @@ def register():
         _handles.append(bpy.types.SpaceView3D.draw_handler_add(overlay.draw_view, (), 'WINDOW', 'POST_VIEW'))
         _handles.append(bpy.types.SpaceView3D.draw_handler_add(overlay.draw_pixel, (), 'WINDOW', 'POST_PIXEL'))
         bpy.app.timers.register(_tick, first_interval=0.2, persistent=True)
-    # BFA - slice 6 (#7201): the Ctrl Z and Ctrl Shift Z keys of the Screen keymap
+    kc = bpy.context.window_manager.keyconfigs.addon
+    # Ctrl+Z over the sidebar or the tool shelf must not undo the file while handles wait; the operator passes through
+    # otherwise
+    if kc is not None:
+        km = kc.keymaps.new(name="Screen", space_type='EMPTY')
+        for shift, action in ((False, 'UNDO'), (True, 'REDO')):
+            kmi = km.keymap_items.new("bfa_rig.tool_key", 'Z', 'PRESS', ctrl=True, shift=shift)
+            kmi.properties.action = action
+            _screen_keys.append((km, kmi))
 
 
 def unregister():
@@ -572,6 +613,12 @@ def unregister():
     for h in _handles:
         bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
     _handles.clear()
+    for km, kmi in _screen_keys:
+        try:
+            km.keymap_items.remove(kmi)
+        except (ReferenceError, RuntimeError):          # the key configuration is already gone at quit
+            pass
+    _screen_keys.clear()
     for lst, fn in _handlers():
         if fn in lst:
             lst.remove(fn)

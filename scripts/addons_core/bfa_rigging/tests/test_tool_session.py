@@ -257,20 +257,34 @@ def off_and_on():
 
 @section
 def shown_where():
-    """in Armature Edit Mode only, and nothing about handles while there are none"""
+    """in Armature Edit Mode only; the handle keys, the shelf and the settings of the drag with the tool"""
     T = kit.tool()
     start()
-    check("handles are spoken of when their keys are there", T.HANDLES == bool(T.BFA_RIG_WT_asset.bl_keymap))
+    keys = [(k[0], k[1]["type"]) for k in T.BFA_RIG_WT_asset.bl_keymap]
+    handle_keys = [("tool_press", 'LEFTMOUSE'), ("tool_grab", 'G'), ("tool_key", 'X'), ("tool_key", 'F'),
+                   ("tool_key", 'ESC'), ("tool_key", 'Z')]
+    check("the handle keys", all(("bfa_rig." + op, key) in keys for op, key in handle_keys), keys=keys)
+    check("every key names a registered operator",
+          all(hasattr(bpy.types, "BFA_RIG_OT_" + op.split(".")[1]) for op, _key in keys))
+    screen = bpy.context.window_manager.keyconfigs.addon.keymaps.get("Screen")
+    undo = [(k.ctrl, k.shift, k.properties.action) for k in screen.keymap_items if k.idname == "bfa_rig.tool_key"]
+    check("Ctrl Z and Ctrl Shift Z over the whole screen", sorted(undo) == [(1, 0, 'UNDO'), (1, 1, 'REDO')], keys=undo)
+    shelf_type = bpy.types.VIEW3D_AST_bfa_rig_parts
+    bpy.ops.object.mode_set(mode='OBJECT')
+    check("not in Object Mode", not shelf_type.poll(bpy.context))
+    bpy.ops.object.mode_set(mode='EDIT')
+    check("the armature asset shelf in Armature Edit Mode", shelf_type.poll(bpy.context))
     panel = adjust_ui.VIEW3D_PT_bfa_rig_asset
     log = []
     panel.draw(type("P", (), {"layout": Layout(log)})(), bpy.context)
     props = {a[0] for n, a, _t in log if n == "prop"}
-    check("sidebar: shown for the selected asset, without settings of the drag",
-          panel.poll(bpy.context) and (T.HANDLES or not props), props=sorted(props))
+    check("sidebar: the settings of the drag",
+          panel.poll(bpy.context) and {"bfa_rig_adj_gizmo", "bfa_rig_adj_mode", "bfa_rig_variant",
+                                       "bfa_rig_flip_root", "bfa_rig_max_radius"} <= props, props=sorted(props))
     shelf = adjust_ui.VIEW3D_PT_bfa_rig_tools_build
     check("tool shelf: Armature Edit Mode", getattr(shelf, "bl_context", "") == "armature_edit")
     A.select(None)
-    check("sidebar: no empty panel", T.HANDLES or not panel.poll(bpy.context))
+    check("sidebar: the settings stay with no asset selected", panel.poll(bpy.context))
     hooks = []
     for m in ('EDIT', 'OBJECT', 'POSE'):
         bpy.ops.object.mode_set(mode=m)
@@ -399,6 +413,7 @@ def status_words():
     class Header:
         layout = Layout(log)
     kit.tool()._status_hints(Header(), bpy.context)
+    check("the bar shows the messages too", "template_reports_banner" in [n for n, _a, _t in log])
     return [t for n, _a, t in log if n == "label"]
 
 
