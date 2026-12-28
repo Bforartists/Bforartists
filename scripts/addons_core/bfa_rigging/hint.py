@@ -151,6 +151,7 @@ def _session(context):
     else:
         out.update(next=iface_("Drag another asset, or click one to work on it"),
                    short=iface_("Drag another asset, or click one"))
+    held = A.held_back()
     lines = out["lines"]
     where = A.attached_words(p)          # the link to a socket is said, not only drawn
     if where and not why:
@@ -160,6 +161,8 @@ def _session(context):
         # never silently the asset's own shape
         out.update(alert=iface_("No limb found here: place the joints. Build binds the mesh") if p.get("skin")
                    else iface_("No limb found here: place the joints. Build makes bones only"))
+    if held and not why:          # what Build would leave out, in the words Build reports, before anything else
+        out["alert"] = A.together_words(next((q for q in held if q is p), held[0]))          # the active one first
     lines.append(('handle', keys_drag(context)))
     if p is not None and p.get("model") is not None:
         m = p["model"]

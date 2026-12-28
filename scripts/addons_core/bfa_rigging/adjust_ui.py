@@ -90,18 +90,26 @@ class BFA_RIG_OT_adjust_apply(Heard, bpy.types.Operator):
             A._redraw()
             self.report({'INFO'}, rpt_("%s: Replace, Keep or Cancel") % parent_line())
             return {'CANCELLED'}
+        held = A.held_back()          # read before the build: it goes on without them
+        warning = " ".join(A.together_words(p) for p in held)
+        if held and len(held) == len(A.pending()):
+            self.report({'WARNING'}, warning)
+            return {'CANCELLED'}
         A.ADJ["replace_parents"] = self.parents != 'KEEP'
         from . import tool
         from . import testdrop
         try:          # Build stays in Edit Mode and hands over to the Tweak tool; a test drop keeps the build tool
             text = tool.file_step(context, "Build", lambda: A.apply(context),
-                                  tweak=not testdrop.info(context.edit_object))
+                                  # with an asset held back the build tool stays, to move its handles
+                                  tweak=not held and not testdrop.info(context.edit_object))
         except Exception as ex:
             from . import restore
             # a sentence for the artist; the traceback goes to the console
             self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
         self.report({'INFO'}, rpt_("%s. Ctrl+Z: back to the waiting assets") % text)
+        if held:          # last, so that it is what the status bar shows
+            self.report({'WARNING'}, warning)
         return {'FINISHED'}
 
 
@@ -207,15 +215,24 @@ class BFA_RIG_OT_adjust_flip(bpy.types.Operator):
             from . import flat_ui
             flat_ui.flip()
             return {'FINISHED'}
-        A.push_history()
-        names = p["joint_names"]
-        pts = [p["pos"][n].copy() for n in names][::-1]
-        for n, v in zip(names, pts):
-            if n not in p["moved"]:          # an anchor the artist moved is never overwritten by a new guess
-                p["pos"][n] = v
-        A.sync_part(p)
-        A._redraw()
+        A.flip_root(p)
+        q = mirror.twin_of(p) if mirror.on() else None
+        if q is not None and q["kind"] == "built":
+            self.report({'INFO'}, rpt_("%s is built and keeps its root") % q["label"])
         return {'FINISHED'}
+
+
+def _back_at_proposed(p):
+    """a joint that the second Flip Bend put back on its proposed place is not a moved one any more: two flips leave
+    the asset as it was. A built asset keeps the marks its armature holds"""
+    pts = [p["pos"][n] for n in p["joint_names"]]
+    # only what the calculation leaves over: on a small character, or a limb that is nearly straight, the bend itself is
+    # shorter than any fixed distance and one Flip Bend must not be taken back
+    near = 1e-5 * sum((b - a).length for a, b in zip(pts, pts[1:]))
+    for n in p["joint_names"][1:-1]:
+        if n in p["moved"] and n not in p.get("moved0", ()) and (p["pos"][n] - p["pos0"][n]).length <= near:
+            p["pos"][n] = p["pos0"][n].copy()
+            p["moved"].discard(n)
 
 
 class BFA_RIG_OT_adjust_flip_bend(bpy.types.Operator):
@@ -233,6 +250,7 @@ class BFA_RIG_OT_adjust_flip_bend(bpy.types.Operator):
         A.push_history()
         p = A.current()
         names = p["joint_names"]
+        q = mirror.twin_of(p) if mirror.on() else None
         if p.get("armature_builder") or p.get("rest"):
             p["flip_bend"] = not p.get("flip_bend")
         else:
@@ -245,11 +263,13 @@ class BFA_RIG_OT_adjust_flip_bend(bpy.types.Operator):
             if ax.length > 1e-9:
                 ax = ax.normalized()
                 for n in names[1:-1]:
-                    q = p["pos"][n] - a
-                    A.move_anchor(p["uid"], n, p["pos"][n] - (q - ax * q.dot(ax)) * 2.0)
+                    off = p["pos"][n] - a
+                    A.move_anchor(p["uid"], n, p["pos"][n] - (off - ax * off.dot(ax)) * 2.0)
+        for x in (p, q):
+            if x is not None:
+                _back_at_proposed(x)
         A.sync_part(p)
-        q = mirror.twin_of(p)
-        if q is not None and mirror.on():
+        if q is not None:
             q["flip_bend"] = p.get("flip_bend")
             A.sync_part(q)
         A._redraw()

@@ -13,8 +13,9 @@ whoever edits them picks from the data as it is at the moment of the press.
 Session (ADJ, a dict; empty = none):
   rig       name of the armature being edited
   parts     one dict per asset: uid, label, variant, kind ("new" / "built"), joint_names, sock_names,
-            pos (name -> world position), pos0 (as guessed or stored), moved, twin (uid of the mirrored asset), and for
-            a new one: state, defn, model (flat), objs {object: taken}, skin, parent, skin_info
+            pos (name -> world position), pos0 (as guessed or stored), moved, twin (uid of the mirrored asset), turned
+            (True after an odd number of Flip Root), and for a new one:
+            state, defn, model (flat), objs {object: taken}, skin, parent, skin_info
   sel       uid of the active asset (its handles are lit) or None
   selected  set of (uid, anchor name): the handles picked for moving together
   undo/redo the session's own history (the file's undo is not touched while there is something in it)
@@ -35,6 +36,12 @@ ADJ = {}              # the session
 GROUP_SKIN_MAX = 4      # a group of at most this many meshes may be skinned; more is a pile of pieces: parenting only
 MOVED_EPS = 0.0005    # an anchor that differs from the stored one by more than this (m) counts as changed
 LINK_DISTANCE = 0.002  # anchors of two parts closer than this (m) at the start are one point (a shared socket)
+# two joints of an asset are on one point, and it is not built, when they are closer than JOINT_GAP of its chain's length
+# and were brought together, to less than JOINT_SHRUNK of the distance they were proposed at: the last joints of a long
+# tail are that close by nature. Closer than JOINT_NONE of the length they are on one point in any case
+JOINT_GAP = 0.02
+JOINT_SHRUNK = 0.25
+JOINT_NONE = 0.001
 _uid = itertools.count(1)
 
 FRIENDLY = {"hand_tip": "Hand tip", "toe_tip": "Toe tip", "neck_base": "Neck base", "pelvis": "Hips",
@@ -380,9 +387,17 @@ def compute_links():
     for i, (ua, na, pa) in enumerate(flat):
         for ub, nb, pb in flat[i + 1:]:
             # flat limbs share no handle: two that start near each other stay two
-            if ua != ub and (pa - pb).length < LINK_DISTANCE and not _flat_uid(ua):
+            if (ua != ub and (pa - pb).length < LINK_DISTANCE and not _flat_uid(ua)
+                    and not _left_behind(ua, na, nb) and not _left_behind(ub, nb, na)):
                 links.append(((ua, na), (ub, nb)))
     ADJ["links"] = links
+
+
+def _left_behind(uid, name, other):
+    """the far end of a turned limb, lying on the socket its root was plugged into, is not plugged into it: moving
+    the socket must not drag the hand along"""
+    p = part(uid)
+    return bool(p is not None and p.get("turned") and other.startswith("sock_") and name in p["joint_names"][1:])
 
 
 def _flat_uid(uid):
@@ -413,11 +428,80 @@ def moved_anchors(p):
     return [n for n in p["joint_names"] + p["sock_names"] if (p["pos"][n] - p["pos0"][n]).length > MOVED_EPS]
 
 
+def _turn(p):
+    """the joints of one waiting asset take each other's places in reverse order. Everything kept by joint name turns
+    with the places (the proposed place, the mark of a hand-moved joint, the distance from the mirrored twin, the
+    picked handles), so no two joints end on one point and turning twice gives back exactly what was there"""
+    names = p["joint_names"]
+    back = dict(zip(names, names[::-1]))
+    for key in ("pos", "pos0"):
+        was = {n: p[key][n] for n in names}
+        p[key].update({n: was[back[n]] for n in names})
+    p["moved"] = {back.get(n, n) for n in p["moved"]}
+    if p.get("apart"):
+        p["apart"] = {back.get(n, n): v for n, v in p["apart"].items()}
+    ADJ["selected"] = {(u, back.get(n, n) if u == p["uid"] else n) for u, n in ADJ["selected"]}
+    p["turned"] = not p.get("turned")
+    sync_part(p)
+
+
+def flip_root(p):
+    """the other end of a waiting limb is its root now; with X-Axis Mirror on, its twin's too"""
+    from . import mirror
+    push_history()
+    q = mirror.twin_of(p)
+    _turn(p)
+    # a built twin keeps the root it was built with
+    if q is not None and mirror.on() and q["kind"] == "new":
+        _turn(q)
+    compute_links()          # a link is between points: the root may have left a socket, or landed on another one
+    _redraw()
+
+
+# ------------------------------------------------------------------------------------------- what cannot be built
+def joints_together(p):
+    """the names of the two closest joints of an asset when they are on one point for its size, else None"""
+    names = p["joint_names"]
+    pts = [p["pos"][n] for n in names]
+    if len(pts) < 2:
+        return None
+    length = sum((b - a).length for a, b in zip(pts, pts[1:]))
+    were = [p["pos0"][n] for n in names]
+    close = []
+    for i in range(len(pts)):
+        for j in range(i + 1, len(pts)):
+            d = (pts[i] - pts[j]).length
+            if d <= max(JOINT_NONE * length, min(JOINT_GAP * length, JOINT_SHRUNK * (were[i] - were[j]).length)):
+                close.append((d, i, j))
+    if not close:
+        return None
+    _d, i, j = min(close)
+    return names[i], names[j]
+
+
+def held_back():
+    """what waits for Build / Apply but cannot be built as it stands"""
+    return [p for p in pending() if joints_together(p)]
+
+
+def together_words(p):
+    """why an asset is held back and what to do, the one sentence of the report and of the guide"""
+    a, b = (rpt_(friendly(n)).lower() for n in joints_together(p))
+    if p["kind"] == "new":
+        words = rpt_("%s: %s and %s are on the same point. Move one of them, then build.")
+    else:
+        words = rpt_("%s: %s and %s are on the same point. Move one of them, then apply.")
+    return words % (p["label"], a, b)
+
+
 # --------------------------------------------------------------------------- history (the file is not changed)
 def snapshot():
     from . import flat_ui          # and the pieces of a flat limb
     data = [({k: v.copy() for k, v in p["pos"].items()}, set(p["moved"]), bool(p.get("flip_bend")),
-             dict(p.get("objs", {})), p.get("skin"), p.get("parent"), p.get("twin")) for p in parts()]
+             dict(p.get("objs", {})), p.get("skin"), p.get("parent"),
+             # what Flip Root turns besides the positions; the twin stays last (keep.py reads it there)
+             ({k: v.copy() for k, v in p["pos0"].items()}, dict(p.get("apart") or {}), bool(p.get("turned"))),
+             p.get("twin")) for p in parts()]
     return dict(parts=list(parts()), sel=ADJ.get("sel"), selected=set(ADJ.get("selected", ())),
                 flat_model=flat_ui.snapshot(), data=data)
 
@@ -426,11 +510,15 @@ def restore(snap):
     from . import flat_ui
     ADJ["parts"] = list(snap["parts"])
     flat_ui.restore(snap.get("flat_model"))
-    for p, (pos, moved, flip, objs, skin, parent, twin) in zip(ADJ["parts"], snap["data"]):
+    for p, (pos, moved, flip, objs, skin, parent, turn, twin) in zip(ADJ["parts"], snap["data"]):
         p["pos"] = {k: v.copy() for k, v in pos.items()}
         p["moved"], p["flip_bend"], p["twin"] = set(moved), flip, twin
         if p["kind"] == "new":
             p["objs"], p["skin"], p["parent"] = dict(objs), skin, parent
+            pos0, apart, p["turned"] = turn
+            p["pos0"] = {k: v.copy() for k, v in pos0.items()}
+            if apart or "apart" in p:
+                p["apart"] = dict(apart)
         sync_part(p)
     ADJ["selected"] = set(snap["selected"])
     compute_links()
@@ -796,7 +884,9 @@ def plug_of(p, socks):
     length = sum((b - a).length for a, b in zip(pos, pos[1:]))
     reach = max(drop.REACH, 0.3 * length)
     k = next((i for i, s in enumerate(socks) if s["bone"] == p.get("socket_ref")), None)
-    if k is not None and p["joint_names"][0] in p["moved"] and (Vector(socks[k]["pos"]) - pos[0]).length > reach:
+    # a root taken away by hand or by Flip Root leaves the socket it was dropped on
+    left = p["joint_names"][0] in p["moved"] or p.get("turned")
+    if k is not None and left and (Vector(socks[k]["pos"]) - pos[0]).length > reach:
         k = None
     if k is None:
         near = [i for i in range(len(socks)) if drop.same_side(socks, i, pos[1] if len(pos) > 1 else pos[0])]
@@ -845,9 +935,9 @@ def _replug(context, rig, p, root_bone):
                             why="the armature's root bone")
 
 
-def _build_new(context, rig):
-    """builds every waiting asset, the spine first so that limbs find its sockets. All or nothing.
-    -> (words, reports)"""
+def _build_new(context, rig, held, built_as):
+    """builds every waiting asset but the `held` ones (uids), the spine first so that limbs find its sockets. All or
+    nothing. `built_as` gets uid -> the collection each one became. -> (words, reports)"""
     from . import flat_ui, restore
     why = flat_ui.blocked()
     if why:
@@ -857,7 +947,7 @@ def _build_new(context, rig):
     def trunk_first(p):
         return limb.finder_spec(p["variant"], (p["defn"].get("finders") or {}).get(p["variant"]))["kind"] != "trunk"
 
-    order = sorted(pending_new(), key=trunk_first)
+    order = sorted((p for p in pending_new() if p["uid"] not in held), key=trunk_first)
     root_bone = root_bone_socket(rig) if rig is not None else None
     reps, made, refused = [], [], set()
     try:
@@ -908,6 +998,7 @@ def _build_new(context, rig):
                 left = [bpy.data.objects[n] for n in p["objs"] if n in bpy.data.objects and n not in p.get("out", ())]
                 rep["pieces"] = attach.follow_pieces(bpy.data.objects[rep["armature"]], rep["deform_bones"], left)
             reps.append(rep)
+            built_as[p["uid"]] = rep["part_collection"]
             out = bpy.data.objects[rep["armature"]]
             coll = out.data.collections_all.get(rep["part_collection"])
             if had and out == rig and coll is not None:
@@ -1012,6 +1103,9 @@ def apply(context):
     is read again from the armature."""
     from . import restore
     rig = rig_of()
+    held = held_back()
+    if held and len(held) == len(pending()):          # nothing to do: the session is left as it is
+        return " ".join(together_words(p) for p in held)
     pieces = [p for p in pending() if p["kind"] == "new"]
     names = {n for p in pieces for n in p.get("objs", {})} | {p.get("mesh") for p in parts() if p.get("mesh")}
     if rig is not None:
@@ -1041,10 +1135,14 @@ def apply(context):
 
 def _apply(context, rig, before, fresh):
     from . import keep
-    todo = [p for p in parts() if changed(p)]
+    waiting = held_back()          # these stay in the session, as they are, for the next Build / Apply
+    held = {p["uid"] for p in waiting}
+    before_parts = {p["uid"]: p for p in parts()}
+    built_as = {}
+    todo = [p for p in parts() if changed(p) and p["uid"] not in held]
     words = []
-    if pending_new():
-        text, reps = _build_new(context, rig)
+    if any(p["uid"] not in held for p in pending_new()):
+        text, reps = _build_new(context, rig, held, built_as)
         words.append(text)
         ADJ["last_reports"], ADJ["last_report"] = reps, reps[-1]
         if rig is None:
@@ -1063,9 +1161,45 @@ def _apply(context, rig, before, fresh):
         open_session(rig)
         ADJ.update(keep_)
         sync_built(context, rig)
-        keep.write(rig)          # nothing waits any more
+        if waiting:
+            _wait_on(waiting, before_parts, built_as)
+        keep.write(rig)          # empty when nothing waits any more
+        if waiting:
+            ADJ["read"] = True          # the session holds what was just written: not to be read in a second time
     _redraw()
     return "; ".join(words) if words else rpt_("nothing changed")
+
+
+def _wait_on(waiting, before, built_as):
+    """the assets a Build / Apply held back, into the session read again from the armature: a waiting one as it was, a
+    built one with its edits; each finds its twin under the twin's new uid"""
+    built = {p["coll"]: p for p in parts() if p["kind"] == "built"}
+    back = []
+    for p in waiting:
+        if p["kind"] == "new":
+            q, new = before.get(p.get("twin")), p
+            ADJ["parts"].append(new)
+        else:
+            new = built.get(p["coll"])
+            if new is None:
+                continue
+            q = before.get(p.get("twin"))
+            new["pos"], new["moved"], new["flip_bend"] = p["pos"], p["moved"], p["flip_bend"]
+            sync_part(new)
+        back.append((new, q))
+    for new, q in back:
+        if q is None:
+            continue
+        coll = built_as.get(q["uid"]) or q.get("coll")
+        twin = built.get(coll) if coll else next((x for x in parts() if x["uid"] == q["uid"]), None)
+        if twin is not None:
+            new["twin"], twin["twin"] = twin["uid"], new["uid"]
+            twin["turned"] = bool(q.get("turned"))          # built with that root: mirror.follow compares the two
+            if q.get("apart") is not None:
+                twin["apart"] = q["apart"]
+    compute_links()
+    if back:
+        select(back[0][0]["uid"])
 
 
 def check_alive():
