@@ -1258,7 +1258,7 @@ struct SpaceAction {
   DNA_DEPRECATED char autosnap = 0;
   char _pad1 = {};
   eTimeline_Cache_Flag cache_display = {};
-  char _pad2[2] = {};
+  char _pad2[4] = {};
 
   SpaceActionOverlays overlays;
 
