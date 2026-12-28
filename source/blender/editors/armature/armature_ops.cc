@@ -57,6 +57,9 @@ void ED_operatortypes_armature()
   WM_operatortype_append(ARMATURE_OT_reveal);
   WM_operatortype_append(ARMATURE_OT_click_extrude);
   WM_operatortype_append(ARMATURE_OT_fill);
+  /* BFA - Quick Bendy Bone (#7292): bendy bones with head and tail controls from a chain. */
+  WM_operatortype_append(ARMATURE_OT_quick_bendy_bone);
+  WM_operatortype_append(ARMATURE_OT_quick_bendy_remove);
   WM_operatortype_append(ARMATURE_OT_separate);
   WM_operatortype_append(ARMATURE_OT_split);
 
