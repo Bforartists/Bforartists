@@ -60,13 +60,15 @@ using ProgressFn = FunctionRef<bool(float)>;
  * The coordinate frame the analysis runs in. The analysis is a long chain of float decisions and
  * a tiny change of the input (the shape moved far from the origin, scaled, turned) used to give
  * another rig. The frame removes everything that is not the shape: origin at the centre of the
- * bounding box, size 1 (box diagonal), axes of the object (BFA - the own axes of the active
- * object, so a mesh turned in Object Mode gives the rig it gave before it was turned), then
- * turned about the object's Z so that the long axis of the surface is X. All of it is computed in
- * double from the world positions, so the same shape gives the same input numbers wherever it
- * sits in the scene and at whatever scale (a turn only to within the float rounding of the object
- * matrix). `world = centre + scale * (x * axis[0] + y * axis[1] + z * axis[2])`. Every rule of
- * the analysis that means "up", "lowest" or "front" means these axes.
+ * bounding box, size 1 (box diagonal), turned about the world's Z so that the long axis of the
+ * surface is X. All of it is computed in double from the world positions, so the same shape gives
+ * the same input numbers wherever it sits in the scene and at whatever scale.
+ * `world = centre + scale * (x * axis[0] + y * axis[1] + z * axis[2])`.
+ *
+ * BFA - same mesh, same rig (#7373): "up" is the world's Z, the shape as the user sees it. The
+ * object's own axes are not used: they are invisible, and an imported model often carries an
+ * unapplied turn (local Y up), which used to make the analysis think it lies on its back. The
+ * price: a mesh tipped over in Object Mode is rigged as the lying shape it is.
  */
 struct AnalysisFrame {
   double3 centre = double3(0.0);
@@ -139,20 +141,9 @@ const Object *find_invalid_input(const Depsgraph &depsgraph, Span<Object *> obje
 
 /**
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
- * \a reference is the object whose own axes the analysis frame takes (the active object; the
- * first one when it is null or not in \a objects).
  * The only step that reads scene data, everything after it works on plain arrays.
  */
-GatheredMesh gather_meshes(const Depsgraph &depsgraph,
-                           Span<Object *> objects,
-                           const Object *reference);
-
-/**
- * The turn of an object matrix: orthonormal axes of its columns (scale and shear taken out, a
- * mirrored matrix gets the proper turn closest to the identity). Identity for a matrix without
- * rotation, exactly.
- */
-float3x3 object_rotation(const float4x4 &object_to_world);
+GatheredMesh gather_meshes(const Depsgraph &depsgraph, Span<Object *> objects);
 
 /** Borrowed view of a triangle mesh. */
 struct TriMeshRef {

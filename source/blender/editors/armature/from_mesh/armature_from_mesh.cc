@@ -1905,8 +1905,7 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
       weights.weight[unweighted[k]][0] = 1.0f;
     }
   }
-  return std::make_unique<FollowBody>(
-      positions, tris, std::move(weights), bones, object_rotation(matrix));
+  return std::make_unique<FollowBody>(positions, tris, std::move(weights), bones);
 }
 
 /**
@@ -2945,7 +2944,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   const double t_start = now_seconds();
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  /* The analysis frame takes the axes of the rigged mesh. */
   Object *reference = body;
   /* BFA - the active object before the run (the new rig becomes the active one): Remove makes it
    * active again. */
@@ -2960,7 +2958,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                 bad->id.name + 2);
     return cancel();
   }
-  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
+  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes);
   if (gathered.tris.is_empty()) {
     /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
      * still faces: the refusal is the one that mesh got before the merge existed. */
@@ -3004,15 +3002,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   input.object_offsets = gathered.object_offsets;
   input.object_names = names;
   input.patches_merged = gathered.cleanup.shells_before - gathered.cleanup.shells_after;
-  const float3x3 reference_rotation = object_rotation(reference->object_to_world());
-  {
-    const float4x4 m = reference->object_to_world();
-    input.local_x = math::normalize(gathered.frame.dir_to_frame(float3(m.x_axis())));
-    input.object_origin = gathered.frame.point_to_frame(m.location());
-  }
-  /* BFA - "world X" is the X axis of the reference object, so the candidate stays the same when
-   * the object is turned (it is world X for an object without rotation). */
-  input.world_x = math::normalize(gathered.frame.dir_to_frame(reference_rotation.x_axis()));
+  /* BFA - same mesh, same rig (#7373): the two mirror plane candidates go along world X, through
+   * the object's origin and through the world's. The object's own X axis is not used: an unapplied
+   * turn is invisible, and applying it must not change the rig. */
+  input.world_x = math::normalize(gathered.frame.dir_to_frame(float3(1.0f, 0.0f, 0.0f)));
+  input.local_x = input.world_x;
+  input.object_origin = gathered.frame.point_to_frame(reference->object_to_world().location());
   input.world_origin = gathered.frame.point_to_frame(float3(0.0f));
   /* BFA - a cursor that is not a number is no cursor (it would poison the root choice). */
   const float3 cursor_world(scene->cursor.location);
@@ -3319,17 +3314,16 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Past the analysis nothing looks for Esc anymore: the panel stops offering it. */
   panel.update(ANALYSE_SHARE, ProgressStage::Armature);
   float3 origin = rig.bones[0].head;
-  /* BFA - the armature object is turned like the mesh (the analysis frame's axes), so the rig sits
-   * in the same axes and its local X is the mirror normal of a symmetric mesh. When the plane is
-   * not the object's X (the world candidate of several objects) the X is the normal and the Z
-   * stays as near to the object's Z as it can. */
-  float3x3 armature_rotation = reference_rotation;
+  /* BFA - same mesh, same rig (#7373): the armature object has the world's axes, whatever turn
+   * the mesh object carries (bone rolls are measured in the armature's axes). For a symmetric rig
+   * its local X is the mirror normal and its Z stays as near to world Z as it can. */
+  float3x3 armature_rotation = float3x3::identity();
   if (rig.symmetric) {
     const float3 n = math::normalize(rig.plane_normal);
     origin -= n * (math::dot(n, origin) - rig.plane_d);
-    float3 z = reference_rotation.z_axis() - n * math::dot(n, reference_rotation.z_axis());
+    float3 z = float3(0.0f, 0.0f, 1.0f) - n * n.z;
     if (math::length_squared(z) < 1e-6f) {
-      z = reference_rotation.y_axis() - n * math::dot(n, reference_rotation.y_axis());
+      z = float3(0.0f, 1.0f, 0.0f) - n * n.y;
     }
     z = math::normalize(z);
     armature_rotation.x_axis() = n;

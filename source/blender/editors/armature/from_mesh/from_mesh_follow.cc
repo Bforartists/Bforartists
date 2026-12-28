@@ -182,21 +182,15 @@ static bool is_block(const Span<float3> points, const Span<int3> tris, Array<flo
 FollowBody::FollowBody(const Span<float3> positions,
                        const Span<int3> tris,
                        VertexWeights weights,
-                       const Span<BoneSpec> bones,
-                       const float3x3 &axes)
+                       const Span<BoneSpec> bones)
     : tris_(tris), weights_(std::move(weights))
 {
-  const float3x3 to_axes = math::transpose(axes);
-  float3 lo(std::numeric_limits<float>::max()), hi(-std::numeric_limits<float>::max());
-  float3 world_lo = lo, world_hi = hi;
+  float3 world_lo(std::numeric_limits<float>::max()), world_hi(-std::numeric_limits<float>::max());
   for (const float3 &p : positions) {
-    const float3 q = to_axes * p;
-    lo = math::min(lo, q);
-    hi = math::max(hi, q);
     world_lo = math::min(world_lo, p);
     world_hi = math::max(world_hi, p);
   }
-  scale_ = std::max(math::distance(lo, hi), 1e-9f);
+  scale_ = std::max(math::distance(world_lo, world_hi), 1e-9f);
   center_ = math::midpoint(world_lo, world_hi);
   positions_ = local_points(positions);
   lowest_ = (world_lo.z - center_.z) / scale_;

@@ -10,8 +10,8 @@
  * that step (`from_mesh_follow.cc`): no scene access, the operator reads the objects and binds
  * them.
  *
- * All lengths inside #FollowBody are shares of the size of the body (the diagonal of its box in the
- * axes of the body object), so that position, turn and scale of the scene change nothing.
+ * All lengths inside #FollowBody are shares of the size of the body (the diagonal of its box in
+ * world space), so that position and scale of the scene change nothing.
  */
 
 #pragma once
@@ -55,14 +55,12 @@ class FollowBody {
  public:
   /**
    * \a positions and \a tris are the evaluated body in world space, \a weights (indices into
-   * \a bones) one entry per position, every one with at least one bone. \a axes is the rotation of
-   * the body object.
+   * \a bones) one entry per position, every one with at least one bone.
    */
   FollowBody(Span<float3> positions,
              Span<int3> tris,
              VertexWeights weights,
-             Span<BoneSpec> bones,
-             const float3x3 &axes);
+             Span<BoneSpec> bones);
   ~FollowBody();
 
   /**
