@@ -3,17 +3,33 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """
-The words the tool says about itself. Here so far: what Ctrl does, counted nouns and the caption of the Build button.
-The guide at the bottom of the viewport is added to this module.
+The words the tool says about itself: the guide at the bottom of the viewport (what is being made, where one is, what
+comes next, its buttons, and the lines that open above it), what Ctrl does, counted nouns and the caption of the Build
+button. overlay.py lays them out and draws them.
+
+One row says what is being made, where one is and what comes next; a second small line holds a question or a warning.
+Buttons carry the icons their operators have in the tool settings.
 """
 from bpy.app.translations import pgettext_iface as iface_
 
 from . import adjust as A
+from . import mirror
+from . import testdrop
 
 
 def ctrl_words(context):
     """what holding Ctrl does during a drag: the opposite of the Snap toggle"""
     return iface_("Ctrl: snap off") if context.scene.bfa_rig_snap else iface_("Ctrl: snap")
+
+
+def keys_drag(context):
+    return iface_("Drag a handle to move a joint (Shift: fine, %s, G: move the selected)") % ctrl_words(context)
+
+
+def button(text, op, icon, primary=False, enabled=True, wide="", down=False, **kwargs):
+    """`wide`: the longest caption this button gets, its room is kept (overlay.button_widths). `down`: drawn pressed
+    in, the default of the moment"""
+    return dict(text=text, op=op, icon=icon, primary=primary, enabled=enabled, wide=wide, down=down, kwargs=kwargs)
 
 
 def plural(n, word="asset"):
@@ -26,3 +42,178 @@ def build_text():
         return iface_("Apply")
     total = n + len(changed)
     return iface_("Build %d") % total if total > 1 else iface_("Build")
+
+
+def cancel_text():
+    return iface_("Cancel All") if len(A.pending()) > 1 else iface_("Cancel")
+
+
+def held_buttons():
+    """the buttons the guide keeps room for in every state of a rig with assets on it, so that Remove stands where it
+    stood when Build and Cancel leave the row"""
+    return [button(iface_("Build %d") % 2, "bfa_rig.adjust_apply", 'CHECKMARK'),
+            button(iface_("Cancel All"), "bfa_rig.adjust_cancel", 'X'),
+            button(iface_("Remove"), "bfa_rig.asset_remove", 'TRASH')]
+
+
+def confirm_buttons():
+    wide_cancel = iface_("Cancel All")
+    if A.ADJ.get("ask_parent"):
+        # here Cancel gives nothing up, so it is never "Cancel All"
+        return [button(iface_("Replace"), "bfa_rig.adjust_apply", 'CHECKMARK', True, parents='REPLACE'),
+                button(iface_("Keep"), "bfa_rig.adjust_apply", 'PINNED', parents='KEEP'),
+                button(iface_("Cancel"), "bfa_rig.adjust_cancel", 'X', wide=wide_cancel)]
+    out = []
+    if A.pending():
+        from . import flat_ui
+        out.append(button(build_text(), "bfa_rig.adjust_apply", 'CHECKMARK', True, flat_ui.blocked() is None,
+                          wide=iface_("Build %d") % 2, parents='ASK'))
+        out.append(button(cancel_text(), "bfa_rig.adjust_cancel", 'X', wide=wide_cancel))
+    return out
+
+
+def legend():
+    from . import overlay
+    seen = []
+    for p in A.parts():
+        asked = overlay.asked_of(p)
+        for n in p["joint_names"] + p["sock_names"]:
+            k = overlay.kind_of(p, n, asked)
+            if k not in seen:
+                seen.append(k)
+    return [k for k in overlay.KINDS if k in seen]
+
+
+def said(name, state, next="", attach="", short="", alert="", **more):
+    """the guide's words in their parts, so that a narrow view can give them up in a fixed order (overlay.compose):
+    what is being made, where one is, what a waiting limb is attached to, what comes next (`short`: the same in fewer
+    words) and, on a line of its own, a question or a warning (`alert`)"""
+    title = (("%s: %s" % (name, state)) if state else name) + (" - %s" % attach if attach else "")
+    return dict(dict(title=title, name=name, state=state, attach=attach, next=next, short=short, alert=alert, lines=[],
+                     buttons=[], legend=[]), **more)
+
+
+def _no_assets(name, buttons=(), legend_=()):
+    return said(name, iface_("no assets on it yet"), iface_("Drag an asset from the shelf onto your model"),
+                short=iface_("Drag one from the shelf onto your model"), buttons=list(buttons), legend=list(legend_))
+
+
+def _waiting(n):
+    return iface_("1 asset waiting") if n == 1 else iface_("%d assets waiting") % n
+
+
+def _built(n):
+    return iface_("1 asset built") if n == 1 else iface_("%d assets built") % n
+
+
+def _session(context):
+    from . import editor, flat_ui
+    parts = A.parts()
+    p = A.current()
+    new = A.pending_new()
+    test = testdrop.info(context.edit_object)          # a Test Drop of Make Armature Asset is said as that, always
+    what = iface_("Testing asset '%s'") % test["name"] if test else iface_("Rig '%s'") % context.edit_object.name
+    # BFA - slice 11 (#7201): with a Test Drop and no parts: said("drop it, adjust, Build to see it", Back and Test
+    # Drop buttons)
+    if not parts:
+        return _no_assets(what, confirm_buttons(), legend())
+    if A.ADJ.get("ask_parent"):
+        from .adjust_ui import parent_line
+        return said(what, iface_("before it is built"), parent_line(), question=True, buttons=confirm_buttons(),
+                    hold=held_buttons())
+    why = flat_ui.blocked()
+    if new:
+        state = _waiting(len(new))
+    elif A.pending():
+        state = iface_("adjusting %s") % (", ".join(x["label"] for x in parts if A.changed(x)) or p["label"])
+    else:
+        state = _built(len(parts))
+    out = said(what, state, buttons=confirm_buttons(), legend=legend(), hold=held_buttons())
+    if why:
+        out.update(next=why, question=True)
+    elif new:
+        out.update(next=iface_("Drag another asset, adjust handles, or Build"),
+                   short=iface_("Drag more, adjust, or Build"))
+        m = p.get("model") if p is not None else None
+        if m is not None and m.get("apart") and not set(m["apart"]) & set(m["chosen"]):          # not left out silently
+            out["alert"] = flat_ui.APART[0].upper() + flat_ui.APART[1:]
+        elif p is not None and p.get("bias_note"):
+            out["alert"] = iface_("Check the joints of %s, then Build (%s)") % (p["label"], p["bias_note"])
+        else:
+            # a flat body's pieces no asset holds do not follow the rig; and what Mirror did where the model stands
+            # beside the armature's middle
+            out["alert"] = flat_ui.loose_words() or (p.get("mirror_note", "") if p is not None else "")
+    elif A.pending():
+        out.update(next=iface_("Drag more handles, then Apply"))
+    elif p is not None:
+        out.update(next=iface_("Drag another asset, or a handle of %s to adjust it") % p["label"],
+                   short=iface_("Drag another asset, or a handle"))
+    else:
+        out.update(next=iface_("Drag another asset, or click one to work on it"),
+                   short=iface_("Drag another asset, or click one"))
+    lines = out["lines"]
+    where = A.attached_words(p)          # the link to a socket is said, not only drawn
+    if where and not why:
+        out["attach"] = where
+        out["title"] += " - %s" % where
+    if not why and p is not None and p["kind"] == "new" and p.get("guess_kind") == "default":
+        # never silently the asset's own shape
+        out.update(alert=iface_("No limb found here: place the joints. Build binds the mesh") if p.get("skin")
+                   else iface_("No limb found here: place the joints. Build makes bones only"))
+    lines.append(('handle', keys_drag(context)))
+    if p is not None and p.get("model") is not None:
+        m = p["model"]
+        words = iface_("Click a piece to take it out or in.")
+        if not m.get("spine"):
+            words += " " + iface_("Shift+click: next segment.")
+        lines.append(('piece', words))
+        if not why:
+            lines.append((None, flat_ui.legend()))
+    elif p is not None and p["kind"] == "new" and len(p.get("objs", {})) >= 2:
+        lines.append(('object', iface_("Click an object to leave it out of the parenting, or take it in")))
+    if new and p is not None:
+        lines.append((None, iface_("Build binds the mesh with weights. Change it under Options, at the right of the "
+                                   "tool settings") if p.get("skin")
+                      else iface_("Build parents the pieces, no weights. Change it under Options, at the right of the "
+                                  "tool settings")))
+    if (p is not None and p["kind"] == "new" and p.get("side") in ("L", "R") and mirror.on()
+            and mirror.twin_of(p) is None):
+        # only what was made as a pair follows as one
+        lines.append((None, iface_("%s has no other side: Mirror to Other Side adds one") % p["label"]))
+    if len(parts) > 1:
+        over = editor.STATE.get("hover") or (None, None)          # a single click never switches
+        to = A.part(over[1]) if over[0] == 'other' and over[1] != A.ADJ.get("sel") else None
+        lines.append(('other', iface_("Double-click to switch to %s") % to["label"] if to is not None
+                      else iface_("Double-click another asset to switch to it")))
+    keys = []
+    if p is not None:
+        keys.append(iface_("X: remove %s") % p["label"])
+    if p is not None and p["kind"] == "new" and len(p["joint_names"]) > 1:
+        keys.append(iface_("F: flip root end"))
+    if A.pending():
+        keys.append(iface_("Enter: %s") % (iface_("Build") if new else iface_("Apply")))
+    lines.append((None, "   ".join(keys)))
+    if p is not None:
+        out["buttons"].append(button(iface_("Remove"), "bfa_rig.asset_remove", 'TRASH'))
+    # BFA - slice 11 (#7201): with a Test Drop: the Back button first, and "Adjust, Build to see it" as what comes next
+    return out
+
+
+def content(context):
+    """the guide's words and buttons for this view, None where there is no guide"""
+    from . import tool
+    # BFA - slice 10 (#7201): the words of Make Armature Asset (_make_idle, _partedit, state_legend; _wizard and
+    # MAKE_LOOK with slice 11) come first here, when its tool is the active one
+    if not tool.build_on(context):
+        return None
+    if not tool.session_here(context):
+        other = A.ADJ.get("rig")
+        if other and A.pending():
+            n = len(A.pending())
+            return said(iface_("Rig '%s'") % other,
+                        iface_("1 asset waiting for Build") if n == 1 else iface_("%d assets waiting for Build") % n,
+                        iface_("Go there, or Cancel it") if n == 1 else iface_("Go there, or Cancel them"),
+                        buttons=[button(iface_("Go to %s") % other, "bfa_rig.asset_goto", 'FORWARD', True),
+                                 button(cancel_text(), "bfa_rig.asset_goto", 'X', cancel=True)])
+        return _no_assets(iface_("Rig '%s'") % context.edit_object.name)
+    return _session(context)

@@ -596,6 +596,8 @@ def register():
             kmi = km.keymap_items.new("bfa_rig.tool_key", 'Z', 'PRESS', ctrl=True, shift=shift)
             kmi.properties.action = action
             _screen_keys.append((km, kmi))
+        # over every other editor and region: ends the hover the 3D View left behind (editor.py)
+        _screen_keys.append((km, km.keymap_items.new("bfa_rig.tool_leave", 'MOUSEMOVE', 'ANY', any=True)))
 
 
 def unregister():

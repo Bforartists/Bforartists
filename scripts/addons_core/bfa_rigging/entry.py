@@ -29,13 +29,13 @@ STARTER_KEY = "bfa_rigging_starter"
 # metres; long enough to see and select, short enough to be hidden by what is built over it
 STARTER_LENGTH = 0.12
 # defaults of the display options (window manager properties bfa_rig_disp_*)
-DISPLAY = dict(labels=True, dots=True, lines=True, highlight=True, states=True)
+DISPLAY = dict(guide=True, labels=True, dots=True, lines=True, highlight=True, states=True)
 
 
 # --------------------------------------------------------------------------------------------- display options
 def disp(name):
-    """a display option of the kit (labels, dots, lines, highlight) or the highlight opacity; read by the drawing code
-    """
+    """a display option of the kit (guide, labels, dots, lines, highlight) or the highlight opacity; read by the
+    drawing code"""
     wm = bpy.context.window_manager
     if name == "opacity":
         return float(getattr(wm, "bfa_rig_disp_opacity", 1.0))
@@ -50,6 +50,7 @@ def _wm_props():
             name=label or name.title(), default=True, options={'SKIP_SAVE'}, description=description,
             update=lambda _self, _context: A._redraw()))
 
+    shown("guide", "Show the bar at the bottom of the view that says what to do next, with its buttons")
     shown("labels", "Draw the names next to the handles")
     shown("dots", "Draw a dot on every bone end that can become a joint")
     shown("lines", "Draw the lines of the bones the asset will build")
@@ -69,6 +70,7 @@ def draw_display(self, context):
     wm = context.window_manager
     lay.separator()
     lay.label(text="Armature Assets")
+    lay.prop(wm, "bfa_rig_disp_guide")
     lay.prop(wm, "bfa_rig_disp_labels")
     lay.prop(wm, "bfa_rig_disp_dots")
     lay.prop(wm, "bfa_rig_disp_lines")
@@ -299,5 +301,5 @@ def unregister():
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
     wm = bpy.types.WindowManager
-    for n in ("labels", "dots", "lines", "highlight", "states", "opacity"):
+    for n in ("guide", "labels", "dots", "lines", "highlight", "states", "opacity"):
         delattr(wm, "bfa_rig_disp_" + n)

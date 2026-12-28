@@ -12,6 +12,13 @@ The library entry stays in Preferences when the add-on is turned off; its path i
 with the file, and can be removed, flipped and built. Drag an asset from the shelf onto a mesh to add one. **Build**
 binds the mesh with automatic weights (checkbox **Bind mesh** in the sidebar, on for a simple mesh).
 
+## The guide
+
+While the tool is active, a slim bar at the bottom of the view says what is there, what comes next, and has the buttons
+(Build, Cancel, Remove). Rest the mouse on its words to see the keys and what the handle shapes mean. It takes its own
+clicks, so nothing under it is selected or dropped on. **Overlays > Armature Assets > Guide** hides it; every action
+stays in the tool shelf, the tool settings and the menu.
+
 ## Mirror, snapping and sockets
 
 With the armature's **X-Axis Mirror** on, a drop gives both sides and a handle moved on one side moves its twin.
@@ -64,4 +71,5 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_drop_state.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_tool_session.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_guide_text.py
 ```

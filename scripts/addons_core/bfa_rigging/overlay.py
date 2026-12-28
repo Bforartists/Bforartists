@@ -9,23 +9,29 @@ add-on is on (tool.py adds them, tool_on() is read at every draw), and the previ
   * a light veil over Blender's own bones of the edited armature, so that the handles stand out (the Overlays switches
     are not touched);
   * a name per asset; capsules for the bones an unbuilt asset will get, following the handles;
-  * the handles, one look per meaning (KINDS), the bend arrow and the selection box.
+  * the handles, one look per meaning (KINDS), snap zones while dragging, the bend arrow and the selection box;
+  * the guide: a slim bar at the bottom middle, one row: what is being made, where one is, what comes next, then
+    buttons in the theme's tool button look (icons by Blender's button gizmos), which stay in place while the words
+    change; a second small line only for a question or a warning; the keys and the legend open above it on hover. It
+    lies over everything in the view by draw order: the tools' shapes, the bar and the icons are gizmos of one group,
+    each drawn once (in_gizmos). The words come from hint.py, the clicks are taken by editor.py.
 
 Everything is area fills and outlines of areas, never a wireframe. All shapes are drawn in region pixels, so they are
-the same on a flat character and on a 3D body. Never drawn headless. The guide at the bottom of the view is added to
-this module; until then there is none and it takes no clicks.
+the same on a flat character and on a 3D body. Never drawn headless (tool.py adds the handlers only with a window).
 """
+import colorsys
 import contextlib
 import json
 import math
+import time
 
 import blf
 import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
 from bpy_extras import view3d_utils
-from bpy.app.translations import pgettext_iface as iface_
-from mathutils import Vector
+from bpy.app.translations import pgettext_iface as iface_, pgettext_tip as tip_
+from mathutils import Matrix, Vector
 
 from . import adjust as A
 from . import drop
@@ -44,9 +50,13 @@ ASSET_COLOURS = ((0.35, 0.70, 1.00), (0.45, 0.90, 0.50), (0.85, 0.55, 1.00), (1.
                  (0.35, 0.90, 0.85), (0.95, 0.80, 0.30), (0.65, 0.65, 1.00), (1.00, 0.60, 0.80))
 NEW_COLOUR = (0.80, 0.92, 1.00)
 HANDLE_PX = 8
-HIT = {}          # region pointer -> the guide's buttons
-LAYOUT = {}       # region pointer -> the guide's layout of the redraw under way
-FADE = {}         # region pointer -> the fade of the part that opens above the guide
+# region pointer -> [(x0, y0, x1, y1, operator, kwargs, enabled)], one per button of the guide
+HIT = {}
+LAYOUT = {}       # region pointer -> the guide's layout of the redraw under way (made once, read by its gizmos)
+PRESS = {}        # region pointer -> index of the button held down
+TIP_S = 0.6       # how long the mouse rests on a button before its tooltip shows
+FADE = {}         # region pointer -> (opacity it started from, when, opacity it goes to) of the part above the guide
+FADE_S = 0.15
 LABELS = {}       # region pointer -> [rect] of the name tags of the last draw (tests read it)
 HINT = {}         # region pointer -> what the guide said last (tests read it)
 LAST_LINE = {}    # region pointer -> the last one-line hint, kept while it fades out
@@ -751,10 +761,54 @@ def _draw_zones(region, rv3d):
             tag(q[0], q[1] - 28 * s, iface_("snaps: %s") % z["label"], 11 * s, (0.35, 0.95, 1.0))
 
 
-# BFA - slice 9 (#7201): the guide's gizmo group draws the shapes where the view shows gizmos; until then the draw
-# handlers always do
-def in_gizmos(_context):
-    return False
+def in_gizmos(context):
+    """True where the guide's gizmo group draws this view's shapes: its button icons are gizmos, drawn after the draw
+    handlers, so the guide lies on top by draw order alone. With the view's gizmos off (or no tool) the draw handlers
+    draw them, and there the guide has no icons and is drawn last"""
+    from . import tool
+    space = context.space_data
+    return (context.mode == 'EDIT_ARMATURE' and tool.tool_on(context) and space is not None
+            and getattr(space, "show_gizmo", False))
+
+
+# BFA - #7451: this build draws a Python 2D gizmo group in both of its 2D passes, one over the other, which doubles
+# every see-through colour and text edge. The group's shapes are drawn in the last pass only; how many passes there are
+# is counted from one redraw to the next, so that a build that draws once works too. Remove once the fix is merged.
+_PASS, _PASSES = {}, {}
+
+
+def covered(key):
+    """counts a pass of the guide's group; True where a later one draws over this one"""
+    _PASS[key] = _PASS.get(key, 0) + 1
+    return _PASS[key] < _PASSES.get(key, 1)
+
+
+def last_pass(key):
+    """True from the pass of this redraw that nothing is drawn over"""
+    return _PASS.get(key, 0) >= _PASSES.get(key, 1)
+
+
+def passes_done(key):
+    """once a redraw, after the gizmos: how many passes it had is what the next one is expected to have"""
+    if _PASS.get(key):
+        _PASSES[key], _PASS[key] = _PASS[key], 0
+
+
+def draw_canvas(context):
+    """everything of the two tools that is drawn in region pixels, under the guide"""
+    region, rv3d = context.region, context.region_data
+    if rv3d is None:
+        return
+    from . import partedit
+    with together():
+        _draw_over(context, region, rv3d, region.as_pointer())
+    if partedit._shown():
+        gpu.state.blend_set('ALPHA')
+        partedit._draw_labels()
+        gpu.state.blend_set('NONE')
+    if drop._session_handles:          # an asset is being dragged
+        with together():
+            _draw_drop()
 
 
 def draw_pixel():
@@ -764,13 +818,14 @@ def draw_pixel():
     if rv3d is None:
         return
     key = region.as_pointer()
+    passes_done(key)
     if not tool.tool_on(context):
         forget(key)
         return
     if in_gizmos(context):
         return
     _draw_over(context, region, rv3d, key)
-    gpu.state.blend_set('ALPHA')          # the guide's words stand over everything else, so they are drawn last
+    gpu.state.blend_set('ALPHA')          # without gizmos there are no icons; the words still stand, drawn last
     _draw_strip(context, region, key)
     gpu.state.blend_set('NONE')
 
@@ -911,37 +966,677 @@ def top_of(area, region):
 
 
 def bottom(area, region):
-    """pixels of the viewport's bottom that an asset shelf lies over: what is drawn down there starts above it"""
+    """pixels of the viewport's bottom that an asset shelf or a header flipped to the bottom lies over: what is drawn
+    down there starts above it"""
     top = region.y
     for r in area.regions:
-        if (r.type in ('ASSET_SHELF', 'ASSET_SHELF_HEADER') and r.height > 1 and r.width > 1
+        if (r.type in ('ASSET_SHELF', 'ASSET_SHELF_HEADER', 'HEADER', 'TOOL_HEADER') and r.height > 1 and r.width > 1
                 and r.y < region.y + region.height / 2):
             top = max(top, r.y + r.height)
     return top - region.y
 
 
 # --------------------------------------------------------------------------------------------- the guide
-# BFA - slice 9 (#7201): there is no guide yet: nothing to lay out, to draw or to click
-def layout(_context):
+def wrap(s, size, width):
+    """`s` in lines of at most `width`; a word wider than that (a long translated word) is cut into pieces"""
+    words = []
+    for word in s.split(" "):
+        while len(word) > 1 and width_of(word, size) > width:
+            n = next((n for n in range(len(word) - 1, 0, -1) if width_of(word[:n], size) <= width), 1)
+            words.append(word[:n])
+            word = word[n:]
+        words.append(word)
+    rows = [""]
+    for word in words:
+        longer = (rows[-1] + " " + word) if rows[-1] else word
+        if rows[-1] and width_of(longer, size) > width:
+            rows.append(word)
+        else:
+            rows[-1] = longer
+    return rows
+
+
+def fit(words, size, width):
+    """`words` in one line of at most `width`: cut at a word and marked with an ellipsis, never inside a word; "" when
+    not even the first word fits"""
+    if width_of(words, size) <= width:
+        return words
+    parts = words.split(" ")
+    while parts:
+        parts.pop()
+        short = " ".join(parts).rstrip(" ·:,-")
+        if short and width_of(short + " …", size) <= width:
+            return short + " …"
+    return ""
+
+
+STRIP_PAD, ICON, GAP, EDGE, LINE = 4, 16, 4, 8, 16          # the guide's measures in interface units
+SEP = "  ·  "
+CONTRAST = 4.5          # the least contrast of the guide's words against its bar
+
+
+def luminance(col):
+    """relative luminance of a colour as WCAG defines it"""
+    lin = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in col[:3]]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(a, b):
+    lo, hi = sorted((luminance(a), luminance(b)))
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def ink_colours():
+    """(words, warning) on the guide's bar. The words are the theme's tool button text, black or white where a theme
+    has that too close to its header colour; the warning is a warm yellow, a dark amber on a light bar"""
+    theme = bpy.context.preferences.themes[0]
+    back = tuple(theme.view_3d.space.header)[:3]
+    ink = tuple(theme.user_interface.wcol_tool.text)[:3]
+    if contrast(ink, back) < CONTRAST:
+        ink = max(((0.0, 0.0, 0.0), (1.0, 1.0, 1.0)), key=lambda c: contrast(c, back))
+    warm = max(((1.0, 0.85, 0.35), (0.30, 0.17, 0.0)), key=lambda c: contrast(c, back))
+    if contrast(warm, back) < CONTRAST:          # a bar of middle brightness
+        warm = ink
+    return (*ink, 1.0), (*warm, 1.0)
+
+
+def unit():
+    """the height of a button of the interface in pixels (UI_UNIT_Y): header buttons have it"""
+    system = bpy.context.preferences.system
+    return int(18 * system.ui_scale + 0.5) + 2 * int(system.pixel_size)          # halves go up as in C, not to even
+
+
+def font():
+    """the size of the text on the interface's buttons"""
+    return bpy.context.preferences.ui_styles[0].widget.points * ui()
+
+
+def row_height():
+    return unit() + 2 * round(STRIP_PAD * ui())
+
+
+def strip_height():
+    """the guide at its tallest: the row and the line for a question or a warning"""
+    return row_height() + round(LINE * ui())
+
+
+def button_widths(buttons, labelled):
+    s, size = ui(), font()
+    if labelled:          # `wide` is the longest caption the button will get, so that a new count moves no button
+        return [round(max(width_of(t, size) for t in (b["text"], b.get("wide") or "")) + (ICON + 6 + GAP + 8) * s)
+                for b in buttons]
+    return [round((ICON + 8) * s)] * len(buttons)
+
+
+# the room for the guide's words, in text sizes: what it gets, at most, and before the captions go
+ROOM, ROOM_MOST, ROOM_LEAST = 28, 52, 20
+
+
+def compose(c, buttons, half, most):
+    """what of the guide's words stands where, for a view whose half is `half` pixels wide and that has `most` pixels
+    free. With buttons its width comes from the view and the buttons alone, never from the words: it stands still and
+    its buttons keep their place while the words change. One row; what does not fit is given up in this order: what
+    comes next, the rig's name; state and attachment stay, cut at a word with an ellipsis (all of it opens above on
+    hover). In the guided steps the name goes before what to do. The last step: where the captions would leave less
+    than `room` text sizes for the words, the buttons are icons (their tooltips stay). `c["hold"]` are buttons the
+    guide keeps room for whether they show or not: width and captions or icons then come out the same in all those
+    states. The second small line is for a question or a warning only.
+    -> (row words, second line, buttons labelled, button widths, width, width the guide is placed by) or None where
+    not even the buttons fit"""
+    s, size = ui(), font()
+    small = size * 0.9
+    name, state, attach = c.get("name", ""), c.get("state", ""), c.get("attach", "")
+    full, short = c.get("next", ""), c.get("short") or c.get("next", "")
+    second = c.get("alert", "")
+    if c.get("question"):
+        second, full, short = second or full, "", ""          # the question or the warning is the second line
+
+    def fixed(widths):
+        buttons_ = 10 * s + sum(widths) + GAP * s * (len(widths) - 1) if widths else 0.0
+        return (EDGE + ICON + 6) * s + buttons_ + 6 * s
+
+    def join(*words):
+        return SEP.join(w for w in words if w)
+
+    hold = c.get("hold", ())
+    widths, keep, labelled = button_widths(buttons, True), button_widths(hold, True), True
+    if (buttons or hold) and max(fixed(widths), fixed(keep)) + c.get("room", ROOM_LEAST) * size > most:
+        widths, keep, labelled = button_widths(buttons, False), button_widths(hold, False), False
+    held = fixed(widths)
+
+    def wide(taken):
+        return min(most, max(taken + ROOM * size, min(half, taken + ROOM_MOST * size)))
+
+    if buttons or hold:
+        width = wide(max(held, fixed(keep)))
+        # a row longer than the held one (Replace, Keep) grows to the left, so Cancel and Remove stay
+        placed = wide(fixed(keep)) if hold else width
+    else:          # nothing to click that could move: as wide as the words
+        width = placed = min(most, held + width_of(join(name, state, attach, full), size) + 1)
+    rows = [join(name, state, attach, full), join(name, state, attach, short)]
+    rows += [join(state, short)] if c.get("steps") else []
+    rows += [join(name, state, attach), join(state, attach)]
+    if not labelled:
+        rows = rows[-1:]
+    room = width - held
+    row = next((r for r in rows if width_of(r, size) <= room), None)
+    if row is None:
+        row = fit(rows[-1], size, room)
+        if not row:
+            return None
+        if row.endswith(" …") and " " not in row[:-2]:          # one word of it says nothing: the mark alone
+            row = "…"
+    return (row, fit(second, small, width - 2 * EDGE * s) if second else "", labelled, widths, round(width),
+            round(placed))
+
+
+def layout(context):
+    """where the guide stands and what is on it: the bottom middle of the view, above an asset shelf, wherever the
+    mouse is and whatever it says. None without a guide (switched off under Overlays) or in a view too narrow for it.
+    Used by the drawing and by the icon gizmos, so both always agree."""
+    from . import entry, hint
+    region, area = context.region, context.area
+    if region is None or context.region_data is None or not entry.disp("guide"):
+        return None
+    c = hint.content(context)
+    if c is None:
+        return None
+    s = ui()
+    left, free = free_span(area, region, whole=False)
+    buttons = c.get("buttons", ())
+    most = free - 16 * s
+    made = compose(c, buttons, region.width / 2, most) if most > 0 else None
+    if made is None:          # no strip rather than half a one; the tool settings and the tool shelf keep the operators
+        return None
+    row, second, labelled, widths, w, placed = made
+    if not labelled and not in_gizmos(context):          # no captions and, with the view's gizmos off, no icons: blank
+        return None
+    # the middle of the view; only a tool shelf or sidebar that would lie over it moves it aside
+    cx = min(max(region.width / 2, left + placed / 2 + 8 * s), left + free - placed / 2 - 8 * s)
+    # the right end, where the buttons stand, is set by `placed`; only the left end follows a longer row
+    x1, y0 = max(round(cx - placed / 2) + placed, round(left + 8 * s) + w), round(bottom(area, region) + 8 * s)
+    x0 = x1 - w
+    pad, u = round(STRIP_PAD * s), unit()
+    y1 = y0 + row_height() + (round(LINE * s) if second else 0)
+    if y1 > top_of(area, region):          # a view so low that it would lie over the headers
+        return None
+    # the wizard's mark: not a button, it says what the strip is and leads the row, apart from the buttons at the other
+    # end; a second line does not move it
+    mark = (x0 + round(EDGE * s), y0 + pad + (u - round(ICON * s)) // 2)
+    mark = (*mark, mark[0] + round(ICON * s), mark[1] + round(ICON * s))
+    bx = x1 - 6 * s - (sum(widths) + GAP * s * (len(widths) - 1) if widths else 0.0)
+    spots = []
+    for it, width in zip(buttons, widths):
+        at = round(bx)
+        spots.append((it, (at, y0 + pad, at + width, y0 + pad + u)))
+        bx += width + GAP * s
+    return dict(c=c, rect=(x0, y0, x1, y1), mark=mark, buttons=spots, free=(left, free), row=row, second=second,
+                labelled=labelled)
+
+
+def _fade(key, want):
+    """the opacity of the part that opens above the guide: to 1 or 0 in FADE_S seconds, by the clock (a view draws as
+    often as it likes). A timer asks for redraws only while it changes, nothing runs afterwards"""
+    now = time.monotonic()
+    start, since, target = FADE.get(key, (0.0, now, 0.0))
+    alpha = start + (now - since) / FADE_S * (1.0 if target > start else -1.0) if target != start else target
+    alpha = min(max(alpha, min(start, target)), max(start, target))
+    if (1.0 if want else 0.0) != target:
+        start, since, target = alpha, now, 1.0 if want else 0.0
+    FADE[key] = (start, since, target)
+    if alpha != target or start != target and now - since < FADE_S:
+        if not bpy.app.timers.is_registered(_fade_tick):
+            bpy.app.timers.register(_fade_tick, first_interval=1.0 / 60.0)
+    return alpha
+
+
+def redraw_views(keys):
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            for region in area.regions:
+                if region.type == 'WINDOW' and region.as_pointer() in keys:
+                    region.tag_redraw()
+
+
+def _fade_tick():
+    now = time.monotonic()
+    moving = set()
+    for key, (start, since, target) in list(FADE.items()):
+        if start == target:
+            continue
+        moving.add(key[0] if isinstance(key, tuple) else key)          # one redraw more after the end: the final value
+        if now - since >= FADE_S:
+            FADE[key] = (target, since, target)
+    if not moving:
+        return None
+    redraw_views(moving)
+    return 1.0 / 60.0
+
+
+def _tip_tick():
+    """one redraw when the mouse has rested on a button long enough for its tooltip"""
+    from . import editor
+    key = editor.STATE.get("hover_region")
+    if key is not None:
+        redraw_views({key})
+
+
+def button_under(region, mouse):
+    """the index of the guide's button under the mouse, else None"""
+    for i, (x0, y0, x1, y1, _op, _kwargs, _en) in enumerate(HIT.get(region.as_pointer(), ())):
+        if x0 <= mouse[0] <= x1 and y0 <= mouse[1] <= y1:
+            return i
     return None
 
 
-def button_under(_region, _mouse):
-    return None
+def _inside(box, mouse):
+    return box is not None and box[0] <= mouse[0] <= box[2] and box[1] <= mouse[1] <= box[3]
 
 
-def over(_region, _mouse):
+def covers(region, mouse):
+    """True anywhere on the guide: a click there is the guide's, the view under it is not clicked or dropped on"""
+    return _inside(HINT.get(region.as_pointer(), {}).get("rect"), mouse)
+
+
+def over(region, mouse):
+    """True on the guide's words and background, which open the keys and the legend; not on the wizard's mark, which
+    answers to nothing"""
+    return covers(region, mouse) and not _inside(HINT.get(region.as_pointer(), {}).get("mark"), mouse)
+
+
+def _views():
+    """(window, area, region) of every 3D View on the screen"""
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'VIEW_3D':
+                yield from ((window, area, region) for region in area.regions if region.type == 'WINDOW')
+
+
+def shown():
+    """True while a view shows the guide"""
+    from . import entry
+    live = {region.as_pointer() for _window, _area, region in _views()}
+    for key in [k for k in HINT if k not in live]:          # a view that was closed, or of another workspace or file
+        forget(key)
+    return bool(HINT) and entry.disp("guide")
+
+
+def says_next(context):
+    """True when a view's guide has room for what comes next, or for the warning that says it: beside a limb's
+    attachment there often is none"""
+    if not shown():
+        return False
+    for window, area, region in _views():
+        with context.temp_override(window=window, area=area, region=region):
+            g = layout(bpy.context)
+        if g is None:
+            continue
+        c = g["c"]
+        if any(w and w in g["row"] for w in (c["next"], c["short"])) or c["alert"] and c["alert"] == g["second"]:
+            return True
     return False
 
 
-def _draw_strip(_context, _region, _key):
-    pass
+def _brighter(col, value):
+    """as the interface lights a widget up under the mouse: a little more saturated and brighter"""
+    h, lightness, sat = colorsys.rgb_to_hls(*col[:3])
+    return (*colorsys.hls_to_rgb(h, min(1.0, lightness * value), min(1.0, sat * 1.15)),
+            col[3] if len(col) > 3 else 1.0)
+
+
+def button_look(state):
+    """the colours of a button from the theme's tool widget, the one of the header buttons: state is '', 'hover' or
+    'pressed'. -> (inner, outline, text, roundness)"""
+    w = bpy.context.preferences.themes[0].user_interface.wcol_tool
+    inner, edge, ink = tuple(w.inner), tuple(w.outline), tuple(w.text)
+    if state == 'pressed':
+        inner, edge, ink = tuple(w.inner_sel), tuple(w.outline_sel), tuple(w.text_sel)
+    elif state == 'hover':
+        dark = sum(ink[:3]) > sum(inner[:3])
+        inner = _brighter(inner, 1.2 if dark else 1.1)
+        edge = tuple((a + b) / 2 for a, b in zip(edge, tuple(w.outline_sel)))
+    return inner, edge, ink, w.roundness
+
+
+def _button_shapes(rect, it, state, labelled):
+    x0, y0, x1, y1 = rect
+    en = it.get("enabled", True)
+    inner, edge, _ink, roundness = button_look(state if en else '')
+    share = (inner[3] if len(inner) > 3 else 1.0) * (1.0 if en else 0.5)
+    back = bpy.context.preferences.themes[0].view_3d.space.header
+    # as the interface's widget shader draws it: corners of half the theme's roundness and a crisp edge of one
+    # interface pixel inside the button. The edge is a filled shape under the body, not a line: a line this thin nearly
+    # vanishes on OpenGL. A quarter pixel in, so that the edge's fading rim (fan) stays off the next pixel; the body
+    # has none, it would wash the edge out
+    px, r = float(bpy.context.preferences.system.pixel_size), 0.5 * roundness * (y1 - y0)
+    body = tuple(a * share + b * (1.0 - share) for a, b in zip(inner[:3], back))          # opaque, as the guide (fan)
+    strong = (edge[3] if len(edge) > 3 else 1.0) * (1.0 if en else 0.5)
+    rim = tuple(a * strong + b * (1.0 - strong) for a, b in zip(edge[:3], back))
+    for inset, col in ((0.25, rim), (px + 0.25, body)):
+        rounded(x0 + inset, y0 + inset, x1 - inset, y1 - inset, max(0.0, r - inset), (*col, 1.0), soft=inset < px)
+    if it["icon"] == 'X' and contrast((1.0, 1.0, 1.0), body) < 2.0:          # a white icon: a dark edge round it
+        s = ui()
+        cx, cy, arm = x0 + (6 + ICON / 2) * s if labelled else (x0 + x1) / 2, (y0 + y1) / 2, 3.6 * s
+        for d in (arm, -arm):
+            capsule((cx - arm, cy - d), (cx + arm, cy + d), 2.2 * s, (*_ink[:3], 1.0 if en else 0.4))
+
+
+def _button_text(rect, it, state):
+    x0, y0, _x1, y1 = rect
+    en = it.get("enabled", True)
+    ink = button_look(state if en else '')[2]
+    size = font()
+    text(x0 + (6 + ICON + GAP) * ui(), (y0 + y1) / 2 - size * 0.36, it["text"], size,
+         (*ink[:3], 1.0 if en else 0.4), shadow=False)
+
+
+def _strip_look(g, states):
+    """what the shapes of the bar and its buttons depend on: they are kept from redraw to redraw while it is the same"""
+    theme = bpy.context.preferences.themes[0]
+    w = theme.user_interface.wcol_tool
+    colours = tuple(tuple(c) for c in (theme.view_3d.space.header, w.inner, w.outline, w.inner_sel, w.outline_sel,
+                                       w.text))
+    return (g["rect"], g["labelled"], tuple((rect, it["icon"], it.get("enabled", True), state)
+                                            for (it, rect), state in zip(g["buttons"], states)),
+            colours, w.roundness, ui(), bpy.context.preferences.system.pixel_size, smooth(), row_height())
+
+
+def tooltip_of(it):
+    """the operator's own words"""
+    mod, name = it["op"].split(".")
+    try:
+        words = getattr(getattr(bpy.ops, mod), name).get_rna_type().description
+    except (AttributeError, KeyError):
+        words = ""
+    return tip_(words) if words else it["text"]
+
+
+def _draw_tooltip(free, rect, it):
+    """a button's tooltip, in the theme's tooltip colours above it. Drawn by us: a button that acts on release is not
+    one the gizmo system can explain. `free` (left, width): it stays in the part of the view no tool shelf or sidebar
+    lies over, else its words are cut off exactly where the buttons are icons only"""
+    s, size = ui(), font()
+    theme = bpy.context.preferences.themes[0].user_interface.wcol_tooltip
+    rows = wrap(tooltip_of(it), size, min(260 * s, free[1] - 24 * s))
+    w = max(width_of(r, size) for r in rows) + 16 * s
+    h = len(rows) * LINE * s + 10 * s
+    x0 = max(free[0] + 4 * s, min((rect[0] + rect[2] - w) / 2, free[0] + free[1] - w - 4 * s))
+    y0 = rect[3] + 10 * s
+    pts = rounded(x0, y0, x0 + w, y0 + h, theme.roundness * unit(), (*tuple(theme.inner)[:3], 1.0))          # opaque
+    outline(pts, (*tuple(theme.outline)[:3], 1.0), s)
+    for k, r in enumerate(rows):
+        text(x0 + 8 * s, y0 + h - 5 * s - (k + 0.75) * LINE * s, r, size, (*tuple(theme.text)[:3], 1.0), shadow=False)
+    return (x0, x0 + w)
+
+
+def _legend_name(k):
+    """a handle kind"""
+    # BFA - slice 10 (#7201): "st_<state>", the tint of an asset's state (states.py)
+    return iface_(KINDS[k][0])
+
+
+def _legend_mark(c, k, r, alpha):
+    # BFA - slice 10 (#7201): the mark of an asset's state (states.py)
+    draw_handle(c, k, r, alpha)
+
+
+def _hint_box(context, region, key, g):
+    """the hint part above the guide, for the drawing and for its INFO icon: what a click, a drag and the keys do and
+    the handle looks while the mouse rests on the guide's words, else the one line for what is under the cursor. Its
+    place never changes: on the guide's left edge, just above it, so it never covers the guide. Both forms fade the
+    same way. None while there is nothing to show or a button's tooltip stands there"""
+    from . import editor
+    c = g["c"]
+    s = ui()
+    x0, _y0, x1, y1 = g["rect"]
+    small = font() * 0.9
+    hovered = editor.STATE.get("hover_region") == key
+    what = (editor.STATE.get("hover") or (None, None))[0] if hovered else None
+    lit = what if what not in ('button', 'guide') else None
+    alpha = _fade(key, not c.get("closed") and what == 'guide')
+    body = min(max(x1 - x0, 420 * s), g["free"][1] - 16 * s) - (2 * EDGE + ICON + 6) * s
+    said = list(c.get("lines", ()))
+    if c.get("next") and c["next"] not in g["row"] and c["next"] != g["second"]:          # left out above: here in full
+        said.insert(0, (None, c["next"]))
+    if c.get("alert") and g["second"] != c["alert"]:
+        said.insert(0, (None, c["alert"]))
+    if g["row"].endswith("…"):          # what was cut stands above in full
+        said.insert(0, (None, SEP.join(w for w in (c.get("state"), c.get("attach")) if w)))
+    rows, foot = [(tag_, part) for tag_, line in said for part in wrap(line, small, body)], []
+    for k in c.get("legend", ()):
+        w = width_of(_legend_name(k), small) + 26 * s
+        if not foot or sum(v[1] for v in foot[-1]) + w > body:
+            foot.append([])
+        foot[-1].append((k, w))
+    one = [r for r in rows if r[0] is not None and r[0] == lit][:1]
+    line = _fade((key, "line"), bool(one) and alpha <= 0.0)
+    if one:
+        LAST_LINE[key] = one
+    if alpha > 0.0:
+        shown_ = alpha
+    else:          # closed: the one line for what is under the cursor, fading out with its last words
+        rows, foot, shown_ = one or LAST_LINE.get(key, []), [], line
+    tip = (what == 'button' and time.monotonic() - editor.STATE.get("hover_since", 0.0) >= TIP_S
+           and PRESS.get(key) is None)
+    if shown_ <= 0.0 or tip or not (rows or foot):
+        return None
+    w = (2 * EDGE + ICON + 6) * s + max([width_of(r[1], small) for r in rows] + [sum(v[1] for v in r) for r in foot])
+    h = 12 * s + len(rows) * LINE * s + len(foot) * (LINE + 4) * s
+    left = min(x0, g["free"][0] + g["free"][1] - 8 * s - w)          # only a view with no room to the right moves it
+    a0 = y1 + 5 * s
+    rect = (round(left), round(a0), round(left + w), round(a0 + h))
+    mid = rect[3] - 6 * s - LINE * s / 2          # the first row's middle
+    return dict(rect=rect, rows=rows, foot=foot, shown=shown_, alpha=alpha, lit=lit, lit_row=bool(one),
+                icon=(rect[0] + (EDGE + ICON / 2) * s, mid))
+
+
+def _draw_strip(context, region, key):
+    with together():
+        _strip(context, region, key)
+
+
+def _strip(context, region, key):
+    from . import editor
+    g = LAYOUT.get(key) if in_gizmos(context) else None
+    g = g or layout(context)
+    if g is None:
+        forget(key)
+        return
+    c = g["c"]
+    s = ui()
+    x0, y0, x1, y1 = g["rect"]
+    cx = (x0 + x1) / 2
+    size = font()
+    small = size * 0.9
+    hovered = editor.STATE.get("hover_region") == key          # only the view under the mouse opens
+    what, which = (editor.STATE.get("hover") or (None, None)) if hovered else (None, None)
+    pressed = PRESS.get(key)
+    states = []
+    for i, (it, _rect) in enumerate(g["buttons"]):
+        on = what == 'button' and which == i
+        states.append('pressed' if pressed == i and on or it.get("down") else 'hover' if on else '')
+
+    def shapes():
+        bevel(x0, y0, x1, y1, row_height() / 2)
+        for (it, rect), state in zip(g["buttons"], states):
+            _button_shapes(rect, it, state, g["labelled"])
+
+    # the bar and the button bodies are one batch, built anew only when they change: it is most of the guide's cost
+    kept(key, _strip_look(g, states), shapes)
+    ink, warm = ink_colours()
+    pad, u = round(STRIP_PAD * s), unit()
+    text(x0 + (EDGE + ICON + 6) * s, y0 + pad + u / 2 - size * 0.36, g["row"], size, ink, shadow=False)
+    if g["second"]:
+        text(cx, y0 + row_height() + (LINE * s - small) / 2 - 2 * s, g["second"], small,
+             warm if c.get("question") or c.get("alert") else ink, centre=True, shadow=False)
+    hits, tip = [], None
+    for i, (it, rect) in enumerate(g["buttons"]):
+        if g["labelled"]:
+            _button_text(rect, it, states[i])
+        hits.append((*rect, it["op"], it.get("kwargs", {}), it.get("enabled", True)))
+        if what == 'button' and which == i and pressed is None:
+            tip = (rect, it)
+    HIT[key] = hits
+    if tip is not None and time.monotonic() - editor.STATE.get("hover_since", 0.0) < TIP_S:
+        if not bpy.app.timers.is_registered(_tip_tick):
+            bpy.app.timers.register(_tip_tick, first_interval=TIP_S)
+        tip = None
+    span = _draw_tooltip(g["free"], *tip) if tip is not None else None
+    box = _hint_box(context, region, key, g)
+    top = y1
+    if box is not None:
+        a0, a1, bx0, bx1 = box["rect"][1], box["rect"][3], box["rect"][0], box["rect"][2]
+        shown_ = box["shown"]
+        bevel(bx0, a0, bx1, a1, 8 * s, shown_)          # neutral, as the guide under it; its icon is a gizmo
+        tx, y = bx0 + (EDGE + ICON + 6) * s, a1 - 6 * s
+        for tag_, part in box["rows"]:
+            y -= LINE * s
+            # the line for what is under the cursor is in full ink, the others step back: nothing looks selected
+            strong = tag_ is not None and tag_ == box["lit"]
+            text(tx, y + (LINE * s - 0.7 * small) / 2, part, small,
+                 (*ink[:3], shown_ * (1.0 if strong or not box["lit_row"] else 0.7)), shadow=False)
+        for r in box["foot"]:
+            y -= (LINE + 4) * s
+            mx = tx
+            for k, w in r:
+                _legend_mark((mx + 9 * s, y + 5 * s), k, 4.5 * s, shown_)
+                text(mx + 19 * s, y + 1 * s, _legend_name(k), small, (*ink[:3], shown_), shadow=False)
+                mx += w
+        if box["alpha"] > 0.0:
+            top = a1
+    alpha = box["alpha"] if box is not None else FADE.get(key, (0.0, 0.0, 0.0))[0]
+    HINT[key] = dict(
+        tip_span=span, title=c["title"], next=". ".join(x for x in (c.get("next", ""), c.get("alert", "")) if x),
+        lines=[line for _t, line in c.get("lines", ())], lit=what, buttons=[b["text"] for b in c.get("buttons", ())],
+        legend=list(c.get("legend", ())), expanded=alpha > 0.0, alpha=alpha, rect=(x0, y0, x1, y1), open_top=top,
+        top=top_of(context.area, region), region=(region.width, region.height), free=g["free"], row=g["row"],
+        second=g["second"], labelled=g["labelled"], mark=g["mark"], tooltip=tip is not None,
+        panel=box and box["rect"], panel_alpha=box["shown"] if box else 0.0)
+
+
+# The guide's gizmos, one group, drawn from the last made to the first: the canvas (handles and the rest), the bar with
+# words and button bodies, the icons. The icons are Blender's own 2D button gizmos: they draw any icon of the program,
+# which an add-on cannot do itself. They take no part in picking and never light up: the buttons are clicked by the
+# tool's keymap (editor.py), which presses and releases as a button does. A button gizmo keeps the icon it was made
+# with: two per button that can ever show
+BUTTONS = (
+    ("bfa_rig.adjust_apply", 'CHECKMARK', dict(parents='ASK')),
+    ("bfa_rig.adjust_apply", 'CHECKMARK', dict(parents='REPLACE')),
+    ("bfa_rig.adjust_apply", 'PINNED', dict(parents='KEEP')),
+    ("bfa_rig.adjust_cancel", 'X', {}), ("bfa_rig.asset_remove", 'TRASH', {}),
+    ("bfa_rig.asset_goto", 'FORWARD', {}), ("bfa_rig.asset_goto", 'X', dict(cancel=True)),
+    # BFA - slice 10 (#7201): make_asset, part_edit, part_mark, part_test, part_done, part_cancel, part_duplicate
+    # BFA - slice 11 (#7201): test_back, test_again, the wizard_* steps and picture_* buttons
+)
+
+
+def _button_key(op, kwargs):
+    return (op, tuple(sorted(kwargs.items())))
+
+
+class BFA_RIG_GT_guide(bpy.types.Gizmo):
+    """the guide's bar, words and button bodies"""
+    bl_idname = "BFA_RIG_GT_guide"
+
+    def draw(self, context):
+        region = context.region
+        key = region.as_pointer()
+        if not last_pass(key):
+            return
+        gpu.state.blend_set('ALPHA')
+        _draw_strip(context, region, key)
+        gpu.state.blend_set('NONE')
+
+
+class BFA_RIG_GT_canvas(bpy.types.Gizmo):
+    """the handles, capsules, arrow and names, as a gizmo so that the guide can be drawn after them without drawing
+    them again"""
+    bl_idname = "BFA_RIG_GT_canvas"
+
+    def draw(self, context):
+        if not covered(context.region.as_pointer()):
+            draw_canvas(context)
+
+
+class BFA_RIG_GGT_guide(bpy.types.GizmoGroup):
+    bl_idname = "BFA_RIG_GGT_guide"
+    bl_label = "Armature asset guide"
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'WINDOW'
+    # SHOW_MODAL_ALL: the handles stay while another gizmo (the move arrows) is dragged
+    bl_options = {'PERSISTENT', 'SCALE', 'SHOW_MODAL_ALL'}
+
+    @classmethod
+    def poll(cls, context):
+        from . import tool
+        return context.mode == 'EDIT_ARMATURE' and tool.tool_on(context)
+
+    def _icon(self, icon):
+        gz = self.gizmos.new("GIZMO_GT_button_2d")
+        gz.icon = icon
+        gz.draw_options = set()
+        gz.hide_select = True
+        gz.scale_basis = ICON / 2
+        gz.alpha = 1.0
+        return gz
+
+    def setup(self, context):
+        self.by_key = {}
+        self.mark = self._icon('WIZARD')          # not a button: says that this strip is the guided workflow
+        self.info = self._icon('INFO')          # the mark of the hint part above the guide, not a button either
+        for op, icon, kwargs in BUTTONS:
+            # a button gizmo draws its icon at 60 % while not pointed at; two on one spot bring it near the strength
+            # of a button's icon
+            self.by_key[_button_key(op, kwargs)] = (self._icon(icon), self._icon(icon))
+        self.bar = self.gizmos.new("BFA_RIG_GT_guide")
+        self.bar.hide_select = True
+        self.canvas = self.gizmos.new("BFA_RIG_GT_canvas")          # made last, so drawn first: under bar and icons
+        self.canvas.hide_select = True
+
+    def draw_prepare(self, context):
+        key = context.region.as_pointer()
+        if _PASS.get(key) and key in LAYOUT:          # the second pass of the same redraw: all stands where it did
+            return
+        g = layout(context)
+        for gz in self.gizmos:
+            gz.hide = True
+        self.canvas.hide = self.bar.hide = False
+        if g is None:
+            forget(key)
+            return
+        LAYOUT[key] = g
+        x0, y0, x1, y1 = g["mark"]
+        self.mark.matrix_basis = Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, 0.0))
+        self.mark.hide = False
+        box = _hint_box(context, context.region, key, g)
+        if box is not None:
+            self.info.matrix_basis = Matrix.Translation((*box["icon"], 0.0))
+            self.info.alpha = box["shown"]
+            self.info.hide = False
+        for it, rect in g["buttons"]:
+            pair = self.by_key.get(_button_key(it["op"], it.get("kwargs", {})))
+            if pair is None:
+                continue
+            x = (rect[0] + rect[2]) / 2 if not g["labelled"] else rect[0] + (6 + ICON / 2) * ui()
+            at = (x, (rect[1] + rect[3]) / 2, 0.0)
+            for n, gz in enumerate(pair):
+                gz.matrix_basis = Matrix.Translation(at)
+                gz.hide = n > 0 and not it.get("enabled", True)          # a greyed button keeps the faint icon
+
+
+classes = (BFA_RIG_GT_guide, BFA_RIG_GT_canvas, BFA_RIG_GGT_guide)
 
 
 def register():
-    pass
+    for c in classes:
+        bpy.utils.register_class(c)
 
 
 def unregister():
-    for d in (_KEPT, _SHAPES, _FIT, HIT, LAYOUT, FADE, LABELS, HINT, LAST_LINE):
+    for t in (_fade_tick, _tip_tick):
+        if bpy.app.timers.is_registered(t):
+            bpy.app.timers.unregister(t)
+    for c in reversed(classes):
+        bpy.utils.unregister_class(c)
+    for d in (_KEPT, _SHAPES, _FIT, HIT, LAYOUT, FADE, LABELS, HINT, LAST_LINE, PRESS, _PASS, _PASSES):
         d.clear()
