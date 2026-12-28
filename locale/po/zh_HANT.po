@@ -116147,3 +116147,47 @@ msgstr "顯示 Z 軸及其軌跡"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "請在此檢視中顯示覆蓋層與運動路徑"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "運動檢視：路徑和洋蔥皮已關閉"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "運動檢視：所選內容中沒有動畫"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "運動檢視：請選取有動畫的骨骼"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "運動檢視：請選取有動畫的物體"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "運動檢視：所選內容在此影格範圍內沒有移動"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "運動檢視：顯示 {} / 共 {} 個物體（最大物體數）"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "「編輯路徑」已關閉"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "路徑需在物體模式和姿勢模式下編輯"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "無法編輯 {} 的路徑：{}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "由 NLA 片段帶動"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "跟隨其父級"

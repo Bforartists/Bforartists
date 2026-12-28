@@ -203,6 +203,41 @@ bool tool_uses_any_point(const bContext *C)
   return idname == "builtin.cursor" || idname.startswith("builtin.annotate");
 }
 
+/**
+ * True when the key at \a point has another key of its path closer on screen than a gizmo handle
+ * is long: baked or captured motion, keys on every few frames. A handle that lies along such a
+ * path would be covered by key points over most of its length and could not be grabbed, so there
+ * the key gives way. Only the neighbors in time are looked at.
+ */
+bool keys_are_dense(const ARegion *region, const ed::motion_view::PathData &path, const int point)
+{
+  using namespace ed::motion_view;
+  float co[2];
+  if (ED_view3d_project_float_global(region, path.positions[point], co, V3D_PROJ_TEST_CLIP_NEAR) !=
+      V3D_PROJ_RET_OK)
+  {
+    return false;
+  }
+  /* The length of the arrows of the transform gizmos. */
+  const float reach = float(U.gizmo_size) * UI_SCALE_FAC;
+  for (const int step : {-1, 1}) {
+    for (int i = point + step; path.positions.index_range().contains(i); i += step) {
+      if (!(path.flags[i] & PATH_FRAME_KEY)) {
+        continue;
+      }
+      float other[2];
+      if (ED_view3d_project_float_global(
+              region, path.positions[i], other, V3D_PROJ_TEST_CLIP_NEAR) == V3D_PROJ_RET_OK &&
+          math::distance(float2(co), float2(other)) < reach)
+      {
+        return true;
+      }
+      break;
+    }
+  }
+  return false;
+}
+
 int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
 {
   using namespace ed::motion_view;
@@ -224,9 +259,11 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   }
   if (hit.kind != PickKind::None) {
     const TransformHandle handle = transform_handle_under(C, region, co);
-    /* A key point is small and what was aimed at, a handle has room elsewhere. */
+    /* A key point is small and what was aimed at, a handle has room elsewhere. Not between dense
+     * keys, see #keys_are_dense. */
     const bool on_key = hit.kind == PickKind::Key && !hit.on_line &&
-                        hit.distance < ON_POINT * UI_SCALE_FAC;
+                        hit.distance < ON_POINT * UI_SCALE_FAC &&
+                        !keys_are_dense(region, *snapshot->paths[hit.path], hit.point);
     if ((handle == TransformHandle::Handle && !on_key) ||
         (handle == TransformHandle::Center && (hit.kind != PickKind::Key || hit.on_line)))
     {
@@ -499,8 +536,10 @@ void draw_view_status(const bContext *C,
     return;
   }
   std::string text = snapshot->status;
-  if (const std::string notices = notices_get(*scene); !notices.empty()) {
-    text += (text.empty() ? "" : "\n") + notices;
+  for (const std::string &notes : {notices_get(*scene), pointer_note_get(*scene)}) {
+    if (!notes.empty()) {
+      text += (text.empty() ? "" : "\n") + notes;
+    }
   }
   BLFDrawParams line_params = params;
   StringRef rest = text;

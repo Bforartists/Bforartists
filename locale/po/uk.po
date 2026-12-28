@@ -105534,3 +105534,47 @@ msgstr "Показувати вісь Z та її слід"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Увімкніть накладки та траєкторії руху в цьому вікні"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Огляд руху: шляхи та кальку вимкнено"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "Огляд руху: у виділенні немає анімації"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Огляд руху: виберіть анімовану кістку"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Огляд руху: виберіть анімований об'єкт"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Огляд руху: виділене не рухається в цьому діапазоні кадрів"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Огляд руху: показано {} з {} об'єктів (Макс. об'єктів)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "«Редагувати шляхи» вимкнено"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "Шляхи редагуються в об'єктному режимі та в режимі пози"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "Шлях {} не можна редагувати: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Рухається смугою НЛА"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Слідує за батьківським об'єктом"

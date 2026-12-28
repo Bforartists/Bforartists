@@ -185880,3 +185880,47 @@ msgstr "Показывать ось Z и её след"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Включите оверлеи и траектории движения в этом виде"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Обзор движения: пути и калька отключены"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "Обзор движения: в выделении нет анимации"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Обзор движения: выберите анимированную кость"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Обзор движения: выберите анимированный объект"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Обзор движения: выделенное не движется в этом диапазоне кадров"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Обзор движения: показано {} из {} объектов (Макс. объектов)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "«Редактировать пути» отключено"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "Пути редактируются в объектном режиме и в режиме позы"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "Путь {} нельзя редактировать: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Движется дорожкой НЛА"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Следует за родителем"

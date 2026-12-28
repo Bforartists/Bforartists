@@ -10,6 +10,7 @@ import sys
 import dataclasses
 
 from bpy.app.translations import contexts as i18n_contexts
+from bl_ui import space_view3d_bfa_motion_view  # BFA - Motion View switch in the Animation tab
 from bl_ui.space_toolsystem_common import (
     toolsystem_column_count,
     Separator,
@@ -465,7 +466,8 @@ class VIEW3D_PT_object_tab_motion_paths(ToolsystemPanel):
         draw_entries(layout, context, entries)
 
 
-# BFA - Motion View: the operators of its motion paths, in the Animation tab while it is switched on
+# BFA - Motion View: its on/off switch in the Animation tab, so it can be found there while it is off,
+# and the operators of its motion paths while it is on
 class VIEW3D_PT_motion_view_tab_animation(ToolsystemPanel):
     bl_label = "Motion View"
     bl_category = "Animation"
@@ -474,21 +476,29 @@ class VIEW3D_PT_motion_view_tab_animation(ToolsystemPanel):
     @classmethod
     def poll(cls, context):
         view = context.space_data
-        return (view.show_toolshelf_tabs == True and context.mode in {'OBJECT', 'POSE'}
-                and context.scene.bfa_motion_view.enabled)
+        return view.show_toolshelf_tabs == True and context.mode in {'OBJECT', 'POSE'}
 
     def draw(self, context):
         layout = self.layout
 
+        if not context.scene.bfa_motion_view.enabled:
+            draw_entries(layout, context, (space_view3d_bfa_motion_view.SwitchEntry(),))
+            return
+
+        # The operators work in the view, not in the Tool Shelf they are clicked in. Set again after
+        # a separator: in the icon layouts a separator starts a new column.
+        in_view = SetOperatorContext('INVOKE_REGION_WIN')
         entries = (
-            # The operators work in the view, not in the Tool Shelf they are clicked in.
-            SetOperatorContext('INVOKE_REGION_WIN'),
+            space_view3d_bfa_motion_view.SwitchEntry(),
+            Separator,
+            in_view,
             OperatorEntry("anim.motion_path_select_box", icon='BORDER_RECT'),
             OperatorEntry("anim.motion_path_select_all", text="Select All", icon='SELECT_ALL',
                           props={"action": 'SELECT'}),
             OperatorEntry("anim.motion_path_select_all", text="Select None", icon='SELECT_NONE',
                           props={"action": 'DESELECT'}),
             Separator,
+            in_view,
             OperatorEntry("anim.motion_path_smooth", text="Smooth Path Keys", icon='SMOOTH_KEYFRAMES'),
             OperatorEntry("anim.motion_path_key_insert", text="Insert Key at Current Frame",
                           icon='KEYFRAMES_INSERT', props={"current_frame": True}),

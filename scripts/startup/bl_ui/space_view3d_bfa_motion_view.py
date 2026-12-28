@@ -42,8 +42,26 @@ def draw_header_button(row, context):
     arrow.popover(panel="VIEW3D_PT_bfa_motion_view_popover", text="")
 
 
+def draw_menu_switch(layout):
+    """The on/off switch as a checkbox, next to the motion path entries of a menu."""
+    # Not an argument: the menus that call this do not use their context, their signature stays Blender's.
+    layout.prop(bpy.context.scene.bfa_motion_view, "enabled")
+
+
+class SwitchEntry:
+    """The on/off switch as a Tool Shelf entry, pressed while Motion View is on. It has what
+    `draw_entries()` asks of an entry, the shelf has none for a property."""
+
+    poll = True
+
+    def draw(self, layout, *, as_icon):
+        settings = bpy.context.scene.bfa_motion_view
+        args = {"text": ""} if as_icon else {}
+        layout.prop(settings, "enabled", icon='ONIONSKIN_ON', toggle=True, **args)
+
+
 def draw_menu_entries(layout):
-    layout.operator("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON')
+    draw_menu_switch(layout)
     layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
     layout.menu("VIEW3D_MT_motion_path_keys")
 

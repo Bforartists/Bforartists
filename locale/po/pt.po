@@ -158440,3 +158440,47 @@ msgstr "Mostrar o eixo Z e o seu rasto"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Mostre as sobreposições e as trajetórias de movimento desta vista"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Vista de movimento: os percursos e as cascas de cebola estão desativados"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "Vista de movimento: nada animado na seleção"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Vista de movimento: selecione um osso animado"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Vista de movimento: selecione um objeto animado"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Vista de movimento: a seleção não se move neste intervalo de fotogramas"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Vista de movimento: a mostrar {} de {} objetos (Máx. de objetos)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "«Editar percursos» está desativado"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "Os percursos editam-se no modo Objeto e no modo Pose"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "O percurso de {} não pode ser editado: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Movido por uma faixa NLA"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Segue o seu ascendente"

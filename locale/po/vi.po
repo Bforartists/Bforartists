@@ -185814,3 +185814,47 @@ msgstr "Hiện trục Z và vệt của nó"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Hiện các lớp phủ và đường chuyển động của khung nhìn này"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Khung Xem Chuyển Động: đường đi và vỏ hành đang tắt"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "Khung Xem Chuyển Động: không có gì được hoạt hình trong vùng chọn"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Khung Xem Chuyển Động: hãy chọn một xương có hoạt hình"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Khung Xem Chuyển Động: hãy chọn một vật thể có hoạt hình"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Khung Xem Chuyển Động: vùng chọn không di chuyển trong khoảng khung hình này"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Khung Xem Chuyển Động: đang hiện {} trên {} vật thể (Số vật thể tối đa)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "\"Sửa đường đi\" đang tắt"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "Đường đi được sửa trong Chế Độ Vật Thể và Chế Độ Tư Thế"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "Không thể sửa đường đi của {}: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Đang được một dải NLA di chuyển"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Đi theo đối tượng cha"

@@ -169245,3 +169245,47 @@ msgstr "Z축과 그 궤적을 표시합니다"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "이 뷰의 오버레이와 모션 경로를 표시하세요"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "모션 뷰: 경로와 어니언 스킨이 꺼져 있습니다"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "모션 뷰: 선택 항목에 애니메이션이 없습니다"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "모션 뷰: 애니메이션이 있는 본을 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "모션 뷰: 애니메이션이 있는 오브젝트를 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "모션 뷰: 선택 항목이 이 프레임 범위에서 움직이지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "모션 뷰: 표시 {} / 전체 {} 오브젝트 (최대 오브젝트 수)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "'경로 편집'이 꺼져 있습니다"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "경로는 오브젝트 모드와 포즈 모드에서 편집합니다"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "{}의 경로를 편집할 수 없음: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "NLA 스트립이 움직입니다"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "부모를 따라 움직입니다"

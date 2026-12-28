@@ -138695,3 +138695,47 @@ msgstr "Z eksenini ve izini göster"
 # BFA - machine translated, please review
 msgid "Show the overlays and motion paths of this view"
 msgstr "Bu görünümün kaplamalarını ve hareket yollarını gösterin"
+
+# BFA - machine translated, please review
+msgid "Motion View: paths and onion skins are switched off"
+msgstr "Hareket Görünümü: yollar ve soğan zarları kapalı"
+
+# BFA - machine translated, please review
+msgid "Motion View: nothing animated in the selection"
+msgstr "Hareket Görünümü: seçimde canlandırılmış bir şey yok"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated bone"
+msgstr "Hareket Görünümü: canlandırılmış bir kemik seçin"
+
+# BFA - machine translated, please review
+msgid "Motion View: select an animated object"
+msgstr "Hareket Görünümü: canlandırılmış bir nesne seçin"
+
+# BFA - machine translated, please review
+msgid "Motion View: the selection does not move in this frame range"
+msgstr "Hareket Görünümü: seçim bu kare aralığında hareket etmiyor"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} objects (Max Objects)"
+msgstr "Hareket Görünümü: gösterilen {} / toplam {} nesne (En Çok Nesne)"
+
+# BFA - machine translated, please review
+msgid "Edit Paths is off"
+msgstr "\"Yolları Düzenle\" kapalı"
+
+# BFA - machine translated, please review
+msgid "Paths are edited in Object Mode and Pose Mode"
+msgstr "Yollar Nesne Kipinde ve Poz Kipinde düzenlenir"
+
+# BFA - machine translated, please review
+msgid "Path of {} can't be edited: {}"
+msgstr "{} yolu düzenlenemez: {}"
+
+# BFA - machine translated, please review
+msgid "Moved by an NLA strip"
+msgstr "Bir NLA şeridi tarafından hareket ettiriliyor"
+
+# BFA - machine translated, please review
+msgid "It follows its parent"
+msgstr "Ebeveynini takip ediyor"
