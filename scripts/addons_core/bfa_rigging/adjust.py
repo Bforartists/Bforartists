@@ -790,15 +790,19 @@ def waiting_sockets(rig, kinds):
 
 def plug_of(p, socks):
     """the index in `socks` of the socket a new limb will be parented to at Build, else None (the armature's root
-    bone): the one it was dropped on, else the nearest on its own side within reach"""
+    bone): the one it was dropped on, unless its root was dragged away from there, else the nearest on its own side
+    within reach"""
     pos = [p["pos"][n] for n in p["joint_names"]]
     length = sum((b - a).length for a, b in zip(pos, pos[1:]))
+    reach = max(drop.REACH, 0.3 * length)
     k = next((i for i, s in enumerate(socks) if s["bone"] == p.get("socket_ref")), None)
+    if k is not None and p["joint_names"][0] in p["moved"] and (Vector(socks[k]["pos"]) - pos[0]).length > reach:
+        k = None
     if k is None:
         near = [i for i in range(len(socks)) if drop.same_side(socks, i, pos[1] if len(pos) > 1 else pos[0])]
         if near:
             i = min(near, key=lambda i: (Vector(socks[i]["pos"]) - pos[0]).length)
-            if (Vector(socks[i]["pos"]) - pos[0]).length <= max(drop.REACH, 0.3 * length):
+            if (Vector(socks[i]["pos"]) - pos[0]).length <= reach:
                 k = i
     return k
 

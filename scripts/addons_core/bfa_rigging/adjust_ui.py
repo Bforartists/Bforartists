@@ -6,8 +6,8 @@
 The operators of Build Rig from Assets and the places that show them.
 
   tool shelf (tab Rig)   the panel "Build Rig" with the operators, Armature Edit Mode only
-  tool settings          the active asset's name and the same operators as shorthand, the flips beside the mirror
-                         button, the options in the stock Options popover
+  tool settings          the active asset's name and the same operators as shorthand; Snap, the flips and Mirror to
+                         Other Side beside the mirror button; the options in the stock Options popover
   sidebar (tab Rig)      properties only, while the tool is active: the selected asset and the next drop
   Armature menu          the tool and its operators (sub-menu Armature Asset)
 
@@ -16,7 +16,7 @@ Every operator is reachable with the sidebar hidden. The session behind them is 
 import textwrap
 
 import bpy
-from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_, pgettext_tip as tip_
 from bpy.props import BoolProperty, EnumProperty
 
 from .heard import Heard
@@ -301,7 +301,40 @@ class BFA_RIG_OT_asset_remove(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-# BFA - slice 8 (#7201): BFA_RIG_OT_asset_mirror goes here
+class BFA_RIG_OT_asset_mirror(bpy.types.Operator):
+    """Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character """ \
+        """across its own. It waits for Build like a drop"""
+    bl_idname = "bfa_rig.asset_mirror"
+    bl_label = "Mirror to Other Side"
+    bl_options = {'REGISTER'}
+
+    @classmethod
+    def poll(cls, context):
+        if not (_Session.poll(context) and A.current() is not None):
+            return False
+        if mirror.twin_of(A.current()) is not None:          # greyed, with the reason in the tooltip
+            cls.poll_message_set(rpt_("This asset has its other side already"))
+            return False
+        return True
+
+    def execute(self, context):
+        p = A.current()
+        rig = A.rig_of()
+        if mirror.twin_of(p) is not None:
+            self.report({'WARNING'}, rpt_("%s has its other side already") % p["label"])
+            return {'CANCELLED'}
+        A.push_history()
+        q, note = mirror.partner_for(context, rig, p)
+        if q is None:
+            A.drop_history()
+            self.report({'WARNING'}, note[:1].upper() + note[1:] if note else rpt_("%s has no other side") % p["label"])
+            return {'CANCELLED'}
+        A.ADJ["parts"].append(q)
+        A.ADJ["snap"] = sorted(set(A.ADJ.get("snap", [])) | set(q.get("objs", {})))
+        A.compute_links()
+        A._redraw()
+        self.report({'INFO'}, rpt_("%s: check it, then Build") % note)
+        return {'FINISHED'}
 
 
 class BFA_RIG_OT_asset_adjust(bpy.types.Operator):
@@ -354,12 +387,39 @@ class BFA_RIG_OT_tool_toggle(bpy.types.Operator):
 
 
 # BFA - slice 10 (#7201): BFA_RIG_OT_make_toggle, BFA_RIG_OT_make_asset go here
-# BFA - slice 8 (#7201): BFA_RIG_OT_snap_toggle goes here
+class BFA_RIG_OT_snap_toggle(bpy.types.Operator):
+    """Snap handles while they are dragged"""
+    bl_idname = "bfa_rig.snap_toggle"
+    bl_label = "Snap"
+    bl_options = {'REGISTER'}
+
+    @classmethod
+    def description(cls, context, properties):          # what Ctrl does depends on the toggle
+        on = context.scene.bfa_rig_snap
+        if context.scene.tool_settings.use_snap:
+            what = tip_("the program's own snap targets, its magnet is on")
+        else:
+            what = tip_("sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets")
+        state, other = (tip_("on"), tip_("move freely")) if on else (tip_("off"), tip_("snap"))
+        return tip_("Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s") % (state, other, what)
+
+    @classmethod
+    def poll(cls, context):
+        from . import tool
+        return tool.build_on(context)
+
+    def execute(self, context):
+        context.scene.bfa_rig_snap = not context.scene.bfa_rig_snap
+        A._redraw()
+        return {'FINISHED'}
 # BFA - slice 10 (#7201): BFA_RIG_OT_asset_save goes here
 
 
 # --------------------------------------------------------------------------------------------- the operators, once
-# BFA - slice 8 (#7201): snap_entry() goes here
+def snap_entry(context):
+    return ("bfa_rig.snap_toggle", "Snap", 'SNAP_ON' if context.scene.bfa_rig_snap else 'SNAP_OFF', {})
+
+
 def entries(context):
     """[(operator, text, icon name or number, properties)] or None for a gap, in the order every place shows them"""
     from . import testdrop
@@ -374,8 +434,8 @@ def entries(context):
            ("bfa_rig.adjust_redo", "Redo Handle Step", 'LOOP_FORWARDS', {}),
            None,
            ("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}),
-           ("bfa_rig.asset_remove", "Remove", 'TRASH', {})]
-    # BFA - slice 8 (#7201): ("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})
+           ("bfa_rig.asset_remove", "Remove", 'TRASH', {}),
+           ("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})]
     if A.ADJ.get("ask_parent"):
         out[0:2] = [("bfa_rig.adjust_apply", "Replace", 'CHECKMARK', dict(parents='REPLACE')),
                     ("bfa_rig.adjust_apply", "Keep", 'PINNED', dict(parents='KEEP')),
@@ -420,8 +480,7 @@ def draw_menu(layout, context):
     # BFA - slice 10 (#7201): the entry of the Make tool
     layout.separator()
     if tool.tool_on(context):
-        shown = entries(context) + [None] + flip_entries()
-        # BFA - slice 8 (#7201): snap_entry(context) before the flips
+        shown = entries(context) + [None, snap_entry(context)] + flip_entries()
     else:          # what works without the tool
         shown = [("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {})]
         if A.pending():
@@ -431,7 +490,7 @@ def draw_menu(layout, context):
         if e is None:
             layout.separator()
         else:
-            put(layout, *e)
+            put(layout, *e, depress=e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap)
 
 
 # buttons that keep their words in a narrow tool settings bar
@@ -447,7 +506,8 @@ def _bar(layout, context):
             row = layout.row(align=True)
             continue
         idname, text, icon, kwargs = e
-        # BFA - slice 8 (#7201): skip asset_mirror, it stands beside the stock X-Axis Mirror button
+        if idname == "bfa_rig.asset_mirror":          # beside the stock X-Axis Mirror button, see draw_side_header
+            continue
         # a narrow bar keeps the answers in words and the rest as icons
         put(row, idname, text if (w >= 1500 or idname in _WORDS) else "", icon, kwargs)
 
@@ -467,14 +527,20 @@ def draw_settings(layout, context):
 
 
 def draw_side_header(self, context):
-    """appended to the tool header: the active asset's flips next to the stock mirror button and Options"""
+    """appended to the tool header: Snap, the active asset's flips and Mirror to Other Side next to the stock mirror
+    button and Options"""
     from . import tool
-    if not tool.build_on(context) or context.region.type != 'TOOL_HEADER' or not here(context):
+    if not tool.build_on(context) or context.region.type != 'TOOL_HEADER':
         return
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
     row = self.layout.row(align=True)
-    # BFA - slice 8 (#7201): the Snap button before the flips, Mirror to Other Side after them
-    for idname, text, icon, kwargs in flip_entries():
+    idname, _text, icon, kwargs = snap_entry(context)
+    put(row, idname, "", icon, kwargs, depress=context.scene.bfa_rig_snap)
+    if not here(context):
+        return
+    mirror_entry = ([("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})] if A.current() is not None
+                    else [])
+    for idname, text, icon, kwargs in flip_entries() + mirror_entry:
         put(row, idname, text if w >= 1500 else "", icon, kwargs)
 
 
@@ -525,7 +591,9 @@ def draw_asset_properties(layout, context):
 def draw_tool_properties(layout, context):
     wm = context.window_manager
     col = layout.column()
-    # BFA - slice 8 (#7201): the Snap checkbox (scene) and its child bfa_rig_adj_snap
+    col.prop(context.scene, "bfa_rig_snap")
+    if context.scene.bfa_rig_snap:          # a checkbox that is off collapses its child
+        col.prop(wm, "bfa_rig_adj_snap")
     col.prop(wm, "bfa_rig_adj_gizmo")
     col.row(align=True).prop(wm, "bfa_rig_adj_mode", expand=True)
 
@@ -607,7 +675,8 @@ class _ShelfPanel:
             if e is None:
                 items.append(Separator)
                 continue
-            items.append(_ShelfEntry((e[0], SHORT.get(e[1], e[1]), e[2], e[3])))
+            items.append(_ShelfEntry((e[0], SHORT.get(e[1], e[1]), e[2], e[3]),
+                                     e[0] == "bfa_rig.snap_toggle" and context.scene.bfa_rig_snap))
         draw_entries(self.layout, context, items)
 
 
@@ -618,8 +687,7 @@ class VIEW3D_PT_bfa_rig_tools_build(_ShelfPanel, bpy.types.Panel):
     def shown(self, context):
         from . import tool
         if tool.build_on(context):
-            return entries(context) + [None] + flip_entries()
-            # BFA - slice 8 (#7201): snap_entry(context) before the flips
+            return entries(context) + [None, snap_entry(context)] + flip_entries()
         out = []
         if A.has_assets(context.edit_object):
             out.append(("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}))
@@ -657,8 +725,9 @@ def _set_skin(_wm, v):
 
 
 classes = (BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo,
-           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_asset_remove, BFA_RIG_OT_asset_adjust,
-           BFA_RIG_OT_tool_toggle, VIEW3D_PT_bfa_rig_asset, VIEW3D_PT_bfa_rig_tools_build, BFA_RIG_OT_asset_goto)
+           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_asset_remove,
+           BFA_RIG_OT_asset_mirror, BFA_RIG_OT_asset_adjust, BFA_RIG_OT_tool_toggle, BFA_RIG_OT_snap_toggle,
+           VIEW3D_PT_bfa_rig_asset, VIEW3D_PT_bfa_rig_tools_build, BFA_RIG_OT_asset_goto)
 
 
 def register():

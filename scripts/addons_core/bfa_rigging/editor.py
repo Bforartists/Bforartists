@@ -25,6 +25,7 @@ from bpy.app.translations import pgettext_rpt as rpt_
 from . import adjust as A
 from . import drop
 from . import hint
+from . import mirror
 from . import overlay
 
 STATE = dict(hover=None, drag=None, box=None, busy=False, click=None)
@@ -32,6 +33,7 @@ HANDLE_PICK = 15          # px: a press this close to a handle is on the handle
 ZONE_PX = 15              # px: a snap zone
 DRAG_PX = 4               # px: a press that moved less is a click
 FINE = 0.1                # Shift: the handle moves a tenth of what the mouse does
+SOCKET_KINDS = "limb_root,leg_root,digit_root,head_root,tail_root,other"
 
 
 def busy():
@@ -242,16 +244,83 @@ def _is_double(context, event, mouse):
 
 
 # --------------------------------------------------------------------------------------------- snapping
-# BFA - slice 8 (#7201): no snap zones and no scene snapping yet; the three functions are replaced
-def _zones(_context, _moving, _primary):
-    return []
+def _zones(context, moving, primary):
+    """hot snap zones of a drag: the armature's sockets, its root bone where it is offered as one, the other handles,
+    the guess the leading handle started from"""
+    out = []
+    rig = A.rig_of()
+    if rig is not None:
+        for s in drop.find_sockets(context.scene, SOCKET_KINDS):
+            if s["armature"] == rig.name:
+                out.append(dict(key=("socket", s["bone"]), pos=Vector(s["pos"]), label=rpt_("socket %s") % s["bone"]))
+        root = A.root_bone_socket(rig)
+        if root is not None:
+            out.append(dict(key=("root", root), pos=rig.matrix_world @ rig.data.edit_bones[root].head,
+                            label=rpt_("root bone %s") % root))
+    mine = {u for u, _n in moving}
+    twins = {p.get("twin") for p in A.parts() if p["uid"] in mine} if mirror.on() else set()
+    for p in A.parts():
+        if p["uid"] in mine or p["uid"] in twins:
+            continue
+        for n in p["joint_names"] + p["sock_names"]:
+            out.append(dict(key=("handle", p["uid"], n), pos=p["pos"][n].copy(),
+                            label="%s %s" % (p["label"], rpt_(A.friendly(n)).lower())))
+    p = A.part(primary[0])
+    if p["kind"] == "new" and primary[1] in p["moved"]:
+        out.append(dict(key=("guess",), pos=p["pos0"][primary[1]].copy(), label=rpt_("proposed place")))
+    return out
 
 
-def _increment(_context, _at):
-    return 1.0
+def _increment(context, at):
+    """the step of the view at this depth: 1, 0.1, 0.01 ... m, the one nearest to 25 px"""
+    w = A.px_world(context.region, context.region_data, at, 25.0)
+    return 10.0 ** round(math.log10(max(w, 1e-6)))
 
 
-def scene_snap(_context, _mouse, _start, at, _fine):
+def scene_snap(context, mouse, start, at, fine):
+    """the scene's own snap settings (the elements of the snap popover) applied to a handle -> (position, word)"""
+    els = context.scene.tool_settings.snap_elements_base
+    o, d = _ray(context, mouse)
+    dg = context.evaluated_depsgraph_get()
+    ok, loc, _nrm, face, obj, matrix = context.scene.ray_cast(dg, o, d)
+    if ok and els & {'VERTEX', 'EDGE', 'EDGE_MIDPOINT', 'FACE_MIDPOINT', 'EDGE_PERPENDICULAR'}:
+        me = obj.evaluated_get(dg).data
+        if face < len(me.polygons):
+            co = [matrix @ me.vertices[i].co for i in me.polygons[face].vertices]
+            sides = list(zip(co, co[1:] + co[:1]))
+            cands = []
+            if 'VERTEX' in els:
+                cands += [(q, rpt_("vertex")) for q in co]
+            if 'EDGE_MIDPOINT' in els:
+                cands += [((a + b) / 2, rpt_("edge middle")) for a, b in sides]
+            if els & {'EDGE', 'EDGE_PERPENDICULAR'}:
+                for a, b in sides:
+                    ab = b - a
+                    t = max(0.0, min(1.0, (loc - a).dot(ab) / max(ab.length_squared, 1e-12)))
+                    cands.append((a + ab * t, rpt_("edge")))
+            if 'FACE_MIDPOINT' in els:
+                cands.append((sum(co, Vector()) / len(co), rpt_("face middle")))
+            best = None
+            for q, word in cands:
+                s = _project(context, q)
+                if s is not None:
+                    dist = (s - Vector(mouse)).length
+                    if dist <= 22 * ui() and (best is None or dist < best[0]):
+                        best = (dist, q, word)
+            if best:
+                return best[1], best[2]
+    if ok and 'VOLUME' in els:
+        hits = A.placement_hits(dg, o, d, [obj.name])
+        mid = A.middle_of_hits(hits, 2.0 * context.window_manager.bfa_rig_max_radius)
+        if mid is not None:
+            return mid, rpt_("middle of the volume")
+    if ok and 'FACE' in els:
+        return loc, rpt_("surface")
+    if els & {'INCREMENT', 'GRID'}:
+        step = _increment(context, at) * (0.1 if fine else 1.0)
+        if 'GRID' in els:
+            return Vector(tuple(round(x / step) * step for x in at)), rpt_("grid %g m") % step
+        return start + Vector(tuple(round(x / step) * step for x in (at - start))), rpt_("steps of %g m") % step
     return at, ""
 
 
@@ -304,19 +373,20 @@ class _Drag:
         # freely, also beside a socket or a joint. On: the program's snap settings where its magnet is on, else the
         # sockets, joints and the middle of the mesh
         snap = context.scene.bfa_rig_snap != event.ctrl
-        program = False          # BFA - slice 8 (#7201): program = snap and context.scene.tool_settings.use_snap
+        program = snap and context.scene.tool_settings.use_snap
         if self.axis is not None:
-            if False:          # BFA - slice 8 (#7201): if program or snap and event.ctrl:
+            if program or snap and event.ctrl:
                 step = _increment(context, at)
                 at = start + Vector(tuple(round(x / step) * step for x in (at - start)))
         elif program:
             at, word = scene_snap(context, tuple(target), start, at, event.shift)
         elif snap:
-            for z in self.zones:
+            best = ZONE_PX * ui()
+            for z in self.zones:          # the nearest one; of two at the same place the first
                 q = _project(context, z["pos"])
-                if q is not None and (q - target).length <= ZONE_PX * ui():
-                    at, lit, word = z["pos"].copy(), z["key"], z["label"]
-                    break
+                far = (q - target).length if q is not None else math.inf
+                if far < best or lit is None and far == best:
+                    at, lit, word, best = z["pos"].copy(), z["key"], z["label"], far
             if (lit is None and self.plane is None and not event.shift and p["kind"] == "new"
                     and context.window_manager.bfa_rig_adj_snap and A.ADJ.get("snap")):
                 c = A.snap_to_middle(context, context.region, context.region_data, tuple(target), A.ADJ["snap"],
@@ -333,8 +403,7 @@ class _Drag:
             if word:
                 words += "    " + rpt_("snapped to %s") % word
             words += "    " + rpt_("Shift: fine")
-            if p["kind"] == "new":          # BFA - slice 8 (#7201): always; a built asset has nothing to snap to yet
-                words += "    " + hint.ctrl_words(context)
+            words += "    " + hint.ctrl_words(context)
             if self.grab:
                 words += "    " + rpt_("X/Y/Z: axis")
             ws.status_text_set(words)
