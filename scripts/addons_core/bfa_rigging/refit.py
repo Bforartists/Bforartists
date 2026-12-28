@@ -1150,7 +1150,7 @@ def build_armature_part(c, variant_id, src, landmarks, *, armature=None, socket_
     placed_bent = chain_normal(placed, None, rest[-1] - rest[0], rest_n, min_rel=PLACED_BEND_REL)[1]
     report["frames"] = dict(rest_bent=rest_bent, placed_bent=placed_bent, seg_ratio=[round(x, 4) for x in seg_ratio])
     new_skin = new_armature or fresh_skin          # see build.build_part
-    if False:          # BFA - slice 7 (#7201): if mesh is not None and report["deform_bones"]:
+    if mesh is not None and report["deform_bones"]:
         if bind_mode == "proxy" and proxy is not None:
             report["bind"] = build_part.bind_via_proxy(mesh, rig, report["deform_bones"], new_skin,
                                                        mask_radius if mask_radius else 0.05, region, proxy)

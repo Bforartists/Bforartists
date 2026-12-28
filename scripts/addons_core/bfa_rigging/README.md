@@ -9,7 +9,18 @@ The library entry stays in Preferences when the add-on is turned off; its path i
 
 **Add > Armature > Rig from Assets** makes an armature and picks the tool in Armature Edit Mode. The operators are in the tool shelf (tab **Rig**, panel
 **Build Rig**), in the tool settings and under **Armature > Armature Asset**; the sidebar tab **Rig** holds properties. Assets wait until **Build**, are saved
-with the file, and can be removed, flipped and built. There is no way to add one with the mouse yet: the tests add them by script. Nothing is bound to the mesh.
+with the file, and can be removed, flipped and built. Drag an asset from the shelf onto a mesh to add one. **Build**
+binds the mesh with automatic weights (checkbox **Bind mesh** in the sidebar, on for a simple mesh).
+
+## Skin and pose
+
+The weights of the deform bones sum to one on every bound vertex. Vertex groups that are not named after a bone of the
+armature and groups the artist locked are not written. A mesh whose data is shared by several objects or linked from a
+library is not bound, and the sidebar says why.
+
+In Pose Mode the IK/FK switch and snap operators are in the tool shelf (tab **Rig**, panel **Pose Rig**) and at the end
+of the **Pose** menu; the sidebar tab **Rig** has the switch slider and the parent a control follows. They show only for
+an armature the kit built.
 
 ## Reading and building
 
@@ -19,12 +30,12 @@ without the voxel Remesh modifier gives the mesh back unchanged and the finder m
 
 A script can build from a recipe: `build.build_part(variant="arm", landmarks={...})` adds the bones, controls,
 constraints and bone collections of an arm, leg, spine or chain to a new or existing armature, and
-`build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. Binding a mesh
-is not part of the add-on yet.
+`build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. With a `mesh`
+the new deform bones are bound to it.
 
 A script can also build at a target, which is what the tools will do: `drop.make_state(...)` reads the limb under a ray
 (or takes a socket) and `drop.build_from_state(...)` builds it, onto a new or an existing armature. A build that fails
-puts the scene back as it was (`restore.py`). Nothing is skinned yet: bones only, pieces can be parented to them.
+puts the scene back as it was (`restore.py`), weights included.
 
 The assets are kept out of the Object Mode asset shelf through `VIEW3D_AST_object.hidden_tags` in `scripts/startup/bl_ui/space_view3d.py`.
 

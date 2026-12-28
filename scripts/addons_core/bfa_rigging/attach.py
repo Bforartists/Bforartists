@@ -20,6 +20,8 @@ import bpy
 from bpy.app.translations import pgettext_rpt as rpt_
 from mathutils import Vector, Matrix
 
+from . import build
+
 
 # --------------------------------------------------------------------------------------------- what a target is
 def open_edge_fraction(me):
@@ -32,6 +34,18 @@ def open_edge_fraction(me):
     me.loops.foreach_get("edge_index", le)
     cnt = np.bincount(le, minlength=ne)
     return float((cnt != 2).sum()) / ne
+
+
+def bind_refusal(obj):
+    """why this mesh is never written to, or None. Vertex groups live on the mesh data: data linked from a library (a
+    library override's mesh) cannot keep new groups, they are gone after save and reload while the Armature modifier
+    stays; data shared by several objects would change on all of them."""
+    if obj.library is not None or obj.data.library is not None or obj.data.override_library is not None:
+        return rpt_("the mesh data comes from a library")
+    users = obj.data.users - obj.data.use_fake_user
+    if users > 1:
+        return rpt_("the mesh data is shared by %d objects") % users
+    return None
 
 
 def skin_info(obj, depsgraph, finder_ok=True, own=None):
@@ -67,32 +81,22 @@ def skin_info(obj, depsgraph, finder_ok=True, own=None):
         reasons.append(rpt_("%.0f %% open edges (not a closed skin)") % (100 * frac))
     if not finder_ok:
         reasons.append(rpt_("the limb was not measured on this mesh"))
-    # vertex groups live on the mesh data. Data shared by several objects would change on all of them; data linked from
-    # a library (a library override's mesh) cannot keep new groups: they are gone after save and reload while the
-    # Armature modifier stays.
-    linked = obj.data.library is not None or obj.data.override_library is not None
-    shared = obj.data.users > 1 and not linked
-    if linked:
-        reasons.append(rpt_("the mesh data comes from a library"))
-    if shared:
-        reasons.append(rpt_("the mesh data is shared by %d objects") % obj.data.users)
+    refused = bind_refusal(obj)
+    if refused:
+        reasons.append(refused)
     if arm_mods or weighted:
         source = rpt_(" from %s") % ", ".join(arm_mods) if arm_mods else ""
         warn = rpt_("this mesh already has weights%s: skinning adds the new bones' groups and one more Armature "
                     "modifier; the old weights stay, and the mesh keeps its parent "
                     "(a mesh with no parent gets the new rig)") % source
-    elif linked:
-        warn = rpt_("the mesh data comes from a library: new weights would be lost when the file is reloaded")
-    elif shared:
-        warn = rpt_("the mesh data is shared by %d objects: their vertex groups would change too") % obj.data.users
     elif frac > 0.005:
         warn = rpt_("this mesh is not a closed skin: automatic weights would be messy")
+    if refused:
+        warn = rpt_("the mesh is not bound: %s") % refused
     # a limb measured on the mesh is bound by default (else Build looks as if it failed): open edges only warn. Off only
-    # where binding would touch somebody else's work (another armature, shared or linked data) or where no limb was
-    # measured
-    off = bool(arm_mods) or linked or shared or not finder_ok
-    # BFA - slice 7 (#7201): return dict(offered=not linked, default=not off, ...); nothing is bound before that
-    return dict(offered=False, default=False, warning=warn, reasons=reasons,
+    # where binding would touch somebody else's work (another armature) or where no limb was measured
+    off = bool(arm_mods) or bool(refused) or not finder_ok
+    return dict(offered=not refused, default=not off, warning=warn, reasons=reasons, refused=refused,
                 open_edges=round(frac, 4), weighted=weighted,
                 foreign=bool(arm_mods or weighted), armature_modifiers=arm_mods, kit_rigs=[r.name for r in kit_rigs])
 
@@ -168,7 +172,7 @@ def follow_pieces(rig, deform_names, objs):
     length = sum((b - a).length for _n, a, b in segs)
     pieces = touched = 0
     for o in objs:
-        if o.parent == rig and o.parent_type == 'BONE' or o.data.users > 1 or o.data.library is not None:
+        if o.parent == rig and o.parent_type == 'BONE' or bind_refusal(o):
             continue
         # skinned to another armature: somebody else's work
         if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):
@@ -176,12 +180,20 @@ def follow_pieces(rig, deform_names, objs):
         theirs = {g.index: rig.data.bones[g.name] for g in o.vertex_groups
                   if g.name in rig.data.bones and rig.data.bones[g.name].use_deform and g.name not in deform_names}
         M, me = o.matrix_world, o.data
+        # a piece with weights in a group the artist locked stays as it is
+        locked = {g.index for g in o.vertex_groups
+                  if g.lock_weight and g.name in rig.data.bones and rig.data.bones[g.name].use_deform}
+        locked_names = {o.vertex_groups[k].name for k in locked}
         P = [M @ v.co for v in me.vertices]
         mine = []
         for comp in _loose_pieces(me):
             pts = [P[i] for i in comp]
             size = max((max(q[k] for q in pts) - min(q[k] for q in pts)) for k in range(3))
             if size > length:
+                continue
+            if any(g.group in locked and g.weight > 0.0 for i in comp for g in me.vertices[i].groups):
+                continue
+            if any(min(segs, key=lambda s: _seg_dist(q, s[1], s[2]))[0] in locked_names for q in pts):
                 continue
             near = sum(min(_seg_dist(q, a, b) for _n, a, b in segs) < 0.14 * length for q in pts)
             if near > 0.7 * len(pts) and not _nearer_to_others(rig, me, comp, pts, segs, theirs):
@@ -191,7 +203,8 @@ def follow_pieces(rig, deform_names, objs):
         groups = {}
         for comp in mine:
             for k in theirs:          # one owner: a piece an earlier limb took followed both limbs by half
-                o.vertex_groups[k].remove(comp)
+                if k not in locked:
+                    o.vertex_groups[k].remove(comp)
             for i in comp:
                 n = min(segs, key=lambda s: _seg_dist(P[i], s[1], s[2]))[0]
                 groups.setdefault(n, []).append(i)
@@ -201,6 +214,7 @@ def follow_pieces(rig, deform_names, objs):
         if not any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers):
             m = o.modifiers.new("Armature", 'ARMATURE')
             m.object = rig
+            build._order_modifier(o, rig)
         pieces, touched = pieces + len(mine), touched + 1
     return pieces, touched
 

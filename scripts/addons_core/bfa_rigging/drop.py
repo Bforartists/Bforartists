@@ -1389,17 +1389,21 @@ def _build_from_state(context, state, defn, opts=None):
     recipe comes from the definition's data. Raises when there is nothing to build. opts (all optional): skin (bind the
     single target mesh; False = bones only), skin_foreign_ok (the artist opted in to skin a mesh that already has an
     armature or weights: only the new bones' groups are added), parent_objects (mesh objects to parent to the nearest
-    deform bone), moved (names of the anchors the artist moved), envelopes (default True)."""
+    deform bone), moved (names of the anchors the artist moved), envelopes (default True). A mesh with linked or shared
+    data is never bound (attach.bind_refusal). The loose pieces of a pile are weighted by the session
+    (attach.follow_pieces) whatever `skin` says."""
     opts = opts or {}
     t = state.get("tube")
     if state.get("kind") != "ok" or not t or not t.get("ok"):
         raise RuntimeError(rpt_("nothing to build: %s") % (state.get("reason") or rpt_("no limb under the cursor")))
     variant = state["variant"]
     targets = list(t.get("objs") or ([t["obj"]] if t.get("obj") is not None else []))
-    skin = False          # BFA - slice 7 (#7201): skin = bool(opts.get("skin", True))
+    skin = bool(opts.get("skin", True))
     body = t.get("obj")
     if body is None and len(targets) == 1 and skin:
         body = targets[0]
+    if body is not None and attach.bind_refusal(body):
+        body = None          # linked or shared mesh data: bones only, the mesh is not written
     # a group of meshes (the alien arm): the bones are built first, every mesh is skinned to them after
     multi_skin = bool(skin and len(targets) >= 2)
     if not skin or multi_skin:
@@ -1511,6 +1515,8 @@ def _build_from_state(context, state, defn, opts=None):
     if multi_skin and rep["deform_bones"]:
         mr = 1.2 * max(t["radii"])
         for o in targets:
+            if attach.bind_refusal(o):
+                continue
             ex = dict(name=o.name, groups=sorted(o.vertex_groups.keys()),
                       parent=(o.parent.name if o.parent else None, o.parent_type,
                               [list(r) for r in o.matrix_parent_inverse],
