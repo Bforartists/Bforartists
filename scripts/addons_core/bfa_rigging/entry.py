@@ -77,7 +77,7 @@ def draw_display(self, context):
     lay.prop(wm, "bfa_rig_disp_highlight")
     if wm.bfa_rig_disp_highlight:          # a checkbox that is off collapses its children
         lay.prop(wm, "bfa_rig_disp_opacity", text="Highlight opacity")
-    # BFA - slice 10 (#7201): lay.prop(wm, "bfa_rig_disp_states")
+    lay.prop(wm, "bfa_rig_disp_states")
 
 
 # --------------------------------------------------------------------------------------------- the starter armature

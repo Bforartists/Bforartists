@@ -835,6 +835,7 @@ def forget(key):
     for d in (_KEPT, HIT, HINT, FADE, LAYOUT, LAST_LINE):
         d.pop(key, None)
     FADE.pop((key, "line"), None)
+    _KEPT.pop((key, "tints"), None)
 
 
 def _draw_over(context, region, rv3d, key):
@@ -1370,14 +1371,21 @@ def _draw_tooltip(free, rect, it):
 
 
 def _legend_name(k):
-    """a handle kind"""
-    # BFA - slice 10 (#7201): "st_<state>", the tint of an asset's state (states.py)
+    """a handle kind, or "st_<state>" for the tint of an asset's state (states.py)"""
+    if k.startswith("st_"):
+        from . import states
+        return iface_("asset: %s") % iface_(states.WORDS[k[3:]])
     return iface_(KINDS[k][0])
 
 
 def _legend_mark(c, k, r, alpha):
-    # BFA - slice 10 (#7201): the mark of an asset's state (states.py)
-    draw_handle(c, k, r, alpha)
+    if not k.startswith("st_"):
+        draw_handle(c, k, r, alpha)
+        return
+    from . import states
+    col, (fill, edge) = states.colour(k[3:]), states.ALPHA[k[3:]]
+    capsule((c[0] - 0.6 * r, c[1]), (c[0] + 0.6 * r, c[1]), 0.8 * r, (*col, fill * alpha), (*col, edge * alpha),
+            1.3 * ui())
 
 
 def _hint_box(context, region, key, g):
@@ -1525,7 +1533,9 @@ BUTTONS = (
     ("bfa_rig.adjust_apply", 'PINNED', dict(parents='KEEP')),
     ("bfa_rig.adjust_cancel", 'X', {}), ("bfa_rig.asset_remove", 'TRASH', {}),
     ("bfa_rig.asset_goto", 'FORWARD', {}), ("bfa_rig.asset_goto", 'X', dict(cancel=True)),
-    # BFA - slice 10 (#7201): make_asset, part_edit, part_mark, part_test, part_done, part_cancel, part_duplicate
+    ("bfa_rig.make_asset", 'BONE_DATA', {}), ("bfa_rig.part_edit", 'GREASEPENCIL', {}),
+    ("bfa_rig.part_mark", 'ASSET_MANAGER', {}), ("bfa_rig.part_done", 'CHECKMARK', {}),
+    ("bfa_rig.part_cancel", 'X', {}), ("bfa_rig.part_duplicate", 'DUPLICATE', {}),
     # BFA - slice 11 (#7201): test_back, test_again, the wizard_* steps and picture_* buttons
 )
 

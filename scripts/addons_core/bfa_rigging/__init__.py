@@ -16,8 +16,9 @@ waiting assets and Build), ops (IK/FK switch and snap of a built rig, with their
 entries), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
 tool (the tool of Armature Edit Mode, its handlers and timer), mirror (X-Axis Mirror for assets, Mirror to Other Side,
 removing a built asset), hint (words), heard, editor (the handles: hover, press, drag, move, keys, snapping), overlay
-(what the tools draw in the viewport).
-partedit, wizard, testdrop, states, flat, flat_chain, flat_attach and flat_ui are stand-ins until their features come.
+(what the tools draw in the viewport), partedit (the details of an asset being made, and saving), partedit_ui (their
+operators, the preferences), states (which bones are an asset, saved or changed), tile (the asset's picture).
+wizard, testdrop, picture, flat, flat_chain, flat_attach and flat_ui are stand-ins until their features come.
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 
@@ -34,11 +35,12 @@ bl_info = {
 
 from . import flat, flat_chain, flat_attach, flat_ui
 from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, adjust, partedit
-from . import ops, adjust_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay, editor, tool
+from . import ops, adjust_ui, partedit_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay
+from . import editor, tool, tile, picture
 from . import states, testdrop
 
 # register() runs in this order, unregister() backwards. tool is last: its keys name operators of the others
-_REGISTER = (drop, ops, adjust_ui, shelf, wizard, entry, states, testdrop, editor, overlay, tool)
+_REGISTER = (drop, ops, adjust_ui, partedit_ui, shelf, wizard, entry, picture, states, testdrop, editor, overlay, tool)
 
 
 def register():

@@ -250,11 +250,12 @@ def definition(obj, origin="local"):
     c = read(obj)
     if c is None:
         raise KeyError(rpt_("%r is not an armature asset (it has no asset data)") % getattr(obj, "name", obj))
-    return definition_from_contract(c, origin)
+    return definition_from_contract(c, origin, obj.name)
 
 
-def definition_from_contract(c, origin="local"):
-    activate(c, c.get("name") if origin == "local" else None)
+def definition_from_contract(c, origin="local", local=None):
+    # the object of this file, not the asset's name: the two differ for an armature that kept its own name
+    activate(c, (local or c.get("name")) if origin == "local" else None)
     b = c["builder"]
     recipes = (b.get("payload") or {}).get("recipes", {}) if b["kind"] == "recipe" else {}
     variants = [dict(id=v["id"], label=v["label"]) for v in c["variants"]]

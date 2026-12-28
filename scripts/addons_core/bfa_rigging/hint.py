@@ -13,7 +13,9 @@ Buttons carry the icons their operators have in the tool settings.
 from bpy.app.translations import pgettext_iface as iface_
 
 from . import adjust as A
+from . import contract as C
 from . import mirror
+from . import partedit as P
 from . import testdrop
 
 
@@ -202,11 +204,74 @@ def _session(context):
     return out
 
 
+def _partedit(context):
+    """the guide of the asset details"""
+    ro = P.PE.get("readonly")
+    state = iface_("details (kept)") if P.PE.get("kept") else iface_("details")
+    out = said(iface_("Asset '%s'") % P.PE["c"]["name"], state,
+               iface_("Click a bone end to add a joint, then Save Asset"), room=14,
+               short=iface_("Click a bone end, then Save"),
+               lines=[(None, iface_("The list of joints and sockets is in the sidebar, tab Rig")),
+                      (None, iface_("Enter: Done   Esc: Cancel   X: remove the selected joint"))])
+    if ro:
+        out.update(next=iface_("A shipped asset: Duplicate it to change it"), short="")
+        out["buttons"] = [button(iface_("Duplicate to Edit"), "bfa_rig.part_duplicate", 'DUPLICATE', True),
+                          button(iface_("Close"), "bfa_rig.part_cancel", 'X')]
+    else:
+        # BFA - slice 11 (#7201): button(iface_("Test Drop"), "bfa_rig.part_test", 'PLAY') after Save Asset
+        out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.part_mark", 'ASSET_MANAGER', True),
+                          button(iface_("Done"), "bfa_rig.part_done", 'CHECKMARK'),
+                          button(iface_("Cancel"), "bfa_rig.part_cancel", 'X')]
+    return out
+
+
+def state_legend(context):
+    """the tints of the assets' bones, shown under the guide's words while it is pointed at"""
+    from . import entry, states
+    if not entry.disp("states"):          # no legend of tints that are switched off
+        return []
+    seen = {e["state"] for e in states.entries(context.edit_object)}
+    return ["st_" + k for k in ("saved", "changed", "editing") if k in seen]
+
+
+def _make_idle(context):
+    """the guide of Make Armature Asset while no asset is open: what the selected bones are"""
+    from . import states
+    rig = context.edit_object
+    n = sum(1 for b in rig.data.edit_bones if b.select)
+    e = states.selected_entry(context)
+    start = button(iface_("Start"), "bfa_rig.make_asset", 'BONE_DATA', e is None, n > 0)
+    edit = button(iface_("Edit Asset"), "bfa_rig.part_edit", 'GREASEPENCIL', e is not None,
+                  e is not None or C.has(rig), down=e is not None)
+    lines = [(None, iface_("Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved "
+                           "one"))]
+    if e is not None:
+        out = said(iface_("'%s' is an asset (%s)") % (e["name"], iface_(states.WORDS[e["state"]])), "",
+                   iface_("Edit Asset"), lines=lines)
+    elif not n:
+        out = said(iface_("New asset"), "", iface_("Select the bones you want to make an asset of"),
+                   short=iface_("Select the bones of the asset"), lines=lines, room=14)
+    else:
+        chosen = iface_("1 bone selected") if n == 1 else iface_("%d bones selected") % n
+        out = said(iface_("New asset"), chosen, iface_("Start"), lines=lines)
+    out.update(buttons=[start, edit], legend=state_legend(context))
+    return out
+
+
 def content(context):
     """the guide's words and buttons for this view, None where there is no guide"""
     from . import tool
-    # BFA - slice 10 (#7201): the words of Make Armature Asset (_make_idle, _partedit, state_legend; _wizard and
-    # MAKE_LOOK with slice 11) come first here, when its tool is the active one
+    if tool.make_on(context):
+        # BFA - slice 11 (#7201): with the guided steps on, _wizard(context) says them here
+        if tool.session_here(context) and tool.details_on(context):
+            out = _partedit(context)
+            # which colour is which tool's: no colour named, it is the theme's
+            out["lines"] = [*out.get("lines", ()),
+                            (None, iface_("These handles and bones are the asset you are making (Build's handles are "
+                                          "yellow)"))]
+            out["legend"] = [*out.get("legend", ()), *state_legend(context)]
+            return out
+        return _make_idle(context)
     if not tool.build_on(context):
         return None
     if not tool.session_here(context):

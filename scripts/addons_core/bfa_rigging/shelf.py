@@ -47,7 +47,8 @@ class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
     @classmethod
     def draw_context_menu(cls, context, asset, layout):
         layout.operator("bfa_rig.drop_part", text="Place Armature Asset", icon='BONE_DATA')
-        # BFA - slice 10 (#7201): partedit_ui.asset_context_menu(layout, context, asset), Edit Armature Asset
+        from . import partedit_ui
+        partedit_ui.asset_context_menu(layout, context, asset)
 
 
 def register_library():
