@@ -69,7 +69,9 @@ namespace blender {
 struct BLFDrawParams;
 struct BLFStyle;
 struct Main;
+struct Object;
 struct Scene;
+struct ScrArea;
 struct bContext;
 struct wmOperatorType;
 
@@ -99,6 +101,20 @@ enum PathColor : int {
   PATH_COLOR_SPEED = 0,
   PATH_COLOR_EVENNESS = 1,
   PATH_COLOR_PLAIN = 2,
+};
+
+/** Which frames get onion skins (#Settings::ghost_show_on). */
+enum GhostShowOn : int {
+  /** Every #Settings::ghost_step frames. */
+  GHOST_ON_FRAMES = 0,
+  /** At the keyframes, the ones the motion paths show as key points. */
+  GHOST_ON_KEYFRAMES = 1,
+};
+
+/** Which subjects get onion skins (#Settings::ghost_objects). */
+enum GhostObjects : int {
+  GHOST_OBJECTS_ACTIVE = 0,
+  GHOST_OBJECTS_SELECTED = 1,
 };
 
 enum PathRange : int {
@@ -182,6 +198,10 @@ struct Settings {
   bool hover_ghost = true;
   /** Ghosts along the whole path instead of the section around one frame. */
   bool show_all = false;
+  /** #GhostShowOn. With keyframes #ghosts_before and #ghosts_after count keys. */
+  int ghost_show_on = GHOST_ON_FRAMES;
+  /** #GhostObjects. */
+  int ghost_objects = GHOST_OBJECTS_ACTIVE;
   /** Onion skins before and after the centre frame, and the frames between two of them. */
   int ghosts_before = 3;
   int ghosts_after = 3;
@@ -272,6 +292,8 @@ struct PathData {
   bool use_head = false;
   /** Bone name, empty for the path of an object. */
   std::string bone;
+  /** Shown because it is pinned, also while its owner is not selected (#pins_resolved). */
+  bool pinned = false;
   /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
   bool editable = false;
   /** Why not, translated, for the note on the path under the pointer. Only set while editing is on
@@ -357,6 +379,35 @@ void settings_undo_pre(Main &bmain);
 void settings_undo_post(Main &bmain);
 void settings_undo_clear();
 
+/* Pinned paths, anim_motion_view_settings.cc. A pinned bone or object keeps its path while it is
+ * not selected. */
+
+/** One pinned path whose owner exists. */
+struct Pin {
+  Object *ob = nullptr;
+  /** Empty for the path of the object. */
+  std::string bone;
+};
+
+/** The pins of \a scene whose bone or object exists, in the order they were made, no duplicates.
+ * Those of deleted owners are left out, not removed: undo or a missing library may bring them
+ * back. */
+Vector<Pin> pins_resolved(Main &bmain, const Scene &scene);
+/** True when \a scene stores a pin, also one that resolves to nothing. */
+bool pins_exist(const Scene &scene);
+/** Pin or unpin one path. False when nothing changed. */
+bool pin_set(Main &bmain, Scene &scene, Object &ob, const std::string &bone, bool pinned);
+bool pins_clear(Scene &scene);
+/** Take the marks off the duplicates of pinned objects and bones, while the pinned one is there
+ * to tell them apart: a copy must not take over the pin when the pinned one is deleted. */
+void pins_drop_copies(Main &bmain, const Scene &scene);
+/** After loading and before saving: write the present names of the owners into the pins and mark
+ * the owners again, so that a later rename finds them. */
+void pins_refresh(Main &bmain);
+/** After loading: remove the pins of owners that were deleted, there is no undo that could bring
+ * them back. Those of missing libraries stay. */
+void pins_drop_dead(Main &bmain);
+
 /* Runtime, anim_motion_view.cc. */
 
 /** A setting was changed from the UI or Python: start or stop with the switch, and redraw. */
@@ -365,8 +416,10 @@ void settings_changed(bContext *C, Scene &scene);
  * Empty when nothing is missing or Motion View does not run. */
 std::string notices_get(const Scene &scene);
 /** Why the path under the pointer can't be edited, translated, empty over an editable path or
- * none. Apart from #notices_get: it follows the mouse and would make the sidebar panel jump. */
-std::string pointer_note_get(const Scene &scene);
+ * none. Apart from #notices_get: it follows the mouse and would make the sidebar panel jump.
+ * Only for the \a area under the pointer: the reason can be a switch of that view (Show Gizmos),
+ * in another view with other switches it would be wrong. */
+std::string pointer_note_get(const Scene &scene, const ScrArea *area);
 /**
  * The cache state and the notices (#notices_get) as lines of the 3D view's text at the top left,
  * below the view name and statistics, drawn over the paths. Called once, by a hook in

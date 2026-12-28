@@ -1728,8 +1728,6 @@ void ED_spacetype_view3d()
   art->cursor = view3d_main_region_cursor;
   art->lock = REGION_DRAW_LOCK_ALL;
   BLI_addhead(&st->regiontypes, art);
-  /* BFA - Motion View: paths stay editable with viewport gizmos hidden, see the callback. */
-  ED_region_draw_cb_activate(art, view3d_motion_path_draw_cb, nullptr, REGION_DRAW_POST_VIEW);
 
   /* regions: list-view/buttons */
   art = MEM_new_zeroed<ARegionType>("spacetype view3d buttons region");

@@ -186094,8 +186094,8 @@ msgid "Memory (MB)"
 msgstr "メモリ (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the onion skins of one character, 0 is no limit"
-msgstr "キャラクター1体分のオニオンスキン用メモリ。0は無制限"
+msgid "Memory for all onion skins together, 0 is no limit"
+msgstr "すべてのオニオンスキン合計のメモリ。0は無制限"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -186774,3 +186774,99 @@ msgstr "NLAストリップによって動いています"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "親に追従しています"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "表示位置"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "オニオンスキンの位置。キーフレームの場合、前と後はキーの数です"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "オニオンスキンを表示するオブジェクト"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "数フレームごとのオニオンスキン"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "キーフレーム上のオニオンスキン"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "アクティブなオブジェクトまたはキャラクターのみ"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "選択中のすべてのオブジェクトやキャラクター（最大オブジェクト数まで）"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "パスのピン留め"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "ポイントメニューを開いたパスはピン留めされています"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "先にボーンかオブジェクトを選択してください"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "このパスはすでにピン留めされています"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "このパスはピン留めされていません"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "ピン留めされたパスはありません"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "キーフレームがありません"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "パスをピン留め"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "パスのピン留めを解除"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "ピン留めしたパスをクリア"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "他のものを選択しても、選択中のボーンやオブジェクトのモーションパスを表示し続けます"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "すべてのモーションパスのピン留めを解除し、選択中のものだけパスを表示します"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "メニューのポイント"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "メニューを開いたポイントのパス"
+
+# BFA - machine translated, please review
+msgid "Motion View: Memory (MB) is too low for one onion skin"
+msgstr "モーションビュー：メモリ (MB) が小さすぎてオニオンスキンを1つも保持できません"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "「ギズモを表示」がオフです"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "モーションパスを編集するには、このビューのギズモを表示してください"

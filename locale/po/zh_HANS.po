@@ -185243,8 +185243,8 @@ msgid "Memory (MB)"
 msgstr "内存 (MB)"
 
 # BFA - machine translated, please review
-msgid "Memory for the onion skins of one character, 0 is no limit"
-msgstr "单个角色洋葱皮占用的内存，0 为不限制"
+msgid "Memory for all onion skins together, 0 is no limit"
+msgstr "所有洋葱皮合计占用的内存，0 为不限制"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -185923,3 +185923,99 @@ msgstr "由 NLA 片段带动"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "跟随其父级"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "显示位置"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "洋葱皮的位置。使用关键帧时，之前和之后按关键帧数计"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "哪些物体显示洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "每隔几帧显示洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "在关键帧上显示洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "仅活动物体或角色"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "所有选中的物体或角色，最多为最大物体数"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "路径已固定"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "打开点菜单的路径已固定"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "请先选择骨骼或物体"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "该路径已固定"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "该路径未固定"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "没有固定的路径"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "没有关键帧"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "固定路径"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "取消固定路径"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "清除固定路径"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "选择其他对象后，仍在屏幕上保留所选骨骼或物体的运动路径"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "取消固定所有运动路径，仅所选项保留路径"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "菜单点"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "打开菜单的点所在路径"
+
+# BFA - machine translated, please review
+msgid "Motion View: Memory (MB) is too low for one onion skin"
+msgstr "运动视图：内存 (MB) 太小，放不下一层洋葱皮"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "“显示操控器”已关闭"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "请在此视图中显示操控器以编辑运动路径"

@@ -79,6 +79,9 @@ Vector<PathHandle> column_handles(Object &ob,
                                   motion_cache::Handle cache,
                                   Span<std::string> bone_names);
 
+/** The bones or objects the selection shows paths of, as the object and the bone name. */
+Vector<std::pair<Object *, std::string>> selected_paths(bContext *C);
+
 /* Selection and key operations of the operators. All return false when nothing changed. */
 
 bool select_column(bContext *C, const KeyRef &ref, bool toggle, bool keep_selected);

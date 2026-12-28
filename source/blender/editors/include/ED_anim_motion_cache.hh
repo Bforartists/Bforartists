@@ -331,6 +331,8 @@ struct Stats {
   double ema_frame_ms[2] = {0.0, 0.0};
   bool graph_has_nla = false;
   int64_t mesh_budget_bytes = 0;
+  /** The budget refused a wanted mesh frame. */
+  bool mesh_full = false;
   bool capture_weights = false;
   int64_t caches_total = 0;
   /** Time spent inspecting graphs before evaluation, and how often. */
@@ -351,6 +353,11 @@ int caches_num();
 /** False when the pose of the subject must not be evaluated privately (nothing is cached). True
  * for a dead handle and before the first graph was built. */
 bool is_cacheable(Handle handle);
+
+/** True when the last mesh frame built was larger than the whole budget: no onion skin of the
+ * subject can be kept. Stays true until the budget grows or all meshes are dropped (a change to
+ * the whole mesh, a key edit drops only its range), the next frame built then tells again. */
+bool mesh_over_budget(Handle handle);
 /** The objects left out of the meshes, or the reasons why the subject is not cacheable. */
 Vector<Exclusion> exclusions(Handle handle);
 

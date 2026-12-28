@@ -1895,6 +1895,8 @@ void ED_operatortypes_anim()
   WM_operatortype_append(ANIM_OT_motion_path_smooth);
   WM_operatortype_append(ANIM_OT_motion_path_key_insert);
   WM_operatortype_append(ANIM_OT_motion_path_key_delete);
+  WM_operatortype_append(ANIM_OT_motion_path_pin);       /* BFA - Motion View: pinned paths. */
+  WM_operatortype_append(ANIM_OT_motion_path_pin_clear); /* BFA - Motion View: pinned paths. */
   WM_operatortype_append(ANIM_OT_motion_path_handle_type);
   ed::motion_view::register_callbacks();
 

@@ -19,9 +19,9 @@
  * frame. Anywhere else the active tool works as always. The hover highlight of the runtime follows
  * the same decision (#edit_pick_report).
  *
- * Motion View is an overlay: it follows Show Overlays, not Show Gizmos. The window manager picks
- * the gizmo also in a view with gizmos hidden but does not draw it there, a region draw callback
- * does that (#view3d_motion_path_draw_cb).
+ * The gizmo is the editing half of Motion View: it is only there with Show Overlays and Show
+ * Gizmos (#view_edits_motion). The window manager would pick it also with gizmos hidden, its poll
+ * keeps it out.
  *
  * The group is linked before the transform gizmo groups (`space_view3d.cc`): the window manager
  * stops at the first gizmo that answers, so this one looks for their handles itself
@@ -478,8 +478,6 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   GPU_blend(GPU_BLEND_NONE);
 }
 
-/* No look at #V3D_GIZMO_HIDE, unlike other gizmo groups: the path is an overlay, not a tool gizmo,
- * and stays editable with viewport gizmos hidden (see #view3d_motion_path_draw_cb). */
 bool motion_path_group_poll(const bContext *C, wmGizmoGroupType * /*gzgt*/)
 {
   return CTX_wm_view3d(C) && ed::motion_view::path_edit_available(C);
@@ -497,26 +495,6 @@ wmKeyMap *motion_path_setup_keymap(const wmGizmoGroupType * /*gzgt*/, wmKeyConfi
 }
 
 }  // namespace
-
-void view3d_motion_path_draw_cb(const bContext *C, ARegion *region, void * /*arg*/)
-{
-  const View3D *v3d = CTX_wm_view3d(C);
-  wmGizmoMap *gzmap = region->runtime->gizmo_map;
-  /* With viewport gizmos shown the window manager draws the gizmo itself. */
-  if (!v3d || !(v3d->gizmo_flag & V3D_GIZMO_HIDE) || !gzmap || !motion_path_group_poll(C, nullptr))
-  {
-    return;
-  }
-  wmGizmoGroup *group = WM_gizmomap_group_find(gzmap, "VIEW3D_GGT_motion_path");
-  if (!group) {
-    return;
-  }
-  /* The window manager creates gizmos only when it draws them, and picks only created ones. */
-  WM_gizmogroup_ensure_init(C, group);
-  for (wmGizmo &gz : group->gizmos) {
-    motion_path_draw(C, &gz);
-  }
-}
 
 namespace ed::motion_view {
 
@@ -544,7 +522,8 @@ void draw_view_status(const bContext *C,
     return;
   }
   std::string text = snapshot->status;
-  for (const std::string &notes : {notices_get(*scene), pointer_note_get(*scene)}) {
+  for (const std::string &notes : {notices_get(*scene), pointer_note_get(*scene, CTX_wm_area(C))})
+  {
     if (!notes.empty()) {
       text += (text.empty() ? "" : "\n") + notes;
     }

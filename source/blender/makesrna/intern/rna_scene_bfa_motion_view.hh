@@ -27,6 +27,7 @@
 #  include "RNA_access.hh"
 #  include "RNA_prototypes.hh"
 
+#  include "ED_anim_motion_path.hh"
 #  include "ED_anim_motion_view.hh"
 
 namespace blender {
@@ -105,6 +106,8 @@ BFA_MV_VALUE(max_objects, max_objects, int)
 BFA_MV_VALUE(ghosts, ghosts, bool)
 BFA_MV_VALUE(hover_ghost, hover_ghost, bool)
 BFA_MV_VALUE(show_all, show_all, bool)
+BFA_MV_VALUE(ghost_show_on, ghost_show_on, int)
+BFA_MV_VALUE(ghost_objects, ghost_objects, int)
 BFA_MV_VALUE(ghosts_before, ghosts_before, int)
 BFA_MV_VALUE(ghosts_after, ghosts_after, int)
 BFA_MV_VALUE(ghost_step, ghost_step, int)
@@ -137,6 +140,11 @@ BFA_MV_VALUE(onion_fade, onion_fade, float)
 
 #  undef BFA_MV_VALUE
 #  undef BFA_MV_COLOR
+
+static bool rna_BFAMotionView_point_pinned_get(PointerRNA * /*ptr*/)
+{
+  return ed::motion_view::menu_point_pinned();
+}
 
 static void rna_BFAMotionView_notices_get(PointerRNA *ptr, char *value)
 {
@@ -224,6 +232,14 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
       {0, "SPEED", 0, "Speed", "Slow is cool, fast is warm"},
       {1, "EVENNESS", 0, "Evenness", "Smooth is green, jumpy is red"},
       {2, "PLAIN", 0, "Plain", "One color for the whole path"},
+  };
+  static const EnumPropertyItem show_on_items[] = {
+      {0, "FRAMES", 0, "Frames", "Onion skins every few frames"},
+      {1, "KEYFRAMES", 0, "Keyframes", "Onion skins at the keyframes"},
+  };
+  static const EnumPropertyItem objects_items[] = {
+      {0, "ACTIVE", 0, "Active", "Only the active object or character"},
+      {1, "SELECTED", 0, "Selected", "Every selected object or character, up to Max Objects"},
   };
   static const EnumPropertyItem path_range_items[] = {
       {0, "SCENE", 0, "Scene Range", "The whole playback range"},
@@ -323,6 +339,15 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                "Distance per frame that gets the warmest color, 0 is automatic");
 
   BFA_MV_BOOL(ghosts, true, "Onion Skin", "See-through copies of the character at other frames");
+  BFA_MV_PROP(add_enum,
+              ghost_show_on,
+              "Show On",
+              "Where the onion skins are. With Keyframes, Before and After count keys")
+      .items(show_on_items)
+      .default_value(0);
+  BFA_MV_PROP(add_enum, ghost_objects, "Objects", "Which objects get onion skins")
+      .items(objects_items)
+      .default_value(0);
   BFA_MV_INT(
       ghosts_before, 3, 0, 50, 12, "Before", "Number of onion skins before the current frame");
   BFA_MV_INT(ghosts_after, 3, 0, 50, 12, "After", "Number of onion skins after the current frame");
@@ -390,7 +415,7 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
              65536,
              4096,
              "Memory (MB)",
-             "Memory for the onion skins of one character, 0 is no limit");
+             "Memory for all onion skins together, 0 is no limit");
   BFA_MV_INT(max_objects, 32, 1, 256, 256, "Max Objects", "Most objects that get paths at once");
   BFA_MV_BOOL(status_text,
               true,
@@ -464,6 +489,13 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
                2.0f,
                "Transition Time",
                "Seconds onion skins take to appear and go away");
+
+  /* For the menu of a path point, which has the point only in C++. */
+  srna.add_bool("point_pinned")
+      .funcs("rna_BFAMotionView_point_pinned_get")
+      .editable(false)
+      .label("Path Pinned")
+      .description("The path the point menu was opened on is pinned");
 
   srna.add_string("notices")
       .funcs("rna_BFAMotionView_notices_get", "rna_BFAMotionView_notices_length", nullptr)

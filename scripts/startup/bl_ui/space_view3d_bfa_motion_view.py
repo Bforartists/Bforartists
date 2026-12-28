@@ -38,14 +38,9 @@ def draw_header_button(row, context):
     sub.active = overlay.show_overlays and overlay.show_motion_paths
     sub.prop(settings, "enabled", text="", icon='ONIONSKIN_ON', toggle=True)
     arrow = sub.row(align=True)
-    arrow.active = settings.enabled
+    # Not just greyed: the drop-down has no switch of its own, the button next to it is the one switch.
+    arrow.enabled = settings.enabled
     arrow.popover(panel="VIEW3D_PT_bfa_motion_view_popover", text="")
-
-
-def draw_menu_switch(layout):
-    """The on/off switch as a checkbox, next to the motion path entries of a menu."""
-    # Not an argument: the menus that call this do not use their context, their signature stays Blender's.
-    layout.prop(bpy.context.scene.bfa_motion_view, "enabled")
 
 
 class SwitchEntry:
@@ -61,7 +56,8 @@ class SwitchEntry:
 
 
 def draw_menu_entries(layout):
-    draw_menu_switch(layout)
+    # BFA - No checkbox: menus have operators. The header button is the switch.
+    layout.operator("anim.bfa_motion_view_run", text="Motion View", icon='ONIONSKIN_ON')
     layout.operator("anim.bfa_motion_view_bake", icon='BAKE')
     layout.menu("VIEW3D_MT_motion_path_keys")
 
@@ -82,6 +78,12 @@ class VIEW3D_MT_motion_path_point(Menu):
         _draw_path_smooth(layout)
         layout.separator()
         _draw_path_select(layout)
+        layout.separator()
+        pinned = _context.scene.bfa_motion_view.point_pinned
+        pin = layout.operator("anim.motion_path_pin", text="Unpin Path" if pinned else "Pin Path",
+                              icon='UNPINNED' if pinned else 'PINNED')
+        pin.action = 'UNPIN' if pinned else 'PIN'
+        pin.point = True
 
 
 class VIEW3D_MT_motion_path_keys(Menu):
@@ -97,6 +99,10 @@ class VIEW3D_MT_motion_path_keys(Menu):
                         icon='KEYFRAMES_INSERT').current_frame = True
         layout.operator("anim.motion_path_key_delete", icon='KEYFRAMES_REMOVE')
         _draw_path_smooth(layout)
+        layout.separator()
+        layout.operator("anim.motion_path_pin", text="Pin Path", icon='PINNED').action = 'PIN'
+        layout.operator("anim.motion_path_pin", text="Unpin Path", icon='UNPINNED').action = 'UNPIN'
+        layout.operator("anim.motion_path_pin_clear", icon='CLEAR')
 
 
 # For the Tool Shelf, which has no enum entries.
@@ -148,6 +154,9 @@ def _value_width(data, prop, number):
     return _text_width(iface_(name, rna.translation_context)) + 32
 
 
+# BFA - Options that depend on a checkbox or a choice are not drawn while they do not apply, they are never greyed
+# out: Bforartists collapses them, which also keeps the panels short. The children of a switched off checkbox are
+# hidden below it (`_Options.switch()`, `_section()`).
 class _Options:
     """A column of options that knows its width, so that no label or value is cut off."""
 
@@ -163,12 +172,6 @@ class _Options:
         row = self.layout.row()
         row.separator(factor=2.0)
         return _Options(row.column(), self.width - _INDENT, self.line - _INDENT)
-
-    def enabled_if(self, condition):
-        """A column that is greyed out where `condition` is false, its fields stay where they are."""
-        column = self.layout.column()
-        column.active = condition
-        return _Options(column, self.width, self.line, self.number)
 
     def aligned(self, data, *props):
         """This column with the fields of `props` starting at one place, also where one of their labels is
@@ -255,10 +258,10 @@ def draw_paths_settings(col, settings, wide):
     display = col.section("paths_display", text="Display")
     if display:
         display.field(settings, "path_range")
-        # Fields that an enum choice does not use are greyed out, not hidden: the layout stays put.
-        left, right = display.enabled_if(settings.path_range == 'AROUND').pair(wide)
-        left.field(settings, "path_before")
-        right.field(settings, "path_after")
+        if settings.path_range == 'AROUND':
+            left, right = display.pair(wide)
+            left.field(settings, "path_before")
+            right.field(settings, "path_after")
         stacked = display.aligned(settings, "path_alpha", "path_thickness")
         stacked.field(settings, "path_alpha", slider=True)
         stacked.field(settings, "path_thickness")
@@ -270,7 +273,8 @@ def draw_paths_settings(col, settings, wide):
     colors = col.section("paths_colors", default_closed=True, text="Colors")
     if colors:
         colors.field(settings, "path_color")
-        colors.enabled_if(settings.path_color != 'PLAIN').field(settings, "speed_scale")
+        if settings.path_color != 'PLAIN':
+            colors.field(settings, "speed_scale")
 
     edit = col.section("paths_edit", default_closed=True, data=settings, prop="path_edit")
     if edit:
@@ -293,24 +297,29 @@ def draw_rotation_settings(col, settings):
         row.prop(settings, "rotation_axis_" + axis, toggle=True)
     col.field(settings, "rotation_axes_size", text="Size")
     col.field(settings, "rotation_range")
-    col.enabled_if(settings.rotation_range == 'AROUND').field(settings, "rotation_frames")
+    if settings.rotation_range == 'AROUND':
+        col.field(settings, "rotation_frames")
     col.switch(settings, "axis_tracers")
     if settings.axis_tracers:
         col.children().field(settings, "tracer_color")
 
 
 def draw_onion_settings(col, settings, wide):
+    col.field(settings, "ghost_objects")
     frames = col.section("onion_frames", text="Frames")
     if frames:
+        frames.field(settings, "ghost_show_on")
         frames.switch(settings, "show_all")
         if settings.show_all:
             frames.children().field(settings, "show_all_max")
         stacked = frames.aligned(settings, "ghosts_before", "ghosts_after", "ghost_step")
         # Show All has its own frames, before and after do not count then.
-        around = stacked.enabled_if(not settings.show_all)
-        around.field(settings, "ghosts_before")
-        around.field(settings, "ghosts_after")
-        stacked.field(settings, "ghost_step")
+        if not settings.show_all:
+            stacked.field(settings, "ghosts_before")
+            stacked.field(settings, "ghosts_after")
+        # Keyframes have their own spacing.
+        if settings.ghost_show_on == 'FRAMES':
+            stacked.field(settings, "ghost_step")
         frames.layout.prop(settings, "ghosts_playback")
 
     display = col.section("onion_display", default_closed=True, text="Display")
@@ -318,31 +327,35 @@ def draw_onion_settings(col, settings, wide):
         display.field(settings, "ghost_opacity", slider=True)
         display.field(settings, "onion_fade")
         display.switch(settings, "ghost_fade", "ghost_falloff")
-        display.switch(settings, "hover_ghost")
-        if settings.hover_ghost:
-            sub = display.children()
-            sub.field(settings, "pick_radius")
-            # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
-            sub.field(settings, "hover_fade_in", text="Fade In")
-            sub.field(settings, "hover_fade_out", text="Fade Out")
+        # It is shown for the point of a path under the mouse.
+        if settings.paths:
+            display.switch(settings, "hover_ghost")
+            if settings.hover_ghost:
+                sub = display.children()
+                sub.field(settings, "pick_radius")
+                # Short labels, the checkbox above says what fades. One per row: side by side they are cut off.
+                sub.field(settings, "hover_fade_in", text="Fade In")
+                sub.field(settings, "hover_fade_out", text="Fade Out")
 
     colors = col.section("onion_colors", default_closed=True, text="Colors")
     if colors:
         colors.layout.prop(settings, "heat_ghosts")
         # The heat map replaces the before and after colors.
-        custom = colors.enabled_if(not settings.heat_ghosts)
-        custom.switch(settings, "ghost_custom_colors")
-        if settings.ghost_custom_colors:
-            fields = custom.children()
-            fields.field(settings, "ghost_color_before")
-            fields.field(settings, "ghost_color_after")
+        if not settings.heat_ghosts:
+            colors.switch(settings, "ghost_custom_colors")
+            if settings.ghost_custom_colors:
+                fields = colors.children()
+                fields.field(settings, "ghost_color_before")
+                fields.field(settings, "ghost_color_after")
 
 
 def draw_performance_settings(col, settings):
-    col.field(settings, "ghost_shading")
-    col.field(settings, "ghost_subdiv_cap")
+    if settings.ghosts:
+        col.field(settings, "ghost_shading")
+        col.field(settings, "ghost_subdiv_cap")
     col.field(settings, "max_objects")
-    col.field(settings, "mesh_budget_mb")
+    if settings.ghosts:
+        col.field(settings, "mesh_budget_mb")
     col.layout.prop(settings, "status_text")
 
 
@@ -388,17 +401,17 @@ def draw_all_settings(layout, context, width):
 
     # The drop-down and a widened sidebar have room for two columns, a sidebar at its default width not.
     wide = width >= 200
-    top = layout.column()
-    top.active = settings.enabled
-    col = _section(top, "paths", data=settings, prop="paths")
-    if col:
-        draw_paths_settings(_Options(col, width, width * _LINE), settings, wide)
-    col = _section(top, "onion", data=settings, prop="ghosts")
-    if col:
-        draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
-    col = _section(layout, "performance", default_closed=True, text="Performance")
-    if col:
-        draw_performance_settings(_Options(col, width, width * _LINE), settings)
+    # Switched off there is nothing to set up, only Blender's own motion paths work without it.
+    if settings.enabled:
+        col = _section(layout, "paths", data=settings, prop="paths")
+        if col:
+            draw_paths_settings(_Options(col, width, width * _LINE), settings, wide)
+        col = _section(layout, "onion", data=settings, prop="ghosts")
+        if col:
+            draw_onion_settings(_Options(col, width, width * _LINE), settings, wide)
+        col = _section(layout, "performance", default_closed=True, text="Performance")
+        if col:
+            draw_performance_settings(_Options(col, width, width * _LINE), settings)
     col = _section(layout, "legacy", default_closed=True, text="Legacy Motion Path")
     if col:
         draw_legacy_settings(col, context)

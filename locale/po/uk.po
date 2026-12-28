@@ -104898,8 +104898,8 @@ msgid "Memory (MB)"
 msgstr "Пам'ять (МБ)"
 
 # BFA - machine translated, please review
-msgid "Memory for the onion skins of one character, 0 is no limit"
-msgstr "Пам'ять для кальки одного персонажа, 0 — без обмеження"
+msgid "Memory for all onion skins together, 0 is no limit"
+msgstr "Пам'ять для всієї кальки разом, 0 — без обмеження"
 
 # BFA - machine translated, please review
 msgid "Max Objects"
@@ -105578,3 +105578,99 @@ msgstr "Рухається смугою НЛА"
 # BFA - machine translated, please review
 msgid "It follows its parent"
 msgstr "Слідує за батьківським об'єктом"
+
+# BFA - machine translated, please review
+msgid "Show On"
+msgstr "Показувати на"
+
+# BFA - machine translated, please review
+msgid "Where the onion skins are. With Keyframes, Before and After count keys"
+msgstr "Де розташовані цибулеві шари. Для ключових кадрів «До» і «Після» рахують ключі"
+
+# BFA - machine translated, please review
+msgid "Which objects get onion skins"
+msgstr "Для яких об'єктів показувати цибулеві шари"
+
+# BFA - machine translated, please review
+msgid "Onion skins every few frames"
+msgstr "Цибулеві шари через кілька кадрів"
+
+# BFA - machine translated, please review
+msgid "Onion skins at the keyframes"
+msgstr "Цибулеві шари на ключових кадрах"
+
+# BFA - machine translated, please review
+msgid "Only the active object or character"
+msgstr "Лише активний об'єкт або персонаж"
+
+# BFA - machine translated, please review
+msgid "Every selected object or character, up to Max Objects"
+msgstr "Усі виділені об'єкти або персонажі, не більше «Макс. об'єктів»"
+
+# BFA - machine translated, please review
+msgid "Path Pinned"
+msgstr "Траєкторію закріплено"
+
+# BFA - machine translated, please review
+msgid "The path the point menu was opened on is pinned"
+msgstr "Траєкторію, на якій відкрито меню, закріплено"
+
+# BFA - machine translated, please review
+msgid "Select a bone or object first"
+msgstr "Спочатку виділіть кістку або об'єкт"
+
+# BFA - machine translated, please review
+msgid "The path is already pinned"
+msgstr "Траєкторію вже закріплено"
+
+# BFA - machine translated, please review
+msgid "The path is not pinned"
+msgstr "Траєкторію не закріплено"
+
+# BFA - machine translated, please review
+msgid "No path is pinned"
+msgstr "Немає закріплених траєкторій"
+
+# BFA - machine translated, please review
+msgid "no keyframes"
+msgstr "немає ключових кадрів"
+
+# BFA - machine translated, please review
+msgid "Pin Path"
+msgstr "Закріпити траєкторію"
+
+# BFA - machine translated, please review
+msgid "Unpin Path"
+msgstr "Відкріпити траєкторію"
+
+# BFA - machine translated, please review
+msgid "Clear Pinned Paths"
+msgstr "Очистити закріплені траєкторії"
+
+# BFA - machine translated, please review
+msgid "Keep the motion path of the selected bones or objects on screen after you select something else"
+msgstr "Залишає на екрані траєкторію виділених кісток або об'єктів, коли ви виділяєте інше"
+
+# BFA - machine translated, please review
+msgid "Unpin all motion paths, only the selection keeps its paths"
+msgstr "Відкріплює всі траєкторії, свої зберігає лише виділення"
+
+# BFA - machine translated, please review
+msgid "Menu Point"
+msgstr "Точка меню"
+
+# BFA - machine translated, please review
+msgid "The path of the point the menu was opened on"
+msgstr "Траєкторія точки, на якій відкрито меню"
+
+# BFA - machine translated, please review
+msgid "Motion View: Memory (MB) is too low for one onion skin"
+msgstr "Огляд руху: Пам'ять (МБ) замала для однієї кальки"
+
+# BFA - machine translated, please review
+msgid "Show Gizmos is off"
+msgstr "«Показ гізмо» вимкнено"
+
+# BFA - machine translated, please review
+msgid "Show the gizmos of this view to edit motion paths"
+msgstr "Увімкніть гізмо в цьому вікні, щоб редагувати траєкторії руху"
