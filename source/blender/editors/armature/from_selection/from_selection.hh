@@ -80,6 +80,8 @@ struct Part {
 
   /* Filled by #prepare_parts. */
   from_mesh::OrientedBox box;
+  /** BFA - diagonal bones (#7381): the box the bone lies in: `box`, or the bounding box. */
+  from_mesh::OrientedBox bone_box;
   float3 lo = float3(0.0f), hi = float3(0.0f);
   float volume = 0.0f;
   std::unique_ptr<from_mesh::SurfaceBVH> bvh;
@@ -163,7 +165,8 @@ void warn_rest(Lines &lines);
 bool is_flat(const float4x4 &matrix);
 /** Why \a ob must keep its old parent: something visible comes from that parent. Else null. */
 const char *parent_is_needed(const Object &ob);
-/** World space surface of an evaluated object: its mesh, else the box of its data, else nothing. */
+/** World space surface of an evaluated object: its mesh, else the box of its data, else nothing.
+ */
 void read_shape(const Object &ob_eval, Vector<float3> &r_points, Vector<int3> &r_tris);
 
 /** \} */

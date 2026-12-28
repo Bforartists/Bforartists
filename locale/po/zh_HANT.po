@@ -116316,6 +116316,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "外形：方塊 - 網格由盒子組成"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "外形：分離部件 - 許多盒狀部件"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "外形：分離部件 - 帶直角邊緣的薄部件"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "外形：團塊 - 單一厚實的團塊"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "外形：團塊 - 由幾個大部件組成的角色"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "外形：方塊 - 部分更改的選項不適用"
 

@@ -2636,6 +2636,19 @@ static std::string summary_method_text(const RigResult &rig)
     case FallbackKind::None:
       break;
   }
+  /* BFA - a rule of Shape Auto (#7373): say why, the user chose Auto. */
+  if (rig.auto_rule == AutoRule::BoxParts && rig.method == "PIECES") {
+    return RPT_("Shape: Separate Pieces - many box-like parts");
+  }
+  if (rig.auto_rule == AutoRule::Thing && rig.method == "PIECES") {
+    return RPT_("Shape: Separate Pieces - thin parts with square edges");
+  }
+  if (rig.auto_rule == AutoRule::Lump && rig.method == "BLOB") {
+    return RPT_("Shape: Blob - one thick lump");
+  }
+  if (rig.auto_rule == AutoRule::Shells && rig.method == "BLOB") {
+    return RPT_("Shape: Blob - a character of several large parts");
+  }
   if (rig.method == "PIECES") {
     /* BFA - rigid parts (#7373): said why, so that switching Weights visibly rebuilds the rig. */
     return rig.pieces_for_rigid_weights ?

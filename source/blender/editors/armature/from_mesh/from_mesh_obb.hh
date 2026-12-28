@@ -35,6 +35,9 @@ struct OrientedBox {
    * side is its own axis, so the box axes turn with float noise.
    */
   bool ball = false;
+  /** BFA - diagonal bones (#7381): the principal axes of the surface, filled by #fit_oriented_box.
+   * The normal of a mirror plane is always one of them, whichever way the shape was turned. */
+  float3 principal[3] = {float3(0.0f), float3(0.0f), float3(0.0f)};
 
   float volume() const
   {
@@ -55,6 +58,9 @@ OrientedBox fit_oriented_box(const TriMeshRef &mesh, Span<int> tri_ids);
  * vector \a spin (the axes are not sorted by length).
  */
 OrientedBox box_around_points(Span<float3> points, const float3 &spin);
+
+/** Longest side first (a stable sort: equal sides keep their order). */
+void sort_by_extent(OrientedBox &box);
 
 /* BFA - shared with Armature from Selection (#7381). */
 

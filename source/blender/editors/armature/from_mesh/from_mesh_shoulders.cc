@@ -77,15 +77,22 @@ constexpr float SLIVER = 0.5f;
 constexpr float NECK_OF_ARM = 0.35f;
 /** ... when the arm shows again within this many steps. */
 constexpr int GAP_STEPS = 4;
+/** BFA - shoulders of tapered arms (#7373): an arm that gets thicker all the way up to a slim body
+ * (a T pose, low poly) is never #MERGE times its median, so the walk goes on into the chest. There
+ * the armpit is where the section is this much thicker than the taper of the arm explains ... */
+constexpr float ARMPIT_FLARE = 1.06f;
+/** ... which is measured over this many sections. */
+constexpr int TAPER_STEPS = 6;
 /** The clavicle starts near the midline, a little below the joint (both as shares of the distance
  * of the joint from the midline; the median of the reference rigs). */
 constexpr float CLAVICLE_START = 0.15f, CLAVICLE_DROP = 0.08f;
 /** The upper arm is at least this many forearms long. */
 constexpr float UPPER_PER_FORE_MIN = 0.6f;
-/* BFA - polish round 13 (#7373): the chain's elbow is the middle of its whole line, the way through
- * the body included, so on a long way it lies on the upper arm and the checks against it refuse a
- * good armpit. Then the joint is still taken when it stands where only a shoulder stands: at least
- * this share of the body height up (MakeHuman reference bodies 0.77 to 0.82, a hanging elbow 0.64 to 0.69) ... */
+/* BFA - polish round 13 (#7373): the chain's elbow is the middle of its whole line, the way
+ * through the body included, so on a long way it lies on the upper arm and the checks against it
+ * refuse a good armpit. Then the joint is still taken when it stands where only a shoulder stands:
+ * at least this share of the body height up (MakeHuman reference bodies 0.77 to 0.82, a hanging
+ * elbow 0.64 to 0.69) ... */
 constexpr float SURE_HEIGHT = 0.7f;
 /** ... and at most this share of the height beside the middle (shoulders 0.10 to 0.11, the elbows
  * of an A or T pose from 0.15). */
@@ -122,8 +129,9 @@ constexpr float MIRROR_REACH = 2.5f;
  * People have 0.08 to 0.16; the thumb of an upside down hand that stands on two fingers has
  * 0.063. */
 constexpr float SHOULDER_WIDTH_MIN = 0.07f;
-/** The chest and the head (or the mirror plane) agree within this share of the body height. Upright
- * characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to 0.12. */
+/** The chest and the head (or the mirror plane) agree within this share of the body height.
+ * Upright characters are off by 0.001, heads tilted by 25 degrees and bodies that lean by 0.015 to
+ * 0.12. */
 constexpr float MIRROR_OFF_MIDDLE = 0.01f;
 
 /** The surface the arm is measured on: the analysed mesh and the shells left out of it (a sleeve
@@ -151,6 +159,23 @@ struct Walk {
   /** The walk ended because the arm ran into the body. */
   bool merged = false;
 };
+
+/** BFA - shoulders of tapered arms (#7373), see #ARMPIT_FLARE: how many sections of the walk are
+ * arm and not body. All of them when the arm does not flare. */
+int sections_before_flare(const Walk &walk)
+{
+  for (int i = TAPER_STEPS + 1; i < walk.area.size(); i++) {
+    const float last = std::sqrt(walk.area[i - 1]);
+    const float before = std::sqrt(walk.area[i - 1 - TAPER_STEPS]);
+    const float along = math::distance(walk.path[i - 1], walk.path[i - 1 - TAPER_STEPS]);
+    const float taper = along > 0.0f ? std::max(last - before, 0.0f) / along : 0.0f;
+    const float expected = last + taper * math::distance(walk.path[i], walk.path[i - 1]);
+    if (std::sqrt(walk.area[i]) > ARMPIT_FLARE * expected) {
+      return i;
+    }
+  }
+  return walk.area.size();
+}
 
 float median_radius(Span<float> area, const int count)
 {
@@ -311,13 +336,15 @@ std::optional<float3> elbow_of(const PieceBones &pb, const Arm &arm)
   return pb.bones[arm.bones[arm.bones.size() / 2]].head;
 }
 
+/** `stop_at_flare`: the second try for a tapered arm, see #ARMPIT_FLARE. */
 Shoulder find_shoulder(const PartsContext &ctx,
                        const Surface &surface,
                        const SurfaceBVH &bvh,
                        const PieceBones &pb,
                        const Arm &arm,
                        const float hips_z,
-                       const float upper_share)
+                       const float upper_share,
+                       const bool stop_at_flare = false)
 {
   Shoulder out;
   const BoneSpec &last = pb.bones[arm.bones.last()];
@@ -342,7 +369,15 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if (math::distance(wrist, tip) < 1e-6f) {
     return out;
   }
-  const Walk walk = walk_up_arm(surface, wrist, math::normalize(wrist - tip));
+  Walk walk = walk_up_arm(surface, wrist, math::normalize(wrist - tip));
+  if (stop_at_flare) {
+    const int arm_sections = sections_before_flare(walk);
+    if (arm_sections == walk.path.size()) {
+      return out;
+    }
+    walk.path.resize(arm_sections);
+    walk.area.resize(arm_sections);
+  }
   if (!walk.merged || walk.path.size() < 4) {
     return out;
   }
@@ -406,6 +441,12 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if ((ctx.symmetric || arm.hand < 0) && ((out.joint.x - ctx.x0) * (wrist.x - ctx.x0) <= 0.0f ||
                                           std::abs(out.joint.x - ctx.x0) < 0.02f * ctx.diagonal))
   {
+    /* BFA - shoulders of tapered arms (#7373): a recognized hand makes it an arm for certain, so
+     * the walk only went too far. It depends on where it starts: with the hand read as a mitten
+     * the wrist is nearer to the body and some arms lost the shoulder they had. */
+    if (ctx.symmetric && arm.hand >= 0 && !stop_at_flare) {
+      return find_shoulder(ctx, surface, bvh, pb, arm, hips_z, upper_share, true);
+    }
     return out;
   }
   /* An upper arm is not much shorter than a forearm: a walk that ended just past the elbow
@@ -444,8 +485,7 @@ Shoulder find_shoulder(const PartsContext &ctx,
   if (arm.hand < 0) {
     /* Without a hand only a long limb that hangs or reaches out from above the hips is an arm. */
     if (length < BARE_ARM_MIN * ctx.diagonal || end.z > out.joint.z + 0.25f * length ||
-        out.joint.z < hips_z ||
-        math::distance(out.joint, wrist) < upper_share * length ||
+        out.joint.z < hips_z || math::distance(out.joint, wrist) < upper_share * length ||
         std::abs(out.joint.x - ctx.x0) >= std::abs(end.x - ctx.x0))
     {
       return out;
@@ -504,8 +544,8 @@ int spine_bone_near(const PartsContext &ctx,
   return best;
 }
 
-/** BFA - heads round 2 (#7373): the middle of the body above the height `z`, in the two axes of the
- * floor: the median center of the widest outline at 8 heights up to the top, the middle of the
+/** BFA - heads round 2 (#7373): the middle of the body above the height `z`, in the two axes of
+ * the floor: the median center of the widest outline at 8 heights up to the top, the middle of the
  * head. */
 float3 middle_above(const PartsContext &ctx, const float z, const float top)
 {
@@ -539,8 +579,7 @@ float3 middle_above(const PartsContext &ctx, const float z, const float top)
 /** True when the mesh has material around the point, in its horizontal section. */
 bool is_in_mesh(const PartsContext &ctx, const float3 &point)
 {
-  const Section section = section_mesh(
-      ctx.positions, ctx.tris, point, float3(0.0f, 0.0f, 1.0f));
+  const Section section = section_mesh(ctx.positions, ctx.tris, point, float3(0.0f, 0.0f, 1.0f));
   return std::any_of(section.loops.begin(), section.loops.end(), [&](const SectionLoop &loop) {
     return section.contains(loop, point);
   });
@@ -691,8 +730,8 @@ bool stands_as_shoulder(const PartsContext &ctx,
 
 /**
  * BFA - polish round 13 (#7373): the arms of a mirrored body with two legs on which neither a hand
- * was recognized nor a limb has the role "arm". Of the `.L` chains only the longest one that passes
- * the checks of a bare arm and whose joint stands as a shoulder is taken: one pair of arms.
+ * was recognized nor a limb has the role "arm". Of the `.L` chains only the longest one that
+ * passes the checks of a bare arm and whose joint stands as a shoulder is taken: one pair of arms.
  */
 void add_unread_arms(const PartsContext &ctx,
                      const Surface &surface,
@@ -807,8 +846,7 @@ bool place_on_arms(const PartsContext &ctx,
       }
       const char side = !ctx.symmetric ? 0 : (mirrored ? 'R' : 'L');
       /* `arm.B` gets `shoulder.B`, `hand.B` of a rig without sides too. */
-      const std::string source = ctx.symmetric ? chains[left.chain].name :
-                                                 pb.bones[arm.hand].name;
+      const std::string source = ctx.symmetric ? chains[left.chain].name : pb.bones[arm.hand].name;
       const std::string source_base = ctx.prefix + (ctx.symmetric ? "arm" : "hand");
       const std::string letter = source.starts_with(source_base) ?
                                      source.substr(source_base.size()) :
@@ -1031,9 +1069,7 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
     return std::nullopt;
   }
   middle.x = *mirror_x;
-  if (math::distance(joint.xy(), middle.xy()) <
-      SHOULDER_WIDTH_MIN * (stance->top - *ctx.ground))
-  {
+  if (math::distance(joint.xy(), middle.xy()) < SHOULDER_WIDTH_MIN * (stance->top - *ctx.ground)) {
     return std::nullopt;
   }
   joint.x = 2.0f * middle.x - joint.x;
@@ -1069,9 +1105,8 @@ std::optional<PlainShoulders> place_plain_shoulders(const PartsContext &ctx,
   if (other.chain >= 0) {
     const float3 end = pb.bones[other.bones.last()].tail;
     const float3 along = math::normalize(end - joint);
-    while (drop + 1 < other.bones.size() &&
-           math::dot(pb.bones[other.bones[drop]].tail - joint, along) <
-               0.15f * math::distance(end, joint))
+    while (drop + 1 < other.bones.size() && math::dot(pb.bones[other.bones[drop]].tail - joint,
+                                                      along) < 0.15f * math::distance(end, joint))
     {
       drop++;
     }

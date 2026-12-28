@@ -185952,6 +185952,22 @@ msgid "Shape: Blocks - the mesh is made of boxes"
 msgstr "Forma: Bloques - la malla está hecha de cajas"
 
 # BFA - machine translated, please review
+msgid "Shape: Separate Pieces - many box-like parts"
+msgstr "Forma: Piezas separadas - muchas piezas con forma de caja"
+
+# BFA - machine translated, please review
+msgid "Shape: Separate Pieces - thin parts with square edges"
+msgstr "Forma: Piezas separadas - piezas finas con bordes en ángulo recto"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - one thick lump"
+msgstr "Forma: Masa - un solo bulto grueso"
+
+# BFA - machine translated, please review
+msgid "Shape: Blob - a character of several large parts"
+msgstr "Forma: Masa - un personaje de varias piezas grandes"
+
+# BFA - machine translated, please review
 msgid "Shape: Blocks - some changed options do not apply"
 msgstr "Forma: Bloques - algunas opciones cambiadas no se aplican"
 
