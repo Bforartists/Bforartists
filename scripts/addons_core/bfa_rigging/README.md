@@ -5,6 +5,10 @@ Armature assets to build rigs from. Research code for the Bforartists rigging wo
 Turned on (Preferences > Add-ons > Rigging Kit), it registers its own folder as the asset library **Rig Kit Assets**: an arm, a leg and a spine, listed in the Asset Browser.
 The library entry stays in Preferences when the add-on is turned off; its path is updated each time the add-on is turned on.
 
+The add-on can read a mesh: `limb.py` finds limbs, the trunk and their joints, `guess.py` covers targets that are not one
+skin. Nothing in the interface uses this yet. Dense or messy meshes are measured on a voxel remesh (`proxy.py`); a build
+without the voxel Remesh modifier gives the mesh back unchanged and the finder measures that.
+
 The assets are kept out of the Object Mode asset shelf through `VIEW3D_AST_object.hidden_tags` in `scripts/startup/bl_ui/space_view3d.py`.
 
 The interface says *armature asset*. Stored names such as the property `bfa_rigging_part` and the asset tag `bfa_rig_part` say *part*: they are data in saved files.
@@ -17,4 +21,5 @@ it was made on.
 ```sh
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_register.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_contract.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_reading.py
 ```
