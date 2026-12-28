@@ -9,6 +9,11 @@ The add-on can read a mesh: `limb.py` finds limbs, the trunk and their joints, `
 skin. Nothing in the interface uses this yet. Dense or messy meshes are measured on a voxel remesh (`proxy.py`); a build
 without the voxel Remesh modifier gives the mesh back unchanged and the finder measures that.
 
+A script can build from a recipe: `build.build_part(variant="arm", landmarks={...})` adds the bones, controls,
+constraints and bone collections of an arm, leg, spine or chain to a new or existing armature, and
+`build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. Binding a mesh
+is not part of the add-on yet.
+
 The assets are kept out of the Object Mode asset shelf through `VIEW3D_AST_object.hidden_tags` in `scripts/startup/bl_ui/space_view3d.py`.
 
 The interface says *armature asset*. Stored names such as the property `bfa_rigging_part` and the asset tag `bfa_rig_part` say *part*: they are data in saved files.
@@ -22,4 +27,5 @@ it was made on.
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_register.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_contract.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_reading.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_build.py
 ```
