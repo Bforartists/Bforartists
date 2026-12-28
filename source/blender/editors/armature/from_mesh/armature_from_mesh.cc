@@ -2061,7 +2061,9 @@ static void classify_follower(const Depsgraph *depsgraph,
   if (mesh->faces_num == 0 || follower.shape.tris.is_empty()) {
     reason = RPT_("Props: %s - it has no faces to bend");
   }
-  else if (!ID_IS_EDITABLE(&mesh->id) || ID_REAL_USERS(&mesh->id) > 1) {
+  else if (!ID_IS_EDITABLE(&mesh->id) || ID_IS_OVERRIDE_LIBRARY(&mesh->id) ||
+           ID_REAL_USERS(&mesh->id) > 1)
+  {
     /* Weights live on the data: two objects cannot have their own. */
     reason = RPT_("Props: %s - its mesh data is shared or linked");
   }
@@ -2887,8 +2889,13 @@ static Object *body_mesh(bContext *C, const char **r_error)
     *r_error = RPT_("Click the mesh to rig last, it becomes the active one");
     return nullptr;
   }
-  /* BFA - a mesh that is linked from a library is not editable: say so. */
-  if (!selected_editable_meshes(C).as_span().contains(body)) {
+  /* BFA - a mesh that is linked from a library is not editable: say so. Its data counts as well:
+   * the weights are written there, undo does not cover a linked file and an override does not save
+   * them. */
+  const ID &data = *static_cast<const ID *>(body->data);
+  if (!selected_editable_meshes(C).as_span().contains(body) || !ID_IS_EDITABLE(&data) ||
+      ID_IS_OVERRIDE_LIBRARY(&data))
+  {
     *r_error = RPT_("The active mesh is linked and cannot be edited");
     return nullptr;
   }
@@ -3781,6 +3788,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       else if (eyes > 1) {
         const Mesh &eye_mesh = *id_cast<const Mesh *>(ob.data);
         follower.clothes = weight_mode != WeightMode::None && ID_IS_EDITABLE(&eye_mesh.id) &&
+                           !ID_IS_OVERRIDE_LIBRARY(&eye_mesh.id) &&
                            ID_REAL_USERS(&eye_mesh.id) == 1;
       }
       const int head_carrier = follow_mode == FollowMode::Clothes ?
