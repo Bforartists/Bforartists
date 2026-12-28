@@ -737,10 +737,16 @@ static void gizmo2d_xform_setup(const bContext *C, wmGizmoGroup *gzgroup)
     WM_gizmo_set_fn_custom_modal(gz, gizmo2d_modal);
 
     if (i < 2) {
+      /* Axis arrows. */
+      if (ggd->time_only) {
+        /* Dope Sheet: never show the X/Y arrows. */
+        gz->flag |= WM_GIZMO_HIDDEN;
+        continue;
+      }
+
       float color[4], color_hi[4];
       gizmo2d_get_axis_color(i, color, color_hi);
 
-      /* Set up widget data. */
       RNA_float_set(gz->ptr, "length", 0.8f);
       float axis[3] = {0.0f};
       axis[i] = 1.0f;
@@ -754,10 +760,10 @@ static void gizmo2d_xform_setup(const bContext *C, wmGizmoGroup *gzgroup)
       WM_gizmo_set_line_width(gz, GIZMO_AXIS_LINE_WIDTH);
       WM_gizmo_set_color(gz, color);
       WM_gizmo_set_color_highlight(gz, color_hi);
-
       WM_gizmo_set_scale(gz, 1.0f);
     }
     else {
+      /* Center button (i == 2). */
       float color[4], color_hi[4];
       ui::theme::get_color_4fv(TH_GIZMO_VIEW_ALIGN, color);
       copy_v4_v4(color_hi, color);
@@ -767,26 +773,32 @@ static void gizmo2d_xform_setup(const bContext *C, wmGizmoGroup *gzgroup)
       RNA_property_enum_set(gz->ptr, prop, ICON_NONE);
 
       RNA_enum_set(gz->ptr, "draw_options", ED_GIZMO_BUTTON_SHOW_BACKDROP);
-      /* Make the center low alpha. */
       WM_gizmo_set_line_width(gz, 2.0f);
       RNA_float_set(gz->ptr, "backdrop_fill_alpha", 0.0);
       WM_gizmo_set_color(gz, color);
       WM_gizmo_set_color_highlight(gz, color_hi);
-
       WM_gizmo_set_scale(gz, 0.2f);
     }
 
-    /* Assign operator. */
-    PointerRNA *ptr = WM_gizmo_operator_set(gz, 0, ot_translate, nullptr);
-    if (i < 2) {
-      bool constraint[3] = {false};
-      constraint[i] = true;
-      if (RNA_struct_find_property(ptr, "constraint_axis")) {
-        RNA_boolean_set_array(ptr, "constraint_axis", constraint);
-      }
+    /* Operator assignment. */
+    if (ggd->time_only) {
+      /* Dope Sheet: center button must slide keys in time. */
+      wmOperatorType *ot_transform = WM_operatortype_find("TRANSFORM_OT_transform", true);
+      PointerRNA *ptr = WM_gizmo_operator_set(gz, 0, ot_transform, nullptr);
+      RNA_enum_set(ptr, "mode", TFM_TIME_TRANSLATE);
+      RNA_boolean_set(ptr, "release_confirm", true);
     }
-
-    RNA_boolean_set(ptr, "release_confirm", true);
+    else {
+      PointerRNA *ptr = WM_gizmo_operator_set(gz, 0, ot_translate, nullptr);
+      if (i < 2) {
+        bool constraint[3] = {false};
+        constraint[i] = true;
+        if (RNA_struct_find_property(ptr, "constraint_axis")) {
+          RNA_boolean_set_array(ptr, "constraint_axis", constraint);
+        }
+      }
+      RNA_boolean_set(ptr, "release_confirm", true);
+    }
   }
 
   {
@@ -803,8 +815,8 @@ static void gizmo2d_xform_setup(const bContext *C, wmGizmoGroup *gzgroup)
         RNA_boolean_set(ptr, "release_confirm", true);
       };
       assign(ED_GIZMO_CAGE2D_PART_TRANSLATE, TFM_TIME_TRANSLATE);
-      assign(ED_GIZMO_CAGE2D_PART_SCALE_MIN_Y, TFM_TIME_TRANSLATE); /* south = move */
-      assign(ED_GIZMO_CAGE2D_PART_SCALE_MAX_Y, TFM_TIME_TRANSLATE); /* north = move */
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MIN_Y, TFM_TIME_TRANSLATE);
+      assign(ED_GIZMO_CAGE2D_PART_SCALE_MAX_Y, TFM_TIME_TRANSLATE);
       assign(ED_GIZMO_CAGE2D_PART_SCALE_MIN_X, TFM_TIME_SCALE);
       assign(ED_GIZMO_CAGE2D_PART_SCALE_MAX_X, TFM_TIME_SCALE);
       return;
