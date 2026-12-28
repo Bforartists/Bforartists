@@ -3375,6 +3375,15 @@ static wmOperatorStatus quick_bendy_exec(bContext *C, wmOperator *op)
   return OPERATOR_FINISHED;
 }
 
+/** The Grow entry of the menus has its own name, the title of its tooltip and redo panel. */
+static std::string quick_bendy_name(wmOperatorType * /*ot*/, PointerRNA *ptr)
+{
+  if (Action(RNA_enum_get(ptr, "action")) == Action::Grow) {
+    return CTX_IFACE_(BLT_I18NCONTEXT_OPERATOR_DEFAULT, "Grow Bendy Bone");
+  }
+  return "";
+}
+
 /** The Grow entry of the menus has its own tooltip. */
 static std::string quick_bendy_description(bContext * /*C*/,
                                            wmOperatorType * /*ot*/,
@@ -3554,6 +3563,7 @@ void ARMATURE_OT_quick_bendy_bone(wmOperatorType *ot)
   ot->exec = quick_bendy_exec;
   ot->poll = quick_bendy_poll;
   ot->ui = quick_bendy_ui;
+  ot->get_name = quick_bendy_name;
   ot->get_description = quick_bendy_description;
 
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
