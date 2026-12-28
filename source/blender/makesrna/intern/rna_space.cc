@@ -7778,6 +7778,12 @@ static void rna_def_space_dopesheet_overlays(BlenderRNA *brna)
           "Frames of padding added after the strip's visible extent "
           "when the gizmo sets the scene end frame")
       .update(NC_SPACE | ND_SPACE_DOPESHEET);
+
+  srna.add_bool("show_gizmo")
+      .sdna("overlays.flag", ADS_GIZMO_HIDE)
+      .label("Show Gizmo")
+      .description("Show gizmos of all types")
+      .update(NC_SPACE | ND_SPACE_DOPESHEET);
 }
 
 static void rna_def_space_dopesheet(BlenderRNA *brna)
@@ -7947,11 +7953,6 @@ static void rna_def_space_dopesheet(BlenderRNA *brna)
       .description("Settings for display of overlays");
 
   rna_def_space_dopesheet_overlays(brna);
-
-  prop = RNA_def_property(srna, "show_gizmo", PROP_BOOLEAN, PROP_NONE);
-  RNA_def_property_boolean_negative_sdna(prop, nullptr, "flag", SACTION_GIZMO_HIDE);
-  RNA_def_property_ui_text(prop, "Show Gizmo", "Show gizmos of all types");
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_DOPESHEET, nullptr);
 }
 
 static void rna_def_space_graph(BlenderRNA *brna)
