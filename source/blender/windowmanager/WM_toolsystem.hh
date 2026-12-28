@@ -34,8 +34,7 @@ struct AssetWeakReference;
 
 #define WM_TOOLSYSTEM_SPACE_MASK \
   ((1 << SPACE_IMAGE) | (1 << SPACE_NODE) | (1 << SPACE_VIEW3D) | (1 << SPACE_SEQ) | \
-  // bfa tools transform box
-   (1 << SPACE_ACTION))
+   (1 << SPACE_ACTION)) // bfa tools transform box
 /**
  * Space-types that define their own "mode" (as returned by #WM_toolsystem_mode_from_spacetype).
  */
