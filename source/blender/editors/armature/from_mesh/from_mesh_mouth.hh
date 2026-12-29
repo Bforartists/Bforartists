@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include "BLI_set.hh"
 #include "BLI_string_ref.hh"
 
@@ -28,8 +30,12 @@ namespace blender::ed::armature::from_mesh {
  * bones that lay inside the two jaws are taken away and RigResult::mouths has one entry. Nothing
  * changes otherwise: not for a closed mouth, not for a rig without symmetry and not for rigs of
  * separate pieces or blocks.
+ * Returns a plane when the rig is mirrored about another one and the mouth lies on this one: the
+ * rig is not changed then, it has to be made again.
  */
-void add_puppet_mouth(RigResult &rig, const AnalysisInput &input, const RigOptions &options);
+std::optional<MirrorPlane> add_puppet_mouth(RigResult &rig,
+                                            const AnalysisInput &input,
+                                            const RigOptions &options);
 
 /** The bones (indices in `rig.bones`) of the mouths: Smooth weights leave them out. */
 Set<int> mouth_bones(const RigResult &rig);

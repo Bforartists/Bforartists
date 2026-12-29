@@ -318,6 +318,23 @@ enum class AutoRule : int {
   Shells,
 };
 
+/** A plane the mesh is mirror symmetric about, see #find_planes. */
+struct MirrorPlane {
+  /** Horizontal unit normal and offset: `dot(normal, p) = d`. */
+  float3 normal = float3(1.0f, 0.0f, 0.0f);
+  float d = 0.0f;
+  /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
+   */
+  float share = 0.0f;
+  PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
+  PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
+  /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled
+   * mesh: the mirror image is within #SYMMETRY_LOOSE x the tolerance, not within the tolerance).
+   * The centre line and the chains use this tolerance. */
+  float tolerance = 0.0f;
+  bool loose = false;
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
@@ -338,6 +355,10 @@ struct RigResult {
   /** Mirror plane of a symmetric rig, world space: normal (horizontal, unit) and offset. */
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
   float plane_d = 0.0f;
+  /** BFA - puppet jaws (#7373): every plane the mesh qualifies for, the rig uses one or (a plain
+   * rig) none of them. `planes_known` false: nobody has looked. In the analysis frame only. */
+  Vector<MirrorPlane> planes;
+  bool planes_known = false;
   int chains = 0;
   /** Set when no method found a centre line and the next best rig was made. */
   FallbackKind fallback = FallbackKind::None;
@@ -415,22 +436,6 @@ struct PlaneCandidate {
   float3 normal;
   float3 origin;
   PlaneNormalSource source;
-};
-
-struct MirrorPlane {
-  /** Horizontal unit normal and offset: `dot(normal, p) = d`. */
-  float3 normal = float3(1.0f, 0.0f, 0.0f);
-  float d = 0.0f;
-  /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
-   */
-  float share = 0.0f;
-  PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
-  PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
-  /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled
-   * mesh: the mirror image is within #SYMMETRY_LOOSE x the tolerance, not within the tolerance).
-   * The centre line and the chains use this tolerance. */
-  float tolerance = 0.0f;
-  bool loose = false;
 };
 
 constexpr float SYMMETRY_SHARE_MIN = 0.95f;

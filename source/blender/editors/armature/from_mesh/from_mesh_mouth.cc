@@ -17,6 +17,10 @@
  * separate outlines that are both wide: a fin, a forked tail or a horn is thin. All sizes are
  * shares of the height of the head at the mouth or of the size of the mesh.
  *
+ * A mouth lies on the plane between left and right. A round head is mirror symmetric from front to
+ * back too: when the rig was built about that plane, the mouth on the other one says so and the
+ * rig is made again (#analyse_rig).
+ *
  * Invariants:
  * - No open mouth found: the rig is not touched.
  * - Every mouth has one `jaw` and one `jaw.upper`, both deform bones on the mirror plane, with the
@@ -30,6 +34,7 @@
 
 #include <algorithm>
 #include <limits>
+#include <optional>
 
 #include "BKE_deform.hh"
 #include "BKE_mesh.hh"
@@ -933,49 +938,17 @@ bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
   return true;
 }
 
-/** \} */
-
-}  // namespace
-
-void add_puppet_mouth(RigResult &rig, const AnalysisInput &input, const RigOptions &options)
+/** The open mouth on this mirror plane, if there is one. */
+std::optional<PuppetMouth> mouth_on_plane(const AnalysisInput &input,
+                                          const MirrorPlane &plane,
+                                          const float size)
 {
-  if (!options.recognize_parts || !options.symmetry || !rig.vertex_bone.is_empty() ||
-      ELEM(rig.method, "PIECES", "BLOCKS") || input.mesh.positions.is_empty())
-  {
-    return;
-  }
-  float3 lo = input.mesh.positions[0], hi = lo;
-  for (const float3 &p : input.mesh.positions) {
-    lo = math::min(lo, p);
-    hi = math::max(hi, p);
-  }
-  const float size = math::distance(lo, hi);
-  if (!(size > 0.0f)) {
-    return;
-  }
-  /* A rig that is plain (the center line came out uneven) still has a mirrored mesh: its plane is
-   * looked for again. */
-  float3 plane_normal = rig.plane_normal;
-  float plane_d = rig.plane_d;
-  if (rig.symmetry_status != SymmetryStatus::Symmetric) {
-    const SurfaceBVH bvh(input.mesh.positions, input.mesh.tris);
-    Vector<PlaneCandidate> candidates;
-    candidates.append({input.local_x, input.object_origin, PlaneNormalSource::LocalX});
-    candidates.append({input.world_x, input.world_origin, PlaneNormalSource::WorldX});
-    const Vector<MirrorPlane> planes = find_planes(
-        input.mesh, bvh, size, options.symmetry_tolerance * size, candidates);
-    if (planes.is_empty()) {
-      return;
-    }
-    plane_normal = planes.first().normal;
-    plane_d = planes.first().d;
-  }
-  const float3 normal = math::normalize(float3(plane_normal.x, plane_normal.y, 0.0f));
+  const float3 normal = math::normalize(float3(plane.normal.x, plane.normal.y, 0.0f));
   Profile profile;
   profile.normal = normal;
   profile.along = float3(-normal.y, normal.x, 0.0f);
   /* A hair beside the plane: a symmetric mesh has vertices exactly on it. */
-  profile.origin = normal * (plane_d + 1.7e-4f * size);
+  profile.origin = normal * (plane.d + 1.7e-4f * size);
   const Section section = section_mesh(
       input.mesh.positions, input.mesh.tris, profile.origin, normal);
   float largest = 0.0f;
@@ -994,21 +967,82 @@ void add_puppet_mouth(RigResult &rig, const AnalysisInput &input, const RigOptio
     profile.loops.append(std::move(corners));
   }
   if (profile.loops.is_empty()) {
-    return;
+    return std::nullopt;
   }
   const std::optional<Found> found = find_mouth(input, profile, size);
   if (!found) {
-    return;
+    return std::nullopt;
   }
-  PuppetMouth mouth = make_mouth(profile, *found);
-  if (!set_mouth_bones(rig, mouth, options.max_bones)) {
-    return;
+  return make_mouth(profile, *found);
+}
+
+/** \} */
+
+}  // namespace
+
+std::optional<MirrorPlane> add_puppet_mouth(RigResult &rig,
+                                            const AnalysisInput &input,
+                                            const RigOptions &options)
+{
+  if (!options.recognize_parts || !options.symmetry || !rig.vertex_bone.is_empty() ||
+      ELEM(rig.method, "PIECES", "BLOCKS") || input.mesh.positions.is_empty())
+  {
+    return std::nullopt;
   }
-  /* The older split of a head with a jaw does not know the upper jaw, ours takes its place. */
-  for (RecognizedHead &head : rig.heads) {
-    head.has_mouth = false;
+  float3 lo = input.mesh.positions[0], hi = lo;
+  for (const float3 &p : input.mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
   }
-  rig.mouths.append(std::move(mouth));
+  const float size = math::distance(lo, hi);
+  if (!(size > 0.0f)) {
+    return std::nullopt;
+  }
+  /* The plane of the rig first. A rig that is plain (the center line came out uneven) can still
+   * have a mirrored mesh: its planes are tried too. */
+  const bool symmetric = rig.symmetry_status == SymmetryStatus::Symmetric;
+  Vector<MirrorPlane> planes;
+  if (symmetric) {
+    MirrorPlane own;
+    own.normal = rig.plane_normal;
+    own.d = rig.plane_d;
+    planes.append(own);
+  }
+  if (rig.planes_known) {
+    for (const MirrorPlane &plane : rig.planes) {
+      if (!symmetric || std::abs(math::dot(plane.normal, rig.plane_normal)) < 0.7f) {
+        planes.append(plane);
+      }
+    }
+  }
+  else if (!symmetric) {
+    const SurfaceBVH bvh(input.mesh.positions, input.mesh.tris);
+    Vector<PlaneCandidate> candidates;
+    candidates.append({input.local_x, input.object_origin, PlaneNormalSource::LocalX});
+    candidates.append({input.world_x, input.world_origin, PlaneNormalSource::WorldX});
+    planes = find_planes(input.mesh, bvh, size, options.symmetry_tolerance * size, candidates);
+  }
+  for (const int i : planes.index_range()) {
+    std::optional<PuppetMouth> mouth = mouth_on_plane(input, planes[i], size);
+    if (!mouth) {
+      continue;
+    }
+    if (symmetric && i > 0) {
+      /* A recognized head or hand has settled where the front is. */
+      return rig.heads.is_empty() && rig.hands.is_empty() ? std::optional<MirrorPlane>(planes[i]) :
+                                                            std::nullopt;
+    }
+    if (!set_mouth_bones(rig, *mouth, options.max_bones)) {
+      return std::nullopt;
+    }
+    /* The older split of a head with a jaw does not know the upper jaw, ours takes its place. */
+    for (RecognizedHead &head : rig.heads) {
+      head.has_mouth &= head.prefix + "jaw" != mouth->jaw;
+    }
+    rig.mouths.append(std::move(*mouth));
+    return std::nullopt;
+  }
+  return std::nullopt;
 }
 
 Set<int> mouth_bones(const RigResult &rig)

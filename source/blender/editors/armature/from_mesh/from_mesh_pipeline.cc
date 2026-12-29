@@ -1871,6 +1871,9 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     if (shared.voxel_viable >= 0) {
       R.info.append({"thin_ratio", double(shared.thin_ratio)});
     }
+    /* BFA - puppet jaws (#7373): an open mouth is looked for on these planes too. */
+    R.planes = shared.planes;
+    R.planes_known = shared.plane_done;
     return R;
   };
   if (opts.variation <= 0) {
@@ -2198,6 +2201,8 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
         R.info.append({"skin_shells", double(body.skin_shells)});
         R.set_aside = set_aside;
+        /* BFA - puppet jaws (#7373): the whole mesh can have a plane when this part has none. */
+        R.planes_known &= !R.planes.is_empty();
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -2214,6 +2219,8 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
           expand_vertex_bones(R, small_left, in.mesh);
         }
         R.set_aside = set_aside;
+        /* BFA - puppet jaws (#7373): the whole mesh can have a plane when this part has none. */
+        R.planes_known &= !R.planes.is_empty();
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -2964,7 +2971,24 @@ RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, Progre
   RigResult R = analyse_rig_bare(in, opts, progress);
   if (R.finished && !R.bones.is_empty()) {
     /* BFA - puppet jaws (#7373): an open mouth gets two jaw bones, at every Detail. */
-    add_puppet_mouth(R, in, opts);
+    const std::optional<MirrorPlane> face = add_puppet_mouth(R, in, opts);
+    if (face) {
+      /* BFA - puppet jaws (#7373): a round head is mirror symmetric from front to back too, and
+       * the rig was built about the plane that cuts its two sides apart. The mouth tells which
+       * plane is the right one: once more, with that plane as the first choice. */
+      AnalysisInput turned = in;
+      turned.local_x = turned.world_x = face->normal;
+      const ScaledProgress quiet{progress, 1.0f, 1.0f};
+      RigResult other = analyse_rig_bare(turned, opts, ProgressFn(quiet));
+      if (other.finished && !other.bones.is_empty() && !add_puppet_mouth(other, turned, opts) &&
+          !other.mouths.is_empty())
+      {
+        R = std::move(other);
+      }
+      else if (!other.finished) {
+        return other;
+      }
+    }
     /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
     add_face_bones(R, in, opts);
   }
