@@ -6215,6 +6215,13 @@ class VIEW3D_MT_pose(Menu):
 
         layout.separator()
 
+        # BFA - Quick Bendy Bone (#7292): in Pose Mode it takes the pose selection.
+        layout.operator("armature.quick_bendy_bone", icon="QUICK_BENDY_BONE")
+        layout.operator("armature.quick_bendy_bone", text="Grow Bendy Bone", icon="ADD").action = "GROW"
+        layout.operator("armature.quick_bendy_remove", icon="BONE_DATA")
+
+        layout.separator()
+
         layout.menu("VIEW3D_MT_object_parent")
         layout.menu("VIEW3D_MT_pose_ik")
         layout.menu("VIEW3D_MT_pose_constraints")
@@ -7998,6 +8005,13 @@ class VIEW3D_MT_edit_armature(Menu):
         layout.separator()
 
         layout.operator("armature.fill", icon="FILLBETWEEN")
+
+        layout.separator()
+
+        # BFA - Quick Bendy Bone (#7292): builds on the chain tools above. Grow is its own entry.
+        layout.operator("armature.quick_bendy_bone", icon="QUICK_BENDY_BONE")
+        layout.operator("armature.quick_bendy_bone", text="Grow Bendy Bone", icon="ADD").action = "GROW"
+        layout.operator("armature.quick_bendy_remove", icon="BONE_DATA")
 
         layout.separator()
 

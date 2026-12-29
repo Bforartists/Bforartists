@@ -69,6 +69,9 @@ void ARMATURE_OT_hide(wmOperatorType *ot);
 void ARMATURE_OT_reveal(wmOperatorType *ot);
 void ARMATURE_OT_click_extrude(wmOperatorType *ot);
 void ARMATURE_OT_fill(wmOperatorType *ot);
+/* BFA - Quick Bendy Bone (#7292), Bforartists only: `armature_quick_bendy.cc`. */
+void ARMATURE_OT_quick_bendy_bone(wmOperatorType *ot);
+void ARMATURE_OT_quick_bendy_remove(wmOperatorType *ot);
 void ARMATURE_OT_separate(wmOperatorType *ot);
 void ARMATURE_OT_split(wmOperatorType *ot);
 

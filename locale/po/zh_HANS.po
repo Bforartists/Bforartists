@@ -185053,3 +185053,414 @@ msgstr "笔刷笔尖绕其中心的基础旋转\n默认键位映射中的快捷�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板纹理的旋转\n默认键位映射中的快捷键: Ctrl + 鼠标右键拖动\n遮罩纹理在默认键位映射中的快捷键: Ctrl + Alt + 鼠标右键拖动"
+
+# BFA - machine translated, please review
+msgid "Select bones of an armature in Edit Mode or Pose Mode"
+msgstr "请在编辑模式或姿态模式下选择骨架的骨骼"
+
+# BFA - machine translated, please review
+msgid "The bones of a linked armature cannot be changed"
+msgstr "无法更改链接骨架的骨骼"
+
+# BFA - machine translated, please review
+msgid "Armature: cancelled - linked or overridden data cannot be changed"
+msgstr "骨架：已取消 - 链接数据或重写数据无法更改"
+
+# BFA - machine translated, please review
+msgid "Weights: cancelled - leave Edit Mode on the mesh \"%s\" first"
+msgstr "权重：已取消 - 请先退出网格 \"%s\" 的编辑模式"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) left as they are - they already belong to a bendy bone"
+msgstr "选中项：%d 根骨骼保持原样 - 它们已属于某个柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - locked bones are not changed"
+msgstr "选中项：已跳过 %d 根骨骼 - 锁定的骨骼不会被更改"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - the chain is too short"
+msgstr "选中项：已跳过 %d 根骨骼 - 链太短"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - a bendy bone already starts here, grow from the last control of the chain"
+msgstr "活动骨骼：已取消 - 此处已有柔性骨骼开始，请从链的最后一个控件生长"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - click a bone to grow from first"
+msgstr "活动骨骼：已取消 - 请先点击要从其生长的骨骼"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are already bendy"
+msgstr "选中项：已取消 - 这些骨骼已经是柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are locked"
+msgstr "选中项：已取消 - 骨骼已锁定"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the chain is too short"
+msgstr "选中项：已取消 - 链太短"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select the bones of a chain first"
+msgstr "选中项：已取消 - 请先选择链中的骨骼"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved on \"%s\" - the mesh is linked"
+msgstr "权重：未在 \"%s\" 上移动 - 该网格为链接数据"
+
+# BFA - machine translated, please review
+msgid "Keys: moved from %d bone(s) to their new controls"
+msgstr "关键帧：已从 %d 根骨骼移到它们的新控件"
+
+# BFA - machine translated, please review
+msgid "Children: %d object(s) re-parented to the new bones"
+msgstr "子级：%d 个物体已改为以新骨骼为父级"
+
+# BFA - machine translated, please review
+msgid "Handles: %d custom handle(s) use the new bones - the old ones were replaced"
+msgstr "控制柄：%d 个自定义控制柄使用新骨骼 - 旧骨骼已被替换"
+
+# BFA - machine translated, please review
+msgid "Children: location locked on %d bone(s) - they were connected to the chain"
+msgstr "子级：已锁定 %d 根骨骼的位置 - 它们原先与链相连"
+
+# BFA - machine translated, please review
+msgid "Constraints: %d target(s) moved to the new bones"
+msgstr "约束：%d 个目标已移到新骨骼"
+
+# BFA - machine translated, please review
+msgid "Constraints: check the rotation - the new bone points another way than the old one: %s"
+msgstr "约束：请检查旋转 - 新骨骼的朝向与旧骨骼不同：%s"
+
+# BFA - machine translated, please review
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "子级：跟随柔性骨骼的两端而非其曲线 - 请开启“子级跟随曲线”：%s"
+
+# BFA - machine translated, please review
+msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
+msgstr "骨骼设置：自定义形状、IK 设置和锁定未保留 - 骨骼已被替换：%s"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved - only meshes are supported: %s"
+msgstr "权重：未移动 - 仅支持网格：%s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the new controls start in the rest position: %s"
+msgstr "姿态：已清除 - 新控件从静置位置开始：%s"
+
+# BFA - machine translated, please review
+msgid "Constraints: removed - they were on the replaced bones: %s"
+msgstr "约束：已移除 - 它们位于被替换的骨骼上：%s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the replaced bones: %s"
+msgstr "约束：未移动 - 它们仍在使用被替换的骨骼：%s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the replaced bones: %s"
+msgstr "驱动器：未移动 - 它们仍在使用被替换的骨骼：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved - the action is also used by: %s"
+msgstr "关键帧：未移动 - 该动作还被以下对象使用：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "关键帧：中间的运动可能略有不同 - 控件的朝向与旧骨骼不同：%s"
+
+# BFA - machine translated, please review
+msgid "Scale: not moved - the control points another way than the old bone: %s"
+msgstr "缩放：未移动 - 控件的朝向与旧骨骼不同：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: only location and rotation were moved: %s"
+msgstr "关键帧：仅移动了位置和旋转：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: curve modifiers are not kept - the curves have new keys: %s"
+msgstr "关键帧：曲线修改器未保留 - 曲线有新的关键帧：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved in NLA strips - the strips still use the replaced bones"
+msgstr "关键帧：未在 NLA 片段中移动 - 片段仍在使用被替换的骨骼"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they only follow with Bendy Bones set to One per Bone: %s"
+msgstr "关键帧：不再使用 - 仅当“柔性骨骼”设为“每骨骼一个”时它们才会跟随：%s"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they could not be moved to the new bones: %s"
+msgstr "关键帧：不再使用 - 无法将它们移到新骨骼：%s"
+
+# BFA - machine translated, please review
+msgid "Chain: converted %d chain(s) into %d bendy bone(s)"
+msgstr "链：已将 %d 条链转换为 %d 根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Grow: added the bendy bone %s"
+msgstr "生长：已添加柔性骨骼 %s"
+
+# BFA - machine translated, please review
+msgid "Add one more bendy bone at the end of the active bone"
+msgstr "在活动骨骼末端再添加一根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Convert the selected chain. With a control, a bendy bone or nothing selected, grow from the active bone"
+msgstr "转换所选的链。当选中控件、柔性骨骼或未选中任何内容时，从活动骨骼生长"
+
+# BFA - machine translated, please review
+msgid "Convert Chain"
+msgstr "转换链"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain into bendy bones"
+msgstr "将所选的链变为柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "One"
+msgstr "一个"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for the whole chain"
+msgstr "整条链使用一根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "One per Bone"
+msgstr "每骨骼一个"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "链中每根骨骼对应一根柔性骨骼，可保留链的动画。一个控件只弯曲它旁边的骨骼，若需一个大而平滑的弯曲请选择“一个”"
+
+# BFA - machine translated, please review
+msgid "Split the chain evenly into this many bendy bones"
+msgstr "将链平均分成这么多根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "至少 8 个分段，细网格上的长柔性骨骼会更多"
+
+# BFA - machine translated, please review
+msgid "As many segments as fit, all about the same length"
+msgstr "放得下多少分段就用多少，长度大致相同"
+
+# BFA - machine translated, please review
+msgid "The same number of segments for every bendy bone"
+msgstr "每根柔性骨骼使用相同的分段数"
+
+# BFA - machine translated, please review
+msgid "The bend follows the direction the controls point in"
+msgstr "弯曲跟随控件所指的方向"
+
+# BFA - machine translated, please review
+msgid "The bend also follows where the controls are, it is rounder when a control is pulled"
+msgstr "弯曲也跟随控件的位置，拉动控件时更圆滑"
+
+# BFA - machine translated, please review
+msgid "Continue at the tip of the active bone"
+msgstr "从活动骨骼的尖端继续"
+
+# BFA - machine translated, please review
+msgid "Go the other way, starting at the root of the active bone"
+msgstr "从活动骨骼的根部开始向反方向延伸"
+
+# BFA - machine translated, please review
+msgid "Quick Bendy Bone"
+msgstr "快速柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain of bones into bendy bones with a control at each end. With a control or a bendy bone selected, add one more bendy bone to it"
+msgstr "将所选骨骼链变为两端带控件的柔性骨骼。当选中控件或柔性骨骼时，再给它添加一根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "How many bendy bones the chain becomes"
+msgstr "链变成多少根柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Bone Count"
+msgstr "骨骼数量"
+
+# BFA - machine translated, please review
+msgid "Number of bendy bones the chain is split into"
+msgstr "链被分成的柔性骨骼数量"
+
+# BFA - machine translated, please review
+msgid "How finely each bendy bone bends"
+msgstr "每根柔性骨骼弯曲的精细程度"
+
+# BFA - machine translated, please review
+msgid "Segment Count"
+msgstr "分段数量"
+
+# BFA - machine translated, please review
+msgid "Number of segments of each bendy bone"
+msgstr "每根柔性骨骼的分段数"
+
+# BFA - machine translated, please review
+msgid "Length of one segment"
+msgstr "单个分段的长度"
+
+# BFA - machine translated, please review
+msgid "How the controls bend the bendy bone"
+msgstr "控件弯曲柔性骨骼的方式"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the root of each bendy bone. At 0 the root bends sharply"
+msgstr "弯曲从每根柔性骨骼根部延伸的距离。为 0 时根部急弯"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the tip of each bendy bone. At 0 the tip bends sharply"
+msgstr "弯曲从每根柔性骨骼尖端延伸的距离。为 0 时尖端急弯"
+
+# BFA - machine translated, please review
+msgid "Follow Chain Curve"
+msgstr "跟随链的曲线"
+
+# BFA - machine translated, please review
+msgid "Adjust Ease In and Ease Out so a bendy bone lies along the curve of the old chain"
+msgstr "调整淡入和淡出，使柔性骨骼沿旧链的曲线分布"
+
+# BFA - machine translated, please review
+msgid "Add bones to pose the bendy bones with, one at each end. Neighbors share a control"
+msgstr "添加用于摆姿柔性骨骼的骨骼，两端各一个。相邻者共用一个控件"
+
+# BFA - machine translated, please review
+msgid "Control Length"
+msgstr "控件长度"
+
+# BFA - machine translated, please review
+msgid "Length of a control compared to its bendy bone"
+msgstr "控件相对于其柔性骨骼的长度"
+
+# BFA - machine translated, please review
+msgid "The bendy bone stretches to reach its control when you pull it"
+msgstr "拉动控件时，柔性骨骼会拉伸以够到它"
+
+# BFA - machine translated, please review
+msgid "Keep Volume"
+msgstr "保持体积"
+
+# BFA - machine translated, please review
+msgid "Get thinner when stretched and thicker when squashed"
+msgstr "拉伸时变细，压缩时变粗"
+
+# BFA - machine translated, please review
+msgid "Keep Weights"
+msgstr "保留权重"
+
+# BFA - machine translated, please review
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "将旧骨骼的顶点权重交给柔性骨骼，使网格跟随它们。关闭时网格会得到供绘制的空顶点组"
+
+# BFA - machine translated, please review
+msgid "Grow From"
+msgstr "生长起点"
+
+# BFA - machine translated, please review
+msgid "End of the active bone where the new bendy bone starts"
+msgstr "新柔性骨骼从活动骨骼的哪一端开始"
+
+# BFA - machine translated, please review
+msgid "Length of the new bendy bone"
+msgstr "新柔性骨骼的长度"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - one control is not enough, select the bendy bone or the controls at both its ends"
+msgstr "选中项：已取消 - 一个控件不够，请选择柔性骨骼或其两端的控件"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select a bendy bone, or the controls at both its ends"
+msgstr "选中项：已取消 - 请选择一根柔性骨骼或其两端的控件"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - their controls were removed: %s"
+msgstr "关键帧：不再使用 - 它们的控件已移除：%s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the controls that held it were removed: %s"
+msgstr "姿态：已清除 - 保持该姿态的控件已移除：%s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the removed controls: %s"
+msgstr "约束：未移动 - 它们仍在使用已移除的控件：%s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the removed controls: %s"
+msgstr "驱动器：未移动 - 它们仍在使用已移除的控件：%s"
+
+# BFA - machine translated, please review
+msgid "Bones: converted %d bendy bone(s) into plain bones"
+msgstr "骨骼：已将 %d 根柔性骨骼转换为普通骨骼"
+
+# BFA - machine translated, please review
+msgid "Bendy to Plain Bones"
+msgstr "柔性骨骼转普通骨骼"
+
+# BFA - machine translated, please review
+msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
+msgstr "将每根所选柔性骨骼变为一根普通骨骼并移除其控件。网格保持绑定。链原有的骨骼不会恢复，如需恢复请使用撤销"
+
+# BFA - machine translated, please review
+msgid "Grow Bendy Bone"
+msgstr "生长柔性骨骼"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Quick Bendy Bone"
+msgstr "快速柔性骨骼"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bendy to Plain Bones"
+msgstr "柔性骨骼转普通骨骼"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Grow Bendy Bone"
+msgstr "生长柔性骨骼"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify：这是已生成的绑定 - 重新生成会移除新骨骼"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "选中项：已跳过 %d 根骨骼 - Rigify 需要它们"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "选中项：已取消 - Rigify 需要这些骨骼保持原样，请转换您自己添加的骨骼"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "修改器：%d 个骨骼目标已移到新骨骼"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "驱动器：%d 个变量现在读取新骨骼"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "锚点：已在集合 Bendy Anchors 中添加 %d 根隐藏骨骼 - 它们承载原先连接在链中段的内容"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "权重：同时保留了旧顶点组 - 其他内容仍在使用：%s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "修改器：未移动 - 它们仍在使用被替换的骨骼：%s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "子级跟随曲线"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "连接在链中段的内容（例如脊柱上的手臂）会沿链的曲线移动。此时它挂在集合 Bendy Anchors 中的隐藏骨骼上，而不是链本身"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "修改器：未移动 - 它们仍在使用已移除的控件：%s"

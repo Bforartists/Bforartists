@@ -32,6 +32,11 @@ set(SRC
   pose_transform.cc
   pose_utils.cc
 
+  # BFA - Quick Bendy Bone (#7292), Bforartists only.
+  armature_quick_bendy.cc
+  quick_bendy_recipe.cc
+  quick_bendy_recipe.hh
+
   armature_intern.hh
   meshlaplacian.h
 )

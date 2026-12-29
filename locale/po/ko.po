@@ -168419,3 +168419,414 @@ msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgid "Select bones of an armature in Edit Mode or Pose Mode"
+msgstr "에디트 모드 또는 포즈 모드에서 아마츄어의 뼈대를 선택하세요"
+
+# BFA - machine translated, please review
+msgid "The bones of a linked armature cannot be changed"
+msgstr "링크된 아마츄어의 뼈대는 변경할 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Armature: cancelled - linked or overridden data cannot be changed"
+msgstr "아마츄어: 취소됨 - 링크 또는 오버라이드된 데이터는 변경할 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Weights: cancelled - leave Edit Mode on the mesh \"%s\" first"
+msgstr "웨이트: 취소됨 - 먼저 메쉬 \"%s\"의 에디트 모드를 종료하세요"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) left as they are - they already belong to a bendy bone"
+msgstr "선택: 뼈대 %d개를 그대로 둠 - 이미 벤디 뼈대에 속해 있습니다"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - locked bones are not changed"
+msgstr "선택: 뼈대 %d개 건너뜀 - 잠긴 뼈대는 변경되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - the chain is too short"
+msgstr "선택: 뼈대 %d개 건너뜀 - 체인이 너무 짧습니다"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - a bendy bone already starts here, grow from the last control of the chain"
+msgstr "활성 뼈대: 취소됨 - 여기에는 이미 벤디 뼈대가 시작됩니다. 체인의 마지막 컨트롤에서 성장시키세요"
+
+# BFA - machine translated, please review
+msgid "Active Bone: cancelled - click a bone to grow from first"
+msgstr "활성 뼈대: 취소됨 - 먼저 성장을 시작할 뼈대를 클릭하세요"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are already bendy"
+msgstr "선택: 취소됨 - 뼈대가 이미 벤디 뼈대입니다"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the bones are locked"
+msgstr "선택: 취소됨 - 뼈대가 잠겨 있습니다"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - the chain is too short"
+msgstr "선택: 취소됨 - 체인이 너무 짧습니다"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select the bones of a chain first"
+msgstr "선택: 취소됨 - 먼저 체인의 뼈대를 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved on \"%s\" - the mesh is linked"
+msgstr "웨이트: \"%s\"에서 옮기지 않음 - 메쉬가 링크되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "Keys: moved from %d bone(s) to their new controls"
+msgstr "키: 뼈대 %d개에서 새 컨트롤로 옮김"
+
+# BFA - machine translated, please review
+msgid "Children: %d object(s) re-parented to the new bones"
+msgstr "자식: 오브젝트 %d개를 새 뼈대에 다시 부모 지정함"
+
+# BFA - machine translated, please review
+msgid "Handles: %d custom handle(s) use the new bones - the old ones were replaced"
+msgstr "핸들: 사용자 정의 핸들 %d개가 새 뼈대를 사용함 - 이전 뼈대는 대체되었습니다"
+
+# BFA - machine translated, please review
+msgid "Children: location locked on %d bone(s) - they were connected to the chain"
+msgstr "자식: 뼈대 %d개의 위치를 잠금 - 체인에 연결되어 있었습니다"
+
+# BFA - machine translated, please review
+msgid "Constraints: %d target(s) moved to the new bones"
+msgstr "제약: 타깃 %d개를 새 뼈대로 옮김"
+
+# BFA - machine translated, please review
+msgid "Constraints: check the rotation - the new bone points another way than the old one: %s"
+msgstr "제약: 회전을 확인하세요 - 새 뼈대는 이전 뼈대와 다른 방향을 가리킵니다: %s"
+
+# BFA - machine translated, please review
+msgid "Children: follow the ends of the bendy bone, not its curve - turn on Children Follow Curve: %s"
+msgstr "자식: 벤디 뼈대의 커브가 아닌 양 끝을 따름 - 자식이 커브 따라가기를 켜세요: %s"
+
+# BFA - machine translated, please review
+msgid "Bone Settings: custom shapes, IK settings and locks are not kept - the bones were replaced: %s"
+msgstr "뼈대 설정: 사용자 정의 셰이프, IK 설정, 잠금은 유지되지 않음 - 뼈대가 대체되었습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Weights: not moved - only meshes are supported: %s"
+msgstr "웨이트: 옮기지 않음 - 메쉬만 지원됩니다: %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the new controls start in the rest position: %s"
+msgstr "포즈: 지움 - 새 컨트롤은 휴식 위치에서 시작합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: removed - they were on the replaced bones: %s"
+msgstr "제약: 제거됨 - 대체된 뼈대에 있었습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the replaced bones: %s"
+msgstr "제약: 옮기지 않음 - 아직 대체된 뼈대를 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the replaced bones: %s"
+msgstr "드라이버: 옮기지 않음 - 아직 대체된 뼈대를 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved - the action is also used by: %s"
+msgstr "키: 옮기지 않음 - 액션을 다음에서도 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: the motion between them can differ a little - the control points another way than the old bone: %s"
+msgstr "키: 키 사이의 움직임이 약간 다를 수 있습니다 - 컨트롤이 이전 뼈대와 다른 방향을 가리킵니다: %s"
+
+# BFA - machine translated, please review
+msgid "Scale: not moved - the control points another way than the old bone: %s"
+msgstr "스케일: 옮기지 않음 - 컨트롤이 이전 뼈대와 다른 방향을 가리킵니다: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: only location and rotation were moved: %s"
+msgstr "키: 위치와 회전만 옮김: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: curve modifiers are not kept - the curves have new keys: %s"
+msgstr "키: 커브 모디파이어는 유지되지 않음 - 커브에 새 키가 있습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: not moved in NLA strips - the strips still use the replaced bones"
+msgstr "키: NLA 스트립에서 옮기지 않음 - 스트립이 아직 대체된 뼈대를 사용합니다"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they only follow with Bendy Bones set to One per Bone: %s"
+msgstr "키: 더 이상 사용되지 않음 - 벤디 뼈대를 뼈대당 하나로 설정해야만 따라갑니다: %s"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - they could not be moved to the new bones: %s"
+msgstr "키: 더 이상 사용되지 않음 - 새 뼈대로 옮길 수 없었습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Chain: converted %d chain(s) into %d bendy bone(s)"
+msgstr "체인: 체인 %d개를 벤디 뼈대 %d개로 변환함"
+
+# BFA - machine translated, please review
+msgid "Grow: added the bendy bone %s"
+msgstr "성장: 벤디 뼈대 %s 추가함"
+
+# BFA - machine translated, please review
+msgid "Add one more bendy bone at the end of the active bone"
+msgstr "활성 뼈대의 끝에 벤디 뼈대를 하나 더 추가합니다"
+
+# BFA - machine translated, please review
+msgid "Convert the selected chain. With a control, a bendy bone or nothing selected, grow from the active bone"
+msgstr "선택한 체인을 변환합니다. 컨트롤이나 벤디 뼈대를 선택했거나 아무것도 선택하지 않았으면 활성 뼈대에서 성장합니다"
+
+# BFA - machine translated, please review
+msgid "Convert Chain"
+msgstr "체인 변환"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain into bendy bones"
+msgstr "선택한 체인을 벤디 뼈대로 바꿉니다"
+
+# BFA - machine translated, please review
+msgid "One"
+msgstr "하나"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for the whole chain"
+msgstr "전체 체인에 벤디 뼈대 하나"
+
+# BFA - machine translated, please review
+msgid "One per Bone"
+msgstr "뼈대당 하나"
+
+# BFA - machine translated, please review
+msgid "One bendy bone for each bone of the chain, keeps the animation of the chain. A control bends only the bones beside it, for one wide smooth bend choose One"
+msgstr "체인의 뼈대마다 벤디 뼈대 하나, 체인의 애니메이션이 유지됩니다. 컨트롤은 옆의 뼈대만 휘게 합니다, 넓고 부드럽게 휘려면 하나를 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Split the chain evenly into this many bendy bones"
+msgstr "체인을 이 개수의 벤디 뼈대로 균등하게 나눕니다"
+
+# BFA - machine translated, please review
+msgid "At least 8 segments, long bendy bones on thin meshes get more"
+msgstr "세그먼트는 최소 8개, 가는 메쉬의 긴 벤디 뼈대는 더 많아집니다"
+
+# BFA - machine translated, please review
+msgid "As many segments as fit, all about the same length"
+msgstr "들어가는 만큼의 세그먼트를 모두 비슷한 길이로 만듭니다"
+
+# BFA - machine translated, please review
+msgid "The same number of segments for every bendy bone"
+msgstr "모든 벤디 뼈대에 같은 수의 세그먼트를 사용합니다"
+
+# BFA - machine translated, please review
+msgid "The bend follows the direction the controls point in"
+msgstr "컨트롤이 가리키는 방향을 따라 휩니다"
+
+# BFA - machine translated, please review
+msgid "The bend also follows where the controls are, it is rounder when a control is pulled"
+msgstr "컨트롤의 위치도 따라 휘며, 컨트롤을 당기면 더 둥글어집니다"
+
+# BFA - machine translated, please review
+msgid "Continue at the tip of the active bone"
+msgstr "활성 뼈대의 끝에서 이어갑니다"
+
+# BFA - machine translated, please review
+msgid "Go the other way, starting at the root of the active bone"
+msgstr "활성 뼈대의 뿌리에서 시작하여 반대 방향으로 갑니다"
+
+# BFA - machine translated, please review
+msgid "Quick Bendy Bone"
+msgstr "빠른 벤디 뼈대"
+
+# BFA - machine translated, please review
+msgid "Turn the selected chain of bones into bendy bones with a control at each end. With a control or a bendy bone selected, add one more bendy bone to it"
+msgstr "선택한 뼈대 체인을 양 끝에 컨트롤이 있는 벤디 뼈대로 바꿉니다. 컨트롤이나 벤디 뼈대를 선택한 경우에는 벤디 뼈대를 하나 더 추가합니다"
+
+# BFA - machine translated, please review
+msgid "How many bendy bones the chain becomes"
+msgstr "체인이 몇 개의 벤디 뼈대가 되는지"
+
+# BFA - machine translated, please review
+msgid "Bone Count"
+msgstr "뼈대 수"
+
+# BFA - machine translated, please review
+msgid "Number of bendy bones the chain is split into"
+msgstr "체인을 나눌 벤디 뼈대의 수"
+
+# BFA - machine translated, please review
+msgid "How finely each bendy bone bends"
+msgstr "각 벤디 뼈대가 얼마나 세밀하게 휘는지"
+
+# BFA - machine translated, please review
+msgid "Segment Count"
+msgstr "세그먼트 수"
+
+# BFA - machine translated, please review
+msgid "Number of segments of each bendy bone"
+msgstr "각 벤디 뼈대의 세그먼트 수"
+
+# BFA - machine translated, please review
+msgid "Length of one segment"
+msgstr "세그먼트 하나의 길이"
+
+# BFA - machine translated, please review
+msgid "How the controls bend the bendy bone"
+msgstr "컨트롤이 벤디 뼈대를 휘는 방식"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the root of each bendy bone. At 0 the root bends sharply"
+msgstr "각 벤디 뼈대의 뿌리에서 휨이 미치는 범위. 0이면 뿌리가 날카롭게 꺾입니다"
+
+# BFA - machine translated, please review
+msgid "How far the bend reaches from the tip of each bendy bone. At 0 the tip bends sharply"
+msgstr "각 벤디 뼈대의 끝에서 휨이 미치는 범위. 0이면 끝이 날카롭게 꺾입니다"
+
+# BFA - machine translated, please review
+msgid "Follow Chain Curve"
+msgstr "체인 커브 따르기"
+
+# BFA - machine translated, please review
+msgid "Adjust Ease In and Ease Out so a bendy bone lies along the curve of the old chain"
+msgstr "벤디 뼈대가 이전 체인의 커브를 따라 놓이도록 완화 In과 완화 Out을 조정합니다"
+
+# BFA - machine translated, please review
+msgid "Add bones to pose the bendy bones with, one at each end. Neighbors share a control"
+msgstr "벤디 뼈대를 포즈할 뼈대를 양 끝에 하나씩 추가합니다. 이웃끼리는 컨트롤을 공유합니다"
+
+# BFA - machine translated, please review
+msgid "Control Length"
+msgstr "컨트롤 길이"
+
+# BFA - machine translated, please review
+msgid "Length of a control compared to its bendy bone"
+msgstr "벤디 뼈대에 대한 컨트롤의 길이"
+
+# BFA - machine translated, please review
+msgid "The bendy bone stretches to reach its control when you pull it"
+msgstr "컨트롤을 당기면 벤디 뼈대가 거기까지 늘어납니다"
+
+# BFA - machine translated, please review
+msgid "Keep Volume"
+msgstr "볼륨 유지"
+
+# BFA - machine translated, please review
+msgid "Get thinner when stretched and thicker when squashed"
+msgstr "늘어나면 가늘어지고 눌리면 굵어집니다"
+
+# BFA - machine translated, please review
+msgid "Keep Weights"
+msgstr "웨이트 유지"
+
+# BFA - machine translated, please review
+msgid "Hand the vertex weights of the old bones to the bendy bones, so the mesh follows them. Without it the mesh gets empty vertex groups to paint"
+msgstr "이전 뼈대의 버텍스 웨이트를 벤디 뼈대에 넘겨 메쉬가 따라가게 합니다. 끄면 메쉬에 칠할 수 있는 빈 버텍스 그룹이 생깁니다"
+
+# BFA - machine translated, please review
+msgid "Grow From"
+msgstr "성장 시작점"
+
+# BFA - machine translated, please review
+msgid "End of the active bone where the new bendy bone starts"
+msgstr "새 벤디 뼈대가 시작되는 활성 뼈대의 끝"
+
+# BFA - machine translated, please review
+msgid "Length of the new bendy bone"
+msgstr "새 벤디 뼈대의 길이"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - one control is not enough, select the bendy bone or the controls at both its ends"
+msgstr "선택: 취소됨 - 컨트롤 하나로는 부족합니다. 벤디 뼈대 또는 양 끝의 컨트롤을 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - select a bendy bone, or the controls at both its ends"
+msgstr "선택: 취소됨 - 벤디 뼈대 또는 양 끝의 컨트롤을 선택하세요"
+
+# BFA - machine translated, please review
+msgid "Keys: no longer used - their controls were removed: %s"
+msgstr "키: 더 이상 사용되지 않음 - 컨트롤이 제거되었습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Pose: cleared - the controls that held it were removed: %s"
+msgstr "포즈: 지움 - 포즈를 유지하던 컨트롤이 제거되었습니다: %s"
+
+# BFA - machine translated, please review
+msgid "Constraints: not moved - they still use the removed controls: %s"
+msgstr "제약: 옮기지 않음 - 아직 제거된 컨트롤을 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Drivers: not moved - they still use the removed controls: %s"
+msgstr "드라이버: 옮기지 않음 - 아직 제거된 컨트롤을 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Bones: converted %d bendy bone(s) into plain bones"
+msgstr "뼈대: 벤디 뼈대 %d개를 일반 뼈대로 변환함"
+
+# BFA - machine translated, please review
+msgid "Bendy to Plain Bones"
+msgstr "벤디를 일반 뼈대로"
+
+# BFA - machine translated, please review
+msgid "Turn each selected bendy bone into one plain bone and remove its controls. The mesh stays attached. The bones the chain had before do not come back, use Undo for that"
+msgstr "선택한 각 벤디 뼈대를 일반 뼈대 하나로 바꾸고 컨트롤을 제거합니다. 메쉬는 연결된 상태로 남습니다. 체인이 이전에 가졌던 뼈대는 돌아오지 않으며, 그러려면 실행 취소를 사용하세요"
+
+# BFA - machine translated, please review
+msgid "Grow Bendy Bone"
+msgstr "벤디 뼈대 성장"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Quick Bendy Bone"
+msgstr "빠른 벤디 뼈대"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Bendy to Plain Bones"
+msgstr "벤디를 일반 뼈대로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Grow Bendy Bone"
+msgstr "벤디 뼈대 성장"
+
+# BFA - machine translated, please review
+msgid "Rigify: this is a generated rig - generating it again removes the new bones"
+msgstr "Rigify: 생성된 리그입니다 - 다시 생성하면 새 뼈대가 제거됩니다"
+
+# BFA - machine translated, please review
+msgid "Selection: %d bone(s) skipped - Rigify needs them"
+msgstr "선택: 뼈대 %d개 건너뜀 - Rigify에 필요합니다"
+
+# BFA - machine translated, please review
+msgid "Selection: cancelled - Rigify needs these bones as they are, convert bones you added yourself"
+msgstr "선택: 취소됨 - Rigify는 이 뼈대가 그대로 필요합니다, 직접 추가한 뼈대를 변환하세요"
+
+# BFA - machine translated, please review
+msgid "Modifiers: %d bone target(s) moved to the new bones"
+msgstr "모디파이어: 뼈대 타깃 %d개를 새 뼈대로 옮김"
+
+# BFA - machine translated, please review
+msgid "Drivers: %d variable(s) read the new bones now"
+msgstr "드라이버: 변수 %d개가 이제 새 뼈대를 읽습니다"
+
+# BFA - machine translated, please review
+msgid "Anchors: added %d hidden bone(s) in the collection Bendy Anchors - they carry what was attached along the chain"
+msgstr "앵커: Bendy Anchors 컬렉션에 숨겨진 뼈대 %d개를 추가함 - 체인 중간에 붙어 있던 것을 지탱합니다"
+
+# BFA - machine translated, please review
+msgid "Weights: kept old vertex group(s) too, something else uses them: %s"
+msgstr "웨이트: 이전 버텍스 그룹도 유지함 - 다른 곳에서 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the replaced bones: %s"
+msgstr "모디파이어: 옮기지 않음 - 아직 대체된 뼈대를 사용합니다: %s"
+
+# BFA - machine translated, please review
+msgid "Children Follow Curve"
+msgstr "자식이 커브 따라가기"
+
+# BFA - machine translated, please review
+msgid "What is attached along the chain rides on its curve, for example arms on a spine. It hangs on a hidden bone in the collection Bendy Anchors then, not on the chain itself"
+msgstr "척추의 팔처럼 체인 중간에 붙은 것이 체인의 커브를 타고 움직입니다. 그러면 체인 자체가 아니라 Bendy Anchors 컬렉션의 숨겨진 뼈대에 붙습니다"
+
+# BFA - machine translated, please review
+msgid "Modifiers: not moved - they still use the removed controls: %s"
+msgstr "모디파이어: 옮기지 않음 - 아직 제거된 컨트롤을 사용합니다: %s"
