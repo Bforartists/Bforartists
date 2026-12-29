@@ -28,6 +28,13 @@
  * chain, or thin with no flat base to stand on, and its loops hang too: their holes are sideways
  * (a halo's is not).
  * - It is a wheel: a loop inside a loop on the axis it comes back about (hub and rim), and flat.
+ *
+ * With Shape Prop the user has said that it is a thing, so nothing has to prove it. What Auto
+ * finds is found the same way. Besides that, without any loop:
+ *
+ * - It hangs: from the top, thin there with no flat base, and it is the same after a third of a
+ * turn or less or it has a chain. A sword or a person with a thin head is not.
+ * - It is a wheel: flat, its axle level, and the same after a fifth of a turn or less.
  */
 
 #include <algorithm>
@@ -416,8 +423,12 @@ static float off_axis(const Loop &loop, const PropShape &prop)
 }
 
 /** Does the thing hang from the upper end of its axis? Then `prop.neck` is where the thin part
- * ends. */
-static bool hangs(const Surface &s, PropShape &prop)
+ * ends. `loops_needed`: its loops must hang too, else it is not a thing (Shape Auto). `on_chain`
+ * says whether the thin part is a chain. */
+static bool hangs(const Surface &s,
+                  PropShape &prop,
+                  const bool loops_needed = true,
+                  bool *on_chain = nullptr)
 {
   const TriMeshRef &mesh = s.mesh;
   /* The links of a chain on the axis are thin whatever they measure. */
@@ -431,7 +442,7 @@ static bool hangs(const Surface &s, PropShape &prop)
       }
     }
   }
-  if (sideways < LOOPS_MIN) {
+  if (loops_needed && sideways < LOOPS_MIN) {
     return false;
   }
   const float height = prop.high - prop.low;
@@ -470,6 +481,9 @@ static bool hangs(const Surface &s, PropShape &prop)
     return links.contains(loop.ring) && along(loop.centre) > prop.neck;
   });
   if (chain >= LOOPS_MIN) {
+    if (on_chain) {
+      *on_chain = true;
+    }
     return true;
   }
   double base = 0.0;
@@ -557,9 +571,58 @@ static bool is_wheel(const Surface &s, const PropShape &prop)
   return false;
 }
 
+/** Is the shape the same after one of these turns about `axis`? */
+static bool is_round(const Surface &s,
+                     const SurfaceBVH &bvh,
+                     const float3 &axis,
+                     const Span<int> orders)
+{
+  for (const int order : orders) {
+    if (comes_back(s, bvh, turn_about(axis, 360.0f / order), SYMMETRIC_SHARE)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Shape Prop only: what the shape alone shows, with no loop to prove that it is a thing. */
+static std::optional<PropShape> find_chosen_shape(Surface &s, const SurfaceBVH &bvh)
+{
+  const float3 up(0.0f, 0.0f, 1.0f);
+  PropShape prop;
+  prop.axis = up;
+  prop.centre = s.centre;
+  measure_along(s.mesh, prop);
+  if (!(prop.radius > 0.0f) || !(prop.high > prop.low)) {
+    return std::nullopt;
+  }
+  bool on_chain = false;
+  if (hangs(s, prop, false, &on_chain) &&
+      (on_chain || is_round(s, bvh, up, {3, 4, 5, 6, 7, 8, 9, 10, 12})))
+  {
+    split_at_neck(s, prop);
+    return prop;
+  }
+  /* A wheel stands: its axle is level. */
+  for (const float3 &axis : s.axes) {
+    if (std::abs(axis.z) > 0.1f) {
+      continue;
+    }
+    prop.axis = math::normalize(float3(axis.x, axis.y, 0.0f));
+    measure_along(s.mesh, prop);
+    if (prop.high - prop.low <= WHEEL_DEPTH * prop.radius &&
+        is_round(s, bvh, prop.axis, {5, 6, 7, 8, 9, 10, 12}))
+    {
+      prop.wheel = true;
+      return prop;
+    }
+  }
+  return std::nullopt;
+}
+
 }  // namespace
 
-std::optional<PropShape> find_prop(const TriMeshRef &mesh)
+std::optional<PropShape> find_prop(const TriMeshRef &mesh, const bool chosen)
 {
   if (mesh.positions.is_empty() || mesh.tris.is_empty()) {
     return std::nullopt;
@@ -567,12 +630,12 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
   Surface s{mesh};
   /* First what nearly every mesh fails: it is fast, the turns are not. */
   find_rings(s);
-  if (s.loops.size() < LOOPS_MIN) {
+  if (!(s.diagonal > 0.0f) || (!chosen && s.loops.size() < LOOPS_MIN)) {
     return std::nullopt;
   }
   const SurfaceBVH bvh(mesh.positions, mesh.tris);
   keep_open_loops(s, bvh);
-  if (s.loops.size() < LOOPS_MIN || !sample_surface(s)) {
+  if ((!chosen && s.loops.size() < LOOPS_MIN) || !sample_surface(s)) {
     return std::nullopt;
   }
 
@@ -597,6 +660,9 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
    * or three of them are equal, their directions are any. */
   const float3 candidates[4] = {up, s.axes[0], s.axes[1], s.axes[2]};
   for (const float3 &axis : candidates) {
+    if (s.loops.size() < LOOPS_MIN) {
+      break;
+    }
     PropShape prop;
     /* Upright when it is nearly so: the axis of a symmetric mesh is exact up to rounding. */
     prop.axis = std::abs(axis.z) > 0.99f ? up : axis;
@@ -617,16 +683,14 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
       }
     }
     /* Three or more equal sides. */
-    for (const int order : {3, 4, 5, 6, 7, 8, 9, 10, 12}) {
-      if (comes_back(s, bvh, turn_about(prop.axis, 360.0f / order), SYMMETRIC_SHARE)) {
-        if (!prop.wheel) {
-          split_at_neck(s, prop);
-        }
-        return prop;
+    if (is_round(s, bvh, prop.axis, {3, 4, 5, 6, 7, 8, 9, 10, 12})) {
+      if (!prop.wheel) {
+        split_at_neck(s, prop);
       }
+      return prop;
     }
   }
-  return std::nullopt;
+  return chosen ? find_chosen_shape(s, bvh) : std::nullopt;
 }
 
 RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, const bool split)

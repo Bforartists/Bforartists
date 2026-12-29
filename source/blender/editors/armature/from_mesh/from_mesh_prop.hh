@@ -6,7 +6,8 @@
  * \ingroup edarmature
  *
  * BFA - Armature from Mesh (#7373), few bones for props: the evidence that a mesh is a made thing
- * and not a body, and the small rig it gets with Shape Auto. See `from_mesh_prop.cc`.
+ * and not a body, and the small rig it gets with Shape Auto and Shape Prop. See
+ * `from_mesh_prop.cc`.
  */
 
 #pragma once
@@ -41,8 +42,12 @@ struct PropShape {
 /**
  * The thing, or nothing when the mesh may be a body, a plant or a bendy shape. Does not depend on
  * where the mesh is, on its size or on how it is turned.
+ *
+ * `chosen` (Shape Prop): the user says it is a thing, so no open loops are asked for. Then only
+ * the shape decides between a thing that hangs, a wheel and neither, and a thing without loops is
+ * looked at in its upright position only.
  */
-std::optional<PropShape> find_prop(const TriMeshRef &mesh);
+std::optional<PropShape> find_prop(const TriMeshRef &mesh, bool chosen = false);
 
 /**
  * One bone, or two for a thing that hangs (the hanging part and what hangs on it) when `split`.
