@@ -644,7 +644,8 @@ class MotionView : Overlay {
 
   /**
    * The traced axis tips: one line per shown axis, as wide as the axes, with a dot where the tip
-   * is now. A frame with no opacity (#rotation_fade) ends the line: the line shader draws no
+   * is now. All axes of a path share one batch, so a path costs one line and one point draw for
+   * them. A frame with no opacity (#rotation_fade) ends the line: the line shader draws no
    * segment that ends there. Only the snapshot is read, so this costs nothing while nothing
    * changes.
    */
@@ -665,24 +666,19 @@ class MotionView : Overlay {
     if (frames.is_empty()) {
       return;
     }
-    const int count = int(frames.size());
-    Array<float3> positions(count);
-    for (const int j : frames.index_range()) {
-      positions[j] = path.positions[frames[j]];
-    }
     const float4 axis_colors[3] = {
         theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
+    Vector<float3> positions;
+    Vector<float3> dirs;
+    Vector<float4> colors;
+    Vector<int> tracer_flags;
     for (const int axis : IndexRange(3)) {
       if (!axis_shown(axis)) {
         continue;
       }
       const bool by_path = path.tracer_colors[axis].size() == n;
-      Array<float3> dirs(count);
-      Array<float4> colors(count);
-      Array<int> tracer_flags(count);
       for (const int j : frames.index_range()) {
         const int i = frames[j];
-        dirs[j] = path.axes[i][axis];
         float4 color = axis_colors[axis];
         if (by_path) {
           const float3 &display = path.tracer_colors[axis][i];
@@ -690,18 +686,26 @@ class MotionView : Overlay {
           srgb_to_linearrgb_v4(color, color);
         }
         color.w = (flags[i] & 1) ? rotation_fade(state, path, hovered, i) : 0.0f;
-        colors[j] = color;
-        tracer_flags[j] = flags[i] & (1 | 4);
+        positions.append(path.positions[i]);
+        dirs.append(path.axes[i][axis]);
+        colors.append(color);
+        tracer_flags.append(flags[i] & (1 | 4));
       }
-      Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
-      line_draw(*line_ps_, batch, count, ROTATION_LINE_WIDTH, alpha, depth_fade);
-      points_draw(batch,
-                  count,
-                  float4(sizes.x, sizes.y, sizes.y, sizes.y),
-                  alpha,
-                  false,
-                  depth_fade);
+      /* A point without opacity and without a frame ends the line of one axis, as between the
+       * axes of #axes_sync: the next one must not be joined to it. */
+      positions.append(path.positions[frames.last()]);
+      dirs.append(float3(0.0f));
+      colors.append(float4(0.0f));
+      tracer_flags.append(0);
     }
+    if (positions.is_empty()) {
+      return;
+    }
+    const int points = int(positions.size());
+    Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
+    line_draw(*line_ps_, batch, points, ROTATION_LINE_WIDTH, alpha, depth_fade);
+    points_draw(
+        batch, points, float4(sizes.x, sizes.y, sizes.y, sizes.y), alpha, false, depth_fade);
   }
 
   void points_draw(Batch *batch,
