@@ -41,8 +41,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <memory>
+#include <numeric>
 
 #include "BLI_kdtree_new.hh"
 #include "BLI_map.hh"
@@ -66,6 +68,10 @@ constexpr int MAX_SHELLS = 40;
  */
 constexpr float GROUP_AREA_SHARE = 0.02f;
 constexpr int MAX_GROUPED_SHELLS = 4000;
+/** BFA - Prop (#7373): the smallest large part has this many times the surface of the largest
+ * small one, and the large ones have this share of the whole surface. See #group_small_shells. */
+constexpr float CLEAR_STEP = 1.5f;
+constexpr float KEPT_SURFACE = 0.75f;
 /**
  * BFA - review 7: more surface pieces than this merged away by the cleanup (the same number as the
  * most shells an assembly may have) mark a game model; see #detect_assembly. The animals of the
@@ -880,10 +886,17 @@ static bool parts_are_hard_boxes(const TriMeshRef &mesh,
  * Only the labels change, never the mesh. A tiny part that reaches a larger one only through
  * other tiny ones (a hub behind spokes) joins it in a later round. One that touches nothing
  * stays a part of its own.
+ *
+ * With `most_parts` (Shape Prop, 0 = no limit) larger parts count as tiny too when more than that
+ * many would be left: the posts of a cart before its wheels, the knobs of a dresser before its
+ * drawers. Only where the sizes make a clear step (#CLEAR_STEP) below parts that are most of the
+ * thing (#KEPT_SURFACE). A bed or a gate has parts of every size, any limit would keep some of its
+ * boards and bars and not others: there only the tiny ones are grouped.
  */
 static void group_small_shells(const TriMeshRef &mesh,
                                const float diagonal,
-                               MutableSpan<int> face_label)
+                               MutableSpan<int> face_label,
+                               const int most_parts)
 {
   Vector<int> labels(face_label.as_span());
   std::sort(labels.begin(), labels.end());
@@ -898,11 +911,32 @@ static void group_small_shells(const TriMeshRef &mesh,
   Vector<double> area(n, 0.0);
   for (const int f : mesh.tris.index_range()) {
     const int3 &t = mesh.tris[f];
-    area[index_of(face_label[f])] +=
-        0.5 * double(math::length(math::cross(mesh.positions[t[1]] - mesh.positions[t[0]],
-                                              mesh.positions[t[2]] - mesh.positions[t[0]])));
+    area[index_of(face_label[f])] += 0.5 * double(math::length(math::cross(
+                                               mesh.positions[t[1]] - mesh.positions[t[0]],
+                                               mesh.positions[t[2]] - mesh.positions[t[0]])));
   }
   const double largest = *std::max_element(area.begin(), area.end());
+  const double tiny = double(GROUP_AREA_SHARE) * largest;
+  /* The areas up to which parts count as tiny, the first one that leaves few enough is taken. */
+  Vector<double> limits = {tiny};
+  if (most_parts > 0) {
+    Vector<double> sizes(area);
+    std::sort(sizes.begin(), sizes.end(), std::greater<>());
+    const double total = std::accumulate(sizes.begin(), sizes.end(), 0.0);
+    /* Keep the largest ones, and group the rest where the sizes make a step. */
+    for (int keep = std::min(most_parts, n - 1); keep >= 2; keep--) {
+      if (sizes[keep] >= tiny && sizes[keep] * double(CLEAR_STEP) <= sizes[keep - 1] &&
+          std::accumulate(sizes.begin(), sizes.begin() + keep, 0.0) >=
+              double(KEPT_SURFACE) * total)
+      {
+        limits.append(sizes[keep]);
+      }
+    }
+    /* Too many large parts, and no step: nothing to look for. It takes long for many parts. */
+    if (limits.size() == 1 && sizes[std::min(most_parts, n - 1)] > tiny && n > most_parts) {
+      return;
+    }
+  }
   const Vector<float> eps(n, TOUCH_EPS * diagonal);
   Vector<int2> pairs;
   touching_shells(mesh, face_label, labels, eps, pairs, n);
@@ -912,31 +946,45 @@ static void group_small_shells(const TriMeshRef &mesh,
     adjacent[a].append(b);
     adjacent[b].append(a);
   }
-  /* The part each one belongs to, -1 while a tiny part has not reached a larger one. */
-  Vector<int> host(n, -1);
-  for (const int i : IndexRange(n)) {
-    if (area[i] > double(GROUP_AREA_SHARE) * largest) {
-      host[i] = i;
-    }
-  }
-  for (bool changed = true; changed;) {
-    changed = false;
-    /* Decided on the state of the round before, so the order of the parts does not matter. */
-    const Vector<int> before = host;
+  /* The part each one belongs to, -1 for one of at most `limit` area that reaches no larger one. */
+  auto find_hosts = [&](const double limit) {
+    Vector<int> host(n, -1);
     for (const int i : IndexRange(n)) {
-      if (before[i] >= 0) {
-        continue;
+      if (area[i] > limit) {
+        host[i] = i;
       }
-      for (const int other : adjacent[i]) {
-        const int to = before[other];
-        if (to >= 0 && (host[i] < 0 || area[to] > area[host[i]] ||
-                        (area[to] == area[host[i]] && to < host[i])))
-        {
-          host[i] = to;
-          changed = true;
+    }
+    for (bool changed = true; changed;) {
+      changed = false;
+      /* Decided on the state of the round before, so the order of the parts does not matter. */
+      const Vector<int> before = host;
+      for (const int i : IndexRange(n)) {
+        if (before[i] >= 0) {
+          continue;
+        }
+        for (const int other : adjacent[i]) {
+          const int to = before[other];
+          if (to >= 0 && (host[i] < 0 || area[to] > area[host[i]] ||
+                          (area[to] == area[host[i]] && to < host[i])))
+          {
+            host[i] = to;
+            changed = true;
+          }
         }
       }
     }
+    return host;
+  };
+  auto parts_left = [&](const Span<int> host) {
+    int count = 0;
+    for (const int i : IndexRange(n)) {
+      count += host[i] < 0 || host[i] == i;
+    }
+    return count;
+  };
+  Vector<int> host = find_hosts(tiny);
+  for (int i = 1; i < limits.size() && parts_left(host) > most_parts; i++) {
+    host = find_hosts(limits[i]);
   }
   for (int &label : face_label) {
     const int i = index_of(label);
@@ -953,7 +1001,8 @@ bool detect_assembly(const TriMeshRef &mesh,
                      const int patches_merged,
                      const bool rigid_choice,
                      const bool group_small,
-                     const Span<int> whole_objects)
+                     const Span<int> whole_objects,
+                     const int most_parts)
 {
   Assembly &as = r_assembly;
   as = Assembly();
@@ -979,12 +1028,15 @@ bool detect_assembly(const TriMeshRef &mesh,
     Vector<int> loose(as.face_label.as_span());
     std::sort(loose.begin(), loose.end());
     grouped_down = std::unique(loose.begin(), loose.end()) - loose.begin() > MAX_SHELLS;
-    group_small_shells(mesh, diagonal, as.face_label);
+    group_small_shells(mesh, diagonal, as.face_label, most_parts);
   }
   Vector<int> labels(as.face_label.as_span());
   std::sort(labels.begin(), labels.end());
   labels.resize(std::unique(labels.begin(), labels.end()) - labels.begin());
   if (labels.size() > MAX_SHELLS || labels.size() < (forced || rigid_choice ? 2 : MIN_SHELLS)) {
+    return false;
+  }
+  if (most_parts > 0 && labels.size() > most_parts) {
     return false;
   }
   as.labels = labels;

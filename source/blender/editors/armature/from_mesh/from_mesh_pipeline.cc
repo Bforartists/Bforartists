@@ -3003,8 +3003,8 @@ static void use_few_prop_bones(RigResult &R, const AnalysisInput &in, const RigO
 /** \name Shape Prop
  * \{ */
 
-/** The most moving parts that still get one bone each, at Detail Medium and High. More than that
- * is not a small rig to move a thing with. */
+/** The most parts that get a bone each, at Detail Medium and High. More than that is not a small
+ * rig to move a thing with. */
 constexpr int PROP_PARTS_MEDIUM = 12;
 constexpr int PROP_PARTS_HIGH = 32;
 
@@ -3062,8 +3062,9 @@ static int main_bone(const RigResult &R, const IndexRange vertices)
  * BFA - Prop (#7373): the user says that the selection is a made thing, so it gets a few bones to
  * move it and to swing its parts, never limbs, a spine, a head, jaws or hands. A thing that hangs
  * and a wheel get the rigs of from_mesh_prop.cc. Else, above Detail Low, one bone per part as
- * Shape Separate Pieces builds it (tiny parts grouped), as long as the parts are few. Else one
- * bone. The other selected objects that belong to it are parts too, one each.
+ * Shape Separate Pieces builds it, the clearly smaller ones grouped when there are too many.
+ * Else (one piece, or many parts of like size) one bone. The other selected objects that belong to
+ * it are parts too, one each.
  */
 static RigResult analyse_rig_prop(const AnalysisInput &in,
                                   const RigOptions &opts,
@@ -3109,14 +3110,10 @@ static RigResult analyse_rig_prop(const AnalysisInput &in,
       hi = math::max(hi, p);
     }
     const float diag = math::distance(lo, hi);
+    const int most = opts.detail >= HAND_DEPTH_HIGH_FROM ? PROP_PARTS_HIGH : PROP_PARTS_MEDIUM;
     Assembly as;
-    if (detect_assembly(whole.mesh, diag, true, as, 0, false, true, others_offsets)) {
-      RigResult pieces;
-      fill_assembly_rig(pieces, whole, as, diag);
-      const int parts = deform_bones(pieces);
-      if (parts <= (opts.detail >= HAND_DEPTH_HIGH_FROM ? PROP_PARTS_HIGH : PROP_PARTS_MEDIUM)) {
-        R = std::move(pieces);
-      }
+    if (detect_assembly(whole.mesh, diag, true, as, 0, false, true, others_offsets, most)) {
+      fill_assembly_rig(R, whole, as, diag);
     }
   }
   if (R.bones.is_empty()) {
