@@ -94,6 +94,8 @@ struct Surface {
   /** The loop every triangle is part of, -1 for none. Links of a chain are turned against each
    * other, so they are not asked whether the shape comes back. */
   Array<int> ring;
+  /** The shell of every vertex. */
+  Array<int> shell;
 };
 
 /**
@@ -140,6 +142,10 @@ static void find_rings(Surface &s)
       sets.join(t.x, t.z);
       used[t.x] = used[t.y] = used[t.z] = true;
     }
+  }
+  s.shell.reinitialize(V.size());
+  for (const int i : V.index_range()) {
+    s.shell[i] = sets.find_root(welded[i]);
   }
   Array<int> vertices(at.size(), 0), faces(at.size(), 0);
   for (const int i : at.index_range()) {
@@ -431,6 +437,9 @@ static bool hangs(const Surface &s, PropShape &prop)
   const float height = prop.high - prop.low;
   const float thin = NECK_THIN * prop.radius;
   const auto along = [&](const float3 &p) { return math::dot(p - prop.centre, prop.axis); };
+  const auto around = [&](const float3 &p) {
+    return math::length(p - prop.centre - prop.axis * along(p));
+  };
   prop.neck = prop.low;
   for (const int f : mesh.tris.index_range()) {
     if (links.contains(s.ring[f])) {
@@ -438,13 +447,21 @@ static bool hangs(const Surface &s, PropShape &prop)
     }
     for (const int k : IndexRange(3)) {
       const float3 &p = mesh.positions[mesh.tris[f][k]];
-      const float a = along(p);
-      if (a > prop.neck && math::length(p - prop.centre - prop.axis * a) > thin) {
-        prop.neck = a;
+      const float a = along(p), wide = around(p) - thin;
+      if (wide <= 0.0f) {
+        continue;
+      }
+      prop.neck = std::max(prop.neck, a);
+      /* A cone gets wide on the way between its vertices. */
+      for (const int j : {(k + 1) % 3, (k + 2) % 3}) {
+        const float3 &q = mesh.positions[mesh.tris[f][j]];
+        const float narrow = thin - around(q);
+        if (narrow > 0.0f) {
+          prop.neck = std::max(prop.neck, a + (along(q) - a) * wide / (wide + narrow));
+        }
       }
     }
   }
-  /* Vertices alone miss a wide face between two thin rings; good enough for a chain or cord. */
   if (prop.high - prop.neck < NECK_LENGTH * height) {
     return false;
   }
@@ -464,6 +481,60 @@ static bool hangs(const Surface &s, PropShape &prop)
     }
   }
   return base <= double(BASE_AREA) * M_PI * double(prop.radius) * double(prop.radius);
+}
+
+/**
+ * What moves with the lower bone of a thing that hangs. Shells are rigid and go whole: with the
+ * thin part when they are nowhere wide and their middle is above its end. The joint moves up to
+ * where the last of them ends, there the rod or chain enters the body. A thing that is one piece
+ * is cut at the end of the thin part.
+ */
+static void split_at_neck(const Surface &s, PropShape &prop)
+{
+  const Span<float3> V = s.mesh.positions;
+  const auto along = [&](const float3 &p) { return math::dot(p - prop.centre, prop.axis); };
+  struct Shell {
+    double sum = 0.0;
+    int count = 0;
+    float around = 0.0f;
+  };
+  Map<int, Shell> shells;
+  for (const int i : V.index_range()) {
+    Shell &shell = shells.lookup_or_add(s.shell[i], {});
+    shell.sum += double(along(V[i]));
+    shell.count++;
+    shell.around = std::max(shell.around,
+                            math::length(V[i] - prop.centre - prop.axis * along(V[i])));
+  }
+  Set<int> thin;
+  for (const Loop &loop : s.loops) {
+    if (off_axis(loop, prop) < ON_SURFACE * s.diagonal) {
+      for (const int f : s.ring.index_range()) {
+        if (s.ring[f] == loop.ring) {
+          thin.add(s.shell[s.mesh.tris[f].x]);
+          break;
+        }
+      }
+    }
+  }
+  prop.body.reinitialize(V.size());
+  bool any = false;
+  float lowest = prop.high;
+  for (const int i : V.index_range()) {
+    const Shell &shell = shells.lookup(s.shell[i]);
+    const bool upper = shell.sum / shell.count > double(prop.neck) &&
+                       (shell.around <= NECK_THIN * prop.radius || thin.contains(s.shell[i]));
+    prop.body[i] = !upper;
+    any |= upper;
+    lowest = upper ? std::min(lowest, along(V[i])) : lowest;
+  }
+  if (!any) {
+    for (const int i : V.index_range()) {
+      prop.body[i] = along(V[i]) <= prop.neck;
+    }
+    return;
+  }
+  prop.neck = std::max(prop.neck, lowest);
 }
 
 /** A hub in a rim, both about the axis, and nothing that stands off the plane of the rim. */
@@ -549,6 +620,9 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
     /* Three or more equal sides. */
     for (const int order : {3, 4, 5, 6, 7, 8, 9, 10, 12}) {
       if (comes_back(s, bvh, turn_about(prop.axis, 360.0f / order), SYMMETRIC_SHARE)) {
+        if (!prop.wheel) {
+          split_at_neck(s, prop);
+        }
         return prop;
       }
     }
@@ -592,13 +666,12 @@ RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, cons
     const float3 along = math::normalize(up - prop.axis * math::dot(up, prop.axis));
     bone(name, prop.centre, prop.centre + along * prop.radius, -1);
   }
-  else if (split) {
+  else if (split && prop.neck - prop.low > FLOOR_BAND * (prop.high - prop.low)) {
     /* From where it hangs down to the end of the thin part, and what hangs there. */
     bone(name, at(prop.high), at(prop.neck), -1);
     bone(name + ".001", at(prop.neck), at(prop.low), 0);
     for (const int i : input.mesh.positions.index_range()) {
-      const float along = math::dot(input.mesh.positions[i] - prop.centre, prop.axis);
-      R.vertex_bone[i] = along > prop.neck ? 0 : 1;
+      R.vertex_bone[i] = prop.body[i] ? 1 : 0;
     }
   }
   else {

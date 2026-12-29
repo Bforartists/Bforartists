@@ -13,6 +13,8 @@
 
 #include <optional>
 
+#include "BLI_array.hh"
+
 #include "from_mesh_rig.hh"
 
 namespace blender::ed::armature::from_mesh {
@@ -29,8 +31,11 @@ struct PropShape {
   float radius = 0.0f;
   /** A wheel, else a thing that hangs from something thin (a chandelier on its chain or rod). */
   bool wheel = false;
-  /** Where that thin part ends, along the axis. Not for a wheel. */
+  /** Where that thin part ends and the body is hinged, along the axis. Not for a wheel. */
   float neck = 0.0f;
+  /** Vertices below that joint: the shells that belong to the body, whole. All when it is one
+   * bone. */
+  Array<bool> body;
 };
 
 /**
