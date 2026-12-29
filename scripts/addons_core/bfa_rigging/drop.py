@@ -1551,8 +1551,7 @@ def _build_from_state(context, state, defn, opts=None):
                            new_objects=sorted(set(o.name for o in bpy.data.objects) - before),
                            parent_before=parent_before,
                            reparented=rep.get("reparented", []), parented=parented,
-                           guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras,
-                           flat_undo=(rep.get("flat_attach") or {}).get("undo", [])))
+                           guess=(state.get("guess") or {}).get("kind"), extra_meshes=extras))
     for o in context.view_layer.objects:
         o.select_set(False)
     out.select_set(True)
@@ -1972,8 +1971,17 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         point = o + d * (dist if dist > 0 else 1.0)
         m = rv3d.view_matrix.inverted().to_3x3()
         size = max(0.2, min(5.0, rv3d.view_distance * 0.45))
-        return default_state(self.state_variant(context), self.defn, point, m @
-                             Vector((1, 0, 0)), m @ Vector((0, 1, 0)), size, self.sockets)
+        variant = self.state_variant(context)
+        right = m @ Vector((1, 0, 0))
+        # an arm points away from the model: released on the left of the view it ran through the body to the other side
+        # the meshes the drop may hit: a ground or a backdrop beside the model does not move its middle
+        meshes = [ob for ob in context.visible_objects
+                  if ob.type == 'MESH' and (not self.allowed or ob.name in self.allowed)]
+        if meshes and not limb.is_leg(variant):
+            lo, hi = guesses._union_bbox(meshes)
+            if (point - (lo + hi) / 2).dot(right) < -1e-4:
+                right = -right
+        return default_state(variant, self.defn, point, right, m @ Vector((0, 1, 0)), size, self.sockets)
 
     def state_variant(self, context):
         return _wm_variant(context.window_manager, self.defn)

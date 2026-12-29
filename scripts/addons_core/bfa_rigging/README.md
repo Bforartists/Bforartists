@@ -45,6 +45,19 @@ turning the add-on off ends a test the same way, and so does deleting the test a
 and lists the folder as an asset library. The file is written beside its place, read back and only then moved there. A file
 that exists is replaced only after asking, and only when it holds this asset.
 
+## Flat cutout characters
+
+A drop on a cutout lights the pieces of the limb as filled areas, a colour for each segment, with a joint at each
+overlap. Where the drawing shows no joint the guide asks for a click. A click takes a piece out or in, Shift+click moves
+it to the next segment, and a piece belongs to one limb only. **Build** parents a whole piece to the bone of its
+segment; a piece over several segments and a loose part of a mesh are weighted (a drawing with few vertices is cut into
+more, on a copy of its mesh). Nothing moves at rest and **Remove** gives every piece back as it was.
+
+In a scene that also shows a 3D mesh a flat piece counts as a drawing when its picture has something to see through or
+when another drawn piece touches it. Any other one (a wall or a ground, textured or not, a cape, a sash) takes the 3D
+path, so that no limb is read along it. So a plain limb that nothing touches is not read as a drawing beside a 3D mesh:
+hide the mesh for the drop. And flat things that touch each other, such as the tiles of a floor, are read as one.
+
 ## Mirror, snapping and sockets
 
 With the armature's **X-Axis Mirror** on, a drop gives both sides and a handle moved on one side moves its twin.
@@ -73,8 +86,7 @@ without the voxel Remesh modifier gives the mesh back unchanged and the finder m
 
 A flat cutout character (every loose part of every mesh a flat sheet, also with a little Solidify thickness) is read
 from what is seen, not from thickness: `flat.py` turns the pieces into masks on the character's plane, `flat_chain.py`
-finds limbs, the spine and their joints in them. No tool uses that reading yet: a drop on a cutout still takes the 3D
-finders and their guesses, only without the white highlight of the target. Grease Pencil and curves are not read.
+finds limbs, the spine and their joints in them. Grease Pencil and curves are not read: a drop on them says so.
 
 A script can build from a recipe: `build.build_part(variant="arm", landmarks={...})` adds the bones, controls,
 constraints and bone collections of an arm, leg, spine or chain to a new or existing armature, and
@@ -99,6 +111,7 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_contract.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_reading.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flat_reading.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flat_building.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_build.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_drop_state.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py

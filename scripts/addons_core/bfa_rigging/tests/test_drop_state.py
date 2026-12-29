@@ -18,15 +18,17 @@ BFA_RIG_TEST_RECORD=1 writes the expected values anew: only after a change that 
 """
 
 import json
+import math
 import os
 import sys
+import types
 
 sys.dont_write_bytecode = True          # no __pycache__ beside the sources
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import kit_test as T
 import test_build as B          # for the description of a built rig
@@ -418,6 +420,29 @@ def unmeasurable():
         proxy.build = real
     T.check("remesh fails: nothing left", sorted(o.name for o in bpy.data.objects) == [body.name]
             and not drop._caches)
+
+
+@T.section
+def released_on_nothing():
+    """the default shape of an arm points away from the model, to whichever side of it the release was"""
+    body = open_body()
+    front = Matrix.Rotation(math.pi / 2, 4, 'X').inverted()          # the view matrix of the front view
+    d = definition("Arm")
+    # a wide ground off to one side, which the drop may not hit: it has no say in where the model's middle is
+    ground = bpy.data.objects.new("ground", bpy.data.meshes.new("ground"))
+    ground.data.from_pydata([(0, -1, 0), (40, -1, 0), (40, 1, 0), (0, 1, 0)], [], [(0, 1, 2, 3)])
+    bpy.context.scene.collection.objects.link(ground)
+    bpy.context.view_layer.update()
+    for x, sign in ((0.9, 1.0), (-0.9, -1.0)):
+        view = types.SimpleNamespace(view_location=Vector((0.0, 0.0, 1.0)), view_matrix=front, view_distance=3.4)
+        op = types.SimpleNamespace(view_hit=(None, None, view), last_ray=(Vector((x, -20.0, 1.4)), Vector((0, 1, 0))),
+                                   defn=d, sockets=[], state_variant=lambda context: "arm",
+                                   allowed={body.name})
+        st = drop.BFA_RIG_OT_drop_part.default_for_empty(op, bpy.context, {})
+        joints = [p for _n, p, _s in st["tube"]["joints"]]
+        T.check("released at x %.1f: the hand points away from the body" % x,
+                (joints[-1].x - joints[0].x) * sign > 0.3 and abs(joints[0].x - x) < 1e-3, root=joints[0].x,
+                hand=joints[-1].x, body=body.name)
 
 
 if __name__ == "__main__":
