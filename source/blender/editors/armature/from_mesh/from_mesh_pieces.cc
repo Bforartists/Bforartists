@@ -952,11 +952,26 @@ bool detect_assembly(const TriMeshRef &mesh,
                      Assembly &r_assembly,
                      const int patches_merged,
                      const bool rigid_choice,
-                     const bool group_small)
+                     const bool group_small,
+                     const Span<int> whole_objects)
 {
   Assembly &as = r_assembly;
   as = Assembly();
   as.face_label = face_shells(mesh);
+  /* BFA - Prop (#7373): an object that rides on a bone as a whole is one part. */
+  if (whole_objects.size() > 1) {
+    Vector<int> label(whole_objects.size() - 1, -1);
+    for (const int f : mesh.tris.index_range()) {
+      const int v = mesh.tris[f].x;
+      const int o = int(std::upper_bound(whole_objects.begin(), whole_objects.end(), v) -
+                        whole_objects.begin()) -
+                    1;
+      if (o >= 0 && o < label.size()) {
+        label[o] = label[o] < 0 ? as.face_label[f] : label[o];
+        as.face_label[f] = label[o];
+      }
+    }
+  }
   /* BFA - "Group Small Parts" (#7373): set when grouping is what brings a mesh within
    * #MAX_SHELLS, the case the option is for. */
   bool grouped_down = false;
