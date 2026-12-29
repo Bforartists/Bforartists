@@ -185970,3 +185970,15 @@ msgstr "Khi Trên Số Đường"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Khi số đường nhiều hơn giá trị này, chỉ đường của xương hoặc vật thể hiện hành, đường đã ghim và đường có điểm khung khóa đang chọn được vẽ đầy đủ"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Số Khung Tối Đa"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Số khung tối đa của một đường được hiện cùng lúc. Khoảng dài hơn chỉ hiện quanh khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Khung Xem Chuyển Động: đang hiện {} trên {} khung (Số Khung Tối Đa)"

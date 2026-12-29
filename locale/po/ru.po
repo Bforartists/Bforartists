@@ -186036,3 +186036,15 @@ msgstr "Если траекторий больше"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Когда траекторий больше этого числа, полностью рисуются только траектория активной кости или объекта, закреплённые траектории и траектории с выбранными ключевыми точками"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Макс. кадров"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Наибольшее число кадров траектории, показываемых одновременно. Более длинный диапазон показывается только вокруг текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Обзор движения: показано кадров: {} из {} (Макс. кадров)"

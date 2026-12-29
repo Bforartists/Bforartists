@@ -86852,3 +86852,15 @@ msgstr "Oltre percorsi"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Con più percorsi di questo numero, sono disegnati per intero solo quello dell'osso o oggetto attivo, i percorsi fissati e quelli con punti chiave selezionati"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Fotogrammi max"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Numero massimo di fotogrammi di un percorso mostrati insieme. Un intervallo più lungo è mostrato solo attorno al fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Vista movimento: mostrati {} di {} fotogrammi (Fotogrammi max)"

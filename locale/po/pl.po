@@ -185934,3 +185934,15 @@ msgstr "Powyżej ścieżek"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Gdy ścieżek jest więcej, w pełni rysowane są tylko ścieżka aktywnej kości lub obiektu, ścieżki przypięte i ścieżki z zaznaczonymi punktami kluczowymi"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Maks. klatek"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Największa liczba klatek ścieżki pokazywanych naraz. Dłuższy zakres jest pokazywany tylko wokół bieżącej klatki"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Widok ruchu: wyświetlane klatki: {} z {} (Maks. klatek)"

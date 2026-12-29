@@ -105,6 +105,7 @@ BFA_MV_VALUE(speed_scale, speed_scale, float)
 BFA_MV_VALUE(focus_active, focus_active, bool)
 BFA_MV_VALUE(focus_above, focus_above, int)
 BFA_MV_VALUE(max_objects, max_objects, int)
+BFA_MV_VALUE(max_frames, max_frames, int)
 BFA_MV_VALUE(ghosts, ghosts, bool)
 BFA_MV_VALUE(hover_ghost, hover_ghost, bool)
 BFA_MV_VALUE(show_all, show_all, bool)
@@ -432,6 +433,14 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
              "With more paths than this, only the path of the active bone or object, pinned paths "
              "and paths with selected keyframe points are drawn in full");
   BFA_MV_INT(max_objects, 32, 1, 256, 256, "Max Objects", "Most objects that get paths at once");
+  BFA_MV_INT(max_frames,
+             300,
+             10,
+             100000,
+             2000,
+             "Max Frames",
+             "Most frames of a path shown at once. A longer range is shown around the current "
+             "frame only");
   BFA_MV_BOOL(status_text,
               true,
               "Cache Status",

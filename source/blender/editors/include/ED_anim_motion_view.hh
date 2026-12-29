@@ -170,6 +170,9 @@ struct Settings {
   int focus_above = 12;
   /** Upper number of objects whose paths are followed (each has a cache of its own). */
   int max_objects = 32;
+  /** Upper number of frames a path shows: a longer range is cut to this many around the current
+   * frame. Onion skins keep the whole range. */
+  int max_frames = 300;
 
   /* Rotation: a path shows only where a point is, not how the subject is turned. */
 

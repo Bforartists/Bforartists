@@ -169401,3 +169401,15 @@ msgstr "경로 수 초과 시"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "경로가 이 수보다 많으면 활성 본이나 오브젝트의 경로, 고정된 경로, 선택한 키프레임 점이 있는 경로만 온전히 그립니다"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "최대 프레임"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "한 번에 표시하는 경로의 최대 프레임 수입니다. 더 긴 범위는 현재 프레임 주변만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "모션 뷰: {}/{} 프레임 표시 중 (최대 프레임)"

@@ -1990,10 +1990,13 @@ std::string nothing_shown_text(Main *bmain,
 }
 
 /** One line per object that has no ghost, or no path at all, with the reason. Before them the
- * notes on what shows nothing at all and on the limit of #Settings::max_objects. */
+ * notes on what shows nothing at all and on the limits of #Settings::max_objects and
+ * #Settings::max_frames (\a frames_left_out of \a frames_total frames are not shown). */
 std::string notices_text(const Span<Subject> subjects,
                          const std::string &nothing_shown,
-                         const int left_out)
+                         const int left_out,
+                         const int frames_total,
+                         const int frames_left_out)
 {
   constexpr int MAX_LINES = 6;
   const Settings &settings = runtime().settings;
@@ -2035,6 +2038,13 @@ std::string notices_text(const Span<Subject> subjects,
   /* An exclusion says more than the general line. */
   if (lines.is_empty() && !nothing_shown.empty()) {
     lines.append(nothing_shown);
+  }
+  if (frames_left_out > 0 && !subjects.is_empty()) {
+    lines.insert(0,
+                 fmt::format(fmt::runtime(IFACE_("Motion View: showing {} of {} frames "
+                                                 "(Max Frames)")),
+                             frames_total - frames_left_out,
+                             frames_total));
   }
   if (left_out > 0) {
     lines.insert(0,
@@ -2776,6 +2786,18 @@ void tick(bContext *C)
     }
   }
 
+  /* Max Frames: a longer path is cut to a window around the current frame, which stays inside the
+   * range at its ends. As with "Around Frame" the cache keeps what it has and only fills what the
+   * window moves onto, so playback does not evaluate the window again with every frame. */
+  const int frames_total = path_end - path_start + 1;
+  const int frames_left_out = std::max(frames_total - r.settings.max_frames, 0);
+  if (frames_left_out > 0) {
+    path_start = std::clamp(scene->r.cfra - r.settings.max_frames / 2,
+                            path_start,
+                            path_end - r.settings.max_frames + 1);
+    path_end = path_start + r.settings.max_frames - 1;
+  }
+
   uint64_t signature = hash_mix(scene->id.session_uid, uint64_t(uint32_t(path_start)));
   signature = hash_mix(signature, uint64_t(uint32_t(path_end)));
   Vector<int> dead;
@@ -2920,7 +2942,13 @@ void tick(bContext *C)
     const bool filled = !r.paths.is_empty() || status_text(subjects, path_start, path_end).empty();
     const std::string nothing_shown = nothing_shown_text(
         CTX_data_main(C), scene, view_layer, subjects, !r.paths.is_empty(), filled);
-    if (std::string notices = notices_text(subjects, nothing_shown, left_out);
+    /* The frame limit is about paths, and like the other notes on it silent while painting,
+     * sculpting or editing. */
+    const Object *active = BKE_view_layer_active_object_get(view_layer);
+    const bool frames_note = r.settings.paths &&
+                             (!active || ELEM(active->mode, OB_MODE_OBJECT, OB_MODE_POSE));
+    if (std::string notices = notices_text(
+            subjects, nothing_shown, left_out, frames_total, frames_note ? frames_left_out : 0);
         notices != r.notices)
     {
       r.notices = std::move(notices);

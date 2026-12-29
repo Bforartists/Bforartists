@@ -116303,3 +116303,15 @@ msgstr "路徑數超過"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "當路徑多於此數量時，僅完整繪製作用中骨骼或物體的路徑、釘選的路徑以及含有已選取關鍵影格點的路徑"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "最大影格數"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "一次最多顯示的路徑影格數。更長的範圍僅顯示目前影格周圍部分"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "運動檢視：正在顯示 {} / {} 影格（最大影格數）"

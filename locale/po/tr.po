@@ -138851,3 +138851,15 @@ msgstr "Yol Sayısı Üstünde"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Bu sayıdan fazla yol olduğunda yalnızca etkin kemiğin veya nesnenin yolu, sabitlenmiş yollar ve seçili anahtar kare noktası olan yollar tam çizilir"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "En Fazla Kare"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Bir yolun aynı anda gösterilen en fazla kare sayısı. Daha uzun aralık yalnızca geçerli karenin çevresinde gösterilir"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Hareket Görünümü: {} / {} kare gösteriliyor (En Fazla Kare)"

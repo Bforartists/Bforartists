@@ -357,6 +357,9 @@ def draw_performance_settings(col, settings):
         col.field(settings, "ghost_shading")
         col.field(settings, "ghost_subdiv_cap")
     col.field(settings, "max_objects")
+    # About the paths only, onion skins keep the whole range.
+    if settings.paths:
+        col.field(settings, "max_frames")
     if settings.ghosts:
         col.field(settings, "mesh_budget_mb")
     col.layout.prop(settings, "status_text")

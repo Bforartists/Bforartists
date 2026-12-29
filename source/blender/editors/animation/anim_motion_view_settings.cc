@@ -120,6 +120,7 @@ const Field fields[] = {
     {"focus_active", &Settings::focus_active},
     {"focus_above", &Settings::focus_above, 1, 10000},
     {"max_objects", &Settings::max_objects, 1, 256},
+    {"max_frames", &Settings::max_frames, 10, 100000},
     {"rotation_axes", &Settings::rotation_axes},
     {"rotation_axis_x", &Settings::rotation_axis_x},
     {"rotation_axis_y", &Settings::rotation_axis_y},

@@ -186886,3 +186886,15 @@ msgstr "この本数を超えたら"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "パスの数がこれより多いと、アクティブなボーンまたはオブジェクトのパス、ピン留めしたパス、選択中のキーフレーム点があるパスだけが完全に描画されます"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "最大フレーム数"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "一度に表示するパスの最大フレーム数。これより長い範囲は現在のフレームの周辺だけを表示します"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "モーションビュー：{} / {} フレームを表示中（最大フレーム数）"

@@ -185935,3 +185935,15 @@ msgstr "A partir de"
 # BFA - machine translated, please review
 msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
 msgstr "Con más trayectorias que este número, solo se dibujan por completo la del hueso u objeto activo, las fijadas y las que tienen puntos de fotograma clave seleccionados"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Fotogramas máx."
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Máximo de fotogramas de una trayectoria mostrados a la vez. Un rango más largo solo se muestra alrededor del fotograma actual"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Vista de movimiento: se muestran {} de {} fotogramas (Fotogramas máx.)"
