@@ -946,7 +946,7 @@ static void group_small_shells(const TriMeshRef &mesh,
     adjacent[a].append(b);
     adjacent[b].append(a);
   }
-  /* The part each one belongs to, -1 for one of at most `limit` area that reaches no larger one. */
+  /* The part each one belongs to, -1 for one up to `limit` that reaches no larger one. */
   auto find_hosts = [&](const double limit) {
     Vector<int> host(n, -1);
     for (const int i : IndexRange(n)) {
