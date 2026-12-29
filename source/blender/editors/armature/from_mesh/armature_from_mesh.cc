@@ -4297,13 +4297,17 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
   }
   /* BFA - Blocks that fell back are built as Auto, with its options. */
   const bool as_auto = shape == Shape::Auto || (shape == Shape::Blocks && !blocks);
-  if (shape == Shape::Pieces || (as_auto && (pieces || RNA_boolean_get(ptr, "many_parts")))) {
+  /* BFA - few bones for props (#7373): nothing to group there, but their bone count follows
+   * Detail. */
+  const bool used_prop = RNA_boolean_get(ptr, "used_prop");
+  if (shape == Shape::Pieces ||
+      (as_auto && !used_prop && (pieces || RNA_boolean_get(ptr, "many_parts"))))
+  {
     layout.use_property_split_set(false);
     layout.prop(ptr, "group_small_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.use_property_split_set(true);
   }
-  /* BFA - few bones for props (#7373): their bone count follows Detail. */
-  if (!pieces || RNA_boolean_get(ptr, "used_prop")) {
+  if (!pieces || used_prop) {
     layout.prop(ptr, "detail", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
     /* The preset row shows which preset the slider value matches (none when it matches none). */
     RNA_enum_set(ptr, "detail_preset", int(preset_of_detail(RNA_float_get(ptr, "detail"))));

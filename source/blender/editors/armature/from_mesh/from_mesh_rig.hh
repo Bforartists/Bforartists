@@ -372,6 +372,9 @@ struct RigResult {
   AutoRule auto_rule = AutoRule::None;
   /** BFA - few bones for props (#7373): the small rig of a made thing, Detail still counts. */
   bool prop = false;
+  /** BFA - few bones for props (#7373): it hangs, so the root bone is where it hangs from and not
+   * on the ground below it. */
+  bool hangs = false;
   /** BFA - the center line is the thinned one, which no choice of the Shape option gives. */
   bool thinned_line = false;
   /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs

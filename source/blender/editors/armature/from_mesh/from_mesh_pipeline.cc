@@ -2327,7 +2327,7 @@ static void ensure_root_bone(RigResult &R, const AnalysisInput &in, const RigOpt
    * them, so a value left over from another run must not move the root bone. Blocks the same. */
   const bool standing = (opts.root == RootMode::Lowest || R.method == "PIECES" ||
                          R.method == "BLOCKS") &&
-                        !lone_hand && first.head.z - lo.z > 2.0f * length;
+                        !lone_hand && !R.hangs && first.head.z - lo.z > 2.0f * length;
   if (standing) {
     root.head = float3(first.head.x, first.head.y, lo.z);
     root.tail = root.head + float3(0.0f, 0.0f, length);
@@ -2964,72 +2964,33 @@ static RigResult analyse_rig_bare(const AnalysisInput &in,
   return analyse_rig_shape(in, opts, false, progress);
 }
 
-/** BFA - few bones for props (#7373): most bones of a thing that is rigged as its parts, at Detail
- * Medium and High. More parts than that are decoration or structure, not parts that move. */
-constexpr int PROP_PARTS_MEDIUM = 12;
-constexpr int PROP_PARTS_HIGH = 32;
-
 /**
- * BFA - few bones for props (#7373): Shape Auto swaps the rig of a made thing (see
- * from_mesh_prop.cc) for one with fewer bones, when there is such a rig: one bone per part at
- * Detail Medium and High while the parts are few, else one bone (two for a thing that hangs, above
- * Detail Low). Never for a rig with a recognized part of a body, never with more bones.
+ * BFA - few bones for props (#7373): Shape Auto gives a made thing (see from_mesh_prop.cc) one
+ * bone, or two when it hangs and Detail is above Low. Never for a rig with a recognized part of a
+ * body, never with more bones than it had. Weights Rigid and Group Small Parts change nothing
+ * here: every vertex of the small rig follows one bone already. One bone per part is what Shape
+ * Separate Pieces gives.
  */
-static void use_few_prop_bones(RigResult &R,
-                               const AnalysisInput &in,
-                               const RigOptions &opts,
-                               ProgressFn progress)
+static void use_few_prop_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opts)
 {
   if (!R.hands.is_empty() || !R.feet.is_empty() || !R.heads.is_empty() || !R.mouths.is_empty() ||
       R.clear_figure || deform_bones(R) < 2)
   {
     return;
   }
-  /* A rig that is already one bone per part is not bloated, and a part that moves (a wheel, a door
-   * leaf) would be lost in a smaller one. */
-  if ((R.method == "PIECES" || R.method == "BLOCKS") && deform_bones(R) <= PROP_PARTS_HIGH) {
-    return;
-  }
   const std::optional<PropShape> prop = find_prop(in.mesh);
   if (!prop) {
     return;
   }
-  const bool low = opts.detail < HAND_DEPTH_MEDIUM_FROM;
-  const int most_parts = opts.detail >= HAND_DEPTH_HIGH_FROM ? PROP_PARTS_HIGH :
-                         low                                 ? 0 :
-                                                               PROP_PARTS_MEDIUM;
-  std::optional<RigResult> small;
-  if (most_parts > 0) {
-    float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
-    for (const float3 &p : in.mesh.positions) {
-      lo = math::min(lo, p);
-      hi = math::max(hi, p);
-    }
-    /* Asked first: without parts, Separate Pieces would go on to a center line. */
-    Assembly parts;
-    if (detect_assembly(in.mesh, math::distance(lo, hi), true, parts, 0, false, true)) {
-      RigOptions pieces = opts;
-      pieces.shape = Shape::Pieces;
-      pieces.group_small_parts = true;
-      RigResult P = analyse_rig_shape(in, pieces, false, progress);
-      if (P.finished && P.method == "PIECES" && P.fallback == FallbackKind::None &&
-          !P.bones.is_empty() && deform_bones(P) <= most_parts)
-      {
-        small = std::move(P);
-      }
-    }
-  }
-  if (!small) {
-    small = build_prop_rig(in, *prop, !low);
-    ensure_root_bone(*small, in, opts);
-    limit_bones(*small, opts.max_bones);
-  }
-  if (deform_bones(*small) >= deform_bones(R)) {
+  RigResult small = build_prop_rig(in, *prop, opts.detail >= HAND_DEPTH_MEDIUM_FROM);
+  if (deform_bones(small) >= deform_bones(R)) {
     return;
   }
-  small->prop = true;
-  small->timing = std::move(R.timing);
-  R = std::move(*small);
+  ensure_root_bone(small, in, opts);
+  limit_bones(small, opts.max_bones);
+  small.prop = true;
+  small.timing = std::move(R.timing);
+  R = std::move(small);
 }
 
 RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, ProgressFn progress)
@@ -3058,14 +3019,14 @@ RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, Progre
         return other;
       }
     }
-    /* BFA - few bones for props (#7373): only Auto, and not when Weights Rigid or Group Small
-     * Parts ask for a bone per part. */
-    if (opts.shape == Shape::Auto && !opts.group_small_parts && !opts.rigid_parts) {
-      const ScaledProgress done{progress, 1.0f, 1.0f};
-      use_few_prop_bones(R, in, opts, ProgressFn(done));
+    /* BFA - few bones for props (#7373): only Auto, a chosen shape is what the user asked for. */
+    if (opts.shape == Shape::Auto) {
+      use_few_prop_bones(R, in, opts);
     }
     /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
-    add_face_bones(R, in, opts);
+    if (!R.prop) {
+      add_face_bones(R, in, opts);
+    }
   }
   return R;
 }

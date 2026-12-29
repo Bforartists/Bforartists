@@ -5,22 +5,29 @@
 /** \file
  * \ingroup edarmature
  *
- * BFA - Armature from Mesh (#7373), few bones for props. A chandelier, a barrel or a table needs a
- * bone to move and swing it and one per part that really moves, not a skeleton.
+ * BFA - Armature from Mesh (#7373), few bones for props. A chandelier needs a bone to move it and
+ * one to swing it, not a skeleton of its arms, chains and candles.
  *
  * Telling a thing from a body is only safe one way: a body treated as a thing loses its rig, a
  * thing treated as a body only keeps too many bones. So a mesh is a thing only with evidence that
- * bodies do not give, and everything else keeps the rig it had:
+ * bodies do not give, and everything else keeps the rig it had.
  *
- * - Bodies have at most one mirror plane (left and right). Head and tail, belly and back differ.
- * - So a shape that comes back onto itself after a third of a turn or less (three or more equal
- *   sides) is made, or it is a radial animal or a flower. Those are smooth, made things have hard
- *   corners: both are asked for.
- * - A second mirror plane (front and back) is no evidence: flat and simple figures have one
- *   (a mannequin, a boxy robot). A table or a cart is left as it was.
- * - A shape that comes back onto itself after any turn at all is turned on a lathe: it has no
- *   limbs.
- * - A long thin shape may be a rope, a tail or a tentacle and is never taken.
+ * What is NOT evidence, each was tried and took living shapes for things:
+ * - A second mirror plane: a mannequin or a boxy robot has one.
+ * - The same shape after a turn, also with hard corners: starfish, octopus, jellyfish, palm,
+ * flower and radial robot have it, and with few polygons all their edges are hard.
+ * - The same shape after any turn (turned on a lathe): snowman, ghost, slime, mushroom,
+ * caterpillar.
+ *
+ * What is: open loops, closed rings of their own with nothing in the hole. They are chain links,
+ * eyelets and rims, made to hang something in or to turn about. The rings a body can have are
+ * filled: a collar, a joint and a sucker sit on a limb or around it. The loops only count together
+ * with a use for them:
+ *
+ * - It hangs: the shape comes back onto itself after a third of a turn or less, its top is a
+ * chain, or thin with no flat base to stand on, and its loops hang too: their holes are sideways
+ * (a halo's is not).
+ * - It is a wheel: a loop inside a loop on the axis it comes back about (hub and rim), and flat.
  *
  * The caller also leaves every rig with a recognized hand, foot, head, mouth or figure of blocks.
  */
@@ -29,10 +36,13 @@
 #include <cmath>
 
 #include "BLI_array.hh"
+#include "BLI_disjoint_set.hh"
+#include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_rotation.hh"
 #include "BLI_math_solvers.hh"
 #include "BLI_math_vector.hh"
+#include "BLI_set.hh"
 
 #include "from_mesh.hh"
 #include "from_mesh_prop.hh"
@@ -41,24 +51,19 @@ namespace blender::ed::armature::from_mesh {
 
 namespace {
 
-/** Points spread over the surface that the symmetry tests move. */
+/** Vertices closer than this share of the box diagonal are one: a loop may be split at its seams.
+ */
+constexpr float WELD = 1e-5f;
+/** A chain link, an eyelet or a rim alone may be a curled up body. */
+constexpr int LOOPS_MIN = 2;
+/** How far from the middle of the hole the lines go that must pass it (share of the hole). */
+constexpr float LINE_SPREAD = 0.15f;
+/** Points spread over the surface that the symmetry test moves. */
 constexpr int SAMPLES = 4000;
 /** A moved point is back on the surface within this share of the box diagonal. */
 constexpr float ON_SURFACE = 0.01f;
-/** Share of the points that must come back: all but a detail (a handle knob, a label). */
+/** Share of the points that must come back: all but a detail (a switch, a label). */
 constexpr float SYMMETRIC_SHARE = 0.98f;
-/** For any turn at all, where small eyes of a round character must be enough to say no. */
-constexpr float LATHE_SHARE = 0.99f;
-/** Turns that no small number of equal sides explains (degrees): a shape that survives both is
- * the same all around. */
-constexpr float LATHE_TURNS[2] = {37.0f, 101.0f};
-/** A hard corner: faces that meet at more than this (degrees between their planes). */
-constexpr float HARD_CORNER = 50.0f;
-/** Faces that meet at less than this are one surface, not an edge of the shape (degrees). */
-constexpr float BEND_MIN = 2.0f;
-/** A made thing: this share of the length of its bending edges are hard corners. Smooth animals
- * have only the few at the ends of claws, teeth or capped tubes. */
-constexpr float MADE_CORNER_SHARE = 0.1f;
 /** Longest side of the shape against the next one: below this it is long and thin. */
 constexpr float LONG_THIN = 0.2f;
 /** The floor of a thing: the lowest part of its height. */
@@ -66,6 +71,19 @@ constexpr float FLOOR_BAND = 0.02f;
 /** Hanging: thinner than this share of the widest radius, over at least this share of the
  * height, and no flat base that would carry it (share of the widest disc). */
 constexpr float NECK_THIN = 0.2f, NECK_LENGTH = 0.2f, BASE_AREA = 0.1f;
+/** A wheel is flat: its depth against the radius of its rim. Legs stand off that plane. */
+constexpr float WHEEL_DEPTH = 0.5f;
+
+/** A closed ring that is a shell of its own. */
+struct Loop {
+  float3 centre = float3(0.0f);
+  /** Through the hole, unit. */
+  float3 normal = float3(0.0f, 0.0f, 1.0f);
+  /** From the centre to the edge of the hole, and to the farthest point. */
+  float hole = 0.0f, radius = 0.0f;
+  /** The number of the ring in #Surface::ring. */
+  int ring = 0;
+};
 
 struct Surface {
   const TriMeshRef &mesh;
@@ -74,19 +92,198 @@ struct Surface {
   /** Principal axes of the surface, unit. */
   float3 axes[3];
   Vector<float3> samples;
+  Vector<Loop> loops;
+  /** The ring every triangle is part of, -1 for none. Links of a chain are turned against each
+   * other, so they are not asked whether the shape comes back. */
+  Array<int> ring;
 };
 
-/** The middle, the principal axes and evenly spread points of the surface. */
-static bool sample_surface(Surface &s)
+/**
+ * The shells that are closed rings, with an empty hole or not: a closed surface has as many
+ * handles as `1 - (V - E + F) / 2`, and `E = 3F / 2`, so one handle means `F = 2V`.
+ */
+static void find_rings(Surface &s)
 {
   const Span<float3> V = s.mesh.positions;
+  const Span<int3> F = s.mesh.tris;
+  s.ring.reinitialize(F.size());
+  s.ring.fill(-1);
   float3 lo = V[0], hi = V[0];
   for (const float3 &p : V) {
     lo = math::min(lo, p);
     hi = math::max(hi, p);
   }
   s.diagonal = math::distance(lo, hi);
-  const double3 middle = double3(lo + hi) * 0.5;
+  if (!(s.diagonal > 0.0f)) {
+    return;
+  }
+
+  Map<int3, int> places;
+  Array<int> welded(V.size());
+  Vector<float3> at;
+  for (const int i : V.index_range()) {
+    const float3 q = (V[i] - lo) / (s.diagonal * WELD);
+    const int3 key(int(std::lround(q.x)), int(std::lround(q.y)), int(std::lround(q.z)));
+    welded[i] = places.lookup_or_add(key, int(at.size()));
+    if (welded[i] == at.size()) {
+      at.append(V[i]);
+    }
+  }
+  DisjointSet<int> sets(at.size());
+  const auto corners = [&](const int f) {
+    return int3(welded[F[f].x], welded[F[f].y], welded[F[f].z]);
+  };
+  const auto is_face = [](const int3 &t) { return t.x != t.y && t.y != t.z && t.x != t.z; };
+  Array<bool> used(at.size(), false);
+  for (const int f : F.index_range()) {
+    const int3 t = corners(f);
+    if (is_face(t)) {
+      sets.join(t.x, t.y);
+      sets.join(t.x, t.z);
+      used[t.x] = used[t.y] = used[t.z] = true;
+    }
+  }
+  Array<int> vertices(at.size(), 0), faces(at.size(), 0);
+  for (const int i : at.index_range()) {
+    vertices[sets.find_root(i)] += used[i];
+  }
+  for (const int f : F.index_range()) {
+    const int3 t = corners(f);
+    faces[sets.find_root(t.x)] += is_face(t);
+  }
+
+  /* Shells with the count of a ring, in the order of their first triangle. */
+  Map<int, Vector<int>> candidates;
+  Vector<int> order;
+  for (const int f : F.index_range()) {
+    const int3 t = corners(f);
+    const int shell = sets.find_root(t.x);
+    if (is_face(t) && faces[shell] == 2 * vertices[shell]) {
+      candidates
+          .lookup_or_add_cb(shell,
+                            [&]() {
+                              order.append(shell);
+                              return Vector<int>();
+                            })
+          .append(f);
+    }
+  }
+  for (const int shell : order) {
+    const Span<int> ring = candidates.lookup(shell);
+    /* Closed: every edge has two faces. */
+    Vector<int2> edges;
+    edges.reserve(ring.size() * 3);
+    for (const int f : ring) {
+      const int3 t = corners(f);
+      for (const int k : IndexRange(3)) {
+        const int a = t[k], b = t[(k + 1) % 3];
+        edges.append(int2(std::min(a, b), std::max(a, b)));
+      }
+    }
+    std::sort(edges.begin(), edges.end(), [](const int2 &x, const int2 &y) {
+      return x.x != y.x ? x.x < y.x : x.y < y.y;
+    });
+    bool closed = edges.size() % 2 == 0;
+    for (int i = 0; closed && i < edges.size(); i += 2) {
+      closed = edges[i] == edges[i + 1] && (i == 0 || edges[i] != edges[i - 1]);
+    }
+    if (!closed) {
+      continue;
+    }
+
+    double area = 0.0;
+    double3 first(0.0);
+    for (const int f : ring) {
+      const double3 a(V[F[f].x]), b(V[F[f].y]), c(V[F[f].z]);
+      const double part = 0.5 * math::length(math::cross(b - a, c - a));
+      area += part;
+      first += (a + b + c) * (part / 3.0);
+    }
+    if (!(area > 0.0)) {
+      continue;
+    }
+    Loop loop;
+    loop.centre = float3(first / area);
+    float covariance[3][3] = {};
+    for (const int f : ring) {
+      for (const int k : IndexRange(3)) {
+        const float3 d = (V[F[f][k]] - loop.centre) / s.diagonal;
+        loop.radius = std::max(loop.radius, math::length(d) * s.diagonal);
+        for (int i = 0; i < 3; i++) {
+          for (int j = 0; j < 3; j++) {
+            covariance[i][j] += d[i] * d[j] / float(ring.size());
+          }
+        }
+      }
+    }
+    float values[3], vectors[3][3];
+    if (!BLI_eigen_solve_selfadjoint_m3(covariance, values, vectors)) {
+      continue;
+    }
+    /* A ring is flattest through its hole. */
+    loop.normal = math::normalize(float3(vectors[std::min_element(values, values + 3) - values]));
+    loop.hole = loop.radius;
+    loop.ring = int(s.loops.size());
+    for (const int f : ring) {
+      s.ring[f] = loop.ring;
+      for (const int k : IndexRange(3)) {
+        const float3 d = V[F[f][k]] - loop.centre;
+        loop.hole = std::min(loop.hole, math::length(d - loop.normal * math::dot(d, loop.normal)));
+      }
+    }
+    s.loops.append(loop);
+  }
+}
+
+/** Does the line meet a surface that is not part of a ring? Another link of the chain or the hub
+ * of a wheel does not fill a loop. */
+static bool meets_body(
+    const Surface &s, const SurfaceBVH &bvh, float3 start, const float3 &direction, float length)
+{
+  const float step = WELD * s.diagonal;
+  while (length > 0.0f) {
+    const SurfaceBVH::Hit hit = bvh.ray_cast(start, direction, length);
+    if (hit.tri < 0) {
+      return false;
+    }
+    if (s.ring[hit.tri] < 0) {
+      return true;
+    }
+    start += direction * (hit.distance + step);
+    length -= hit.distance + step;
+  }
+  return false;
+}
+
+/**
+ * Only the loops with nothing in the hole stay: no line through the middle of it meets a surface.
+ * Four lines, one alone may slip through the edge between two faces of a limb in a collar.
+ */
+static void keep_open_loops(Surface &s, const SurfaceBVH &bvh)
+{
+  s.loops.remove_if([&](const Loop &loop) {
+    const float3 side = math::normalize(math::orthogonal(loop.normal));
+    const float3 other = math::cross(loop.normal, side);
+    const float step = LINE_SPREAD * loop.hole;
+    for (const float3 &from : {float3(0.0f),
+                               side * step,
+                               (other * 0.8f - side * 0.6f) * step,
+                               (other * -0.7f - side * 0.7f) * step})
+    {
+      const float3 start = loop.centre + from - loop.normal * loop.radius;
+      if (meets_body(s, bvh, start, loop.normal, 2.0f * loop.radius)) {
+        return true;
+      }
+    }
+    return false;
+  });
+}
+
+/** The middle, the principal axes and evenly spread points of the surface without its rings. */
+static bool sample_surface(Surface &s)
+{
+  const Span<float3> V = s.mesh.positions;
+  const double3 middle(V[0]);
   Array<double> area_to(s.mesh.tris.size());
   double total = 0.0;
   double3 first(0.0);
@@ -95,7 +292,7 @@ static bool sample_surface(Surface &s)
     const int3 &t = s.mesh.tris[f];
     const double3 a = double3(V[t.x]) - middle, b = double3(V[t.y]) - middle,
                   c = double3(V[t.z]) - middle;
-    const double area = 0.5 * math::length(math::cross(b - a, c - a));
+    const double area = s.ring[f] >= 0 ? 0.0 : 0.5 * math::length(math::cross(b - a, c - a));
     const double3 sum = a + b + c;
     total += area;
     area_to[f] = total;
@@ -107,7 +304,7 @@ static bool sample_surface(Surface &s)
       }
     }
   }
-  if (!(total > 0.0) || !(s.diagonal > 0.0f)) {
+  if (!(total > 0.0)) {
     return false;
   }
   const double3 mean = first / total;
@@ -173,74 +370,101 @@ static float3x3 turn_about(const float3 &axis, const float degrees)
       math::AxisAngle(axis, math::AngleRadian(degrees * float(M_PI / 180.0))));
 }
 
-/** Share of the length of the bending edges that are hard corners. */
-static float hard_corner_share(const TriMeshRef &mesh)
+/** How far the shape reaches along and around `prop.axis`. */
+static void measure_along(const TriMeshRef &mesh, PropShape &prop)
 {
-  struct Side {
-    int a, b, face;
-  };
-  Vector<Side> sides;
-  sides.reserve(mesh.tris.size() * 3);
-  Array<float3> normals(mesh.tris.size());
-  for (const int f : mesh.tris.index_range()) {
-    const int3 &t = mesh.tris[f];
-    normals[f] = math::normalize(math::cross(mesh.positions[t.y] - mesh.positions[t.x],
-                                             mesh.positions[t.z] - mesh.positions[t.x]));
-    for (const int k : IndexRange(3)) {
-      const int a = t[k], b = t[(k + 1) % 3];
-      sides.append({std::min(a, b), std::max(a, b), f});
-    }
-  }
-  std::stable_sort(sides.begin(), sides.end(), [](const Side &x, const Side &y) {
-    return x.a != y.a ? x.a < y.a : x.b < y.b;
-  });
-  double bent = 0.0, hard = 0.0;
-  for (const int i : IndexRange(std::max<int64_t>(sides.size() - 1, 0))) {
-    if (sides[i].a != sides[i + 1].a || sides[i].b != sides[i + 1].b) {
-      continue;
-    }
-    /* The absolute value: a face whose winding is turned around is not a corner. */
-    const float cosine = std::min(
-        std::abs(math::dot(normals[sides[i].face], normals[sides[i + 1].face])), 1.0f);
-    const float angle = std::acos(cosine) * float(180.0 / M_PI);
-    if (angle <= BEND_MIN) {
-      continue;
-    }
-    const double length = math::distance(mesh.positions[sides[i].a], mesh.positions[sides[i].b]);
-    bent += length;
-    hard += angle > HARD_CORNER ? length : 0.0;
-  }
-  return bent > 0.0 ? float(hard / bent) : 0.0f;
-}
-
-/** The height the thin part at the top of an upright thing ends at, if it hangs. */
-static std::optional<float> hanging_neck(const TriMeshRef &mesh, const PropShape &prop)
-{
-  const float height = prop.high - prop.low;
-  const float thin = NECK_THIN * prop.radius;
-  float neck = prop.low;
+  prop.low = prop.high = prop.radius = 0.0f;
   for (const float3 &p : mesh.positions) {
     const float3 q = p - prop.centre;
-    if (math::length(float2(q.x, q.y)) > thin) {
-      neck = std::max(neck, q.z);
+    const float along = math::dot(q, prop.axis);
+    prop.low = std::min(prop.low, along);
+    prop.high = std::max(prop.high, along);
+    prop.radius = std::max(prop.radius, math::length(q - prop.axis * along));
+  }
+}
+
+/** How far a loop is from the axis. */
+static float off_axis(const Loop &loop, const PropShape &prop)
+{
+  const float3 d = loop.centre - prop.centre;
+  return math::length(d - prop.axis * math::dot(d, prop.axis));
+}
+
+/** Does the thing hang from the upper end of its axis? Then `prop.neck` is where the thin part
+ * ends. */
+static bool hangs(const Surface &s, PropShape &prop)
+{
+  const TriMeshRef &mesh = s.mesh;
+  /* The links of a chain on the axis are thin whatever they measure. */
+  Set<int> links;
+  int sideways = 0;
+  for (const Loop &loop : s.loops) {
+    if (std::abs(math::dot(loop.normal, prop.axis)) < 0.5f) {
+      sideways++;
+      if (off_axis(loop, prop) < ON_SURFACE * s.diagonal) {
+        links.add(loop.ring);
+      }
+    }
+  }
+  if (sideways < LOOPS_MIN) {
+    return false;
+  }
+  const float height = prop.high - prop.low;
+  const float thin = NECK_THIN * prop.radius;
+  const auto along = [&](const float3 &p) { return math::dot(p - prop.centre, prop.axis); };
+  prop.neck = prop.low;
+  for (const int f : mesh.tris.index_range()) {
+    if (links.contains(s.ring[f])) {
+      continue;
+    }
+    for (const int k : IndexRange(3)) {
+      const float3 &p = mesh.positions[mesh.tris[f][k]];
+      const float a = along(p);
+      if (a > prop.neck && math::length(p - prop.centre - prop.axis * a) > thin) {
+        prop.neck = a;
+      }
     }
   }
   /* Vertices alone miss a wide face between two thin rings; good enough for a chain or cord. */
-  if (prop.high - neck < NECK_LENGTH * height) {
-    return std::nullopt;
+  if (prop.high - prop.neck < NECK_LENGTH * height) {
+    return false;
+  }
+  /* On a chain it hangs, flat below or not. */
+  const int chain = std::count_if(s.loops.begin(), s.loops.end(), [&](const Loop &loop) {
+    return links.contains(loop.ring) && along(loop.centre) > prop.neck;
+  });
+  if (chain >= LOOPS_MIN) {
+    return true;
   }
   double base = 0.0;
-  const float floor = prop.low + FLOOR_BAND * height + prop.centre.z;
+  const float floor = prop.low + FLOOR_BAND * height;
   for (const int3 &t : mesh.tris) {
     const float3 &a = mesh.positions[t.x], &b = mesh.positions[t.y], &c = mesh.positions[t.z];
-    if (a.z <= floor && b.z <= floor && c.z <= floor) {
+    if (along(a) <= floor && along(b) <= floor && along(c) <= floor) {
       base += 0.5 * double(math::length(math::cross(b - a, c - a)));
     }
   }
-  if (base > double(BASE_AREA) * M_PI * double(prop.radius) * double(prop.radius)) {
-    return std::nullopt;
+  return base <= double(BASE_AREA) * M_PI * double(prop.radius) * double(prop.radius);
+}
+
+/** A hub in a rim, both about the axis, and nothing that stands off the plane of the rim. */
+static bool is_wheel(const Surface &s, const PropShape &prop)
+{
+  const auto on_axis = [&](const Loop &loop) {
+    return std::abs(math::dot(loop.normal, prop.axis)) > 0.99f &&
+           off_axis(loop, prop) < ON_SURFACE * s.diagonal;
+  };
+  for (const Loop &rim : s.loops) {
+    if (!on_axis(rim) || prop.high - prop.low > WHEEL_DEPTH * rim.radius) {
+      continue;
+    }
+    for (const Loop &hub : s.loops) {
+      if (hub.radius < rim.hole && on_axis(hub)) {
+        return true;
+      }
+    }
   }
-  return neck;
+  return false;
 }
 
 }  // namespace
@@ -251,7 +475,14 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
     return std::nullopt;
   }
   Surface s{mesh};
-  if (!sample_surface(s)) {
+  /* First what nearly every mesh fails: it is fast, the turns are not. */
+  find_rings(s);
+  if (s.loops.size() < LOOPS_MIN || !sample_surface(s)) {
+    return std::nullopt;
+  }
+  const SurfaceBVH bvh(mesh.positions, mesh.tris);
+  keep_open_loops(s, bvh);
+  if (s.loops.size() < LOOPS_MIN) {
     return std::nullopt;
   }
 
@@ -271,59 +502,39 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
     return std::nullopt;
   }
 
-  const SurfaceBVH bvh(mesh.positions, mesh.tris);
   const float3 up(0.0f, 0.0f, 1.0f);
   /* The principal axes are the axes of every symmetry the shape has. Up is tried too: where two
    * or three of them are equal, their directions are any. */
-  const float3 candidates[4] = {s.axes[0], s.axes[1], s.axes[2], up};
-  std::optional<float3> axis;
-
-  /* Turned on a lathe. */
-  for (const float3 &a : candidates) {
-    if (comes_back(s, bvh, turn_about(a, LATHE_TURNS[0]), LATHE_SHARE) &&
-        comes_back(s, bvh, turn_about(a, LATHE_TURNS[1]), LATHE_SHARE))
-    {
-      axis = a;
-      break;
+  const float3 candidates[4] = {up, s.axes[0], s.axes[1], s.axes[2]};
+  for (const float3 &axis : candidates) {
+    PropShape prop;
+    /* Upright when it is nearly so: the axis of a symmetric mesh is exact up to rounding. */
+    prop.axis = std::abs(axis.z) > 0.99f ? up : axis;
+    prop.centre = s.centre;
+    measure_along(mesh, prop);
+    if (!(prop.radius > 0.0f) || !(prop.high > prop.low)) {
+      continue;
     }
-  }
-
-  if (!axis && hard_corner_share(mesh) >= MADE_CORNER_SHARE) {
+    prop.wheel = is_wheel(s, prop);
+    if (!prop.wheel && !hangs(s, prop)) {
+      if (prop.axis == up) {
+        continue;
+      }
+      /* Lying: either end may be the one it hangs from. */
+      prop.axis = -prop.axis;
+      measure_along(mesh, prop);
+      if (!hangs(s, prop)) {
+        continue;
+      }
+    }
     /* Three or more equal sides. */
-    for (const float3 &a : candidates) {
-      for (const int order : {3, 4, 5, 6, 7, 8, 10, 12}) {
-        if (comes_back(s, bvh, turn_about(a, 360.0f / order), SYMMETRIC_SHARE)) {
-          axis = a;
-          break;
-        }
-      }
-      if (axis) {
-        break;
+    for (const int order : {3, 4, 5, 6, 7, 8, 9, 10, 12}) {
+      if (comes_back(s, bvh, turn_about(prop.axis, 360.0f / order), SYMMETRIC_SHARE)) {
+        return prop;
       }
     }
   }
-  if (!axis) {
-    return std::nullopt;
-  }
-
-  PropShape prop;
-  /* Upright when it is nearly so: the axis of a symmetric mesh is exact up to rounding. */
-  prop.axis = std::abs(axis->z) > 0.99f ? up : (axis->z < 0.0f ? -*axis : *axis);
-  prop.centre = s.centre;
-  for (const float3 &p : mesh.positions) {
-    const float3 q = p - s.centre;
-    const float along = math::dot(q, prop.axis);
-    prop.low = std::min(prop.low, along);
-    prop.high = std::max(prop.high, along);
-    prop.radius = std::max(prop.radius, math::length(q - prop.axis * along));
-  }
-  if (!(prop.radius > 0.0f) || !(prop.high > prop.low)) {
-    return std::nullopt;
-  }
-  if (prop.axis == up) {
-    prop.neck = hanging_neck(mesh, prop);
-  }
-  return prop;
+  return std::nullopt;
 }
 
 RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, const bool split)
@@ -336,13 +547,14 @@ RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, cons
                                                            input.object_names.first();
   const auto bone =
       [&](const std::string &bone_name, const float3 &head, const float3 &tail, const int parent) {
+        const float3 direction = math::normalize(tail - head);
         BoneSpec b;
         b.name = bone_name;
         b.head = head;
         b.tail = tail;
         b.radius_head = b.radius_tail = b.weight_radius_head = 0.5f * prop.radius;
         b.parent = parent;
-        b.roll_axis = std::abs(prop.axis.z) > 0.9f ? float3(0.0f, -1.0f, 0.0f) :
+        b.roll_axis = std::abs(direction.z) > 0.9f ? float3(0.0f, -1.0f, 0.0f) :
                                                      float3(0.0f, 0.0f, 1.0f);
         b.connect = parent >= 0;
         b.joint_head = parent >= 0 ? 1 : 0;
@@ -351,25 +563,28 @@ RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, cons
         R.bones.append(std::move(b));
       };
 
+  R.hangs = !prop.wheel;
   R.vertex_bone.resize(input.mesh.positions.size(), 0);
-  if (prop.neck && split) {
-    /* From where it hangs down to the neck, and what hangs there. */
-    bone(name, at(prop.high), at(*prop.neck), -1);
-    bone(name + ".001", at(*prop.neck), at(prop.low), 0);
+  if (prop.wheel) {
+    /* The joint in the middle, so that it spins about its axle. The bone lies in the wheel and
+     * points up, or to the front when the wheel lies flat. */
+    const float3 up = std::abs(prop.axis.z) < 0.7f ? float3(0.0f, 0.0f, 1.0f) :
+                                                     float3(0.0f, -1.0f, 0.0f);
+    const float3 along = math::normalize(up - prop.axis * math::dot(up, prop.axis));
+    bone(name, prop.centre, prop.centre + along * prop.radius, -1);
+  }
+  else if (split) {
+    /* From where it hangs down to the end of the thin part, and what hangs there. */
+    bone(name, at(prop.high), at(prop.neck), -1);
+    bone(name + ".001", at(prop.neck), at(prop.low), 0);
     for (const int i : input.mesh.positions.index_range()) {
-      R.vertex_bone[i] = input.mesh.positions[i].z - prop.centre.z > *prop.neck ? 0 : 1;
+      const float along = math::dot(input.mesh.positions[i] - prop.centre, prop.axis);
+      R.vertex_bone[i] = along > prop.neck ? 0 : 1;
     }
   }
-  else if (prop.neck) {
-    /* Hanging: the joint it swings about is at the top. */
-    bone(name, at(prop.high), at(prop.low), -1);
-  }
-  else if (std::abs(prop.axis.z) < 0.7f && prop.high - prop.low < prop.radius) {
-    /* A wheel or disc on a level axle: the joint in its middle, so that it spins about it. */
-    bone(name, prop.centre, at(prop.radius), -1);
-  }
   else {
-    bone(name, at(prop.low), at(prop.high), -1);
+    /* The joint it swings about is at the top. */
+    bone(name, at(prop.high), at(prop.low), -1);
   }
   R.chains = R.bones.size();
   return R;
