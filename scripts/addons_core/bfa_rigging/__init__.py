@@ -17,8 +17,10 @@ entries), keep (what waits is part of the file), adjust_ui (the operators, panel
 tool (the tool of Armature Edit Mode, its handlers and timer), mirror (X-Axis Mirror for assets, Mirror to Other Side,
 removing a built asset), hint (words), heard, editor (the handles: hover, press, drag, move, keys, snapping), overlay
 (what the tools draw in the viewport), partedit (the details of an asset being made, and saving), partedit_ui (their
-operators, the preferences), states (which bones are an asset, saved or changed), tile (the asset's picture).
-wizard, testdrop, picture, flat, flat_chain, flat_attach and flat_ui are stand-ins until their features come.
+operators, the preferences), states (which bones are an asset, saved or changed), tile (the diagram picture
+of an asset),
+wizard (the guided steps), picture (a picture of the artist's own), testdrop (Test Drop and the way back).
+flat, flat_chain, flat_attach and flat_ui are stand-ins until their features come.
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 

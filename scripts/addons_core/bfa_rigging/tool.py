@@ -155,23 +155,29 @@ def _status_keys(lay, context):
                 lay.label(text=text, icon=icon)
         return
     p = A.current()
-    keys = [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"),
-            ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"),
-            ('EVENT_G', "Move selected")]
+    from . import testdrop
+    test = testdrop.info(context.edit_object) is not None
+    keys = [('EVENT_ESC', "Back to Make Asset")] if test else []
+    keys += [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"),
+             ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"),
+             ('EVENT_G', "Move selected")]
     if p is not None:          # a key is named only while it does something
         keys.append(('EVENT_X', "Remove asset"))
         if p["kind"] == "new" and len(p["joint_names"]) > 1:
             keys.append(('EVENT_F', "Flip root end"))
     if waiting():
         keys.append(('EVENT_RETURN', "Build" if A.pending_new() else "Apply"))
-    for icon, text in keys + [('EVENT_ESC', "Cancel drag")] + _view_hint(context):
+    if not test:          # in a test Esc is named once, at the front
+        keys.append(('EVENT_ESC', "Cancel drag"))
+    for icon, text in keys + _view_hint(context):
         lay.label(text=text, icon=icon)
 
 
 def _status_words():
     """what the words of the status bar depend on"""
     p = A.current()
-    return (which(bpy.context), bpy.context.scene.bfa_rig_snap, W.active(), P.active(),
+    from . import testdrop
+    return (which(bpy.context), bpy.context.scene.bfa_rig_snap, W.active(), P.active(), bool(testdrop.RUNNING),
             p is not None and (p["kind"], len(p["joint_names"]) > 1), bool(A.ADJ and A.pending()),
             bool(A.ADJ and A.pending_new()))
 
@@ -471,7 +477,7 @@ def _resume():
 @persistent
 def _save_pre(*_a):
     from . import testdrop          # a test is never saved: it ends first, as by Back to Make Asset
-    if testdrop.rigs():
+    if testdrop.rigs() or testdrop.RUNNING:
         testdrop.in_view(testdrop.end)
     flush()
 
@@ -484,6 +490,10 @@ def _load_pre(*_a):
     STATE["on"], STATE["sig"], STATE["words"] = False, None, None
     from . import testdrop
     testdrop.LATER.clear()          # names an armature of the file that is left
+    testdrop.RUNNING.clear()
+    from . import picture
+    picture.stop()
+    picture.clear()
     W.end()
     P.end_session(quiet=True)
     A.end_session(quiet=True)
@@ -493,7 +503,8 @@ def _load_pre(*_a):
 def _load_post(*_a):
     from . import keep
     from . import testdrop
-    # BFA - slice 11 (#7201): a file that holds a Test Drop (an auto save) has it taken out here
+    if testdrop.rigs() and not bpy.app.background:          # a file that holds a test (an auto save): it is taken out
+        bpy.app.timers.register(_drop_test, first_interval=0.1)
     waits = [(o.name, keep.count(o)) for o in bpy.data.objects
              if o.type == 'ARMATURE' and keep.KEY in o and testdrop.MARK not in o]
     if waits and not bpy.app.background:
@@ -504,12 +515,17 @@ def _load_post(*_a):
             _say(rpt_("%d assets wait for Build on %s: edit it with Build Rig from Assets") % (n, name))
 
 
-# BFA - slice 11 (#7201): _drop_test() goes here
+def _drop_test():
+    from . import testdrop
+    testdrop.in_view(lambda context: testdrop.end(context, reopen=False))
+    return None
 
 
 @persistent
 def _after_undo(*_a):
     """the file is as it was at another moment: what waits is read again from the armature"""
+    from . import testdrop
+    testdrop.undone()
     STATE["sig"] = None
     A.ADJ.clear()
     if not bpy.app.background and not bpy.app.timers.is_registered(_resume):
@@ -580,9 +596,8 @@ class BFA_RIG_WT_make(bpy.types.WorkSpaceTool):
     bl_context_mode = 'EDIT_ARMATURE'
     bl_idname = MAKE_ID
     bl_label = "Make Armature Asset"
-    # BFA - slice 11 (#7201): the guided steps replace the second line
     bl_description = ("Turn bones of your own into an armature asset for the shelf.\n"
-                      "Select the bones, then Start: correct the joints, name it and save")
+                      "Select the bones, then Start: what is it, where it bends, what plugs in, name and picture")
     bl_icon = ICON_MAKE
     bl_widget = None
     bl_keymap = _HANDLE_KEYS + (
@@ -626,7 +641,7 @@ def register():
 
 
 def unregister():
-    for fn in (_tick, _resume):
+    for fn in (_tick, _resume, _drop_test):
         if bpy.app.timers.is_registered(fn):
             bpy.app.timers.unregister(fn)
     flush()          # a change of the last moment, which the timer has not stored yet

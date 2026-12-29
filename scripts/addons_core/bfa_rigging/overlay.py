@@ -487,9 +487,9 @@ def asset_capsules(region, rv3d, rig=None):
 # --------------------------------------------------------------------------------------------- the draw handlers
 def draw_view():
     """in world space: the area of the objects an unbuilt asset takes, and a flat character's pieces"""
-    from . import tool
+    from . import picture, tool
     context = bpy.context
-    if not tool.tool_on(context) or not tool.session_here(context):
+    if picture.taking() or not tool.tool_on(context) or not tool.session_here(context):
         return
     p = A.current()
     if p is not None and p["kind"] == "new":
@@ -812,10 +812,13 @@ def draw_canvas(context):
 
 
 def draw_pixel():
-    from . import tool
+    from . import picture, tool
     context = bpy.context
     region, rv3d = context.region, context.region_data
     if rv3d is None:
+        return
+    if picture.taking():          # a shot for the asset's picture: the model and the asset's bones, nothing else
+        picture.draw_asset(region, rv3d)
         return
     key = region.as_pointer()
     passes_done(key)
@@ -1536,7 +1539,13 @@ BUTTONS = (
     ("bfa_rig.make_asset", 'BONE_DATA', {}), ("bfa_rig.part_edit", 'GREASEPENCIL', {}),
     ("bfa_rig.part_mark", 'ASSET_MANAGER', {}), ("bfa_rig.part_done", 'CHECKMARK', {}),
     ("bfa_rig.part_cancel", 'X', {}), ("bfa_rig.part_duplicate", 'DUPLICATE', {}),
-    # BFA - slice 11 (#7201): test_back, test_again, the wizard_* steps and picture_* buttons
+    ("bfa_rig.test_back", 'LOOP_BACK', {}), ("bfa_rig.test_again", 'PLAY', {}), ("bfa_rig.part_test", 'PLAY', {}),
+    ("bfa_rig.wizard_step", 'TRIA_LEFT', dict(action='BACK')),
+    ("bfa_rig.wizard_step", 'TRIA_RIGHT', dict(action='NEXT')),
+    ("bfa_rig.wizard_step", 'FORWARD', dict(action='SKIP')),
+    ("bfa_rig.wizard_bends", 'REMOVE', dict(delta=-1)), ("bfa_rig.wizard_bends", 'ADD', dict(delta=1)),
+    ("bfa_rig.wizard_save", 'ASSET_MANAGER', {}), ("bfa_rig.wizard_leave", 'X', {}),
+    ("bfa_rig.picture_capture", 'MAKE_SCREENSHOT', {}), ("bfa_rig.picture_load", 'FILE_FOLDER', {}),
 )
 
 

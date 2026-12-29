@@ -609,9 +609,11 @@ def limb_warning():
     return PE["limb_text"]
 
 
-def mark_as_part(context):
+def mark_as_part(context, picture_choice=None):
     """Checks the contract, writes it, marks the armature as an asset (tag bfa_rig_part) with a tile picture; the shelf
-    shows it at once. -> (ok, [messages]). A save that fails leaves the file as it was"""
+    shows it at once. -> (ok, [messages]). A save that fails leaves the file as it was. `picture_choice`: what was
+    captured or cleared for the asset (picture.choice), passed on to the copy of an asset of some of the bones"""
+    from . import picture
     rig = rig_of()
     if PE.get("readonly"):
         return False, [rpt_("This asset is read-only. Use Duplicate to Edit first.")]
@@ -624,15 +626,20 @@ def mark_as_part(context):
     if err:
         return False, err + warn
     source_description(rig, c)
+    outer = picture_choice is None
+    if outer:          # read before anything closes the details: it belongs to this armature and these bones
+        picture_choice = picture.choice()
     if PE.get("coll") or PE.get("subset"):          # an asset of some of the bones is a copy, the source stays
-        ok, msgs = _save_selected(context, rig, c)
+        ok, msgs = _save_selected(context, rig, c, picture_choice)
+        if ok:
+            picture.clear()
         return ok, msgs + warn if not ok else msgs
     before = _asset_state(rig)
     png = ""
     try:
         # the picture first: a full or read-only temporary folder then fails before anything is changed
         png = _tile_picture(c)
-        _write_asset(context, rig, c, png, warn)
+        _write_asset(context, rig, c, png, warn, picture_choice)
     except Exception as ex:          # whatever failed, the armature must not stay half an asset
         _put_asset_state(rig, before)
         if "temp_object" in PE:
@@ -642,6 +649,8 @@ def mark_as_part(context):
     finally:
         if png and os.path.exists(png):
             os.remove(png)          # the picture is in the asset's preview now: no file is left in the temp folder
+    if outer:
+        picture.clear()
     return True, warn
 
 
@@ -657,7 +666,7 @@ def _tile_picture(c):
     return png
 
 
-def _write_asset(context, rig, c, png, warn):
+def _write_asset(context, rig, c, png, warn, picture_choice):
     """the armature becomes the asset: it gets the contract, the asset mark, tag, text and picture. It keeps its own
     name: drivers, exporters and scripts may go by it, so the name typed for the asset is only in the contract, and the
     library file gets it (save_to_library)"""
@@ -672,8 +681,10 @@ def _write_asset(context, rig, c, png, warn):
     v["label"] = c.get("label") or c["name"]
     c["tile"] = c["id"] + ".png"
     C.write(rig, c)
-    # a picture captured or loaded beside the name takes the place of the diagram
-    shot = picture.PICKED["path"] if picture.PICKED["path"] and os.path.isfile(picture.PICKED["path"]) else ""
+    # a picture captured or loaded beside the name takes the place of the diagram; one the artist put on the asset
+    # before stays until Clear asks for the diagram again
+    shot = picture_choice["path"]
+    keep = not shot and not picture_choice["clear"] and picture.own(rig)
     if rig.asset_data is None:
         rig.asset_mark()
     if not any(t.name == "bfa_rig_part" for t in rig.asset_data.tags):
@@ -683,13 +694,16 @@ def _write_asset(context, rig, c, png, warn):
         meta.description = c["description"]
     elif not meta.description or meta.description == rig.get(TEXT):          # words of the artist's own stay
         meta.description = rig[TEXT] = iface_("Armature asset: %d joints, %s.") % (len(v["joints"]), c["kind"])
-    with bpy.context.temp_override(id=rig):
-        bpy.ops.ed.lib_id_load_custom_preview(filepath=shot or png)
+    if keep:
+        rig[picture.TILE] = picture.OWN
+    else:
+        with bpy.context.temp_override(id=rig):
+            bpy.ops.ed.lib_id_load_custom_preview(filepath=shot or png)
+        rig[picture.TILE] = picture.OWN if shot else picture.print_of(rig.preview)
     drop._defs.clear()
     C.activate(c, rig.name)
-    picture.clear()
     states.note_saved(rig, None, C.read(rig), rig.name)
-    LAST.update(tile=shot or png, picture=bool(shot), name=c["name"], joints=[j["id"] for j in v["joints"]],
+    LAST.update(tile=shot or png, picture=bool(shot) or keep, name=c["name"], joints=[j["id"] for j in v["joints"]],
                 warnings=warn)
     PE["dirty"] = False
 
@@ -723,9 +737,9 @@ def asset_name(rig):
 
 def _asset_state(rig):
     """what _write_asset() changes on an armature, to put it back when it fails"""
-    from . import states
+    from . import picture, states
     meta = rig.asset_data
-    return dict(name=rig.name, props={k: rig.get(k) for k in (C.PROP, C.PROP_VERSION, TEXT)},
+    return dict(name=rig.name, props={k: rig.get(k) for k in (C.PROP, C.PROP_VERSION, TEXT, picture.TILE)},
                 record=rig.data.get(states.KEY),
                 asset=meta is not None, description=meta.description if meta else "",
                 tags=[t.name for t in meta.tags] if meta else [])
@@ -765,9 +779,12 @@ def _step_aside(rig, bones):
     return old, was, ""
 
 
-def _hand_over(old, new):
+def _hand_over(old, new, picture_choice):
     """what the artist gave the copy made last time in the Asset Browser and the Outliner goes to the new one: author,
-    catalog, tags, a text of their own, its collections"""
+    catalog, tags, a text of their own, a picture of their own, its collections"""
+    from . import picture
+    if not picture_choice["path"] and not picture_choice["clear"] and picture.own(old):
+        picture.hand_over(old, new)
     a, b = old.asset_data, new.asset_data
     for key in ("author", "copyright", "license", "catalog_id"):
         setattr(b, key, getattr(a, key))
@@ -791,7 +808,7 @@ def _discard(old):
         bpy.data.armatures.remove(data)
 
 
-def _save_selected(context, source, c):
+def _save_selected(context, source, c, picture_choice):
     """the asset of selected bones (or of one built asset) is a copy of those bones: the source armature is only given
     the record of it. All or nothing. -> (ok, [messages])"""
     from . import states, tool
@@ -804,7 +821,7 @@ def _save_selected(context, source, c):
     before = [set(i) for i in ids]
     old, was, note = _step_aside(source, bones)
     try:
-        ok, msgs = _mark_dropped_copy(context, source, bones, c)
+        ok, msgs = _mark_dropped_copy(context, source, bones, c, picture_choice)
     except Exception as ex:          # whatever failed, no half made copy stays behind
         ok, msgs = False, [rpt_("Nothing was saved: %s") % R.plain_error(ex)]
     end_session(context, quiet=True)
@@ -819,7 +836,7 @@ def _save_selected(context, source, c):
             old.name = was
     else:
         if old is not None:
-            _hand_over(old, bpy.data.objects[LAST["name"]])
+            _hand_over(old, bpy.data.objects[LAST["name"]], picture_choice)
             _discard(old)
         kept["name"] = LAST["name"]
         states.note_saved(source, bones, kept, LAST["name"])
@@ -833,7 +850,7 @@ def _save_selected(context, source, c):
     return ok, msgs
 
 
-def _mark_dropped_copy(context, rig, bones, c):
+def _mark_dropped_copy(context, rig, bones, c, picture_choice):
     """the bones are copied into a new armature object, which becomes the asset"""
     from . import refit
     coll = PE.get("coll")
@@ -851,7 +868,7 @@ def _mark_dropped_copy(context, rig, bones, c):
     context.view_layer.objects.active = new
     end_session(context, quiet=True)
     begin(context, new, c)
-    ok, msgs = mark_as_part(context)
+    ok, msgs = mark_as_part(context, picture_choice)
     LAST["extracted"] = stats
     return ok, msgs
 
@@ -870,6 +887,8 @@ def cancel(context):
     back = PE.get("back")
     came = PE.get("came", ())
     end_session(context)
+    from . import picture
+    picture.clear()          # what was picked for this asset goes with its answers
     ob = bpy.data.objects.get(temp) if temp else None
     if ob is not None and ob.type == 'ARMATURE':
         if ob.mode != 'OBJECT':
@@ -1065,8 +1084,8 @@ def _circle(c, right, up, r, n=20):
 
 
 def _shown():
-    from . import tool
-    return PE.get("active") and tool.make_on(bpy.context)
+    from . import picture, tool
+    return PE.get("active") and tool.make_on(bpy.context) and not picture.taking()
 
 
 def _draw_view():

@@ -28,6 +28,7 @@ from . import heard
 from . import hint
 from . import mirror
 from . import overlay
+from . import wizard as W
 
 STATE = dict(hover=None, drag=None, box=None, busy=False, click=None)
 HANDLE_PICK = 15          # px: a press this close to a handle is on the handle
@@ -222,7 +223,8 @@ class BFA_RIG_OT_tool_hover(bpy.types.Operator):
             return {'PASS_THROUGH'}
         from . import tool
         if tool.wizard_on(context):
-            # BFA - slice 11 (#7201): the guided steps' own hover, wizard_hover
+            if W.BFA_RIG_OT_wizard_hover.poll(context):
+                bpy.ops.bfa_rig.wizard_hover('INVOKE_DEFAULT')
             mouse = (event.mouse_region_x, event.mouse_region_y)          # a button of the guide, or the guide itself
             i = overlay.button_under(context.region, mouse)
             there = ('guide', None) if overlay.over(context.region, mouse) else None
@@ -466,7 +468,8 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
             return {'FINISHED'}
         from . import tool
         if tool.wizard_on(context) and tool.session_here(context):
-            # BFA - slice 11 (#7201): a press picks a joint of the guided steps, wizard_pick
+            if W.BFA_RIG_OT_wizard_pick.poll(context):
+                bpy.ops.bfa_rig.wizard_pick('INVOKE_DEFAULT', socket=event.shift)
             return {'FINISHED'}
         if tool.details_on(context) and tool.session_here(context):
             if bpy.ops.bfa_rig.part_pick.poll():
@@ -729,6 +732,9 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
             fn('INVOKE_DEFAULT', **kw)
             return {'FINISHED'}
         if tool.wizard_on(context):
+            # a bone was moved or deleted by hand during the steps: Ctrl+Z is for that first
+            if a == 'UNDO' and W.bones_now() != W.WZ["bones"]:
+                return {'PASS_THROUGH'}
             if a in ('UNDO', 'BACK'):
                 return run("wizard_step", action='BACK')
             if a == 'ENTER':
@@ -749,8 +755,12 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
             return run("adjust_redo") if A.ADJ.get("redo") else {'PASS_THROUGH'}
         if a == 'ENTER':
             return run("adjust_apply", parents='ASK') if A.pending() else {'PASS_THROUGH'}
-        # Esc cancels a running drag (the drag's own modal), else nothing: it never drops the waiting assets
+        # Esc cancels a running drag (the drag's own modal), else nothing: it never drops the waiting assets. In a Test
+        # Drop everything is for trying only, and Esc leads back
         if a == 'ESC':
+            from . import testdrop
+            if testdrop.info(context.edit_object) is not None:
+                return run("test_back")
             return {'FINISHED'}
         if a == 'REMOVE':
             return run("asset_remove") if A.current() is not None else {'PASS_THROUGH'}

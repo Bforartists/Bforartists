@@ -416,7 +416,24 @@ class BFA_RIG_OT_part_mark(_Editing, Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-# BFA - slice 11 (#7201): BFA_RIG_OT_part_test (Test Drop) goes here
+class BFA_RIG_OT_part_test(_Editing, Heard, bpy.types.Operator):
+    """Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to """\
+        """Make Asset takes the test out again"""
+    bl_idname = "bfa_rig.part_test"
+    bl_label = "Test Drop"
+    bl_options = {'REGISTER'}
+
+    def execute(self, context):
+        err, _warn = P.validate()
+        if err:
+            PE["messages"] = err
+            for m in err[:3]:
+                self.report({'WARNING'}, m)
+            P._redraw()
+            return {'CANCELLED'}
+        from . import testdrop          # a test leaves the asset's armature alone and can be taken back
+        testdrop.start(context)
+        return {'FINISHED'}
 
 
 class BFA_RIG_OT_part_pick(bpy.types.Operator):
@@ -650,7 +667,8 @@ class BFA_RIG_AP_prefs(bpy.types.AddonPreferences):
 
 
 classes = (BFA_RIG_AP_prefs, BFA_RIG_MT_part_names, BFA_RIG_OT_part_edit, BFA_RIG_OT_part_duplicate,
-           BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel, BFA_RIG_OT_part_mark, BFA_RIG_OT_part_pick,
+           BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel, BFA_RIG_OT_part_mark, BFA_RIG_OT_part_test,
+           BFA_RIG_OT_part_pick,
            BFA_RIG_OT_part_select, BFA_RIG_OT_part_move, BFA_RIG_OT_part_remove, BFA_RIG_OT_part_plug,
            BFA_RIG_OT_part_socket_here, BFA_RIG_OT_part_set_name, BFA_RIG_OT_part_undo, BFA_RIG_OT_part_redo,
            BFA_RIG_OT_part_save_library)
