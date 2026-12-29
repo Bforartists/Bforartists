@@ -4454,7 +4454,19 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     layout.prop(ptr, "spacing", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.prop(ptr, "root", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
-  layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  if (shape == Shape::Prop) {
+    /* BFA - Prop (#7373): its parts are stiff with every method, so the choice is weights or no
+     * weights. Split by hand like the Detail presets. */
+    layout.use_property_split_set(false);
+    ui::Layout &split = layout.split(0.4f, true);
+    split.label(IFACE_("Weights"), ICON_NONE);
+    ui::Layout &row = split.row(true);
+    row.prop_enum(ptr, "weights", "AUTO", std::nullopt, ICON_NONE);
+    row.prop_enum(ptr, "weights", "NONE", std::nullopt, ICON_NONE);
+  }
+  else {
+    layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  }
   layout.use_property_split_set(false);
   layout.prop(ptr, "apply_transforms", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   if (!pieces) {
