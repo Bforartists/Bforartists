@@ -284,7 +284,8 @@ def _zones(context, moving, primary):
             continue
         for n in p["joint_names"] + p["sock_names"]:
             out.append(dict(key=("handle", p["uid"], n), pos=p["pos"][n].copy(),
-                            label="%s %s" % (p["label"], rpt_(A.friendly(n)).lower())))
+                            label="%s %s" % (p["label"], A.lower_(A.shown(A.friendly(n), rpt_),
+                                                                  A.shown(A.friendly(n), str)))))
     p = A.part(primary[0])
     if p["kind"] == "new" and primary[1] in p["moved"]:
         out.append(dict(key=("guess",), pos=p["pos0"][primary[1]].copy(), label=rpt_("proposed place")))
@@ -419,7 +420,9 @@ class _Drag:
         STATE["drag"].update(lit=lit, snapped=word, zones=self.zones if snap else [])
         ws = context.workspace
         if ws is not None:
-            words = rpt_("%s %s: %.3f m") % (p["label"], rpt_(A.friendly(self.primary[1])).lower(), shift.length)
+            joint = A.friendly(self.primary[1])
+            words = rpt_("%s %s: %.3f m") % (p["label"], A.lower_(A.shown(joint, rpt_), A.shown(joint, str)),
+                                             shift.length)
             if word:
                 words += "    " + rpt_("snapped to %s") % word
             words += "    " + rpt_("Shift: fine")
@@ -539,7 +542,7 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
                 A.push_history()
                 p["moved"].add(name)
                 A.sync_part(p)
-                self.report({'INFO'}, rpt_("%s kept where it is") % rpt_(A.friendly(name)))
+                self.report({'INFO'}, rpt_("%s kept where it is") % A.shown(A.friendly(name), rpt_))
         elif kind == 'asset':
             A.select(self.act[1])          # no asset was active, or it is the active one
         elif kind == 'other':          # a single click never switches

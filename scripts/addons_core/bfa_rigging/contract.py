@@ -22,27 +22,27 @@ data in saved files, so they keep the name.
 import json
 import re
 import math
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
 from mathutils import Vector
 
 VERSION = 1
 PROP = "bfa_rigging_part"
 PROP_VERSION = "bfa_rigging_part_version"
-KINDS = [("arm", "Arm", "A limb that ends in a hand"),
-         ("leg", "Leg", "A limb that ends in a foot"),
-         ("spine", "Spine", "The root of a character: hips to neck"),
-         ("tail", "Tail", "A chain that hangs off the back"),
-         ("chain", "Chain", "Any chain of joints"),
-         ("other", "Other", "Anything else")]
+KINDS = [("arm", n_("Arm"), n_("A limb that ends in a hand")),
+         ("leg", n_("Leg"), n_("A limb that ends in a foot")),
+         ("spine", n_("Spine"), n_("The root of a character: hips to neck")),
+         ("tail", n_("Tail"), n_("A chain that hangs off the back")),
+         ("chain", n_("Chain"), n_("Any chain of joints")),
+         ("other", n_("Other"), n_("Anything else"))]
 BUILDERS = ("armature", "recipe", "graph")
-SOCKET_KINDS = [("limb_root", "Arm root", "an arm plugs in here"),
-                ("leg_root", "Leg root", "a leg plugs in here"),
-                ("head_root", "Head root", "a head or neck plugs in here"),
-                ("digit_root", "Hand root", "a hand or a finger plugs in here"),
-                ("tail_root", "Tail root", "a tail plugs in here"),
-                ("other", "Other", "any asset that accepts it")]
-SIDE_MODES = [("LR", "Left and right", "built on the side it is dropped on; names flip with the side"),
-              ("C", "Centre", "built once on the middle: no side")]
+SOCKET_KINDS = [("limb_root", n_("Arm root"), n_("an arm plugs in here")),
+                ("leg_root", n_("Leg root"), n_("a leg plugs in here")),
+                ("head_root", n_("Head root"), n_("a head or neck plugs in here")),
+                ("digit_root", n_("Hand root"), n_("a hand or a finger plugs in here")),
+                ("tail_root", n_("Tail root"), n_("a tail plugs in here")),
+                ("other", n_("Other"), n_("any asset that accepts it"))]
+SIDE_MODES = [("LR", n_("Left and right"), n_("built on the side it is dropped on; names flip with the side")),
+              ("C", n_("Centre"), n_("built once on the middle: no side"))]
 
 # joint names offered by kind (the short list of the asset details); the first guess uses the list with as many names
 # as there are joints

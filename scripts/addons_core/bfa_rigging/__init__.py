@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Rigging Kit: armature assets and the tool that builds rigs from them. Research code, off by default.
+"""Rigging Kit: armature assets and the tool that builds rigs from them. Off by default.
 
 Modules: shelf (the asset library of the shipped assets, and keeping them out of the Object Mode shelf), contract (the
 data of an armature asset: reading, writing, checking), limb (finds limbs and the trunk by measuring a mesh), tube (the

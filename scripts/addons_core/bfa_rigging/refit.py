@@ -240,7 +240,7 @@ def fit_vector(P, frames, v, p_fit):
     weight], ...] (unit vector, no scale)"""
     out = []
     for i, _a, _b, _c, w in p_fit:
-        o, X, Y, Z, L = frames[i]
+        _o, X, Y, Z, _L = frames[i]
         out.append([i, v.dot(X), v.dot(Y), v.dot(Z), w])
     return out
 
@@ -256,7 +256,7 @@ def eval_point(frames, fit, mirror=False):
 def eval_vector(frames, fit, mirror=False):
     v = Vector()
     for i, x, y, z, w in fit:
-        o, X, Y, Z, L = frames[i]
+        _o, X, Y, Z, _L = frames[i]
         v += w * ((-x if mirror else x) * X + y * Y + z * Z)
     return v.normalized() if v.length > 1e-9 else None
 
@@ -275,7 +275,7 @@ def placed_frames(rest, hint, placed, flip=False):
 def bend_direction(rest, hint, placed, flip=False):
     """the direction the chain bends to in the placement (the Z axis of the first segment's frame), for the bend
     arrow, and whether the placed joints decide it"""
-    Fr, Fp = placed_frames(rest, hint, placed, flip)
+    _Fr, Fp = placed_frames(rest, hint, placed, flip)
     Nr, _ = chain_normal(rest, hint)
     return Fp[0][3], chain_normal(placed, None, rest[-1] - rest[0], Nr, min_rel=PLACED_BEND_REL)[1]
 
@@ -1254,7 +1254,7 @@ def rebuild(rig, coll, landmarks):
     rest = [Vector(p) for p in fit["rest"]]
     placed = [W2L @ Vector(landmarks[i]) for i in ids]
     flip = bool(coll.get("bfa_rigging_flip", fit.get("flip", 0)))          # Flip Bend writes the collection's flag
-    Fr, Fp = placed_frames(rest, Vector(fit["hint"]), placed, flip)
+    _Fr, Fp = placed_frames(rest, Vector(fit["hint"]), placed, flip)
     mirror = bool(fit["mirror"])
     mode0 = rig.mode
     ctx.view_layer.objects.active = rig

@@ -12,11 +12,12 @@ import os
 import bpy
 from mathutils import Vector
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
-from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_, pgettext_tip as tip_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_, pgettext_rpt as rpt_
 
 from . import asset_details as P
 from . import contract as C
 from . import drop
+from . import session as A
 
 from .heard import Heard
 
@@ -47,10 +48,9 @@ def kit_part_rig(context):
     return ob, colls[0].name
 
 
-def _wrapped(layout, text, width=52):
-    import textwrap
-    for line in textwrap.wrap(text, width):
-        layout.label(text=line)
+def _wrapped(layout, text, width=28):          # what the sidebar shows at its default width
+    for line in A.wrapped(text, width):
+        layout.label(text=line, translate=False)          # translated where it was written
 
 
 def draw_settings(layout, context):
@@ -76,7 +76,7 @@ def draw_settings(layout, context):
     col = layout.column(align=True)
     for i, j in enumerate(v["joints"]):
         row = col.row(align=True)
-        words = "%d %s%s" % (i + 1, j["label"], iface_(" (plug)") if j["id"] == plug else "")
+        words = "%d %s%s" % (i + 1, A.shown(j["label"], iface_), iface_(" (plug)") if j["id"] == plug else "")
         o = row.operator("bfa_rig.asset_select", text=words, translate=False,
                          icon='RADIOBUT_ON' if sel == ("joint", i) else 'RADIOBUT_OFF')
         o.kind, o.index = 'joint', i
@@ -119,8 +119,8 @@ def draw_settings(layout, context):
 
 def names_title(c):
     """the title of the menu of joint names: the kind the asset is"""
-    kind = {k: label for k, label, _d in C.KINDS}.get(c["kind"], "this kind")
-    return iface_("Names for %s") % iface_(kind)
+    kind = {k: label for k, label, _d in C.KINDS}.get(c["kind"], n_("this kind"))
+    return iface_("Names for %s") % A.kit_(kind)
 
 
 class BFA_RIG_MT_asset_names(bpy.types.Menu):
@@ -130,7 +130,7 @@ class BFA_RIG_MT_asset_names(bpy.types.Menu):
         if not P.active():
             return
         for n in C.NAMES_BY_KIND.get(PE["c"]["kind"], C.NAMES_BY_KIND["chain"]):
-            o = self.layout.operator("bfa_rig.asset_set_name", text=C.label_from_id(n), icon='RADIOBUT_OFF')
+            o = self.layout.operator("bfa_rig.asset_set_name", icon='RADIOBUT_OFF', **A.kit_text(C.label_from_id(n)))
             o.name = n
 
 
@@ -384,7 +384,8 @@ class BFA_RIG_OT_asset_mark(_Editing, Heard, bpy.types.Operator):
         if sentences:
             self._sentences = sentences
             return context.window_manager.invoke_props_dialog(
-                self, title=iface_("This asset points outside itself"), confirm_text=iface_("Save Armature Asset"))
+                self, title=iface_("This asset points outside itself"), confirm_text=iface_("Save Armature Asset"),
+                translate=False)
         return self.execute(context)
 
     def draw(self, context):
@@ -546,7 +547,7 @@ class BFA_RIG_OT_asset_socket_here(_Editing, bpy.types.Operator):
         wm = context.window_manager
         self.kind, self.side = wm.bfa_rig_pe_sock_kind, wm.bfa_rig_pe_sock_side
         return wm.invoke_props_dialog(self, title=iface_("Add a socket on this joint"),
-                                      confirm_text=iface_("Add Socket"))
+                                      confirm_text=iface_("Add Socket"), translate=False)
 
     def draw(self, context):
         self.layout.prop(self, "kind")
@@ -631,7 +632,7 @@ class BFA_RIG_OT_asset_save_library(bpy.types.Operator):
             self._asked = True
             return context.window_manager.invoke_props_dialog(
                 self, title=iface_("%s exists. Overwrite it?") % os.path.basename(path),
-                confirm_text=iface_("Overwrite"))
+                confirm_text=iface_("Overwrite"), translate=False)
         return self.execute(context)
 
     def draw(self, context):

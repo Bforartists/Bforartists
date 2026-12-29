@@ -168419,3 +168419,3712 @@ msgstr "브러시 팁의 중심을 기준으로 한 기본 회전\n기본 키맵
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "스텐실 텍스처의 회전\n기본 키맵 단축키: Ctrl + 마우스 오른쪽 버튼 드래그\n마스크 텍스처 기본 키맵 단축키: Ctrl + Alt + 마우스 오른쪽 버튼 드래그"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (플러그)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (키트는 오브젝트 자체 좌표를 가정함: Z가 위, 어깨는 X 방향, -Y를 향함. 데이터에서 돌린 메시는 찾지 못함)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (단계는 유지됨)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " %s에서 온"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% 열린 에지 (닫힌 표면이 아님)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "아마츄어가 없어져 아마츄어 어셋 %d개는 빌드되지 않음"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "어셋 %d개 빌드됨"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "어셋 %d개가 아직 대기 중, 빌드되지 않음: 계속하려면 어셋으로 리그 빌드를 선택"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "어셋 %d개가 %s에서 빌드 대기 중: 어셋으로 리그 빌드로 편집"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "어셋 %d개 대기 중"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "어셋 %d개 빌드 대기 중"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "굽힘 %d개"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "뼈대 %d개의 부모가 이 어셋 밖에 있음: %s."
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "뼈대 %d개는 이 팔다리의 일부가 아니지만 함께 저장됨. 지금은 어셋당 팔다리 하나."
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "뼈대 %d개는 이 팔다리의 일부가 아니지만 함께 저장됨. 지금은 어셋당 팔다리 하나."
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "뼈대 %d개의 부모가 이 어셋 밖에 있음: %s."
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "뼈대 %d개 선택됨"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "제약 %d개가 이 어셋 밖의 뼈대를 가리킴: %s."
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "제약 %d개가 이 어셋 밖의 뼈대를 가리킴: %s."
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d개는 다시 읽을 수 없음 (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "드라이버 %d개가 뼈대 길이를 읽음: 어셋을 다시 맞춰도 만들 때의 값은 따라 바뀌지 않음 (%s)."
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "드라이버 변수 %d개가 이 어셋 밖의 뼈대를 읽음: %s."
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "드라이버 변수 %d개가 이 어셋 밖의 뼈대를 읽음: %s."
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "드라이버 %d개가 뼈대 길이를 읽음: 어셋을 다시 맞춰도 만들 때의 값은 따라 바뀌지 않음 (%s)."
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "떨어진 조각 %d개에 웨이트 적용"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "오브젝트 %d개에 부모 지정됨"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "조각 %d개"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "조각 %d개: 확인 바람"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "대기 중인 아마츄어 어셋 %d개를 버림: 오브젝트가 없어짐"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r 항목은 아마츄어 어셋이 아님 (어셋 데이터가 없음)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  변경됨"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  빌드 안 됨"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: 모델이 아마츄어 중앙에서 %.0f cm 벗어나 있음"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f cm, 루트: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (변경됨)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (빌드 안 됨)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (또는 링을 클릭해 유지)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s 파일이 이미 있음. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s 및 %s 위치가 같음. 하나를 다른 뼈대 끝에 두기 바람."
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s, %s에 부착됨"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "%s 파일은 Blender 파일로 읽을 수 없음. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s 위의 그림을 클릭, Esc로 나가기"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s 파일이 있음. 덮어쓸까?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s 팔다리에 따로 맞춤: 모델이 양쪽이 다름"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s 팔다리에 따로 맞춤: 모델이 아마츄어에 대해 돌아가 있음"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "%s: 반대쪽이 이미 있음"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "%s: 반대쪽이 없음"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "%s: 반대쪽이 없음. 반대쪽으로 미러가 추가함"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s 파일에 어셋 '%s'이(가) 있어 그대로 둠. 어셋 이름을 바꾸기 바람."
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s 포함"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s 항목은 폴더임. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s, 이제 아마츄어 어셋임: 셸프에 있음"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s: 빌드되어 루트가 유지됨"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s: 기본 제공 레시피로 빌드됨: 선택한 뼈대로 새 어셋 시작을 쓰면 직접 만들 수 있음"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s 제외됨"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s: 다른 파일에서 링크됨: 먼저 라이브러리 오버라이드를 만들기 바람"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s 파일은 아마츄어 어셋 파일이 아니라 그대로 둠. 어셋 이름을 바꾸기 바람."
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s, 이제 세그먼트 %d에 있음"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s: 모델 중앙에 있어 반대쪽이 없음"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s: 활성 어셋임"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s: 현재 열린 파일임: 저장으로 저장하기 바람. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s: 반대쪽에 이미 있음"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s 그대로 둠"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "%s 미러됨"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s 미러 안 됨: 반대쪽에 팔다리가 없음"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s, 대상 %s - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s 제외"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "%s 제거됨 (Ctrl+Z로 되돌림)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s, 뼈대를 따라감"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f cm: %s. 놓으면 조정"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s. Ctrl+Z: 대기 중인 어셋으로 돌아가기"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: 뼈대 %d개 이동됨"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: 커서 아래 팔다리의 조각 %d개, 놓으면 확인"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s 및 %s 점이 같음. 하나를 옮긴 뒤 적용하기 바람."
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s 및 %s 점이 같음. 하나를 옮긴 뒤 빌드하기 바람."
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s, 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: 커서 아래 팔다리의 조각 1개, 놓으면 확인"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: 여기에 부착"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: 확인 후 빌드"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: 핸들 확인 후 %s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: 메시나 소켓 위로 이동"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: 팔다리 없음, 기본 형태. 핸들을 놓은 뒤 %s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: 소켓 없음, 루트 뼈대에"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: 교체, 유지 또는 취소"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: 포즈가 %.2f mm 및 %.2f도 이내로 유지됨"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "'%s'에 저장 안 한 변경이 있음: 먼저 어셋 편집 후 어셋 저장. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s'은(는) 어셋 (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(거기서 뼈대 %d개가 꺾임. 다음을 누르면 채택)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(거기서 뼈대 1개가 꺾임. 다음을 누르면 채택)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(%s에 스킨된 메시 위)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(대상: 선택한 메시만)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", 어셋 루트에서 %.0f mm"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", %d개는 부모를 유지해 따라가지 않음"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", 조각 %d개 부착됨"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", 포즈가 지워짐"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", 키 %d개 삽입"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", 스킨됨"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", 메시에 웨이트를 다시 주지 않음: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". 바인딩 안 됨: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "아마츄어가 없어져 아마츄어 어셋 1개는 빌드되지 않음"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "어셋 1개 빌드됨"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "어셋 1개가 아직 대기 중, 빌드되지 않음: 계속하려면 어셋으로 리그 빌드를 선택"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "어셋 1개 대기 중"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "어셋 1개 빌드 대기 중"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "어셋 1개가 %s에서 빌드 대기 중: 어셋으로 리그 빌드로 편집"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "뼈대 1개 선택됨"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "조각 1개: 확인 바람"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "대기 중인 아마츄어 어셋 1개를 버림: 오브젝트가 없어짐"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "3D 뷰 > 아마츄어 에디트 모드 및 포즈 모드 > 툴 셸프 > 리그"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": %d개 빌드 대기 중"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; 이전 어셋의 뼈대 %d개가 이제 새 소켓에 매달림"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "가이드의 버튼이며 인터페이스 버튼처럼 동작: 누르는 동안 눌린 상태, 오퍼레이터는 버튼 위에서\n마우스를 놓으면 실행되고, 밖으로 끌면 실행 안 됨"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "등 뒤에 늘어지는 체인"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "뼈대 끝 클릭 시 추가"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "뼈대 끝을 클릭하면 관절이 됨"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "뼈대 끝을 클릭하면 관절이나 소켓이 됨 (사이드바에 표시된 것을 추가). 그 외를 클릭하면\n평소대로 동작"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "뼈대 끝을 클릭하면 소켓이 됨"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "클릭 드래그로 커서 아래 핸들을 선택해 이동"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "%s의 어셋 복사본: 아마츄어 어셋 저장으로 이 파일의 어셋이 됨."
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "기본 제공 어셋 %s의 아마츄어 복사본: 수정한 뒤 아마츄어 어셋 저장."
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "어디서 끌어도 선택한 핸들이 이동하며 선택은 바뀌지 않음"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "내 아마츄어 어셋 폴더: 라이브러리에 저장이 어셋마다 .blend 하나를 씀 (애드온 환경설정에 같은 설정이 있음)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "손이나 손가락"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "손이나 손가락이 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "머리"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "머리가 따로 그려짐: 클릭해 추가"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "머리나 목이 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "다리"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "다리가 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "다리의 루트는 위쪽 끝"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "끝이 발인 팔다리"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "끝이 손인 팔다리"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "커서 아래 메시가 이보다 두꺼우면 팔다리로 보지 않음"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "모디파이어가 %s에 지오메트리를 추가함: 먼저 적용하기 바람"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "새 어셋의 핸들을 메시 위로 끌면 메시 가운데로 감"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "기본 제공 어셋: 복제해서 수정"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "기본 제공 어셋: 읽기 전용. 복제 후 편집으로 편집 가능한 아마츄어를 만듦."
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "척추는 루트임: 아무 데도 붙지 않음. 관절을 클릭해 무언가 꽂히게 함"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "척추의 루트는 아래쪽 끝"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "꼬리"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "꼬리가 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "이 관절에 소켓 추가"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "뼈대 끝에서 추가"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "소켓 추가"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "소켓 추가"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "조정"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "조정, 빌드로 확인"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "%s 조정 중"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "팔"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "팔이 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "%s에서 온 아마츄어 모디파이어"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "리그에 드롭된 어셋: 아마츄어 어셋 저장이 뼈대를 새 아마츄어에 복사함."
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "리그에 드롭된 어셋: 저장이 뼈대를 새 아마츄어에 복사함."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "발목"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "발목"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "받아들이는 모든 어셋"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "임의의 관절 체인"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "같은 종류의 모든 소켓"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "그 밖의 모든 것"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "%s 적용됨"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "팔"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "팔 (뼈대 2개 IK)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "팔 루트"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "팔 소켓"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "아마츄어 %s (에디트 모드)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "아마츄어 어셋"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "아마츄어 어셋"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "아마츄어 어셋 (빌드 안 됨)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "아마츄어 어셋 가이드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "아마츄어 어셋 가이드 버튼"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "아마츄어 어셋 호버"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "아마츄어 어셋 호버 종료"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "아마츄어 어셋 키"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "아마츄어 어셋 이동 기즈모"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "아마츄어 어셋 저장됨, 다만: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "아마츄어 어셋 저장됨: 아마츄어 에디트 모드의 셸프에 있음. 테스트 드롭으로 시험"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "아마츄어 어셋: 관절 %d개, %s."
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "아마츄어 어셋: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "아마츄어 어셋: 핸들을 끌거나 어셋이나 조각을 클릭"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "아마츄어 어셋"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "리그를 만들 아마츄어 어셋: 팔, 다리, 척추"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "물어보기"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "어셋 '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "어셋 세부 정보"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "어셋 세부 정보 (미완료)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "어셋 세부 정보: 취소됨, 변경 없음"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "어셋 세부 정보: 완료"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "어셋 세부 정보: 편집 다시 실행됨"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "어셋 세부 정보: 편집 실행 취소됨 (%d개 남음)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "어셋 세부 정보: 다시 실행할 것 없음"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "어셋 세부 정보: 실행 취소할 것 없음 (남은 편집 없음)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "어셋 라이브러리 폴더"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "어셋 상태"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "어셋: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "이 아마츄어의 어셋 (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "이 아마츄어에 빌드 대기 중인 어셋이 있음: 먼저 빌드하거나 취소 (어셋으로 리그 빌드)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "조각을 뼈대에 부착"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "여기에 부착"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "%s에 부착"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "뒤로"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "어셋 만들기로 돌아가기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "어셋 만들기로 돌아가기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "어셋 만들기로 돌아가기 (미완료)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "뒤로, 다음 또는 건너뛰기 (굽힘에서: 나머지는 제안대로 두고 부착 단계로)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "어셋 세부 정보 이전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "어셋 만들기로 돌아가기 이전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "빌드 이전"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "빌드 전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "아마츄어 어셋 제거 이전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "아마츄어 어셋 저장 이전"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "테스트 드롭 이전"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "편집 중"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "배"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "굽힘 %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "체인을 반대쪽으로 굽힘"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "메시 바인딩"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "자동 웨이트로 메시를 새 뼈대에 바인딩"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "바인딩이 꺼짐: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "몸체"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "뼈대만"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "뼈대의 설명 ID가 겹침 (복사한 뼈대?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "두 다리가 한 조각임: 두 조각으로 자른 뒤 각각에 다리를 드롭"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "박스 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "빌드"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "빌드"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "빌드 %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "빌드 (미완료)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "어셋 셸프에서 모델로 끌어온 아마츄어 어셋으로 리그를 빌드: 3D 커서에 아마츄어를 추가하거나, 편집 또는 포즈 중이거나 어셋이 대기 중인 아마츄어에서 계속"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "빌드가 조각을 뼈대에 부착함. 여러 뼈대에 걸친 조각은 웨이트 사용. 도구 설정 오른쪽의 옵션에서 변경"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "빌드가 메시를 웨이트로 바인딩함. 도구 설정 오른쪽의 옵션에서 변경"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "먼저 %s에서 대기 중인 어셋을 빌드하거나 취소하기 바람"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "빌드가 조각에 부모를 지정, 웨이트 없음. 도구 설정 오른쪽의 옵션에서 변경"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "리그 빌드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "리그 빌드"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "어셋으로 리그 빌드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "어셋으로 리그 빌드"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "%s에서 어셋으로 리그 빌드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "어셋으로 리그 빌드 도구"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "어셋으로 리그 빌드: 셸프의 아마츄어 어셋을 모델로 끌기"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "어셋으로 리그 빌드: 셸프의 어셋을 모델로 끌고, 핸들을 조정한 뒤 빌드 (다시 클릭하면 선택 도구)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "대기 중인 아마츄어 어셋을 빌드하고, 핸들을 옮긴 빌드된 어셋을 다시 빌드"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "빌드로 확인"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "%s 빌드됨: 뼈대 %d개"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "드롭한 쪽에 빌드됨. 이름도 그쪽을 따름"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "가운데에 한 번 빌드: 좌우 없음"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "여기에 무언가 꽂을 수 있음?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "취소"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "모두 취소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "모두 취소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "어셋 세부 정보 취소"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "드래그 취소"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "취소됨: %d개 빌드 안 됨 (Ctrl+Z로 되돌림)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "캡처"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "그림 캡처"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "그림 캡처"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "가운데"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "가운데"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "체인"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "체인 비율: 확인 바람"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "체인, 팔꿈치 3개"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "체인, 팔꿈치 2개"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "컨트롤이 따르는 공간을 바꿈. 컨트롤은 월드 위치를 유지"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "어셋을 검사해 아마츄어에 기록하고, 타일 그림과 함께 아마츄어를 어셋으로 표시: 셸프에 바로 나타남. 디스크에는 쓰지 않음"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "%s의 관절을 확인한 뒤 빌드 (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "가슴"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "가슴"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "가슴"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "그림 지우기"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "뼈대 끝을 클릭해 관절 추가 후 어셋 저장"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "뼈대 끝 클릭 후 저장"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "뼈대 끝 클릭. Enter: 다음   백스페이스: 뒤로   Esc: 나가기"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "관절 클릭: 어셋이 거기에 붙음. Shift+클릭: 무언가 거기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "뷰에서 그림을 클릭"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "조각을 클릭해 빼거나 넣기."
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "오브젝트를 클릭해 부모 지정에서 빼거나 넣기"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "붙는 관절을 클릭"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "링을 클릭해 %s 유지, 또는 %s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "굽는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "굽는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "먼저 굽는 곳을 클릭, 또는 건너뛰기"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "굽는 곳, 또는 붙는 관절을 클릭"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "굽는 곳을 클릭: 굽힘 %d/%d"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "굽는 곳을 클릭: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "팔이 시작되는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "발이 시작되는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "손이 시작되는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "무릎 위치를 클릭"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "다리가 시작되는 곳을 클릭"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "닫기"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "어셋 세부 정보를 닫고 관절을 아마츄어에 초안으로 유지 (아마츄어 어셋 저장으로 드롭 가능한 어셋이 됨)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "변경을 유지하지 않고 어셋 세부 정보 닫기"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "시작 버튼을 놓으면 확정"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "%s 파일을 쓸 수 없음: %s. 아무것도 바뀌지 않음."
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: 스냅"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: 스냅 끄기"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "기본값"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "세부 정보"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "세부 정보 (유지)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "완료"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "완료"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "다른 어셋을 더블 클릭해 전환"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "더블 클릭해 %s(으)로 전환"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "드래그"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "핸들을 끌어 관절 이동 (Shift: 미세, %s, G: 선택 항목 이동)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "어디든 사각형을 끌어 그림 영역 지정, 놓으면 촬영.    Esc 또는 우클릭: 취소"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "아마츄어 어셋을 소켓이나 팔다리로 끌기: 대상이 밝아지고, 놓으면 어셋이 거기에 놓여\n빌드 대기"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "셸프의 어셋을 모델로 끌기"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "다른 어셋을 끌거나, 핸들 조정, 또는 빌드"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "다른 어셋 또는 핸들 끌기"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "다른 어셋을 끌거나, %s의 핸들을 끌어 조정"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "다른 어셋을 끌거나 하나를 클릭"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "다른 어셋을 끌거나, 작업할 어셋을 클릭"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "셸프의 아마츄어 어셋을 모델로 끌고, 핸들을 끈 뒤 빌드.\n다른 어셋을 더블 클릭해 전환. G는 선택한 핸들 이동"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "핸들을 더 끈 뒤 적용"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "더 끌기, 조정 또는 빌드"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "셸프에서 하나를 모델로 끌기"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "관절이 될 수 있는 모든 뼈대 끝에 점 표시"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "어셋이 빌드할 뼈대의 선 표시"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "핸들 옆에 이름 표시"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "척추를 드롭"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "드롭하고 조정, 빌드로 확인"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "드롭 지점"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "시험 중인 어셋 드롭: 팔다리, 소켓 또는 메시를 클릭"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "척추는 몸통 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "중복 뼈대 %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "복제 후 편집"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "복제 후 편집"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "복제 후 편집: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "에지"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "에지 중간"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "아마츄어 어셋 편집"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "아마츄어 어셋 편집: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "어셋 편집"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "어셋 편집"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "어셋 편집은 선택한 뼈대가 속한 어셋을 엶. 라이브러리에 저장으로 저장한 것을 공유"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "어셋이 빌드 대기 중인 아마츄어 편집"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "엘보"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "엘보"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "팔꿈치"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "마우스가 뷰를 벗어나면 호버 종료: 그때 뷰 자체는 이벤트를 받지 않아, 툴팁이나 열린\n가이드가 남게 됨"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Enter: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Enter: 완료   Esc: 취소   X: 선택한 관절 제거"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: 어셋 만들기로 돌아가기"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: 루트 뒤집기    Esc: 취소"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: 루트 끝 뒤집기"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "페이스 중간"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "두께로 메시에서 팔다리 찾기"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "메시에서 몸통 찾기"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "파인더"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "정밀"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "해당 팔다리에 맞춤"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "팔꿈치 3개 FK 체인"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "팔꿈치 2개 FK 체인"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "FK를 IK에"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "FK를 IK에"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "플랫"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "굽힘 뒤집기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "루트 뒤집기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "루트 끝 뒤집기"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "루트 끝 뒤집기"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "뒤집힘"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "발"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "다음에 드롭할 어셋용"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "아래팔"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "리그에서"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "소켓 %s에서"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "이 리그에서"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "선택한 관절에 목록의 이름 지정"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "빌드 안 된 어셋 %d개를 버릴까? Ctrl+Z로 되돌림"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "%s에서 대기 중인 어셋을 버릴까?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "빌드 안 한 것을 버림: 대기 중인 어셋은 없어지고 옮긴 핸들은 되돌아감 (대기가 둘 이상이면 먼저 물음)"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "관절로 그린 그림으로 돌아가기"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "그곳으로 가거나 취소"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "그곳으로 가거나 취소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "이동"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "%s(으)로 이동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "아마츄어로 이동"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "그리스 펜슬과 커브는 읽을 수 없음: 그림이나 메시 조각을 사용"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "그리드 %g m"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "그룹"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "추측: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "메시 %d개의 그룹에서 추측 (합친 복사본을 측정)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "오브젝트 트리에서 추측 (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "오브젝트 트리에서 추측 (조각 형태: 확인 바람)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "형태에서 추측: 확인 바람"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "가이드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "안내 단계"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "안내 단계 클릭"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "안내 단계 호버"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "손"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "손 루트"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "손 소켓"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "손끝"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "손끝"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "손끝"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "머리 루트"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "강조"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "하이라이트 불투명도"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "엉덩이"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "엉덩이"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "엉덩이"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "엉덩이 소켓 l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "엉덩이 소켓 r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "엉덩이, 무릎, 발목, 발. IK 다리"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "골반"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "골반"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "골반, 척추 뼈대 2개와 가슴, 어깨·엉덩이·목 소켓 포함"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "하이라이트를 그리는 강도"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "IK를 FK에"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "IK를 FK에"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "아직 어떤 어셋에도 없음"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "이 파일에서 타일 이름은 아마츄어 이름 %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "그림이 없어졌거나 바뀜"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "관절"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "관절 %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "관절 %r 항목이 뼈대 %r에 바인딩되어 있으나, 그 뼈대는 더 이상 아마츄어에 없음."
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "관절 %r 항목이 뼈대 끝에 있지 않음. 뼈대 끝을 클릭해 배치."
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "관절 %r: 뼈대 %r이(가) 어셋의 아마츄어에 없음"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "관절 %s, %s에 추가됨"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "관절 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "관절 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "관절 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "관절 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "관절 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "관절 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "관절 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "관절 이름"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "관절 이름"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "관절 배치됨"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "%s에 관절 배치됨"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "관절 (%d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "유지"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "유지하고 경고"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "어셋에 유지하되 빌드한 리그에서는 끄고 비워 두며, 그 사실을 알림"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "종류"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "종류"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "종류: %s   쪽: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "무릎"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "무릎"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "무릎"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "라벨"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "나가기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "나가기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "안내 단계 나가기"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "안내 단계에서 나가기: 답이 채워진 어셋 세부 정보가 열림. 아무것도 쓰지 않음"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "빌드한 리그에서 제외"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "좌우"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "좌우 (이름이 쪽에 따라 바뀜) 또는 가운데에 한 번 빌드"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "다리"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "다리 (뼈대 2개 IK, 발 롤)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "다리 루트"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "다리 소켓"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "줄이기"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "굽힘 줄이기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "굽힘 줄이기"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "어셋이 빌드될 대상을 밝게 표시"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "팔다리"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "팔다리"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "팔다리 (%.0f cm) (뼈대 %s에 부모 지정)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "팔다리 반경 제한"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "라인"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "이미지 불러오기"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "그림 불러오기"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "떨어짐: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "선택한 뼈대로 나만의 아마츄어 어셋을 만듦: 굽는 곳을 답함"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "이 기본 제공 어셋으로 편집 가능한 아마츄어를 만들고(기본 형태로 한 번 빌드) 그 복사본을 열어 편집"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "아마츄어 어셋 만들기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "아마츄어 어셋 만들기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "아마츄어 어셋 만들기 도구"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "아마츄어 어셋 만들기: 내 뼈대를 셸프용 어셋으로 (다시 클릭하면 선택 도구)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "어셋 만들기"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "팔다리의 반대쪽 끝을 루트로 (드래그 중 F)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "팔다리의 반대쪽 끝을 루트로: 핸들이 역순으로 서로 자리를 바꿈"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "선택한 관절을 플러그로: 어셋이 나머지 리그에 붙는 지점"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "메시에서 측정"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "메시에서 측정: 확인 바람 (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "메시에서 측정: 확인 바람 (이 어셋의 예상보다 짧거나 두꺼움)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "%s 측정 중..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "실시간 검색에는 메시가 너무 조밀함 (버텍스 %d개 방문)"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "메시 중간"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "볼륨 중간"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "반대쪽으로 미러"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "그대로 미러함, 거기서 읽은 팔다리 없음"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "%s에서 미러"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "랜드마크 %s 누락, 어셋 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "늘리기"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "굽힘 늘리기"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "굽힘 늘리기"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "자유롭게 이동"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "핸들 이동 / 박스 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "핸들 이동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "관절 이동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "관절 아래로 이동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "관절 위로 이동"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "선택 항목 이동"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "선택 항목 이동"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "FK 포즈가 지금 팔다리의 포즈와 일치하도록 FK 컨트롤을 이동"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "IK 포즈가 FK 포즈와 일치하도록 IK 컨트롤과 폴을 이동"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "체인 순서에서 관절을 위나 아래로 이동"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "선택한 핸들을 마우스로 이동. X, Y, Z: 한 축으로. 클릭 또는 Enter로 확정, Esc로 취소"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "이름 지정 후 저장 (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "이름 지정 후 아마츄어 어셋 저장 (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "선택한 관절의 이름: 아무 글이나 입력하거나 목록에서 선택"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "%s의 이름"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "가장 가까운 뼈대"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "척추의 가장 가까운 뼈대"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "목 밑동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "목 밑동"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "목 소켓"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "새 아마츄어"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "새 어셋"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "새 어셋 '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "%s에서 새 어셋"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "새 어셋: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "다음"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "아니오"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "미러할 아마츄어가 없음"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "어셋 라이브러리 폴더가 설정되지 않음 (.blend 옆 폴더는 파일을 저장해야 함). 사이드바의 리그 탭에서 선택. 아무것도 쓰지 않음."
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "놓을 어셋 없음"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "아직 어셋 없음"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "변형하는 뼈대 없음: 어셋은 빌드되지만 혼자서는 메시를 스킨할 수 없음."
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "선택한 이미지 파일 없음"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "팔다리를 찾지 못함 (버텍스 %d개 영역에 중심선이 없음)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "이 소켓에서 팔다리를 찾지 못함"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "팔다리 없음: 관절을 배치. 빌드가 메시를 바인딩"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "팔다리 없음: 관절을 배치. 빌드는 뼈대만 만듦"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "팔다리 없음: 영역이 메시 전체로 퍼짐 (%d %% 초과)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "팔다리 없음: 커서 아래 표면이 열려 있거나 팔다리보다 두꺼움"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "커서 아래 팔다리나 소켓 없음: 빌드 안 됨"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "커서 아래 팔다리 없음"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "오브젝트 %r이(가) %s에 없음"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "팔다리에 조각 없음: 하나를 클릭"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "플러그 없음: 어셋이 나머지 리그에 붙는 관절을 표시 (보통 첫 번째)."
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "검색 안 함: 소켓과 기본 형태만"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "소켓 근처에 표면 없음"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "몸통 없음: 영역에 버텍스가 %d개뿐"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "몸통 없음: 영역 높이가 %.0f cm뿐"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "몸통 없음: 커서 아래 표면이 열려 있거나 몸통보다 얇거나 두꺼움"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "그림을 찍을 창이 없음"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "없음"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "아직 없음"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "미러 안 됨: 반대쪽에 그려진 것 없음"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "없음 (루트)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "빌드 안 됨: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "변경 없음"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "커서 아래 아무것도 없음: 어셋의 기본 형태, 배치 바람"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "커서 아래 읽을 것 없음: 캐릭터의 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "빌드할 것 없음: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "빌드할 것 없음: 메시가 이미 %s에 바인딩됨: 소켓에 드롭"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "빌드할 것 없음: 이 어셋의 빌더는 노드 그래프이며 이 버전에서는 연결점만 있음"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "빌드할 것 없음: 이 리그에 이미 척추가 있음"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "핸들에 다시 실행할 것 없음"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "핸들에 실행 취소할 것 없음"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "저장 안 됨: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "굽힘 개수"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "끔"
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "켬"
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "굽힘 하나 늘리거나 줄이기"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "오퍼레이터 밖에서 실행되는 코드가 상태 표시줄에 쓰는 한 줄"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "한 그림에 팔다리가 둘 이상: 팔을 따로 조각으로 자르기 바람"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "한 그림에 팔다리가 둘 이상: 다리를 따로 조각으로 자르기 바람"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "전신이 한 그림임: 몸통은 따로 조각이어야 함"
+
+# BFA - machine translated, please review
+msgid "Online Essentials"
+msgstr "온라인 에센셜"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "여기는 짧은 조각뿐이고 이어진 것이 없음: 허벅지나 정강이에 드롭"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "여기는 짧은 조각뿐이고 이어진 것이 없음: 위팔이나 아래팔에 드롭"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "아마츄어 어셋의 세부 정보를 다시 열기: 여기서 만든 것, 어셋 라이브러리 파일의 것, 리그에 드롭한 것 (기본 제공 어셋은 읽기 전용)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "기타"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "빌드한 리그에서 외부 참조가 제거됨."
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "외부 참조는 빌드한 리그에서 비어 있고 꺼진 채로 남음 (대상 리그에서 이름으로 찾지 않음)."
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "오브젝트를 뼈대에 부모 지정"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "오브젝트(또는 플랫 조각)를 새 뼈대에 부모 지정"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "뼈대에 부모 지정"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "부모: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "%s 뼈대에 부모 지정, 대상 %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "골반"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "골반"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "선택 (두 번: 다른 어셋)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "관절 선택"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "어셋으로 리그 빌드를 선택하고 활성 뼈대의 어셋을 작업"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "그림: 다음 저장 때 관절로 그림"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "아마츄어 어셋 배치"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "만들 때의 비율로 임의의 체인을 따라 관절 배치"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "플러그"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "플러그"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "꽂히는 곳"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "포즈 리그"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "속성 전용이며 도구 사용 중에만: 오퍼레이터는 툴 셸프에 있음"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "속성 전용: 만드는 어셋과 관절 목록, 이 아마츄어의 어셋"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "속성 전용: 오퍼레이터는 툴 셸프와 포즈 메뉴에 있음"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "이 리그에서 제안"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "이 리그에서 제안"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "제안된 위치"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "제안됨: 확인 바람"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "선택한 관절에 소켓 놓기: 먼저 종류와 쪽을 묻는 작은 창이 뜸"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "어셋 세부 정보의 마지막 편집을 되돌림 (자체 기록이 있음. 열려 있는 동안 파일의 실행 취소는 건드리지 않음)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "마지막 핸들 단계를 되돌림 (빌드 대기 중에는 도구가 자체 기록을 유지)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "활성 아마츄어 어셋을 반대쪽에도 배치: 아마츄어 중앙을 기준으로, 플랫 캐릭터는 자체 중앙 기준으로 미러. 드롭처럼 빌드를 기다림"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "허용되지 않는 레시피 표현식: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "어셋 단계 다시 실행"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "핸들 단계 다시 실행"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "되돌린 핸들 단계를 다시 실행"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "Ctrl+Z로 되돌린 어셋 세부 정보 단계를 다시 실행"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "다시 실행됨"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "어셋 밖의 참조"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "놓으면 아무것도 배치 안 됨"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "놓으면 기본 형태 배치"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "아마츄어 어셋 제거"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "아마츄어 어셋 제거 (미완료)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "어셋 제거"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "활성 아마츄어 어셋 제거"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "어셋에서 선택한 관절이나 소켓 제거 (뼈대는 남음)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "제거"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "%s 제거됨"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "부모 %d개를 교체할까? 유지한 조각은 따라가지 않음"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "부모 1개를 교체할까? 유지한 조각은 따라가지 않음"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "부모를 교체할까? 유지한 조각은 따라가지 않음"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "보고서"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "갈비뼈"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "리그"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "리그 '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "어셋으로 만든 리그"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "리그 키트 어셋 핸들"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "리깅 키트"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "루트"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "몸 쪽 끝이 루트"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "나머지 아마츄어 쪽 끝이 루트"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "소켓 쪽 끝이 루트"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "가운데에 가까운 끝이 루트 (팁은 바깥쪽)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "높은 쪽 끝이 루트 (팁은 아래쪽)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "루트 뼈대 %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "뷰 회전"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "아마츄어 어셋 저장"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "아마츄어 어셋 저장"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "아마츄어 어셋 저장 (미완료)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "이 답으로 아마츄어 어셋 저장. 이후 테스트 드롭은 도구 설정에 있음"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "에셋 저장"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "먼저 아마츄어를 아마츄어 어셋으로 저장하기 바람."
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "아마츄어 어셋 저장: 만드는 것을 끝내거나, 활성 빌드 어셋의 세부 정보(이름, 관절)를 열어 셸프에 저장"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "라이브러리에 저장"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "저장됨"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "뼈대 선택"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "아마츄어 어셋의 뼈대 선택"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "어셋 뼈대 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "어셋 뼈대 선택"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "어셋의 뼈대를 선택"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "이 어셋의 뼈대 선택"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "어셋으로 만들 뼈대를 선택"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "이 관절이나 소켓 선택"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "플러그로 지정"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "관절 이름 지정"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "오브젝트 여러 개"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "오브젝트 여러 개: 각각 따로 스킨되며 웨이트를 공유하지 않음"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "형태"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+클릭: 다음 세그먼트."
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: 미세"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "정강이"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "어깨"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "어깨"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "어깨"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "어깨 소켓 l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "어깨 소켓 r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "어깨, 팔꿈치 하나, 손목. IK 팔"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "선택한 핸들에 이동 화살표 표시"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "뷰 아래에 다음 할 일을 버튼과 함께 알려 주는 바 표시"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "마우스 아래 위치 표시"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "여기를 클릭하면 할 일 표시"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "좌우"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "조각 더미에는 스키닝이 없음: 대신 단단히 부모 지정됨"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "건너뜀함"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "스냅"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "끄는 핸들을 소켓, 관절, 메시 중간에 스냅. 드래그 중 Ctrl로 반전"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "끄는 핸들 스냅: %s. 드래그 중 Ctrl을 누르면 %s.\n스냅 대상: %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "FK를 IK에 스냅"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "FK를 IK에 스냅"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "핸들을 끄는 동안 스냅"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "IK를 FK에 스냅"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "IK를 FK에 스냅"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "스냅 끄기"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "전환할 모드의 컨트롤을 스냅한 뒤 전환. 포즈가 튀지 않음"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "%s에 스냅됨"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "스냅: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "소켓"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "소켓"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "소켓 %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "%s에 소켓 추가됨"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "%s 위치의 소켓"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "%s 위치의 소켓: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "여기에 소켓"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "여기에 소켓"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "소켓 종류"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "소켓 쪽"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "소켓: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "소켓: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "소켓: 다른 것이 꽂힘"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "소켓 (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "소켓, 관절, 메시 중간. 프로그램의 자석이 자체 스냅 대상을 추가"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "무언가"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "이 관절에 무언가 꽂을 수 있음"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "이 파일의 다른 항목 이름이 %s임"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "공간"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "공간 %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "척추"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "척추"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "척추 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "척추 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "척추 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "척추 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "시작"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "선택한 뼈대로 새 어셋 시작"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "드래그가 아닌 버튼으로 시작: 이후 클릭으로 어셋 배치"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "단계 %d/%d"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "%g m 단위"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "표면"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "IK/FK 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "부모 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "FK로 전환"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "FK로 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "FK로 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "IK로 전환"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "IK로 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "IK로 전환 (포즈 유지)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "꼬리"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "꼬리 %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "꼬리 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "꼬리 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "꼬리 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "꼬리 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "꼬리 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "꼬리 밑동"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "꼬리 밑동"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "꼬리 루트"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "꼬리 소켓"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "꼬리 끝"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "꼬리 끝"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "어셋 그림 찍기: 창 어디든 사각형을 끌고 놓으면 촬영 (Esc 또는 우클릭:\n취소)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "테스트(뼈대, 웨이트, 컬렉션)를 다시 빼고, 떠난 상태의 아마츄어 어셋 만들기로 돌아감"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "대상: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "대상: 선택한 메시만 (커서 아래 메시는 선택되지 않음)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "테스트 드롭"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "테스트 드롭"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "테스트 드롭 종료"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "'%s' 테스트 제거됨"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "어셋 '%s' 테스트 중"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "답에 따라 관절 이름이 정해지고 위치가 제안됨"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "아마츄어에 뼈대 없음."
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "아마츄어가 없어짐"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "아마츄어의 루트 뼈대"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "어셋 %r 항목은 아마츄어가 아님"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "어셋 %r 항목이 더 이상 이 파일에 없음"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "어셋 %s의 원본을 찾을 수 없음: 미러 안 됨"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "어셋을 여기에 빌드할 수 없었고 아무것도 바뀌지 않음. 팔다리의 다른 곳에 시도하거나 먼저 메시의 모디파이어를 적용 (시스템 콘솔에 상세 내용)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "%r의 어셋 데이터가 손상되어 읽을 수 없음. 아마츄어 복사본으로 어셋을 다시 만들기 바람"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "어셋의 관절이 %d개: 드롭으로 배치하려면 최소 3개(루트, 굽힘, 팁)가 필요."
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "어셋의 관절이 %d개: 드롭으로 배치하려면 최소 3개(루트, 굽힘, 팁)가 필요."
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "어셋에 빌더(아마츄어, 레시피 또는 그래프)가 없음."
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "어셋에 아직 관절이 없음. 뼈대 끝을 클릭해 추가."
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "어셋에 이름이 없음. 어셋 세부 정보에서 지정."
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "어셋이 캐릭터의 루트임"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "셸프에서의 어셋 이름"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "커서에 어셋 자체 형태: 배치 바람"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "편집 중인 아마츄어의 어셋: 고르면 그 뼈대가 선택됨"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "캐릭터의 아마츄어"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "이전에 저장한 복사본(%s)이 바뀌었거나 사용 중이라 유지됨"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "커서가 페이스 위에 있지 않음"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "파일이 이 어셋으로 교체됨."
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "그래프 빌더는 이 버전에서 연결점만 있음: 아무것도 빌드되지 않음."
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "그래프 빌더에 노드 트리 이름이 없음. 그래프 어셋은 노드 트리를 함께 가짐: 빌더 데이터에 트리 이름을 설정."
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "머리 안으로"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "머리 바깥으로"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "두 아마츄어 어셋 도구의 키"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "어셋의 플러그가 들어가는 소켓 종류"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "이 어셋이 붙는 소켓 종류"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "리그에서 어셋에 붙는 라벨 (Arm.L, Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "다리가 몸의 중심선 위나 건너에 있음(맞닿은 허벅지를 다리 하나로 봄): 다리 없음"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "이 메시에서 팔다리를 측정하지 않음"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "관절과 소켓 목록은 사이드바의 리그 탭에 있음"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "메시를 측정할 수 없음: 리메시 실패. 모디파이어를 적용하거나 정리한 뒤 다시 시도"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "메시 데이터가 라이브러리에서 옴"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "메시 데이터를 오브젝트 %d개가 공유"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "메시에 버텍스가 없음: 측정할 것이 없음"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "메시가 바인딩 안 됨: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "메시가 바인딩 안 됨: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "메시가 이미 이 아마츄어에 스킨됨"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "이름과 그림은 사이드바에도 있음. Enter: 어셋 저장"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "셸프에서의 아마츄어 어셋 이름"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "다른 체인은 이 포즈를 정확히 취할 수 없음: 최대 %.1f mm 및 %.1f도 어긋남"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "관절로 그린 그림은 어셋 저장 때 돌아옴"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "플러그가 받는 소켓 종류가 없음. 어셋이 꽂히는 소켓을 선택."
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "플러그 관절 %r 항목이 더 이상 관절 목록에 없음. 플러그를 다시 표시."
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "프로그램의 자체 스냅 대상, 자석이 켜져 있음"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "광선이 메시에 닿지 않음"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "%s의 기록을 읽을 수 없음"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "리그의 루트 뼈대 (척추가 없음)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "리그의 공유 루트 뼈대. 이전에 빌드한 어셋은 그 소켓으로 옮겨짐"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "드롭한 곳에서 루트가 멂"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "루트가 몸의 중심선 위에 있음"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "캐릭터의 루트: 골반에서 목까지"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "어깨가 아래쪽 끝임"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "소켓이 있는 몸의 쪽"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "소켓 %r 항목에 종류가 없음."
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "소켓 %r 항목이 제거된 관절에 있음. 소켓을 제거하거나 다른 관절에 배치."
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "대상의 스케일이 균일하지 않음 (%.3f, %.3f, %.3f): 어셋의 제약은 월드 공간에서 작동해 늘어날 수 있음. 먼저 대상의 스케일을 적용 (Ctrl+A, 스케일)."
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "몸통은 유지"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "쓴 파일에 어셋이 들어 있지 않음"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "이 뼈대는 이미 어셋 '%s'임: 저장은 관절을 교체, 어셋 편집은 유지"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "이 핸들과 뼈대는 만드는 중인 어셋임 (빌드의 핸들은 노란색)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "더 두꺼운 끝"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "허벅지"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "이 어셋은 아직 플랫 캐릭터에 놓을 수 없음"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "이 어셋은 반대쪽이 이미 있음"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "이 어셋은 레시피로 빌드됨: 읽기 전용으로 열림."
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "이 어셋은 읽기 전용. 먼저 복제 후 편집을 사용."
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "이 어셋은 자기 밖을 가리킴"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "이 어셋은 더 새 버전의 키트로 만들어짐 (계약 버전 %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "이 플랫 조각은 옆에서 보임: 정면을 향한 조각에 드롭하거나, 그림이 정면이 되도록 뷰를 돌리기 바람"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "이 그래프 어셋은 아마츄어 전체만 빌드: 소켓이나 기존 리그에 빌드할 수 없음."
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "여기는 배경: 캐릭터의 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "여기는 배경: 몸통에 드롭"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "여기는 몸: 다리 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "여기는 몸: 팔 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "이 종류"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "이 메시에 이미 웨이트가 있음%s: 스키닝은 새 뼈대의 그룹과 아마츄어 모디파이어 하나를 더 추가. 기존 웨이트는 남고 메시는 부모를 유지 (부모 없는 메시는 새 리그를 받음)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "이 메시에 미러 모디파이어가 있음: 리그는 원본 절반만 변형함. 먼저 모디파이어를 적용(또는 적용한 복사본에 빌드)"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "이 메시는 닫힌 표면이 아님: 자동 웨이트가 지저분해짐"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "이 메시는 키트가 가정하는 좌표(Z가 위, 어깨는 X 방향, -Y를 향함)에 있지 않음: 어깨 간격이 X로 %.0f cm, Y로 %.0f cm, Z로 %.0f cm. 데이터가 아닌 오브젝트를 회전"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "이 조각은 이미 아마츄어 어셋을 따름: 다른 조각에 드롭"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "이 조각은 이미 %s에 있음: 거기서 클릭해 빼거나 그 팔다리를 제거 (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "이 리그에 이미 척추가 있음"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "이 몸통은 이미 아마츄어 어셋을 따름"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "메시는 반대쪽 끝에서 몸에 이어지지만"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "이름은 다르게 말하지만"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "반대쪽 끝이 더 두껍지만"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "어셋인 뼈대를 상태에 따라 색칠: 저장됨, 저장 안 한 변경, 편집 중 (아마츄어 어셋 만들기)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "FK로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "FK로"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "IK로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "IK로"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "라이브러리로"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "메시 중간으로"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "발끝"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "발끝"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "발끝"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "몸통치고 너무 김 (%.0f cm, 예상 약 %.0f cm): 다리나 팔이 영역에 포함됨%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "이 어셋치고 너무 김 (%.0f cm): 다른 팔다리, 몸통 또는 몸"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "몸통치고 너무 짧음 (%.0f cm, 예상 약 %.0f cm): 팔다리 조각이나 머리%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "이 어셋치고 너무 짧음 (%.0f cm): 손이나 발 같은 끝 조각. 그 위 팔다리에 닿지 않음"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "이 소켓에서 너무 짧음 (%.0f cm): 팔다리가 소켓에서 멀어지지 않고 소켓 쪽으로 향함. F로 뒤집기"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "팔다리치고 너무 두꺼움 (중간 반경 %.0f cm)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "몸통: 확인 바람"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "트리"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "몸통"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "몸통"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "어셋 시험: 자체 테스트 아마츄어에 드롭됨 (팔다리, 소켓 또는 메시를 클릭). 어셋 만들기로 돌아가기가 테스트를 다시 뺌"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "내 뼈대를 셸프용 아마츄어 어셋으로.\n뼈대를 선택한 뒤 시작: 무엇인지, 어디서 굽는지, 무엇이 꽂히는지, 이름과 그림"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "뒤집힘: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "뒤집힘: %s, %s. 확인 바람"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "트윅"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "두 관절의 이름이 같음 (%s). 하나의 이름을 바꾸기 바람."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "어셋 단계 실행 취소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "핸들 단계 실행 취소"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "실행 취소됨 (%d개 남음)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "저장 안 한 변경"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "위쪽"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "이미지 파일을 어셋 그림으로 사용"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "버텍스"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "웨이트가 있는 버텍스 그룹"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "허리"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "대기 중인 아마츄어 어셋을 파일에 저장할 수 없음: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "대기 중인 아마츄어 어셋: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "무엇인가?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "무엇인가?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "무엇인가? 그림을 클릭, 또는 Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "무엇인가? 답에 따라 관절 이름이 정해지고 위치가 제안됨"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "빠진 것"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "이 소켓에 꽂히는 것"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "어셋이 무엇인지: 관절 이름 후보와 파인더가 종류를 따름"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "휠: 변형"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "어디에 붙는가? 관절을 클릭 (현재 %s). Shift+클릭: 무언가 여기에 꽂힘"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "드롭이 메시에 어셋을 놓을 때 사용할 검색 방식"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "드롭이 빌드할 어셋의 변형 (드래그 중 마우스 휠로 변경)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "손목"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "손목"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "손목"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "어셋을 어셋 라이브러리 폴더에 <name>.blend로 씀. 파일은 물어본 뒤에만, 그리고 이 어셋을 담고 있을 때만 교체"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: 축"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: %s 제거"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "예"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "내 아마츄어 어셋: 라이브러리에 저장이 어셋마다 .blend 하나를 이 폴더에 쓰고, 셸프에 표시됨"

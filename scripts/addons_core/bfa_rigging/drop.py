@@ -19,7 +19,7 @@ import math
 import os
 import time
 import numpy as np
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
 from bpy.app.translations import pgettext_iface as iface_
 from mathutils import Vector, Matrix
 from bpy.props import EnumProperty, BoolProperty, FloatProperty, StringProperty
@@ -37,6 +37,10 @@ from . import prefs_aa
 # shoulder to fingertip of a part built on a socket with no mesh under it (the biped arm proportions)
 DEFAULT_LIMB_LENGTH = 0.70
 SOCKET_RADIUS = 0.05                     # a socket counts when the drop ray passes within 5 cm
+# what the status bar says of the finder's own words (the stored values stay as they are)
+GUESS_WORDS = dict(tree=n_("tree"), group=n_("group"), shape=n_("shape"), default=n_("default"))
+ROOT_END_WORDS = {"body": n_("body"), "thicker end": n_("thicker end"), "drop point": n_("drop point"),
+                  "flipped": n_("flipped"), "socket": n_("socket"), "trunk": n_("trunk")}
 _session_handles = []                    # live drop-preview handlers (a leak shows up here)
 _sessions = []                           # the drops under way: turning the add-on off ends them (unregister)
 LAST_BUILT = {}                          # what the last build made
@@ -476,8 +480,8 @@ def _draw_preview():
         flat_ui.draw_state(_preview["state"])
     DRAW_LOG[:] = [(g["target"], len(g["faces"]), len(g["polylines"]))]
     # a guess can have many target objects (the pieces of a robot arm)
-    for n_ in (g["targets"] or ([g["target"]] if g["target"] else [])):
-        _draw_target(n_)
+    for name in (g["targets"] or ([g["target"]] if g["target"] else [])):
+        _draw_target(name)
     _draw_faces(g["faces"])
     _draw_polylines(g["polylines"])
 
@@ -899,8 +903,8 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
 # (kind, object names, variant, flip) -> Guess: the tree and shape of a target do not change during one drag; cleared
 # when the drop ends
 _guess_memo = {}
-# a limb whose root is farther than this share of its length from where the cursor hit is a wrong-limb risk: the adjust
-# mode opens
+# a limb whose root is farther than this share of its length from where the cursor hit is a wrong-limb risk: it is to be
+# checked before it is built
 CONFIDENT_ROOT_FAR = 0.75
 _skin_memo = {}           # object name -> (signature, skin_info)
 
@@ -916,7 +920,7 @@ def skin_info_of(depsgraph, obj, finder_ok=True):
 
 
 def tube_from_guess(g, variant, targets):
-    """the `tube` dict (what limb.find_limb returns) for a Guess, so the preview, the adjust mode and the build treat
+    """the `tube` dict (what limb.find_limb returns) for a Guess, so the preview, the handles and the build treat
     every guess alike"""
     pts, rad = [Vector(p) for p in g["points"]], list(g["radii"])
     arc = tube._arc(pts)
@@ -1034,7 +1038,7 @@ def _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, fli
     o, d = Vector(origin), Vector(direction).normalized()
     fs = limb.finder_spec(variant, (defn.get("finders") or {}).get(variant))
     picked = picked if picked is not None else pick_target(depsgraph, o, d, allowed)
-    hits, body, why = picked
+    hits, body, _why = picked
     socket_under = fs["kind"] != "trunk" and nearest_socket(origin, direction, sockets, SOCKET_RADIUS, None) is not None
     # 2. the object tree
     if (body is not None and not socket_under and fs["kind"] != "trunk" and variant in guesses.NAME_WORDS
@@ -1135,8 +1139,8 @@ SHAPE_SPREAD = 0.22              # width to length (standard deviations) above w
 
 def _relaxed_find(depsgraph, scene, defn, variant, origin, direction, flip, max_radius, sockets,
                   allowed, picked, fs, body):
-    """the mesh finder once more with a lower minimum length, then with a wider radius as well. A state that opens the
-    adjust mode, or None."""
+    """the mesh finder once more with a lower minimum length, then with a wider radius as well. A state to be checked
+    before it is built, or None."""
     for wider in (1.0, 1.5):
         finders = defn.get("finders") or {}
         lower = dict(finders.get(variant) or {}, min_frac=RELAXED_MIN_FRAC / wider)
@@ -1237,8 +1241,8 @@ def flip_guess(g):
 
 
 def default_state(variant, defn, point, right, up, size, sockets, targets=()):
-    """nothing was found under the cursor: the part's default shape at the drop point (the state the adjust mode opens
-    with)"""
+    """nothing was found under the cursor: the part's default shape at the drop point, for the artist to place with the
+    handles"""
     g = guesses.default_guess(variant, point, right, up, size, targets)
     if g is None:
         return None
@@ -1620,7 +1624,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
                 context, self.asset_library_type, self.asset_library_identifier, self.relative_asset_identifier)
         except Exception as ex:
             # a sentence, never a traceback text
-            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
         wm = context.window_manager
         wm.bfa_rig_variant = _wm_variant(wm, self.defn)
@@ -1678,7 +1682,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
             self.update(context, event, force=True)
         except Exception as ex:
             self.session.end()
-            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
         wm.modal_handler_add(self)
         return {'RUNNING_MODAL'}
@@ -1694,7 +1698,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
         if hit is None:
             self.state = {"kind": "outside", "sockets": self.sockets, "target": None}
         else:
-            area, region, rv3d = hit
+            _area, region, rv3d = hit
             o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
             self.last_ray = (o, d)
             dg = context.evaluated_depsgraph_get()
@@ -1780,7 +1784,8 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
             return
         st = self.state
         v = [x for x in self.defn["variants"] if x["id"] == _wm_variant(context.window_manager, self.defn)]
-        label = iface_(v[0]["label"]) if v else ""
+        from .session import kit_          # session imports this module
+        label = kit_(v[0]["label"]) if v else ""          # an own asset's label is its kind: "Arm" is not an armature
         tgt = st.get("target")
         keys = rpt_("F: flip root    Esc: cancel")
         if len(self.defn["variants"]) > 1:
@@ -1799,15 +1804,16 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
                 where = rpt_("socket %s") % st["sockets"][st["socket_index"]]["label"]
             elif st.get("flat") is not None:
                 from . import flat_ui
-                where = flat_ui.status_text(st, "flat")
+                where = flat_ui.status_text(st, rpt_("flat"))
             elif (st.get("guess") or {}).get("kind") in ("tree", "group", "shape", "default"):
-                where = rpt_("%s, %.0f cm: %s. Release to adjust") % (
-                    st["guess"]["kind"], t["length"] * 100, st["guess"]["text"])
+                where = rpt_("%s, %.0f cm: %s. Release to adjust") % (rpt_(GUESS_WORDS.get(
+                    st["guess"]["kind"], st["guess"]["kind"])), t["length"] * 100, st["guess"]["text"])
             elif st.get("attach"):
                 where = rpt_("limb (%.0f cm) (parented to bone %s)") % (t["length"] * 100, st["attach"]["bone"])
             else:
                 where = rpt_("%s (%.0f cm, root: %s)") % (
-                    rpt_("trunk") if t.get("finder") == "trunk" else rpt_("limb"), t["length"] * 100, t["root_end"])
+                    rpt_("trunk") if t.get("finder") == "trunk" else rpt_("limb"), t["length"] * 100,
+                    rpt_(ROOT_END_WORDS.get(t["root_end"], t["root_end"])))
             on = (rpt_("%s on %s - %s") % (label, tgt, where)) if tgt else "%s %s" % (label, where)
             ws.status_text_set(on + flt + tail)
         elif st["kind"] == "doubtful":
@@ -1841,7 +1847,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
         hit = view3d_under_mouse(context.window, event.mouse_x, event.mouse_y)
         name = None
         if hit is not None:
-            area, region, rv3d = hit
+            _area, region, rv3d = hit
             o, d = RegionView(region, rv3d).ray_at((event.mouse_x - region.x, event.mouse_y - region.y))
             picked = pick_target(context.evaluated_depsgraph_get(), o, d, self.allowed)
             name = picked[1].name if picked[1] is not None else None
@@ -1859,7 +1865,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
             # F of a failed drag must not turn the next drop over
             context.window_manager.bfa_rig_flip_root = self.flip_at_start
             _redraw_3d(context)
-            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
 
     def _modal(self, context, event):
@@ -1928,7 +1934,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
         except Exception as ex:
             self.session.end()
             context.window_manager.bfa_rig_flip_root = self.flip_at_start
-            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
         self.session.end()
         context.window_manager.bfa_rig_flip_root = self.flip_at_start      # the state already holds the flipped limb
@@ -1944,7 +1950,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
         except Exception as ex:
             import traceback
             traceback.print_exc()
-            self.report({'ERROR'}, rpt_("Armature asset: %s") % restore.plain_error(ex))
+            self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
         from . import overlay
         words = rpt_("%s: check the handles, then %s") % (part["label"], hint.build_text())
@@ -1964,7 +1970,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
         view = getattr(self, "view_hit", None)
         if view is None or st.get("reason", "").startswith(_selected_only()):
             return None
-        area, region, rv3d = view
+        _area, _region, rv3d = view
         o, d = self.last_ray
         focus = rv3d.view_location
         dist = (focus - o).dot(d)
@@ -2000,11 +2006,11 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
 classes = (BFA_RIG_OT_asset_drop,)
 
 
-_VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the IK arm"),
-                  ("chain2", "Chain, two elbows", "FK chain with two elbows"),
-                  ("chain3", "Chain, three elbows", "FK chain with three elbows"),
-                  ("spine", "Spine", "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"),
-                  ("leg", "Leg (two-bone IK, foot roll)", "Hip, knee, ankle, foot; the IK leg")]
+_VARIANT_ITEMS = [("arm", n_("Arm (two-bone IK)"), n_("Shoulder, one elbow, wrist; the IK arm")),
+                  ("chain2", n_("Chain, two elbows"), n_("FK chain with two elbows")),
+                  ("chain3", n_("Chain, three elbows"), n_("FK chain with three elbows")),
+                  ("spine", n_("Spine"), n_("Hips, two spine bones and a chest, with shoulder, hip and neck sockets")),
+                  ("leg", n_("Leg (two-bone IK, foot roll)"), n_("Hip, knee, ankle, foot; the IK leg"))]
 
 
 def register_variant_item(vid, label, description=""):

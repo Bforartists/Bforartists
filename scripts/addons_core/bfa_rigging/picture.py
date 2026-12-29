@@ -23,7 +23,7 @@ import bpy
 import bpy.utils.previews
 import gpu
 import numpy as np
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
 from bpy.props import BoolProperty, StringProperty
 from gpu_extras.batch import batch_for_shader
 
@@ -155,10 +155,10 @@ def can_clear():
 
 def entries():
     """the picture's operators, for every place that shows the tool's"""
-    out = [("bfa_rig.picture_capture", "Capture Picture", 'MAKE_SCREENSHOT', {}),
-           ("bfa_rig.picture_load", "Load Picture", 'FILE_FOLDER', {})]
+    out = [("bfa_rig.picture_capture", n_("Capture Picture"), 'MAKE_SCREENSHOT', {}),
+           ("bfa_rig.picture_load", n_("Load Picture"), 'FILE_FOLDER', {})]
     if can_clear():
-        out.append(("bfa_rig.picture_clear", "Clear Picture", 'X', {}))
+        out.append(("bfa_rig.picture_clear", n_("Clear Picture"), 'X', {}))
     return out
 
 

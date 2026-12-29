@@ -22,7 +22,7 @@ import uuid
 
 import bpy
 import numpy as np
-from bpy.app.translations import pgettext_iface as iface_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_
 from bpy.props import IntProperty
 from mathutils import Vector
 
@@ -38,7 +38,7 @@ NEAR = 1e-4          # metres and radians: leaving and entering Edit Mode moves 
 _PARSED = dict(raw=None, recs=[], essence=[])          # the record as last read: every redraw asks for it several times
 # per asset on record: are its bones as they were saved, for the bones as they were when last asked
 _KEPT = dict(key=None, same=[])
-WORDS = dict(saved="saved", changed="unsaved changes", editing="being edited")
+WORDS = dict(saved=n_("saved"), changed=n_("unsaved changes"), editing=n_("being edited"))
 ICONS = dict(saved='CHECKMARK', changed='GREASEPENCIL', editing='RECORD_ON')
 RANK = dict(saved=1, changed=2, editing=3)
 # (fill, edge) opacity: the asset being edited stands out most

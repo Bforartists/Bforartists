@@ -39,6 +39,10 @@ MORE_COLOURS = [
 REFUSED = (1.0, 0.55, 0.1, 0.40)
 SEG_NAMES = dict(arm=(n_("upper"), n_("forearm"), n_("hand")), leg=(n_("thigh"), n_("shin"), n_("foot")),
                  spine=(n_("hips"), n_("belly"), n_("ribs"), n_("chest")))
+# the joints a flat limb asks for, as the question names them
+JOINT_WORDS = {"shoulder": n_("shoulder"), "elbow": n_("elbow"), "wrist": n_("wrist"), "hand tip": n_("hand tip"),
+               "hip": n_("hip"), "knee": n_("knee"), "ankle": n_("ankle"), "toe tip": n_("toe tip"),
+               "root": n_("root")}
 APART = n_("a head is drawn apart: click it to add it")
 LINE_REASON = n_("Grease Pencil and curves cannot be read: use picture or mesh pieces")
 NOTHING = n_("nothing readable under the cursor: drop on a piece of the character")
@@ -740,7 +744,7 @@ def blocked_limb():
                 q = flat_chain.question(m, want[0])
                 if len(m["chosen"]) == 1:          # a click on the ring keeps the joint where it was read; say so
                     thing = m["names"][want[0]].replace("_", " ")
-                    why = rpt_("Click the ring to keep the %s, or %s") % (rpt_(thing), q)
+                    why = rpt_("Click the ring to keep the %s, or %s") % (rpt_(JOINT_WORDS.get(thing, thing)), q)
                 else:
                     why = rpt_("%s (or click the ring to keep it)") % (q[0].upper() + q[1:])
         if why:

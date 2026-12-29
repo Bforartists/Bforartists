@@ -19,7 +19,7 @@ mode dropdown is missing.
 import json
 
 import bpy
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
 from mathutils import Vector
 
 from . import session as A
@@ -45,18 +45,22 @@ def disp(name):
 def _wm_props():
     wm = bpy.types.WindowManager
 
-    def shown(name, description, label=None):
+    def shown(name, label, description, **kw):
         setattr(wm, "bfa_rig_disp_" + name, bpy.props.BoolProperty(
-            name=label or name.title(), default=True, options={'SKIP_SAVE'}, description=description,
-            update=lambda _self, _context: A._redraw()))
+            name=label, default=True, options={'SKIP_SAVE'}, description=description,
+            update=lambda _self, _context: A._redraw(), **kw))
 
-    shown("guide", "Show the bar at the bottom of the view that says what to do next, with its buttons")
-    shown("labels", "Draw the names next to the handles")
-    shown("dots", "Draw a dot on every bone end that can become a joint")
-    shown("lines", "Draw the lines of the bones the asset will build")
-    shown("highlight", "Light up the target the asset will be built on")
-    shown("states", "Tint the bones that are an asset by its state: saved, unsaved changes, being edited "
-          "(Make Armature Asset)", label="Asset states")
+    kit = dict(translation_context=A.KIT_CTX)          # "Guide", "Lines", "Highlight": other things in the program
+
+    shown("guide", n_("Guide"),
+          n_("Show the bar at the bottom of the view that says what to do next, with its buttons"), **kit)
+    shown("labels", n_("Labels"), n_("Draw the names next to the handles"))
+    shown("dots", n_("Dots"), n_("Draw a dot on every bone end that can become a joint"))
+    shown("lines", n_("Lines"), n_("Draw the lines of the bones the asset will build"), **kit)
+    shown("highlight", n_("Highlight"), n_("Light up the target the asset will be built on"), **kit)
+    shown("states", n_("Asset states"),
+          n_("Tint the bones that are an asset by its state: saved, unsaved changes, being edited "
+             "(Make Armature Asset)"))
     wm.bfa_rig_disp_opacity = bpy.props.FloatProperty(
         name="Opacity", default=1.0, min=0.1, max=1.0, subtype='FACTOR', options={'SKIP_SAVE'},
         description="How strong the highlight is drawn", update=lambda _self, _context: A._redraw())

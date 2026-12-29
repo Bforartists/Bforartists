@@ -132,7 +132,7 @@ def _part_from(context, rec):
         model["F"] = flat.scene_of(context.evaluated_depsgraph_get(), context.scene, rec["n"])
         have = {p.id for p in model["F"].pieces}
         if any(i not in have for i in model.get("chosen", ())):
-            raise ValueError("its pictures are gone or changed")
+            raise ValueError(rpt_("its pictures are gone or changed"))
     p = _dec(rec["part"], model)
     p["state"] = _dec(rec["state"], model)
     if model is not None:
@@ -185,8 +185,10 @@ def write(rig):
         data = dict(v=1, parts=[_part_record(p) for p in A.pending_new()], built=built, sel=sel,
                     snap=list(A.ADJ.get("snap", [])))
         text = json.dumps(data, separators=(",", ":"))
-    except _Unknown as ex:          # never silent: the artist is told that saving would not keep them
-        print("BFA_RIG: the waiting assets cannot be stored in the file (%s)" % ex)
+    except _Unknown:          # never silent: the artist is told that saving would not keep them
+        from . import entry
+        # names the armature: the unknown type's name would tell the artist nothing
+        entry._say(rpt_("Waiting armature assets cannot be stored in the file: %s") % rig.name)
         return
     if len(text) > PACK_AT:
         text = "z:" + base64.b64encode(zlib.compress(text.encode("utf-8"))).decode("ascii")
@@ -209,8 +211,7 @@ def _read(rig):
             text = zlib.decompress(base64.b64decode(text[2:])).decode("utf-8")
         d = json.loads(text)
         return d if d.get("v") == 1 else None
-    except (ValueError, zlib.error):
-        print("BFA_RIG: the waiting assets stored on %s cannot be read" % rig.name)
+    except (ValueError, zlib.error):          # load() says so; this is also read while drawing, where no report can be
         return None
 
 
@@ -256,7 +257,8 @@ def load(context, rig):
     from . import session as A
     data = _read(rig)
     if data is None:
-        return 0, ""
+        lost = isinstance(rig.get(KEY), str)          # there is a record, but it cannot be read
+        return 0, rpt_("the record on %s cannot be read") % rig.name if lost else ""
     new, lost, uid_of = [], [], {}
     for rec in data["parts"]:
         try:

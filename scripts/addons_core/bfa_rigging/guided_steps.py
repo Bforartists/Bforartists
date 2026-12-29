@@ -22,47 +22,48 @@ import math
 import blf
 import bpy
 import gpu
-from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_, pgettext_tip as tip_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_, pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_tip as tip_
 from bpy_extras import view3d_utils
 from gpu_extras.batch import batch_for_shader
 from mathutils import Vector
 
 from .heard import Heard
-from . import prefs_aa
 from . import contract as C
 from . import refit as R
 from . import asset_details as P
 from . import session as A
-from . import tile as T
 
 WZ = {}          # the session; empty when off
 
 # joint names and where they sit along the chain (share of its length): the fitting hints of a template. The shares
 # are of a human limb; bends in the rig weigh in too.
 TEMPLATES = {
-    "arm": dict(label="Arm", kind="arm", joints=("Shoulder", "Elbow", "Wrist", "Hand tip"), at=(0.0, 0.43, 0.80, 1.0),
+    "arm": dict(label=n_("Arm"), kind="arm",
+                joints=(n_("Shoulder"), n_("Elbow"), n_("Wrist"), n_("Hand tip")), at=(0.0, 0.43, 0.80, 1.0),
                 accepts="limb_root", socket_at=2, socket="digit_root"),
-    "leg": dict(label="Leg", kind="leg", joints=("Hip", "Knee", "Ankle", "Toe tip"), at=(0.0, 0.45, 0.85, 1.0),
+    "leg": dict(label=n_("Leg"), kind="leg",
+                joints=(n_("Hip"), n_("Knee"), n_("Ankle"), n_("Toe tip")), at=(0.0, 0.45, 0.85, 1.0),
                 accepts="leg_root", socket_at=2, socket=""),
-    "spine": dict(label="Spine", kind="spine", joints=("Pelvis", "Waist", "Chest", "Neck base"), at=None,
+    "spine": dict(label=n_("Spine"), kind="spine",
+                  joints=(n_("Pelvis"), n_("Waist"), n_("Chest"), n_("Neck base")), at=None,
                   accepts="", socket_at=-1, socket="head_root"),
-    "tail": dict(label="Tail", kind="tail", joints=("Tail base", "Tail tip"), at=None, accepts="tail_root",
+    "tail": dict(label=n_("Tail"), kind="tail", joints=(n_("Tail base"), n_("Tail tip")), at=None, accepts="tail_root",
                  socket_at=-1, socket=""),
-    "chain": dict(label="Chain", kind="chain", joints=("Root", "Tip"), at=None, accepts="other", socket_at=-1,
-                  socket="other"),
+    "chain": dict(label=n_("Chain"), kind="chain", joints=(n_("Root"), n_("Tip")), at=None, accepts="other",
+                  socket_at=-1, socket="other"),
 }
 ORDER = ("arm", "leg", "spine", "tail", "chain", "propose")
-CARD_LABEL = {"propose": "Propose from this rig"}
+CARD_LABEL = {"propose": n_("Propose from this rig")}
 # the program has a fitting picture for these kinds only; the others show a bone
 CARD_ICON = {"chain": 'LINKED', "propose": 'ARMATURE_DATA'}
-SOCKET_WORDS = {"digit_root": "a hand or a finger", "limb_root": "an arm",
-                "leg_root": "a leg", "head_root": "a head", "tail_root": "a tail", "other": "something"}
+SOCKET_WORDS = {"digit_root": n_("a hand or a finger"), "limb_root": n_("an arm"),
+                "leg_root": n_("a leg"), "head_root": n_("a head"), "tail_root": n_("a tail"), "other": n_("something")}
 TOGETHER = 0.02          # bone ends closer than this share of the chain's length are one place
 PICK_PX = 26
 SEG_COLOURS = ((0.35, 0.75, 1.0), (0.55, 0.9, 0.45), (0.85, 0.6, 1.0), (1.0, 0.55, 0.55),
                (0.45, 0.9, 0.85), (0.95, 0.85, 0.4), (0.7, 0.7, 1.0), (1.0, 0.7, 0.85))
 COL_HERE = (1.0, 0.62, 0.1, 1.0)
-COL_JOINT = (1.0, 0.85, 0.2, 1.0)
 
 
 def active():
@@ -204,9 +205,9 @@ def joint_names(tpl, n):
     if n == len(base):
         return base
     if tpl in ("tail", "chain"):
-        return [base[0]] + ["Bend %d" % i for i in range(1, n - 1)] + [base[-1]]
+        return [base[0]] + [n_("Bend %d") % i for i in range(1, n - 1)] + [base[-1]]
     if n > len(base):
-        return base[:-1] + ["Bend %d" % i for i in range(len(base) - 1, n - 1)] + [base[-1]]
+        return base[:-1] + [n_("Bend %d") % i for i in range(len(base) - 1, n - 1)] + [base[-1]]
     return base[:n - 1] + [base[-1]]
 
 
@@ -465,7 +466,7 @@ def end(context=None):
 
 
 def leave(context):
-    """out of the guided steps, into Asset Edit Mode with the answers filled in. -> the armature, or None"""
+    """out of the guided steps, into the asset details with the answers filled in. -> the armature, or None"""
     if not WZ:
         return None
     rig = rig_of()
@@ -519,6 +520,12 @@ def _redraw():
                 a.tag_redraw()
 
 
+def step_number_inside():
+    """the step number of title() where it follows other words"""
+    number = {"what": 1, "bend": 2, "attach": 3}.get(step(), 4)
+    return A.lower_(iface_("Step %d of %d"), "Step %d of %d") % (number, 4)
+
+
 def title():
     """(step number text, the one line that says what to do)"""
     s = step()
@@ -527,8 +534,8 @@ def title():
         return iface_("Step %d of %d") % (1, total), iface_("What is it?")
     if s == "bend":
         i = bend_index()
-        here = WZ["names"][i].lower()
-        line = (iface_("Click where it bends: the %s") % here if not here.startswith("bend")
+        here = A.lower_(A.shown(WZ["names"][i], iface_), A.shown(WZ["names"][i], str))
+        line = (iface_("Click where it bends: the %s") % here if not WZ["names"][i].startswith("Bend")
                 else iface_("Click where it bends: bend %d of %d") % (i, len(WZ["joints"]) - 2))
         j = asked_joint()
         if j is not None:
@@ -542,7 +549,7 @@ def title():
                 "A spine is the root: it attaches to nothing. Click a joint to let something plug in there")
         return iface_("Step %d of %d") % (3, total), iface_(
             "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
-        ) % WZ["names"][WZ["plug"]].lower()
+        ) % A.lower_(A.shown(WZ["names"][WZ["plug"]], iface_), A.shown(WZ["names"][WZ["plug"]], str))
     return iface_("Step %d of %d") % (4, total), iface_("Name it, then Save Armature Asset (Enter)")
 
 
@@ -580,21 +587,6 @@ def _tris(shader, pts, col):
     shader.bind()
     shader.uniform_float("color", col)
     batch_for_shader(shader, 'TRIS', {"pos": pts}).draw(shader)
-
-
-def _lines(pairs, col, width):
-    if not pairs:
-        return
-    from . import overlay
-    overlay.flush()
-    shader = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
-    vp = gpu.state.viewport_get()
-    shader.bind()
-    shader.uniform_bool("lineSmooth", (prefs_aa.smooth(),))
-    shader.uniform_float("viewportSize", (vp[2], vp[3]))
-    shader.uniform_float("lineWidth", width)
-    shader.uniform_float("color", col)
-    batch_for_shader(shader, 'LINES', {"pos": [(p[0], p[1], 0.0) for p in pairs]}).draw(shader)
 
 
 def _text(x, y, text, size, col=(1.0, 1.0, 1.0, 1.0), centre=False):
@@ -686,7 +678,7 @@ def draw(context):
             kind = 'proposed'
         tint = O.make_colour() if kind in ('joint', 'proposed') else None
         O.draw_handle(q, kind, O.HANDLE_PX * s * (0.65 if dim else 1.0), 0.45 if dim else 1.0, selected=cur, tint=tint)
-        words = None if dim else WZ["names"][i]
+        words = None if dim else A.shown(WZ["names"][i], iface_)
         if plug:
             words = iface_("%s: attaches here") % words
         if sock:
@@ -714,8 +706,8 @@ def draw(context):
                 O.capsule(a, b, 4.5 * s, (0.75, 0.82, 0.95, 0.30), (0.75, 0.82, 0.95, 0.75), 1.2 * s)
             for k, q in enumerate(pic):
                 O.draw_handle(q, 'joint' if k else 'plug', 3.6 * s, tint=O.make_colour() if k else None)
-            label = TEMPLATES[tpl]["label"] if tpl in TEMPLATES else "From this rig"
-            _text(x + w / 2, y + 8 * s, iface_(label), 12 * s, centre=True)
+            label = TEMPLATES[tpl]["label"] if tpl in TEMPLATES else n_("From this rig")
+            _text(x + w / 2, y + 8 * s, A.kit_(label), 12 * s, centre=True)
     gpu.state.blend_set('NONE')
 
 
@@ -733,20 +725,20 @@ def draw_header(layout, context):
     def group():
         return layout.row(align=True)
     wm = context.window_manager
-    number, _line = title()
     if w >= 900:
-        layout.label(text=iface_("New asset: %s") % number.lower(), translate=False)
+        layout.label(text=iface_("New asset: %s") % step_number_inside(), translate=False)
     if st == "what":
         row = group()
         for t in ORDER:
             if w < 900 and t == "propose":
                 row.operator("bfa_rig.guided_template", text="From rig", icon=CARD_ICON[t]).template = t
             else:
-                row.operator("bfa_rig.guided_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"],
-                             icon=CARD_ICON.get(t, 'BONE_DATA')).template = t
+                row.operator("bfa_rig.guided_template", icon=CARD_ICON.get(t, 'BONE_DATA'),
+                             **A.kit_text(CARD_LABEL.get(t) or TEMPLATES[t]["label"])).template = t
     else:
         row = group()
-        row.operator("bfa_rig.guided_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
+        row.operator("bfa_rig.guided_step", icon='TRIA_LEFT',
+                     **A.kit_text(n_("Back") if w >= 640 else "")).action = 'BACK'
         if st != "name":
             row.operator("bfa_rig.guided_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
             row.operator("bfa_rig.guided_step", text="Skip" if w >= 640 else "", icon='FORWARD').action = 'SKIP'
@@ -765,8 +757,10 @@ def draw_header(layout, context):
                 sub.prop(wm, "bfa_rig_wiz_accepts", text="")
             row = group()
             yes = iface_("yes") if at in WZ["sock"] else iface_("no")
-            text = (iface_("Socket at %s: %s") % (WZ["names"][at].lower(), yes) if w >= 640
-                    else iface_("Socket: %s") % yes)
+            joint = A.lower_(A.shown(WZ["names"][at], iface_), A.shown(WZ["names"][at], str))
+            text = iface_("Socket at %s: %s") % (joint, yes) if w >= 640 else iface_("Socket: %s") % yes
+            # an operator drawn as a checkbox, not the property the sidebar has: the caption names the joint and
+            # the answer, and the guide, the menu and the tool shelf only take operators
             row.operator("bfa_rig.guided_socket", text=text, translate=False,
                          icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT',
                          depress=at in WZ["sock"]).index = at
@@ -786,7 +780,7 @@ def draw_sidebar(layout, context):
     menu and the tool shelf"""
     st = step()
     wm = context.window_manager
-    layout.label(text=iface_("New asset: %s") % title()[0].lower(), translate=False)
+    layout.label(text=iface_("New asset: %s") % step_number_inside(), translate=False)
     if st == "what":
         layout.label(text="Click a picture in the view")
     elif st == "bend":
@@ -795,7 +789,8 @@ def draw_sidebar(layout, context):
         at = socket_index()
         if WZ["template"] != "spine":
             layout.prop(wm, "bfa_rig_wiz_accepts", text="")
-        layout.prop(wm, "bfa_rig_wiz_socket", text=iface_("Socket at %s") % WZ["names"][at].lower(), translate=False)
+        joint = A.lower_(A.shown(WZ["names"][at], iface_), A.shown(WZ["names"][at], str))
+        layout.prop(wm, "bfa_rig_wiz_socket", text=iface_("Socket at %s") % joint, translate=False)
     elif st == "name":
         layout.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
 
@@ -810,7 +805,7 @@ class BFA_RIG_OT_guided_template(bpy.types.Operator):
     @classmethod
     def description(cls, _context, properties):          # a narrow tool shelf shows the icon only
         t = properties.template
-        return "%s. %s" % (iface_(CARD_LABEL.get(t) or TEMPLATES[t]["label"]), tip_(
+        return "%s. %s" % (A.kit_(CARD_LABEL.get(t) or TEMPLATES[t]["label"]), tip_(
             "The answer gives the joints their names and proposes where they are"))
 
     @classmethod

@@ -137865,3 +137865,3720 @@ msgstr "Fırça ucunun merkezi etrafındaki temel dönüşü\nVarsayılan tuş h
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Şablon dokusunun dönüşü\nVarsayılan tuş haritasındaki kısayol: Ctrl + sağ fare tuşuyla sürükleme\nMaske dokusunun varsayılan tuş haritasındaki kısayolu: Ctrl + Alt + sağ fare tuşuyla sürükleme"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (fiş)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (kit, nesnenin kendi eksenlerini varsayar: Z yukarı, omuzlar X boyunca, yüz -Y yönünde; verisinde döndürülmüş örgü bulunmaz)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (adımlarınız korundu)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " şundan: %s"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% açık kenar (kapalı bir yüzey değil)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "%d armatür varlığı inşa edilmedi, armatürü yok"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "%d varlık inşa edildi"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "%d varlık hâlâ bekliyor, inşa edilmedi: devam etmek için Varlıklardan Rig İnşa Et'i seçin"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "%d varlık %s üzerinde İnşa bekliyor: Varlıklardan Rig İnşa Et ile düzenleyin"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "%d varlık bekliyor"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "%d varlık İnşa bekliyor"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "%d büküm"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "%d kemiğin üst ögesi bu varlığın dışında: %s."
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d kemik bu uzvun parçası değil, onunla birlikte kaydedilecek. Şimdilik varlık başına tek uzuv."
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d kemik bu uzvun parçası değil, onunla birlikte kaydedilecek. Şimdilik varlık başına tek uzuv."
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "%d kemiğin üst ögesi bu varlığın dışında: %s."
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "%d kemik seçili"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "%d kısıtlama bu varlığın dışındaki kemikleri gösteriyor: %s."
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "%d kısıtlama bu varlığın dışındaki kemikleri gösteriyor: %s."
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d tanesi geri okunamadı (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d sürücü bir kemiğin uzunluğunu okuyor: varlık yeniden uydurulunca oluşturulduğu değer güncellenmez (%s)."
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "%d sürücü değişkeni bu varlığın dışındaki kemikleri okuyor: %s."
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "%d sürücü değişkeni bu varlığın dışındaki kemikleri okuyor: %s."
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d sürücü bir kemiğin uzunluğunu okuyor: varlık yeniden uydurulunca oluşturulduğu değer güncellenmez (%s)."
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "%d ayrık parçaya ağırlık verildi"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "%d nesne üst ögeye bağlandı"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "%d parça"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "%d parça: lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "bekleyen %d armatür varlığı bırakıldı: nesneler yok"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r bir armatür varlığı değil (varlık verisi yok)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  değişti"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  inşa edilmedi"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: model armatürün ortasının %.0f cm yanında duruyor"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f cm, kök: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (değişti)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (inşa edilmedi)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (veya korumak için halkaya tıklayın)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s zaten var. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s ve %s aynı yerde. Birini başka bir kemik ucuna koyun."
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s, %s ögesine takıldı"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "%s bir Blender dosyası olarak okunamıyor. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s Yukarıdaki bir resme tıklayın veya çıkmak için Esc"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s mevcut. Üzerine yazılsın mı?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s kendi uzvuna uyduruldu: model iki yanda aynı değil"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s kendi uzvuna uyduruldu: model armatüre göre dönmüş"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "%s ögesinin diğer tarafı zaten var"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "%s ögesinin diğer tarafı yok"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "%s ögesinin diğer tarafı yok: Diğer Tarafa Yansıt ekler"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s, '%s' varlığını içeriyor, olduğu gibi bırakıldı. Varlığı yeniden adlandırın."
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s içeri"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s bir klasör. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s artık bir armatür varlığı: rafta duruyor"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s inşa edilmiş ve kökünü korur"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s hazır bir tariften inşa edildi: Seçili Kemiklerden Yeni Varlık Başlat kendinizinkini yapar"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s dışarıda bırakıldı"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s başka bir dosyadan bağlanmış: önce bir kitaplık geçersiz kılması yapın"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s bir armatür varlık dosyası değil, olduğu gibi bırakıldı. Varlığı yeniden adlandırın."
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s artık %d. segmentte"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s modelin ortasında: diğer tarafı yok"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s etkin varlık"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s açık olan dosya: Kaydet ile kaydedin. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s diğer tarafta zaten var"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s olduğu yerde bırakıldı"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "%s yansıtıldı"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s yansıtılmadı: diğer tarafta uzuv bulunamadı"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s, %s üzerinde - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s dışarı"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "%s kaldırıldı (Ctrl+Z geri getirir)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s kemikleri izleyecek"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f cm: %s. Ayarlamak için bırakın"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s. Ctrl+Z: bekleyen varlıklara dön"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: %d kemik taşındı"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: imleç altındaki uzvun %d parçası, kontrol için bırakın"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s ve %s aynı noktada. Birini taşıyıp uygulayın."
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s ve %s aynı noktada. Birini taşıyıp inşa edin."
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s buraya takılır"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: imleç altındaki uzvun 1 parçası, kontrol için bırakın"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: buraya takılır"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: kontrol edin, sonra İnşa"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: tutaçları kontrol edin, sonra %s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: bir örgü veya soket üzerine gelin"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: burada uzuv yok, varsayılan şekil. Tutaçlarını yerleştirin, sonra %s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: soket yok, kök kemikte"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: Değiştir, Koru veya İptal"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: poz %.2f mm ve %.2f derece içinde korundu"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "'%s' kaydedilmemiş değişiklik içeriyor: önce Varlığı Düzenle ve Varlığı Kaydet. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s' bir varlık (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(%d kemik orada döner; İleri onu alır)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(1 kemik orada döner; İleri onu alır)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(%s ögesine giydirilmiş örgüde)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(hedef: yalnız seçili örgüler)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", varlığın kökünden %.0f mm"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", %d tanesi üst ögesini korudu, izlemiyor"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", %d parça takıldı"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", pozu temizlendi"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", %d anahtar eklendi"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", giydirildi"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", örgü yeniden ağırlıklandırılmadı: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". Bağlanmadı: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "1 armatür varlığı inşa edilmedi, armatürü yok"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "1 varlık inşa edildi"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "1 varlık hâlâ bekliyor, inşa edilmedi: devam etmek için Varlıklardan Rig İnşa Et'i seçin"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "1 varlık bekliyor"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "1 varlık İnşa bekliyor"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "1 varlık %s üzerinde İnşa bekliyor: Varlıklardan Rig İnşa Et ile düzenleyin"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "1 kemik seçili"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "1 parça: lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "bekleyen 1 armatür varlığı bırakıldı: nesneleri yok"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "3D Görünüm > Armatür Düzenleme Kipi ve Poz Kipi > Araç Rafı > Rig"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": %d İnşa bekliyor"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; önceki varlıkların %d kemiği artık yeni soketlere bağlı"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "kılavuzun bir düğmesi, arayüz düğmesi gibi: basılıyken basık, işlemi fare üzerinde\nbırakılınca çalışır, dışarı sürüklenince çalışmaz"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "Sırttan sarkan bir zincir"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "Kemik ucuna tıklamak ekler"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "Bir kemik ucuna tıklamak onu eklem yapar"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "Bir kemik ucuna tıklamak onu eklem veya soket yapar (kenar çubuğunun eklediğini dediği); başka yere tıklamak\nher zamanki işini yapar"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "Bir kemik ucuna tıklamak onu soket yapar"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "Tıklayıp sürüklemek imleç altındaki tutacı seçip taşır"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "%s içindeki varlığın bir kopyası: Armatür Varlığını Kaydet onu bu dosyanın varlığı yapar."
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "Hazır %s varlığının armatür olarak kopyası: değiştirin, sonra Armatür Varlığını Kaydet."
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "Herhangi bir yerde sürüklemek seçili tutaçları taşır, seçimi hiç değiştirmez"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "Kendi armatür varlıklarınız için klasör: Kitaplığa Kaydet buraya varlık başına bir .blend yazar (eklenti tercihleri aynı ayarı tutar)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "bir el veya parmak"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "bir el veya parmak buraya takılır"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "bir baş"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "baş ayrı çizilmiş: eklemek için tıklayın"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "bir baş veya boyun buraya takılır"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "bir bacak"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "bir bacak buraya takılır"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "bacağın kökü üst ucundadır"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "Ayakla biten bir uzuv"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "Elle biten bir uzuv"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "İmleç altında bundan kalın örgü uzuv sayılmaz"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "bir değiştirici %s ögesine geometri ekliyor: önce uygulayın"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "Yeni varlığın örgü üzerinde sürüklenen tutacı onun ortasına gider"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "Hazır bir varlık: değiştirmek için kopyalayın"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "Hazır bir varlık: salt okunur. Düzenlemek için Kopyala düzenlenebilir bir armatür yapar."
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "Omurga köktür: hiçbir yere takılmaz. Oraya bir şey takılması için bir ekleme tıklayın"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "omurganın kökü alt ucundadır"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "bir kuyruk"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "bir kuyruk buraya takılır"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "Bu ekleme soket ekle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "Kemik Ucundan Ekle"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "Soket Ekle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "Soket Ekle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "Ayarlamak"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "Ayarlayın, görmek için İnşa edin"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "%s ayarlanıyor"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "bir kol"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "bir kol buraya takılır"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "%s kaynaklı bir Armatür değiştirici"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "Bir rige bırakılmış varlık: Armatür Varlığını Kaydet kemiklerini yeni bir armatüre kopyalar."
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "Bir rige bırakılmış varlık: Kaydet kemiklerini yeni bir armatüre kopyalar."
+
+# BFA - machine translated, please review
+msgid "Ankle"
+msgstr "Ayak Bileği"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "Ayak Bileği"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "ayak bileği"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "kabul eden herhangi bir varlık"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "Herhangi bir eklem zinciri"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "Kendi türünden herhangi bir soket"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "Başka her şey"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "%s uygulandı"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "Kol"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "Kol (iki kemikli IK)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "Kol kökü"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "Kol soketi"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "armatür %s (Düzenleme Kipi)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "Armatür Varlığı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "Armatür Varlığı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "Armatür Varlığı (inşa edilmedi)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "Armatür varlığı kılavuzu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "Armatür Varlığı Kılavuz Düğmesi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "Armatür Varlığı Üzerine Gelme"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "Armatür Varlığı Üzerine Gelme Sonu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "Armatür Varlığı Tuşu"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "Armatür Varlığı taşıma gizmosu"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "Armatür varlığı kaydedildi, ama: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "Armatür varlığı kaydedildi: Armatür Düzenleme Kipi'nde rafta. Deneme Bırakma ile sınayın"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "Armatür varlığı: %d eklem, %s."
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "Armatür Varlığı: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "Armatür Varlığı: bir tutacı sürükleyin, bir varlığa veya parçaya tıklayın"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "Armatür Varlıkları"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "Rig kurmak için armatür varlıkları: bir kol, bir bacak ve bir omurga"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "Sor"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "Varlık '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "Varlık Ayrıntıları"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "Varlık Ayrıntıları (bitmedi)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "Varlık ayrıntıları: iptal edildi, hiçbir şey değişmedi"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "Varlık ayrıntıları: bitti"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "Varlık ayrıntıları: düzenleme yinelendi"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "Varlık ayrıntıları: düzenleme geri alındı (%d kaldı)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "Varlık ayrıntıları: yinelenecek bir şey yok"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "Varlık ayrıntıları: geri alınacak bir şey yok (düzenleme kalmadı)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "Varlık kitaplığı klasörü"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "Varlık durumları"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "varlık: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "Bu armatürün varlıkları (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "Bu armatürde İnşa bekleyen varlıklar var: önce İnşa edin veya İptal edin (Varlıklardan Rig İnşa Et)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "Parçaları kemiklere tak"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "Buraya takılır"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "%s ögesine takılır"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "Geri"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "Varlık Oluşturmaya Dön"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "Varlık Oluşturmaya Dön"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "Varlık Oluşturmaya Dön (bitmedi)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "Geri, İleri veya Atla (bükümde: kalanı için öneriyi koru ve takma adımına geç)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "Varlık Ayrıntılarından Önce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "Varlık Oluşturmaya Dönmeden Önce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "İnşadan Önce"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "inşa edilmeden önce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "Armatür Varlığını Kaldırmadan Önce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "Armatür Varlığını Kaydetmeden Önce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "Deneme Bırakmadan Önce"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "düzenleniyor"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "karın"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "Büküm %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "Zinciri diğer yana büker"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "Örgüyü bağla"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "Örgüyü otomatik ağırlıklarla yeni kemiklere bağlar"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "Bağlama kapalı: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "gövde"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "yalnız kemikler"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "Kemikler açıklama kimliklerini paylaşıyor (kopyalanmış kemikler?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "iki bacak tek parça: iki parçaya kesin, sonra her birine bir Bacak bırakın"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "Kutu seçimi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "İnşa etmek"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "İnşa etmek"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "İnşa %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "İnşa etmek (bitmedi)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "Varlık rafından modelinize sürüklenen armatür varlıklarından rig inşa eder: 3D imlece bir armatür ekler veya düzenlediğiniz, pozladığınız ya da varlık bekleyen armatürle devam eder"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "İnşa parçaları kemiklere takar, birkaç kemiğe yayılanı ağırlıklarla. Araç ayarlarının sağındaki Seçenekler'den değiştirin"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "İnşa örgüyü ağırlıklarla bağlar. Araç ayarlarının sağındaki Seçenekler'den değiştirin"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "Önce %s üzerinde bekleyen varlıkları İnşa edin veya İptal edin"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "İnşa parçaları üst ögeye bağlar, ağırlık yok. Araç ayarlarının sağındaki Seçenekler'den değiştirin"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "Rig İnşa Et"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "Rig İnşa Et"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "Varlıklardan Rig İnşa Et"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "Varlıklardan Rig İnşa Et"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "%s üzerinde Varlıklardan Rig İnşa Et"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "Varlıklardan Rig İnşa Aracı"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "Varlıklardan Rig İnşa Et: raftan bir armatür varlığını modelinize sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "Varlıklardan Rig İnşa Et: varlıkları raftan modelinize sürükleyin, tutaçlarını ayarlayın, İnşa edin (Seçim aracı için tekrar tıklayın)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "Bekleyen armatür varlıklarını inşa eder ve tutaçları taşınan inşa edilmişleri yeniden inşa eder"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "Görmek için İnşa edin"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "%s inşa edildi: %d kemik"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "bırakıldığı tarafta inşa edilir; adlar tarafla değişir"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "ortada bir kez inşa edilir: taraf yok"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "Buraya bir şey takılabilir mi?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "İptal"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "Tümünü İptal"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "Tümünü İptal"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "Varlık Ayrıntılarını İptal Et"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "Sürüklemeyi iptal et"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "İptal edildi: %d inşa edilmedi (Ctrl+Z geri getirir)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "Yakala"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "Resim Yakala"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "Resim Yakala"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "Merkez"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "Merkez"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "Zincir"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "zincir oranları: lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "Zincir, üç dirsek"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "Zincir, iki dirsek"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "Kontrolün izlediği uzayı değiştirir. Kontrol dünyadaki yerini korur"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "Varlığı denetler, armatüre yazar, armatürü küçük resimle varlık olarak işaretler: raf hemen gösterir. Diske hiçbir şey yazılmaz"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "%s eklemlerini kontrol edin, sonra İnşa (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "Göğüs"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "Göğüs"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "göğüs"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "Resmi Temizle"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "Eklem eklemek için bir kemik ucuna tıklayın, sonra Varlığı Kaydet"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "Bir kemik ucuna tıklayın, sonra Kaydet"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "Bir kemik ucuna tıklayın. Enter: İleri   Geri tuşu: Geri   Esc: çık"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "Bir ekleme tıklayın: varlık oraya takılır. Shift+tık: oraya bir şey takılır"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "Görünümde bir resme tıklayın"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "Çıkarmak veya almak için bir parçaya tıklayın."
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "Üst ögeye bağlamadan çıkarmak veya almak için bir nesneye tıklayın"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "Takıldığı ekleme tıklayın"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "%s ögesini korumak için halkaya tıklayın veya %s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "Büküldüğü yere tıklayın"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "büküldüğü yere tıklayın"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "Önce büküldüğü yere tıklayın veya Atla"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "Büküldüğü yere veya takıldığı ekleme tıklayın"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "Büküldüğü yere tıklayın: büküm %d / %d"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "Büküldüğü yere tıklayın: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "kolun başladığı yere tıklayın"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "ayağın başladığı yere tıklayın"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "elin başladığı yere tıklayın"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "dizin yerine tıklayın"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "bacağın başladığı yere tıklayın"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "Kapat"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "Varlık ayrıntılarını kapatır ve eklemleri armatürde taslak olarak tutar (Armatür Varlığını Kaydet onu bırakılabilir varlık yapar)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "Varlık ayrıntılarını, yapılan değişiklikleri saklamadan kapatır"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "Başlatan düğme bırakılınca onayla"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "%s yazılamadı: %s. Hiçbir şey değişmedi."
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: yakala"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: yakalama kapalı"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "varsayılan"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "ayrıntılar"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "ayrıntılar (saklandı)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "Bitti"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "Bitti"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "Geçmek için başka bir varlığa çift tıklayın"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "%s ögesine geçmek için çift tıklayın"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "Sürükleme"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "Eklemi taşımak için tutacı sürükleyin (Shift: ince, %s, G: seçilenleri taşı)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "Resim için herhangi bir yerde kare sürükleyin, çekmek için bırakın.    Esc veya sağ tık: iptal"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "Bir armatür varlığını sokete veya uzva sürükleyin: hedef yanar, bırakınca varlık oraya konur,\nİnşaya hazır"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "Raftan modelinize bir varlık sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "Başka varlık sürükleyin, tutaçları ayarlayın veya İnşa edin"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "Başka bir varlık veya tutaç sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "Başka bir varlık veya ayarlamak için %s tutacını sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "Başka bir varlık sürükleyin veya birine tıklayın"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "Başka bir varlık sürükleyin veya çalışmak için birine tıklayın"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "Armatür varlıklarını raftan modelinize sürükleyin, sonra tutaçlarını sürükleyip İnşa edin.\nGeçmek için başka bir varlığa çift tıklayın; G seçili tutaçları taşır"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "Daha tutaç sürükleyin, sonra Uygula"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "Daha sürükleyin, ayarlayın veya İnşa edin"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "Raftan modelinize bir tane sürükleyin"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "Eklem olabilecek her kemik ucuna nokta çiz"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "Varlığın inşa edeceği kemiklerin çizgilerini çiz"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "Adları tutaçların yanına çiz"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "bir Omurga bırakın"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "bırakın, ayarlayın, görmek için İnşa edin"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "bırakma noktası"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "Sınanan varlığı bırakın: bir uzva, sokete veya örgüye tıklayın"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "omurgayı gövde parçasına bırakın"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "yinelenen kemik %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "Düzenlemek için Kopyala"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "Düzenlemek için Kopyala"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "Düzenlemek için Kopyala: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "kenar"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "kenar ortası"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "Armatür Varlığını Düzenle"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "Armatür Varlığını Düzenle: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "Varlığı Düzenle"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "Varlığı Düzenle"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "Varlığı Düzenle, seçili kemiklerin ait olduğu varlığı açar. Kitaplığa Kaydet kayıtlı olanı paylaşır"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "Varlıkları İnşa bekleyen armatürü düzenler"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "Dirsek"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "Dirsek"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "dirsek"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "Fare görünümden çıkınca üzerine gelmeyi bitirir: o anda görünüm olay almaz ve bir ipucu ya da açık\nkılavuz ekranda kalırdı"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Enter: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Enter: Bitti   Esc: İptal   X: seçili eklemi kaldır"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: Varlık Oluşturmaya Dön"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: kökü çevir    Esc: iptal"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: kök ucunu çevir"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "yüz ortası"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "Örgüde uzvu kalınlığından bul"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "Örgüde gövdeyi bul"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "Bulucu"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "Hassas"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "kendi uzvuna uyduruldu"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "Üç dirsekli FK zinciri"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "İki dirsekli FK zinciri"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "FK'den IK'ye"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "FK'den IK'ye"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "düz"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "Bükümü Çevir"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "Kökü Çevir"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "Kök Ucunu Çevir"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "Kök ucunu çevir"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "çevrildi"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "ayak"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "Sonraki bırakılan varlık için"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "ön kol"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "Rigden"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "%s soketinden"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "Bu rigden"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "Seçili ekleme listeden bir ad verir"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "İnşa edilmemiş %d varlıktan vazgeçilsin mi? Ctrl+Z geri getirir"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "%s üzerinde bekleyen varlıklardan vazgeçilsin mi?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "İnşa edilmeyenden vazgeç: bekleyen varlıklar gider, taşınan tutaçlar geri döner (birden fazlası bekliyorsa önce sorar)"
+
+# BFA - machine translated, please review
+msgid "Gizmo"
+msgstr "Gizmo"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "Eklemlerden çizilen resme geri döner"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "Oraya gidin veya İptal edin"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "Oraya gidin veya İptal edin"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "Git"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "%s ögesine git"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "Armatüre Git"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "Grease Pencil ve eğriler okunamaz: resim veya örgü parçaları kullanın"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "ızgara %g m"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "grup"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "Tahmin: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "%d örgülük gruptan tahmin (birleştirilmiş kopya ölçüldü)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "nesne ağacından tahmin (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "nesne ağacından tahmin (parçalarının şekli: lütfen kontrol edin)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "şekilden tahmin: lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "Kılavuz"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "Rehberli Adım"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "Rehberli Adım Tıklaması"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "Rehberli Adım Üzerine Gelme"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "el"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "El kökü"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "El soketi"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "El ucu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "El Ucu"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "el ucu"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "Baş kökü"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "Vurgulama"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "Vurgu opaklığı"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "Kalça"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "Kalça"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "kalça"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "Kalça soketi l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "Kalça soketi r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "Kalça, diz, ayak bileği, ayak; IK bacağı"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "Kalçalar"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "kalçalar"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "Kalçalar, iki omurga kemiği ve göğüs; omuz, kalça ve boyun soketleriyle"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "Vurgunun ne kadar güçlü çizileceği"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "IK'den FK'ye"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "IK'den FK'ye"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "henüz hiçbir varlıkta değil"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "bu dosyada karosu armatürün adını taşır, %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "resimleri yok veya değişmiş"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "Eklem"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "Eklem %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "%r eklemi, armatürde artık bulunmayan %r kemiğine bağlı."
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "%r eklemi bir kemik ucunda değil. Yerleştirmek için bir kemik ucuna tıklayın."
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "%r eklemi: %r kemiği varlığın armatüründe yok"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "%s eklemi %s üzerine eklendi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "Eklem 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "Eklem 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "Eklem 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "Eklem 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "Eklem 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "Eklem 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "Eklem 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "Eklem adı"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "eklem adları"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "eklem yerleştirildi"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "eklem %s üzerine yerleştirildi"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "Eklemler (%d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "Koru"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "Koru ve uyar"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "Varlıkta tutar, inşa edilen rigde devre dışı ve boş bırakır ve bunu bildirir"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "Tür"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "Tür"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "Tür: %s   Taraf: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "Diz"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "Diz"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "diz"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "Etiketler"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "Çık"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "Çık"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "Rehberli Adımlardan Çık"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "Rehberli adımlardan çıkar: varlık ayrıntıları yanıtlar doldurulmuş açılır. Hiçbir şey yazılmaz"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "İnşa edilen rigin dışında bırakır"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "Sol ve sağ"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "Sol ve sağ (adlar tarafla değişir) veya ortada bir kez inşa"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "Bacak"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "Bacak (iki kemikli IK, ayak rulosu)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "Bacak kökü"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "Bacak soketi"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "Azalt"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "Daha Az Büküm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "Daha Az Büküm"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "Varlığın inşa edileceği hedefi vurgula"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "Uzuv"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "uzuv"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "uzuv (%.0f cm) (%s kemiğine bağlı)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "Uzuv yarıçap sınırı"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "Çizgiler"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "Görüntü Yükle"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "Resim Yükle"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "Ayrık: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "Seçili kemiklerden kendi armatür varlığınızı yapar: büküldüğü yeri yanıtlayın"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "Bu hazır varlıktan düzenlenebilir bir armatür yapar (varsayılan şekliyle bir kez inşa edilir) ve kopyayı düzenlemeye açar"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "Armatür Varlığı Oluştur"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "Armatür Varlığı Oluştur"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "Armatür Varlığı Oluşturma Aracı"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "Armatür Varlığı Oluştur: kendi kemiklerinizi raf için varlığa çevirin (Seçim aracı için tekrar tıklayın)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "Varlık Oluştur"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "Uzvun diğer ucunu kök yapar (sürüklerken F)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "Uzvun diğer ucunu kök yapar: tutaçlar ters sırayla yer değiştirir"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "Seçili eklemi fiş yapar: varlığın rigin kalanına takıldığı nokta"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "örgüde ölçüldü"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "örgüde ölçüldü: lütfen kontrol edin (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "örgüde ölçüldü: lütfen kontrol edin (bu varlığın beklediğinden kısa veya kalın)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "%s ölçülüyor..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "örgü canlı arama için çok yoğun (%d vertex gezildi)"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "örgünün ortası"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "hacmin ortası"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "Diğer Tarafa Yansıt"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "olduğu gibi yansıtıldı, orada uzuv okunmadı"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "%s ögesinden yansıtıldı"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "%s işareti eksik, varlık: %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "Artır"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "Daha Çok Büküm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "Daha Çok Büküm"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "serbestçe taşı"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "Tutaç taşı / kutu seçimi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "Tutaçları Taşı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "Eklemi Taşı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "Eklemi Aşağı Taşı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "Eklemi Yukarı Taşı"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "Seçilenleri Taşı"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "Seçilenleri taşı"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "FK pozu uzvun şu anki pozuna uyacak şekilde FK kontrollerini taşır"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "IK pozu FK pozuna uyacak şekilde IK kontrolünü ve pole'u taşır"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "Eklemi zincir sırasında yukarı veya aşağı taşır"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "Seçili tutaçları fareyle taşır. X, Y, Z: tek eksende. Tık veya Enter onaylar, Esc iptal eder"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "Adlandırın, sonra Kaydet (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "Adlandırın, sonra Armatür Varlığını Kaydet (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "Seçili eklemin adı: istediğiniz metni yazın veya listeden seçin"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "%s için adlar"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "en yakın kemik"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "omurganın en yakın kemiği"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "Boyun dibi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "Boyun Dibi"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "Boyun soketi"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "yeni armatür"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "Yeni varlık"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "Yeni varlık '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "%s ögesinden yeni varlık"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "Yeni varlık: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "Sonraki"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "hayır"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "yansıtılacak armatür yok"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "Varlık kitaplığı klasörü ayarlı değil (.blend yanındaki klasör için dosya kaydedilmeli). Kenar çubuğu, Rig sekmesinden seçin. Hiçbir şey yazılmadı."
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "yerleştirilecek varlık yok"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "henüz üzerinde varlık yok"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "Deforme eden kemik yok: varlık inşa edilir ama tek başına bir örgüyü giydiremez."
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "Görüntü dosyası seçilmedi"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "uzuv bulunamadı (%d vertexlik bölgenin merkez çizgisi yok)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "bu soketten uzuv bulunamadı"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "Burada uzuv yok: eklemleri yerleştirin. İnşa örgüyü bağlar"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "Burada uzuv yok: eklemleri yerleştirin. İnşa yalnız kemik yapar"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "burada uzuv yok: bölge tüm örgüye yayıldı (%d %% üstü)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "burada uzuv yok: imleç altındaki yüzey açık veya uzuvdan kalın"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "İmleç altında uzuv veya soket yok: hiçbir şey inşa edilmedi"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "imleç altında uzuv yok"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "%r nesnesi %s içinde yok"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "uzuvda parça yok: birine tıklayın"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "Fiş yok: varlığın rigin kalanına takıldığı eklemi işaretleyin (genelde ilki)."
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "Arama yok: yalnız soketler ve varsayılan şekil"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "soketin yakınında yüzey yok"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "burada gövde yok: bölgede yalnız %d vertex var"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "burada gövde yok: bölge yalnız %.0f cm yüksek"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "burada gövde yok: imleç altındaki yüzey açık, gövdeden ince veya kalın"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "Resmin çekileceği pencere yok"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "Yok"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "Henüz yok"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "yansıtılmadı: diğer tarafta çizim yok"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "Hiçbir şey (kök)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "Hiçbir şey inşa edilmedi: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "hiçbir şey değişmedi"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "imleç altında bir şey bulunamadı: varlığın varsayılan şekli, lütfen yerleştirin"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "imleç altında okunabilir bir şey yok: karakterin bir parçasına bırakın"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "inşa edilecek bir şey yok: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "inşa edilecek bir şey yok: örgü zaten %s ögesine bağlı: bir sokete bırakın"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "inşa edilecek bir şey yok: bu varlığın oluşturucusu bir düğüm grafiği, bu sürümde yalnız bir bağlantı noktası"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "inşa edilecek bir şey yok: bu rigde zaten omurga var"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "Tutaçlarda yinelenecek bir şey yok"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "Tutaçlarda geri alınacak bir şey yok"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "Hiçbir şey kaydedilmedi: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "Büküm Sayısı"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "kapalı"
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "açık"
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "Bir büküm fazla veya az"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "Bir işlem dışında çalışan koddan durum çubuğunda tek satır"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "tek resimde birden fazla uzuv var: kolu kendi parçalarına kesin"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "tek resimde birden fazla uzuv var: bacağı kendi parçalarına kesin"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "tüm figür tek resim: gövde ayrı bir parça olmalı"
+
+# BFA - machine translated, please review
+msgid "Online Essentials"
+msgstr "Çevrim İçi Temel Bilgiler"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "burada yalnız kısa bir parça var, bitişik bir şey yok: uyluğa veya kaval kemiğine bırakın"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "burada yalnız kısa bir parça var, bitişik bir şey yok: üst kola veya ön kola bırakın"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "Bir armatür varlığının ayrıntılarını yeniden açar: burada yapılan, varlık kitaplığı dosyasından gelen veya rige bırakılan (hazır varlık salt okunur açılır)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "Diğer"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "Dış başvurular inşa edilen rigden kaldırılır."
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "Dış başvurular inşa edilen rigde boş ve devre dışı kalır (hedef rigde ada göre hiç aranmaz)."
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "Nesneleri kemiklere bağla"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "Nesneleri (veya düz parçaları) yeni kemiklere bağlar"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "Kemiklere bağla"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "Üst Öge: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "%s kemiğine bağlandı, armatür: %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "Leğen"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "Leğen"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "Seç (iki kez: başka varlık)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "Bir eklem seçin"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "Varlıklardan Rig İnşa Et'i seçer ve etkin kemiğin varlığı üzerinde çalışır"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "Resim: sonraki kayıtta eklemlerden çizilir"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "Armatür Varlığını Yerleştir"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "Eklemleri herhangi bir zincir boyunca, yapıldıkları oranlarla yerleştirin"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "Fiş"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "Fiş"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "Takıldığı yer"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "Rigi Pozla"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "yalnız özellikler ve yalnız araç çalışırken: işlemler araç rafında"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "yalnız özellikler: yapılan varlık, eklem listesiyle, ve bu armatürün varlıkları"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "yalnız özellikler: işlemler araç rafında ve Poz menüsünde"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "Bu rigden öner"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "Bu rigden öner"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "önerilen yer"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "Önerildi: kontrol edin"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "Seçili ekleme soket koyar: önce küçük bir soru türü ve tarafı sorar"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "Varlık ayrıntılarındaki son düzenlemeyi geri koyar (kendi geçmişleri vardır; açıkken dosyanın geri alması etkilenmez)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "Son tutaç adımını geri koyar (bir şey İnşa beklerken araç kendi geçmişini tutar)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "Etkin armatür varlığını diğer tarafa da koyar: armatürün ortasından, düz karakterde kendi ortasından yansıtılır. Bırakılmış gibi İnşa bekler"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "izin verilmeyen tarif ifadesi: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "Varlık Adımını Yinele"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "Tutaç Adımını Yinele"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "Geri alınan tutaç adımını yineler"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "Ctrl+Z ile geri alınan varlık ayrıntısı adımını yineler"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "Yinelendi"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "Varlık dışındaki başvurular"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "bırakmak hiçbir şey yerleştirmez"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "bırakmak varsayılan şekli yerleştirir"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "Armatür Varlığını Kaldır"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "Armatür Varlığını Kaldır (bitmedi)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "Varlığı kaldır"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "Etkin armatür varlığını kaldırır"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "Seçili eklemi veya soketi varlıktan kaldırır (kemik kalır)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "Onları kaldır"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "%s kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "%d üst öge değiştirilsin mi? Korunan parçalar izlemez"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "1 üst öge değiştirilsin mi? Korunan parçalar izlemez"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "Üst ögeler değiştirilsin mi? Korunan parçalar izlemez"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "Raporla"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "kaburgalar"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "Rig"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "Rig '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "Varlıklardan Rig"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "Rig kiti varlık tutaçları"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "Rig Kiti"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "kök"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "kök, gövde tarafındaki uçta"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "kök, armatürün kalanı tarafındaki uçta"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "kök, soket tarafındaki uçta"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "kök, ortaya yakın uçta (uç dışa bakar)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "kök, yüksek uçta (uç aşağı bakar)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "kök kemik %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "Görünümü döndür"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "Armatür Varlığını Kaydet"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "Armatür Varlığını Kaydet"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "Armatür Varlığını Kaydet (bitmedi)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "Armatür Varlığını bu yanıtlarla kaydeder; sonrasında Deneme Bırakma araç ayarlarındadır"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "Varlığı Kaydet"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "Önce armatürü armatür varlığı olarak kaydedin."
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "Armatür varlığını kaydeder: yapılanı bitirir veya etkin inşa edilmiş varlığın ayrıntılarını (ad, eklemler) açıp rafa kaydeder"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "Kitaplığa Kaydet"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "kaydedildi"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "Bir kemik seçin"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "Bir armatür varlığının kemiğini seçin"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "Varlık Kemiklerini Seç"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "Varlık Kemiklerini Seç"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "Varlığın kemiklerini seçin"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "Bu varlığın kemiklerini seçer"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "Varlık yapmak istediğiniz kemikleri seçin"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "Bu eklemi veya soketi seçer"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "Fiş Olarak Ayarla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "Eklem Adını Ayarla"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "birkaç nesne"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "birkaç nesne: her biri ayrı giydirilir, ağırlıklar paylaşılmaz"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "şekil"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+tık: sonraki segment."
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: ince"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "kaval"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "Omuz"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "Omuz"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "omuz"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "Omuz soketi l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "Omuz soketi r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "Omuz, bir dirsek, bilek; IK kolu"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "Seçili tutaçlarda taşıma oklarını gösterir"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "Görünümün altında sıradaki işi düğmeleriyle söyleyen çubuğu göster"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "Fare altındaki yeri gösterir"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "Burada tıklamanın ne yapacağını gösterir"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "Taraflar"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "parça yığını için giydirme sunulmaz: bunun yerine katı biçimde bağlanırlar"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "Atlamak"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "yakala"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "Sürüklenen tutaçları soketlere, eklemlere ve örgü ortasına yakalar. Sürüklerken Ctrl tersine çevirir"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "Sürüklenen tutaçları yakalama: %s. Sürüklerken Ctrl basılıyken: %s.\nYakalama hedefleri: %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "FK'yi IK'ye Yakala"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "FK'yi IK'ye Yakala"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "Tutaçları sürüklerken yakalar"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "IK'yi FK'ye Yakala"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "IK'yi FK'ye Yakala"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "Yakalama kapalı"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "Geçeceğiniz kipin kontrollerini yakalar, sonra geçer. Poz sıçramaz"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "%s ögesine yakalandı"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "yakalar: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "Soket"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "soket"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "soket %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "%s üzerine soket eklendi"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "%s konumunda soket"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "%s konumunda soket: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "Buraya Soket"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "Buraya soket"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "Soket türü"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "Soket tarafı"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "Soket: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "soket: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "Soket: başkaları takılır"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "Soketler (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "soketler, eklemler ve örgü ortası. Programın mıknatısı kendi yakalama hedeflerini ekler"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "bir şey"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "Bu ekleme bir şey takılabilir"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "bu dosyada başka bir şeyin adı %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "Uzay"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "Uzay %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "Omurga"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "Omurga"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "Omurga 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "Omurga 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "Omurga 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "Omurga 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "Başlangıç"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "Seçili Kemiklerden Yeni Varlık Başlat"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "Sürükleme ile değil düğmeden başlatıldı: sonraki bir tık varlığı yerleştirir"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "Adım %d / %d"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "%g m adımlar"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "yüzey"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "IK/FK Değiştir (pozu koru)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "Üst Öge Değiştir (pozu koru)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "FK'ye geç"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "FK'ye geç (pozu koru)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "FK'ye Geç (pozu koru)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "IK'ye geç"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "IK'ye geç (pozu koru)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "IK'ye Geç (pozu koru)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "Kuyruk"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "Kuyruk %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "Kuyruk 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "Kuyruk 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "Kuyruk 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "Kuyruk 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "Kuyruk 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "Kuyruk dibi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "Kuyruk Dibi"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "Kuyruk kökü"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "Kuyruk soketi"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "Kuyruk ucu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "Kuyruk Ucu"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "Varlığın resmini çekin: pencerede herhangi bir yerde kare sürükleyin, bırakınca çekilir (Esc veya sağ tık:\niptal)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "Denemeyi (kemikleri, ağırlıkları ve koleksiyonları) kaldırır ve Armatür Varlığı Oluştur'da kaldığınız yere döner"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "hedef: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "hedef: yalnız seçili örgüler (imleç altındaki örgü seçili değil)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "Deneme Bırakma"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "Deneme Bırakma"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "Deneme Bırakma bitti"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "'%s' denemesi kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "'%s' varlığı sınanıyor"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "Yanıt eklemlere adlarını verir ve yerlerini önerir"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "Armatürde kemik yok."
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "Armatür yok"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "armatürün kök kemiği"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "%r varlığı bir armatür değil"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "%r varlığı artık bu dosyada yok"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "%s varlığının yapıldığı kaynak bulunamıyor: yansıtılmadı"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "varlık burada inşa edilemedi ve hiçbir şey değişmedi. Uzuvda başka bir nokta deneyin veya önce örgünün değiştiricilerini uygulayın (ayrıntılar sistem konsolunda)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "%r üzerindeki varlık verisi bozuk, okunamıyor; varlığı armatürün bir kopyasından yeniden yapın"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Varlıkta %d eklem var: bırakmanın yerleştirebilmesi için en az üç gerekir (kök, büküm, uç)."
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Varlıkta %d eklem var: bırakmanın yerleştirebilmesi için en az üç gerekir (kök, büküm, uç)."
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "Varlığın oluşturucusu yok (armatür, tarif veya grafik)."
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "Varlıkta henüz eklem yok. Eklemek için bir kemiğin ucuna tıklayın."
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "Varlığın adı yok. Varlık ayrıntılarında bir ad verin."
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "Varlık bir karakterin köküdür"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "Varlığın raftaki adı"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "imleçte varlığın kendi şekli: lütfen yerleştirin"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "düzenlenen armatürün varlıkları: birini seçmek kemiklerini seçer"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "karakterin armatürü"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "Daha önce kaydedilen kopya (%s) değişmiş veya kullanımda: korunuyor"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "imleç bir yüzün üzerinde değil"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "Dosya bu varlıkla değiştirilir."
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "Grafik oluşturucu bu sürümde yalnız bir bağlantı noktası: ondan hiçbir şey inşa edilmez."
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "Grafik oluşturucu bir düğüm ağacı adı vermiyor. Grafik varlığı düğüm ağacını yanında taşır: ağacın adını oluşturucu verisinde ayarlayın."
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "baş içeri"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "baş dışarı"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "İki armatür varlığı aracının tuşları"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "Varlığın fişinin girdiği soket türü"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "Bu varlığın takıldığı soket türü"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "Varlığın rigde aldığı etiket (Arm.L, Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "bacak gövdenin orta çizgisinde veya üstünden geçiyor (bitişik uyluklar tek bacak sayıldı): burada bacak yok"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "uzuv bu örgüde ölçülmedi"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "Eklem ve soket listesi kenar çubuğunda, Rig sekmesinde"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "örgü ölçülemedi: yeniden örgüleme başarısız. Değiştiricilerini uygulayın veya temizleyip tekrar deneyin"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "örgü verisi bir kitaplıktan geliyor"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "örgü verisi %d nesne tarafından paylaşılıyor"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "örgüde vertex yok: ölçülecek bir şey yok"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "Örgü bağlı değil: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "örgü bağlı değil: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "örgü zaten bu armatüre giydirilmiş"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "Ad ve resim kenar çubuğunda da var. Enter: Varlığı Kaydet"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "Armatür varlığının raftaki adı"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "Diğer zincir bu pozu tam alamıyor: en çok %.1f mm ve %.1f derece sapıyor"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "Eklemlerden çizilen resim Varlığı Kaydet ile geri gelir"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "Fiş hiçbir soket türünü kabul etmiyor. Varlığın takıldığı soketleri seçin."
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "%r fiş eklemi artık eklemlerden biri değil. Fişi yeniden işaretleyin."
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "programın kendi yakalama hedefleri, mıknatısı açık"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "ışın hiçbir örgüye çarpmıyor"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "%s üzerindeki kayıt okunamıyor"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "rigin kök kemiği (omurgası yok)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "rigin ortak kök kemiği; önce inşa edilen varlıklar onun soketlerine taşınır"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "kök, bıraktığınız yerden uzakta"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "kök, gövdenin orta çizgisinde"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "Karakterin kökü: kalçadan boyna"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "omuz alt uçta"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "Soketin bulunduğu gövde tarafı"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "%r soketinin türü yok."
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "%r soketi kaldırılmış bir eklemde duruyor. Soketi kaldırın veya başka ekleme koyun."
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "hedefin ölçeği eşit değil (%.3f, %.3f, %.3f): varlığın kısıtlamaları dünya uzayında çalışır ve esner. Önce hedefin ölçeğini uygulayın (Ctrl+A, Ölçek)."
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "gövde kalır"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "yazılan dosya varlığı içermiyor"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "Bu kemikler zaten '%s' varlığı: Kaydet eklemlerini değiştirir, Varlığı Düzenle korur"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "Bu tutaçlar ve kemikler yaptığınız varlık (İnşa'nın tutaçları sarıdır)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "kalın uç"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "uyluk"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "bu varlık henüz düz karaktere yerleştirilemez"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "Bu varlığın diğer tarafı zaten var"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "Bu varlık tariflerden inşa edilir: salt okunur açılır."
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "Bu varlık salt okunur. Önce Düzenlemek için Kopyala'yı kullanın."
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "Bu varlık kendi dışını gösteriyor"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "bu varlık kitin daha yeni bir sürümüyle yapılmış (sözleşme sürümü %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "bu düz parça yandan görünüyor: size bakan bir parçaya bırakın veya çizim size bakana dek görünümü çevirin"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "Bu grafik varlığı yalnız bütün bir armatür inşa eder: soketlere veya mevcut rige inşa seçeneği sunulmaz."
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "burası arka plan: karakterin bir parçasına bırakın"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "burası arka plan: gövdeye bırakın"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "burası gövde: bir bacak parçasına bırakın"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "burası gövde: bir kol parçasına bırakın"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "bu tür"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "bu örgüde zaten ağırlık var%s: giydirme yeni kemiklerin gruplarını ve bir Armatür değiştirici daha ekler; eski ağırlıklar kalır, örgü üst ögesini korur (üst ögesiz örgü yeni rige bağlanır)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "bu örgüde Ayna değiştirici var: rig yalnız temel yarıyı deforme eder. Önce değiştiriciyi uygulayın (veya uygulanmış kopyada inşa edin)"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "bu örgü kapalı bir yüzey değil: otomatik ağırlıklar dağınık olur"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "bu örgü kitin varsaydığı eksenlerde değil (Z yukarı, omuzlar X boyunca, yüz -Y yönünde): omuzlar X'te %.0f cm, Y'de %.0f cm, Z'de %.0f cm aralıklı. Veriyi değil nesneyi döndürün"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "bu parça zaten bir armatür varlığını izliyor: başka parçaya bırakın"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "bu parça zaten %s içinde: orada tıklayıp çıkarın veya o uzvu kaldırın (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "bu rigde zaten omurga var"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "bu gövde zaten bir armatür varlığını izliyor"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "örgü gövdeye diğer uçtan bağlansa da"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "adlar aksini söylese de"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "diğer uç daha kalın olsa da"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "Varlık olan kemikleri durumuna göre renklendir: kayıtlı, kaydedilmemiş değişiklik, düzenleniyor (Armatür Varlığı Oluştur)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "FK'ye"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "FK'ye"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "IK'ye"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "IK'ye"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "Kitaplığa"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "Örgünün ortasına"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "Ayak parmağı ucu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "Ayak Parmağı Ucu"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "ayak parmağı ucu"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "gövde için çok uzun (%.0f cm, beklenen yaklaşık %.0f cm): bacak veya kollar bölgeye dahil%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "bu varlık için çok uzun (%.0f cm): başka bir uzuv, gövde veya beden"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "gövde için çok kısa (%.0f cm, beklenen yaklaşık %.0f cm): bir uzuv parçası veya baş%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "bu varlık için çok kısa (%.0f cm): el veya ayak gibi bir uç parça; üstündeki uzva ulaşılmıyor"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "bu soketten çok kısa (%.0f cm): uzuv soketten uzağa değil, içine doğru gidiyor. F onu çevirir"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "uzuv için çok kalın (ortanca yarıçap %.0f cm)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "gövde: lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "ağaç"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "Gövde"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "gövde"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "Varlığı sınayın: kendi deneme armatürüne bırakılır (bir uzva, sokete veya örgüye tıklayın). Varlık Oluşturmaya Dön denemeyi kaldırır"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "Kendi kemiklerinizi raf için armatür varlığına çevirin.\nKemikleri seçip Başlat: nedir, nerede bükülür, ne takılır, ad ve resim"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "ters çevrildi: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "ters çevrildi: %s, %s. Lütfen kontrol edin"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "Çimdik"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "İki eklemin adı aynı (%s). Birini yeniden adlandırın."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "Varlık Adımını Geri Al"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "Tutaç Adımını Geri Al"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "Geri alındı (%d kaldı)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "kaydedilmemiş değişiklik"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "üst"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "Bir görüntü dosyasını varlığın resmi olarak kullanır"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "vertex"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "ağırlıklı vertex grupları"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "Bel"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "Bekleyen armatür varlıkları dosyada saklanamıyor: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "Bekleyen armatür varlıkları: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "Bu nedir?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "Bu nedir?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "Bu nedir? Bir resme tıklayın veya Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "Bu nedir? Yanıt eklemlere adlarını verir ve yerlerini önerir"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "Eksik olan"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "Bu sokete ne takılır"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "Varlığın ne olduğu: eklemleri için önerilen adlar ve kullandığı bulucu türe göre belirlenir"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "Tekerlek: varyant"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "Nereye takılır? Ekleme tıklayın (şimdi %s). Shift+tık: buraya bir şey takılır"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "Bırakmanın varlığı örgüye yerleştirmek için kullandığı arama"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "Bırakmanın hangi varyantı inşa edeceği (sürüklerken fare tekerleği değiştirir)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "Bilek"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "Bilek"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "bilek"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "Varlığı varlık kitaplığı klasörünüze <name>.blend olarak yazar. Bir dosya yalnız sorulduktan sonra ve bu varlığı içeriyorsa değiştirilir"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: eksen"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: %s kaldır"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "evet"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "Kendi armatür varlıklarınız: Kitaplığa Kaydet bu klasöre varlık başına bir .blend yazar, raf da onları listeler"
