@@ -7,7 +7,9 @@ Reading flat cutout characters (#7201): a flat character is read as what the art
 
 A "piece" is one flat part of a character: a flat mesh object (a picture plane counts only where its picture is
 visible), or one loose part of such a mesh. Every piece becomes a mask on one grid in the character's plane (u right,
-v up, n toward the viewer). Depth is never guessed from a ray: it is the depth of the pieces.
+v up, n toward the viewer). For a character that leans or lies in its plane the same pieces are laid on a second grid
+turned with the body (Flat.turned), so that "up" and "side" mean the body's own everywhere. Depth
+is never guessed from a ray: it is the depth of the pieces.
 
 Invariants:
   * an object is flat only when EVERY loose part of it is flat (and, to be read, parallel to the plane): a 3D mesh with
@@ -316,6 +318,10 @@ class Flat:
         self.v = up - self.n * (up @ self.n)
         self.v /= np.linalg.norm(self.v)
         self.u = np.cross(self.v, self.n)
+        # +1 when the character's left is towards +u (+X, or the viewer's right where the plane has no X). Kept from the
+        # upright axes: a grid turned with a leaning body must not change which side is called left
+        self.sign = -1.0 if self.u[0] < -0.1 else 1.0
+        self.turn = None          # the body's up in the upright (u, v), on a grid turned with a leaning body
         raw = []
         order = 0
         for ob in scene.objects:
@@ -325,15 +331,24 @@ class Flat:
             if not parts or any(abs(p[2] @ self.n) < PARALLEL for p in parts):
                 continue
             img = image_of(ob)
+            # the picture's visible pixels, taken once: a turned grid is laid from these numbers, without the file
+            am = alpha_mask(img) if (img is not None and img.size[0]) else None
             for k, (vi, ti, _pn, P, tri, uv) in enumerate(parts):
                 order += 1
                 # equal depth: the later object is drawn over the earlier one
                 depth = float(np.mean(P[vi] @ self.n)) + order * 1e-7
-                raw.append((Piece(ob.name, k if len(parts) > 1 else None, depth),
-                           P, tri[ti], uv[ti] if uv is not None else None, img))
+                raw.append((ob.name, k if len(parts) > 1 else None, depth,
+                            P, tri[ti], uv[ti] if uv is not None else None, am if uv is not None else None))
+        self._raw = raw
+        self._lay()
+        TIMES["scene_ms"] = (time.perf_counter() - t0) * 1000.0
+
+    def _lay(self):
+        """the pieces on the grid of the axes u, v"""
+        raw = self._raw
         sides = sorted(max(float(np.ptp(P[t] @ self.u)), float(np.ptp(P[t] @ self.v)))
-                       for _p, P, t, _uv, _i in raw) or [1.0]
-        every = [P[np.unique(t)] for _p, P, t, _uv, _i in raw]
+                       for _o, _k, _d, P, t, _uv, _a in raw) or [1.0]
+        every = [P[np.unique(t)] for _o, _k, _d, P, t, _uv, _a in raw]
         size = 1.0
         # a large picture behind the character must not set the cell size: a 20 m backdrop made cells of 22 mm, too
         # coarse to read a limb
@@ -349,14 +364,48 @@ class Flat:
             size = max(float(np.ptp(all_ @ self.u)), float(np.ptp(all_ @ self.v)))
         self.cell = max(min(CELL_MIN, sides[len(sides) // 2] / CELLS_TYPICAL), size / CELLS_MAX, 1e-6)
         self.pieces = []
-        for piece, P, tri, uv, img in raw:
-            self._raster(piece, P, tri, uv, img)
+        for name, k, depth, P, tri, uv, am in raw:
+            piece = Piece(name, k, depth)
+            self._raster(piece, P, tri, uv, am)
             if piece.mask.sum() >= 12:
                 self.pieces.append(piece)
         self.by_id = {p.id: p for p in self.pieces}
         self._over = {}
         self.cache = {}          # flat_chain's per-scene results (groups, medians)
-        TIMES["scene_ms"] = (time.perf_counter() - t0) * 1000.0
+
+    def turned(self, up):
+        """the same pieces on a grid whose v is `up`, a unit vector in (u, v). Kept with this reading, so it goes stale
+        with it"""
+        key = (round(float(up[0]), 6), round(float(up[1]), 6))
+        kept = self.cache.setdefault("turned", {})
+        if key not in kept:
+            F = Flat.__new__(Flat)
+            F.n, F.sign, F._raw, F.turn = self.n, self.sign, self._raw, key
+            F.v = self.u * key[0] + self.v * key[1]
+            F.v /= np.linalg.norm(F.v)
+            F.u = np.cross(F.v, F.n)
+            F._lay()
+            kept[key] = F
+        return kept[key]
+
+    def axis_of(self, piece):
+        """(centre, covariance) of a piece's area in (u, v). From the triangles where no picture cuts them: they turn
+        exactly with the character, the cells of the grid only to within a cell"""
+        for name, k, _d, P, tri, _uv, am in self._raw:
+            if (name, k) == (piece.obj, piece.part) and am is None:
+                T = self.uv2(P)[tri]
+                e, g = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+                area = np.abs(e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]) / 2
+                if area.sum() <= 0.0:
+                    break
+                c = (T.mean(axis=1) * area[:, None]).sum(axis=0) / area.sum()
+                T = T - c
+                s = T.sum(axis=1)
+                cov = np.einsum("t,tvi,tvj->ij", area, T, T) + np.einsum("t,ti,tj->ij", area, s, s)
+                return c, cov / (12.0 * area.sum())
+        Q = self.cells(piece)
+        c = Q.mean(axis=0)
+        return c, (Q - c).T @ (Q - c) / len(Q)
 
     def uv2(self, P):
         return np.stack([P @ self.u, P @ self.v], axis=-1)
@@ -368,7 +417,7 @@ class Flat:
     def world(self, q, depth):
         return Vector(self.u * q[0] + self.v * q[1] + self.n * depth)
 
-    def _raster(self, piece, P, tri, uv, img):
+    def _raster(self, piece, P, tri, uv, am):
         c = self.cell
         Q = self.uv2(P)
         used = Q[np.unique(tri)]
@@ -380,7 +429,6 @@ class Flat:
         xs = (np.arange(lo[0], hi[0] + 1) + 0.5) * c
         ys = (np.arange(lo[1], hi[1] + 1) + 0.5) * c
         mask = np.zeros((len(ys), len(xs)), bool)
-        am = alpha_mask(img) if (img is not None and uv is not None and img.size[0]) else None
         for t, (a, b, c_) in enumerate(tri):
             A, B, C = Q[a], Q[b], Q[c_]
             mn, mx = np.minimum(np.minimum(A, B), C), np.maximum(np.maximum(A, B), C)
