@@ -7609,6 +7609,67 @@ def km_node_editor_tool_add_reroute(params):
         ]},
     )
 
+def km_graph_editor_tool_select(params, *, fallback):
+    return (
+        _fallback_id("Graph Editor Tool: Tweak", fallback),
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": []},  # the Graph Editor keymap already does click select
+    )
+
+
+def km_graph_editor_tool_select_box(params, *, fallback):
+    return (
+        _fallback_id("Graph Editor Tool: Select Box", fallback),
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            *([] if (fallback and not params.use_fallback_tool) else _template_items_tool_select_actions_simple(
+                "graph.select_box",
+                **(params.select_tweak_event if (fallback and params.use_fallback_tool_select_mouse) else
+                   params.tool_tweak_event),
+                properties=[("tweak", True)],  # ⚠ confirm graph.select_box has a `tweak` property
+            )),
+        ]},
+    )
+
+def km_graph_editor_tool_cursor(params):
+    return (
+        "Graph Editor Tool: Cursor",
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("graph.cursor_set", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
+            ("graph.cursor_set", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG'}, None),
+        ]},
+    )
+
+def km_graph_editor_tool_move(params):
+    return (
+        "Graph Editor Tool: Move",
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("transform.translate", params.tool_tweak_event, {"properties": [("release_confirm", True)]}),
+        ]},
+    )
+
+
+def km_graph_editor_tool_rotate(params):
+    return (
+        "Graph Editor Tool: Rotate",
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("transform.rotate", params.tool_tweak_event, {"properties": [("release_confirm", True)]}),
+        ]},
+    )
+
+
+def km_graph_editor_tool_scale(params):
+    return (
+        "Graph Editor Tool: Scale",
+        {"space_type": 'GRAPH_EDITOR', "region_type": 'WINDOW'},
+        {"items": [
+            ("transform.resize", params.tool_tweak_event, {"properties": [("release_confirm", True)]}),
+        ]},
+    )
+
 
 # ------------------------------------------------------------------------------
 # Tool System (3D View, Generic)
@@ -9348,6 +9409,12 @@ def generate_keymaps(params=None):
         km_node_editor_tool_links_cut(params),
         km_node_editor_tool_links_mute(params),
         km_node_editor_tool_add_reroute(params),
+        *(km_graph_editor_tool_select(params, fallback=fallback) for fallback in (False, True)),
+        *(km_graph_editor_tool_select_box(params, fallback=fallback) for fallback in (False, True)),
+        km_graph_editor_tool_cursor(params),
+        km_graph_editor_tool_move(params),
+        km_graph_editor_tool_rotate(params),
+        km_graph_editor_tool_scale(params),
         km_3d_view_tool_cursor(params),
         km_3d_view_tool_text_select(params),
         *(km_3d_view_tool_select(params, fallback=fallback) for fallback in (False, True)),

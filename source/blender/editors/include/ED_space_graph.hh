@@ -38,4 +38,17 @@ ListBaseT<bAnimListElem> get_editable_fcurves(bAnimContext &ac);
 animfilter::ChannelArena &get_summary_tree(const bContext &C);
 
 }  // namespace ed::graph
+
+/**
+ * BFA moved from graph_intern.hh
+ * Get the keyframe bounds, with added padding, to ensure that the bounds always have a size > 0.
+ * \note it should return total bound-box, filter for selection only can be argument.
+ */
+void get_graph_keyframe_extents(bAnimContext *ac,
+                                float *xmin,
+                                float *xmax,
+                                float *ymin,
+                                float *ymax,
+                                bool do_sel_only,
+                                bool include_handles);
 }  // namespace blender
