@@ -230,8 +230,8 @@ def state(depsgraph, scene, defn, variant, origin, direction, hits, sockets, all
                           allowed=allowed or None)
     if not res["ok"]:
         if res["piece"] is not None and res["piece"].id in have:
-            return no(held_reason(have[res["piece"].id]), F, res["piece"])
-        return no(res["reason"], F, res["piece"])
+            return no(held_reason(have[res["piece"].id]), res["F"], res["piece"])
+        return no(res["reason"], res["F"], res["piece"])
     model = res["model"]
     why = flat_attach.unusable(model)
     if why:
@@ -353,6 +353,7 @@ def _to_root(st, name):
 
 def _spine_state(F, picks, variant, sockets, origin, direction, have=()):
     res = flat_chain.spine(F, picks)
+    F = res["F"]          # turned with the torso when it leans: the joints and pieces below are on that grid
     if not res["ok"]:
         return _refusal(variant, sockets, origin, direction, res["reason"], F, res["piece"])
     torso = res["piece"]
@@ -485,8 +486,11 @@ def settle_pair(model):
     if len(same) != 1 or flat_chain.side_of(same[0]["model"]) != side:
         return
     other = same[0]["model"]
-    sign = -1.0 if model["F"].u[0] < -0.1 else 1.0
-    left = (float(model["joints"][0][0]) - float(other["joints"][0][0])) * sign >= 0
+    F, G = model["F"], other["F"]
+    root = other["joints"][0]
+    if G is not F and (G.turn != F.turn):          # read on another grid: its root in this limb's (u, v)
+        root = F.q_of(G.world(root, 0.0))
+    left = (float(model["joints"][0][0]) - float(root[0])) * F.sign >= 0
     model["side"], other["side"] = ("L", "R") if left else ("R", "L")
     same[0]["side"], same[0]["label"] = other["side"], A.part_label(same[0]["variant"], other["side"])
 

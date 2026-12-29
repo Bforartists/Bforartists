@@ -25,7 +25,9 @@ Invariants:
   * head, face, hair, beard and scarf pieces are no part of an arm or a leg unless the drop is on one of them;
   * round joint pieces, separate fingers and a garment's skin ride with the piece they sit on: they are no segment of
     their own;
-  * strips, rings and outlines are no segment at all.
+  * strips, rings and outlines are no segment at all;
+  * "higher", "lower" and "side" are the body's own: find() and spine() lay the pieces of a leaning or lying character
+    on a grid turned with it (body_up), and the model's F and (u, v) are those of that grid.
 """
 import itertools
 import math
@@ -86,6 +88,18 @@ TRUNK_LOW = 0.75
 TRUNK_THIN = 0.35          # hips, belly and belt are thick pieces next to a hand hanging over them
 # a limb root this close to the torso's middle (share of its half width) does not say left or right by itself
 SIDE_DEAD = 0.1
+# degrees: a body that leans less than this is read on the upright grid (a torso drawn a little askew is not a lean)
+LEAN = 3.0
+# a torso no longer than this x its width has no long axis to go by
+TORSO_AXIS = 1.15
+# the limbs past one end of a torso are its legs only when they are at least this share of all limbs (a tail is not)
+LEG_SHARE = 0.25
+# a leg of a body on all fours leaves the torso at least this much across its long axis (the sine of 30 degrees), from
+# the last thirds of it
+LEG_ACROSS = 0.5
+LEG_AT_END = 0.17
+# a body with its up this far below the horizon (the sine) stands on its head
+ON_HEAD = -0.2
 
 
 def _d(a, b):
@@ -1179,9 +1193,111 @@ def _head_pieces(F, comp, taken):
     return out
 
 
+def four_legs(F, torso, rest, centre, major, minor, headed):
+    """the up of a body on all fours: long pieces leave the torso near both of its ends towards the same side, more of
+    them than towards the other side (a neck and a tail may both point up). None when they do not. headed: a head in
+    line with the torso; then two are not enough, an upright figure has an arm and a leg on one side too."""
+    count = {-1.0: [0, 0], 1.0: [0, 0]}
+    for q in rest:
+        Q = F.shape(q)
+        if is_body(F, q) or Q["length"] <= 1.6 * 2 * Q["half"]:
+            continue
+        n, pts = F.overlap(torso, q)
+        if not n:
+            continue
+        at = pts.mean(axis=0)
+        far = max((e["tip"] for e in Q["ends"]), key=lambda c: _d(c, at)) - at
+        t, across = float((at - centre) @ major) / F.shape(torso)["length"], float(far @ minor)
+        if abs(t) >= LEG_AT_END and abs(across) >= LEG_ACROSS * float(np.linalg.norm(far)):
+            count[1.0 if across > 0 else -1.0][int(t > 0)] += 1
+    for side in (-1.0, 1.0):
+        if min(count[side]) and sum(count[side]) > max(sum(count[-side]), 2 if headed else 0):
+            return -side * minor
+    return None
+
+
+def body_up(F, piece):
+    """the up of the character this piece belongs to, a unit vector in F's (u, v), when it leans or lies; None when it
+    stands upright or nothing says how it lies (no body piece, no limb): then F's own up counts.
+
+    The torso gives the axes, the long pieces (limbs) say which of the four directions is up. Limbs that reach past one
+    end of the torso are the legs of a body that lies along its long axis, however far it is turned; a head on one end
+    says the same more surely. Limbs that hang across the long axis are a body on all fours, or arms only: that turns
+    the grid no further than 45 degrees, so that a dog stays a dog and a lone arm does not lay a torso on its side.
+    Legs at both ends of the torso on one side of it are asked first: a long tail or a thick neck of an animal with
+    short legs outweighs the legs, and would stand it on its tail."""
+    if piece.id in backdrops(F):
+        return None
+    comp = component(F, piece)
+    body = [q for q in bodies(F) if q.id in comp]
+    if not body:
+        return None
+    torso = max(body, key=lambda q: F.shape(q)["area"])
+    centre, cov = F.axis_of(torso)
+    value, vector = np.linalg.eigh(cov)
+    if value[1] < TORSO_AXIS ** 2 * value[0]:
+        return None
+    major, minor = vector[:, 1], vector[:, 0]
+    S = F.shape(torso)
+    rest = [F.by_id[i] for i in comp if i != torso.id and i not in backdrops(F)]
+    limbs = [(F.shape(q)["area"], F.shape(q)["centre"] - centre) for q in rest
+             if not is_body(F, q) and F.shape(q)["length"] > 1.6 * 2 * F.shape(q)["half"]]
+    if not limbs:
+        return None
+    heads = set()
+    for q in rest:
+        Q = F.shape(q)
+        d = Q["centre"] - centre
+        # an oval head, or one on a neck, counts as well: only a long piece is a limb. Not as far off as the feet are
+        if (Q["length"] <= 1.6 * 2 * Q["half"] and Q["area"] >= 0.1 * S["area"]
+                and 0.4 * S["length"] < abs(float(d @ major)) < 1.1 * S["length"]
+                and abs(float(d @ minor)) < 0.5 * S["half"]):
+            heads.add(1.0 if d @ major > 0 else -1.0)
+    headed = len(heads) == 1
+    four = four_legs(F, torso, rest, centre, major, minor, headed)
+    if four is not None and four[1] >= math.cos(math.radians(45.0)):
+        # flat enough to be read as on all fours without a turn: turned, a tail can come to lie higher than the head
+        return None if facing(F, torso) or four[1] > math.cos(math.radians(LEAN)) else four
+    lean = sum(a * d for a, d in limbs) / sum(a for a, _d in limbs)
+    along, across = float(lean @ major), float(lean @ minor)
+    if abs(along) >= abs(across):
+        # the area of the limbs that lie past the end of the torso on each side
+        past = {s: sum(a for a, d in limbs if s * float(d @ major) > max(0.5 * S["length"], abs(float(d @ minor))))
+                for s in (-1.0, 1.0)}
+        down = -heads.pop() if headed else max(past, key=past.get)
+        if past[down] < LEG_SHARE * sum(a for a, _d in limbs):
+            return None
+        up = -down * major
+        # raised arms on a figure without legs look like legs on a figure standing on its head: only a head tells the
+        # two apart, without one the world's up decides
+        if up[1] < ON_HEAD and not headed:
+            up = -up
+    else:
+        up = minor * (-1.0 if across > 0 else 1.0)
+        if up[1] < math.cos(math.radians(45.0)):
+            return None
+    return None if up[1] > math.cos(math.radians(LEAN)) else up
+
+
+def own_reading(F, piece):
+    """F, or the reading on the grid turned with the leaning character this piece belongs to"""
+    if F.turn is not None:
+        return F
+    # kept in the reading: asked at every mouse move, and the torso's axis is worked out from all its triangles
+    kept = F.cache.setdefault("up", {})
+    if piece.id not in kept:
+        kept[piece.id] = body_up(F, piece)
+    up = kept[piece.id]
+    if up is None:
+        return F
+    T = F.turned(up)
+    return T if piece.id in T.by_id else F
+
+
 def side_of(model, sure=False):
-    """L or R of the character: its left is +X (or the viewer's right where the plane has no X). The root is compared
-    with the torso's middle; dead on it (a side view) the draw order decides; without a torso, the middle of all the
+    """L or R of the character: its left is +X (or the viewer's right where the plane has no X) when it stands, and
+    turns with it when it leans or lies (F.sign, F.u). The root is compared with the torso's middle; dead on it (a side
+    view) the draw order decides; without a torso, the middle of all the
     character's pieces (else a left leg near the middle is called right until a spine exists). sure: None instead of
     a side that only the draw order says. `side` in the model is what a pair of limbs settled (flat_ui.settle_pair)."""
     if model.get("side"):
@@ -1194,13 +1310,15 @@ def side_of(model, sure=False):
         # depth (near or far)
         end = "Front" if float(model["joints"][0][0] - F.shape(torso)["centre"][0]) * front > 0 else "Hind"
         ahead = F.u * front
-        left_is_near = float(np.cross((0.0, 0.0, 1.0), ahead) @ F.n) > 0
+        # the up of the animal: the world's, except on a grid turned with a leaning one
+        up = F.v if F.turn is not None else (0.0, 0.0, 1.0)
+        left_is_near = float(np.cross(up, ahead) @ F.n) > 0
         near = max(F.by_id[i].depth for i in model["chosen"]) > torso.depth
         return end + (".L" if near == left_is_near else ".R")
     body = [q for q in bodies(F) if q.id in model["comp"]]
     if not model["joints"]:
         return None
-    sign = -1.0 if F.u[0] < -0.1 else 1.0
+    sign = F.sign
     root = float(model["joints"][0][0])
     if body:
         q = max(body, key=lambda q: F.shape(q)["area"])
@@ -1263,10 +1381,14 @@ def two_legs(F, piece, point):
 
 
 def find(F, hits, variant, names, leg, flip=False, excluded=(), allowed=None):
-    """-> dict(ok=True, model) or dict(ok=False, reason, piece). hits: Flat.pick_all of the drop ray (not empty).
+    """-> dict(ok=True, model) or dict(ok=False, reason, piece, F). F of the model or the refusal is the reading the
+    answer is in (own_reading), not always the one asked with. hits: Flat.pick_all of the drop ray (not empty).
 
     Asked at every mouse move and milliseconds to work out, so it is kept in the reading (which is made again when the
     scene changes). The model handed out is a copy: corrections change it."""
+    T = own_reading(F, choose_under_cursor(F, hits, leg))
+    if T is not F:
+        F, hits = T, [(t, T.by_id[p.id], x) for t, p, x in hits if p.id in T.by_id]
     piece = choose_under_cursor(F, hits, leg)
     point = next(x for _t, q, x in hits if q is piece)
     one = bool(leg and len(F.pieces) > 1 and two_legs(F, piece, point))
@@ -1277,7 +1399,7 @@ def find(F, hits, variant, names, leg, flip=False, excluded=(), allowed=None):
         kept[key] = _find(F, piece, one, variant, names, leg, flip, excluded, allowed)
     res = kept[key]
     if not res["ok"]:
-        return dict(res)
+        return dict(res, F=F)
     m = res["model"]
     return dict(ok=True, model=dict(m, chosen=list(m["chosen"]), override=dict(m["override"]),
                                     clicked=dict(m["clicked"]), slots=[list(s) for s in m["slots"]],
@@ -1387,20 +1509,22 @@ def set_from(model, state):
 # --------------------------------------------------------------------------------------------- the torso (Spine)
 def spine(F, hits):
     """a flat torso: hips to neck along its height, sockets where the limbs' pieces join it -> dict(ok, joints2d,
-    sockets, piece) or dict(ok=False, reason, piece)"""
+    sockets, piece, F) or dict(ok=False, reason, piece, F); F is the reading the answer is in (own_reading)"""
     hits = [h for h in hits if h[1].id not in backdrops(
         F)]          # the background is the largest thing under the cursor
     if not hits:
-        return dict(ok=False, reason=rpt_("this is the background: drop on the torso"), piece=None)
+        return dict(ok=False, reason=rpt_("this is the background: drop on the torso"), piece=None, F=F)
     piece = max((h[1] for h in hits), key=lambda p: F.shape(p)["area"])
+    F = own_reading(F, piece)          # a leaning or lying torso: its own up and side
+    piece = F.by_id[piece.id]
     S = F.shape(piece)
     if S["half"] < 1.5 * median_half(F) and len(F.pieces) > 1 and not is_hub(F, piece):
-        return dict(ok=False, reason=rpt_("drop the spine on the torso piece"), piece=piece)
+        return dict(ok=False, reason=rpt_("drop the spine on the torso piece"), piece=piece, F=F)
     if len(F.pieces) == 1:
         return dict(
             ok=False,
             reason=rpt_("one picture of a whole figure: the torso has to be a piece of its own"),
-            piece=piece)
+            piece=piece, F=F)
     front = facing(F, piece)
     if front:
         return lying_spine(F, piece, front)
@@ -1438,7 +1562,7 @@ def spine(F, hits):
             found[key] = (Q["area"], e["c"])
     for key, (_a, c) in found.items():
         sock[key] = c
-    return dict(ok=True, joints=pts, sockets=sock, piece=piece, half=S["half"])
+    return dict(ok=True, joints=pts, sockets=sock, piece=piece, half=S["half"], F=F)
 
 
 def lying_spine(F, piece, front):
@@ -1462,4 +1586,4 @@ def lying_spine(F, piece, front):
     sock = dict(neck=at(end, 0.5))
     for key, v in (("shoulder", hi - 0.15 * L), ("hip", lo + 0.15 * L)):
         sock[key + "_L"] = sock[key + "_R"] = at(v, 0.3)
-    return dict(ok=True, joints=pts, sockets=sock, piece=piece, half=S["half"], front=front)
+    return dict(ok=True, joints=pts, sockets=sock, piece=piece, half=S["half"], front=front, F=F)

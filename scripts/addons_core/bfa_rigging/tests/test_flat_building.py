@@ -25,7 +25,7 @@ from kit_tool import A, DATA, Vector, bpy, check, drop, np, section
 import bmesh
 from mathutils import Matrix
 
-from bfa_rigging import flat, flat_ui, mirror
+from bfa_rigging import flat, flat_chain, flat_ui, keep, mirror
 
 with open(os.path.join(DATA, "flat_expected.json"), encoding="utf-8") as _f:
     EXPECTED = json.load(_f)
@@ -304,6 +304,43 @@ def build_and_pose():
         check("%s plugs into the spine" % limb, root is not None and root.parent is not None
               and root.parent.name == socket, parent=root and root.parent and root.parent.name)
     forearm_turns("separate pieces")
+
+
+@section
+def build_leaning():
+    """a figure lying in its plane builds the same bones, parented the same way, and its pieces follow the same bones"""
+    made = {}
+    for degrees in (0, 20, -90):
+        M = Matrix.Rotation(math.radians(degrees), 4, 'Y')
+
+        def lean():
+            for o in pieces():
+                o.matrix_world = M @ o.matrix_world
+        open_flat(prepare=lean)
+        add("spine", M @ TORSO)
+        for limb in LIMBS:
+            add(limb, M @ middle(limb))
+        # what a file keeps of a waiting limb brings it back on the same grid
+        part = of(A.pending_new()[1]["label"])
+        back = keep._part_from(bpy.context, json.loads(json.dumps(keep._part_record(part))))
+        flat_chain.recompute(back["model"])
+        miss = max(float(np.linalg.norm(a - b)) for a, b in zip(flat_ui.world_joints(back["model"]),
+                                                                flat_ui.world_joints(part["model"])))
+        check("%d degrees: a waiting limb read back from the file has its joints" % degrees, miss < 1e-5,
+              mm=round(miss * 1000, 3))
+        kit.build_all()
+        rig = bpy.context.edit_object
+        bones = {b.name: b.parent.name if b.parent else None for b in rig.data.edit_bones}
+        how = {o.name: (o.parent == rig, o.parent_type, o.parent_bone, sorted(g.name for g in o.vertex_groups))
+               for o in pieces()}
+        made[degrees] = bones, how
+    bones, how = made[0]
+    for degrees in (20, -90):
+        other, held = made[degrees]
+        check("%d degrees: the same bone names and parenting as upright" % degrees, other == bones,
+              differ=sorted(set(other.items()) ^ set(bones.items()))[:8])
+        check("%d degrees: every piece follows the same bone" % degrees, held == how,
+              differ=[n for n in how if how[n] != held.get(n)])
 
 
 @section

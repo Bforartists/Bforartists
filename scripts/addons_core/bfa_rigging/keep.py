@@ -118,6 +118,8 @@ def _part_record(p):
     rec = dict(part=_enc(out, model), prep=prep)
     if model is not None:
         rec["n"] = [float(c) for c in model["F"].n]
+        if model["F"].turn is not None:          # its (u, v) are those of a grid turned with a leaning body
+            rec["up"] = list(model["F"].turn)
         rec["model"] = _enc({k: v for k, v in model.items() if k != "F"}, None)
     rec["state"] = _enc(st, model)
     return rec
@@ -130,6 +132,8 @@ def _part_from(context, rec):
         from . import flat
         model = _dec(rec["model"], None)
         model["F"] = flat.scene_of(context.evaluated_depsgraph_get(), context.scene, rec["n"])
+        if "up" in rec:          # no "up": read on the upright grid, as an upright limb and older files are
+            model["F"] = model["F"].turned(rec["up"])
         have = {p.id for p in model["F"].pieces}
         if any(i not in have for i in model.get("chosen", ())):
             raise ValueError(rpt_("its pictures are gone or changed"))

@@ -226,6 +226,67 @@ def mirrored():
         check("mirrored %s is on the other side" % limb, flat_chain.side_of(m) != limb[-1], side=flat_chain.side_of(m))
 
 
+# degrees the figure is turned in its own plane: both ways, and on its head
+LEANS = (0, 5, -5, 11, -11, 20, -20, 45, -45, 90, -90, 180)
+TOL_LEAN = 0.001          # metres, a joint of the leaning figure against the turned upright one
+
+
+@section
+def leaning():
+    """a figure that leans or lies in its plane is read as the upright one, turned: left and right, the root ends and
+    every joint follow the body, not the world. Upside down too: it is the same drawing, and its left hand stays its
+    left"""
+    for degrees in LEANS:
+        objs = open_flat()
+        M = Matrix.Rotation(math.radians(degrees), 4, 'Y')
+        for o in objs.values():
+            o.matrix_world = M @ o.matrix_world
+        bpy.context.view_layer.update()
+        for limb in LIMBS:
+            tag = "%d degrees: %s" % (degrees, limb)
+            _F, res = read_limb(limb, M)
+            if not check(tag + " is read", res["ok"], reason=res.get("reason")):
+                continue
+            m = res["model"]
+            check(tag + " side", flat_chain.side_of(m) == limb[-1], side=flat_chain.side_of(m))
+            miss = off(world(m["F"], m["joints"]), as_world(READ[limb]["joints"]), M)
+            check(tag + " joints turned with the figure, root first", len(m["joints"]) == 4 and miss <= TOL_LEAN,
+                  mm=round(miss * 1000, 2))
+            check(tag + " pieces", m["chosen"] == READ[limb]["chosen"] and m["slots"] == READ[limb]["slots"]
+                  and m["ask"] == [], chosen=m["chosen"], ask=m["ask"])
+        n = tuple((M.to_3x3() @ Vector(NORMAL)).normalized())
+        F = reading(n)
+        res = flat_chain.spine(F, F.pick_all(M @ Vector((0.0, -20.0, 1.2)), (0.0, 1.0, 0.0)))
+        tag = "%d degrees: spine" % degrees
+        if not check(tag + " is read", res["ok"] and not res.get("front"), reason=res.get("reason")):
+            continue
+        want = READ["spine"]
+        miss = off(world(res.get("F", F), res["joints"]), as_world(want["joints"]), M)
+        check(tag + " joints turned with the figure", miss <= TOL_LEAN, mm=round(miss * 1000, 2))
+        miss = max(off(world(res.get("F", F), [res["sockets"][k]]), as_world([q]), M)
+                   for k, q in want["sockets"].items())
+        check(tag + " sockets on the same sides", miss <= TOL_LEAN, mm=round(miss * 1000, 2))
+
+
+@section
+def upright_grid_kept():
+    """what says nothing about a lean leaves the world's up in charge: an upright figure, a lone limb, a torso with arms
+    only"""
+    open_flat()
+    F = reading()
+    check("the upright figure is read on the upright grid",
+          all(flat_chain.own_reading(F, p) is F for p in F.pieces))
+    for gone, tag in ((("thigh", "shin", "foot"), "no legs"), (("thigh", "shin", "foot", "head"), "no legs, no head"),
+                      (("torso", "head"), "no torso")):
+        objs = open_flat()
+        for name, o in objs.items():
+            if name.split(".")[0] in gone:
+                bpy.data.objects.remove(o)
+        bpy.context.view_layer.update()
+        F = reading()
+        check("%s: the upright grid" % tag, all(flat_chain.own_reading(F, p) is F for p in F.pieces))
+
+
 @section
 def missing_limb():
     objs = open_flat()
@@ -299,6 +360,73 @@ def join(objects):
     return objects[0]
 
 
+def strip(name, a, b, r, y):
+    """a flat piece with round ends from a to b (x, z), at a depth of its own"""
+    a, b = np.array(a, float), np.array(b, float)
+    d = (b - a) / np.linalg.norm(b - a)
+    side = np.array((-d[1], d[0]))
+    turns = [math.pi * k / 10 for k in range(11)]
+    pts = [a + side * r * math.cos(t) - d * r * math.sin(t) for t in turns]
+    pts += [b - side * r * math.cos(t) + d * r * math.sin(t) for t in turns]
+    return mesh_object(name, [(x, y, z) for x, z in pts], [tuple(range(len(pts)))])
+
+
+@section
+def standing_bodies_kept():
+    """what a turned reading must not take for a lean: an animal with short legs and a long heavy tail, and raised arms
+    on a figure without legs or without a head"""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    strip("torso", (0.0, 0.35), (1.1, 0.35), 0.2, 0.0)
+    strip("tail", (-0.15, 0.35), (-1.0, 0.2), 0.06, 0.03)
+    strip("neck", (1.19, 0.39), (1.42, 0.5), 0.11, 0.02)
+    strip("head", (1.42, 0.5), (1.52, 0.52), 0.12, 0.01)
+    for name, x, y in (("front near", 1.1, -0.05), ("front far", 1.0, 0.05), ("hind near", 0.1, -0.04),
+                       ("hind far", 0.0, 0.06)):
+        strip(name + " thigh", (x, 0.29), (x + 0.02, 0.16), 0.05, y)
+        strip(name + " shin", (x + 0.02, 0.16), (x, 0.05), 0.04, y - 0.001)
+    bpy.context.view_layer.update()
+    F = reading()
+    check("a low animal: the upright grid", all(flat_chain.own_reading(F, p) is F for p in F.pieces))
+    for name, x, side in (("front near", 1.1, "Front.R"), ("hind far", 0.0, "Hind.L")):
+        hits = [h for h in F.pick_all((x + 0.01, -20.0, 0.2), (0.0, 1.0, 0.0)) if h[1].obj.startswith(name)]
+        res = flat_chain.find(F, hits, "leg", NAMES["leg"], True)
+        got = flat_chain.side_of(res["model"]) if res["ok"] else res["reason"]
+        check("a low animal: %s is %s" % (name, side), got == side, got=got)
+
+    for tag, low, legs, head in (("a robe", 0.5, False, True), ("no head", 0.95, True, False)):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        strip("torso", (0.0, low), (0.0, 1.45), 0.2, 0.0)
+        if head:          # an oval one on a neck, so that it does not touch the torso
+            strip("neck", (0.0, 1.6), (0.0, 1.78), 0.05, 0.02)
+            strip("head", (0.0, 1.88), (0.0, 2.04), 0.13, -0.03)
+        for s in (1, -1):
+            strip("arm %d" % s, (0.17 * s, 1.45), (0.3 * s, 1.85), 0.08, -0.05)
+            strip("forearm %d" % s, (0.3 * s, 1.85), (0.36 * s, 2.2), 0.07, -0.051)
+            if legs:
+                strip("thigh %d" % s, (0.1 * s, 0.9), (0.11 * s, 0.65), 0.05, -0.04)
+                strip("shin %d" % s, (0.11 * s, 0.65), (0.11 * s, 0.4), 0.04, -0.041)
+        bpy.context.view_layer.update()
+        F = reading()
+        res = flat_chain.find(F, F.pick_all((0.235, -20.0, 1.65), (0.0, 1.0, 0.0)), "arm", NAMES["arm"], False)
+        got = flat_chain.side_of(res["model"]) if res["ok"] else res["reason"]
+        check("raised arms, %s: left stays left" % tag, got == "L" and res["model"]["F"] is F, got=got)
+
+
+@section
+def the_lean_is_kept():
+    """the body's axis is worked out from every triangle of the torso: once for a reading, not at every mouse move"""
+    open_flat()
+    F = reading()
+    was, asked = flat_chain.body_up, []
+    flat_chain.body_up = lambda F, piece: asked.append(piece.id) or was(F, piece)
+    try:
+        for _ in range(5):
+            read_limb("arm.L", F=F)
+    finally:
+        flat_chain.body_up = was
+    check("the lean of a piece is asked once", asked == ["upper_arm.L"], asked=asked)
+
+
 @section
 def bodies_are_not_flat():
     body = K.open_body3d()
@@ -357,17 +485,9 @@ def flat_stays_flat():
                 continue
             # the plane's own axes are not the figure's: compare what does not depend on them, the lengths of the
             # segments and the distance of each joint from the known one
-            pts = [M.inverted() @ p for p in world(F, res["model"]["joints"])]
+            # this plane holds the figure leaning by 11 degrees: the joints are on the grid turned with it
+            pts = [M.inverted() @ p for p in world(res["model"]["F"], res["model"]["joints"])]
             each = [math.hypot(p.x - w[0], p.z - w[2]) for p, w in zip(pts, KNOWN[limb].values())]
-            if tag == "in a tilted plane":
-                # A straight limb gets its middle joint nudged off the line from root to end, away from the body as
-                # seen with the world's up. In a drawing that leans in its plane (this one does, by 11 degrees) the
-                # nudge can go to the other side of that line: the joint is then the recorded one mirrored on the line,
-                # and nowhere else.
-                a, b, c = (np.array(q) for q in READ[limb]["joints"][:3])
-                ax = (c - a) / np.linalg.norm(c - a)
-                other = 2.0 * (a + ax * float((b - a) @ ax)) - b
-                each[1] = min(each[1], math.hypot(pts[1].x - other[0], pts[1].z - other[1]))
             check("%s: %s joints" % (tag, limb), max(each) <= TOL_KNOWN, mm=[round(d * 1000, 1) for d in each])
 
     objs = open_flat()
