@@ -661,6 +661,10 @@ struct AssemblyRig {
  * assembly.
  * BFA - `group_small` ("Group Small Parts"): tiny loose parts count as one with the larger part
  * they sit on (see #group_small_shells in the .cc).
+ * BFA - `whole_objects` (Shape Prop, #7373): first vertex of some objects and the end of the last
+ * one. Each of these objects is one part, however many loose pieces it has.
+ * BFA - `most_parts` (Shape Prop, #7373): `group_small` goes on with larger parts while more than
+ * this many are left, and more than that is no assembly. 0 for no limit.
  */
 bool detect_assembly(const TriMeshRef &mesh,
                      float diagonal,
@@ -668,7 +672,9 @@ bool detect_assembly(const TriMeshRef &mesh,
                      Assembly &r_assembly,
                      int patches_merged = 0,
                      bool rigid_choice = false,
-                     bool group_small = false);
+                     bool group_small = false,
+                     Span<int> whole_objects = {},
+                     int most_parts = 0);
 
 /**
  * BFA - pieces and presets (#7373): the tree a person would build over separate parts, from the

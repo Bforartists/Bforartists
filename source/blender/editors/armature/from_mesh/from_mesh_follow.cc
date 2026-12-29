@@ -30,6 +30,7 @@
 #include <cstdint>
 #include <limits>
 
+#include "BLI_bounds.hh"
 #include "BLI_map.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_matrix.hh"
@@ -321,22 +322,37 @@ FollowPlace FollowBody::place(const FollowShape &shape, const float3 &origin) co
   if (hi.z <= lowest_ + FLOOR_TOP && math::min(hi.x - lo.x, hi.y - lo.y) >= FLOOR_WIDTH) {
     return FollowPlace::Floor;
   }
+  return is_near(points, shape.tris) ? FollowPlace::Near : FollowPlace::Far;
+}
+
+bool FollowBody::is_near(const Span<float3> points, const Span<int3> tris) const
+{
   for (const float3 &p : points) {
     if (bvh_->nearest(p, FAR_DISTANCE).tri >= 0) {
-      return FollowPlace::Near;
+      return true;
     }
   }
   /* Large faces can pass near the body with every corner far away. */
-  if (!shape.tris.is_empty()) {
-    const SurfaceBVH object_bvh(points, shape.tris);
+  if (!tris.is_empty()) {
+    const SurfaceBVH object_bvh(points, tris);
     const int stride = std::max(1, int(positions_.size()) / BODY_SAMPLES);
     for (int i = 0; i < positions_.size(); i += stride) {
       if (object_bvh.nearest(positions_[i], FAR_DISTANCE).tri >= 0) {
-        return FollowPlace::Near;
+        return true;
       }
     }
   }
-  return FollowPlace::Far;
+  return false;
+}
+
+bool FollowBody::is_foot(const FollowShape &shape) const
+{
+  const Vector<float3> points = local_points(shape.points);
+  if (points.is_empty() || place(shape, float3(0.0f)) != FollowPlace::Floor) {
+    return false;
+  }
+  const Bounds<float3> box = *bounds::min_max(points.as_span());
+  return math::distance(box.min, box.max) < 1.0f && is_near(points, shape.tris);
 }
 
 bool FollowBody::touches(const Span<float3> points) const

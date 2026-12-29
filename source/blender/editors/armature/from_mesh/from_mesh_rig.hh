@@ -40,7 +40,8 @@ namespace blender::ed::armature::from_mesh {
  * \{ */
 
 /* BFA - Blocks (#7373): box-like parts cut from one mesh, see from_mesh_blocks.cc. */
-enum class Shape : int { Auto = 0, Limbs = 1, Blob = 2, Pieces = 3, Blocks = 4 };
+/* BFA - Prop (#7373): the user says it is a made thing, see `analyse_rig_prop`. */
+enum class Shape : int { Auto = 0, Limbs = 1, Blob = 2, Pieces = 3, Blocks = 4, Prop = 5 };
 enum class Spacing : int { Auto = 0, Even = 1, Follow = 2 };
 enum class RootMode : int { Lowest = 0, Thickest = 1, Cursor = 2 };
 
@@ -135,8 +136,14 @@ struct AnalysisInput {
    * BFA - face extras (#7373): the triangles of the other selected meshes, empty below Detail
    * High. No bone of the body comes from them; eyes that are objects of their own are looked for
    * here.
+   *
+   * With Shape Prop (#7373) they are the other objects that are parts of the thing instead, at
+   * every Detail: `others_offsets` is the first vertex of each in `others` and the total at the
+   * end, `others_names` their names.
    */
   TriMeshRef others;
+  Span<int> others_offsets;
+  Span<std::string> others_names;
   /** BFA - set by #analyse_rig itself: the center lines this run has made already (#7373). */
   CentreMemo *memo = nullptr;
 };
@@ -344,6 +351,8 @@ struct RigResult {
   /** Only for assemblies of rigid parts: bone index per vertex of the gathered mesh, else empty.
    */
   Vector<int> vertex_bone;
+  /** BFA - Prop (#7373): the bone of every object of AnalysisInput::others_offsets. */
+  Vector<int> other_bones;
   /** BFA - rigid parts: the pieces rig was made because Weights is Rigid (summary line). */
   bool pieces_for_rigid_weights = false;
   /** BFA - large to small Blob (#7373): Blob was wanted, the thin shape was built as Limbs and
@@ -370,6 +379,11 @@ struct RigResult {
   bool blocks_by_auto = false;
   /** BFA - the Auto rule that chose the shape (summary line). */
   AutoRule auto_rule = AutoRule::None;
+  /** BFA - few bones for props (#7373): the small rig of a made thing, Detail still counts. */
+  bool prop = false;
+  /** BFA - few bones for props (#7373): it hangs, so the root bone is where it hangs from and not
+   * on the ground below it. */
+  bool hangs = false;
   /** BFA - the center line is the thinned one, which no choice of the Shape option gives. */
   bool thinned_line = false;
   /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs

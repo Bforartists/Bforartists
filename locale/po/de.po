@@ -75980,3 +75980,19 @@ msgstr "Transformation anwenden: übersprungen für %s - ein Modifikator würde 
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Transformation anwenden: Rotation von %s beibehalten - X spiegeln braucht sie"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Requisite"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Einige Knochen, um ein Objekt zu bewegen und seine Teile zu schwenken, ohne Glieder (Möbel, Werkzeuge, Fahrzeuge)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Form: Requisite"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Form: Requisite - einige geänderte Optionen gelten nicht"

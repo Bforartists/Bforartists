@@ -186053,3 +186053,19 @@ msgstr "Zastosuj transformację: pominięto %s - modyfikator zmieniłby swój wy
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Zastosuj transformację: zachowano obrót %s - wymaga go Lustro X"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Rekwizyt"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Kilka kości do przesuwania obiektu i obracania jego części, bez kończyn (meble, narzędzia, pojazdy)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Kształt: Rekwizyt"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Kształt: Rekwizyt - niektóre zmienione opcje nie mają zastosowania"

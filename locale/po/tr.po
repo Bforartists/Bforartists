@@ -138966,3 +138966,19 @@ msgstr "Dönüşümü Uygula: %s atlandı - bir değiştiricinin sonucu değişi
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Dönüşümü Uygula: %s döndürmesi korundu - X Aynası buna ihtiyaç duyuyor"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Aksesuar"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Bir nesneyi taşımak ve parçalarını döndürmek için birkaç kemik, uzuv yok (mobilyalar, aletler, araçlar)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Şekil: Aksesuar"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Şekil: Aksesuar - değiştirilen bazı seçenekler uygulanmaz"
