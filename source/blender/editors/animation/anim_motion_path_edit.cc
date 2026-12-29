@@ -31,6 +31,12 @@
  * that does not reproduce the cached point is not trusted: the bone is moved by something else
  * (constraint, driver, NLA) and the edit is refused.
  *
+ * Motion View never changes a key the artist cannot see. An edit of the selection takes only the
+ * selected keys a path shows (#ShownKeys), and the smooth brush only the frames a path shows, on
+ * paths drawn in full and on the one the stroke starts on. Keep that when adding an edit: the
+ * Action and the cache both hold more keys than the view draws. (A kept key beside a moved one
+ * still gets the handle of the segment between them adjusted, as in every editor.)
+ *
  * Invariants: see ED_anim_motion_path.hh. In addition: handles are never recalculated after a
  * handle drag, a timing edit or a cancel; after a value edit they are, and key times are then put
  * back.
@@ -39,6 +45,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <optional>
 #include <string>
 
 #include <fmt/format.h>
@@ -1144,6 +1151,55 @@ Object *object_by_name(Main *bmain, const std::string &name)
   return id_cast<Object *>(BKE_libblock_find_name(bmain, ID_OB, name.c_str()));
 }
 
+/**
+ * The selected keys that an edit of the selection may change. Motion View never changes a key the
+ * artist cannot see: a selected key counts only where a path of its column is shown in this view
+ * and its frame is inside the frames of that path. Max Frames and "Around Frame" cut a path to a
+ * window, the keys outside stay selected in the Action but are not drawn. Selected keys of faint
+ * paths are drawn as marks, they count. Every edit that works on the selection (drag, time slip,
+ * delete, handle type) takes its keys from here.
+ *
+ * Without a snapshot nothing of Motion View is drawn at all (scripts in background mode, where it
+ * does not run): the operators then work on the whole selection, as any operator does.
+ */
+class ShownKeys {
+  std::shared_ptr<const Snapshot> snapshot_ = snapshot_get();
+  /** Objects this view draws. Without a view (a script in background) nothing is hidden. */
+  std::optional<Set<uint32_t>> visible_;
+
+ public:
+  ShownKeys(const bContext *C)
+  {
+    if (CTX_wm_window(C) && CTX_wm_view3d(C)) {
+      visible_ = view_visible_objects(C);
+    }
+  }
+
+  Set<int> selected(Object &ob, const std::string &bone) const
+  {
+    Set<int> result;
+    const Set<int> selected = column_selected_frames(ob, bone);
+    if (!snapshot_) {
+      return selected;
+    }
+    if (selected.is_empty() || (visible_ && !visible_->contains(ob.id.session_uid))) {
+      return result;
+    }
+    for (const std::shared_ptr<const PathData> &path : snapshot_->paths) {
+      if (path->object_uid != ob.id.session_uid || path->bone != bone) {
+        continue;
+      }
+      for (const int frame : selected) {
+        if (frame >= path->frame_start && frame < path->frame_start + int(path->positions.size()))
+        {
+          result.add(frame);
+        }
+      }
+    }
+    return result;
+  }
+};
+
 /** Set the flags of all keys of the column at the frames. Returns true when a flag changed. */
 bool column_select_set(Object &ob,
                        const std::string &bone,
@@ -1514,8 +1570,9 @@ bool insert_key_on_curve(FCurve &fcu, const int frame, std::string &r_reason)
 Vector<KeyRef> selected_refs(bContext *C)
 {
   Vector<KeyRef> refs;
+  const ShownKeys shown(C);
   for (const Column &column : shown_columns(C)) {
-    for (const int frame : column_selected_frames(*column.ob, column.bone)) {
+    for (const int frame : shown.selected(*column.ob, column.bone)) {
       refs.append({column.ob->id.name + 2, column.bone, frame});
     }
   }
@@ -1666,6 +1723,9 @@ struct SmoothKey {
   float3 pos = float3(0.0f);
   /** False: the pose of the frame was not cached, the key stays. */
   bool have = false;
+  /** The path shows the frame. The cache keeps more frames than the path shows (Max Frames, Around
+   * Frame): a key out of sight only counts as a neighbour, the brush never changes it. */
+  bool shown = false;
   /** From before the stroke, for the model. */
   mc::PosePtr pose;
   Channels values;
@@ -2146,6 +2206,22 @@ void neighbour_frames(
   }
 }
 
+/**
+ * The frames a slip moves on the column of \a column: those of its targets, collected when the
+ * drag started (#ShownKeys). Not the selection of the column: a selected key outside the shown
+ * frames stays, and is a neighbour like any key that stays.
+ */
+Set<int> slip_frames(const EditSession &session, const Target &column)
+{
+  Set<int> frames;
+  for (const Target &target : session.targets) {
+    if (target.object_uid == column.object_uid && target.bone == column.bone) {
+      frames.add(target.frame);
+    }
+  }
+  return frames;
+}
+
 /** The range of frames a slip can move the selected keys by, over all curves at once: a curve
  * that lags behind would pull the channels apart. */
 bool slip_range(bContext *C, EditSession &session, std::string &r_error)
@@ -2161,7 +2237,7 @@ bool slip_range(bContext *C, EditSession &session, std::string &r_error)
     if (!ob) {
       continue;
     }
-    const Set<int> selected = column_selected_frames(*ob, target.bone);
+    const Set<int> selected = slip_frames(session, target);
     for (const FCurve *fcu : column_curves(*ob, target.bone)) {
       if (BKE_fcurve_is_protected(*fcu) || fcu->fpt) {
         r_error = TIP_("A channel is locked");
@@ -2361,8 +2437,10 @@ EditSessionPtr edit_begin(
   }
 
   if (ELEM(kind, EditKind::Move, EditKind::Slip) && choice::MOVE_ACROSS_PATHS) {
+    /* The other selected keys move along, those the artist sees (#ShownKeys). */
+    const ShownKeys shown(C);
     for (const Column &column : shown_columns(C)) {
-      for (const int frame : column_selected_frames(*column.ob, column.bone)) {
+      for (const int frame : shown.selected(*column.ob, column.bone)) {
         Target other;
         other.object_uid = column.ob->id.session_uid;
         other.object = column.ob->id.name + 2;
@@ -2439,8 +2517,8 @@ EditSessionPtr edit_begin(
 
   const Vector<FCurve *> column = column_curves(*ob, ref.bone);
   keys = frames_of(column);
-  const Set<int> selected = column_selected_frames(*ob, ref.bone);
   if (kind == EditKind::Slip) {
+    const Set<int> selected = slip_frames(*session, session->targets.first());
     neighbour_frames(keys, selected, ref.frame, session->frame_prev, session->frame_next);
     if (!slip_range(C, *session, r_error)) {
       edit_cancel(C, *session);
@@ -2630,7 +2708,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
           return item.first->object_uid == target.object_uid && item.first->bone == target.bone;
         });
         if (owner && !seen) {
-          columns.append({&target, column_selected_frames(*owner, target.bone)});
+          columns.append({&target, slip_frames(session, target)});
         }
       }
       for (const auto &[target, selected] : columns) {
@@ -2717,7 +2795,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
   tag_targets(C, session);
 }
 
-EditSessionPtr smooth_begin(bContext *C, std::string &r_error)
+EditSessionPtr smooth_begin(bContext *C, const KeyRef &start, std::string &r_error)
 {
   Main *bmain = CTX_data_main(C);
   const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
@@ -2746,6 +2824,13 @@ EditSessionPtr smooth_begin(bContext *C, std::string &r_error)
     if (!ob || ob->id.session_uid != path.object_uid) {
       continue;
     }
+    first = first ? first : ob;
+    /* Motion View never changes a key the artist cannot see: a faint path is brushed only when the
+     * stroke starts on it. Decided once, a path the stroke passes over later stays out. */
+    const bool full = snapshot->focus.is_empty() || snapshot->focus[p] >= 1.0f;
+    if (!full && !(ref.object == start.object && ref.bone == start.bone)) {
+      continue;
+    }
     SmoothColumn column;
     column.object_uid = path.object_uid;
     column.object = ref.object;
@@ -2767,6 +2852,8 @@ EditSessionPtr smooth_begin(bContext *C, std::string &r_error)
     for (const int frame : frames_of(curves)) {
       SmoothKey key;
       key.frame = frame;
+      key.shown = frame >= path.frame_start &&
+                  frame < path.frame_start + int(path.positions.size());
       if (column.editable) {
         /* Only what is cached: nothing is evaluated for a stroke. */
         key.pose = mc::frame_data(cache, frame).poses;
@@ -2791,7 +2878,6 @@ EditSessionPtr smooth_begin(bContext *C, std::string &r_error)
       key.pos = key.start;
       column.keys.append(std::move(key));
     }
-    first = first ? first : ob;
     session->smooth.append(std::move(column));
   }
   if (!first) {
@@ -2857,7 +2943,7 @@ bool smooth_dab(EditSession &session,
     Vector<std::pair<int, float3>> changes;
     for (const int i : column.keys.index_range()) {
       const SmoothKey &key = column.keys[i];
-      const float w = key.have ? weight(key.pos) : 0.0f;
+      const float w = key.have && key.shown ? weight(key.pos) : 0.0f;
       if (w <= 0.0f) {
         continue;
       }

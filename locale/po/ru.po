@@ -186020,3 +186020,31 @@ msgstr "«Показать гизмо» отключено"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Включите гизмо в этом виде, чтобы редактировать траектории движения"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Выделять активную"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "При большом числе траекторий полностью рисовать только активную и закреплённые, а остальные бледно, пока на них не наведена мышь"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Если траекторий больше"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Когда траекторий больше этого числа, полностью рисуются только траектория активной кости или объекта и закреплённые траектории, на бледных остаются метки выбранных ключевых точек"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Макс. кадров"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Наибольшее число кадров траектории, показываемых одновременно. Более длинный диапазон показывается только вокруг текущего кадра"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Обзор движения: показано кадров: {} из {} (Макс. кадров)"

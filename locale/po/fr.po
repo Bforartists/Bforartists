@@ -184554,3 +184554,31 @@ msgstr "« Afficher les gizmos » est désactivé"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Affichez les gizmos de cette vue pour modifier les trajectoires"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Privilégier l'active"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Avec beaucoup de trajectoires, ne dessine en entier que l'active et les épinglées, les autres restent pâles jusqu'au survol de la souris"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Au-delà de"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Au-delà de ce nombre de trajectoires, seules celle de l'os ou de l'objet actif et les trajectoires épinglées sont dessinées en entier, les pâles gardent les marques des points clés sélectionnés"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Images max."
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Nombre maximal d'images d'une trajectoire affichées à la fois. Une plage plus longue n'est affichée qu'autour de l'image courante"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Vue du mouvement : {} images affichées sur {} (Images max.)"

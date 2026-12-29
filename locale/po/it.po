@@ -86836,3 +86836,31 @@ msgstr "«Mostra gizmo» è disattivato"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Mostra i gizmo di questa vista per modificare i percorsi di movimento"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Evidenzia l'attivo"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Con molti percorsi, disegna per intero solo quello attivo e quelli fissati, gli altri tenui finché il mouse non vi passa sopra"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Oltre percorsi"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Con più percorsi di questo numero, sono disegnati per intero solo quello dell'osso o oggetto attivo e i percorsi fissati, quelli tenui mantengono i segni dei punti chiave selezionati"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Fotogrammi max"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Numero massimo di fotogrammi di un percorso mostrati insieme. Un intervallo più lungo è mostrato solo attorno al fotogramma corrente"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Vista movimento: mostrati {} di {} fotogrammi (Fotogrammi max)"

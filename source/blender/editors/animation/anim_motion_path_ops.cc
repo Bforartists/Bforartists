@@ -587,6 +587,8 @@ wmOperatorStatus edit_exec(bContext *C, wmOperator *op)
   if (!ref_get(op, ref)) {
     return OPERATOR_CANCELLED;
   }
+  /* Which selected keys move along depends on the frames the paths show now. */
+  refresh_now(C);
   std::string error;
   EditSessionPtr session = edit_begin(
       C, EditKind(RNA_enum_get(op->ptr, "kind")), ref, RNA_int_get(op->ptr, "side"), error);
@@ -956,7 +958,10 @@ bool stroke_begin(bContext *C, wmOperator *op, Stroke &stroke, const float2 &mva
     return false;
   }
   std::string error;
-  stroke.session = smooth_begin(C, error);
+  /* The path under the press is brushed also when it is faint. */
+  KeyRef start;
+  pick_at(C, mval, start);
+  stroke.session = smooth_begin(C, start, error);
   if (!stroke.session) {
     BKE_report(op->reports, RPT_WARNING, error.c_str());
     return false;
@@ -1316,6 +1321,8 @@ wmOperatorStatus delete_exec(bContext *C, wmOperator *op)
 {
   KeyRef ref;
   const bool one = ref_get(op, ref);
+  /* Only shown keys are deleted: which those are, as of now. */
+  refresh_now(C);
   const bool changed = delete_key_columns(C, one ? &ref : nullptr, op->reports);
   refresh_now(C);
   return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
@@ -1323,6 +1330,7 @@ wmOperatorStatus delete_exec(bContext *C, wmOperator *op)
 
 wmOperatorStatus handle_type_exec(bContext *C, wmOperator *op)
 {
+  refresh_now(C);
   const bool changed = set_handle_type_selected(C, RNA_enum_get(op->ptr, "type"), op->reports);
   refresh_now(C);
   return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;

@@ -186019,3 +186019,31 @@ msgstr "“显示操控器”已关闭"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "请在此视图中显示操控器以编辑运动路径"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "突出活动项"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "路径很多时，仅完整绘制活动和固定的路径，其余淡显，直到鼠标移到其上"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "路径数超过"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "当路径多于此数量时，仅完整绘制活动骨骼或物体的路径以及固定的路径，淡显路径仍保留选中关键帧点的标记"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "最大帧数"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "一次最多显示的路径帧数。更长的范围仅显示当前帧周围部分"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "运动视图：正在显示 {} / {} 帧（最大帧数）"

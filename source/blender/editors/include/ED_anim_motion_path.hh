@@ -178,8 +178,13 @@ int edit_frame(const EditSession &session);
  * keys, so a stroke removes jitter and keeps the overall curve. Positions only: key times and the
  * first and last key of a path do not change. */
 
-/** Start a stroke on all paths the view of \a C shows. Null with the reason in \a r_error. */
-EditSessionPtr smooth_begin(bContext *C, std::string &r_error);
+/**
+ * Start a stroke on the paths the view of \a C draws in full and on the one of \a start, the path
+ * the stroke starts on (empty: none). Other faint paths (Focus on Active) are never smoothed: with
+ * no marks of their keys the artist would not see what changes. Null with the reason in \a
+ * r_error.
+ */
+EditSessionPtr smooth_begin(bContext *C, const KeyRef &start, std::string &r_error);
 /**
  * One dab. \a weight gives the share of the brush at a world position: 0 outside, 1 in the centre.
  * Nothing is written. Returns true when a key moved. \a r_ref: the key with the largest weight,

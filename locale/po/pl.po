@@ -185918,3 +185918,31 @@ msgstr "Opcja „Pokaż gizmo” jest wyłączona"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Pokaż gizmo w tym widoku, aby edytować ścieżki ruchu"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Wyróżnij aktywną"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Przy wielu ścieżkach rysuj w pełni tylko aktywną i przypięte, a pozostałe blado, dopóki nie najedzie na nie mysz"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Powyżej ścieżek"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Gdy ścieżek jest więcej, w pełni rysowane są tylko ścieżka aktywnej kości lub obiektu i ścieżki przypięte, blade zachowują znaczniki zaznaczonych punktów kluczowych"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Maks. klatek"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Największa liczba klatek ścieżki pokazywanych naraz. Dłuższy zakres jest pokazywany tylko wokół bieżącej klatki"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Widok ruchu: wyświetlane klatki: {} z {} (Maks. klatek)"

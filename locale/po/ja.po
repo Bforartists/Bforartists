@@ -186870,3 +186870,31 @@ msgstr "「ギズモを表示」がオフです"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "モーションパスを編集するには、このビューのギズモを表示してください"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "アクティブを強調"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "パスが多いとき、アクティブとピン留めのパスだけを完全に描画し、他はマウスを重ねるまで薄く表示します"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "この本数を超えたら"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "パスの数がこれより多いと、アクティブなボーンまたはオブジェクトのパスとピン留めしたパスだけが完全に描画されます。薄いパスにも選択中のキーフレーム点の印は残ります"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "最大フレーム数"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "一度に表示するパスの最大フレーム数。これより長い範囲は現在のフレームの周辺だけを表示します"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "モーションビュー：{} / {} フレームを表示中（最大フレーム数）"

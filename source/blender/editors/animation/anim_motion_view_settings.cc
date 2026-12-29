@@ -35,12 +35,18 @@
  * (#MARKER_KEY in their system properties) that the pin repeats:
  * - a local object or bone is only the pinned one with the number, a new one that takes a deleted
  *   one's name is not pinned;
- * - linked data can't store the number and overrides lose it on load: the name counts alone there.
- *   #pins_refresh stamps overrides again after loading, so that a rename is followed.
+ * - linked data does not save the number with this file and overrides lose it on load: the name
+ *   counts alone there. The number is still put on them in memory (when pinning, and by
+ *   #pins_refresh after loading): an override follows a rename with it, and Make Local copies it,
+ *   which keeps the pin although the library it names is gone from the object.
  * A duplicate copies the number: the name decides, the duplicate is not pinned, and
  * #pins_drop_copies takes the number off it. Between a duplicate and a rename the oldest object
  * with the number wins. (Duplicating and deleting the pinned one with Motion View off, without
  * saving in between, hands the pin to the duplicate.)
+ * A pinned bone that is not in its object any more (the armature was joined into another or the
+ * bone separated from it) is looked for by its number in the other objects of the scene. Nothing
+ * is rewritten then, so that undo needs nothing: #pins_refresh moves the pin to its new object
+ * when the file is saved or loaded. The pin of an object's own path ends with the object.
  * A full copy of a scene copies its pins: they mean the objects of the copied scene.
  * Pins of deleted owners stay for undo, #pins_drop_dead removes them when the file is loaded.
  */
@@ -111,7 +117,10 @@ const Field fields[] = {
     {"path_alpha", &Settings::path_alpha, 0.05f, 1.0f},
     {"path_thickness", &Settings::path_thickness, 1.0f, 10.0f},
     {"speed_scale", &Settings::speed_scale, 0.0f, 1000.0f},
+    {"focus_active", &Settings::focus_active},
+    {"focus_above", &Settings::focus_above, 1, 10000},
     {"max_objects", &Settings::max_objects, 1, 256},
+    {"max_frames", &Settings::max_frames, 10, 100000},
     {"rotation_axes", &Settings::rotation_axes},
     {"rotation_axis_x", &Settings::rotation_axis_x},
     {"rotation_axis_y", &Settings::rotation_axis_y},
@@ -289,7 +298,7 @@ Vector<StoredPin> pins_read(const Scene &scene)
 }
 
 /** Linked data is not saved by this file and overrides are made again from it on load: neither
- * keeps a number of ours. */
+ * keeps a number of ours, their names count without it. */
 bool keeps_marker(const Object &ob)
 {
   return !ID_IS_LINKED(&ob.id) && !ID_IS_OVERRIDE_LIBRARY(&ob.id);
@@ -318,16 +327,17 @@ void marker_remove(IDProperty *root)
   }
 }
 
+/* Linked data is marked too, in memory only (see the file header). */
 void object_mark(Object &ob, const int key)
 {
-  if (key != 0 && !ID_IS_LINKED(&ob.id)) {
+  if (key != 0) {
     marker_store(IDP_ID_system_properties_ensure(&ob.id), key);
   }
 }
 
 void bone_mark(Object &ob, bPoseChannel &pchan, const int key)
 {
-  if (key != 0 && !ID_IS_LINKED(&ob.id)) {
+  if (key != 0) {
     PointerRNA ptr = RNA_pointer_create_discrete(&ob.id, RNA_PoseBone, &pchan);
     marker_store(RNA_struct_system_idprops(&ptr, true), key);
   }
@@ -340,12 +350,19 @@ int new_key()
   return int(BLI_hash_int_2d(seed, ++counter) & 0x7fffffff) | 1;
 }
 
-/** The local objects that have a number, by number. Gathered in one pass and only when asked for:
- * the pins are looked up with every timer step, a search through all objects per pin is too much
- * in a big file. */
+/** The pose channel of a marked bone and its object. */
+struct MarkedBone {
+  Object *ob = nullptr;
+  bPoseChannel *pchan = nullptr;
+};
+
+/** The local objects that have a number, and the bones that have one, by number. Each gathered in
+ * one pass and only when asked for: the pins are looked up with every timer step, a search through
+ * all objects per pin is too much in a big file. */
 class MarkedObjects {
   Main &bmain_;
   std::optional<Map<int, Vector<Object *>>> by_key_;
+  std::optional<Map<int, Vector<MarkedBone>>> bones_by_key_;
 
  public:
   MarkedObjects(Main &bmain) : bmain_(bmain) {}
@@ -366,6 +383,29 @@ class MarkedObjects {
     const Vector<Object *> *found = by_key_->lookup_ptr(key);
     return found ? found->as_span() : Span<Object *>();
   }
+
+  /** Also the bones of linked objects, which join and separate do not change, but pins name. */
+  Span<MarkedBone> lookup_bones(const int key)
+  {
+    if (key == 0) {
+      return {};
+    }
+    if (!bones_by_key_) {
+      bones_by_key_.emplace();
+      for (Object &ob : bmain_.objects) {
+        if (!ob.pose) {
+          continue;
+        }
+        for (bPoseChannel &pchan : ob.pose->chanbase) {
+          if (const int bone_key = read_key(pchan.system_properties, MARKER_KEY)) {
+            bones_by_key_->lookup_or_add_default(bone_key).append({&ob, &pchan});
+          }
+        }
+      }
+    }
+    const Vector<MarkedBone> *found = bones_by_key_->lookup_ptr(key);
+    return found ? found->as_span() : Span<MarkedBone>();
+  }
 };
 
 bool in_scene(const Scene &scene, Object &ob)
@@ -378,15 +418,26 @@ Object *resolve_object(Main &bmain,
                        MarkedObjects &marked,
                        const StoredPin &pin)
 {
+  /* The linked object of a pin goes before local ones with its number: those are duplicates of it,
+   * unless it left the scene because Make Local or an override put one of them in its place. */
+  Object *linked = pin.library.empty() ?
+                       nullptr :
+                       id_cast<Object *>(BKE_libblock_find_name_and_library(
+                           &bmain, ID_OB, pin.object.c_str(), pin.library.c_str()));
+  if (linked && in_scene(scene, *linked)) {
+    return linked;
+  }
   const Span<Object *> candidates = marked.lookup(pin.object_key);
-  if (candidates.is_empty()) {
+  if (candidates.is_empty() ||
+      (linked && std::none_of(candidates.begin(),
+                              candidates.end(),
+                              [&](Object *ob) { return in_scene(scene, *ob); })))
+  {
     /* Linked data and overrides, which may have no number. The search by name walks the list of
      * objects, it is only done here. */
-    ID *id = pin.library.empty() ?
-                 BKE_libblock_find_name(&bmain, ID_OB, pin.object.c_str(), nullptr) :
-                 BKE_libblock_find_name_and_library(
-                     &bmain, ID_OB, pin.object.c_str(), pin.library.c_str());
-    Object *ob = id_cast<Object *>(id);
+    Object *ob = pin.library.empty() ? id_cast<Object *>(BKE_libblock_find_name(
+                                           &bmain, ID_OB, pin.object.c_str(), nullptr)) :
+                                       linked;
     return ob && !keeps_marker(*ob) ? ob : nullptr;
   }
   if (candidates.size() == 1) {
@@ -438,7 +489,30 @@ bPoseChannel *resolve_bone(Object &ob, const StoredPin &pin)
   return nullptr;
 }
 
-/** The pinned object and, for a bone pin, its pose channel. False when one of them is gone. */
+/** A pinned bone that left its object: the one with its number in another object of the scene.
+ * Of several (a duplicate made while Motion View was off) the one in an object with the pinned
+ * object's number, then the oldest. */
+MarkedBone resolve_moved_bone(const Scene &scene, MarkedObjects &marked, const StoredPin &pin)
+{
+  MarkedBone best;
+  bool best_named = false;
+  for (const MarkedBone &bone : marked.lookup_bones(pin.bone_key)) {
+    if (!in_scene(scene, *bone.ob)) {
+      continue;
+    }
+    const bool named = object_marker(*bone.ob) == pin.object_key;
+    if (!best.ob || (named && !best_named) ||
+        (named == best_named && bone.ob->id.session_uid < best.ob->id.session_uid))
+    {
+      best = bone;
+      best_named = named;
+    }
+  }
+  return best;
+}
+
+/** The pinned object and, for a bone pin, its pose channel. False when one of them is gone. A bone
+ * can be in another object than the pinned one after joining or separating armatures. */
 bool resolve(Main &bmain,
              const Scene &scene,
              MarkedObjects &marked,
@@ -448,6 +522,13 @@ bool resolve(Main &bmain,
 {
   r_ob = resolve_object(bmain, scene, marked, pin);
   r_pchan = r_ob && !pin.bone.empty() ? resolve_bone(*r_ob, pin) : nullptr;
+  if (!pin.bone.empty() && !r_pchan) {
+    const MarkedBone moved = resolve_moved_bone(scene, marked, pin);
+    if (moved.ob) {
+      r_ob = moved.ob;
+      r_pchan = moved.pchan;
+    }
+  }
   return r_ob && (pin.bone.empty() || r_pchan);
 }
 
@@ -462,6 +543,18 @@ void store_string(IDProperty &group, const char *name, const char *value)
     IDP_FreeFromGroup(&group, old);
   }
   IDP_AddToGroup(&group, idprop::create(name, StringRefNull(value)).release());
+}
+
+/** Add or replace a number of a pin, leaving an equal one. */
+void store_key(IDProperty &group, const char *name, const int value)
+{
+  if (read_key(&group, name) == value) {
+    return;
+  }
+  if (IDProperty *old = IDP_GetPropertyFromGroup(&group, name)) {
+    IDP_FreeFromGroup(&group, old);
+  }
+  IDP_AddToGroup(&group, idprop::create(name, int32_t(value)).release());
 }
 
 }  // namespace
@@ -540,12 +633,12 @@ bool pin_set(Main &bmain, Scene &scene, Object &ob, const std::string &bone, con
     name = fmt::format("pin{}", i);
   }
   /* The number the owner has already stays: its other pins repeat it. */
-  int object_key = ID_IS_LINKED(&ob.id) ? 0 : object_marker(ob);
-  if (object_key == 0 && !ID_IS_LINKED(&ob.id)) {
+  int object_key = object_marker(ob);
+  if (object_key == 0) {
     object_key = new_key();
   }
   int bone_key = 0;
-  if (pchan && !ID_IS_LINKED(&ob.id)) {
+  if (pchan) {
     bone_key = read_key(pchan->system_properties, MARKER_KEY);
     bone_key = bone_key ? bone_key : new_key();
   }
@@ -584,21 +677,54 @@ void pins_drop_copies(Main &bmain, const Scene &scene)
   for (const StoredPin &stored : pins_read(scene)) {
     Object *ob = nullptr;
     bPoseChannel *pchan = nullptr;
-    if (!resolve(bmain, scene, marked, stored, ob, pchan) || stored.object_key == 0) {
+    if (!resolve(bmain, scene, marked, stored, ob, pchan)) {
       continue;
     }
-    for (Object *other : marked.lookup(stored.object_key)) {
+    /* The pinned object, also when the bone moved to another one: that one is a copy of it after
+     * separating, and must not keep its number. */
+    Object *named = resolve_object(bmain, scene, marked, stored);
+    for (Object *other : named ? marked.lookup(stored.object_key) : Span<Object *>()) {
       /* The number may be gone already, taken off for another bone of the same object. A full copy
        * of the scene has the same pins, its objects keep theirs. */
-      if (other != ob && object_marker(*other) == stored.object_key && in_scene(scene, *other)) {
+      if (other != named && object_marker(*other) == stored.object_key && in_scene(scene, *other))
+      {
         marker_remove(IDP_ID_system_properties_get(&other->id));
       }
     }
     if (pchan && stored.bone_key != 0) {
-      for (bPoseChannel &other : ob->pose->chanbase) {
-        if (&other != pchan && read_key(other.system_properties, MARKER_KEY) == stored.bone_key) {
+      auto unmark = [&](Object &carrier, bPoseChannel &other) {
+        if (&other != pchan && in_scene(scene, carrier) &&
+            read_key(other.system_properties, MARKER_KEY) == stored.bone_key)
+        {
           marker_remove(other.system_properties);
         }
+      };
+      if (ob != named) {
+        /* The bone moved to another object. All bones were gathered to find it. */
+        for (const MarkedBone &other : marked.lookup_bones(stored.bone_key)) {
+          unmark(*other.ob, *other.pchan);
+        }
+      }
+      else {
+        /* A second bone with the number comes from a duplicate: of the bone in its own object, or
+         * of the object, which copies the object's number too. Only those are searched, every
+         * bone of every object costs about a millisecond per step in a crowd. */
+        Vector<Object *> carriers(marked.lookup(stored.object_key));
+        carriers.append_non_duplicates(ob);
+        for (Object *carrier : carriers) {
+          if (carrier->pose) {
+            for (bPoseChannel &other : carrier->pose->chanbase) {
+              unmark(*carrier, other);
+            }
+          }
+        }
+      }
+    }
+    /* Linked data may have been read again since it was marked (library reload). */
+    if (ID_IS_LINKED(&ob->id) && ob == named) {
+      object_mark(*ob, stored.object_key);
+      if (pchan) {
+        bone_mark(*ob, *pchan, stored.bone_key);
       }
     }
   }
@@ -619,12 +745,29 @@ void pins_refresh(Main &bmain)
       if (!resolve(bmain, scene, marked, stored, ob, pchan)) {
         continue;
       }
+      /* The number the object has comes first, like in #pin_set: all pins of one object repeat it.
+       * Pins of linked data made by an earlier version have no number yet, with a new one for each
+       * only the last would fit the object, and the others would be lost with a library override.
+       * A bone that moved to another object never takes the number of the object it left, which
+       * may still have pins. */
+      int object_key = object_marker(*ob);
+      if (object_key == 0 && ob == resolve_object(bmain, scene, marked, stored)) {
+        object_key = stored.object_key;
+      }
+      object_key = object_key ? object_key : new_key();
+      int bone_key = stored.bone_key;
+      if (pchan && bone_key == 0) {
+        bone_key = read_key(pchan->system_properties, MARKER_KEY);
+        bone_key = bone_key ? bone_key : new_key();
+      }
       store_string(*stored.prop, "object", ob->id.name + 2);
       store_string(*stored.prop, "library", ob->id.lib ? ob->id.lib->id.name + 2 : "");
-      object_mark(*ob, stored.object_key);
+      store_key(*stored.prop, "object_key", object_key);
+      object_mark(*ob, object_key);
       if (pchan) {
         store_string(*stored.prop, "bone", pchan->name);
-        bone_mark(*ob, *pchan, stored.bone_key);
+        store_key(*stored.prop, "bone_key", bone_key);
+        bone_mark(*ob, *pchan, bone_key);
       }
     }
   }
@@ -641,10 +784,12 @@ void pins_drop_dead(Main &bmain)
       if (!stored.library.empty()) {
         continue;
       }
-      const Object *ob = resolve_object(bmain, scene, marked, stored);
-      if (!ob || (!stored.bone.empty() && keeps_marker(*ob) && ob->pose &&
-                  !resolve_bone(*const_cast<Object *>(ob), stored)))
-      {
+      Object *ob = nullptr;
+      bPoseChannel *pchan = nullptr;
+      if (resolve(bmain, scene, marked, stored, ob, pchan)) {
+        continue;
+      }
+      if (!ob || (!stored.bone.empty() && keeps_marker(*ob) && ob->pose)) {
         IDP_FreeFromGroup(pins_group(scene), stored.prop);
       }
     }

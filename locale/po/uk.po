@@ -105674,3 +105674,31 @@ msgstr "«Показ гізмо» вимкнено"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Увімкніть гізмо в цьому вікні, щоб редагувати траєкторії руху"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Виділяти активну"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Коли траєкторій багато, повністю малювати лише активну та закріплені, а решту блідо, доки на них не наведено мишу"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Якщо траєкторій понад"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Коли траєкторій більше за це число, повністю малюються лише траєкторія активної кістки чи об'єкта та закріплені траєкторії, на блідих лишаються позначки вибраних ключових точок"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Макс. кадрів"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Найбільша кількість кадрів траєкторії, що показуються водночас. Довший діапазон показується лише навколо поточного кадру"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Огляд руху: показано кадрів: {} з {} (Макс. кадрів)"

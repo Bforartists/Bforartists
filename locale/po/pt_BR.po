@@ -84614,3 +84614,31 @@ msgstr "\"Mostrar apetrechos\" está desativado"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Mostre os apetrechos desta vista para editar trajetórias de movimento"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Destacar a ativa"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Com muitas trajetórias, desenha por completo só a ativa e as fixadas, e as outras esmaecidas até o mouse passar sobre elas"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Acima de"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Com mais trajetórias do que este número, só a do osso ou objeto ativo e as fixadas são desenhadas por completo, as esmaecidas mantêm as marcas dos pontos de quadro-chave selecionados"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Máx. de quadros"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Máximo de quadros de uma trajetória mostrados de uma vez. Um intervalo mais longo é mostrado apenas ao redor do quadro atual"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Visão de movimento: mostrando {} de {} quadros (Máx. de quadros)"

@@ -90,7 +90,9 @@ class MotionView : Overlay {
   std::shared_ptr<const ed::motion_view::Snapshot> snapshot_;
 
   PassSimple paths_ps_ = {"MotionView.Paths"};
-  /* In draw order: the ticks lie under the line, the points on top. */
+  /* In draw order: the faint paths lie under all others, the ticks under the line, the points on
+   * top. */
+  PassSimple::Sub *faint_ps_ = nullptr;
   PassSimple::Sub *tick_ps_ = nullptr;
   PassSimple::Sub *line_ps_ = nullptr;
   PassSimple::Sub *point_ps_ = nullptr;
@@ -129,6 +131,10 @@ class MotionView : Overlay {
   /** One per path with rotation display. Pointers, the pass keeps the address of each value. */
   Vector<std::unique_ptr<DepthFade>> depth_fades_;
 
+  /** Focus on Active: opacity of a faint path as a share of the path opacity, and its width as a
+   * share of the path width (never below one line). */
+  static constexpr float FAINT_ALPHA = 0.35f;
+  static constexpr float FAINT_WIDTH = 0.6f;
   /** Line width of the rotation axes and their tracers, before #width_factor_. */
   static constexpr float ROTATION_LINE_WIDTH = 2.0f;
   /** Ghost samples per viewport pixel along each axis, more than one only with anti-aliasing. */
@@ -249,6 +255,8 @@ class MotionView : Overlay {
     pass.bind_ubo(DRW_CLIPPING_UBO_SLOT, &res.clip_planes_buf);
     pass.state_set(DRW_STATE_WRITE_COLOR | DRW_STATE_BLEND_ALPHA_PREMUL,
                    state.clipping_plane_count);
+    faint_ps_ = &pass.sub("Faint");
+    faint_ps_->shader_set(res.shaders->motion_view_line.get());
     tick_ps_ = &pass.sub("Ticks");
     tick_ps_->shader_set(res.shaders->motion_view_tick.get());
     line_ps_ = &pass.sub("Lines");
@@ -281,7 +289,8 @@ class MotionView : Overlay {
     for (const int i : snapshot_->paths.index_range()) {
       if (!added_[i] && snapshot_->paths[i]->object_uid == ob->id.session_uid) {
         added_[i] = true;
-        path_sync(state, *snapshot_->paths[i]);
+        path_sync(
+            state, *snapshot_->paths[i], snapshot_->focus.is_empty() ? 1.0f : snapshot_->focus[i]);
       }
     }
   }
@@ -384,7 +393,8 @@ class MotionView : Overlay {
   }
 
   /** \a depth_fade is null for everything but the rotation display. */
-  void line_draw(Batch *batch,
+  void line_draw(PassSimple::Sub &pass,
+                 Batch *batch,
                  const int points,
                  const float thickness,
                  const float alpha,
@@ -393,15 +403,61 @@ class MotionView : Overlay {
     if (points < 2) {
       return;
     }
-    line_ps_->push_constant("line_thickness", thickness * width_factor_);
-    line_ps_->push_constant("path_alpha", alpha);
-    line_ps_->push_constant("smooth_wire", smooth_wire_);
-    line_ps_->push_constant("axis_pixels", axis_pixels());
-    depth_fade_bind(*line_ps_, depth_fade);
-    line_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
+    pass.push_constant("line_thickness", thickness * width_factor_);
+    pass.push_constant("path_alpha", alpha);
+    pass.push_constant("smooth_wire", smooth_wire_);
+    pass.push_constant("axis_pixels", axis_pixels());
+    depth_fade_bind(pass, depth_fade);
+    pass.draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
   }
 
-  void path_sync(const State &state, const ed::motion_view::PathData &path)
+  /** The key marks of the selected keys alone, in the selection colour. A path that is not drawn
+   * in full keeps them: a key drag moves selected keys, the artist has to see which. \a flags
+   * carry the selection only where it is shown at all (not with Keyframes off or in a read-only
+   * view). */
+  void selected_marks_sync(const ed::motion_view::PathData &path,
+                           const Span<float4> colors,
+                           const Span<int> flags,
+                           const float4 &sizes)
+  {
+    Vector<float3> positions;
+    Vector<float4> mark_colors;
+    Vector<int> mark_flags;
+    for (const int i : flags.index_range()) {
+      if ((flags[i] & 16) && (flags[i] & 2)) {
+        positions.append(path.positions[i]);
+        mark_colors.append(colors[i]);
+        /* Cached, key, selected, editable: not the current or the hovered frame. */
+        mark_flags.append(flags[i] & (1 | 2 | 16 | 32));
+      }
+    }
+    if (positions.is_empty()) {
+      return;
+    }
+    points_draw(points_batch(positions, mark_colors, mark_flags),
+                int(positions.size()),
+                sizes,
+                snapshot_->settings.path_alpha,
+                false);
+  }
+
+  /** The sizes of the frame dot, the key point and their two hover states. */
+  float4 point_sizes() const
+  {
+    /* Key points are the size of the vertices of curve Edit Mode (the theme's Vertex Size), the
+     * frame dots stay smaller than them. The shader applies the pixel size, like for Blender's
+     * motion paths. */
+    const float key = 2.0f *
+                      std::max(1.0f,
+                               ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) * 0.5f);
+    const float dot = std::min(std::max(3.0f, snapshot_->settings.path_thickness * 1.8f),
+                               key * 0.72f);
+    return float4(dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
+  }
+
+  /** \a focus: how much of the path is drawn (#ed::motion_view::Snapshot::focus). A faint path is
+   * its line and the marks of its selected keys, no batch and no draw is made for the rest. */
+  void path_sync(const State &state, const ed::motion_view::PathData &path, const float focus)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
     const int n = int(path.positions.size());
@@ -447,33 +503,50 @@ class MotionView : Overlay {
     }
     Batch *batch = points_batch(path.positions, colors, flags);
 
+    if (focus <= 0.0f) {
+      line_draw(*faint_ps_,
+                batch,
+                n,
+                std::max(1.0f, settings.path_thickness * FAINT_WIDTH),
+                settings.path_alpha * FAINT_ALPHA);
+      if (path.has_selected_keys) {
+        selected_marks_sync(path, colors, flags, point_sizes());
+      }
+      return;
+    }
+    /* On the way up or down the line goes from faint to full, what only a full path has fades in.
+     */
+    const float alpha = settings.path_alpha * focus;
+
     if (settings.ticks) {
       /* 5 px to each side and 1.2 px wide at UI scale 1. The length is a size and follows the UI
        * scale, the width is a line width. */
       tick_ps_->push_constant("count", n);
       tick_ps_->push_constant("half_length", 5.0f * UI_SCALE_FAC);
       tick_ps_->push_constant("thickness", 1.2f * ed::motion_view::line_scale());
-      tick_ps_->push_constant("path_alpha", settings.path_alpha);
+      tick_ps_->push_constant("path_alpha", alpha);
       tick_ps_->push_constant("smooth_wire", smooth_wire_);
       tick_ps_->draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(n), 0);
     }
 
-    line_draw(batch, n, settings.path_thickness, settings.path_alpha);
+    line_draw(*line_ps_,
+              batch,
+              n,
+              math::interpolate(std::max(1.0f, settings.path_thickness * FAINT_WIDTH),
+                                settings.path_thickness,
+                                focus),
+              settings.path_alpha * math::interpolate(FAINT_ALPHA, 1.0f, focus));
 
-    /* Key points are the size of the vertices of curve Edit Mode (the theme's Vertex Size), the
-     * frame dots stay smaller than them. The shader applies the pixel size, like for Blender's
-     * motion paths. */
-    const float key = 2.0f *
-                      std::max(1.0f,
-                               ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) * 0.5f);
-    const float dot = std::min(std::max(3.0f, settings.path_thickness * 1.8f), key * 0.72f);
-    const float4 sizes(
-        dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
-    points_draw(batch, n, sizes, settings.path_alpha, settings.dots);
+    const float4 sizes = point_sizes();
+    points_draw(batch, n, sizes, alpha, settings.dots);
+    /* On the way up or down the marks of the selected keys keep their strength. */
+    if (focus < 1.0f && path.has_selected_keys) {
+      selected_marks_sync(path, colors, flags, sizes);
+    }
 
     const DepthFade *depth_fade = depth_fade_add(state, path, flags, hovered);
-    axis_tracers_sync(state, path, flags, hovered, sizes, depth_fade);
-    axes_sync(state, path, flags, hovered, depth_fade);
+    axis_tracers_sync(state, path, flags, hovered, sizes, alpha, depth_fade);
+    axes_sync(state, path, flags, hovered, alpha, depth_fade);
   }
 
   /** Every draw sets the constant: it stays on the sub pass from the draw before. */
@@ -614,7 +687,8 @@ class MotionView : Overlay {
 
   /**
    * The traced axis tips: one line per shown axis, as wide as the axes, with a dot where the tip
-   * is now. A frame with no opacity (#rotation_fade) ends the line: the line shader draws no
+   * is now. All axes of a path share one batch, so a path costs one line and one point draw for
+   * them. A frame with no opacity (#rotation_fade) ends the line: the line shader draws no
    * segment that ends there. Only the snapshot is read, so this costs nothing while nothing
    * changes.
    */
@@ -623,6 +697,7 @@ class MotionView : Overlay {
                          const Span<int> flags,
                          const int hovered,
                          const float4 &sizes,
+                         const float alpha,
                          const DepthFade *depth_fade)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
@@ -634,24 +709,19 @@ class MotionView : Overlay {
     if (frames.is_empty()) {
       return;
     }
-    const int count = int(frames.size());
-    Array<float3> positions(count);
-    for (const int j : frames.index_range()) {
-      positions[j] = path.positions[frames[j]];
-    }
     const float4 axis_colors[3] = {
         theme_linear(TH_AXIS_X), theme_linear(TH_AXIS_Y), theme_linear(TH_AXIS_Z)};
+    Vector<float3> positions;
+    Vector<float3> dirs;
+    Vector<float4> colors;
+    Vector<int> tracer_flags;
     for (const int axis : IndexRange(3)) {
       if (!axis_shown(axis)) {
         continue;
       }
       const bool by_path = path.tracer_colors[axis].size() == n;
-      Array<float3> dirs(count);
-      Array<float4> colors(count);
-      Array<int> tracer_flags(count);
       for (const int j : frames.index_range()) {
         const int i = frames[j];
-        dirs[j] = path.axes[i][axis];
         float4 color = axis_colors[axis];
         if (by_path) {
           const float3 &display = path.tracer_colors[axis][i];
@@ -659,18 +729,26 @@ class MotionView : Overlay {
           srgb_to_linearrgb_v4(color, color);
         }
         color.w = (flags[i] & 1) ? rotation_fade(state, path, hovered, i) : 0.0f;
-        colors[j] = color;
-        tracer_flags[j] = flags[i] & (1 | 4);
+        positions.append(path.positions[i]);
+        dirs.append(path.axes[i][axis]);
+        colors.append(color);
+        tracer_flags.append(flags[i] & (1 | 4));
       }
-      Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
-      line_draw(batch, count, ROTATION_LINE_WIDTH, settings.path_alpha, depth_fade);
-      points_draw(batch,
-                  count,
-                  float4(sizes.x, sizes.y, sizes.y, sizes.y),
-                  settings.path_alpha,
-                  false,
-                  depth_fade);
+      /* A point without opacity and without a frame ends the line of one axis, as between the
+       * axes of #axes_sync: the next one must not be joined to it. */
+      positions.append(path.positions[frames.last()]);
+      dirs.append(float3(0.0f));
+      colors.append(float4(0.0f));
+      tracer_flags.append(0);
     }
+    if (positions.is_empty()) {
+      return;
+    }
+    const int points = int(positions.size());
+    Batch *batch = points_batch(positions, colors, tracer_flags, dirs);
+    line_draw(*line_ps_, batch, points, ROTATION_LINE_WIDTH, alpha, depth_fade);
+    points_draw(
+        batch, points, float4(sizes.x, sizes.y, sizes.y, sizes.y), alpha, false, depth_fade);
   }
 
   void points_draw(Batch *batch,
@@ -706,6 +784,7 @@ class MotionView : Overlay {
                  const ed::motion_view::PathData &path,
                  const Span<int> flags,
                  const int hovered,
+                 const float path_alpha,
                  const DepthFade *depth_fade)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
@@ -745,7 +824,8 @@ class MotionView : Overlay {
     }
     const Array<int> point_flags(positions.size(), 1);
     Batch *batch = points_batch(positions, colors, point_flags, dirs);
-    line_draw(batch, int(positions.size()), ROTATION_LINE_WIDTH, settings.path_alpha, depth_fade);
+    line_draw(
+        *line_ps_, batch, int(positions.size()), ROTATION_LINE_WIDTH, path_alpha, depth_fade);
   }
 
   /* -------------------------------------------------------------------- */

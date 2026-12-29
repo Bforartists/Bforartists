@@ -185954,3 +185954,31 @@ msgstr "\"Hiển Thị Gizmo\" đang tắt"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Hiện gizmo của khung nhìn này để sửa đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Làm Nổi Đường Hiện Hành"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Khi có nhiều đường, chỉ vẽ đầy đủ đường hiện hành và đường đã ghim, các đường khác mờ đi cho đến khi rê chuột lên"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Khi Trên Số Đường"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Khi số đường nhiều hơn giá trị này, chỉ đường của xương hoặc vật thể hiện hành và đường đã ghim được vẽ đầy đủ, đường mờ vẫn giữ dấu các điểm khung khóa đang chọn"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Số Khung Tối Đa"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Số khung tối đa của một đường được hiện cùng lúc. Khoảng dài hơn chỉ hiện quanh khung hiện tại"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Khung Xem Chuyển Động: đang hiện {} trên {} khung (Số Khung Tối Đa)"

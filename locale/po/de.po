@@ -75849,3 +75849,31 @@ msgstr "„Gizmos anzeigen“ ist ausgeschaltet"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Zum Bearbeiten von Bewegungspfaden die Gizmos dieser Ansicht einblenden"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Aktive hervorheben"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Bei vielen Pfaden nur den aktiven und die angehefteten vollständig zeichnen, die anderen blass, bis die Maus darauf liegt"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Ab Pfadanzahl"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Bei mehr Pfaden als dieser Zahl werden nur der Pfad des aktiven Knochens oder Objekts und angeheftete Pfade vollständig gezeichnet, blasse behalten die Marken ausgewählter Schlüsselbildpunkte"
+
+# BFA - machine translated, please review
+msgid "Max Frames"
+msgstr "Max. Frames"
+
+# BFA - machine translated, please review
+msgid "Most frames of a path shown at once. A longer range is shown around the current frame only"
+msgstr "Höchstzahl der gleichzeitig gezeigten Frames eines Pfads. Ein längerer Bereich wird nur um den aktuellen Frame gezeigt"
+
+# BFA - machine translated, please review
+msgid "Motion View: showing {} of {} frames (Max Frames)"
+msgstr "Bewegungsansicht: {} von {} Frames werden angezeigt (Max. Frames)"
