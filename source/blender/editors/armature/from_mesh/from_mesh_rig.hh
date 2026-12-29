@@ -268,6 +268,33 @@ struct RecognizedFoot {
   int piece = 0;
 };
 
+/** BFA - puppet jaws (#7373): the mouth at one place along it, heights from the hinge. */
+struct MouthStation {
+  /** Distance in front of the hinge. */
+  float s = 0.0f;
+  /** Bottom of the lower jaw, its lip, the mouth line, the lip and the top of the upper jaw. */
+  float lo = 0.0f, lip_low = 0.0f, middle = 0.0f, lip_up = 0.0f, hi = 0.0f;
+  /** 1 = nothing is under the lower jaw here, 0 = a neck is, `lo` is where it starts. Between: a
+   * chin over a neck. */
+  float free_below = 1.0f;
+};
+
+/** BFA - puppet jaws (#7373): an open mouth with a lower and an upper jaw bone, see
+ * from_mesh_mouth.cc. */
+struct PuppetMouth {
+  /** Full bone names: the two jaws and the bone of the skull that holds them. */
+  std::string jaw, upper, carrier;
+  /** The hinge both jaws turn about, and its frame: forward and up in the mirror plane, side. */
+  float3 hinge = float3(0.0f), forward = float3(0.0f, -1.0f, 0.0f), up = float3(0.0f, 0.0f, 1.0f),
+         side = float3(1.0f, 0.0f, 0.0f);
+  /** Lengths: head height at the mouth, the corner of the mouth and the tips from the hinge, half
+   * the width of the jaws, their thickness. */
+  float depth = 0.0f, corner = 0.0f, length_low = 0.0f, length_up = 0.0f, half_width = 0.0f,
+        thick_low = 0.0f, thick_up = 0.0f;
+  /** Back to front. */
+  Vector<MouthStation> stations;
+};
+
 /** BFA - the measures the Shape Auto rules decide with (#7373), see from_mesh_auto.cc. */
 struct ShapeMeasures {
   /** Radius of the largest ball that fits inside, as a share of the box diagonal. */
@@ -294,6 +321,23 @@ enum class AutoRule : int {
   Shells,
 };
 
+/** A plane the mesh is mirror symmetric about, see #find_planes. */
+struct MirrorPlane {
+  /** Horizontal unit normal and offset: `dot(normal, p) = d`. */
+  float3 normal = float3(1.0f, 0.0f, 0.0f);
+  float d = 0.0f;
+  /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
+   */
+  float share = 0.0f;
+  PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
+  PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
+  /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled
+   * mesh: the mirror image is within #SYMMETRY_LOOSE x the tolerance, not within the tolerance).
+   * The centre line and the chains use this tolerance. */
+  float tolerance = 0.0f;
+  bool loose = false;
+};
+
 /** Result of #analyse_rig. `bones` has parents before children, in world space. */
 struct RigResult {
   Vector<BoneSpec> bones;
@@ -314,6 +358,10 @@ struct RigResult {
   /** Mirror plane of a symmetric rig, world space: normal (horizontal, unit) and offset. */
   float3 plane_normal = float3(1.0f, 0.0f, 0.0f);
   float plane_d = 0.0f;
+  /** BFA - puppet jaws (#7373): every plane the mesh qualifies for, the rig uses one or (a plain
+   * rig) none of them. `planes_known` false: nobody has looked. In the analysis frame only. */
+  Vector<MirrorPlane> planes;
+  bool planes_known = false;
   int chains = 0;
   /** Set when no method found a centre line and the next best rig was made. */
   FallbackKind fallback = FallbackKind::None;
@@ -342,6 +390,8 @@ struct RigResult {
   Vector<RecognizedFoot> feet;
   /** BFA - heads (#7373): the heads that got a template. */
   Vector<RecognizedHead> heads;
+  /** BFA - puppet jaws (#7373): the open mouth, at most one. */
+  Vector<PuppetMouth> mouths;
   /**
    * BFA - cleanup (#7373): small shells that follow the bones of the shell they sit on (see
    * #extract_small_shells). Kept for later steps (the eyes for the head).
@@ -389,22 +439,6 @@ struct PlaneCandidate {
   float3 normal;
   float3 origin;
   PlaneNormalSource source;
-};
-
-struct MirrorPlane {
-  /** Horizontal unit normal and offset: `dot(normal, p) = d`. */
-  float3 normal = float3(1.0f, 0.0f, 0.0f);
-  float d = 0.0f;
-  /** Share of the surface samples whose mirror image lies on the surface (within the tolerance).
-   */
-  float share = 0.0f;
-  PlaneNormalSource normal_source = PlaneNormalSource::WorldX;
-  PlaneOffsetSource offset_source = PlaneOffsetSource::Origin;
-  /** The tolerance the plane was accepted with, and whether it is the loose one (a hand-modelled
-   * mesh: the mirror image is within #SYMMETRY_LOOSE x the tolerance, not within the tolerance).
-   * The centre line and the chains use this tolerance. */
-  float tolerance = 0.0f;
-  bool loose = false;
 };
 
 constexpr float SYMMETRY_SHARE_MIN = 0.95f;

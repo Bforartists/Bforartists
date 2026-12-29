@@ -56,6 +56,7 @@
 
 #include "from_mesh_blocks.hh"
 #include "from_mesh_intern.hh"
+#include "from_mesh_mouth.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_rig.hh"
 
@@ -1671,6 +1672,29 @@ void frame_result_to_world(RigResult &result, const AnalysisFrame &frame)
       f.eyeball *= s;
     }
   }
+  /* BFA - puppet jaws (#7373): the mouth goes to world space with the bones. */
+  for (PuppetMouth &m : result.mouths) {
+    const float s = float(frame.scale);
+    m.hinge = frame.point_to_world(m.hinge);
+    m.forward = frame.dir_to_world(m.forward);
+    m.up = frame.dir_to_world(m.up);
+    m.side = frame.dir_to_world(m.side);
+    for (float *length : {&m.depth,
+                          &m.corner,
+                          &m.length_low,
+                          &m.length_up,
+                          &m.half_width,
+                          &m.thick_low,
+                          &m.thick_up})
+    {
+      *length *= s;
+    }
+    for (MouthStation &st : m.stations) {
+      for (float *length : {&st.s, &st.lo, &st.lip_low, &st.middle, &st.lip_up, &st.hi}) {
+        *length *= s;
+      }
+    }
+  }
   /* BFA - cleanup: the record of the small shells that follow the body. */
   for (SetAsideShell &shell : result.set_aside) {
     /* The box of the frame turned into world axes: the box of its eight corners. */
@@ -1847,6 +1871,9 @@ static RigResult analyse_rig_mesh(const AnalysisInput &in,
     if (shared.voxel_viable >= 0) {
       R.info.append({"thin_ratio", double(shared.thin_ratio)});
     }
+    /* BFA - puppet jaws (#7373): an open mouth is looked for on these planes too. */
+    R.planes = shared.planes;
+    R.planes_known = shared.plane_done;
     return R;
   };
   if (opts.variation <= 0) {
@@ -2174,6 +2201,8 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
       if (!R.finished || (!R.bones.is_empty() && R.method != "PIECES")) {
         R.info.append({"skin_shells", double(body.skin_shells)});
         R.set_aside = set_aside;
+        /* BFA - puppet jaws (#7373): the whole mesh can have a plane when this part has none. */
+        R.planes_known &= !R.planes.is_empty();
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -2190,6 +2219,8 @@ static RigResult analyse_rig_first(const AnalysisInput &in,
           expand_vertex_bones(R, small_left, in.mesh);
         }
         R.set_aside = set_aside;
+        /* BFA - puppet jaws (#7373): the whole mesh can have a plane when this part has none. */
+        R.planes_known &= !R.planes.is_empty();
         limit_bones(R, opts.max_bones);
         return R;
       }
@@ -2939,6 +2970,25 @@ RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, Progre
   in.memo = &memo;
   RigResult R = analyse_rig_bare(in, opts, progress);
   if (R.finished && !R.bones.is_empty()) {
+    /* BFA - puppet jaws (#7373): an open mouth gets two jaw bones, at every Detail. */
+    const std::optional<MirrorPlane> face = add_puppet_mouth(R, in, opts);
+    if (face) {
+      /* BFA - puppet jaws (#7373): a round head is mirror symmetric from front to back too, and
+       * the rig was built about the plane that cuts its two sides apart. The mouth tells which
+       * plane is the right one: once more, with that plane as the first choice. */
+      AnalysisInput turned = in;
+      turned.local_x = turned.world_x = face->normal;
+      const ScaledProgress quiet{progress, 1.0f, 1.0f};
+      RigResult other = analyse_rig_bare(turned, opts, ProgressFn(quiet));
+      if (other.finished && !other.bones.is_empty() && !add_puppet_mouth(other, turned, opts) &&
+          !other.mouths.is_empty())
+      {
+        R = std::move(other);
+      }
+      else if (!other.finished) {
+        return other;
+      }
+    }
     /* BFA - face extras (#7373): last, the rest of the rig is the same with and without them. */
     add_face_bones(R, in, opts);
   }

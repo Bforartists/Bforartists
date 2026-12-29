@@ -67,6 +67,9 @@ set(SRC
   from_mesh/from_mesh_inside.cc
   from_mesh/from_mesh_jaw.cc
   from_mesh/from_mesh_jaw.hh
+  # BFA - puppet jaws (#7373): an open mouth gets a lower and an upper jaw bone.
+  from_mesh/from_mesh_mouth.cc
+  from_mesh/from_mesh_mouth.hh
   # BFA - separate pieces (#7373): the oriented box of a part, so its bone follows the part.
   from_mesh/from_mesh_obb.cc
   from_mesh/from_mesh_obb.hh
