@@ -3123,6 +3123,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     /* The same list as later, its warnings come from there. */
     Lines unused;
     const Vector<Follower> found = read_followers(*bmain, depsgraph, scene, body, others, unused);
+    /* These stay unbound below, a bone of their own would move nothing. */
+    const Set<const Object *> not_bound = ed::armature::from_selection::local_space_objects(
+        *bmain);
     /* Near the thing as far as it is known: the back of a chair touches its posts and not the
      * seat that was clicked, so it is asked again when a part has been added. */
     Vector<float3> thing(gathered.positions);
@@ -3133,7 +3136,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       const FollowBody place_of(thing, thing_tris, {}, {}, float3x3::identity());
       for (const int i : found.index_range()) {
         const Follower &follower = found[i];
-        if (taken[i] || follower.ob->type != OB_MESH || follower.shape.tris.is_empty()) {
+        if (taken[i] || follower.ob->type != OB_MESH || follower.shape.tris.is_empty() ||
+            not_bound.contains(follower.ob))
+        {
           continue;
         }
         FollowShape shape;
@@ -3141,7 +3146,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
           shape.points.append(gathered.frame.point_to_frame(p));
         }
         shape.tris = follower.shape.tris;
-        if (reason_to_leave(place_of, mode, {follower.ob, {}, shape}, float3(0.0f)) != nullptr) {
+        if (reason_to_leave(place_of, mode, {follower.ob, {}, shape}, float3(0.0f)) != nullptr &&
+            !place_of.is_foot(shape))
+        {
           continue;
         }
         taken[i] = added = true;
@@ -4121,8 +4128,15 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Also when nothing was bound. */
   ed::armature::from_selection::warn_rest(follow_lines);
   stage_lines.extend(follow_lines.lines);
-  /* The dialog of the invoke asks about this; scripts and the redo panel get this line. */
-  if (const Object *larger = larger_selected_mesh(depsgraph, *body, others)) {
+  /* The dialog of the invoke asks about this; scripts and the redo panel get this line.
+   * BFA - Prop (#7373): not about the parts, they are rigged with the active mesh. */
+  Vector<Object *> not_rigged;
+  for (Object *ob : others) {
+    if (!prop_parts.contains(ob)) {
+      not_rigged.append(ob);
+    }
+  }
+  if (const Object *larger = larger_selected_mesh(depsgraph, *body, not_rigged)) {
     char line[256];
     BLI_snprintf_utf8(line,
                       sizeof(line),
@@ -4261,7 +4275,12 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
   }
   std::string message;
   const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  if (const Object *larger = larger_selected_mesh(depsgraph, *body, selected_followers(C, body))) {
+  /* BFA - Prop (#7373): larger parts are rigged too. One that is left alone is said afterwards. */
+  const Shape chosen = Shape(RNA_enum_get(op->ptr, "shape"));
+  const Object *larger = chosen == Shape::Prop ?
+                             nullptr :
+                             larger_selected_mesh(depsgraph, *body, selected_followers(C, body));
+  if (larger != nullptr) {
     char text[384];
     BLI_snprintf_utf8(text,
                       sizeof(text),
@@ -4283,7 +4302,6 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
     const WeightMode weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
     /* BFA - the exec function does this, the user is told before it runs. */
     const char *note = nullptr;
-    const Shape chosen = Shape(RNA_enum_get(op->ptr, "shape"));
     /* BFA - Prop (#7373): weighted stiffly whatever the choice, nothing to say. */
     if (chosen == Shape::Prop) {
       note = nullptr;

@@ -44,7 +44,8 @@ enum class FollowPlace : int {
   Huge,
 };
 
-/** The surface of one following object in world space. Objects without a surface have no points. */
+/** The surface of one following object in world space. Objects without a surface have no points.
+ */
 struct FollowShape {
   Vector<float3> points;
   /** Triangles with outward winding (the caller flips them for a mirrored object). */
@@ -75,6 +76,12 @@ class FollowBody {
   /** Where the object is. \a origin is used for an object without points. */
   FollowPlace place(const FollowShape &shape, const float3 &origin) const;
 
+  /**
+   * BFA - Prop (#7373): what lies under the body, touches it or nearly does, and is smaller than
+   * it: the foot of a lamp or a base, not the floor.
+   */
+  bool is_foot(const FollowShape &shape) const;
+
   /** Is any point near enough to the skin to take weights from it? */
   bool touches(Span<float3> points) const;
 
@@ -102,6 +109,8 @@ class FollowBody {
     int count = 0;
   };
 
+  /** Is the gap to an object no wider than what is worn or held has? In #local space. */
+  bool is_near(Span<float3> points, Span<int3> tris) const;
   float3 local(const float3 &world) const;
   Vector<float3> local_points(Span<float3> world) const;
   Closest closest(const float3 &co) const;
