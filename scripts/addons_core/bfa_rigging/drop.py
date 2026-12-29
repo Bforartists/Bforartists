@@ -531,6 +531,7 @@ class DropSession:
             self.workspace.status_text_set(None)
             self.workspace = None
         _preview["state"] = {"kind": "outside"}
+        _preview.pop("mirror", None)
         # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept and checked by signature
         for k in [k for k, c in _caches.items() if not c.is_proxy]:
             del _caches[k]
@@ -561,11 +562,16 @@ def mesh_signature(depsgraph, obj):
     ev = obj.evaluated_get(depsgraph)
     me = ev.to_mesh()
     try:
-        n = len(me.vertices)
-        co = np.empty(n * 3, np.float32)
+        co = np.empty(len(me.vertices) * 3, np.float32)
         me.vertices.foreach_get("co", co)
     finally:
         ev.to_mesh_clear()
+    return signature_of_points(obj, co)
+
+
+def signature_of_points(obj, co):
+    """mesh_signature from the evaluated coordinates `co` (flat float32), for who has read them already"""
+    n = len(co) // 3
     smp = co.reshape(n, 3)[::max(1, n // 512)]
     matrix = tuple(round(float(x), 5) for row in obj.matrix_world for x in row)
     return (n, matrix, round(float(smp.sum()), 4), round(float(np.abs(smp).sum()), 4))
@@ -1323,6 +1329,11 @@ def _middle_x(obj, inv, joints):
     size = [max(c[k] for c in box) - min(c[k] for c in box) for k in range(3)]
     middle = (max(c[0] for c in box) + min(c[0] for c in box)) / 2
     pts = [inv @ Vector(j[1]) for j in joints]
+    # a prop or a second body in the mesh: the middle of the body the limb is on, not of the box
+    from . import mirror, session
+    body = mirror.body_middle(session.rig_of(), obj.matrix_world, [obj], [Vector(j[1]) for j in joints])
+    if body is not None:
+        return body[0] if abs(body[0]) > 0.1 * body[1] else 0.0
     if abs(middle) <= 0.1 * size[0] or max((a - b).length for a in pts for b in pts) > 0.7 * max(size):
         return 0.0
     return middle
@@ -1745,6 +1756,9 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
             # the asset goes into the armature being edited, not into the rig that deforms the mesh
             self.state["attach"] = None
         ensure_highlights(context.evaluated_depsgraph_get(), self.state.get("targets"))
+        from . import mirror          # mirror imports this module
+        # here and not while drawing: the other side is read from the mesh
+        _preview["mirror"] = mirror.preview_prepare(context, context.edit_object, self.state)
         _preview["state"] = self.state
         self.set_status(context)
         _redraw_3d(context)
