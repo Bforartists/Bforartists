@@ -919,10 +919,11 @@ def _draw_drop():
         # where the other side will land: the mirror, on a model beside the armature's middle its own other limb
         if st.get("flat") is not None:
             centre = mirror.centre_of(rig, st["flat"])
+            other = [mirror.reflect(rig, p, centre) for p in pts]
         else:
             names = st.get("targets") or []
-            centre = mirror.model_middle(rig, [bpy.data.objects[n] for n in names if n in bpy.data.objects], pts)
-        other = [mirror.reflect(rig, p, centre) for p in pts]
+            meshes = [bpy.data.objects[n] for n in names if n in bpy.data.objects]
+            other = mirror.preview_points(context, rig, meshes, pts, t.get("r0", 0.03))
         if max((a - b).length for a, b in zip(pts, other)) > 0.1 * sum((b - a).length for a, b in zip(pts, pts[1:])):
             sides.append((other, 0.22))
     r_world = sorted(t["radii"])[len(t["radii"]) // 2] if t.get("radii") else 0.03

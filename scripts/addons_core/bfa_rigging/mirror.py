@@ -11,6 +11,12 @@ the mesh, as a drop reads one (partner_for), and only where no limb is read it s
 handle moved on one side puts its twin at the exact mirror, as the stock option does with bones; a pair fitted beside
 the plane keeps the distance it was fitted with (_apart).
 
+A model whose object is turned against the armature has its middle plane across the object's own X, not the armature's.
+Its assets carry part["across"]: that plane's normal in armature space, and once two of them are a pair also the
+plane's distance from the armature's origin. Every mirroring of the pair goes through that one plane (mirrored), so
+moving the mesh later changes nothing. Built assets keep it on their collection (PLANE). Without it, on straight models
+and in files that stored none, the armature's X is the mirror.
+
 Twins: two assets that mirror each other carry each other's uid in part["twin"]. While the option is on, a handle moved
 on one moves its counterpart, and Remove takes both.
 """
@@ -31,6 +37,8 @@ from . import limb
 
 # a limb whose joints lie closer than this share of its length to the plane is on the middle and has no other side
 MIDDLE_SHARE = 0.08
+# the custom property of a built asset's collection that keeps part["across"] in the file
+PLANE = "bfa_rigging_mirror"
 
 
 def on():
@@ -46,6 +54,60 @@ def reflect(rig, pos, centre=0.0):
     local = rig.matrix_world.inverted() @ Vector(pos)
     local.x = 2.0 * centre - local.x
     return rig.matrix_world @ local
+
+
+def _world_normal(rig, across):
+    return (rig.matrix_world.to_3x3() @ Vector(across[:3])).normalized()
+
+
+def mirrored(rig, pos, across=None, centre=0.0):
+    """`pos` in the mirror of a pair: the plane `across` (part["across"]; without a distance it goes through the
+    armature's origin), else the armature's X at `centre`"""
+    if across is None:
+        return reflect(rig, pos, centre)
+    normal = _world_normal(rig, across)
+    far = (Vector(pos) - rig.matrix_world.translation).dot(normal) - (across[3] if len(across) > 3 else 0.0)
+    return Vector(pos) - normal * (2.0 * far)
+
+
+def model_across(rig, meshes):
+    """the normal (armature space) of the middle plane of a model turned against the armature, its object's X; None
+    where that is the armature's X"""
+    if rig is None or not _is_turned(rig, meshes):
+        return None
+    normal = (rig.matrix_world.to_3x3().inverted() @ meshes[0].matrix_world.to_3x3().col[0]).normalized()
+    return None if abs(normal.x) > math.cos(math.radians(1.0)) else tuple(normal)
+
+
+def _follows(rig, across, lines):
+    """True when the lines from a point to its counterpart run along the normal of `across` better than along the
+    armature's X. An object can be turned while its mesh stands straight, so the object's turn alone does not tell"""
+    def astray(normal):
+        return sum((d - normal * d.dot(normal)).length for d in lines)
+
+    return astray(_world_normal(rig, across)) < astray(_world_normal(rig, (1.0, 0.0, 0.0)))
+
+
+def _frame(rig, p, q):
+    """the one mirror a pair uses, onto both: the plane stored with them, else half way between their joints across
+    the model's normal, else (None) the armature's X"""
+    across = next((a["across"] for a in (p, q) if len(a.get("across") or ()) > 3), None)
+    if across is None:
+        normal = p.get("across") or q.get("across")
+        if normal is None:
+            return
+        names = p["joint_names"]
+        other = names[::-1] if bool(p.get("turned")) != bool(q.get("turned")) else names
+        pairs = [(p["pos"][a], q["pos"][b]) for a, b in zip(names, other) if b in q["pos"]]
+        if pairs and _follows(rig, normal, [b - a for a, b in pairs]):
+            way = _world_normal(rig, normal)
+            far = sum(((a + b) / 2 - rig.matrix_world.translation).dot(way) for a, b in pairs) / len(pairs)
+            across = (*normal[:3], far)
+    for a in (p, q):
+        if across is None:
+            a.pop("across", None)
+        else:
+            a["across"] = tuple(across)
 
 
 def _other_name(name):
@@ -72,7 +134,7 @@ def follow(p, name):
         # only one of the two was turned by Flip Root (the twin is built, or the mirror was off): the joint in the
         # mirrored place has the name from the other end. By name the twin's shoulder would be put on its hand
         other = names[len(names) - 1 - names.index(other)]
-    q["pos"][other] = reflect(A.rig_of(), p["pos"][name])
+    q["pos"][other] = mirrored(A.rig_of(), p["pos"][name], p.get("across"))
     # a fitted pair: the plain mirror would take the twin's joint out of its limb at the first touch
     if name in (p.get("apart") or {}):
         q["pos"][other] += p["apart"][name]
@@ -84,7 +146,8 @@ def _apart(rig, p, q):
     """remembers on both assets of a pair that stands beside the mirror plane how far each joint is from the exact mirror
     of its counterpart (world space)"""
     for a, b in ((p, q), (q, p)):
-        a["apart"] = {n: b["pos"][n] - reflect(rig, a["pos"][n]) for n in a["joint_names"] if n in b["pos"]}
+        a["apart"] = {n: b["pos"][n] - mirrored(rig, a["pos"][n], a.get("across")) for n in a["joint_names"]
+                      if n in b["pos"]}
 
 
 def _socket_pair(p, name):
@@ -97,6 +160,13 @@ def _socket_pair(p, name):
     if other not in p["pos"] or (p["uid"], other) in A.ADJ.get("selected", ()):
         return
     rig = A.rig_of()
+    across = p.get("across")
+    if across is not None and _follows(rig, across, [p["pos0"][other] - p["pos0"][name]]):
+        # a turned model: the plane half way between the two sockets, across the model's own normal
+        middle = (p["pos0"][name] + p["pos0"][other]) / 2 - rig.matrix_world.translation
+        plane = (*across[:3], middle.dot(_world_normal(rig, across)))
+        A.move_anchor(p["uid"], other, mirrored(rig, p["pos"][name], plane), mirrored=False)
+        return
     inv = rig.matrix_world.inverted()
     left, right = inv @ p["pos0"][name], inv @ p["pos0"][other]
     # a spine on a model beside the armature's middle keeps its own middle
@@ -361,6 +431,48 @@ def _turned(context, rig, p, defn, middle):
     return found[1] if found is not None else None
 
 
+def _is_that_limb(meshes, own, there):
+    """True when the mirrored limb `there` is the limb `own` itself: the objects hold that one limb (a figure of separate
+    objects), and the middle of a limb's box is no plane between two sides"""
+    inv = meshes[0].matrix_world.inverted()
+    x = [(inv @ o.matrix_world @ Vector(c)).x for o in meshes for c in o.bound_box]
+    limb_x = [(inv @ q).x for q in own]
+    if max(x) - min(x) < 2 * (max(limb_x) - min(limb_x)):          # as model_middle asks it
+        return True
+
+    def far(q):
+        return min((q - a.lerp(b, min(max((q - a).dot(b - a) / max((b - a).length_squared, 1e-12), 0.0), 1.0))).length
+                   for a, b in zip(own, own[1:]))
+
+    return all(far(q) <= 2 * MIDDLE_SHARE * _length(own) for q in there)
+
+
+def _turned_plain(context, rig, p, pts, middle):
+    """the plain mirror of a limb of a turned model of which no other side was read: in the object's own frame where
+    that agrees with the armature's mirror (a small turn) or only it lies in the mesh, else `pts`"""
+    across = _object_mirror(_meshes_of(p))
+    own = [p["pos"][n] for n in p["joint_names"]]
+    there = [across(q) for q in own]
+    if _is_that_limb(_meshes_of(p), own, there):
+        return pts
+    if max((a - reflect(rig, b, middle)).length for a, b in zip(there, own)) <= 0.03 * _length(own):
+        return there
+    return there if not _on_mesh(context, p, pts) and _on_mesh(context, p, there) else pts
+
+
+def preview_points(context, rig, meshes, pts, radius):
+    """where the drop preview shows the other side of the limb `pts`"""
+    if model_across(rig, meshes) is not None:
+        across = _object_mirror(meshes)
+        there = [across(q) for q in pts]
+        limb_ = dict(state=dict(targets=[o.name for o in meshes]), pos=dict(enumerate(pts)),
+                     joint_names=range(len(pts)), radius=radius)
+        if not _is_that_limb(meshes, pts, there) and _on_mesh(context, limb_, there):
+            return there
+    centre = model_middle(rig, meshes, pts)
+    return [reflect(rig, q, centre) for q in pts]
+
+
 def _same_limb(state, p):
     """True when what was read is the limb of `p` itself: two legs stand close enough for that"""
     got = [Vector(j[1]) for j in state["tube"]["joints"]]
@@ -380,6 +492,11 @@ def partner_for(context, rig, p):
     if _is_trunk(p["variant"], defn):
         return None, ""
     flat_part = p.get("model") is not None or p.get("flat_plane") is not None
+    if not flat_part:
+        # a new pair finds its plane anew; a built asset that has none yet gets the model's normal
+        normal = (p.get("across") or model_across(rig, _meshes_of(p)) or ())[:3]
+        if normal:
+            p["across"] = tuple(normal)
     own = [p["pos"][n] for n in p["joint_names"]]
     if p.get("model") is not None:
         middle = centre_of(rig, p["model"])
@@ -397,6 +514,9 @@ def partner_for(context, rig, p):
                 and min((o["pos"][o["joint_names"][0]] - t).length for t in there)
                 <= 0.2 * max(_length(pts), 1e-6)):
             o["twin"], p["twin"] = p["uid"], o["uid"]
+            _frame(rig, p, o)
+            if p.get("across"):          # the two were placed one by one: they keep how far they are from the mirror
+                _apart(rig, p, o)
             return None, rpt_("%s is there already on the other side") % o["label"]
     # beside the middle the plain mirror misses the limb, so it is read from the mesh there; a flat limb needs its
     # pieces read in any case
@@ -415,6 +535,8 @@ def partner_for(context, rig, p):
         if flat_part:
             return None, rpt_("not mirrored: nothing drawn on the other side")
         state = _mesh_state(rig, p, 0.0)
+        if p.get("across"):
+            pts = _turned_plain(context, rig, p, pts, middle)
         if not _on_mesh(context, p, pts):
             note = rpt_("%s not mirrored: no limb found on the other side") % p["label"]
             p["mirror_note"] = note
@@ -444,7 +566,8 @@ def partner_for(context, rig, p):
     A.sync_part(q)
     A.unique_label(q)
     q["twin"], p["twin"] = p["uid"], q["uid"]
-    if fitted:
+    _frame(rig, p, q)
+    if fitted or p.get("across"):
         _apart(rig, p, q)
     if turned:
         note = rpt_("%s fitted to its own limb: the model is turned against the armature") % q["label"]
@@ -482,11 +605,15 @@ def pair_built(rig):
             places = [reflect(rig, pts[0], c) for c in centres]
             if p.get("flat_plane") is None and _is_turned(rig, meshes):
                 places.append(_object_mirror(meshes)(pts[0]))
+            # the stored plane holds also after the mesh was moved
+            places += [mirrored(rig, pts[0], a["across"]) for a in (p, q) if len(a.get("across") or ()) > 3]
             for place in places:
                 if (place - q["pos"][q["joint_names"][0]]).length <= 0.2 * max(_length(pts), 1e-6):
                     p["twin"], q["twin"] = q["uid"], p["uid"]
+                    _frame(rig, p, q)
                     # beside the plane, or on a turned model: the pair keeps the distance from the exact mirror
-                    if any(abs(v) > 0.02 * _length(pts) for v in centres[1:]) or _is_turned(rig, meshes):
+                    if (p.get("across") or any(abs(v) > 0.02 * _length(pts) for v in centres[1:])
+                            or _is_turned(rig, meshes)):
                         _apart(rig, p, q)
                     break
 

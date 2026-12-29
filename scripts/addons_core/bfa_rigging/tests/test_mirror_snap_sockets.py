@@ -246,9 +246,249 @@ def built_off_the_middle_pair_again():
         return
     n = p["joint_names"][1]
     a = q["pos"][n].copy()
-    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.01, -0.02, 0)))
-    off = (q["pos"][n] - a - Vector((-0.01, -0.02, 0))).length
+    move = Vector((0.01, -0.02, 0))
+    A.move_anchor(p["uid"], n, p["pos"][n] + move)
+    off = (q["pos"][n] - a - model_mirrored(b, move)).length
     check("turned body: built, the twin follows by as much", off < 1e-4, off_mm=round(off * 1000, 2))
+
+
+def model_mirrored(b, move):
+    """a world move as the model's own middle plane mirrors it, however the object is turned"""
+    turn = b.matrix_world.to_quaternion()
+    v = turn.inverted() @ move
+    v.x = -v.x
+    return turn @ v
+
+
+def twin_follows(b, p, q, joint=1, out=None):
+    """drags the handle `joint` of p 50 mm outward and a little up and forward -> how far (m) the twin's move is from
+    the mirror of it in the frame of the body `b`"""
+    n = p["joint_names"][joint]
+    side = 1.0 if (b.matrix_world.inverted() @ p["pos"][n]).x > 0 else -1.0
+    move = b.matrix_world.to_quaternion() @ Vector((0.05 * side, -0.01, 0.02))
+    was_p, was_q = p["pos"][n].copy(), q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, was_p + move)
+    off = (q["pos"][n] - was_q - model_mirrored(b, move)).length
+    A.move_anchor(p["uid"], n, was_p)
+    return max(off, (q["pos"][n] - was_q).length)
+
+
+def reopened(name):
+    path = os.path.join(kit.TMP, name + ".blend")
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+    kit.open_file(path)
+    if bpy.context.mode != 'EDIT_ARMATURE':
+        bpy.context.view_layer.objects.active = next(x for x in bpy.data.objects if x.type == 'ARMATURE')
+        bpy.ops.object.mode_set(mode='EDIT')
+    kit.tool_on()
+
+
+def pair_of(kind="waiting"):
+    ps = A.pending_new() if kind == "waiting" else [x for x in A.parts() if x["kind"] == "built"]
+    p = next((x for x in ps if x["side"] == "L"), None)
+    return p, mirror.twin_of(p)
+
+
+@section
+def turned_body_drag():
+    """the twin mirrors a drag across the model's own middle plane: waiting, saved and opened, after the mesh was moved,
+    built, and built then saved and opened"""
+    for deg, loc in ((0, (0, 0, 0)), (20, (0, 0, 0)), (45, (0, 0, 0)), (90, (0, 0, 0)), (-30, (0, 0, 0)),
+                     (45, (0.5, 0.3, 0))):
+        tag = "turned %d%s" % (deg, " and moved aside" if any(loc) else "")
+        b = placed(loc=loc, rot=math.radians(deg))
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        drop_on_side(b, "arm", 1)
+        p, q = pair_of()
+        if q is None:
+            check(tag + ": a pair", False, parts=kit.labels())
+            continue
+
+        def follows(state, b, p, q):
+            off = max(twin_follows(b, p, q, j) for j in (1, 2))
+            back = max(twin_follows(b, q, p, j) for j in (1, 2))
+            check("%s, %s: the twin moves as the model's mirror" % (tag, state), off < 1e-4 and back < 1e-4,
+                  off_mm=round(off * 1000, 2), back_mm=round(back * 1000, 2))
+
+        follows("waiting", b, p, q)
+        check(tag + ": a mirror is stored only for a turned model", ("across" in p) == ("across" in q) == bool(deg))
+        keep.write(rig)
+        reopened("turned_waiting")
+        b = kit.body()
+        follows("saved and opened", b, *pair_of())
+        kit.build_all()
+        kit.back_to_edit()
+        follows("built", b, *pair_of("built"))
+        check(tag + ": built, the collections hold a mirror only for a turned model",
+              ["bfa_rigging_mirror" in c for c in A.asset_colls(bpy.context.edit_object)] == [bool(deg)] * 2)
+        reopened("turned_built")
+        b = kit.body()
+        follows("built, saved and opened", b, *pair_of("built"))
+
+
+@section
+def turned_body_mesh_moved_and_older_file():
+    """the pair's mirror does not move with the mesh; a pair with nothing stored behaves as before: the armature's X"""
+    b = placed(rot=math.radians(45))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    drop_on_side(b, "arm", 1)
+    p, q = pair_of()
+    turn = b.matrix_world.to_quaternion()
+    b.rotation_euler.z, b.location.x = 0.0, 1.0
+    bpy.context.view_layer.update()
+    n = p["joint_names"][1]
+    was = q["pos"][n].copy()
+    move = turn @ Vector((0.05, 0, 0))
+    A.move_anchor(p["uid"], n, p["pos"][n] + move)
+    off = (q["pos"][n] - was - turn @ Vector((-0.05, 0, 0))).length
+    check("the mesh turned back and moved: the waiting pair keeps its mirror", off < 1e-4, off_mm=off * 1000)
+    b.rotation_euler.z, b.location.x = math.radians(45), 0.0
+    bpy.context.view_layer.update()
+    kit.build_all()
+    kit.back_to_edit()
+    b.location.x = 1.0
+    bpy.context.view_layer.update()
+    A.ADJ["parts"] = []
+    A.sync_built(bpy.context, bpy.context.edit_object)
+    p, q = pair_of("built")
+    check("the mesh moved after Build: read again, still a pair with its mirror", q is not None and "across" in p)
+    for c in A.asset_colls(bpy.context.edit_object):
+        c.pop("bfa_rigging_mirror", None)
+    b.location.x = 0.0
+    bpy.context.view_layer.update()
+    reopened("older_built")
+    p, q = pair_of("built")
+    n = p["joint_names"][1]
+    was = q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.05, 0, 0)))
+    off = (q["pos"][n] - was - Vector((-0.05, 0, 0))).length
+    check("an older file, nothing stored: built, the armature's mirror as before", off < 1e-4 and "across" not in p,
+          off_mm=off * 1000)
+    # a waiting pair of an older file
+    b = placed(rot=math.radians(45))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    drop_on_side(b, "arm", 1)
+    for x in A.pending_new():
+        x.pop("across", None)
+    mirror._apart(rig, *pair_of())
+    keep.write(rig)
+    reopened("older_waiting")
+    p, q = pair_of()
+    n = p["joint_names"][1]
+    was = q["pos"][n].copy()
+    A.move_anchor(p["uid"], n, p["pos"][n] + Vector((0.05, 0, 0)))
+    off = (q["pos"][n] - was - Vector((-0.05, 0, 0))).length
+    check("an older file, nothing stored: waiting, the armature's mirror as before", off < 1e-4, off_mm=off * 1000)
+
+
+@section
+def turned_other_ways_to_a_pair():
+    """Mirror to Other Side, two drops made a pair, Flip Root, a spine's sockets, a small turn, and an object turned
+    over a mesh that stands straight"""
+    for deg in (2, 45):
+        b = placed(rot=math.radians(deg))
+        rig = kit.new_armature()
+        drop_on_side(b, "arm", 1)
+        rig.data.use_mirror_x = True
+        A.select(A.parts()[0]["uid"])
+        bpy.ops.bfa_rig.asset_mirror()
+        p, q = pair_of()
+        off = twin_follows(b, p, q) if q else None
+        check("turned %d, Mirror to Other Side: follows the model's mirror" % deg, q is not None and off < 1e-4,
+              off=off, parts=kit.labels())
+        A.flip_root(p)
+        off = twin_follows(b, p, q) if q else None
+        check("turned %d, after Flip Root too" % deg, q is not None and off < 1e-4, off=off)
+
+        b = placed(rot=math.radians(deg))
+        rig = kit.new_armature()
+        drop_on_side(b, "arm", 1)
+        drop_on_side(b, "arm", -1)
+        kit.build_all()
+        kit.back_to_edit()
+        rig = bpy.context.edit_object
+        rig.data.use_mirror_x = True
+        A.ADJ["parts"] = []
+        A.sync_built(bpy.context, rig)
+        p, q = pair_of("built")
+        off = twin_follows(b, p, q) if q else None
+        check("turned %d, dropped one by one and built: a pair in the model's mirror" % deg,
+              q is not None and off < 1e-4, off=off, parts=kit.labels())
+
+        b = placed(rot=math.radians(deg))
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        put("spine", b.matrix_world @ Vector((0, -20, 1.1)), b.matrix_world.to_quaternion() @ Vector((0, 1, 0)))
+        p = A.parts()[0]
+        n, m = [next(x for x in p["sock_names"] if "hip" in x and x.endswith(e)) for e in ("_L", "_R")]
+        was = p["pos"][m].copy()
+        move = b.matrix_world.to_quaternion() @ Vector((0.05, -0.01, 0.02))
+        A.move_anchor(p["uid"], n, p["pos"][n] + move)
+        off = (p["pos"][m] - was - model_mirrored(b, move)).length
+        check("turned %d, a spine's sockets follow in the model's mirror" % deg, off < 2e-3, off_mm=off * 1000)
+
+    # the mesh data turned back under a turned object: it stands straight, and the armature's X stays the mirror
+    b = placed()
+    b.data.transform(Matrix.Rotation(math.radians(-90), 4, 'Z'))
+    b.matrix_world = Matrix.Rotation(math.radians(90), 4, 'Z')
+    bpy.context.view_layer.update()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    V = kit.body_points()
+    s = V[np.abs(V[:, 0] - 0.486) < 0.027]
+    p, note = put("arm", Vector((0.486, -20, float((s[:, 2].min() + s[:, 2].max()) / 2))))
+    q = mirror.twin_of(p) if p else None
+    off = max((mirror.reflect(rig, p["pos"][n]) - q["pos"][n]).length for n in p["joint_names"]) if q else None
+    check("object turned, mesh straight: the armature's mirror", q is not None and "across" not in p and off < 0.02,
+          off=off, note=note)
+
+
+@section
+def limb_of_its_own_object():
+    """a figure of separate objects whose thigh leans: the object holds one limb, so nothing is mirrored onto that same
+    limb about the middle of its box"""
+    for deg in (0, 5, 20):
+        b = kit.open_body3d()
+        me = bpy.data.meshes.new("thigh")
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Diagonal((0.13, 0.13, 0.42, 1.0)))
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+        bm.to_mesh(me)
+        bm.free()
+        bpy.data.objects.remove(b)
+        for side in (1, -1):
+            o = bpy.data.objects.new("thigh", me)
+            lean = Matrix.Rotation(math.radians(side * deg), 4, 'Z')
+            o.matrix_world = Matrix.Translation((side * 0.1, 0, 0.68)) @ lean
+            bpy.context.scene.collection.objects.link(o)
+        bpy.context.view_layer.update()
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        p, note = put("leg", Vector((0.1, -20, 0.6)))
+        q = mirror.twin_of(p) if p else None
+        check("a thigh of its own, leaning %d: no twin on the thigh itself" % deg, p is not None and q is None,
+              note=note)
+        pts = [p["pos"][n] for n in p["joint_names"]] if p else []
+        got = mirror.preview_points(bpy.context, rig, mirror._meshes_of(p), pts, p["radius"]) if p else []
+        check("a thigh of its own, leaning %d: the preview is not on it either" % deg, bool(got)
+              and min((a - c).length for a, c in zip(got, pts)) > 0.1)
+
+
+@section
+def turned_body_preview():
+    """the drop preview shows the other side where the drop puts it"""
+    for deg in (20, 45, 90, -30):
+        b = placed(loc=(0.5, 0.3, 0), rot=math.radians(deg))
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        drop_on_side(b, "arm", 1)
+        p, q = pair_of()
+        got = mirror.preview_points(bpy.context, rig, [b], [p["pos"][n] for n in p["joint_names"]], p["radius"])
+        off = max((a - q["pos"][n]).length for a, n in zip(got, q["joint_names"]))
+        check("turned %d: the preview shows the other arm" % deg, off < 0.03, off=off)
 
 
 @section
