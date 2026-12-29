@@ -1,0 +1,49 @@
+/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later */
+
+/** \file
+ * \ingroup edarmature
+ *
+ * BFA - Armature from Mesh (#7373), few bones for props: the evidence that a mesh is a made thing
+ * and not a body, and the small rig it gets with Shape Auto. See `from_mesh_prop.cc`.
+ */
+
+#pragma once
+
+#include <optional>
+
+#include "from_mesh_rig.hh"
+
+namespace blender::ed::armature::from_mesh {
+
+/** A made thing and where its bones go (analysis frame, Z up). */
+struct PropShape {
+  /** The axis the thing turns about or stands on, unit, not pointing down. */
+  float3 axis = float3(0.0f, 0.0f, 1.0f);
+  /** A point of that axis: the middle of the surface. */
+  float3 centre = float3(0.0f);
+  /** Lowest and highest place along the axis, measured from `centre`. */
+  float low = 0.0f, high = 0.0f;
+  /** Largest distance of the surface from the axis. */
+  float radius = 0.0f;
+  /**
+   * It hangs from something thin at the top (a chandelier on its chain, a lamp on its cord):
+   * height of the lower end of that thin part. Only for an upright axis.
+   */
+  std::optional<float> neck;
+};
+
+/**
+ * The thing, or nothing when the mesh may be a body, a plant with limbs or a bendy shape. Does not
+ * depend on where the mesh is, on its size or on turns about the up axis.
+ */
+std::optional<PropShape> find_prop(const TriMeshRef &mesh);
+
+/**
+ * One bone on the axis of the thing, or two (the hanging part and what hangs on it) when `split`
+ * and it has a neck. Every vertex follows one bone (RigResult::vertex_bone). No root bone yet.
+ */
+RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, bool split);
+
+}  // namespace blender::ed::armature::from_mesh
