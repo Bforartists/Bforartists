@@ -40,7 +40,7 @@ struct PropShape {
 
 /**
  * The thing, or nothing when the mesh may be a body, a plant or a bendy shape. Does not depend on
- * where the mesh is, on its size or on turns about the up axis.
+ * where the mesh is, on its size or on how it is turned.
  */
 std::optional<PropShape> find_prop(const TriMeshRef &mesh);
 

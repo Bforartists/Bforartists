@@ -607,10 +607,9 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
     }
     prop.wheel = is_wheel(s, prop);
     if (!prop.wheel && !hangs(s, prop)) {
-      if (prop.axis == up) {
-        continue;
-      }
-      /* Lying: either end may be the one it hangs from. */
+      /* Either end may be the one it hangs from: the mesh may lie or be upside down, an object
+       * that is turned over is looked at in its own axes. What stands on a thin foot instead gets
+       * the same two bones, from the foot up. */
       prop.axis = -prop.axis;
       measure_along(mesh, prop);
       if (!hangs(s, prop)) {
