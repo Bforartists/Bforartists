@@ -184689,3 +184689,19 @@ msgstr "Appliquer la transformation : ignoré pour %s - un modificateur changera
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Appliquer la transformation : rotation de %s conservée - Miroir X en a besoin"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Accessoire"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Quelques os pour déplacer un objet et faire pivoter ses pièces, sans membres (meubles, outils, véhicules)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Forme : Accessoire"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Forme : Accessoire - certaines options modifiées ne s'appliquent pas"

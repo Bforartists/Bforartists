@@ -169520,3 +169520,19 @@ msgstr "트랜스폼 적용: %s 건너뜀 - 모디파이어의 결과가 달라�
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "트랜스폼 적용: %s의 회전 유지 - X 미러에 필요함"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "소품"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "오브젝트를 옮기고 부품을 돌리는 몇 개의 뼈대, 팔다리 없음 (가구, 도구, 탈것)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "셰이프: 소품"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "셰이프: 소품 - 변경한 일부 옵션은 적용되지 않음"

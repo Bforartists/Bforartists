@@ -105809,3 +105809,19 @@ msgstr "Застосувати Трансформу: пропущено %s - р�
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Застосувати Трансформу: обертання %s збережено - воно потрібне для Дзеркалення X"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Реквізит"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Кілька кісток, щоб переміщати об'єкт і повертати його частини, без кінцівок (меблі, інструменти, транспорт)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Форма: Реквізит"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Форма: Реквізит - деякі змінені параметри не діють"

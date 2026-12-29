@@ -186089,3 +186089,19 @@ msgstr "Áp Dụng Biến Hóa: bỏ qua %s - kết quả của một bộ đi�
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Áp Dụng Biến Hóa: giữ xoay chiều của %s - Phản Chiếu Đối Xứng X cần nó"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Đạo Cụ"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Một vài xương để di chuyển đối tượng và xoay các phần của nó, không có chi (đồ nội thất, dụng cụ, xe cộ)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Hình Dạng: Đạo Cụ"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Hình Dạng: Đạo Cụ - một số tùy chọn đã đổi không áp dụng"

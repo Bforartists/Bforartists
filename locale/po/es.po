@@ -186054,3 +186054,19 @@ msgstr "Aplicar transformación: omitido %s - un modificador cambiaría su resul
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Aplicar transformación: se conserva la rotación de %s - Simetría en X la necesita"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Atrezo"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Unos pocos huesos para mover un objeto y hacer girar sus piezas, sin extremidades (muebles, herramientas, vehículos)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Forma: Atrezo"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Forma: Atrezo - algunas opciones cambiadas no se aplican"

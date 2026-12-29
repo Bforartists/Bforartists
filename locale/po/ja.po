@@ -187005,3 +187005,19 @@ msgstr "トランスフォームを適用: %s をスキップしました - モ�
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "トランスフォームを適用: %s の回転を維持しました - Xミラーに必要です"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "プロップ"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "オブジェクトを動かし、そのパーツを振るための少数のボーン。手足はありません (家具、道具、乗り物)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "シェイプ: プロップ"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "シェイプ: プロップ - 変更した一部のオプションは適用されません"

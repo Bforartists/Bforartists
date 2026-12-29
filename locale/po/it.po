@@ -86959,3 +86959,19 @@ msgstr "Applica Trasformazione: saltato %s - un modificatore cambierebbe il suo 
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Applica Trasformazione: rotazione di %s mantenuta - serve a Specchio X"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Oggetto di scena"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Poche ossa per muovere un oggetto e far ruotare le sue parti, senza arti (mobili, attrezzi, veicoli)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Forma: Oggetto di scena"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Forma: Oggetto di scena - alcune opzioni modificate non si applicano"

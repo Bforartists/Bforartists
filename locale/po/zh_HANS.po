@@ -186154,3 +186154,19 @@ msgstr "应用变换：已跳过 %s - 某个修改器的结果会改变"
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "应用变换：已保留 %s 的旋转 - X 向镜像需要它"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "道具"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "用少量骨骼移动物体并摆动其部件，不带肢体（家具、工具、载具）"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "外形：道具"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "外形：道具 - 部分更改的选项不适用"

@@ -84737,3 +84737,19 @@ msgstr "Aplicar transformações: ignorado %s - um modificador mudaria o seu res
 # BFA - machine translated, please review
 msgid "Apply Transforms: rotation of %s kept - X-Mirror needs it"
 msgstr "Aplicar transformações: rotação de %s mantida - Espelhar em X precisa dela"
+
+# BFA - machine translated, please review
+msgid "Prop"
+msgstr "Adereço"
+
+# BFA - machine translated, please review
+msgid "A few bones to move an object and swing its parts, with no limbs (furniture, tools, vehicles)"
+msgstr "Alguns ossos para mover um objeto e girar suas peças, sem membros (móveis, ferramentas, veículos)"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop"
+msgstr "Formato: Adereço"
+
+# BFA - machine translated, please review
+msgid "Shape: Prop - some changed options do not apply"
+msgstr "Formato: Adereço - algumas opções alteradas não se aplicam"
