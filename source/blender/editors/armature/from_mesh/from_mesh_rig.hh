@@ -274,8 +274,8 @@ struct MouthStation {
   float s = 0.0f;
   /** Bottom of the lower jaw, its lip, the mouth line, the lip and the top of the upper jaw. */
   float lo = 0.0f, lip_low = 0.0f, middle = 0.0f, lip_up = 0.0f, hi = 0.0f;
-  /** 1 = nothing hangs under the lower jaw here, 0 = a neck does: `lo` is where the neck starts.
-   */
+  /** 1 = nothing is under the lower jaw here, 0 = a neck is, `lo` is where it starts. Between: a
+   * chin over a neck. */
   float free_below = 1.0f;
 };
 

@@ -106,6 +106,8 @@ constexpr float HINGE_BACK = 0.1f;
  * the slope #THROAT_SLOPE. Looked for from #THROAT_FROM of the jaw's length back: the chin itself
  * is round. */
 constexpr float NECK_DROP = 1.2f, NECK_WINDOW = 0.08f, THROAT_SLOPE = 0.35f, THROAT_FROM = 0.6f;
+/** Skin this far below the outline of the lower jaw still belongs to it, in its thickness. */
+constexpr float JAW_ROOM = 0.45f;
 /** The skin of a jaw is at least this long (share of the shorter jaw) when it meets the other jaw,
  * and the middle of its height is this far from the mouth line (share of half its height). */
 constexpr float JAW_PATCH_LENGTH = 0.35f, JAW_PATCH_SIDE = 0.4f;
@@ -524,8 +526,9 @@ std::optional<Found> find_mouth(const AnalysisInput &input,
 }
 
 /** Under a head on a neck the lines across the lower jaw run on into the neck: the underside of
- * the jaw goes straight on instead, and its thickness is measured again. */
-void leave_out_neck(PuppetMouth &mouth, const float step)
+ * the jaw goes straight on instead, and its thickness is measured again. In front of that the chin
+ * hangs over the neck: `gaps` is the air under the jaw at every station, down to the next part. */
+void leave_out_neck(PuppetMouth &mouth, const Span<float> gaps, const float step)
 {
   const int last = mouth.stations.size() - 1;
   const int window = std::max(int(NECK_WINDOW * mouth.depth / step), 1);
@@ -564,6 +567,16 @@ void leave_out_neck(PuppetMouth &mouth, const float step)
   if (!thick.is_empty()) {
     mouth.thick_low = std::clamp(median(thick), 0.3f * mouth.thick_low, mouth.thick_low);
   }
+  /* The room under a jaw (#JAW_ROOM) ends where the neck begins. */
+  for (int i = std::max(neck - window, 0); i <= last; i++) {
+    MouthStation &st = mouth.stations[i];
+    if (gaps[i] < std::numeric_limits<float>::max()) {
+      st.free_below = std::min(st.free_below, gaps[i] / (JAW_ROOM * mouth.thick_low));
+    }
+    else if (i > neck) {
+      break;
+    }
+  }
 }
 
 PuppetMouth make_mouth(const Profile &profile, const Found &found)
@@ -596,6 +609,17 @@ PuppetMouth make_mouth(const Profile &profile, const Found &found)
     st.middle = 0.5f * (st.lip_low + st.lip_up);
     return st;
   };
+  /* The air between a stretch and the next one below it. */
+  Vector<float> gaps;
+  auto gap_below = [&](const int line, const Span1 &span) {
+    float gap = std::numeric_limits<float>::max();
+    for (const Span1 &other : scan.lines[line]) {
+      if (other.hi <= span.lo) {
+        gap = std::min(gap, span.lo - other.hi);
+      }
+    }
+    return gap;
+  };
   /* Behind the corner: the one stretch, some way back. */
   Vector<MouthStation> behind;
   Span1 span = fork.behind;
@@ -610,6 +634,7 @@ PuppetMouth make_mouth(const Profile &profile, const Found &found)
   }
   for (int i = behind.size() - 1; i >= 0; i--) {
     mouth.stations.append(behind[i]);
+    gaps.append(std::numeric_limits<float>::max());
   }
   const int count = std::max(fork.lower.size(), fork.upper.size());
   for (const int i : IndexRange(count)) {
@@ -617,8 +642,10 @@ PuppetMouth make_mouth(const Profile &profile, const Found &found)
                                   fork.lower[std::min<int>(i, fork.lower.size() - 1)],
                                   fork.upper[std::min<int>(i, fork.upper.size() - 1)],
                                   true));
+    gaps.append(i < fork.lower.size() ? gap_below(fork.corner + 1 + i, fork.lower[i]) :
+                                        std::numeric_limits<float>::max());
   }
-  leave_out_neck(mouth, scan.step);
+  leave_out_neck(mouth, gaps, scan.step);
   return mouth;
 }
 
@@ -679,7 +706,7 @@ float mouth_share(const PuppetMouth &mouth, const float3 &p)
 float2 height_shares(const PuppetMouth &mouth, const MouthStation &st, const float height)
 {
   /* From the lips on: the wider the mouth is open, the farther the jaws are from its line. */
-  const float low_floor = std::max(st.lo - (0.45f * st.free_below - 0.2f) * mouth.thick_low,
+  const float low_floor = std::max(st.lo - (JAW_ROOM * st.free_below - 0.2f) * mouth.thick_low,
                                    st.lip_low - 1.6f * mouth.thick_low);
   const float up_ceiling = std::min(st.hi + 0.25f * mouth.thick_up,
                                     st.lip_up + 1.5f * mouth.thick_up);
