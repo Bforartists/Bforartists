@@ -300,7 +300,7 @@ struct PathData {
   std::string bone;
   /** Shown because it is pinned, also while its owner is not selected (#pins_resolved). */
   bool pinned = false;
-  /** A key of the path is selected, such a path is never drawn faint (#Snapshot::focus). */
+  /** A key of the path is selected: a faint path draws marks for those (#Snapshot::focus). */
   bool has_selected_keys = false;
   /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
   bool editable = false;
@@ -350,11 +350,17 @@ struct Snapshot {
   Settings settings;
   Vector<std::shared_ptr<const PathData>> paths;
   /**
-   * How much of each path of #paths is drawn: 1 in full, 0 faint (a thin see-through line without
-   * any mark), in between while the pointer brings it up or leaves it. Empty when all are full,
-   * else one value per path. Kept apart from #PathData, which only changes with the animation.
+   * How much of each path of #paths is drawn: 1 in full, 0 faint (a thin see-through line, its
+   * only marks are those of selected keys), in between while the pointer brings it up or leaves
+   * it. Empty when all are full, else one value per path. Kept apart from #PathData, which only
+   * changes with the animation.
    */
   Vector<float> focus;
+  /** The path at \a index of #paths is faint: its handles are neither drawn nor grabbed. */
+  bool is_faint(const int index) const
+  {
+    return !focus.is_empty() && focus[index] <= 0.0f;
+  }
   /** In draw order: far in time first, the hover ghost last. */
   Vector<GhostEntry> ghosts;
   /** `ID::session_uid` of all objects that belong to the subjects, of any type, with or without a

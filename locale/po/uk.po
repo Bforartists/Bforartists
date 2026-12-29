@@ -105680,16 +105680,16 @@ msgid "Focus on Active"
 msgstr "Виділяти активну"
 
 # BFA - machine translated, please review
-msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
-msgstr "Коли траєкторій багато, повністю малювати лише активну, закріплені та вибрані, а решту блідо, доки на них не наведено мишу"
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Коли траєкторій багато, повністю малювати лише активну та закріплені, а решту блідо, доки на них не наведено мишу"
 
 # BFA - machine translated, please review
 msgid "Above Paths"
 msgstr "Якщо траєкторій понад"
 
 # BFA - machine translated, please review
-msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
-msgstr "Коли траєкторій більше за це число, повністю малюються лише траєкторія активної кістки чи об'єкта, закріплені траєкторії та траєкторії з вибраними ключовими точками"
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Коли траєкторій більше за це число, повністю малюються лише траєкторія активної кістки чи об'єкта та закріплені траєкторії, на блідих лишаються позначки вибраних ключових точок"
 
 # BFA - machine translated, please review
 msgid "Max Frames"

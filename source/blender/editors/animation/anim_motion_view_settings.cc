@@ -691,12 +691,32 @@ void pins_drop_copies(Main &bmain, const Scene &scene)
         marker_remove(IDP_ID_system_properties_get(&other->id));
       }
     }
-    if (pchan) {
-      for (const MarkedBone &other : marked.lookup_bones(stored.bone_key)) {
-        if (other.pchan != pchan && in_scene(scene, *other.ob) &&
-            read_key(other.pchan->system_properties, MARKER_KEY) == stored.bone_key)
+    if (pchan && stored.bone_key != 0) {
+      auto unmark = [&](Object &carrier, bPoseChannel &other) {
+        if (&other != pchan && in_scene(scene, carrier) &&
+            read_key(other.system_properties, MARKER_KEY) == stored.bone_key)
         {
-          marker_remove(other.pchan->system_properties);
+          marker_remove(other.system_properties);
+        }
+      };
+      if (ob != named) {
+        /* The bone moved to another object. All bones were gathered to find it. */
+        for (const MarkedBone &other : marked.lookup_bones(stored.bone_key)) {
+          unmark(*other.ob, *other.pchan);
+        }
+      }
+      else {
+        /* A second bone with the number comes from a duplicate: of the bone in its own object, or
+         * of the object, which copies the object's number too. Only those are searched, every
+         * bone of every object costs about a millisecond per step in a crowd. */
+        Vector<Object *> carriers(marked.lookup(stored.object_key));
+        carriers.append_non_duplicates(ob);
+        for (Object *carrier : carriers) {
+          if (carrier->pose) {
+            for (bPoseChannel &other : carrier->pose->chanbase) {
+              unmark(*carrier, other);
+            }
+          }
         }
       }
     }
@@ -725,12 +745,14 @@ void pins_refresh(Main &bmain)
       if (!resolve(bmain, scene, marked, stored, ob, pchan)) {
         continue;
       }
-      /* A bone that moved to another object takes that one's number, or a new one: never the one
-       * of the object it left, which may still have pins. Pins of linked data made by an earlier
-       * version have no number yet. */
-      int object_key = stored.object_key;
-      if (ob != resolve_object(bmain, scene, marked, stored)) {
-        object_key = object_marker(*ob);
+      /* The number the object has comes first, like in #pin_set: all pins of one object repeat it.
+       * Pins of linked data made by an earlier version have no number yet, with a new one for each
+       * only the last would fit the object, and the others would be lost with a library override.
+       * A bone that moved to another object never takes the number of the object it left, which
+       * may still have pins. */
+      int object_key = object_marker(*ob);
+      if (object_key == 0 && ob == resolve_object(bmain, scene, marked, stored)) {
+        object_key = stored.object_key;
       }
       object_key = object_key ? object_key : new_key();
       int bone_key = stored.bone_key;

@@ -410,8 +410,11 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
 
   /* The overlay draws the paths of shown objects only, handles without a path must not stay. */
   const Set<uint32_t> visible = view_visible_objects(C);
-  for (const std::shared_ptr<const PathData> &path : snapshot->paths) {
-    if (path->handles.is_empty() || !visible.contains(path->object_uid)) {
+  for (const int pi : snapshot->paths.index_range()) {
+    const std::shared_ptr<const PathData> &path = snapshot->paths[pi];
+    /* A faint path (Focus on Active) has no handles. */
+    if (path->handles.is_empty() || snapshot->is_faint(pi) || !visible.contains(path->object_uid))
+    {
       continue;
     }
     for (const PathHandle &handle : path->handles) {

@@ -422,16 +422,16 @@ static void rna_def_bfa_motion_view(BlenderRNA *brna, rna::StructBuilder &scene)
   BFA_MV_BOOL(focus_active,
               true,
               "Focus on Active",
-              "With many paths, draw only the active, pinned and selected ones in full and the "
-              "others faint until the mouse is on them");
+              "With many paths, draw only the active and pinned ones in full and the others faint "
+              "until the mouse is on them");
   BFA_MV_INT(focus_above,
              12,
              1,
              10000,
              100,
              "Above Paths",
-             "With more paths than this, only the path of the active bone or object, pinned paths "
-             "and paths with selected keyframe points are drawn in full");
+             "With more paths than this, only the path of the active bone or object and pinned "
+             "paths are drawn in full, faint ones keep the marks of selected keyframe points");
   BFA_MV_INT(max_objects, 32, 1, 256, 256, "Max Objects", "Most objects that get paths at once");
   BFA_MV_INT(max_frames,
              300,

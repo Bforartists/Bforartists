@@ -169391,16 +169391,16 @@ msgid "Focus on Active"
 msgstr "활성 항목 강조"
 
 # BFA - machine translated, please review
-msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
-msgstr "경로가 많으면 활성, 고정, 선택된 경로만 온전히 그리고 나머지는 마우스를 올리기 전까지 흐리게 표시합니다"
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "경로가 많으면 활성 및 고정된 경로만 온전히 그리고 나머지는 마우스를 올리기 전까지 흐리게 표시합니다"
 
 # BFA - machine translated, please review
 msgid "Above Paths"
 msgstr "경로 수 초과 시"
 
 # BFA - machine translated, please review
-msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
-msgstr "경로가 이 수보다 많으면 활성 본이나 오브젝트의 경로, 고정된 경로, 선택한 키프레임 점이 있는 경로만 온전히 그립니다"
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "경로가 이 수보다 많으면 활성 본이나 오브젝트의 경로와 고정된 경로만 온전히 그리며, 흐린 경로에도 선택한 키프레임 점의 표시는 남습니다"
 
 # BFA - machine translated, please review
 msgid "Max Frames"

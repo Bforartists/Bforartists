@@ -186025,16 +186025,16 @@ msgid "Focus on Active"
 msgstr "突出活动项"
 
 # BFA - machine translated, please review
-msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
-msgstr "路径很多时，仅完整绘制活动、固定和选中的路径，其余淡显，直到鼠标移到其上"
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "路径很多时，仅完整绘制活动和固定的路径，其余淡显，直到鼠标移到其上"
 
 # BFA - machine translated, please review
 msgid "Above Paths"
 msgstr "路径数超过"
 
 # BFA - machine translated, please review
-msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
-msgstr "当路径多于此数量时，仅完整绘制活动骨骼或物体的路径、固定的路径以及含有选中关键帧点的路径"
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "当路径多于此数量时，仅完整绘制活动骨骼或物体的路径以及固定的路径，淡显路径仍保留选中关键帧点的标记"
 
 # BFA - machine translated, please review
 msgid "Max Frames"

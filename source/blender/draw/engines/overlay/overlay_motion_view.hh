@@ -411,8 +411,52 @@ class MotionView : Overlay {
     pass.draw_expand(batch, GPU_PRIM_TRIS, 2, 1, uint(points - 1), 0);
   }
 
+  /** The key marks of the selected keys alone, in the selection colour. A path that is not drawn
+   * in full keeps them: a key drag moves selected keys, the artist has to see which. \a flags
+   * carry the selection only where it is shown at all (not with Keyframes off or in a read-only
+   * view). */
+  void selected_marks_sync(const ed::motion_view::PathData &path,
+                           const Span<float4> colors,
+                           const Span<int> flags,
+                           const float4 &sizes)
+  {
+    Vector<float3> positions;
+    Vector<float4> mark_colors;
+    Vector<int> mark_flags;
+    for (const int i : flags.index_range()) {
+      if ((flags[i] & 16) && (flags[i] & 2)) {
+        positions.append(path.positions[i]);
+        mark_colors.append(colors[i]);
+        /* Cached, key, selected, editable: not the current or the hovered frame. */
+        mark_flags.append(flags[i] & (1 | 2 | 16 | 32));
+      }
+    }
+    if (positions.is_empty()) {
+      return;
+    }
+    points_draw(points_batch(positions, mark_colors, mark_flags),
+                int(positions.size()),
+                sizes,
+                snapshot_->settings.path_alpha,
+                false);
+  }
+
+  /** The sizes of the frame dot, the key point and their two hover states. */
+  float4 point_sizes() const
+  {
+    /* Key points are the size of the vertices of curve Edit Mode (the theme's Vertex Size), the
+     * frame dots stay smaller than them. The shader applies the pixel size, like for Blender's
+     * motion paths. */
+    const float key = 2.0f *
+                      std::max(1.0f,
+                               ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) * 0.5f);
+    const float dot = std::min(std::max(3.0f, snapshot_->settings.path_thickness * 1.8f),
+                               key * 0.72f);
+    return float4(dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
+  }
+
   /** \a focus: how much of the path is drawn (#ed::motion_view::Snapshot::focus). A faint path is
-   * its line only, no batch and no draw is made for the rest. */
+   * its line and the marks of its selected keys, no batch and no draw is made for the rest. */
   void path_sync(const State &state, const ed::motion_view::PathData &path, const float focus)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;
@@ -465,6 +509,9 @@ class MotionView : Overlay {
                 n,
                 std::max(1.0f, settings.path_thickness * FAINT_WIDTH),
                 settings.path_alpha * FAINT_ALPHA);
+      if (path.has_selected_keys) {
+        selected_marks_sync(path, colors, flags, point_sizes());
+      }
       return;
     }
     /* On the way up or down the line goes from faint to full, what only a full path has fades in.
@@ -490,16 +537,12 @@ class MotionView : Overlay {
                                 focus),
               settings.path_alpha * math::interpolate(FAINT_ALPHA, 1.0f, focus));
 
-    /* Key points are the size of the vertices of curve Edit Mode (the theme's Vertex Size), the
-     * frame dots stay smaller than them. The shader applies the pixel size, like for Blender's
-     * motion paths. */
-    const float key = 2.0f *
-                      std::max(1.0f,
-                               ui::theme::get_value_f(TH_VERTEX_SIZE) * float(M_SQRT2) * 0.5f);
-    const float dot = std::min(std::max(3.0f, settings.path_thickness * 1.8f), key * 0.72f);
-    const float4 sizes(
-        dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
+    const float4 sizes = point_sizes();
     points_draw(batch, n, sizes, alpha, settings.dots);
+    /* On the way up or down the marks of the selected keys keep their strength. */
+    if (focus < 1.0f && path.has_selected_keys) {
+      selected_marks_sync(path, colors, flags, sizes);
+    }
 
     const DepthFade *depth_fade = depth_fade_add(state, path, flags, hovered);
     axis_tracers_sync(state, path, flags, hovered, sizes, alpha, depth_fade);

@@ -86842,16 +86842,16 @@ msgid "Focus on Active"
 msgstr "Evidenzia l'attivo"
 
 # BFA - machine translated, please review
-msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
-msgstr "Con molti percorsi, disegna per intero solo quello attivo, quelli fissati e selezionati, gli altri tenui finché il mouse non vi passa sopra"
+msgid "With many paths, draw only the active and pinned ones in full and the others faint until the mouse is on them"
+msgstr "Con molti percorsi, disegna per intero solo quello attivo e quelli fissati, gli altri tenui finché il mouse non vi passa sopra"
 
 # BFA - machine translated, please review
 msgid "Above Paths"
 msgstr "Oltre percorsi"
 
 # BFA - machine translated, please review
-msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
-msgstr "Con più percorsi di questo numero, sono disegnati per intero solo quello dell'osso o oggetto attivo, i percorsi fissati e quelli con punti chiave selezionati"
+msgid "With more paths than this, only the path of the active bone or object and pinned paths are drawn in full, faint ones keep the marks of selected keyframe points"
+msgstr "Con più percorsi di questo numero, sono disegnati per intero solo quello dell'osso o oggetto attivo e i percorsi fissati, quelli tenui mantengono i segni dei punti chiave selezionati"
 
 # BFA - machine translated, please review
 msgid "Max Frames"

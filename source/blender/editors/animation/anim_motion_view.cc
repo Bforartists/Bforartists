@@ -1242,9 +1242,10 @@ bool hover_wanted(const Settings &settings)
 
 /**
  * Focus on Active: with more than #Settings::focus_above paths, fill #Snapshot::focus. In full are
- * the path of the active bone or object, pinned paths (pinned to be seen), paths with selected
- * keys (their marks must show) and the one under the pointer. That one comes up and leaves with
- * the calm hover fades, everything else follows the selection at once.
+ * the path of the active bone or object, pinned paths (pinned to be seen) and the one under the
+ * pointer. That one comes up and leaves with the calm hover fades, everything else follows the
+ * selection at once. Selected keys do not make a path full, or a freshly keyed rig would have no
+ * faint path at all: a faint path draws marks for them.
  */
 void focus_step(const Span<Subject> subjects, Snapshot &snapshot)
 {
@@ -1281,7 +1282,7 @@ void focus_step(const Span<Subject> subjects, Snapshot &snapshot)
   std::map<std::pair<uint32_t, std::string>, Fade> fades;
   snapshot.focus.reserve(snapshot.paths.size());
   for (const std::shared_ptr<const PathData> &path : snapshot.paths) {
-    const bool full = path->pinned || (settings.keys && path->has_selected_keys) ||
+    const bool full = path->pinned ||
                       (path->object_uid == active_uid && path->bone == active_bone);
     const bool hovered = r.hover.picked && r.hover.pick.subject_id == path->subject_id &&
                          r.hover.pick.label == path->label;
@@ -2202,9 +2203,9 @@ bool project_point(const ARegion *region, const float3 &co, float2 &r_screen)
   return true;
 }
 
-/** Focus on Active: a faint path shows no dots and no key marks, so where it runs beside a path
- * drawn in full, that one has to be clearly farther from the mouse before the faint one is meant.
- * In pixels. */
+/** Focus on Active: a faint path shows no dots and only the marks of selected keys, so where it
+ * runs beside a path drawn in full, that one has to be clearly farther from the mouse before the
+ * faint one is meant. In pixels. */
 float focus_pick_penalty(const Snapshot &snapshot, const int path)
 {
   return !snapshot.focus.is_empty() && snapshot.focus[path] < 1.0f ? 3.0f * UI_SCALE_FAC : 0.0f;
@@ -2265,7 +2266,8 @@ PickHit pick_in(const ARegion *region,
         (is_key ? key : dot) = {is_key ? PickKind::Key : PickKind::Dot, pi, i, 0, d};
       }
     }
-    if (!edit) {
+    /* No handles on a faint path: nothing is drawn there, so there is nothing to grab. */
+    if (!edit || snapshot.is_faint(pi)) {
       continue;
     }
     for (const PathHandle &h : path.handles) {
@@ -2275,7 +2277,6 @@ PickHit pick_in(const ARegion *region,
           continue;
         }
         const float d = math::distance(screen, mval);
-        /* Only paths with selected keys have handles, those are never faint. */
         if (d < handle_radius && d - 1.0f < handle_score) {
           handle_score = d - 1.0f;
           handle = {PickKind::Handle, pi, h.frame - path.frame_start, side, d};
@@ -2792,9 +2793,16 @@ void tick(bContext *C)
   const int frames_total = path_end - path_start + 1;
   const int frames_left_out = std::max(frames_total - r.settings.max_frames, 0);
   if (frames_left_out > 0) {
-    path_start = std::clamp(scene->r.cfra - r.settings.max_frames / 2,
-                            path_start,
-                            path_end - r.settings.max_frames + 1);
+    int first = path_start;
+    int last = path_end - r.settings.max_frames + 1;
+    if (end - start + 1 <= r.settings.max_frames) {
+      /* Only keys outside the range make the path too long: the range itself stays whole, those
+       * keys share what is left. Else a short shot with a long action would lose its first frames
+       * near its end, for frames that are not even played. */
+      first = std::max(first, end - r.settings.max_frames + 1);
+      last = std::min(last, start);
+    }
+    path_start = std::clamp(scene->r.cfra - r.settings.max_frames / 2, first, last);
     path_end = path_start + r.settings.max_frames - 1;
   }
 
@@ -3536,7 +3544,10 @@ std::string json_state(Main &bmain)
       SNPRINTF(buf, ",\"focus\":%.3f", snapshot->focus.is_empty() ? 1.0f : snapshot->focus[p]);
       s += buf;
       s += ",\"handles\":[";
-      for (const int i : path.handles.index_range()) {
+      /* What the view shows: none on a faint path. */
+      for (const int i :
+           path.handles.index_range().take_front(snapshot->is_faint(p) ? 0 : path.handles.size()))
+      {
         const PathHandle &h = path.handles[i];
         SNPRINTF(buf,
                  "%s[%d,%d,%.6f,%.6f,%.6f,%d,%.6f,%.6f,%.6f]",
