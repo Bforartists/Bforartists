@@ -953,6 +953,24 @@ void do_versions_after_setup(Main *new_bmain,
                                       SNODE_GIZMO_MINIMAP_AUTO_HIDE;
           }
         }
+
+        /* BFA - Tool Shelf for the Dope Sheet (#7185): files saved by Blender or older
+         * Bforartists have no tools region. Add it closed, directly before the channel list in
+         * the region list so it ends up on its left. Blender drops the unknown region on load,
+         * so no version is needed. A list without channels is left alone. 
+         * Note: Added Graph, NLA */
+        if (ELEM(space.spacetype, SPACE_ACTION, SPACE_GRAPH, SPACE_NLA)) {
+          ListBaseT<ARegion> *regionbase = (&space == area.spacedata.first_) ? &area.regionbase :
+                                                                               &space.regionbase;
+          ARegion *channels = BKE_region_find_in_listbase_by_type(regionbase, RGN_TYPE_CHANNELS);
+          if (channels && !BKE_region_find_in_listbase_by_type(regionbase, RGN_TYPE_TOOLS)) {
+            ARegion *new_tools = BKE_area_region_new();
+            new_tools->regiontype = RGN_TYPE_TOOLS;
+            new_tools->alignment = RGN_ALIGN_LEFT;
+            new_tools->flag = RGN_FLAG_HIDDEN;
+            BLI_insertlinkbefore(regionbase, channels, new_tools);
+          }
+        }
       }
     }
   }

@@ -144,6 +144,14 @@ static SpaceLink *action_create(const ScrArea *area, const Scene *scene)
   region->regiontype = RGN_TYPE_FOOTER;
   region->alignment = (U.uiflag & USER_HEADER_BOTTOM) ? RGN_ALIGN_TOP : RGN_ALIGN_BOTTOM;
 
+  /* BFA - Tool Shelf for the Dope Sheet (#7185): empty tabbed tools region, closed by default so
+   * existing layouts do not change. It sits before the channel list so it is drawn on its left. */
+  region = BKE_area_region_new();
+  BLI_addtail(&saction->regionbase, region);
+  region->regiontype = RGN_TYPE_TOOLS;
+  region->alignment = RGN_ALIGN_LEFT;
+  region->flag = RGN_FLAG_HIDDEN;
+
   /* channel list region */
   region = BKE_area_region_new();
   BLI_addtail(&saction->regionbase, region);
@@ -978,6 +986,23 @@ static void action_buttons_area_draw(const bContext *C, ARegion *region)
   ED_region_panels(C, region);
 }
 
+/* BFA - Tool Shelf for the Dope Sheet (#7185): same set-up as the Node Editor tool shelf. */
+static void action_tools_region_init(wmWindowManager *wm, ARegion *region)
+{
+  wmKeyMap *keymap;
+
+  ED_region_panels_init(wm, region);
+
+  keymap = WM_keymap_ensure(
+      wm->runtime->defaultconf, "Dopesheet Generic", SPACE_ACTION, RGN_TYPE_WINDOW);
+  WM_event_add_keymap_handler(&region->runtime->handlers, keymap);
+}
+
+static void action_tools_region_draw(const bContext *C, ARegion *region)
+{
+  ED_region_panels(C, region);
+}
+
 static void action_region_listener(const wmRegionListenerParams *params)
 {
   ARegion *region = params->region;
@@ -1266,6 +1291,20 @@ void ED_spacetype_action()
   BLI_addhead(&st->regiontypes, art);
 
   action_buttons_register(art);
+
+  /* BFA - regions: tool shelf (#7185). No poll, so it is also available in Timeline mode. */
+  art = MEM_new_zeroed<ARegionType>("spacetype action tools region");
+  art->regionid = RGN_TYPE_TOOLS;
+  art->flag = ARegionTypeFlag::UsePanelCategoryTabs;
+  art->prefsizex = int(UI_TOOLBAR_WIDTH_SINGLE);
+  art->prefsizey = 50; /* XXX */
+  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES;
+  art->listener = action_region_listener;
+  art->message_subscribe = ED_region_generic_tools_region_message_subscribe;
+  art->snap_size = ED_region_generic_tools_region_snap_size;
+  art->init = action_tools_region_init;
+  art->draw = action_tools_region_draw;
+  BLI_addhead(&st->regiontypes, art);
 
   art = ui::ED_area_type_hud(st->spaceid);
   BLI_addhead(&st->regiontypes, art);
