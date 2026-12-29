@@ -541,7 +541,7 @@ def place():
         return g and g["rect"]
 
     c = hint.said("Rig", "2 assets waiting", MORE, short="Drag more", buttons=[
-        hint.button(t, "bfa_rig.asset_remove", 'TRASH') for t in ("Build 2", "Cancel All", "Remove")])
+        hint.button(t, "bfa_rig.asset_remove", 'RIG_ASSET_REMOVE') for t in ("Build 2", "Cancel All", "Remove")])
     real = hint.content, overlay.in_gizmos, overlay.ui, overlay.unit
     hint.content = lambda _context: c
     overlay.in_gizmos = lambda _context: True

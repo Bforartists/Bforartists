@@ -53,6 +53,8 @@ TEMPLATES = {
 }
 ORDER = ("arm", "leg", "spine", "tail", "chain", "propose")
 CARD_LABEL = {"propose": "Propose from this rig"}
+# the program has a fitting picture for these kinds only; the others show a bone
+CARD_ICON = {"chain": 'LINKED', "propose": 'ARMATURE_DATA'}
 SOCKET_WORDS = {"digit_root": "a hand or a finger", "limb_root": "an arm",
                 "leg_root": "a leg", "head_root": "a head", "tail_root": "a tail", "other": "something"}
 TOGETHER = 0.02          # bone ends closer than this share of the chain's length are one place
@@ -738,10 +740,10 @@ def draw_header(layout, context):
         row = group()
         for t in ORDER:
             if w < 900 and t == "propose":
-                row.operator("bfa_rig.guided_template", text="From rig", icon='BONE_DATA').template = t
+                row.operator("bfa_rig.guided_template", text="From rig", icon=CARD_ICON[t]).template = t
             else:
                 row.operator("bfa_rig.guided_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"],
-                             icon='BONE_DATA').template = t
+                             icon=CARD_ICON.get(t, 'BONE_DATA')).template = t
     else:
         row = group()
         row.operator("bfa_rig.guided_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
@@ -774,7 +776,7 @@ def draw_header(layout, context):
             sub.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
             row = group()
             row.operator("bfa_rig.guided_save", text="Save Armature Asset" if w >= 760 else "Save",
-                         icon='CHECKMARK')
+                         icon='RIG_ASSET_SAVE')
             picture.draw_buttons(group(), context, words=w >= 1500)
     layout.operator("bfa_rig.guided_leave", text="Leave" if w >= 640 else "", icon='X')
 

@@ -54,22 +54,22 @@ def cancel_text():
 def held_buttons():
     """the buttons the guide keeps room for in every state of a rig with assets on it, so that Remove stands where it
     stood when Build and Cancel leave the row"""
-    return [button(iface_("Build %d") % 2, "bfa_rig.build_apply", 'CHECKMARK'),
+    return [button(iface_("Build %d") % 2, "bfa_rig.build_apply", 'RIG_ASSET_BUILD'),
             button(iface_("Cancel All"), "bfa_rig.build_cancel", 'X'),
-            button(iface_("Remove"), "bfa_rig.asset_remove", 'TRASH')]
+            button(iface_("Remove"), "bfa_rig.asset_remove", 'RIG_ASSET_REMOVE')]
 
 
 def confirm_buttons():
     wide_cancel = iface_("Cancel All")
     if A.ADJ.get("ask_parent"):
         # here Cancel gives nothing up, so it is never "Cancel All"
-        return [button(iface_("Replace"), "bfa_rig.build_apply", 'CHECKMARK', True, parents='REPLACE'),
+        return [button(iface_("Replace"), "bfa_rig.build_apply", 'RIG_ASSET_BUILD', True, parents='REPLACE'),
                 button(iface_("Keep"), "bfa_rig.build_apply", 'PINNED', parents='KEEP'),
                 button(iface_("Cancel"), "bfa_rig.build_cancel", 'X', wide=wide_cancel)]
     out = []
     if A.pending():
         from . import flat_ui
-        out.append(button(build_text(), "bfa_rig.build_apply", 'CHECKMARK', True, flat_ui.blocked() is None,
+        out.append(button(build_text(), "bfa_rig.build_apply", 'RIG_ASSET_BUILD', True, flat_ui.blocked() is None,
                           wide=iface_("Build %d") % 2, parents='ASK'))
         out.append(button(cancel_text(), "bfa_rig.build_cancel", 'X', wide=wide_cancel))
     return out
@@ -212,7 +212,7 @@ def _session(context):
         keys.append(iface_("Enter: %s") % (iface_("Build") if new else iface_("Apply")))
     lines.append((None, "   ".join(keys)))
     if p is not None:
-        out["buttons"].append(button(iface_("Remove"), "bfa_rig.asset_remove", 'TRASH'))
+        out["buttons"].append(button(iface_("Remove"), "bfa_rig.asset_remove", 'RIG_ASSET_REMOVE'))
     if test:
         out["lines"] = [*out["lines"], (None, iface_("Esc: Back to Make Asset"))]
         out["buttons"].insert(0, back_button())
@@ -241,7 +241,7 @@ def _guided(context):
             b.append(button(iface_("More Bends"), "bfa_rig.guided_bends", 'ADD', delta=1))
         b.append(button(iface_("Back"), "bfa_rig.guided_step", 'TRIA_LEFT', action='BACK'))
         if st == "name":
-            b.append(button(iface_("Save Asset"), "bfa_rig.guided_save", 'ASSET_MANAGER', True))
+            b.append(button(iface_("Save Asset"), "bfa_rig.guided_save", 'RIG_ASSET_SAVE', True))
             b.append(button(iface_("Capture Picture"), "bfa_rig.picture_capture", 'MAKE_SCREENSHOT'))
             b.append(button(iface_("Load Picture"), "bfa_rig.picture_load", 'FILE_FOLDER'))
         else:
@@ -274,7 +274,7 @@ def _asset_details(context):
         out["buttons"] = [button(iface_("Duplicate to Edit"), "bfa_rig.asset_duplicate", 'DUPLICATE', True),
                           button(iface_("Close"), "bfa_rig.asset_cancel", 'X')]
     else:
-        out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.asset_mark", 'ASSET_MANAGER', True),
+        out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.asset_mark", 'RIG_ASSET_SAVE', True),
                           button(iface_("Test Drop"), "bfa_rig.asset_test", 'PLAY'),
                           button(iface_("Done"), "bfa_rig.asset_done", 'CHECKMARK'),
                           button(iface_("Cancel"), "bfa_rig.asset_cancel", 'X')]
@@ -296,8 +296,8 @@ def _make_idle(context):
     rig = context.edit_object
     n = sum(1 for b in rig.data.edit_bones if b.select)
     e = states.selected_entry(context)
-    start = button(iface_("Start"), "bfa_rig.make_asset", 'BONE_DATA', e is None, n > 0)
-    edit = button(iface_("Edit Asset"), "bfa_rig.asset_edit", 'GREASEPENCIL', e is not None,
+    start = button(iface_("Start"), "bfa_rig.make_asset", 'RIG_ASSET_START', e is None, n > 0)
+    edit = button(iface_("Edit Asset"), "bfa_rig.asset_edit", 'RIG_ASSET_EDIT', e is not None,
                   e is not None or C.has(rig), down=e is not None)
     lines = [(None, iface_("Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved "
                            "one"))]
