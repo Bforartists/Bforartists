@@ -16,9 +16,8 @@
  * - So a shape that comes back onto itself after a third of a turn or less (three or more equal
  *   sides) is made, or it is a radial animal or a flower. Those are smooth, made things have hard
  *   corners: both are asked for.
- * - A shape with two upright mirror planes can be a flat or simple figure (a mannequin, a
- *   snowman). It is a thing only when it also has hard corners and stands on three or more
- *   separate feet, which no upright figure does.
+ * - A second mirror plane (front and back) is no evidence: flat and simple figures have one
+ *   (a mannequin, a boxy robot). A table or a cart is left as it was.
  * - A shape that comes back onto itself after any turn at all is turned on a lathe: it has no
  *   limbs.
  * - A long thin shape may be a rope, a tail or a tentacle and is never taken.
@@ -28,10 +27,8 @@
 
 #include <algorithm>
 #include <cmath>
-#include <numeric>
 
 #include "BLI_array.hh"
-#include "BLI_disjoint_set.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_rotation.hh"
 #include "BLI_math_solvers.hh"
@@ -64,7 +61,7 @@ constexpr float BEND_MIN = 2.0f;
 constexpr float MADE_CORNER_SHARE = 0.1f;
 /** Longest side of the shape against the next one: below this it is long and thin. */
 constexpr float LONG_THIN = 0.2f;
-/** Feet: the lowest part of the height that counts as touching the floor. */
+/** The floor of a thing: the lowest part of its height. */
 constexpr float FLOOR_BAND = 0.02f;
 /** Hanging: thinner than this share of the widest radius, over at least this share of the
  * height, and no flat base that would carry it (share of the widest disc). */
@@ -106,8 +103,7 @@ static bool sample_surface(Surface &s)
     /* The exact second moments of a triangle. */
     for (int i = 0; i < 3; i++) {
       for (int j = 0; j < 3; j++) {
-        second[i][j] += area / 12.0 *
-                        (a[i] * a[j] + b[i] * b[j] + c[i] * c[j] + sum[i] * sum[j]);
+        second[i][j] += area / 12.0 * (a[i] * a[j] + b[i] * b[j] + c[i] * c[j] + sum[i] * sum[j]);
       }
     }
   }
@@ -210,46 +206,11 @@ static float hard_corner_share(const TriMeshRef &mesh)
     if (angle <= BEND_MIN) {
       continue;
     }
-    const double length = math::distance(mesh.positions[sides[i].a],
-                                         mesh.positions[sides[i].b]);
+    const double length = math::distance(mesh.positions[sides[i].a], mesh.positions[sides[i].b]);
     bent += length;
     hard += angle > HARD_CORNER ? length : 0.0;
   }
   return bent > 0.0 ? float(hard / bent) : 0.0f;
-}
-
-/** Separate places where the shape touches the floor. */
-static int feet_on_floor(const TriMeshRef &mesh)
-{
-  float bottom = mesh.positions[0].z, top = bottom;
-  for (const float3 &p : mesh.positions) {
-    bottom = std::min(bottom, p.z);
-    top = std::max(top, p.z);
-  }
-  const float floor = bottom + FLOOR_BAND * (top - bottom);
-  DisjointSet<int> sets(mesh.positions.size());
-  Array<bool> on_floor(mesh.positions.size(), false);
-  for (const int3 &t : mesh.tris) {
-    for (const int k : IndexRange(3)) {
-      const int a = t[k], b = t[(k + 1) % 3];
-      if (mesh.positions[a].z <= floor) {
-        on_floor[a] = true;
-        if (mesh.positions[b].z <= floor) {
-          sets.join(a, b);
-        }
-      }
-    }
-  }
-  Vector<int> feet;
-  for (const int i : mesh.positions.index_range()) {
-    if (on_floor[i]) {
-      feet.append_non_duplicates(sets.find_root(i));
-      if (feet.size() >= 3) {
-        break;
-      }
-    }
-  }
-  return int(feet.size());
 }
 
 /** The height the thin part at the top of an upright thing ends at, if it hangs. */
@@ -340,24 +301,6 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
         break;
       }
     }
-    /* Two upright mirror planes and three or more feet. */
-    if (!axis && feet_on_floor(mesh) >= 3) {
-      int upright_mirrors = 0;
-      for (int i = 0; i < 3; i++) {
-        const float3 &n = s.axes[i];
-        if (std::abs(n.z) > 0.1f) {
-          continue;
-        }
-        float3x3 mirror = float3x3::identity();
-        for (int c = 0; c < 3; c++) {
-          mirror[c] -= n * (2.0f * n[c]);
-        }
-        upright_mirrors += comes_back(s, bvh, mirror, SYMMETRIC_SHARE);
-      }
-      if (upright_mirrors >= 2) {
-        axis = up;
-      }
-    }
   }
   if (!axis) {
     return std::nullopt;
@@ -391,24 +334,22 @@ RigResult build_prop_rig(const AnalysisInput &input, const PropShape &prop, cons
   const auto at = [&](const float along) { return prop.centre + prop.axis * along; };
   const std::string name = input.object_names.is_empty() ? std::string("main") :
                                                            input.object_names.first();
-  const auto bone = [&](const std::string &bone_name,
-                        const float3 &head,
-                        const float3 &tail,
-                        const int parent) {
-    BoneSpec b;
-    b.name = bone_name;
-    b.head = head;
-    b.tail = tail;
-    b.radius_head = b.radius_tail = b.weight_radius_head = 0.5f * prop.radius;
-    b.parent = parent;
-    b.roll_axis = std::abs(prop.axis.z) > 0.9f ? float3(0.0f, -1.0f, 0.0f) :
-                                                 float3(0.0f, 0.0f, 1.0f);
-    b.connect = parent >= 0;
-    b.joint_head = parent >= 0 ? 1 : 0;
-    b.joint_tail = parent >= 0 ? 2 : 1;
-    b.group = parent >= 0 ? BoneGroup::Limbs : BoneGroup::Main;
-    R.bones.append(std::move(b));
-  };
+  const auto bone =
+      [&](const std::string &bone_name, const float3 &head, const float3 &tail, const int parent) {
+        BoneSpec b;
+        b.name = bone_name;
+        b.head = head;
+        b.tail = tail;
+        b.radius_head = b.radius_tail = b.weight_radius_head = 0.5f * prop.radius;
+        b.parent = parent;
+        b.roll_axis = std::abs(prop.axis.z) > 0.9f ? float3(0.0f, -1.0f, 0.0f) :
+                                                     float3(0.0f, 0.0f, 1.0f);
+        b.connect = parent >= 0;
+        b.joint_head = parent >= 0 ? 1 : 0;
+        b.joint_tail = parent >= 0 ? 2 : 1;
+        b.group = parent >= 0 ? BoneGroup::Limbs : BoneGroup::Main;
+        R.bones.append(std::move(b));
+      };
 
   R.vertex_bone.resize(input.mesh.positions.size(), 0);
   if (prop.neck && split) {
