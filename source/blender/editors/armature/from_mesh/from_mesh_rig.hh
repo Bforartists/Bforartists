@@ -370,6 +370,8 @@ struct RigResult {
   bool blocks_by_auto = false;
   /** BFA - the Auto rule that chose the shape (summary line). */
   AutoRule auto_rule = AutoRule::None;
+  /** BFA - few bones for props (#7373): the small rig of a made thing, Detail still counts. */
+  bool prop = false;
   /** BFA - the center line is the thinned one, which no choice of the Shape option gives. */
   bool thinned_line = false;
   /** BFA - Auto picks Blocks (#7373): the blocks are a figure beyond doubt, with a head and legs

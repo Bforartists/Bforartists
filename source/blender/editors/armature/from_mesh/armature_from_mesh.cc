@@ -2537,7 +2537,8 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
     out.append(RPT_("Shape: Blocks - some changed options do not apply"));
   }
   else if (rig.method == "PIECES" &&
-           (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
+           /* BFA - few bones for props (#7373): there Detail does apply. */
+           ((!rig.prop && option_changed(ptr, "detail")) || option_changed(ptr, "straighten") ||
             option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
             option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
@@ -3159,6 +3160,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   make_bone_names_fit(rig.bones);
   RNA_boolean_set(op->ptr, "used_pieces", rig.method == "PIECES");
+  RNA_boolean_set(op->ptr, "used_prop", rig.prop);
   RNA_boolean_set(op->ptr, "used_blocks", rig.method == "BLOCKS");
   bool lone_hand = false;
   for (const RecognizedHand &hand : rig.hands) {
@@ -4300,7 +4302,8 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     layout.prop(ptr, "group_small_parts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     layout.use_property_split_set(true);
   }
-  if (!pieces) {
+  /* BFA - few bones for props (#7373): their bone count follows Detail. */
+  if (!pieces || RNA_boolean_get(ptr, "used_prop")) {
     layout.prop(ptr, "detail", ui::ITEM_R_SLIDER, std::nullopt, ICON_NONE);
     /* The preset row shows which preset the slider value matches (none when it matches none). */
     RNA_enum_set(ptr, "detail_preset", int(preset_of_detail(RNA_float_get(ptr, "detail"))));
@@ -5234,7 +5237,7 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
       .skip_save();
   /* BFA - what the last run was, for the redo panel: which options it shows. */
   for (const char *name :
-       {"has_followers", "used_pieces", "used_blocks", "many_parts", "lone_hand"})
+       {"has_followers", "used_pieces", "used_blocks", "used_prop", "many_parts", "lone_hand"})
   {
     srna.add_bool(name).default_value(false).hidden().skip_save();
   }
