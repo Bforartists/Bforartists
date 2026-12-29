@@ -35,7 +35,7 @@ from bpy_extras import view3d_utils
 from mathutils import Euler, Matrix, Vector
 
 from bfa_rigging import session as A
-from bfa_rigging import tool_ui, drop, editor, entry, keep, mirror
+from bfa_rigging import tool_ui, drop, editor, entry, keep, limb, mirror
 
 
 def put(kind, origin, direction=Vector((0, 1, 0)), sockets=()):
@@ -489,6 +489,358 @@ def turned_body_preview():
         got = mirror.preview_points(bpy.context, rig, [b], [p["pos"][n] for n in p["joint_names"]], p["radius"])
         off = max((a - q["pos"][n]).length for a, n in zip(got, q["joint_names"]))
         check("turned %d: the preview shows the other arm" % deg, off < 0.03, off=off)
+
+
+# --------------------------------------------------------------------------------------------- a prop, a second body
+def add_box(bm, lo, hi):
+    for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+        v.co = Vector(lo) + Vector([(v.co[i] + 0.5) * (hi[i] - lo[i]) for i in range(3)])
+
+
+def crowded(prop=0.0, welded=False, second=0.0, size=1.0, rot=0.0):
+    """the test body, scaled by `size` in its data, with a stick of `prop` metres in its left hand (a piece of its own,
+    or welded on by a voxel remesh) or a copy of itself `second` metres to its left in the same object, the object
+    turned by `rot` -> (body object, armature with X-Axis Mirror, the height of the arm)"""
+    b = kit.open_body3d()
+    if size != 1.0:
+        b.data.transform(Matrix.Scale(size, 4))
+        b.data.update()
+        bpy.context.view_layer.update()
+    V = kit.body_points()
+    lo, hi = V.min(0), V.max(0)
+    H = hi[2] - lo[2]
+    s = V[np.abs(V[:, 0] - 0.27 * H) < 0.015 * H]
+    z = float((s[:, 2].min() + s[:, 2].max()) / 2)
+    bm = bmesh.new()
+    bm.from_mesh(b.data)
+    if second:
+        copy = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])["geom"]
+        bmesh.ops.translate(bm, verts=[v for v in copy if isinstance(v, bmesh.types.BMVert)], vec=(second, 0, 0))
+    if prop:
+        hand = V[V[:, 0] > hi[0] - 0.05]
+        hy, hz = float(hand[:, 1].mean()), float(hand[:, 2].mean())
+        x0 = float(hi[0]) + (-0.03 if welded else 0.001)
+        add_box(bm, (x0, hy - 0.02, hz - 0.02), (x0 + prop, hy + 0.02, hz + 0.02))
+    bm.to_mesh(b.data)
+    bm.free()
+    b.data.update()
+    bpy.context.view_layer.update()
+    if welded:
+        b.data.remesh_voxel_size = 0.012
+        bpy.context.view_layer.objects.active = b
+        b.select_set(True)
+        bpy.ops.object.voxel_remesh()
+    b.rotation_euler.z = rot
+    bpy.context.view_layer.update()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    return b, rig, z
+
+
+def mirrored_on_body(tag, b, rig, z, side, middle=0.0, size=1.0):
+    """an arm dropped on side `side` of the body whose middle is at the X `middle` of its object: the twin lies within
+    10 mm of the true mirror limb, named for the other side, and a dragged handle is followed across that middle"""
+    M = b.matrix_world
+    turn = M.to_quaternion()
+    o = M @ Vector((middle + side * 0.27 * 1.8 * size, -20.0, z))
+    p, note = put("arm", o, turn @ Vector((0, 1, 0)))
+    q = mirror.twin_of(p) if p is not None else None
+    if q is None:
+        check(tag, False, note=note)
+        return
+    inv = M.inverted()
+
+    def across(point):
+        local = inv @ point
+        local.x = 2.0 * middle - local.x
+        return M @ local
+
+    off = max((across(p["pos"][n]) - q["pos"][n]).length for n in p["joint_names"])
+    check(tag + ": the twin is the mirror limb of that body", off < 0.01, off_mm=round(off * 1000, 1), note=note)
+    check(tag + ": left and right", (p["side"], q["side"]) == (("L", "R") if side > 0 else ("R", "L")),
+          sides=(p["side"], q["side"]))
+    n = p["joint_names"][1]
+    was = q["pos"][n].copy()
+    move = turn @ Vector((0.03 * side, -0.01, 0.02))
+    A.move_anchor(p["uid"], n, p["pos"][n] + move)
+    jump = (q["pos"][n] - was - model_mirrored(b, move)).length
+    check(tag + ": a dragged handle is followed", jump < 1e-4, off_mm=round(jump * 1000, 2))
+
+
+@section
+def prop_in_the_hand():
+    for prop in (0.4, 0.8):
+        for welded in (False, True):
+            for side in (1, -1):
+                b, rig, z = crowded(prop=prop, welded=welded)
+                how = "welded on" if welded else "apart"
+                mirrored_on_body("a %.1f m prop %s, drop on side %+d" % (prop, how, side), b, rig, z, side)
+    for side in (1, -1):
+        b, rig, z = crowded(prop=0.4, welded=True, rot=math.radians(20))
+        mirrored_on_body("turned 20 degrees with a welded prop, drop on side %+d" % side, b, rig, z, side)
+
+
+@section
+def two_bodies_in_one_object():
+    """two bodies side by side in one mesh, at a size at which the drop reads them"""
+    for apart in (1.05, 1.1):
+        for at in (0.0, apart):
+            for side in (1, -1):
+                b, rig, z = crowded(second=apart, size=0.55)
+                mirrored_on_body("two bodies %.2f m apart, the one at %.2f, side %+d" % (apart, at, side), b, rig, z,
+                                 side, middle=at, size=0.55)
+    # built, then Mirror to Other Side of the second body's arm: not the first body's
+    b, rig, z = crowded(second=1.1, size=0.55)
+    rig.data.use_mirror_x = False
+    put("arm", Vector((1.1 + 0.27 * 1.8 * 0.55, -20.0, z)))
+    kit.build_all()
+    kit.back_to_edit()
+    p = A.parts()[0]
+    q, note = mirror.partner_for(bpy.context, A.rig_of(), p)
+    off = max((Vector((2.2 - v.x, v.y, v.z)) - q["pos"][n]).length for n, v in p["pos"].items()
+              if n in p["joint_names"]) if q else None
+    check("two bodies, Mirror to Other Side: the arm of the same body", q is not None and off < 0.01, off=off,
+          note=note)
+
+
+@section
+def one_sided_things_inside_the_box():
+    """where the box's middle is right it stays, though something alike on both sides of its own middle hangs
+    on one side (a cape), or the body's pieces do not touch (a jointed figure)"""
+    for tag, far in (("a cape on the left", 0.0), ("arms apart from the body", 0.0), ("the same, 0.6 m beside", 0.6)):
+        for side in (1, -1):
+            b, rig, z = crowded()
+            bpy.ops.object.mode_set(mode='OBJECT')
+            bm = bmesh.new()
+            bm.from_mesh(b.data)
+            if "cape" in tag:
+                add_box(bm, (0.0, 0.13, 0.2), (0.85, 0.16, 1.45))
+            else:
+                bmesh.ops.delete(bm, geom=[f for f in bm.faces if 0.17 < abs(f.calc_center_median().x) < 0.23
+                                           and f.calc_center_median().z > 1.1], context='FACES')
+            bm.to_mesh(b.data)
+            bm.free()
+            b.location.x += far
+            bpy.context.view_layer.update()
+            bpy.context.view_layer.objects.active = rig
+            bpy.ops.object.mode_set(mode='EDIT')
+            p, note = put("arm", Vector((far + side * 0.27 * 1.8, -20.0, z)))
+            q = mirror.twin_of(p) if p else None
+            off = max((Vector((2 * far - p["pos"][n].x, *p["pos"][n].yz)) - q["pos"][n]).length
+                      for n in p["joint_names"]) if q else None
+            check("%s, drop on side %+d: the other arm" % (tag, side), q is not None and off < 0.01, off=off, note=note)
+            if not far:
+                check("%s, drop on side %+d: left and right" % (tag, side), p["side"] == ("L" if side > 0 else "R"))
+
+
+@section
+def two_bodies_same_side():
+    """the left arm of each of two bodies in one mesh: both are left ones"""
+    b, rig, z = crowded(second=1.05, size=0.55)
+    rig.data.use_mirror_x = False
+    for at in (0.0, 1.05):
+        put("arm", Vector((at + 0.27 * 1.8 * 0.55, -20.0, z)))
+    check("two bodies, the left arm of each", [p["side"] for p in A.parts()] == ["L", "L"], parts=kit.labels())
+
+
+@section
+def middle_of_one_body():
+    """a plain body and two objects leave the box in charge; a spine in the body tells the middle where the
+    box cannot"""
+    def limb_of(b):
+        return [b.matrix_world @ Vector((x, 0.0, 1.41)) for x in (0.14, 0.44, 0.68, 0.88)]
+
+    b, rig, _z = crowded()
+    check("a plain body: the box's middle stands", mirror.body_middle(rig, rig.matrix_world, [b], limb_of(b)) is None)
+    check("two objects: the boxes' middle stands",
+          mirror.body_middle(rig, rig.matrix_world, [b, b], limb_of(b)) is None)
+    b, rig, _z = crowded(prop=0.8, welded=True)
+    p, _note = put("spine", Vector((0, -20, 1.17)))
+    xs = [p["pos"][n].x for n in p["joint_names"]]
+    for n in p["joint_names"]:
+        p["pos"][n] = p["pos"][n] + Vector((0.03, 0, 0))
+    got = mirror.body_middle(rig, rig.matrix_world, [b], limb_of(b))
+    check("a waiting spine in the body gives the middle", got is not None
+          and abs(got[0] - sum(xs) / len(xs) - 0.03) < 1e-5, got=got, spine=xs)
+
+
+@section
+def kept_answers_are_not_stale():
+    """body_middle keeps its surface and its answers: every change of the mesh or its place is answered anew, a change
+    elsewhere is not read again, and the drop preview's draw callback reads nothing"""
+    pts = [Vector((x, 0.0, 1.41)) for x in (0.14, 0.44, 0.68, 0.88)]
+
+    def welded():
+        def edit(b):
+            V = np.array([tuple(v.co) for v in b.data.vertices])
+            hand = V[V[:, 0] > V[:, 0].max() - 0.05]
+            hy, hz, x1 = float(hand[:, 1].mean()), float(hand[:, 2].mean()), float(V[:, 0].max())
+            bm = bmesh.new()
+            bm.from_mesh(b.data)
+            add_box(bm, (x1 - 0.03, hy - 0.02, hz - 0.02), (x1 + 0.4, hy + 0.02, hz + 0.02))
+            bm.to_mesh(b.data)
+            bm.free()
+            b.data.update()
+        b = kit.open_body3d()
+        edit(b)
+        b.data.remesh_voxel_size = 0.012
+        bpy.context.view_layer.objects.active = b
+        b.select_set(True)
+        bpy.ops.object.voxel_remesh()
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        return rig
+
+    def middle():
+        rig = next(x for x in bpy.context.scene.objects if x.type == 'ARMATURE')
+        got = mirror.body_middle(rig, rig.matrix_world, [kit.body()], pts)
+        return None if got is None else got[0]
+
+    def fresh(tag, was):
+        got = middle()
+        mirror._surfaces.clear()
+        want = middle()
+        check("%s: answered anew" % tag, got is not None and want is not None and abs(got - want) < 1e-9
+              and abs(got - was) > 0.02, got=got, want=want, was=was)
+        return want
+
+    welded()
+    bpy.ops.object.mode_set(mode='OBJECT')          # in Edit Mode of the armature undo does not reach the mesh
+    bpy.ops.ed.undo_push(message="a")
+    start = middle()
+    check("a welded prop: the body's middle is told", start is not None and abs(start) < 0.01, got=start)
+    for v in kit.body().data.vertices:
+        v.co.x += 0.1
+    kit.body().data.update()
+    edited = fresh("the mesh edited", start)
+    bpy.ops.ed.undo_push(message="b")
+    kit.step()
+    undone = fresh("undo", edited)
+    kit.step(redo=True)
+    redone = fresh("redo", undone)
+    kit.body().location.x = 0.2
+    moved = fresh("the object moved, no update asked for", redone)
+    o = kit.body()
+    o.data = o.data.copy()
+    o.data.transform(Matrix.Translation((-0.25, 0, 0)))
+    fresh("other mesh data on the object", moved)
+    path = os.path.join(kit.TMP, "other_body.blend")
+    welded()
+    kit.body().data.transform(Matrix.Translation((0.15, 0, 0)))
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+    welded()
+    was = middle()
+    kit.open_file(path)
+    if bpy.context.mode != 'EDIT_ARMATURE':
+        bpy.context.view_layer.objects.active = next(x for x in bpy.data.objects if x.type == 'ARMATURE')
+        bpy.ops.object.mode_set(mode='EDIT')
+    fresh("another file", was)
+
+    # a change that leaves the mesh as it is: the surface is not read again
+    rig = bpy.context.edit_object
+    rig.data.use_mirror_x = True
+    middle()
+    kept = mirror._surfaces[kit.body().session_uid]["surface"]
+    rig.data.edit_bones.new("x").tail = (0, 0, 1)
+    rig.update_from_editmode()
+    bpy.context.view_layer.update()
+    rig.update_tag()
+    bpy.context.view_layer.update()
+    middle()
+    check("a bone added in Edit Mode: the surface is kept", mirror._surfaces[kit.body().session_uid]["surface"] is kept)
+
+    # the draw callback's function
+    b = kit.body()
+    state = dict(kind="ok", targets=[b.name], tube=dict(joints=[(str(i), p, 0.0) for i, p in enumerate(pts)], r0=0.03))
+    prepared = mirror.preview_prepare(bpy.context, rig, state)
+    shown = mirror.preview_points(bpy.context, rig, [b], pts, 0.03)
+    real = mirror._surface, mirror._on_mesh, mirror.body_middle
+
+    def reads_the_mesh(*_a):
+        raise AssertionError("the mesh read while drawing")
+
+    mirror._surface = mirror._on_mesh = mirror.body_middle = reads_the_mesh
+    try:
+        got = mirror.preview_drawn(rig, state, prepared, pts)
+        early = mirror.preview_drawn(rig, dict(state), prepared, pts)
+    finally:
+        mirror._surface, mirror._on_mesh, mirror.body_middle = real
+    check("drawing shows what was prepared", max((a - c).length for a, c in zip(got, shown)) < 1e-9)
+    x = [(b.matrix_world @ Vector(c)).x for c in b.bound_box]
+    off = max(abs(a.x - (min(x) + max(x) - p.x)) for a, p in zip(early, pts))
+    check("a state nothing was prepared for: the box's middle, nothing read", off < 1e-5, off=off)
+
+
+@section
+def kept_proxy_and_memory():
+    """a proxy of the mesh as it was is not used after an edit, and what is kept stays small and goes with the file"""
+    pts = [Vector((x, 0.0, 1.41)) for x in (0.14, 0.44, 0.68, 0.88)]
+    b, rig, _z = crowded(prop=0.4, welded=True)
+
+    def middle(frame=Matrix()):
+        got = mirror.body_middle(None, frame, [b], pts)
+        return None if got is None else got[0]
+
+    dg = bpy.context.evaluated_depsgraph_get()
+    cache = limb.LimbCache(dg, b, proxy="always")
+    cache.signature = drop.mesh_signature(dg, b)
+    drop._caches[b.name] = cache
+    start = middle()
+    for v in b.data.vertices:
+        v.co.x += 0.1
+    b.data.update()
+    got = middle()
+    check("the drop's proxy is not used for a mesh edited since", None not in (start, got)
+          and abs(got - start - 0.1) < 0.01, start=start, got=got)
+    # turned over within its own box: only the count of updates tells the old mesh from the new one
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.ed.undo_push(message="a")
+    was, ends = middle(), sum(c[0] for c in kit.body().bound_box) / 4
+    for v in kit.body().data.vertices:
+        v.co.x = ends - v.co.x
+    kit.body().data.update()
+    b = kit.body()
+    got = middle()
+    check("another mesh in the same box: answered anew", got is not None and abs(was + got - ends) < 0.02
+          and abs(got - was) > 0.1, was=was, got=got, ends=ends)
+    bpy.ops.ed.undo_push(message="b")
+    kit.step()
+    b = kit.body()
+    got = middle()
+    check("undone in the same box: answered anew", got is not None and abs(got - was) < 1e-9, was=was, got=got)
+    for i in range(30):
+        middle(Matrix.Rotation(0.01 * i, 4, 'Z'))
+    count = len(mirror._surfaces[b.session_uid]["worked"])
+    check("asked in many spaces: a few are kept", count <= 15, count=count)
+    kit.open_body3d()
+    check("another file: nothing is kept of the last one", not mirror._surfaces)
+
+
+@section
+def no_peak_no_parabola():
+    """a flat figure joined to a plate: the shares rise steadily where the middle is looked for, so there is no peak to
+    refine, and the middle stays inside the figure"""
+    bm = bmesh.new()
+
+    def plate(x0, z0, nx, nz, s=0.05):
+        v = [[bm.verts.new((x0 + i * s, 0, z0 + j * s)) for j in range(nz + 1)] for i in range(nx + 1)]
+        for i in range(nx):
+            for j in range(nz):
+                bm.faces.new((v[i][j], v[i + 1][j], v[i + 1][j + 1], v[i][j + 1]))
+        return v
+
+    kit.open_body3d()
+    arms, _body, held = plate(-0.8, 1.35, 32, 3), plate(-0.2, 0.4, 8, 18), plate(0.85, 1.1, 14, 12)
+    plate(-0.8, 0.0, 3, 3), plate(-0.6, 0.0, 3, 3)
+    bm.faces.new((arms[32][1], held[0][6], held[0][7], arms[32][2]))
+    me = bpy.data.meshes.new("figure")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("figure", me)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    got = mirror.body_middle(None, Matrix(), [o], [Vector((x, 0, 1.425)) for x in (0.2, 0.45, 0.6, 0.78)])
+    check("the middle lies in the figure", got is None or -0.8 < got[0] < 1.55, got=got)
 
 
 @section

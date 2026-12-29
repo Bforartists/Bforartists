@@ -921,9 +921,7 @@ def _draw_drop():
             centre = mirror.centre_of(rig, st["flat"])
             other = [mirror.reflect(rig, p, centre) for p in pts]
         else:
-            names = st.get("targets") or []
-            meshes = [bpy.data.objects[n] for n in names if n in bpy.data.objects]
-            other = mirror.preview_points(context, rig, meshes, pts, t.get("r0", 0.03))
+            other = mirror.preview_drawn(rig, st, drop._preview.get("mirror"), pts)          # reads only
         if max((a - b).length for a, b in zip(pts, other)) > 0.1 * sum((b - a).length for a, b in zip(pts, pts[1:])):
             sides.append((other, 0.22))
     r_world = sorted(t["radii"])[len(t["radii"]) // 2] if t.get("radii") else 0.03

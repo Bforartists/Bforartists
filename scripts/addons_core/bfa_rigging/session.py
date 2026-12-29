@@ -755,6 +755,7 @@ def _settle_mesh_pair(p):
     """The side is read from the mesh object's own origin, so on a model away from it a left and a right arm dropped
     one by one would read as the same side. When an asset of the same kind and side is there on the same mesh and the
     middle of the mesh lies between the two, each gets its true side: L is +X, as everywhere"""
+    from . import mirror
     ob = bpy.data.objects.get(p.get("obj_name") or "")
     if ob is None or p["side"] not in ("L", "R"):
         return
@@ -767,6 +768,10 @@ def _settle_mesh_pair(p):
     for q in parts():
         same = (q.get("obj_name") or q.get("mesh")) == ob.name
         if same and q["variant"] == p["variant"] and q["side"] == p["side"] and x(p) * x(q) < 0.0:
+            # one of several bodies in the mesh, or one with a prop: named by its own middle, both may be the left one
+            if any(mirror.body_middle(rig_of(), ob.matrix_world, [ob], [r["pos"][n] for n in r["joint_names"]])
+                   for r in (p, q)):
+                return
             for r in (p, q):
                 side = "L" if x(r) > 0.0 else "R"
                 if side != r["side"] and r["kind"] == "new":          # a built one keeps its name

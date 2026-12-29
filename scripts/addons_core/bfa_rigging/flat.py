@@ -614,8 +614,14 @@ def _on_update(_scene, depsgraph):
 def _on_replaced(*_args):
     """undo, redo and file load put other data under the same objects; a change of frame moves and bends them without
     a dependency graph update being reported to _on_update"""
+    _count["update"] += 1          # for what other modules keep by this count (mirror.py's surfaces)
     clear()
     _touched.clear()
+    from . import mirror          # mirror imports modules that import this one
+    if mirror._surfaces:          # large: what was read of an object that is gone (another file) goes with it
+        there = {o.session_uid for o in bpy.data.objects}
+        for uid in [uid for uid in mirror._surfaces if uid not in there]:
+            del mirror._surfaces[uid]
 
 
 def _handlers():
@@ -633,4 +639,6 @@ def unregister():
     for where, fn in _handlers():
         if fn in where:
             where.remove(fn)
+    from . import mirror
+    mirror._surfaces.clear()
     _on_replaced()

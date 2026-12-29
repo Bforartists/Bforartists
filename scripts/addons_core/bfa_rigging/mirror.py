@@ -25,6 +25,7 @@ import math
 import os
 
 import bpy
+import numpy as np
 from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_
 from mathutils import Vector
 
@@ -275,9 +276,10 @@ def _read_at(context, defn, variant, goal, direction, allowed, aim=None):
     return best
 
 
-def _fitted(context, rig, p, defn, middle):
+def _fitted(context, rig, p, defn, middle, one_body=False):
     """the other side's limb read from the mesh: first where the model's own middle puts it, then at the plain mirror
-    -> state or None"""
+    -> state or None. `one_body`: the middle is that of one body in the mesh, and at the plain mirror lies something
+    else (another body's limb, the air beside a prop)"""
     inv = rig.matrix_world.inverted().to_3x3()
     if p.get("model") is not None or p.get("flat_plane") is not None:          # a flat limb is looked at face on
         n = Vector(p["model"]["F"].n) if p.get("model") is not None else Vector(p.get("flat_plane") or (0.0, -1.0, 0.0))
@@ -291,7 +293,7 @@ def _fitted(context, rig, p, defn, middle):
         if not allowed:
             return None
     ray = (p.get("state") or {}).get("ray")
-    for centre in (middle, 0.0) if middle else (0.0,):
+    for centre in (middle,) if one_body else (middle, 0.0) if middle else (0.0,):
         goal = [reflect(rig, p["pos"][n], centre) for n in p["joint_names"]]
         # a point of the mirrored ray; _read_at looks from far before it along `direction`
         aim = reflect(rig, ray[0], centre) if ray else None
@@ -330,16 +332,263 @@ def _meshes_of(p):
     return [bpy.data.objects[n] for n in names if n and n in bpy.data.objects]
 
 
+# --------------------------------------------------------------------------------- the middle of one body in a mesh
+# The bounding box of a mesh object is not the body's where the object holds more than the body: a prop in one hand, a
+# second character. body_middle then tells the middle of the body the limb lies in; where the box is right it says
+# nothing, so that a symmetric model is mirrored about the box as ever.
+SAMPLES_ON_SURFACE = 40000          # points spread over the surface by area, whatever the mesh density
+CELLS = 128          # cells along the body's largest size in the symmetry search
+# a plane other than the middle of the box counts when this much more of the body and of the limb has a counterpart
+# across it
+CLEARLY_BETTER = 0.1
+# object's session_uid -> dict(key, mesh: the evaluated arrays it was made from, surface, worked: what was worked out
+# from the surface)
+_surfaces = {}
+
+
+def _surface(o):
+    """the evaluated mesh `o` in world space -> ((vertices, island of each vertex, surface samples, island of each
+    sample) or None where there are no faces, dict for what is worked out from them). Kept while the dependency graph
+    reports no change, and after one while the evaluated mesh and the object's place are still what they were: a bone
+    moved in Edit Mode leaves a mesh bound to it as it is. It evaluates the scene: never to be called while drawing"""
+    from . import flat
+    watched = flat._on_update in bpy.app.handlers.depsgraph_update_post
+    dg = bpy.context.evaluated_depsgraph_get()          # pending updates are reported now, ahead of the key
+    key = (flat._count["update"], len(o.data.vertices), tuple(x for row in o.matrix_world for x in row),
+           tuple(x for c in o.bound_box for x in c))
+    kept = _surfaces.get(o.session_uid)
+    if watched and kept is not None and kept["key"] == key:
+        return kept["surface"], kept["worked"]
+    ev = o.evaluated_get(dg)
+    try:
+        me = ev.to_mesh()
+    except RuntimeError:          # a hidden mesh is not evaluated
+        return None, {}
+    try:
+        # what tells a changed mesh, in arrays that are quick to read: the places, the normals (they follow any change
+        # of how the vertices are connected) and the sizes. The connections themselves take ten times as long
+        co = np.empty(len(me.vertices) * 3, np.float32)
+        if len(co):
+            me.attributes["position"].data.foreach_get("vector", co)
+        normals = np.empty_like(co)
+        me.vertex_normals.foreach_get("vector", normals)
+        mesh = (np.array(o.matrix_world), co, normals, np.array((len(me.edges), len(me.loops), len(me.polygons))))
+        if kept is not None and all(np.array_equal(a, b) for a, b in zip(kept["mesh"], mesh)):
+            kept["key"] = key
+            return kept["surface"], kept["worked"]
+        cache = drop._caches.get(o.name)
+        if (cache is not None and cache.obj == o and cache.is_proxy
+                and getattr(cache, "signature", None) == drop.signature_of_points(o, co)):
+            points, tri = cache.co, cache.tri          # a dense mesh: its proxy is there already
+        else:
+            me.calc_loop_triangles()
+            tri = np.empty(len(me.loop_triangles) * 3, np.int32)
+            me.loop_triangles.foreach_get("vertices", tri)
+            points, tri = co.reshape(-1, 3).astype(np.float64), tri.reshape(-1, 3)
+    finally:
+        ev.to_mesh_clear()
+    if len(_surfaces) >= 4:
+        _surfaces.clear()
+    _surfaces[o.session_uid] = kept = dict(key=key, mesh=mesh, surface=_surface_of(o, points, tri), worked={})
+    return kept["surface"], kept["worked"]
+
+
+def _surface_of(o, co, tri):
+    """the surface of _surface from the triangles `tri` of the points `co`, in the object's space"""
+    if not len(tri):
+        return None
+    M = np.array(o.matrix_world)
+    co = co @ M[:3, :3].T + M[:3, 3]
+    # islands: every vertex takes the lowest number it is connected to
+    label = np.arange(len(co))
+    a, b = np.concatenate([tri[:, 0], tri[:, 0]]), np.concatenate([tri[:, 1], tri[:, 2]])
+    while True:
+        la, lb = label[a], label[b]
+        if np.array_equal(la, lb):
+            break
+        np.minimum.at(label, np.maximum(la, lb), np.minimum(la, lb))
+        while not np.array_equal(label, label[label]):
+            label = label[label]
+    used = np.zeros(len(co), bool)
+    used[tri] = True
+    _ids, island = np.unique(np.where(used, label, label[tri[0, 0]]), return_inverse=True)
+    p0, p1, p2 = co[tri[:, 0]], co[tri[:, 1]], co[tri[:, 2]]
+    area = np.cumsum(np.linalg.norm(np.cross(p1 - p0, p2 - p0), axis=1))
+    if not area[-1] > 0.0:
+        return None
+    rng = np.random.default_rng(0)          # the same mesh always gives the same middle
+    pick = np.minimum(np.searchsorted(area, rng.random(SAMPLES_ON_SURFACE) * area[-1]), len(tri) - 1)
+    u, v = rng.random(SAMPLES_ON_SURFACE), rng.random(SAMPLES_ON_SURFACE)
+    over = u + v > 1.0
+    u[over], v[over] = 1.0 - u[over], 1.0 - v[over]
+    samples = p0[pick] + (p1 - p0)[pick] * u[:, None] + (p2 - p0)[pick] * v[:, None]
+    return co, island, samples, island[tri[pick, 0]]
+
+
+def _cells(points, lo, h, n):
+    """how far the points fill each cell of size `h`, 0 to 1; along X a point is shared by the two cells it lies
+    between"""
+    grid = np.zeros(n)
+    at = (points - lo) / h
+    x, y, z = at.astype(int).T
+    share = at[:, 0] - x
+    np.add.at(grid, (x, y, z), 1.0 - share)
+    np.add.at(grid, (np.minimum(x + 1, n[0] - 1), y, z), share)
+    return np.minimum(grid, 1.0, out=grid)
+
+
+def _limb_symmetry(grid, points, lo, hi):
+    """for every plane of _symmetry: the share of the limb (its surface `points`) that has a counterpart in the rest of
+    the body's cells `grid`. The limb itself does not count: every limb is alike on both sides of its own middle"""
+    limb_ = _cells(points, lo, max(float((hi - lo).max()), 1e-9) / CELLS, grid.shape)
+    rest = np.maximum(grid - limb_, 0.0)
+    out = np.zeros(2 * len(grid) - 1)
+    for i in np.nonzero(limb_.any(axis=(1, 2)))[0]:
+        y, z = np.nonzero(limb_[i])
+        out[i:i + len(grid)] += rest[:, y, z] @ limb_[i, y, z]
+    return out / max(float((limb_ * limb_).sum()), 1e-9)
+
+
+def _symmetry(points, lo, hi):
+    """for every plane x = c through the box lo..hi: the share of the cells the surface fills that have a filled
+    counterpart across it -> (the planes, the shares, the filled cells)"""
+    h = max(float((hi - lo).max()), 1e-9) / CELLS
+    n = np.floor((hi - lo) / h).astype(int) + 2
+    grid = _cells(points, lo, h, n)
+    size = 2 * int(n[0])
+    f = np.fft.rfft(grid, n=size, axis=0)
+    both = np.fft.irfft((f * f).sum(axis=(1, 2)), n=size)[:size - 1]
+    return lo[0] + np.arange(size - 1) * h / 2, both / max(float((grid * grid).sum()), 1e-9), grid
+
+
+def _body_of(island, lows, highs, length, own_width):
+    """the islands (indices) that make up the body around `island`"""
+    size = float((highs[island] - lows[island]).max())
+    if size >= 1.5 * length and highs[island][0] - lows[island][0] >= 2 * own_width:
+        # a body: with it what lies within it (eyes, clothes); a prop that sticks out or a second body does not
+        grow = 0.05 * size
+        return np.nonzero(np.all((lows >= lows[island] - grow) & (highs <= highs[island] + grow), axis=1))[0]
+    # the limb itself (a body of pieces): all the pieces that hang together
+    gap = 0.01 * float((highs.max(axis=0) - lows.min(axis=0)).max())
+    held = np.zeros(len(lows), bool)
+    held[island] = True
+    while True:
+        lo, hi = lows[held].min(axis=0) - gap, highs[held].max(axis=0) + gap
+        more = np.all((lows <= hi) & (highs >= lo), axis=1)
+        if not (more & ~held).any():
+            return np.nonzero(held)[0]
+        held |= more
+
+
+def body_middle(rig, frame, meshes, pts):
+    """(x, width) in the space of the matrix `frame`: the middle and width of the body of a mesh object the limb along
+    the world points `pts` belongs to, None where that is the middle of the object's box (or there is nothing to tell
+    by). Evidence for the middle: the spine that waits or is built in that body, else the body's symmetry"""
+    if len(meshes) != 1 or meshes[0].type != 'MESH' or len(pts) < 2:
+        return None
+    surface, worked = _surface(meshes[0])
+    if surface is None:
+        return None
+    # the same question about the same surface has the same answer: a repeated one costs a look-up
+    space = tuple(x for row in frame for x in row)
+    asked = (space, tuple(tuple(p) for p in pts))
+    answers = worked.setdefault("answers", {})
+    found = answers.get(asked)
+    if found is None:
+        if len(answers) >= 256:
+            answers.clear()
+        found = answers[asked] = _read_body(surface, worked, space, np.array(frame.inverted()), pts)
+    lopsided, middle, width, lo, hi, whole_lo, whole_hi = found
+    if lopsided or abs(middle - (whole_lo + whole_hi) / 2) > 0.02 * (whole_hi - whole_lo):
+        # the spine is read at every call: its handles move without the mesh changing
+        inv = np.array(frame.inverted())
+        for s in A.parts() if rig == A.rig_of() else ():
+            if not _is_trunk(s["variant"], s.get("defn") or {}):
+                continue
+            spine = np.array([tuple(s["pos"][n]) for n in s["joint_names"]]) @ inv[:3, :3].T + inv[:3, 3]
+            if np.all((spine.mean(axis=0) >= lo) & (spine.mean(axis=0) <= hi)):
+                return float(spine[:, 0].mean()), float(width)
+        return float(middle), float(width)
+    return None
+
+
+def _read_body(surface, worked, space, inv, pts):
+    """body_middle's reading of the surface in the space `inv` takes the world to -> (something welded on, middle,
+    width, the body's box low and high, the whole mesh's lowest and highest X)"""
+    if space not in worked:          # the vertices, the samples and the islands' boxes in the asked space
+        if len(worked) > 12:          # some MB each: an armature moved again and again asks in ever new spaces
+            for k in [k for k in worked if k != "answers"]:
+                del worked[k]
+        co, island, samples, of = surface
+        co = co @ inv[:3, :3].T + inv[:3, 3]
+        count = int(island.max()) + 1
+        lows, highs = np.full((count, 3), np.inf), np.full((count, 3), -np.inf)
+        np.minimum.at(lows, island, co)
+        np.maximum.at(highs, island, co)
+        worked[space] = (samples @ inv[:3, :3].T + inv[:3, 3], of, lows, highs, float(co[:, 0].min()),
+                         float(co[:, 0].max()))
+    samples, of, lows, highs, whole_lo, whole_hi = worked[space]
+    q = np.array([tuple(p) for p in pts]) @ inv[:3, :3].T + inv[:3, 3]
+    length = float(np.linalg.norm(np.diff(q, axis=0), axis=1).sum())
+    far = np.full(len(samples), np.inf)
+    for a, b in zip(q, q[1:]):
+        ab = b - a
+        t = np.clip((samples - a) @ ab / max(float(ab @ ab), 1e-12), 0.0, 1.0)
+        far = np.minimum(far, np.linalg.norm(samples - a - t[:, None] * ab, axis=1))
+    near = of[far <= 0.15 * length]
+    under = int(np.bincount(near).argmax()) if len(near) else int(of[far.argmin()])
+    body = _body_of(under, lows, highs, length, float(np.ptp(q[:, 0])))
+    if (far[np.isin(of, body)] <= 0.2 * length).mean() > 0.9:
+        # the pieces that hang together are the limb and no more (a jointed figure with gaps): all pieces count
+        body = np.arange(len(lows))
+    lo, hi = lows[body].min(axis=0), highs[body].max(axis=0)
+    width, middle = hi[0] - lo[0], (lo[0] + hi[0]) / 2
+    which = (space, body.tobytes())
+    if which not in worked:
+        worked[which] = _symmetry(samples[np.isin(of, body)], lo, hi)
+    planes, shares, grid = worked[which]
+    # the limb that is mirrored has its counterpart across the body's middle: with that a cape or a shield,
+    # alike on both sides of its own middle, does not outweigh the body
+    both = shares + _limb_symmetry(grid, samples[(far <= 0.15 * length) & np.isin(of, body)], lo, hi)
+    # the body's middle is not farther from the limb's root than the limb is long: a prop's own middle is
+    ok = np.nonzero(np.abs(planes - q[0][0]) <= length)[0]
+    lopsided = False
+    if len(ok):
+        k = int(ok[both[ok].argmax()])
+        # the body's own peak there, so that every limb of it gets the same plane
+        k = max(range(max(k - 3, 0), min(k + 4, len(planes))), key=lambda i: shares[i])
+        best = planes[k]
+        if 0 < k < len(planes) - 1:
+            l_, m_, r_ = shares[k - 1], shares[k], shares[k + 1]
+            # at the end of the stretch looked at `k` need not be a peak: the parabola's top could lie anywhere
+            if l_ <= m_ >= r_ and l_ - 2 * m_ + r_ < 0:
+                best += 0.5 * (l_ - r_) / (l_ - 2 * m_ + r_) * (planes[1] - planes[0])
+        lopsided = (abs(best - middle) > 0.02 * width
+                    and both[k] >= np.interp(middle, planes, both) + CLEARLY_BETTER)
+        if lopsided:          # something welded on: a prop in the hand
+            middle = best
+    return lopsided, middle, width, lo, hi, whole_lo, whole_hi
+
+
 def model_middle(rig, meshes, pts):
-    """the armature-local X of the middle of the model (the bounding box of `meshes`) when it stands beside the
-    armature's X = 0, else 0.0. An object that is the limb itself (a robot's leg) says nothing about the model's
-    middle"""
+    """the armature-local X of the middle of the model (the bounding box of `meshes`, or of the one body in them the
+    limb belongs to) when it stands beside the armature's X = 0, else 0.0. An object that is the limb itself (a robot's
+    leg) says nothing about the model's middle"""
+    # across a turned model the armature's X is not the body's: its own frame is looked at (_object_mirror)
+    body = body_middle(rig, rig.matrix_world, meshes, pts) if model_across(rig, meshes) is None else None
+    return _middle_of(rig, meshes, pts, body)
+
+
+def _middle_of(rig, meshes, pts, body):
+    """model_middle with the answer of body_middle given; None: by the objects' boxes alone, which reads only"""
     inv = rig.matrix_world.inverted()
     x = [(inv @ o.matrix_world @ Vector(c)).x for o in meshes for c in o.bound_box]
     own = [(inv @ q).x for q in pts]
     if not x:
         return 0.0
     width, off = max(x) - min(x), (min(x) + max(x)) / 2
+    if body is not None:
+        off, width = body
     if width < 2 * (max(own) - min(own)) or abs(sum(own) / len(own) - off) <= 0.03 * width:
         return 0.0
     return off if abs(off) > 0.02 * _length(pts) else 0.0
@@ -386,12 +635,16 @@ def _is_turned(rig, meshes):
     return turn.angle > math.radians(1.0)
 
 
-def _object_mirror(meshes):
-    """the mirror of a model in its object's own frame, about the middle of its bounding box: a function of a point"""
+def _object_mirror(rig, meshes, pts):
+    """the mirror of a model in its object's own frame, about the middle of its bounding box (of the body the limb
+    along `pts` belongs to): a function of a point"""
     frame = meshes[0].matrix_world.copy()
     inv = frame.inverted()
     x = [(inv @ o.matrix_world @ Vector(c)).x for o in meshes for c in o.bound_box]
     centre = (min(x) + max(x)) / 2
+    body = body_middle(rig, frame, meshes, pts)
+    if body is not None:
+        centre = body[0]
 
     def across(point):
         local = inv @ Vector(point)
@@ -408,7 +661,7 @@ def _turned(context, rig, p, defn, middle):
     meshes = _meshes_of(p)
     if not _is_turned(rig, meshes):
         return None
-    across = _object_mirror(meshes)
+    across = _object_mirror(rig, meshes, [p["pos"][n] for n in p["joint_names"]])
     goal = [across(p["pos"][n]) for n in p["joint_names"]]
     own = [p["pos"][n] for n in p["joint_names"]]
     if max((a - reflect(rig, b, middle)).length for a, b in zip(goal, own)) <= 0.03 * _length(own):
@@ -432,8 +685,8 @@ def _turned(context, rig, p, defn, middle):
 
 
 def _is_that_limb(meshes, own, there):
-    """True when the mirrored limb `there` is the limb `own` itself: the objects hold that one limb (a figure of separate
-    objects), and the middle of a limb's box is no plane between two sides"""
+    """True when the mirrored limb `there` is the limb `own` itself: the objects hold that one limb (a figure
+    of separate objects), and the middle of a limb's box is no plane between two sides"""
     inv = meshes[0].matrix_world.inverted()
     x = [(inv @ o.matrix_world @ Vector(c)).x for o in meshes for c in o.bound_box]
     limb_x = [(inv @ q).x for q in own]
@@ -450,8 +703,8 @@ def _is_that_limb(meshes, own, there):
 def _turned_plain(context, rig, p, pts, middle):
     """the plain mirror of a limb of a turned model of which no other side was read: in the object's own frame where
     that agrees with the armature's mirror (a small turn) or only it lies in the mesh, else `pts`"""
-    across = _object_mirror(_meshes_of(p))
     own = [p["pos"][n] for n in p["joint_names"]]
+    across = _object_mirror(rig, _meshes_of(p), own)
     there = [across(q) for q in own]
     if _is_that_limb(_meshes_of(p), own, there):
         return pts
@@ -463,13 +716,35 @@ def _turned_plain(context, rig, p, pts, middle):
 def preview_points(context, rig, meshes, pts, radius):
     """where the drop preview shows the other side of the limb `pts`"""
     if model_across(rig, meshes) is not None:
-        across = _object_mirror(meshes)
+        across = _object_mirror(rig, meshes, pts)
         there = [across(q) for q in pts]
         limb_ = dict(state=dict(targets=[o.name for o in meshes]), pos=dict(enumerate(pts)),
                      joint_names=range(len(pts)), radius=radius)
         if not _is_that_limb(meshes, pts, there) and _on_mesh(context, limb_, there):
             return there
     centre = model_middle(rig, meshes, pts)
+    return [reflect(rig, q, centre) for q in pts]
+
+
+def preview_prepare(context, rig, state):
+    """preview_points for a drop state, worked out where the drop searches: it reads the mesh, which a draw
+    callback must not do -> (state, the points) for preview_drawn, or None"""
+    tube_ = state.get("tube") or {}
+    if (rig is None or rig.type != 'ARMATURE' or not rig.data.use_mirror_x or state.get("kind") != "ok"
+            or state.get("flat") is not None or not tube_.get("joints")):
+        return None
+    meshes = [bpy.data.objects[n] for n in state.get("targets") or () if n in bpy.data.objects]
+    pts = [Vector(j[1]) for j in tube_["joints"]]
+    return state, preview_points(context, rig, meshes, pts, tube_.get("r0", 0.03))
+
+
+def preview_drawn(rig, state, prepared, pts):
+    """the other side of the limb `pts` as the draw callback shows it: what preview_prepare found for this state, until
+    then the mirror about the middle of the objects' boxes. Reads only"""
+    if prepared is not None and prepared[0] is state:
+        return prepared[1]
+    meshes = [bpy.data.objects[n] for n in state.get("targets") or () if n in bpy.data.objects]
+    centre = _middle_of(rig, meshes, pts, None)
     return [reflect(rig, q, centre) for q in pts]
 
 
@@ -505,10 +780,13 @@ def partner_for(context, rig, p):
         middle = model_middle(rig, _meshes_of(p), own)
     if not flat_part and is_middle(rig, p, middle):
         return None, rpt_("%s is on the model's middle: it has no other side") % p["label"]
-    pts = [reflect(rig, q) for q in own]
+    # where the object's box is not the middle of the body the limb is on, the armature's X = 0 says nothing either
+    one_body = (not flat_part and model_across(rig, _meshes_of(p)) is None
+                and body_middle(rig, rig.matrix_world, _meshes_of(p), own) is not None)
+    pts = [reflect(rig, q, middle if one_body else 0.0) for q in own]
     there = [pts[0], reflect(rig, own[0], middle)]
     if not flat_part and _is_turned(rig, _meshes_of(p)):
-        there.append(_object_mirror(_meshes_of(p))(own[0]))
+        there.append(_object_mirror(rig, _meshes_of(p), own)(own[0]))
     for o in A.parts():          # an asset that is there already on the other side is not doubled
         if (o is not p and o["variant"] == p["variant"] and o["side"] == _other_side(p["side"])
                 and min((o["pos"][o["joint_names"][0]] - t).length for t in there)
@@ -524,8 +802,8 @@ def partner_for(context, rig, p):
     state = None if flat_part else _turned(context, rig, p, defn, middle)
     turned = state is not None and not _same_limb(state, p)
     if not turned:
-        state = _fitted(context, rig, p, defn, middle) if middle or flat_part else None
-        if state is None and not flat_part and not _on_mesh(context, p, pts):
+        state = _fitted(context, rig, p, defn, middle, one_body) if middle or flat_part else None
+        if state is None and not flat_part and not one_body and not _on_mesh(context, p, pts):
             # a model that is not alike on both sides, one arm lower than the other: a limb read near the mirror
             state = _fitted(context, rig, p, defn, 0.0)
         if state is not None and not flat_part and _same_limb(state, p):
@@ -534,7 +812,7 @@ def partner_for(context, rig, p):
     if state is None:
         if flat_part:
             return None, rpt_("not mirrored: nothing drawn on the other side")
-        state = _mesh_state(rig, p, 0.0)
+        state = _mesh_state(rig, p, middle if one_body else 0.0)
         if p.get("across"):
             pts = _turned_plain(context, rig, p, pts, middle)
         if not _on_mesh(context, p, pts):
@@ -567,7 +845,7 @@ def partner_for(context, rig, p):
     A.unique_label(q)
     q["twin"], p["twin"] = p["uid"], q["uid"]
     _frame(rig, p, q)
-    if fitted or p.get("across"):
+    if fitted or p.get("across") or (one_body and middle):          # follow() keeps the distance from X = 0
         _apart(rig, p, q)
     if turned:
         note = rpt_("%s fitted to its own limb: the model is turned against the armature") % q["label"]
@@ -604,7 +882,7 @@ def pair_built(rig):
                 centres.append(((inv @ pts[0]).x + (inv @ q["pos"][q["joint_names"][0]]).x) / 2)
             places = [reflect(rig, pts[0], c) for c in centres]
             if p.get("flat_plane") is None and _is_turned(rig, meshes):
-                places.append(_object_mirror(meshes)(pts[0]))
+                places.append(_object_mirror(rig, meshes, pts)(pts[0]))
             # the stored plane holds also after the mesh was moved
             places += [mirrored(rig, pts[0], a["across"]) for a in (p, q) if len(a.get("across") or ()) > 3]
             for place in places:
