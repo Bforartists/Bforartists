@@ -101,7 +101,8 @@ def rig_points(rig):
     # only the bones that deform say where the rig's body is. An arm asset brings a root bone on the floor and a hold
     # bone at the origin, both by the foot: with them a Leg dropped after an Arm comes in upside down, hip at the foot.
     # A rig without any deform bone counts whole.
-    bones = [b for b in rig.data.bones if b.use_deform and b.name != "DEF-hold"] or rig.data.bones
+    from . import build
+    bones = [b for b in rig.data.bones if b.use_deform and not build.is_hold(b.name)] or rig.data.bones
     M = rig.matrix_world
     return [M @ p for b in bones if b.name != skip for p in (b.head_local, b.tail_local)]
 

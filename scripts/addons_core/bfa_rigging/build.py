@@ -823,7 +823,7 @@ def _rebind(mesh, rig, names, new, mask, r, share, was):
         _write_group(mesh, n, rows, W[:, k])
     others = {g.index: g.name for g in mesh.vertex_groups
               if g.name not in names and g.name in rig.data.bones and rig.data.bones[g.name].use_deform}
-    rest = {}
+    rest, hold = {}, hold_of(rig.data)
     for i in rows:
         groups = mesh.data.vertices[i].groups
         free, had = 1.0 - take[i], [(g.group, g.weight) for g in groups if g.group in others and g.weight > 1e-6]
@@ -831,8 +831,8 @@ def _rebind(mesh, rig, names, new, mask, r, share, was):
         if total > 1e-4:
             for g, w in had:
                 rest.setdefault(others[g], []).append((i, w * free / total))
-        elif free > 1e-4 and HOLD in rig.data.bones:
-            rest.setdefault(HOLD, []).append((i, free))
+        elif free > 1e-4 and hold is not None:
+            rest.setdefault(hold, []).append((i, free))
     for n, pairs in rest.items():
         _write_group(mesh, n, [i for i, _w in pairs], [w for _i, w in pairs])
     return len(rows)
@@ -1049,19 +1049,39 @@ def bind_via_proxy(mesh, rig, new_deform, new_armature, mask_radius, region, pro
 #   later asset: its weights were blended in over the old ones (old scaled by 1 - taken), so sums stay 1; vertices still
 #     short of 1 (never reached) go to the nearest deform bone of the rig; a spine built into a rig that has a hold bone
 #     takes the hold weight over to the nearest bone (a trunk now exists).
+# A hold bone's vertex group is named like the bone, on the mesh, which other armatures and the artist write to as well:
+# so the name is HOLD only while the mesh has no group of that name yet, else HOLD.001 and so on. Two armatures on one
+# mesh would otherwise overwrite each other's hold weights. Read the name with hold_of() / is_hold(), never compare
+# with HOLD.
 HOLD = "DEF-hold"
 
 
-def ensure_hold(rig):
+def is_hold(name):
+    """a hold bone of an armature, or its vertex group"""
+    return re.fullmatch(re.escape(HOLD) + r"(\.\d{3})?", name) is not None
+
+
+def hold_of(arm):
+    """the name of the armature's hold bone, or None"""
+    return next((b.name for b in arm.bones if is_hold(b.name)), None)
+
+
+def ensure_hold(rig, taken=()):
     """the hold bone: a deform bone at the rig's origin that is never posed and has no parent. Created once per rig
-    (Edit Mode on the rig)."""
+    (Edit Mode on the rig), with a name that is none of `taken` (the vertex groups of the meshes it will hold).
+    -> its name"""
     arm = rig.data
-    if HOLD in arm.bones:
-        return HOLD
+    hold = hold_of(arm)
+    if hold is not None:
+        return hold
+    hold, k = HOLD, 0
+    while hold in taken:
+        k += 1
+        hold = "%s.%03d" % (HOLD, k)
     ctx = bpy.context
     ctx.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode='EDIT')
-    e = arm.edit_bones.new(HOLD)
+    e = arm.edit_bones.new(hold)
     e.head, e.tail = Vector((0, 0, 0)), Vector((0, 0.05, 0))
     e.use_deform = True
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -1070,8 +1090,8 @@ def ensure_hold(rig):
         col = arm.collections.new("Mechanism")
         col[MADE] = 1
     col.is_visible = False
-    col.assign(arm.bones[HOLD])
-    return HOLD
+    col.assign(arm.bones[hold])
+    return hold
 
 
 def _nearest_index(p, rig, names, with_dist=False):
@@ -1139,7 +1159,7 @@ def _prune_far(W, p, rig, dnames, scale=1.0):
     """in place: weights of bones farther than PRUNE_K x (distance to the nearest deform bone) + PRUNE_SLACK metres are
     moved to the vertex's other bones (in proportion); a vertex that would be left with nothing goes wholly to its
     nearest bone. -> number of weights pruned"""
-    idx = [k for k, nm in enumerate(dnames) if nm != HOLD]
+    idx = [k for k, nm in enumerate(dnames) if not is_hold(nm)]
     A = np.array([np.array(rig.data.bones[dnames[k]].head_local) for k in idx])
     B = np.array([np.array(rig.data.bones[dnames[k]].tail_local) for k in idx])
     AB = B - A
@@ -1245,7 +1265,7 @@ def _keep_locked(W, p, mesh, rig, dnames, locked):
     some = have > 1e-6
     W[np.ix_(some, free)] *= (target[some] / have[some])[:, None]
     rows = np.nonzero(~some & (target > 1e-6))[0]
-    cand = [dnames[k] for k in free if dnames[k] != HOLD] or [dnames[k] for k in free]
+    cand = [dnames[k] for k in free if not is_hold(dnames[k])] or [dnames[k] for k in free]
     if len(rows):
         arg = _nearest_index(p[rows], rig, cand)
         for i, nm in enumerate(cand):
@@ -1253,10 +1273,11 @@ def _keep_locked(W, p, mesh, rig, dnames, locked):
             W[at, dnames.index(nm)] = target[at]
 
 
-def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, reach=0.0):
+def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, reach=0.0, taken=()):
     """Make every vertex of `mesh` sum to 1 over the deform bones of `rig` (see the block comment above). dense =
     (names, matrix n x len(names)) when the caller has the whole weight matrix already (the first asset of a dense
-    mesh). Locked groups keep their weights; the other bones of a vertex share what is left. Returns a report dict."""
+    mesh). Locked groups keep their weights; the other bones of a vertex share what is left. taken = vertex group names
+    of further meshes the same armature is about to hold: a new hold bone takes none of them. Returns a report dict."""
     t0 = time.perf_counter()
     arm = rig.data
     n = len(mesh.data.vertices)
@@ -1283,19 +1304,20 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
     s = W.sum(axis=1)
     short = s < 1.0 - 1e-3
     out = dict(vertices=n, short_before=int(short.sum()), unreached_before=int((s < 1e-4).sum()), hold_used=False)
-    hold_i = dnames.index(HOLD) if HOLD in dnames else None
+    hold = hold_of(arm)
+    hold_i = dnames.index(hold) if hold in dnames else None
     if new_armature and not is_spine:
-        ensure_hold(rig)
+        hold = ensure_hold(rig, {g.name for g in mesh.vertex_groups} | set(taken))
         dnames = [b.name for b in arm.bones if b.use_deform]
         unread = dense is not None or W.shape[1] < len(dnames)
         if W.shape[1] < len(dnames):                      # the hold bone is a new column
             W = np.hstack([W, np.zeros((n, len(dnames) - W.shape[1]))])
             W0 = np.hstack([W0, np.zeros((n, len(dnames) - W0.shape[1]))])
-        hold_i = dnames.index(HOLD)
-        old = mesh.vertex_groups.get(HOLD)
+        hold_i = dnames.index(hold)
+        old = mesh.vertex_groups.get(hold)
         if unread and old is not None:
-            # a hold group left by an armature that was deleted: its weights are replaced. Unseen, they would stay on
-            # the new limb and hold it back
+            # the hold group is on the mesh already (the armature had its hold bone before): its weights are replaced.
+            # Unseen, they would stay on the new limb and hold it back
             for v in mesh.data.vertices:
                 for g in v.groups:
                     if g.group == old.index:
@@ -1303,13 +1325,14 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
         W[short, hold_i] += 1.0 - s[short]
         out["hold_used"] = True
     elif short.any():
-        cand = [nm for nm in (new_deform if (new_armature and is_spine) else dnames) if nm != HOLD and nm in dnames]
+        cand = [nm for nm in (new_deform if (new_armature and is_spine) else dnames)
+                if not is_hold(nm) and nm in dnames]
         arg = _nearest_index(p[short], rig, cand)
         for k, nm in enumerate(cand):
             rows = np.nonzero(short)[0][arg == k]
             W[rows, dnames.index(nm)] += 1.0 - s[rows]
     if is_spine and not new_armature and hold_i is not None and W[:, hold_i].any():
-        cand = [nm for nm in dnames if nm != HOLD]
+        cand = [nm for nm in dnames if not is_hold(nm)]
         hv = np.nonzero(W[:, hold_i] > 1e-6)[0]
         arg = _nearest_index(p[hv], rig, cand)
         for k, nm in enumerate(cand):
@@ -1321,7 +1344,7 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
     # "nearest own bone" rule, before a leg existed) go to the nearer bone; the hold bone's vertices stay (they are held
     # on purpose). Only to a bone of THIS asset and only within its reach (1.6 x the mask radius): a vertex of the other
     # foot must not go to the first leg just because that is the only leg there is yet
-    cand = [nm for nm in new_deform if nm != HOLD and nm in dnames]
+    cand = [nm for nm in new_deform if not is_hold(nm) and nm in dnames]
     single = np.nonzero(W.max(axis=1) >= 0.99)[0]
     if len(single) and cand and reach > 0:
         own = W[single].argmax(axis=1)
@@ -1330,7 +1353,7 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
         for k in np.unique(own):
             sel = own == k
             nm = dnames[k]
-            if nm == HOLD:
+            if is_hold(nm):
                 do[sel] = 0.0
                 continue
             a = np.array(arg_head(rig, nm))
