@@ -33,7 +33,9 @@
  * finds is found the same way. Besides that, without any loop:
  *
  * - It hangs: from the top, thin there with no flat base, and it is the same after a third of a
- * turn or less or it has a chain. A sword or a person with a thin head is not.
+ * turn or less or it has a chain. The thin part is a rod, a cord or a hook of its own: a bottle, a
+ * vase on a narrow foot, a dome or a spinning top is one piece up to its thin end and stands. A
+ * sword or a person with a thin head is not round.
  * - It is a wheel: flat, its axle level, and the same after a fifth of a turn or less.
  */
 
@@ -42,6 +44,7 @@
 
 #include "BLI_array.hh"
 #include "BLI_disjoint_set.hh"
+#include "BLI_function_ref.hh"
 #include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
 #include "BLI_math_rotation.hh"
@@ -501,9 +504,9 @@ static bool hangs(const Surface &s,
  * What moves with the lower bone of a thing that hangs. Shells are rigid and go whole: with the
  * thin part when they are nowhere wide and their middle is above its end. The joint moves up to
  * where the last of them ends, there the rod or chain enters the body. A thing that is one piece
- * is cut at the end of the thin part.
+ * is cut at the end of the thin part, then this returns false.
  */
-static void split_at_neck(const Surface &s, PropShape &prop)
+static bool split_at_neck(const Surface &s, PropShape &prop)
 {
   const Span<float3> V = s.mesh.positions;
   const auto along = [&](const float3 &p) { return math::dot(p - prop.centre, prop.axis); };
@@ -546,9 +549,10 @@ static void split_at_neck(const Surface &s, PropShape &prop)
     for (const int i : V.index_range()) {
       prop.body[i] = along(V[i]) <= prop.neck;
     }
-    return;
+    return false;
   }
   prop.neck = std::max(prop.neck, lowest);
+  return true;
 }
 
 /** A hub in a rim, both about the axis, and nothing that stands off the plane of the rim. */
@@ -586,7 +590,8 @@ static bool is_round(const Surface &s,
 }
 
 /** Shape Prop only: what the shape alone shows, with no loop to prove that it is a thing. */
-static std::optional<PropShape> find_chosen_shape(Surface &s, const SurfaceBVH &bvh)
+static std::optional<PropShape> find_chosen_shape(const Surface &s,
+                                                  const FunctionRef<const SurfaceBVH &()> bvh)
 {
   const float3 up(0.0f, 0.0f, 1.0f);
   PropShape prop;
@@ -597,10 +602,9 @@ static std::optional<PropShape> find_chosen_shape(Surface &s, const SurfaceBVH &
     return std::nullopt;
   }
   bool on_chain = false;
-  if (hangs(s, prop, false, &on_chain) &&
-      (on_chain || is_round(s, bvh, up, {3, 4, 5, 6, 7, 8, 9, 10, 12})))
+  if (hangs(s, prop, false, &on_chain) && (split_at_neck(s, prop) || on_chain) &&
+      (on_chain || is_round(s, bvh(), up, {3, 4, 5, 6, 7, 8, 9, 10, 12})))
   {
-    split_at_neck(s, prop);
     return prop;
   }
   /* A wheel stands: its axle is level. */
@@ -611,7 +615,7 @@ static std::optional<PropShape> find_chosen_shape(Surface &s, const SurfaceBVH &
     prop.axis = math::normalize(float3(axis.x, axis.y, 0.0f));
     measure_along(s.mesh, prop);
     if (prop.high - prop.low <= WHEEL_DEPTH * prop.radius &&
-        is_round(s, bvh, prop.axis, {5, 6, 7, 8, 9, 10, 12}))
+        is_round(s, bvh(), prop.axis, {5, 6, 7, 8, 9, 10, 12}))
     {
       prop.wheel = true;
       return prop;
@@ -633,8 +637,18 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh, const bool chosen)
   if (!(s.diagonal > 0.0f) || (!chosen && s.loops.size() < LOOPS_MIN)) {
     return std::nullopt;
   }
-  const SurfaceBVH bvh(mesh.positions, mesh.tris);
-  keep_open_loops(s, bvh);
+  /* Made when it is asked for: most things chosen as Prop show by their size alone that they
+   * neither hang nor are a wheel, and it takes long for a dense mesh. */
+  std::optional<SurfaceBVH> surface;
+  const auto bvh = [&]() -> const SurfaceBVH & {
+    if (!surface) {
+      surface.emplace(mesh.positions, mesh.tris);
+    }
+    return *surface;
+  };
+  if (!s.loops.is_empty()) {
+    keep_open_loops(s, bvh());
+  }
   if ((!chosen && s.loops.size() < LOOPS_MIN) || !sample_surface(s)) {
     return std::nullopt;
   }
@@ -683,7 +697,7 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh, const bool chosen)
       }
     }
     /* Three or more equal sides. */
-    if (is_round(s, bvh, prop.axis, {3, 4, 5, 6, 7, 8, 9, 10, 12})) {
+    if (is_round(s, bvh(), prop.axis, {3, 4, 5, 6, 7, 8, 9, 10, 12})) {
       if (!prop.wheel) {
         split_at_neck(s, prop);
       }
