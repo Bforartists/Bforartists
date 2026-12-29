@@ -381,7 +381,8 @@ def _store(coll, took):
 
 def note_taken(rig, coll, before):
     """after a bind: before = {mesh name: rig_weights before it}"""
-    own, took = _bones_of(coll) | {"DEF-hold"}, _took(coll)
+    from . import build
+    own, took = _bones_of(coll) | {b.name for b in rig.data.bones if build.is_hold(b.name)}, _took(coll)
     for name, was in before.items():
         o = bpy.data.objects.get(name)
         now = rig_weights(rig, o, own)
@@ -404,7 +405,7 @@ def give_back(rig, coll):
     for o in skinned_to(rig):
         n, now = len(o.data.vertices), rig_weights(rig, o)
         was_whole = sum(now.values(), np.zeros(n)) > 0.99
-        rest = {b: a for b, a in now.items() if b not in own and b != "DEF-hold"}
+        rest = {b: a for b, a in now.items() if b not in own and not build.is_hold(b)}
         new = {b: a.copy() for b, a in rest.items()}
         back = {b: d for b, d in took.get(o.name, {}).items() if len(d) == n and b not in own and b in rig.data.bones}
         for b, d in back.items():
@@ -438,9 +439,10 @@ def give_back(rig, coll):
         # only the kit skins this mesh: what nobody holds now stands still, as after a first Build
         if others and not base.get(o.name, {}).get("weights"):
             free = np.clip(1.0 - sum(new.values(), np.zeros(n)), 0.0, 1.0)
-            at = np.nonzero(was_whole & (np.abs(free - now.get("DEF-hold", np.zeros(n))) > 1e-4))[0]
-            if len(at):
-                build._write_group(o, build.ensure_hold(rig), at, free[at])
+            held_now = now.get(build.hold_of(rig.data), np.zeros(n))
+            at = np.nonzero(was_whole & (np.abs(free - held_now) > 1e-4))[0]
+            if len(at):          # the hold bone is made only when there is something for it to hold
+                build._write_group(o, build.ensure_hold(rig, {g.name for g in o.vertex_groups}), at, free[at])
     for c in others:
         for rec in owed[c.name].values():
             for b in own & set(rec):
@@ -592,7 +594,7 @@ def to_baseline(context, rig):
     base = json.loads(arm[BASE])
     if context.object is not None and context.object.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
-    ours = {"DEF-hold"} - set(base["bones"])
+    ours = {b.name for b in arm.bones if build_part.is_hold(b.name)} - set(base["bones"])
     starter = json.loads(base["starter"]) if base.get("starter") else None
     context.view_layer.objects.active = rig
     rig.select_set(True)
@@ -629,7 +631,10 @@ def to_baseline(context, rig):
             o.matrix_world = stands
         if ours is not None and rec.get("channels") is not None:
             let_go.append((o, stands, rec["channels"]))
-        kit_groups = [g for g in o.vertex_groups if g.name not in rec["groups"]
+        # another armature that deforms the mesh has its groups there too (made since this one's record): they are its
+        others = {b.name for m in o.modifiers if m.type == 'ARMATURE' and m.object not in (None, rig)
+                  for b in m.object.data.bones if b.use_deform}
+        kit_groups = [g for g in o.vertex_groups if g.name not in rec["groups"] and g.name not in others
                       and (g.name.startswith("DEF-") or g.name in rec.get("made", ()))]
         for g in kit_groups:
             o.vertex_groups.remove(g)
@@ -661,5 +666,26 @@ def to_baseline(context, rig):
               if k.startswith("bfa_rig") and k not in base["object_props"] and k != "bfa_rig_waiting"]:
         del rig[k]
     rig.show_in_front = base["in_front"]
+    _hand_on(rig, base["meshes"])
     del arm[BASE]
     return True
+
+
+def _hand_on(rig, meshes):
+    """an armature built after this one took the mesh from under it, so its record names this one as the parent from
+    before. With this one's assets gone, what was before this one is what counts: else the last Remove would leave the
+    mesh parented to an armature with nothing in it. Only where a Build made this one the parent: a mesh the artist
+    parented to it comes back to it. A record that names the other armature as the parent from before is the later one
+    of the two (this one took the name of a deleted armature): nothing to hand on"""
+    keys = ("parent", "parent_type", "parent_bone", "inverse", "channels")
+    for other in bpy.data.objects:
+        if other == rig or other.type != 'ARMATURE' or BASE not in other.data:
+            continue
+        base = json.loads(other.data[BASE])
+        handed = [(rec, meshes[name]) for name, rec in base["meshes"].items()
+                  if name in meshes and rec["parent"] == rig.name and meshes[name]["parent"] != other.name
+                  and (meshes[name].get("kit_parent") or [None])[0] == rig.name]
+        for rec, mine in handed:
+            rec.update({k: mine[k] for k in keys if k in mine})
+        if handed:
+            other.data[BASE] = json.dumps(base, separators=(",", ":"))

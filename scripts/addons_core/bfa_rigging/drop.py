@@ -1479,13 +1479,21 @@ def _build_from_state(context, state, defn, opts=None):
     fresh_skin = bool(edit_rig is not None and body is not None and not build_part._is_bound(body, edit_rig))
     tree_root = (state.get("guess") or {}).get("notes", {}).get("tree_root")
     named = body if body is not None else frame_obj
+    # names the new bones must not have: the groups of the mesh they are skinned to and, on every target, skinned or
+    # not, the groups of another armature that deforms it. Bones left without skin would take those over as soon as a
+    # later asset of the same armature is skinned to the mesh
+    avoid = {g.name for g in body.vertex_groups} if body is not None else set()
+    for o in targets:
+        theirs = {b.name for m in o.modifiers if m.type == 'ARMATURE' and m.object not in (None, rig)
+                  for b in m.object.data.bones if b.use_deform}
+        avoid |= {g.name for g in o.vertex_groups if g.name in theirs}
     bargs = dict(armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs),
                  mesh=body, fresh_skin=fresh_skin,
                  mask_radius=(1.5 * r_med if (rig is not None and not fresh_skin) else 1.2 * max(t["radii"])),
                  name=(named.name if named is not None else (tree_root or defn["kind"].title())) + " Rig",
                  region=region, bind_mode=prep["bind_mode"], proxy=prep["proxy"],
                  frame=(frame_obj.matrix_world.copy() if frame_obj is not None else None), meta=meta,
-                 avoid_names=(set(g.name for g in body.vertex_groups) if body is not None else ()))
+                 avoid_names=avoid)
     if defn.get("builder") == "armature":
         # the asset's own armature, copied and refitted to the placed joints (refit.py); the recipe builder below serves
         # assets that have none
@@ -1520,6 +1528,8 @@ def _build_from_state(context, state, defn, opts=None):
     extras = []
     if multi_skin and rep["deform_bones"]:
         mr = 1.2 * max(t["radii"])
+        # one hold bone holds all of them: its name must be free on every one, before the first gets it
+        taken = {g.name for o in targets for g in o.vertex_groups}
         for o in targets:
             if attach.bind_refusal(o):
                 continue
@@ -1531,7 +1541,8 @@ def _build_from_state(context, state, defn, opts=None):
             # bound already: only around the new bones, else the weights of the whole mesh were made anew
             fresh = not build_part._is_bound(o, out)
             ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], fresh, mr, None).get("mode")
-            ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], fresh, False, None, reach=1.6 * mr)
+            ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], fresh, False, None, reach=1.6 * mr,
+                                                        taken=taken)
             extras.append(ex)
         rep["bind_extra"] = [(e["name"], e["bind"]) for e in extras]
     if opts.get("envelopes", True) and rep["deform_bones"]:
