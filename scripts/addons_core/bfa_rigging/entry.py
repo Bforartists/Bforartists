@@ -210,7 +210,7 @@ def _mode_button(layout, context):
     if context.mode != 'EDIT_ARMATURE':
         return
     from . import tool
-    layout.operator("bfa_rig.tool_toggle", text="", icon='ASSET_MANAGER', depress=tool.build_on(context))
+    layout.operator("bfa_rig.tool_toggle", text="", icon='RIG_BUILD_FROM_ASSETS', depress=tool.build_on(context))
 
 
 class BFA_RIG_OT_say(bpy.types.Operator):
@@ -262,7 +262,7 @@ def _armature_menu_entry(self, context):
 
 
 def _add_menu_entry(self, _context):
-    self.layout.operator("bfa_rig.armature_assets_add", text="Rig from Assets", icon='ASSET_MANAGER')
+    self.layout.operator("bfa_rig.armature_assets_add", text="Rig from Assets", icon='RIG_BUILD_FROM_ASSETS')
 
 
 classes = (BFA_RIG_OT_say, BFA_RIG_OT_armature_assets_add, BFA_RIG_MT_armature_asset)

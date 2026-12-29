@@ -541,24 +541,24 @@ def snap_entry(context):
 
 
 def entries(context):
-    """[(operator, text, icon name or number, properties)] or None for a gap, in the order every place shows them"""
+    """[(operator, text, icon name, properties)] or None for a gap, in the order every place shows them"""
     from . import testdrop, tool
     if tool.make_on(context):
         return make_entries(context)
     if A.pending() and not here(context):          # what waits is on another armature: only the way there works
         return [("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {})]
     build = "Build" if A.pending_new() or not A.pending() else "Apply"
-    out = [("bfa_rig.build_apply", build, 'CHECKMARK', dict(parents='ASK')),
+    out = [("bfa_rig.build_apply", build, 'RIG_ASSET_BUILD', dict(parents='ASK')),
            ("bfa_rig.build_cancel", "Cancel All" if len(A.pending()) > 1 else "Cancel", 'X', {}),
            None,
            ("bfa_rig.build_undo", "Undo Handle Step", 'LOOP_BACK', {}),
            ("bfa_rig.build_redo", "Redo Handle Step", 'LOOP_FORWARDS', {}),
            None,
            ("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}),
-           ("bfa_rig.asset_remove", "Remove", 'TRASH', {}),
-           ("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})]
+           ("bfa_rig.asset_remove", "Remove", 'RIG_ASSET_REMOVE', {}),
+           ("bfa_rig.asset_mirror", "Mirror to Other Side", 'RIG_ASSET_MIRROR_OTHER_SIDE', {})]
     if A.ADJ.get("ask_parent"):
-        out[0:2] = [("bfa_rig.build_apply", "Replace", 'CHECKMARK', dict(parents='REPLACE')),
+        out[0:2] = [("bfa_rig.build_apply", "Replace", 'RIG_ASSET_BUILD', dict(parents='REPLACE')),
                     ("bfa_rig.build_apply", "Keep", 'PINNED', dict(parents='KEEP')),
                     ("bfa_rig.build_cancel", "Cancel", 'X', {})]
     if testdrop.info(context.edit_object):          # the way back stands first
@@ -576,7 +576,7 @@ def make_entries(context):
         if asset_details.PE.get("readonly"):
             return [("bfa_rig.asset_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
                     ("bfa_rig.asset_cancel", "Close", 'X', {})]
-        out = [("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}),
+        out = [("bfa_rig.asset_save", "Save Asset", 'RIG_ASSET_SAVE', {}),
                ("bfa_rig.asset_test", "Test Drop", 'PLAY', {}), None] + picture.entries() + [None]
         sel = asset_details.selected()
         if sel:          # what works on the selected joint or socket only shows while one is selected
@@ -585,10 +585,11 @@ def make_entries(context):
                         ("bfa_rig.asset_socket_here", "Add Socket", 'ADD', {})]
             out += [("bfa_rig.asset_remove_joint", "Remove", 'TRASH', {}), None]
         return out + [("bfa_rig.asset_done", "Done", 'CHECKMARK', {}), ("bfa_rig.asset_cancel", "Cancel", 'X', {})]
-    out = [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-           ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {}), None]
+    out = [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
+           ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {}), None]
     # these two belong to certain armatures only: they show there, instead of standing greyed out everywhere else
     if BFA_RIG_OT_asset_save.poll(context):
+        # opens the details and saves nothing yet, so not the disk of Save Asset
         out.append(("bfa_rig.asset_save", "Asset Details", 'ASSET_MANAGER', {}))
     if bpy.types.BFA_RIG_OT_asset_save_library.poll(context):
         out.append(("bfa_rig.asset_save_library", "Save to Library", 'EXPORT', {}))
@@ -603,10 +604,11 @@ def step_entries():
     leave = ("bfa_rig.guided_leave", "Leave", 'X', {})
     if st == "what":
         return [("bfa_rig.guided_template", guided_steps.CARD_LABEL.get(t) or guided_steps.TEMPLATES[t]["label"],
-                 'BONE_DATA', dict(template=t)) for t in guided_steps.ORDER] + [None, leave]
+                 guided_steps.CARD_ICON.get(t, 'BONE_DATA'), dict(template=t))
+                for t in guided_steps.ORDER] + [None, leave]
     out = [(step, "Back", 'TRIA_LEFT', dict(action='BACK'))]
     if st == "name":
-        return out + [None, ("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), None] + picture.entries() + [
+        return out + [None, ("bfa_rig.asset_save", "Save Asset", 'RIG_ASSET_SAVE', {}), None] + picture.entries() + [
             None, leave]
     out += [(step, "Next", 'TRIA_RIGHT', dict(action='NEXT')), (step, "Skip", 'FORWARD', dict(action='SKIP')), None]
     if st == "bend":
@@ -632,27 +634,24 @@ def flip_entries():
     p = A.current()
     if p is None:
         return []
-    out = [("bfa_rig.build_flip", "Flip Root", 'ARROW_LEFTRIGHT', {})] if A.can_flip(p) else []
+    out = [("bfa_rig.build_flip", "Flip Root", 'RIG_ASSET_FLIP_ROOT', {})] if A.can_flip(p) else []
     if len(p["joint_names"]) >= 3:
-        out.append(("bfa_rig.build_flip_bend", "Flip Bend", 'UV_SYNC_SELECT', {}))
+        out.append(("bfa_rig.build_flip_bend", "Flip Bend", 'RIG_ASSET_FLIP_BEND', {}))
     return out
 
 
 def put(layout, idname, text, icon, kwargs, depress=False):
-    # a tool's own icon has a number, no name
-    kw = dict(icon_value=icon) if isinstance(icon, int) else dict(icon=icon)
-    o = layout.operator(idname, text=text, depress=depress, **kw)
+    o = layout.operator(idname, text=text, depress=depress, icon=icon)
     for k, v in kwargs.items():
         setattr(o, k, v)
 
 
 def activator(context, make):
-    """the button that picks one of the two tools, with the tool's own icon"""
+    """the button that picks one of the two tools, with the picture of the tool's icon"""
     from . import tool
     if make:
-        return (("bfa_rig.make_toggle", "Make Armature Asset", tool.icon_value(tool.ICON_MAKE), {}),
-                tool.make_on(context))
-    return ("bfa_rig.tool_toggle", "Build Rig from Assets", tool.icon_value(tool.ICON), {}), tool.build_on(context)
+        return ("bfa_rig.make_toggle", "Make Armature Asset", 'RIG_MAKE_ASSET', {}), tool.make_on(context)
+    return ("bfa_rig.tool_toggle", "Build Rig from Assets", 'RIG_BUILD_FROM_ASSETS', {}), tool.build_on(context)
 
 
 def draw_menu(layout, context):
@@ -670,8 +669,8 @@ def draw_menu(layout, context):
         shown = [("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {})]
         if A.pending():
             shown.append(("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {}))
-        shown += [None, ("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-                  ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {})]
+        shown += [None, ("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
+                  ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {})]
     down = emphasised(context)
     for e in shown:
         if e is None:
@@ -801,7 +800,7 @@ def draw_mirror_beside_x(layout, context):
     if context.region.type != 'TOOL_HEADER' or not tool.build_on(context):
         return
     if here(context) and A.current() is not None:
-        put(layout, "bfa_rig.asset_mirror", "", 'MOD_MIRROR', {})
+        put(layout, "bfa_rig.asset_mirror", "", 'RIG_ASSET_MIRROR_OTHER_SIDE', {})
 
 
 def draw_options(self, context):
@@ -1002,8 +1001,8 @@ class VIEW3D_PT_bfa_rig_tools_make(_ShelfPanel, bpy.types.Panel):
         from . import tool
         if tool.make_on(context):
             return make_entries(context)
-        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-                ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {})]
+        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
+                ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {})]
 
 
 # --------------------------------------------------------------------------------------------- properties of the asset
@@ -1065,7 +1064,7 @@ def register():
         name="Drag", default='TWEAK', options={'SKIP_SAVE'}, update=lambda _self, _context: A._redraw(),
         items=[('TWEAK', "Tweak", "A click-drag selects the handle under the cursor and moves it", tweak, 0),
                ('MOVE', "Move Selected", "A drag anywhere moves the selected handles and never changes the selection",
-                'TRANSFORM_MOVE', 1)])
+                'RIG_HANDLE_MOVE_SELECTED', 1)])
     for c in classes:
         bpy.utils.register_class(c)
     bpy.types.VIEW3D_PT_tools_armatureedit_options.append(draw_options)

@@ -646,7 +646,7 @@ class BFA_RIG_OT_asset_save_library(bpy.types.Operator):
 
 def asset_context_menu(layout, context, asset):
     """entry of the armature asset shelf's context menu (shelf.py calls this)"""
-    o = layout.operator("bfa_rig.asset_edit", text="Edit Armature Asset", icon='GREASEPENCIL')
+    o = layout.operator("bfa_rig.asset_edit", text="Edit Armature Asset", icon='RIG_ASSET_EDIT')
     if asset.local_id is not None:
         o.asset_library_type = 'LOCAL'
         o.relative_asset_identifier = asset.local_id.name

@@ -1123,7 +1123,7 @@ def interface():
     context = bpy.context
     listed = {e[0]: e for e in tool_ui.entries(context) if e}
     check("Mirror to Other Side is listed with its icon",
-          listed.get("bfa_rig.asset_mirror", ("", "", ""))[2] == 'MOD_MIRROR')
+          listed.get("bfa_rig.asset_mirror", ("", "", ""))[2] == 'RIG_ASSET_MIRROR_OTHER_SIDE')
     log = []
     tool_ui.draw_menu(Layout(log), context)
     check("the Armature menu has Mirror and Snap",

@@ -74,6 +74,8 @@ set_property(GLOBAL PROPERTY ICON_GEOM_NAMES
   ops.armature.bone.roll
   ops.armature.extrude_cursor
   ops.armature.extrude_move
+  ops.armature.rig_build_from_assets
+  ops.armature.rig_make_asset
   ops.curve.draw
   ops.curve.extrude_cursor
   ops.curve.extrude_move
@@ -1803,6 +1805,18 @@ if(WITH_BLENDER)
       reverse_string
       reverse_uvs
       rew
+      # BFA - Rigging Kit icons, #7504
+      rig_asset_build
+      rig_asset_edit
+      rig_asset_flip_bend
+      rig_asset_flip_root
+      rig_asset_mirror_other_side
+      rig_asset_remove
+      rig_asset_save
+      rig_asset_start
+      rig_build_from_assets
+      rig_handle_move_selected
+      rig_make_asset
       rightarrow
       rightarrow_thin
       rigid_add_active

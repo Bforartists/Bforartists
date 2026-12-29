@@ -1531,20 +1531,20 @@ def _strip(context, region, key):
 # tool's keymap (editor.py), which presses and releases as a button does. A button gizmo keeps the icon it was made
 # with: two per button that can ever show
 BUTTONS = (
-    ("bfa_rig.build_apply", 'CHECKMARK', dict(parents='ASK')),
-    ("bfa_rig.build_apply", 'CHECKMARK', dict(parents='REPLACE')),
+    ("bfa_rig.build_apply", 'RIG_ASSET_BUILD', dict(parents='ASK')),
+    ("bfa_rig.build_apply", 'RIG_ASSET_BUILD', dict(parents='REPLACE')),
     ("bfa_rig.build_apply", 'PINNED', dict(parents='KEEP')),
-    ("bfa_rig.build_cancel", 'X', {}), ("bfa_rig.asset_remove", 'TRASH', {}),
+    ("bfa_rig.build_cancel", 'X', {}), ("bfa_rig.asset_remove", 'RIG_ASSET_REMOVE', {}),
     ("bfa_rig.asset_goto", 'FORWARD', {}), ("bfa_rig.asset_goto", 'X', dict(cancel=True)),
-    ("bfa_rig.make_asset", 'BONE_DATA', {}), ("bfa_rig.asset_edit", 'GREASEPENCIL', {}),
-    ("bfa_rig.asset_mark", 'ASSET_MANAGER', {}), ("bfa_rig.asset_done", 'CHECKMARK', {}),
+    ("bfa_rig.make_asset", 'RIG_ASSET_START', {}), ("bfa_rig.asset_edit", 'RIG_ASSET_EDIT', {}),
+    ("bfa_rig.asset_mark", 'RIG_ASSET_SAVE', {}), ("bfa_rig.asset_done", 'CHECKMARK', {}),
     ("bfa_rig.asset_cancel", 'X', {}), ("bfa_rig.asset_duplicate", 'DUPLICATE', {}),
     ("bfa_rig.test_back", 'LOOP_BACK', {}), ("bfa_rig.test_again", 'PLAY', {}), ("bfa_rig.asset_test", 'PLAY', {}),
     ("bfa_rig.guided_step", 'TRIA_LEFT', dict(action='BACK')),
     ("bfa_rig.guided_step", 'TRIA_RIGHT', dict(action='NEXT')),
     ("bfa_rig.guided_step", 'FORWARD', dict(action='SKIP')),
     ("bfa_rig.guided_bends", 'REMOVE', dict(delta=-1)), ("bfa_rig.guided_bends", 'ADD', dict(delta=1)),
-    ("bfa_rig.guided_save", 'ASSET_MANAGER', {}), ("bfa_rig.guided_leave", 'X', {}),
+    ("bfa_rig.guided_save", 'RIG_ASSET_SAVE', {}), ("bfa_rig.guided_leave", 'X', {}),
     ("bfa_rig.picture_capture", 'MAKE_SCREENSHOT', {}), ("bfa_rig.picture_load", 'FILE_FOLDER', {}),
 )
 

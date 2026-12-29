@@ -19,8 +19,6 @@ tool must never lose work, and building behind the artist's back would change th
 session with nothing waiting is simply closed. What waits is part of the file (keep.py): saved with it, asked about on
 quit, read again after undo, redo and load.
 """
-import os
-
 import bpy
 from bpy.app.handlers import persistent
 from bpy.app.translations import pgettext_rpt as rpt_
@@ -32,10 +30,6 @@ from . import guided_steps as W
 TOOL_ID = "bfa_rig.asset_tool"          # Build Rig from Assets
 MAKE_ID = "bfa_rig.make_tool"          # Make Armature Asset
 TOOLS = (TOOL_ID, MAKE_ID)
-_ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
-# the tools' own icons, in the format of the tool shelf's (.dat), loaded by absolute path
-ICON = os.path.join(_ICONS, "ops.armature.rig_build_from_assets")
-ICON_MAKE = os.path.join(_ICONS, "ops.armature.rig_make_asset")
 STATE = dict(on=False, sig=None, kept=None)
 _handles = []
 
@@ -92,12 +86,6 @@ def session_here(context):
             return P.PE.get("rig") in (ob.name, "")
         return False
     return A.ADJ.get("rig") == ob.name
-
-
-def icon_value(path):
-    """a tool icon as a number a button can carry, loaded as the tool shelf loads it"""
-    from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
-    return ToolSelectPanelHelper._icon_value_from_icon_handle(path)
 
 
 def activate(context, idname=TOOL_ID):
@@ -574,7 +562,7 @@ class BFA_RIG_WT_asset(bpy.types.WorkSpaceTool):
     bl_label = "Build Rig from Assets"
     bl_description = ("Drag armature assets from the shelf onto your model, then drag their handles and Build.\n"
                       "Double-click another asset to switch to it; G moves the selected handles")
-    bl_icon = ICON
+    bl_icon = "ops.armature.rig_build_from_assets"
     bl_widget = None
     bl_keymap = _HANDLE_KEYS + (
         ("bfa_rig.tool_grab", _key('G'), None),
@@ -598,7 +586,7 @@ class BFA_RIG_WT_make(bpy.types.WorkSpaceTool):
     bl_label = "Make Armature Asset"
     bl_description = ("Turn bones of your own into an armature asset for the shelf.\n"
                       "Select the bones, then Start: what is it, where it bends, what plugs in, name and picture")
-    bl_icon = ICON_MAKE
+    bl_icon = "ops.armature.rig_make_asset"
     bl_widget = None
     bl_keymap = _HANDLE_KEYS + (
         ("view3d.select_box", _key('LEFTMOUSE', 'CLICK_DRAG'), dict(properties=[("mode", 'SET')])),
