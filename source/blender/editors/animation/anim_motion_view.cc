@@ -596,7 +596,8 @@ Vector<int> subject_key_frames(const Subject &subject, const SubjectState &state
  * The subject rules:
  * - Pose Mode (also while weight painting with a posed armature): the selected, visible pose bones
  *   of every armature that is in Pose Mode. With ghosts on, the active armature is a subject also
- *   without a selected bone (onion skins, no paths).
+ *   without a selected bone (onion skins, no paths), with Objects set to Selected every armature
+ *   in Pose Mode.
  * - Object Mode: the selected objects. Those that cannot move (#object_can_move) are left out
  *   early, so they take no place under the limit.
  * - Grease Pencil modes: the active Grease Pencil object, its path is shown but not edited there
@@ -621,6 +622,7 @@ void collect_subjects(
   Object *active = BKE_view_layer_active_object_get(view_layer);
   const int limit = std::max(runtime().settings.max_objects, 1);
   const bool ghosts = runtime().settings.ghosts;
+  const bool all_skins = ghosts && runtime().settings.ghost_objects == GHOST_OBJECTS_SELECTED;
 
   /* Objects the limit left out, each counted once. */
   Set<const Object *> over_limit;
@@ -639,7 +641,9 @@ void collect_subjects(
         }
       }
       s.bones = s.selected_bones;
-      if (s.bones.is_empty() && !(ghosts && s.active)) {
+      /* Without a selected bone there is no path, only onion skins: of the active armature, or
+       * with Objects set to Selected of every armature in Pose Mode. */
+      if (s.bones.is_empty() && !(ghosts && s.active) && !all_skins) {
         return;
       }
     }
@@ -664,7 +668,11 @@ void collect_subjects(
         add(ob, true);
         continue;
       }
-      /* Over the limit: counted when it would have had a path. */
+      /* Over the limit: counted when it would have had a path or onion skins. */
+      if (all_skins) {
+        over_limit.add(ob);
+        continue;
+      }
       for (bPoseChannel &pchan : ob->pose->chanbase) {
         if (animrig::bone_is_selected(*ob, &pchan)) {
           over_limit.add(ob);
