@@ -28,8 +28,6 @@
  * chain, or thin with no flat base to stand on, and its loops hang too: their holes are sideways
  * (a halo's is not).
  * - It is a wheel: a loop inside a loop on the axis it comes back about (hub and rim), and flat.
- *
- * The caller also leaves every rig with a recognized hand, foot, head, mouth or figure of blocks.
  */
 
 #include <algorithm>

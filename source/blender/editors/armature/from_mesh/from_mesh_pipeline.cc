@@ -2966,16 +2966,15 @@ static RigResult analyse_rig_bare(const AnalysisInput &in,
 
 /**
  * BFA - few bones for props (#7373): Shape Auto gives a made thing (see from_mesh_prop.cc) one
- * bone, or two when it hangs and Detail is above Low. Never for a rig with a recognized part of a
- * body, never with more bones than it had. Weights Rigid and Group Small Parts change nothing
- * here: every vertex of the small rig follows one bone already. One bone per part is what Shape
- * Separate Pieces gives.
+ * bone, or two when it hangs and Detail is above Low. Never with more bones than it had. A
+ * recognized head or foot does not count against it: what comes back onto itself after a third of
+ * a turn has no front, and a chandelier was seen as an animal at some angles and not at others.
+ * Weights Rigid and Group Small Parts change nothing here: every vertex of the small rig follows
+ * one bone already. One bone per part is what Shape Separate Pieces gives.
  */
 static void use_few_prop_bones(RigResult &R, const AnalysisInput &in, const RigOptions &opts)
 {
-  if (!R.hands.is_empty() || !R.feet.is_empty() || !R.heads.is_empty() || !R.mouths.is_empty() ||
-      R.clear_figure || deform_bones(R) < 2)
-  {
+  if (deform_bones(R) < 2) {
     return;
   }
   const std::optional<PropShape> prop = find_prop(in.mesh);
