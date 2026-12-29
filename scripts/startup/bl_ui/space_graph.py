@@ -313,9 +313,11 @@ class GRAPH_MT_view(Menu):
         layout = self.layout
 
         st = context.space_data
+        layout.prop(st, "show_region_toolbar")  # BFA - Tool Shelf toggle
         layout.prop(st, "show_region_channels")  # BFA - channels
         layout.prop(st, "show_region_ui")
         layout.prop(st, "show_region_hud")
+        layout.prop(st, "show_toolshelf_tabs")  # BFA - Tool Shelf tabs toggle
         if st.mode != 'DRIVERS':
             layout.prop(st, "show_region_footer", text="Playback Controls")
         layout.separator()
