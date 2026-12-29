@@ -247,6 +247,9 @@ def part_from_rig(rig, coll):
         part["rest"], part["hint"], part["armature_builder"] = fit["rest"], fit["hint"], True
     if "bfa_rigging_flat_plane" in coll:          # built flat: handles keep moving on that plane
         part["flat_plane"] = list(coll["bfa_rigging_flat_plane"])
+    from . import mirror
+    if mirror.PLANE in coll:          # the mirror this asset's pair uses (a turned model)
+        part["across"] = tuple(coll[mirror.PLANE])
     part["view_state"] = _view_state_from(part)
     part["moved0"] = set(part["moved"])          # what Cancel puts back
     return part
@@ -821,6 +824,10 @@ def _record(context, state, defn):
     p["rigged"] = sum(1 for o in objs if is_rigged(o))
     p["parent"] = len(objs) >= 2 and any(p["objs"].values())
     p["skin"] = bool(p["skin_info"].get("default", False))
+    from . import mirror
+    across = mirror.model_across(rig_of(), objs)          # read at the drop: the mesh may move while it waits
+    if across is not None:
+        p["across"] = across
     return p
 
 
@@ -1232,6 +1239,13 @@ def _apply(context, rig, before, fresh):
         from . import restore
         restore.note_left(rig)
         restore.note_made(rig, before)          # which groups this Build added, for Remove
+    if rig is not None:
+        # the mirror of a turned model's pair goes to the file with the assets, also onto the one built before
+        from . import mirror
+        for p in before_parts.values():
+            coll = rig.data.collections_all.get(built_as.get(p["uid"]) or p.get("coll") or "")
+            if coll is not None and p.get("across"):
+                coll[mirror.PLANE] = list(p["across"])
     keep_ = {k: ADJ[k] for k in ("last_report", "last_reports", "snap") if k in ADJ}
     ADJ.clear()
     if rig is not None:
@@ -1274,6 +1288,8 @@ def _wait_on(waiting, before, built_as):
             twin["turned"] = bool(q.get("turned"))          # built with that root: mirror.follow compares the two
             if q.get("apart") is not None:
                 twin["apart"] = q["apart"]
+            if q.get("across") is not None:          # `apart` is measured from this mirror
+                twin["across"] = q["across"]
     compute_links()
     if back:
         select(back[0][0]["uid"])
