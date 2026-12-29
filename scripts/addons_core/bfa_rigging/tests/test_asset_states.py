@@ -82,8 +82,8 @@ def subset_states():
     select_bones(["a", "other"])
     check("a bone beside it too: no Edit Asset", states.selected_entry(bpy.context) is None)
     select_bones(["other"])
-    check("a bone of none: Edit Asset cannot run on another asset", not bpy.ops.bfa_rig.part_edit.poll()
-          or states.selected_entry(bpy.context) is not None, poll=bpy.ops.bfa_rig.part_edit.poll())
+    check("a bone of none: Edit Asset cannot run on another asset", not bpy.ops.bfa_rig.asset_edit.poll()
+          or states.selected_entry(bpy.context) is not None, poll=bpy.ops.bfa_rig.asset_edit.poll())
     check("the armature keeps its name, the asset gets the one typed", rig.name ==
           "Own" and asset.name == "Limb", rig=rig.name, asset=asset.name)
     path = os.path.join(kit.TMP, "states.blend")
@@ -125,7 +125,7 @@ def source_stays():
     save("Limb")
     check("first save: the source armature is as it was", source_of() == was and bpy.context.edit_object.name == "Own")
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     check("the details open again", P.active())
     save("Limb")
     check("second save: the source armature is as it was", source_of() == was and bpy.context.edit_object.name == "Own")
@@ -148,7 +148,7 @@ def rename_and_resave():
     mine["precious"] = 1
     check("another asset has the name now", mine.name == was, got=mine.name)
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     check("saving again does not delete an armature that is not its copy", any(
         "precious" in o for o in bpy.data.objects), objects=[o.name for o in bpy.data.objects if o.type == 'ARMATURE'])
@@ -161,12 +161,12 @@ def resave_twice():
     details()
     save("Limb")
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     arms = [o.name for o in assets()]
     check("saved twice: one asset", arms == ["Limb"], arms=arms, got=entries())
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb two")
     check("renamed and saved: state", only_states() == ["saved"], got=entries(), arms=[o.name for o in assets()])
 
@@ -179,7 +179,7 @@ def failed_resave():
     details()
     save("Limb")
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     real = P._mark_dropped_copy
     P._mark_dropped_copy = lambda *a: (False, ["test: refused"])
     try:
@@ -216,12 +216,12 @@ def draft_only():
     fresh()
     own(extra=OTHER)
     details()
-    bpy.ops.bfa_rig.part_done()
+    bpy.ops.bfa_rig.asset_done()
     select_bones(["other"])
     check("draft kept, a bone of none: Edit Asset off", only_states() == [
-          "changed"] and not bpy.ops.bfa_rig.part_edit.poll(), got=entries(), poll=bpy.ops.bfa_rig.part_edit.poll())
+          "changed"] and not bpy.ops.bfa_rig.asset_edit.poll(), got=entries(), poll=bpy.ops.bfa_rig.asset_edit.poll())
     select_bones(["a"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     check("a bone of it opens the draft on its bones", P.active()
           and P.PE["subset"] == {"a", "b", "c"}, subset=P.active() and P.PE["subset"])
 
@@ -235,7 +235,7 @@ def renamed_bone():
     bpy.context.edit_object.data.edit_bones["b"].name = "elbow"
     select_bones(["a"])
     e = states.selected_entry(bpy.context)
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     lost = [j for j in P.PE["c"]["variants"][0]["joints"] if j["bone"]
             not in bpy.context.edit_object.data.bones] if P.active() else None
     check("a renamed bone: said, no error", e is not None and e["state"]
@@ -277,7 +277,7 @@ def tints():
     details()
     save("Limb")
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     P.PE["subset"] = {"b", "other"}          # being edited now: shares the bone b with the saved asset
     drawn = []
     real = overlay.project, overlay.kept
@@ -296,13 +296,13 @@ def tints():
 @section
 def buttons_only_in_the_tool_header():
     from types import SimpleNamespace
-    from bfa_rigging import adjust_ui
+    from bfa_rigging import tool_ui
     fresh()
     own()
     asked = []
     layout = SimpleNamespace(row=lambda **_k: asked.append("row"))
     for place in ('UI', 'WINDOW'):          # the sidebar's Tool tab, the Properties editor
-        adjust_ui.draw_make_settings(layout, SimpleNamespace(
+        tool_ui.draw_make_settings(layout, SimpleNamespace(
             region=SimpleNamespace(type=place, width=300), preferences=bpy.context.preferences))
     check("the Make tool's settings draw nothing outside the tool header", not asked)
 
@@ -310,7 +310,7 @@ def buttons_only_in_the_tool_header():
 @section
 def details_and_guide():
     """the guide and the operators say what the selected bones are, and what the open details offer"""
-    from bfa_rigging import adjust_ui, hint
+    from bfa_rigging import tool_ui, hint
     fresh()
     own(extra=OTHER)
     h = hint.content(bpy.context)
@@ -335,18 +335,19 @@ def details_and_guide():
     check(
         "guide of the details: Save Asset, Test Drop, Done, Cancel",
         names == [
-            "bfa_rig.part_mark",
-            "bfa_rig.part_test",
-            "bfa_rig.part_done",
-            "bfa_rig.part_cancel"],
+            "bfa_rig.asset_mark",
+            "bfa_rig.asset_test",
+            "bfa_rig.asset_done",
+            "bfa_rig.asset_cancel"],
         got=names)
-    shown = [e[0] for e in adjust_ui.entries(bpy.context) if e]
+    shown = [e[0] for e in tool_ui.entries(bpy.context) if e]
     check("details: the joint's own operators are offered",
-          {"bfa_rig.part_plug", "bfa_rig.part_socket_here", "bfa_rig.part_remove"} <= set(shown), got=shown)
+          {"bfa_rig.asset_plug", "bfa_rig.asset_socket_here", "bfa_rig.asset_remove_joint"} <= set(shown), got=shown)
     P.PE["sel"] = None
-    shown = [e[0] for e in adjust_ui.entries(bpy.context) if e]
-    check("nothing picked: they collapse", not {"bfa_rig.part_plug", "bfa_rig.part_remove"} & set(shown), got=shown)
-    missing = [op for op, *_ in [(e[0],) for e in adjust_ui.entries(bpy.context) if e]
+    shown = [e[0] for e in tool_ui.entries(bpy.context) if e]
+    check("nothing picked: they collapse",
+          not {"bfa_rig.asset_plug", "bfa_rig.asset_remove_joint"} & set(shown), got=shown)
+    missing = [op for op, *_ in [(e[0],) for e in tool_ui.entries(bpy.context) if e]
                if not hasattr(bpy.types, _cls(op))]
     check("every offered operator exists", not missing, missing=missing)
 
@@ -368,7 +369,7 @@ def left_by_another_tool():
     if not P.active():
         details()
     P.PE["c"]["name"] = "Asset of file one"
-    bpy.ops.bfa_rig.part_test()
+    bpy.ops.bfa_rig.asset_test()
     testdrop.end(bpy.context, reopen=False)
     check("left by another tool: kept for later", bool(testdrop.LATER))
     bpy.ops.wm.open_mainfile(filepath=path)

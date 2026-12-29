@@ -64,7 +64,7 @@ def key(rig, subset=None, coll=None):
 
 def _current():
     """(armature, bones, collection) of the asset being made or edited now, or None"""
-    from . import partedit as P, wizard as W
+    from . import asset_details as P, guided_steps as W
     if W.active() and W.rig_of() is not None:
         return W.rig_of(), W.WZ.get("subset"), None
     if P.active() and P.rig_of() is not None:
@@ -237,7 +237,7 @@ def draw_asset(region, rv3d):
     """what the asset is, over the model: its bones, its joints, the plug and the sockets, with the marks of the steps
     and of the drawn picture, and no words"""
     import json
-    from . import contract as C, overlay as O, partedit as P, wizard as W
+    from . import contract as C, overlay as O, asset_details as P, guided_steps as W
     cur = _current()
     if cur is None or P.PE.get("readonly"):
         return

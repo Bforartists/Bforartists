@@ -11,7 +11,7 @@ How an artist gets to armature assets: the way in, the places of the operators a
   * The way in is a tool (tool.py), not a mode of the add-on's own: the button joined to the mode dropdown (the
     interface script's VIEW3D_HT_header.mode_hooks) switches the tool on and off, lit while it is active.
   * The operators are in the sub-menu "Armature Asset" of the Armature menu, in the tool shelf and the tool settings
-    (adjust_ui.py); the display options are a block at the end of the Overlays popover.
+    (tool_ui.py); the display options are a block at the end of the Overlays popover.
 
 The interface script hook is optional: with a script without it the add-on still registers; only the button beside the
 mode dropdown is missing.
@@ -22,7 +22,7 @@ import bpy
 from bpy.app.translations import pgettext_rpt as rpt_
 from mathutils import Vector
 
-from . import adjust as A
+from . import session as A
 
 # on the armature data: {"name", "head", "tail", "roll"} of the starter bone as it was made (armature space)
 STARTER_KEY = "bfa_rigging_starter"
@@ -250,8 +250,8 @@ class BFA_RIG_MT_armature_asset(bpy.types.Menu):
     bl_label = "Armature Asset"          # a sub-menu folder: no icon
 
     def draw(self, context):
-        from . import adjust_ui
-        adjust_ui.draw_menu(self.layout, context)
+        from . import tool_ui
+        tool_ui.draw_menu(self.layout, context)
 
 
 def _armature_menu_entry(self, context):

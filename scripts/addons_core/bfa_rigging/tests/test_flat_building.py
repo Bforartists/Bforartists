@@ -441,7 +441,7 @@ def remove_at_any_size():
 def keep_parents():
     open_flat(prepare=own_things)
     add("arm.L")
-    r = bpy.ops.bfa_rig.adjust_apply(parents='KEEP')
+    r = bpy.ops.bfa_rig.build_apply(parents='KEEP')
     hand = bpy.data.objects["hand.L"]
     check("Keep: the piece keeps its parent", r == {'FINISHED'} and hand.parent.name == "holder", ret=list(r))
     check("... and the others follow", bpy.data.objects["forearm.L"].parent_type == 'BONE')
@@ -511,21 +511,21 @@ def flip_keeps_places():
     A.push_history()
     A.move_anchor(p["uid"], names[1], was[1] + Vector((0.03, 0.0, 0.02)))
     moved_to = p["pos"][names[1]].copy()
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     p = of(p["label"])
     check("Flip Root: the root is at the hand", (p["pos"][names[0]] - was[3]).length < 0.06,
           mm=(p["pos"][names[0]] - was[3]).length * 1000)
     check("... and a joint the artist moved keeps its place", (p["pos"][names[2]] - moved_to).length < 1e-6
           and names[2] in p["moved"] and names[1] not in p["moved"], moved=sorted(p["moved"]))
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     p = of(p["label"])
     check("twice: as before", all((p["pos"][n] - q).length < 1e-6 for n, q in zip(names, (
         was[0], moved_to, was[2], was[3]))) and p["moved"] == {names[1]}, moved=sorted(p["moved"]))
-    from bfa_rigging import adjust_ui
-    offered = [e[1] for e in adjust_ui.flip_entries()]
+    from bfa_rigging import tool_ui
+    offered = [e[1] for e in tool_ui.flip_entries()]
     add("spine")
     check("Flip Root is offered for a limb, and not for a torso, where it does nothing", "Flip Root" in offered
-          and "Flip Root" not in [e[1] for e in adjust_ui.flip_entries()], offered=offered)
+          and "Flip Root" not in [e[1] for e in tool_ui.flip_entries()], offered=offered)
 
 
 @section
@@ -548,7 +548,7 @@ def flip_a_pair():
     A.select(p["uid"])
     was = places("Arm.L"), places("Arm.R")
     root = p["joint_names"][0]
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     check("Flip Root with X-Axis Mirror: both sides turn", (places("Arm.R")[0] - was[1][3]).length < 0.06
           and pair() < 1e-5, mm=pair() * 1000)
     A.push_history()
@@ -559,7 +559,7 @@ def flip_a_pair():
     A.history_undo()
     check("... two steps back: as before", max((a - b).length for a, b in zip(
         was[0] + was[1], places("Arm.L") + places("Arm.R"))) < 1e-6 and not of("Arm.R").get("turned"))
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     kit.build_all()
     check("... and both are built onto their own pieces", all(
         bpy.data.objects["hand." + s].parent_bone == "DEF-upper_arm." + s for s in "LR"),
@@ -567,7 +567,7 @@ def flip_a_pair():
 
     open_flat()
     A.select(add("arm.L")["uid"])
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     bpy.ops.bfa_rig.asset_mirror()
     check("Mirror to Other Side of a turned limb finds the other arm", [q["label"] for q in A.pending_new()]
           == ["Arm.L", "Arm.R"] and pair() < 1e-5, waiting=[q["label"] for q in A.pending_new()])
@@ -582,7 +582,7 @@ def flip_a_pair():
     bpy.context.edit_object.data.use_mirror_x = True
     A.select(of("Arm.L")["uid"])
     was = places("Arm.R")
-    bpy.ops.bfa_rig.adjust_flip()
+    bpy.ops.bfa_rig.build_flip()
     A.move_anchor(of("Arm.L")["uid"], root, of("Arm.L")["pos"][root] + Vector((0.02, 0.0, 0.0)))
     check("a built twin keeps its root and is not folded up", (places("Arm.R")[0] - was[0]).length < 1e-6
           and shortest("Arm.R") > 0.05, x=[round(q.x, 3) for q in places("Arm.R")])

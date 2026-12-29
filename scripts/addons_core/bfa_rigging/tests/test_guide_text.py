@@ -24,7 +24,7 @@ from kit_tool import A, check, section
 import bpy
 from mathutils import Vector
 
-from bfa_rigging import adjust_ui, editor, entry, hint, overlay, tool
+from bfa_rigging import tool_ui, editor, entry, hint, overlay, tool
 
 
 def view3d():
@@ -429,7 +429,7 @@ def said_once():
         op.defn, st = kit.drop_state("leg", "L")
         kit.drop.prepare_build(bpy.context, st)
         del reports[:]
-        kit.drop.BFA_RIG_OT_drop_part.add_to_tool(op, bpy.context, st)
+        kit.drop.BFA_RIG_OT_asset_drop.add_to_tool(op, bpy.context, st)
 
     layout = overlay.layout
     c = dict(next=MORE, short="Drag more, adjust, or Build", alert="")
@@ -461,7 +461,7 @@ def said_once():
         real = kit.drop.view3d_under_mouse
         kit.drop.view3d_under_mouse = lambda *_a: (None, View(), None)
         try:
-            on = kit.drop.BFA_RIG_OT_drop_part.on_guide
+            on = kit.drop.BFA_RIG_OT_asset_drop.on_guide
             event = types.SimpleNamespace(mouse_x=150, mouse_y=115)
             check("let go on the guide: cancelled", on(op, bpy.context, event))
             event.mouse_y = 300
@@ -472,7 +472,7 @@ def said_once():
                 on_guide=lambda *_a: True, cancel_drop=lambda _c: did.append("cancel"),
                 search=lambda *_a: did.append("search"), confirm=lambda _c: did.append("drop"))
             event.type, event.value = 'LEFTMOUSE', 'RELEASE'
-            kit.drop.BFA_RIG_OT_drop_part._modal(drag, bpy.context, event)
+            kit.drop.BFA_RIG_OT_asset_drop._modal(drag, bpy.context, event)
             check("a drag let go on the guide ends without a drop", did == ["cancel"], did=did)
         finally:
             kit.drop.view3d_under_mouse = real
@@ -493,7 +493,7 @@ def clicks_and_switch():
     add("leg", "L")
     r = Region()
     key = r.as_pointer()
-    overlay.HIT[key] = [(100, 10, 120, 30, "bfa_rig.adjust_apply", {}, True)]
+    overlay.HIT[key] = [(100, 10, 120, 30, "bfa_rig.build_apply", {}, True)]
     overlay.HINT[key] = dict(rect=(10, 8, 130, 34), mark=(12, 12, 28, 28))
     check("a point on a button", overlay.button_under(r, (110, 20)) == 0)
     check("beside the buttons: no button, but the guide's", overlay.button_under(r, (60, 20)) is None
@@ -515,13 +515,13 @@ def clicks_and_switch():
         bpy.context.window_manager.bfa_rig_disp_guide = False
         check("switched off under Overlays: nothing laid out", overlay.layout(bpy.context) is None)
         check("switched off: no guide says what comes next", not overlay.shown())
-    ids = [e[0] for e in adjust_ui.entries(bpy.context) if e]
+    ids = [e[0] for e in tool_ui.entries(bpy.context) if e]
     check("switched off: Build, Cancel and Remove are still entries of the menu and tool shelf",
-          {"bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.asset_remove"} <= set(ids), ids=ids)
+          {"bfa_rig.build_apply", "bfa_rig.build_cancel", "bfa_rig.asset_remove"} <= set(ids), ids=ids)
     bpy.context.window_manager.bfa_rig_disp_guide = True
     check("the switch is on by default", entry.DISPLAY["guide"])
     overlay.forget(live)
-    overlay.HIT[key] = [(100, 10, 120, 30, "bfa_rig.adjust_apply", {}, True)]
+    overlay.HIT[key] = [(100, 10, 120, 30, "bfa_rig.build_apply", {}, True)]
     overlay.HINT[key] = dict(rect=(10, 8, 130, 34), mark=(12, 12, 28, 28))
     overlay.forget(key)
     check("a forgotten view takes no clicks", not overlay.covers(r, (60, 20)) and not overlay.shown()

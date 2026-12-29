@@ -13,7 +13,7 @@ The session of waiting assets belongs to the build tool and stays on the armatur
 While one of them is the active tool in Armature Edit Mode:
   * the armature's bones stay Blender's to draw (the Overlays switch is the artist's own); the overlay lays a light
     veil over them so the handles stand out;
-  * a session (adjust.py) holds the handles of the armature's assets; it is read again when the bones change.
+  * a session (session.py) holds the handles of the armature's assets; it is read again when the bones change.
 When another tool is picked or Edit Mode is left, what waits for Build is KEPT and comes back with the tool: leaving a
 tool must never lose work, and building behind the artist's back would change the armature without being asked. A
 session with nothing waiting is simply closed. What waits is part of the file (keep.py): saved with it, asked about on
@@ -25,9 +25,9 @@ import bpy
 from bpy.app.handlers import persistent
 from bpy.app.translations import pgettext_rpt as rpt_
 
-from . import adjust as A
-from . import partedit as P
-from . import wizard as W
+from . import session as A
+from . import asset_details as P
+from . import guided_steps as W
 
 TOOL_ID = "bfa_rig.asset_tool"          # Build Rig from Assets
 MAKE_ID = "bfa_rig.make_tool"          # Make Armature Asset
@@ -66,7 +66,7 @@ def make_on(context):
     return which(context) == MAKE_ID
 
 
-def wizard_on(context):
+def guided_on(context):
     """the guided steps run and their tool is the active one (with the build tool active they are suspended, not
     ended)"""
     return W.active() and make_on(context)
@@ -77,7 +77,7 @@ def details_on(context):
 
 
 def making(context):
-    return wizard_on(context) or details_on(context)
+    return guided_on(context) or details_on(context)
 
 
 def session_here(context):
@@ -546,13 +546,13 @@ def _handlers():
 
 # --------------------------------------------------------------------------------------------- the tool
 def _draw_settings(context, layout, tool):
-    from . import adjust_ui
-    adjust_ui.draw_settings(layout, context)
+    from . import tool_ui
+    tool_ui.draw_settings(layout, context)
 
 
 def _draw_make_settings(context, layout, tool):
-    from . import adjust_ui
-    adjust_ui.draw_make_settings(layout, context)
+    from . import tool_ui
+    tool_ui.draw_make_settings(layout, context)
 
 
 def _key(type_, value='PRESS', **mods):

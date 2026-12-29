@@ -20,7 +20,7 @@ import numpy as np
 from mathutils import Vector
 
 import bfa_rigging
-from bfa_rigging import adjust as A, drop
+from bfa_rigging import session as A, drop
 
 PARTS = os.path.join(os.path.dirname(os.path.abspath(bfa_rigging.__file__)), "parts.blend")
 PART = dict(arm="Arm", leg="Leg", spine="Spine")
@@ -171,7 +171,7 @@ def labels():
 
 def build_op():
     """the Build button"""
-    return bpy.ops.bfa_rig.adjust_apply(parents='REPLACE')
+    return bpy.ops.bfa_rig.build_apply(parents='REPLACE')
 
 
 def build_all():

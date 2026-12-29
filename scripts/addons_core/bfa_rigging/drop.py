@@ -1588,10 +1588,10 @@ def _wm_variant(wm, defn):
     return wm.bfa_rig_variant if wm.bfa_rig_variant in ids else defn["default"]
 
 
-class BFA_RIG_OT_drop_part(bpy.types.Operator):
+class BFA_RIG_OT_asset_drop(bpy.types.Operator):
     """Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for
     Build"""
-    bl_idname = "bfa_rig.drop_part"
+    bl_idname = "bfa_rig.asset_drop"
     bl_label = "Place Armature Asset"
     bl_options = {'REGISTER', 'UNDO'}
 
@@ -1630,16 +1630,16 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
             # the shelf stands in Edit Mode under any tool. A drag or a click from it is the way into Build Rig from
             # Assets: switched now, not on release, so that the handles and the keys are there while the asset is
             # carried. Unfinished steps of Make Armature Asset are kept and go on when that tool is picked again
-            from . import tool, wizard, partedit
+            from . import tool, guided_steps, asset_details
             if not tool.build_on(context):
-                for editor_, data in ((wizard, wizard.WZ), (partedit, partedit.PE)):
+                for editor_, data in ((guided_steps, guided_steps.WZ), (asset_details, asset_details.PE)):
                     if editor_.active():
                         data["kept"] = True
                 tool.activate(context)
         # the bones the artist has just edited are only in the edit data; flush them to the armature's bones (still in
         # Edit Mode) so the sockets and the build see them. Only the armature being edited is a place to plug into
         self.edit_rig.update_from_editmode()
-        from . import adjust as A_
+        from . import session as A_
         self.sockets = [s for s in find_sockets(context.scene, self.defn["plug"])
                         if s["armature"] == self.edit_rig.name]
         # a spine that waits offers its sockets already
@@ -1936,9 +1936,9 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
 
     def add_to_tool(self, context, st):
         """nothing is built by the release: the asset gets its handles in Build Rig from Assets and waits for Build"""
-        from . import adjust, tool, hint
+        from . import session, tool, hint
         try:
-            part, note = adjust.add_new(context, st, self.defn)
+            part, note = session.add_new(context, st, self.defn)
             if not tool.build_on(context):
                 tool.activate(context)
         except Exception as ex:
@@ -1997,7 +1997,7 @@ class BFA_RIG_OT_drop_part(bpy.types.Operator):
         context.window_manager.bfa_rig_flip_root = self.flip_at_start
 
 
-classes = (BFA_RIG_OT_drop_part,)
+classes = (BFA_RIG_OT_asset_drop,)
 
 
 _VARIANT_ITEMS = [("arm", "Arm (two-bone IK)", "Shoulder, one elbow, wrist; the IK arm"),

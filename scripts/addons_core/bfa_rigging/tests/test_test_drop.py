@@ -93,7 +93,7 @@ def build_in_test(x=0.45, z=1.42):
 def run_test(tag, x=0.45, z=1.42):
     """Test Drop from the open details, built -> (scene before, answers before)"""
     before, was = state(), answers()
-    bpy.ops.bfa_rig.part_test()
+    bpy.ops.bfa_rig.asset_test()
     ob = bpy.context.edit_object
     check("%s: the test is on" % tag, testdrop.info(ob) is not None and kit.tool().build_on(bpy.context),
           rig=getattr(ob, "name", None))
@@ -273,7 +273,7 @@ def built_copy():
         b.select = b.select_head = b.select_tail = b.name in names
     rig.data.edit_bones.active = rig.data.edit_bones[names[0]]
     kit.tool().activate(bpy.context, kit.tool().MAKE_ID)
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     check("built copy: opens in the details", P.active() and P.PE.get("coll") == coll.name)
     before, was = run_test("built copy", x=-0.45)
     back("built copy")
@@ -369,7 +369,7 @@ def mirror_on():
     ob = ready()
     ob.data.use_mirror_x = True
     before, was = state(), answers()
-    bpy.ops.bfa_rig.part_test()
+    bpy.ops.bfa_rig.asset_test()
     bpy.context.edit_object.data.use_mirror_x = True
     n, _groups = build_in_test()
     check("mirror: both sides built in the test", n == 2, built=n)
@@ -391,14 +391,14 @@ def cancel_after_a_test():
     bpy.ops.object.mode_set(mode='OBJECT')
     kit.tool().sync(force=True)
     before = state()
-    r = bpy.ops.bfa_rig.part_edit(asset_library_type='ALL',
+    r = bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL',
                                   relative_asset_identifier=path.replace("\\", "/") + "/Object/" + name)
     if not P.active():
         kit_test.SKIPPED.append("Cancel after Test Drop of a library asset: the file could not be opened here")
         return
     run_test("library asset")
     back("library asset")
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     after = state()
     for key in ("armatures", "data", "objects"):
         diff = restoring.S.differences(before[key], after[key])

@@ -12,7 +12,7 @@ import json
 import kit_tool as kit
 from kit_tool import A, Vector, bpy, drop
 
-from bfa_rigging import partedit as P, states, wizard as W
+from bfa_rigging import asset_details as P, states, guided_steps as W
 
 OTHER = (("other", (0, 0, 0), (0, 0, 0.3)), ("other2", (0, 0, 0.3), (0, 0, 0.6)))
 
@@ -119,7 +119,7 @@ def details():
     """Start, and past the guided steps where the add-on has them: the asset details with the first answers"""
     bpy.ops.bfa_rig.make_asset()
     if W.active():
-        bpy.ops.bfa_rig.wizard_leave()
+        bpy.ops.bfa_rig.guided_leave()
     return P.active()
 
 
@@ -130,7 +130,7 @@ def entries(rig=None):
 def save(name=None):
     if name:
         P.PE["c"]["name"] = name
-    r = bpy.ops.bfa_rig.part_mark()          # it takes its own undo steps
+    r = bpy.ops.bfa_rig.asset_mark()          # it takes its own undo steps
     if P.active():
         P.end_session(bpy.context, quiet=True)
     return list(r)

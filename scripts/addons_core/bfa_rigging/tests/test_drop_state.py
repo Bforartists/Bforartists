@@ -438,7 +438,7 @@ def released_on_nothing():
         op = types.SimpleNamespace(view_hit=(None, None, view), last_ray=(Vector((x, -20.0, 1.4)), Vector((0, 1, 0))),
                                    defn=d, sockets=[], state_variant=lambda context: "arm",
                                    allowed={body.name})
-        st = drop.BFA_RIG_OT_drop_part.default_for_empty(op, bpy.context, {})
+        st = drop.BFA_RIG_OT_asset_drop.default_for_empty(op, bpy.context, {})
         joints = [p for _n, p, _s in st["tube"]["joints"]]
         T.check("released at x %.1f: the hand points away from the body" % x,
                 (joints[-1].x - joints[0].x) * sign > 0.3 and abs(joints[0].x - x) < 1e-3, root=joints[0].x,

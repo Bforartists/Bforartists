@@ -22,13 +22,13 @@ from bpy_extras import view3d_utils
 from mathutils import Matrix, Vector
 from bpy.app.translations import pgettext_rpt as rpt_
 
-from . import adjust as A
+from . import session as A
 from . import drop
 from . import heard
 from . import hint
 from . import mirror
 from . import overlay
-from . import wizard as W
+from . import guided_steps as W
 
 STATE = dict(hover=None, drag=None, box=None, busy=False, click=None)
 HANDLE_PICK = 15          # px: a press this close to a handle is on the handle
@@ -222,9 +222,9 @@ class BFA_RIG_OT_tool_hover(bpy.types.Operator):
         if context.region_data is None:
             return {'PASS_THROUGH'}
         from . import tool
-        if tool.wizard_on(context):
-            if W.BFA_RIG_OT_wizard_hover.poll(context):
-                bpy.ops.bfa_rig.wizard_hover('INVOKE_DEFAULT')
+        if tool.guided_on(context):
+            if W.BFA_RIG_OT_guided_hover.poll(context):
+                bpy.ops.bfa_rig.guided_hover('INVOKE_DEFAULT')
             mouse = (event.mouse_region_x, event.mouse_region_y)          # a button of the guide, or the guide itself
             i = overlay.button_under(context.region, mouse)
             there = ('guide', None) if overlay.over(context.region, mouse) else None
@@ -467,13 +467,13 @@ class BFA_RIG_OT_tool_press(_Drag, bpy.types.Operator):
         if overlay.covers(context.region, mouse):
             return {'FINISHED'}
         from . import tool
-        if tool.wizard_on(context) and tool.session_here(context):
-            if W.BFA_RIG_OT_wizard_pick.poll(context):
-                bpy.ops.bfa_rig.wizard_pick('INVOKE_DEFAULT', socket=event.shift)
+        if tool.guided_on(context) and tool.session_here(context):
+            if W.BFA_RIG_OT_guided_pick.poll(context):
+                bpy.ops.bfa_rig.guided_pick('INVOKE_DEFAULT', socket=event.shift)
             return {'FINISHED'}
         if tool.details_on(context) and tool.session_here(context):
-            if bpy.ops.bfa_rig.part_pick.poll():
-                return {'PASS_THROUGH'} if 'PASS_THROUGH' in bpy.ops.bfa_rig.part_pick('INVOKE_DEFAULT') else {
+            if bpy.ops.bfa_rig.asset_pick.poll():
+                return {'PASS_THROUGH'} if 'PASS_THROUGH' in bpy.ops.bfa_rig.asset_pick('INVOKE_DEFAULT') else {
                     'FINISHED'}
             return {'PASS_THROUGH'}
         if event.alt or not tool.session_here(context):
@@ -717,7 +717,7 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
         # Edit Asset for bones that are one, else Start
         if tool.make_on(context) and not tool.making(context) and a == 'ENTER':
             from . import states
-            fn = bpy.ops.bfa_rig.part_edit if states.selected_entry(context) else bpy.ops.bfa_rig.make_asset
+            fn = bpy.ops.bfa_rig.asset_edit if states.selected_entry(context) else bpy.ops.bfa_rig.make_asset
             if not fn.poll():
                 return {'PASS_THROUGH'}
             fn('INVOKE_DEFAULT')
@@ -731,30 +731,31 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
                 return {'PASS_THROUGH'}
             fn('INVOKE_DEFAULT', **kw)
             return {'FINISHED'}
-        if tool.wizard_on(context):
+        if tool.guided_on(context):
             # a bone was moved or deleted by hand during the steps: Ctrl+Z is for that first
             if a == 'UNDO' and W.bones_now() != W.WZ["bones"]:
                 return {'PASS_THROUGH'}
             if a in ('UNDO', 'BACK'):
-                return run("wizard_step", action='BACK')
+                return run("guided_step", action='BACK')
             if a == 'ENTER':
-                return run("wizard_step", action='NEXT')
+                return run("guided_step", action='NEXT')
             if a == 'ESC':
-                return run("wizard_leave")
+                return run("guided_leave")
             return {'FINISHED'} if a == 'REDO' else {'PASS_THROUGH'}
         if tool.details_on(context):
-            names = dict(ENTER="part_done", ESC="part_cancel", REMOVE="part_remove", UNDO="part_undo", REDO="part_redo")
+            names = dict(ENTER="asset_done", ESC="asset_cancel", REMOVE="asset_remove_joint", UNDO="asset_undo",
+                         REDO="asset_redo")
             name = names.get(a)
             if name is None:
                 return {'PASS_THROUGH'}
             done = run(name)
             return {'FINISHED'} if a in ('UNDO', 'REDO') else done
         if a == 'UNDO':          # while the handles have their own history the file is not undone underneath
-            return run("adjust_undo") if A.ADJ.get("undo") else {'PASS_THROUGH'}
+            return run("build_undo") if A.ADJ.get("undo") else {'PASS_THROUGH'}
         if a == 'REDO':
-            return run("adjust_redo") if A.ADJ.get("redo") else {'PASS_THROUGH'}
+            return run("build_redo") if A.ADJ.get("redo") else {'PASS_THROUGH'}
         if a == 'ENTER':
-            return run("adjust_apply", parents='ASK') if A.pending() else {'PASS_THROUGH'}
+            return run("build_apply", parents='ASK') if A.pending() else {'PASS_THROUGH'}
         # Esc cancels a running drag (the drag's own modal), else nothing: it never drops the waiting assets. In a Test
         # Drop everything is for trying only, and Esc leads back
         if a == 'ESC':
@@ -766,7 +767,7 @@ class BFA_RIG_OT_tool_key(bpy.types.Operator):
             return run("asset_remove") if A.current() is not None else {'PASS_THROUGH'}
         if a == 'FLIP':
             p = A.current()
-            return run("adjust_flip") if p is not None and p["kind"] == "new" else {'PASS_THROUGH'}
+            return run("build_flip") if p is not None and p["kind"] == "new" else {'PASS_THROUGH'}
         return {'PASS_THROUGH'}
 
 

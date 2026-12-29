@@ -17,7 +17,7 @@ from mathutils import Matrix, Vector
 
 from kit_test import check
 import kit_tool as kit
-from bfa_rigging import adjust as A
+from bfa_rigging import session as A
 
 FRESH = {}
 
@@ -142,7 +142,7 @@ def change(kind, p, leg_len):
     names = p["joint_names"]
     k = names[1]
     if kind == "flip":
-        bpy.ops.bfa_rig.adjust_flip_bend()
+        bpy.ops.bfa_rig.build_flip_bend()
     elif kind == "side":
         A.move_anchor(p["uid"], k, p["pos"][k] + Vector((0.05 * leg_len, 0, 0)))
     elif kind == "back":

@@ -11,15 +11,15 @@ when the target is not one clean skin), placement (rays through the meshes of th
 constraints from the recipes in recipes/), refit (an asset's own armature, copied and fitted to joints), drop (from a
 target to a built rig), bias (which end of a limb is the root), attach (which meshes may be skinned, rigid pieces,
 envelopes), restore (a build that fails leaves the scene as it was), entry (the way in: the armature a build starts
-from, the menus and the way back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines), adjust (the session of
+from, the menus and the way back into Edit Mode), prefs_aa (anti-aliasing of the kit's lines), session (the session of
 waiting assets and Build), ops (IK/FK switch and snap of a built rig, with their tool shelf panel and Pose menu
-entries), keep (what waits is part of the file), adjust_ui (the operators, panels and tool settings),
+entries), keep (what waits is part of the file), tool_ui (the operators, panels and tool settings),
 tool (the tool of Armature Edit Mode, its handlers and timer), mirror (X-Axis Mirror for assets, Mirror to Other Side,
 removing a built asset), hint (words), heard, editor (the handles: hover, press, drag, move, keys, snapping), overlay
-(what the tools draw in the viewport), partedit (the details of an asset being made, and saving), partedit_ui (their
-operators, the preferences), states (which bones are an asset, saved or changed), tile (the diagram picture
+(what the tools draw in the viewport), asset_details (the details of an asset being made, and saving), asset_details_ui
+(their operators, the preferences), states (which bones are an asset, saved or changed), tile (the diagram picture
 of an asset),
-wizard (the guided steps), picture (a picture of the artist's own), testdrop (Test Drop and the way back).
+guided_steps (the guided steps), picture (a picture of the artist's own), testdrop (Test Drop and the way back).
 flat (which targets are flat cutouts, and their pieces), flat_chain (from the pieces of a cutout to a limb),
 flat_attach (the pieces of a cutout follow the built bones), flat_ui (the drop on a cutout, the clicks that correct it,
 the area fills and their words).
@@ -38,14 +38,15 @@ bl_info = {
 }
 
 from . import flat, flat_chain, flat_attach, flat_ui
-from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, adjust, partedit
-from . import ops, adjust_ui, partedit_ui, shelf, entry, bias, wizard, prefs_aa, heard, keep, mirror, hint, overlay
+from . import restore, placement, tube, proxy, build, limb, guess, attach, refit, drop, session, asset_details
+from . import ops, tool_ui, asset_details_ui, shelf, entry, bias, guided_steps, prefs_aa, heard, keep, mirror, hint
+from . import overlay
 from . import editor, tool, tile, picture
 from . import states, testdrop
 
 # register() runs in this order, unregister() backwards. tool is last: its keys name operators of the others
 # (flat only adds the handlers that keep its reading fresh)
-_REGISTER = (flat, drop, ops, adjust_ui, partedit_ui, shelf, wizard, entry, picture, states, testdrop, editor,
+_REGISTER = (flat, drop, ops, tool_ui, asset_details_ui, shelf, guided_steps, entry, picture, states, testdrop, editor,
              overlay, tool)
 
 

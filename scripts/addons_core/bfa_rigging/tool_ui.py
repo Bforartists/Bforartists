@@ -4,7 +4,7 @@
 
 """
 The operators of the two armature asset tools and the places that show them (the operators of the asset details are
-in partedit_ui.py).
+in asset_details_ui.py).
 
   tool shelf (tab Rig)   one panel per tool with its operators, Armature Edit Mode only
   tool settings          each tool's operators in its own group at the left. Build Rig from Assets: the active asset's
@@ -14,7 +14,7 @@ in partedit_ui.py).
                          asset being made, with the list of joints, and the assets of this armature
   Armature menu          the two tools and the active one's operators (sub-menu Armature Asset)
 
-Every operator is reachable with the sidebar hidden. The session behind Build is in adjust.py.
+Every operator is reachable with the sidebar hidden. The session behind Build is in session.py.
 """
 import json
 import textwrap
@@ -24,7 +24,7 @@ from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_,
 from bpy.props import BoolProperty, EnumProperty
 
 from .heard import Heard
-from . import adjust as A
+from . import session as A
 from . import mirror
 
 
@@ -69,9 +69,9 @@ class _Session:
         return A.active() and here(context) and not editor_active()
 
 
-class BFA_RIG_OT_adjust_apply(Heard, bpy.types.Operator):
+class BFA_RIG_OT_build_apply(Heard, bpy.types.Operator):
     """Build the waiting armature assets, and rebuild the built ones whose handles were moved"""
-    bl_idname = "bfa_rig.adjust_apply"
+    bl_idname = "bfa_rig.build_apply"
     bl_label = "Build"
     bl_options = {'REGISTER'}          # the undo step is taken by tool.file_step
     # flat pieces that have a parent already: asked once per build
@@ -116,9 +116,9 @@ class BFA_RIG_OT_adjust_apply(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_adjust_cancel(Heard, bpy.types.Operator):
+class BFA_RIG_OT_build_cancel(Heard, bpy.types.Operator):
     """Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"""
-    bl_idname = "bfa_rig.adjust_cancel"
+    bl_idname = "bfa_rig.build_cancel"
     bl_label = "Cancel"
     bl_options = {'REGISTER'}
 
@@ -173,9 +173,9 @@ class BFA_RIG_OT_asset_goto(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_adjust_undo(bpy.types.Operator):
+class BFA_RIG_OT_build_undo(bpy.types.Operator):
     """Put back the last handle step (the tool keeps its own history while something waits for Build)"""
-    bl_idname = "bfa_rig.adjust_undo"
+    bl_idname = "bfa_rig.build_undo"
     bl_label = "Undo Handle Step"
 
     @classmethod
@@ -187,9 +187,9 @@ class BFA_RIG_OT_adjust_undo(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_adjust_redo(bpy.types.Operator):
+class BFA_RIG_OT_build_redo(bpy.types.Operator):
     """Redo the handle step that was put back"""
-    bl_idname = "bfa_rig.adjust_redo"
+    bl_idname = "bfa_rig.build_redo"
     bl_label = "Redo Handle Step"
 
     @classmethod
@@ -201,9 +201,9 @@ class BFA_RIG_OT_adjust_redo(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_adjust_flip(bpy.types.Operator):
+class BFA_RIG_OT_build_flip(bpy.types.Operator):
     """Make the other end of the limb the root: the handles take each other's places in reverse order"""
-    bl_idname = "bfa_rig.adjust_flip"
+    bl_idname = "bfa_rig.build_flip"
     bl_label = "Flip Root End"
     bl_options = {'REGISTER'}
 
@@ -238,9 +238,9 @@ def _back_at_proposed(p):
             p["moved"].discard(n)
 
 
-class BFA_RIG_OT_adjust_flip_bend(bpy.types.Operator):
+class BFA_RIG_OT_build_flip_bend(bpy.types.Operator):
     """Bend the chain to the other side"""
-    bl_idname = "bfa_rig.adjust_flip_bend"
+    bl_idname = "bfa_rig.build_flip_bend"
     bl_label = "Flip Bend"
     bl_options = {'REGISTER'}
 
@@ -445,7 +445,7 @@ class BFA_RIG_OT_make_asset(Heard, bpy.types.Operator):
         return True
 
     def execute(self, context):
-        from . import restore, tool, wizard
+        from . import restore, tool, guided_steps
         rig = context.edit_object
         if A.pending():
             self.report({'WARNING'}, rpt_("Assets wait for Build on this armature: Build or Cancel them first "
@@ -457,7 +457,7 @@ class BFA_RIG_OT_make_asset(Heard, bpy.types.Operator):
         if not tool.make_on(context):
             tool.activate(context, tool.MAKE_ID)
         try:
-            wizard.begin(context, rig, subset=subset)
+            guided_steps.begin(context, rig, subset=subset)
         except Exception as ex:          # a sentence in the report, the traceback in the console
             self.report({'ERROR'}, rpt_("Armature Asset: %s") % restore.plain_error(ex))
             return {'CANCELLED'}
@@ -496,7 +496,7 @@ class BFA_RIG_OT_asset_save(bpy.types.Operator):
         """joints) to save it to the shelf"""
     bl_idname = "bfa_rig.asset_save"
     bl_label = "Save Asset"
-    bl_options = {'REGISTER'}          # part_mark takes the undo steps
+    bl_options = {'REGISTER'}          # asset_mark takes the undo steps
 
     @classmethod
     def poll(cls, context):
@@ -505,11 +505,11 @@ class BFA_RIG_OT_asset_save(bpy.types.Operator):
         return context.mode == 'EDIT_ARMATURE' and _asset_of_bone(context) is not None and not A.pending()
 
     def execute(self, context):
-        from . import partedit, wizard
-        if wizard.active():
-            return bpy.ops.bfa_rig.wizard_save()
-        if partedit.active():
-            return bpy.ops.bfa_rig.part_mark('INVOKE_DEFAULT')
+        from . import asset_details, guided_steps
+        if guided_steps.active():
+            return bpy.ops.bfa_rig.guided_save()
+        if asset_details.active():
+            return bpy.ops.bfa_rig.asset_mark('INVOKE_DEFAULT')
         rig = context.edit_object
         coll = rig.data.collections_all[_asset_of_bone(context)]
         if "bfa_rigging_contract" not in coll:
@@ -524,7 +524,7 @@ class BFA_RIG_OT_asset_save(bpy.types.Operator):
             for s in v.get("sockets", []):
                 s["bone"] = names.get(s.get("bone", ""), s.get("bone", ""))
         rig.update_from_editmode()
-        partedit.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=coll.name,
+        asset_details.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=coll.name,
                        notice=rpt_("An asset dropped into a rig: Save copies its bones into a new armature."))
         return {'FINISHED'}
 
@@ -548,19 +548,19 @@ def entries(context):
     if A.pending() and not here(context):          # what waits is on another armature: only the way there works
         return [("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {})]
     build = "Build" if A.pending_new() or not A.pending() else "Apply"
-    out = [("bfa_rig.adjust_apply", build, 'CHECKMARK', dict(parents='ASK')),
-           ("bfa_rig.adjust_cancel", "Cancel All" if len(A.pending()) > 1 else "Cancel", 'X', {}),
+    out = [("bfa_rig.build_apply", build, 'CHECKMARK', dict(parents='ASK')),
+           ("bfa_rig.build_cancel", "Cancel All" if len(A.pending()) > 1 else "Cancel", 'X', {}),
            None,
-           ("bfa_rig.adjust_undo", "Undo Handle Step", 'LOOP_BACK', {}),
-           ("bfa_rig.adjust_redo", "Redo Handle Step", 'LOOP_FORWARDS', {}),
+           ("bfa_rig.build_undo", "Undo Handle Step", 'LOOP_BACK', {}),
+           ("bfa_rig.build_redo", "Redo Handle Step", 'LOOP_FORWARDS', {}),
            None,
            ("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}),
            ("bfa_rig.asset_remove", "Remove", 'TRASH', {}),
            ("bfa_rig.asset_mirror", "Mirror to Other Side", 'MOD_MIRROR', {})]
     if A.ADJ.get("ask_parent"):
-        out[0:2] = [("bfa_rig.adjust_apply", "Replace", 'CHECKMARK', dict(parents='REPLACE')),
-                    ("bfa_rig.adjust_apply", "Keep", 'PINNED', dict(parents='KEEP')),
-                    ("bfa_rig.adjust_cancel", "Cancel", 'X', {})]
+        out[0:2] = [("bfa_rig.build_apply", "Replace", 'CHECKMARK', dict(parents='REPLACE')),
+                    ("bfa_rig.build_apply", "Keep", 'PINNED', dict(parents='KEEP')),
+                    ("bfa_rig.build_cancel", "Cancel", 'X', {})]
     if testdrop.info(context.edit_object):          # the way back stands first
         again = [] if A.parts() else [("bfa_rig.test_again", "Test Drop", 'PLAY', {})]
         out[0:0] = [("bfa_rig.test_back", "Back to Make Asset", 'LOOP_BACK', {})] + again + [None]
@@ -569,53 +569,53 @@ def entries(context):
 
 def make_entries(context):
     """the operators of Make Armature Asset: those of the asset details while one is open, else the ways into one"""
-    from . import partedit, picture, tool
-    if tool.wizard_on(context):
+    from . import asset_details, picture, tool
+    if tool.guided_on(context):
         return step_entries()
     if tool.details_on(context):
-        if partedit.PE.get("readonly"):
-            return [("bfa_rig.part_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
-                    ("bfa_rig.part_cancel", "Close", 'X', {})]
+        if asset_details.PE.get("readonly"):
+            return [("bfa_rig.asset_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
+                    ("bfa_rig.asset_cancel", "Close", 'X', {})]
         out = [("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}),
-               ("bfa_rig.part_test", "Test Drop", 'PLAY', {}), None] + picture.entries() + [None]
-        sel = partedit.selected()
+               ("bfa_rig.asset_test", "Test Drop", 'PLAY', {}), None] + picture.entries() + [None]
+        sel = asset_details.selected()
         if sel:          # what works on the selected joint or socket only shows while one is selected
             if sel[0] == "joint":
-                out += [("bfa_rig.part_plug", "Set as Plug", 'PINNED', {}),
-                        ("bfa_rig.part_socket_here", "Add Socket", 'ADD', {})]
-            out += [("bfa_rig.part_remove", "Remove", 'TRASH', {}), None]
-        return out + [("bfa_rig.part_done", "Done", 'CHECKMARK', {}), ("bfa_rig.part_cancel", "Cancel", 'X', {})]
+                out += [("bfa_rig.asset_plug", "Set as Plug", 'PINNED', {}),
+                        ("bfa_rig.asset_socket_here", "Add Socket", 'ADD', {})]
+            out += [("bfa_rig.asset_remove_joint", "Remove", 'TRASH', {}), None]
+        return out + [("bfa_rig.asset_done", "Done", 'CHECKMARK', {}), ("bfa_rig.asset_cancel", "Cancel", 'X', {})]
     out = [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-           ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {}), None]
+           ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {}), None]
     # these two belong to certain armatures only: they show there, instead of standing greyed out everywhere else
     if BFA_RIG_OT_asset_save.poll(context):
         out.append(("bfa_rig.asset_save", "Asset Details", 'ASSET_MANAGER', {}))
-    if bpy.types.BFA_RIG_OT_part_save_library.poll(context):
-        out.append(("bfa_rig.part_save_library", "Save to Library", 'EXPORT', {}))
+    if bpy.types.BFA_RIG_OT_asset_save_library.poll(context):
+        out.append(("bfa_rig.asset_save_library", "Save to Library", 'EXPORT', {}))
     return out
 
 
 def step_entries():
     """the operators of the guided steps: only those that do something at the step"""
-    from . import picture, wizard
-    st = wizard.step()
-    step = "bfa_rig.wizard_step"
-    leave = ("bfa_rig.wizard_leave", "Leave", 'X', {})
+    from . import picture, guided_steps
+    st = guided_steps.step()
+    step = "bfa_rig.guided_step"
+    leave = ("bfa_rig.guided_leave", "Leave", 'X', {})
     if st == "what":
-        return [("bfa_rig.wizard_template", wizard.CARD_LABEL.get(t) or wizard.TEMPLATES[t]["label"], 'BONE_DATA',
-                 dict(template=t)) for t in wizard.ORDER] + [None, leave]
+        return [("bfa_rig.guided_template", guided_steps.CARD_LABEL.get(t) or guided_steps.TEMPLATES[t]["label"],
+                 'BONE_DATA', dict(template=t)) for t in guided_steps.ORDER] + [None, leave]
     out = [(step, "Back", 'TRIA_LEFT', dict(action='BACK'))]
     if st == "name":
         return out + [None, ("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), None] + picture.entries() + [
             None, leave]
     out += [(step, "Next", 'TRIA_RIGHT', dict(action='NEXT')), (step, "Skip", 'FORWARD', dict(action='SKIP')), None]
     if st == "bend":
-        out += [("bfa_rig.wizard_bends", "Less Bends", 'REMOVE', dict(delta=-1)),
-                ("bfa_rig.wizard_bends", "More Bends", 'ADD', dict(delta=1))]
+        out += [("bfa_rig.guided_bends", "Less Bends", 'REMOVE', dict(delta=-1)),
+                ("bfa_rig.guided_bends", "More Bends", 'ADD', dict(delta=1))]
     else:
-        at = wizard.socket_index()
-        out.append(("bfa_rig.wizard_socket", "Socket Here",
-                    'CHECKBOX_HLT' if at in wizard.WZ["sock"] else 'CHECKBOX_DEHLT', dict(index=at)))
+        at = guided_steps.socket_index()
+        out.append(("bfa_rig.guided_socket", "Socket Here",
+                    'CHECKBOX_HLT' if at in guided_steps.WZ["sock"] else 'CHECKBOX_DEHLT', dict(index=at)))
     return out + [None, leave]
 
 
@@ -623,7 +623,7 @@ def emphasised(context):
     """the operators drawn pressed in, as the default of the moment: Edit Asset when the selected bones are an asset"""
     from . import states, tool
     if tool.make_on(context) and not tool.making(context) and states.selected_entry(context):
-        return {"bfa_rig.part_edit"}
+        return {"bfa_rig.asset_edit"}
     return set()
 
 
@@ -632,9 +632,9 @@ def flip_entries():
     p = A.current()
     if p is None:
         return []
-    out = [("bfa_rig.adjust_flip", "Flip Root", 'ARROW_LEFTRIGHT', {})] if A.can_flip(p) else []
+    out = [("bfa_rig.build_flip", "Flip Root", 'ARROW_LEFTRIGHT', {})] if A.can_flip(p) else []
     if len(p["joint_names"]) >= 3:
-        out.append(("bfa_rig.adjust_flip_bend", "Flip Bend", 'UV_SYNC_SELECT', {}))
+        out.append(("bfa_rig.build_flip_bend", "Flip Bend", 'UV_SYNC_SELECT', {}))
     return out
 
 
@@ -671,7 +671,7 @@ def draw_menu(layout, context):
         if A.pending():
             shown.append(("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {}))
         shown += [None, ("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-                  ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {})]
+                  ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {})]
     down = emphasised(context)
     for e in shown:
         if e is None:
@@ -686,15 +686,15 @@ def draw_menu(layout, context):
 
 def draw_menu_details(layout):
     """what the list of the sidebar does with the selected joint, for a hidden sidebar: its order and its name"""
-    from . import partedit, partedit_ui
-    sel = partedit.selected()
-    if not sel or sel[0] != "joint" or partedit.PE.get("readonly"):
+    from . import asset_details, asset_details_ui
+    sel = asset_details.selected()
+    if not sel or sel[0] != "joint" or asset_details.PE.get("readonly"):
         return
     layout.separator()
     for words, icon, delta in (("Move Joint Up", 'TRIA_UP', -1), ("Move Joint Down", 'TRIA_DOWN', 1)):
-        o = layout.operator("bfa_rig.part_move", text=words, icon=icon)
+        o = layout.operator("bfa_rig.asset_move", text=words, icon=icon)
         o.index, o.delta = sel[1], delta
-    layout.menu("BFA_RIG_MT_part_names", text=partedit_ui.names_title(partedit.PE["c"]), translate=False)
+    layout.menu("BFA_RIG_MT_asset_names", text=asset_details_ui.names_title(asset_details.PE["c"]), translate=False)
 
 
 class BFA_RIG_MT_made_assets(bpy.types.Menu):
@@ -709,7 +709,7 @@ class BFA_RIG_MT_made_assets(bpy.types.Menu):
 
 
 # buttons that keep their words in a narrow tool settings bar
-_WORDS = ("bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.test_back", "bfa_rig.asset_goto",
+_WORDS = ("bfa_rig.build_apply", "bfa_rig.build_cancel", "bfa_rig.test_back", "bfa_rig.asset_goto",
           "bfa_rig.make_asset")
 
 
@@ -743,7 +743,7 @@ def _bar(layout, context):
         # a word that grows to "Cancel All" would push the buttons after it away from under the pointer: a second click
         # on undo would land on redo. The button keeps the room of the longer word, as in the guide; a bar with no room
         # to spare keeps the shorter word
-        if idname == "bfa_rig.adjust_cancel":
+        if idname == "bfa_rig.build_cancel":
             if w < 800:
                 text = "Cancel"
             else:
@@ -772,12 +772,12 @@ def draw_settings(layout, context):
 
 def draw_make_settings(layout, context):
     """the tool settings of Make Armature Asset: its operators in the tool's own group, nothing after Options"""
-    from . import tool, wizard
+    from . import tool, guided_steps
     # the sidebar's Tool tab and the Properties editor call this too: they hold properties
     if context.region.type != 'TOOL_HEADER':
         return
-    if tool.wizard_on(context):          # a step has controls of its own (what is it, bends, socket, name)
-        wizard.draw_header(layout, context)
+    if tool.guided_on(context):          # a step has controls of its own (what is it, bends, socket, name)
+        guided_steps.draw_header(layout, context)
         return
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
     down = emphasised(context)
@@ -906,15 +906,15 @@ class VIEW3D_PT_bfa_rig_make(bpy.types.Panel):
         return tool.make_on(context)
 
     def draw(self, context):
-        from . import partedit_ui, picture, states, tool, wizard
+        from . import asset_details_ui, picture, states, tool, guided_steps
         lay = self.layout
-        if tool.wizard_on(context):
-            if wizard.step() == "name":
+        if tool.guided_on(context):
+            if guided_steps.step() == "name":
                 picture.draw(lay, context)
-            wizard.draw_sidebar(lay.column(), context)          # properties only: the buttons are elsewhere
+            guided_steps.draw_sidebar(lay.column(), context)          # properties only: the buttons are elsewhere
         elif tool.details_on(context):
             picture.draw(lay, context)
-            partedit_ui.draw_settings(lay, context)
+            asset_details_ui.draw_settings(lay, context)
             lay.separator()
         states.draw_list(lay, context)
         lay.separator()
@@ -1003,7 +1003,7 @@ class VIEW3D_PT_bfa_rig_tools_make(_ShelfPanel, bpy.types.Panel):
         if tool.make_on(context):
             return make_entries(context)
         return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'BONE_DATA', {}),
-                ("bfa_rig.part_edit", "Edit Asset", 'GREASEPENCIL', {})]
+                ("bfa_rig.asset_edit", "Edit Asset", 'GREASEPENCIL', {})]
 
 
 # --------------------------------------------------------------------------------------------- properties of the asset
@@ -1031,8 +1031,8 @@ def _set_skin(_wm, v):
         A._redraw()
 
 
-classes = (BFA_RIG_OT_adjust_apply, BFA_RIG_OT_adjust_cancel, BFA_RIG_OT_adjust_undo, BFA_RIG_OT_adjust_redo,
-           BFA_RIG_OT_adjust_flip, BFA_RIG_OT_adjust_flip_bend, BFA_RIG_OT_asset_remove,
+classes = (BFA_RIG_OT_build_apply, BFA_RIG_OT_build_cancel, BFA_RIG_OT_build_undo, BFA_RIG_OT_build_redo,
+           BFA_RIG_OT_build_flip, BFA_RIG_OT_build_flip_bend, BFA_RIG_OT_asset_remove,
            BFA_RIG_OT_asset_mirror, BFA_RIG_OT_asset_adjust, BFA_RIG_OT_tool_toggle, BFA_RIG_OT_snap_toggle,
            BFA_RIG_OT_make_toggle, BFA_RIG_OT_make_asset, BFA_RIG_OT_asset_save, BFA_RIG_MT_made_assets,
            VIEW3D_PT_bfa_rig_asset, VIEW3D_PT_bfa_rig_make, VIEW3D_PT_bfa_rig_tools_build,

@@ -124,7 +124,7 @@ def _part_record(p):
 
 
 def _part_from(context, rec):
-    from . import adjust as A
+    from . import session as A
     model = None
     if "model" in rec:
         from . import flat
@@ -154,7 +154,7 @@ def _part_from(context, rec):
 # --------------------------------------------------------------------------- the record on the armature
 def signature():
     """changes whenever what would be stored changes (cheap: read at every tick)"""
-    from . import adjust as A
+    from . import session as A
     out = [A.ADJ.get("rig"), A.ADJ.get("sel")]
     for p in A.pending():
         m = p.get("model")
@@ -171,7 +171,7 @@ def signature():
 
 def write(rig):
     """the waiting assets of the session, onto its armature; nothing waiting: the property is gone"""
-    from . import adjust as A
+    from . import session as A
     if rig is None or A.ADJ.get("rig") != rig.name:
         return
     if not A.pending():
@@ -222,7 +222,7 @@ _STEPS = {}
 
 def remember_steps(rig):
     """before a Build, the record is written"""
-    from . import adjust as A
+    from . import session as A
     if rig is None or not A.ADJ.get("undo") or not isinstance(rig.get(KEY), str):
         return
     _STEPS.pop(rig[KEY], None)
@@ -236,7 +236,7 @@ def remember_steps(rig):
 def _steps_back(rig, uid_of):
     """the steps with the assets as they are called now; a step with an asset that is not there any more ends the way
     back"""
-    from . import adjust as A
+    from . import session as A
     here = {p["coll"]: p for p in A.parts() if p["kind"] == "built"}
     here.update({old: A.part(new) for old, new in uid_of.items()})
     out = []
@@ -253,7 +253,7 @@ def _steps_back(rig, uid_of):
 def load(context, rig):
     """the armature's record into the (freshly opened) session. -> how many came back, and words for the ones that
     could not"""
-    from . import adjust as A
+    from . import session as A
     data = _read(rig)
     if data is None:
         return 0, ""

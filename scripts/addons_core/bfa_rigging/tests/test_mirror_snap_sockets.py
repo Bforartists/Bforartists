@@ -34,8 +34,8 @@ from bl_ui import space_view3d
 from bpy_extras import view3d_utils
 from mathutils import Euler, Matrix, Vector
 
-from bfa_rigging import adjust as A
-from bfa_rigging import adjust_ui, drop, editor, entry, keep, mirror
+from bfa_rigging import session as A
+from bfa_rigging import tool_ui, drop, editor, entry, keep, mirror
 
 
 def put(kind, origin, direction=Vector((0, 1, 0)), sockets=()):
@@ -1077,7 +1077,7 @@ def props(log):
 
 def mirror_beside_x(view):
     """the call in space_view3d.py is what puts Mirror to Other Side in the tool settings; a merge must not drop it"""
-    check("the add-on offers draw_mirror_beside_x", callable(getattr(adjust_ui, "draw_mirror_beside_x", None)))
+    check("the add-on offers draw_mirror_beside_x", callable(getattr(tool_ui, "draw_mirror_beside_x", None)))
     with open(space_view3d.__file__, encoding="utf-8") as f:
         source = f.read()
     check("space_view3d.py calls draw_mirror_beside_x", "draw_mirror_beside_x(sub, context)" in source)
@@ -1096,12 +1096,12 @@ def mirror_beside_x(view):
     check("Mirror to Other Side follows the X-Axis Mirror button",
           x in on and on[on.index(x) + 1] == button and on.count(button) == 1, on=on)
     check("add-on off: the stock tool settings", button not in off and off == [e for e in on if e != button], off=off)
-    real = adjust_ui.draw_mirror_beside_x
+    real = tool_ui.draw_mirror_beside_x
 
     def broken(_layout, _context):
         raise RuntimeError("broken add-on (expected by this test)")
 
-    adjust_ui.draw_mirror_beside_x = broken
+    tool_ui.draw_mirror_beside_x = broken
     said = io.StringIO()
     try:
         with contextlib.redirect_stderr(said):
@@ -1109,7 +1109,7 @@ def mirror_beside_x(view):
     except RuntimeError:
         got = None
     finally:
-        adjust_ui.draw_mirror_beside_x = real
+        tool_ui.draw_mirror_beside_x = real
     check("a broken add-on leaves the tool settings whole", got == off, got=got)
     check("three redraws of a broken add-on print one traceback", said.getvalue().count("Traceback") == 1,
           said=said.getvalue())
@@ -1121,14 +1121,14 @@ def interface():
     kit.new_armature()
     kit.add("arm", "L")
     context = bpy.context
-    listed = {e[0]: e for e in adjust_ui.entries(context) if e}
+    listed = {e[0]: e for e in tool_ui.entries(context) if e}
     check("Mirror to Other Side is listed with its icon",
           listed.get("bfa_rig.asset_mirror", ("", "", ""))[2] == 'MOD_MIRROR')
     log = []
-    adjust_ui.draw_menu(Layout(log), context)
+    tool_ui.draw_menu(Layout(log), context)
     check("the Armature menu has Mirror and Snap",
           {"bfa_rig.asset_mirror", "bfa_rig.snap_toggle"} <= set(operators(log)), ops=operators(log))
-    shelf = adjust_ui.VIEW3D_PT_bfa_rig_tools_build.shown(None, context)
+    shelf = tool_ui.VIEW3D_PT_bfa_rig_tools_build.shown(None, context)
     ids = [e[0] for e in shelf if e]
     check("the tool shelf has Mirror and Snap", "bfa_rig.asset_mirror" in ids and "bfa_rig.snap_toggle" in ids, ids=ids)
     wide = types.SimpleNamespace(type='TOOL_HEADER', width=1600)
@@ -1136,18 +1136,18 @@ def interface():
                                  edit_object=context.edit_object, workspace=context.workspace,
                                  window_manager=context.window_manager)
     log = []
-    adjust_ui.draw_settings(Layout(log), view)
+    tool_ui.draw_settings(Layout(log), view)
     ops_ = operators(log)
     check("the tool's own group in order: Snap and the flips after the handle steps, Remove last, no Mirror",
-          ops_ == ["bfa_rig.adjust_apply", "bfa_rig.adjust_cancel", "bfa_rig.adjust_undo", "bfa_rig.adjust_redo",
-                   "bfa_rig.snap_toggle", "bfa_rig.adjust_flip", "bfa_rig.adjust_flip_bend", "bfa_rig.asset_adjust",
+          ops_ == ["bfa_rig.build_apply", "bfa_rig.build_cancel", "bfa_rig.build_undo", "bfa_rig.build_redo",
+                   "bfa_rig.snap_toggle", "bfa_rig.build_flip", "bfa_rig.build_flip_bend", "bfa_rig.asset_adjust",
                    "bfa_rig.asset_remove"], ops=ops_)
     buttons = [(a[0], k) for n, a, k in log if n == "operator"]
     snap = dict(buttons).get("bfa_rig.snap_toggle", {})
     check("the Snap button is an icon, drawn pressed as Snap is on",
           snap.get("text") == "" and snap.get("depress") == context.scene.bfa_rig_snap, snap=snap)
     words = {i: k.get("text") for i, k in buttons}
-    check("a wide bar: the flips in words", (words.get("bfa_rig.adjust_flip"), words.get("bfa_rig.adjust_flip_bend"))
+    check("a wide bar: the flips in words", (words.get("bfa_rig.build_flip"), words.get("bfa_rig.build_flip_bend"))
           == ("Flip Root", "Flip Bend"), words=words)
     appended = [f.__name__ for f in getattr(bpy.types.VIEW3D_HT_tool_header.draw, "_draw_funcs", [])
                 if f.__module__.startswith("bfa_rigging")]
@@ -1155,53 +1155,53 @@ def interface():
     narrow = types.SimpleNamespace(**vars(view))
     narrow.region = types.SimpleNamespace(type='TOOL_HEADER', width=700)
     log = []
-    adjust_ui.draw_settings(Layout(log), narrow)
+    tool_ui.draw_settings(Layout(log), narrow)
     words = {a[0]: k.get("text") for n, a, k in log if n == "operator"}
     check("a narrow bar: the answers in words, the flips as icons",
-          (words.get("bfa_rig.adjust_apply"), words.get("bfa_rig.adjust_cancel"), words.get("bfa_rig.adjust_flip"),
-           words.get("bfa_rig.adjust_flip_bend")) == ("Build", "Cancel", "", ""), words=words)
+          (words.get("bfa_rig.build_apply"), words.get("bfa_rig.build_cancel"), words.get("bfa_rig.build_flip"),
+           words.get("bfa_rig.build_flip_bend")) == ("Build", "Cancel", "", ""), words=words)
     for place, region_type in (("the sidebar's Tool tab", 'UI'), ("the Properties editor", 'WINDOW')):
         other = types.SimpleNamespace(**vars(view))
         other.region = types.SimpleNamespace(type=region_type, width=300)
         log = []
-        adjust_ui.draw_settings(Layout(log), other)
+        tool_ui.draw_settings(Layout(log), other)
         check("%s: no operators, it holds properties only" % place, not log, log=log)
 
     def kept(log):          # the room Cancel keeps, in buttons' heights
         return [k["value"] for n, _a, k in log if n == "ui_units_x"]
     log = []
-    adjust_ui.draw_settings(Layout(log), view)
+    tool_ui.draw_settings(Layout(log), view)
     one = kept(log)
     kit.add("arm", "R")
     said = {}
     for bar in (view, narrow):
         log = []
-        adjust_ui.draw_settings(Layout(log), bar)
+        tool_ui.draw_settings(Layout(log), bar)
         if bar is view:
             check("a wide bar: Cancel keeps the room of Cancel All, so undo and redo stay under the pointer",
                   len(one) == 1 and one[0] > 3.0 and one == kept(log), one=one, two=kept(log))
-        said[bar.region.width] = {a[0]: k.get("text") for n, a, k in log if n == "operator"}["bfa_rig.adjust_cancel"]
+        said[bar.region.width] = {a[0]: k.get("text") for n, a, k in log if n == "operator"}["bfa_rig.build_cancel"]
     check("two waiting: Cancel All, but a narrow bar keeps the width of Cancel",
           said == {1600: "Cancel All", 700: "Cancel"}, said=said)
     mirror_beside_x(view)
     context.scene.bfa_rig_snap = True
     log = []
-    adjust_ui.draw_tool_properties(Layout(log), context)
+    tool_ui.draw_tool_properties(Layout(log), context)
     on = props(log)
     check("sidebar: the Snap checkbox and its child", on[:2] == ["bfa_rig_snap", "bfa_rig_adj_snap"], props=on)
     was = context.scene.bfa_rig_snap
     bpy.ops.bfa_rig.snap_toggle()
     log = []
-    adjust_ui.draw_tool_properties(Layout(log), context)
+    tool_ui.draw_tool_properties(Layout(log), context)
     off = props(log)
     check("the button toggles Snap; off, the child collapses",
           was and not context.scene.bfa_rig_snap and "bfa_rig_adj_snap" not in off, props=off)
     check("no mirror toggle of the tool's own", "use_mirror_x" not in on + off)
-    with open(adjust_ui.__file__, encoding="utf-8") as f:
+    with open(tool_ui.__file__, encoding="utf-8") as f:
         check("no use_mirror_x drawn anywhere in the tool's interface", '"use_mirror_x"' not in f.read())
     with open(entry.__file__, encoding="utf-8") as f:
         check("no mirror hook asked for", "tools_with_own_mirror" not in f.read())
-    classes = {c.bl_idname: c for c in adjust_ui.classes if hasattr(c, "bl_idname")}
+    classes = {c.bl_idname: c for c in tool_ui.classes if hasattr(c, "bl_idname")}
     check("no icon on a panel title", all("icon" not in getattr(c, "bl_label", "").lower() for c in classes.values()))
 
 
