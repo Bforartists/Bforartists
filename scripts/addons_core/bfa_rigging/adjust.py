@@ -363,6 +363,8 @@ def end_session(context=None, quiet=False):
         return
     had = len(pending())
     ADJ.clear()
+    from . import flat_ui
+    flat_ui._batches.clear()          # the area fills of the limbs that waited
     _redraw()
     if not quiet and bpy.app.debug_python:
         print("BFA_RIG session ended (%d not applied)" % had)
@@ -443,6 +445,12 @@ def _turn(p):
     ADJ["selected"] = {(u, back.get(n, n) if u == p["uid"] else n) for u, n in ADJ["selected"]}
     p["turned"] = not p.get("turned")
     sync_part(p)
+
+
+def can_flip(p):
+    """has this asset a root to turn round: a waiting one has, but not the spine of a flat character: its torso is read
+    from the hips up"""
+    return p is not None and p["kind"] == "new" and not (p.get("model") or {}).get("spine")
 
 
 def flip_root(p):

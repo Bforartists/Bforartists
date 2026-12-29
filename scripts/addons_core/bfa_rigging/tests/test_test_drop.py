@@ -503,4 +503,37 @@ def changed_by_hand_in_the_test():
     same("by hand", before, was)
 
 
+@section
+def on_a_cutout():
+    """the same promise on a flat cutout character: Back gives every piece as it was, mesh and transforms included"""
+    fresh()
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    with bpy.data.libraries.load(os.path.join(kit_test.DATA, "flat_body.blend")) as (src, dst):
+        dst.objects = src.objects
+    for o in dst.objects:
+        bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    own()
+    details()
+
+    def pieces():
+        return {o.name: (o.data.name, len(o.data.vertices), tuple(tuple(v.co) for v in o.data.vertices),
+                         tuple(tuple(r) for r in o.matrix_basis), tuple(tuple(r) for r in o.matrix_world),
+                         o.parent.name if o.parent else None, o.parent_type, o.parent_bone,
+                         tuple(tuple(r) for r in o.matrix_parent_inverse), [g.name for g in o.vertex_groups],
+                         [m.name for m in o.modifiers])
+                for o in bpy.data.objects if o.type == 'MESH'}
+
+    was = pieces()
+    before, answered = run_test("cutout", 0.295, 1.305)
+    attached = [o.name for o in bpy.data.objects if o.type == 'MESH' and o.parent is not None]
+    check("cutout: pieces followed in the test", len(attached) >= 3, pieces=attached)
+    back("cutout")
+    same("cutout", before, answered)
+    now = pieces()
+    check("cutout: every piece is bit for bit as before", was == now,
+          first=[n for n in was if was[n] != now.get(n)][:5])
+
+
 kit.main("test_test_drop")

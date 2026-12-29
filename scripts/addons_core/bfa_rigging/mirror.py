@@ -187,6 +187,11 @@ def _read_at(context, defn, variant, goal, direction, allowed, aim=None):
         flat.clear()          # a flat limb is read anew, not with the pieces the last reading took
         st = drop.make_state(dg, context.scene, defn, variant, at - direction * 10.0, direction, sockets=[],
                              allowed=allowed)
+        if st.get("flat") is not None and (st["tube"]["joints"][-1][1] - goal[0]).length < (
+                st["tube"]["joints"][0][1] - goal[0]).length:
+            # a flat limb is read from the body outward: one whose root the artist put at the other end was not found
+            st = drop.make_state(dg, context.scene, defn, variant, at - direction * 10.0, direction, sockets=[],
+                                 allowed=allowed, flip=True)
         if st.get("kind") != "ok" or not (st.get("tube") or {}).get("joints"):
             continue
         got = [Vector(j[1]) for j in st["tube"]["joints"]]

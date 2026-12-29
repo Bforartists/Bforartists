@@ -26,7 +26,7 @@ import zlib
 import bpy
 import numpy as np
 from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 _HELD = [0]
 BASE = "bfa_rig_baseline"          # on the armature data
@@ -457,6 +457,37 @@ def _unpack(s):
     return np.frombuffer(zlib.decompress(base64.b64decode(s)), np.float32)
 
 
+_CHANNELS = ("location", "rotation_euler", "rotation_quaternion", "rotation_axis_angle", "scale")
+
+
+# an object let go lies where it was when no corner of it is off by more than this share of the largest object let go
+OWN_NUMBERS = 2.5e-4
+
+
+def _channels(o):
+    return [list(getattr(o, n)) for n in _CHANNELS]
+
+
+def _own_numbers(context, let_go):
+    """letting go of a bone or a parent keeps an object in its place through its matrix, which leaves a rounding (and
+    what the IK solve is off by at rest) in its location, rotation and scale, turns a mirrored scale into another one
+    and misses a parent by vertices: an object nobody has moved gets exactly its own numbers back. Places are compared,
+    not numbers, and by the size of the objects. let_go: [(object, its world matrix before it was let go, its channels
+    before the first asset)]"""
+    def put(o, channels):
+        for n, value in zip(_CHANNELS, channels):
+            setattr(o, n, value)
+
+    near = OWN_NUMBERS * max((max(o.dimensions) for o, _world, _was in let_go), default=0.0)
+    kept = [_channels(o) for o, _world, _was in let_go]
+    for o, _world, was in let_go:
+        put(o, was)
+    context.view_layer.update()
+    for (o, world, _was), now in zip(let_go, kept):
+        if max((world @ Vector(c) - o.matrix_world @ Vector(c)).length for c in o.bound_box) > near:
+            put(o, now)          # the artist has moved it since
+
+
 def baseline(context, rig):
     """call before anything is built into `rig`: recorded once, while the armature has no asset"""
     arm = rig.data
@@ -471,7 +502,8 @@ def baseline(context, rig):
             continue
         rec = dict(parent=o.parent.name if o.parent else None, parent_type=o.parent_type, parent_bone=o.parent_bone,
                    inverse=[list(r) for r in o.matrix_parent_inverse],
-                   modifiers=[m.name for m in o.modifiers], groups=[g.name for g in o.vertex_groups], **_own(o))
+                   modifiers=[m.name for m in o.modifiers], groups=[g.name for g in o.vertex_groups],
+                   channels=_channels(o), **_own(o))
         # the weights of groups a bind may touch: the ones named like a deforming bone this armature has already (a
         # hand-made armature that skins the mesh)
         keep = [g for g in o.vertex_groups if g.name in deform]
@@ -573,6 +605,7 @@ def to_baseline(context, rig):
         eb = ebs.new(starter["name"])
         eb.head, eb.tail, eb.roll, eb.use_deform = starter["head"], starter["tail"], starter["roll"], False
     bpy.ops.object.mode_set(mode='OBJECT')
+    let_go = []
     for name, rec in base["meshes"].items():
         o = bpy.data.objects.get(name)
         if o is None:
@@ -584,16 +617,18 @@ def to_baseline(context, rig):
                      and m.name not in rec["modifiers"]]
         for m in ours_mods:
             o.modifiers.remove(m)
-        ours = rec.get("kit_parent")          # let go already when its bone was removed: then it has no parent now
+        ours, stands = rec.get("kit_parent"), o.matrix_world.copy()
+        # let go already when its bone was removed: then it has no parent now
         if (ours is not None and rec["parent"] != (o.parent.name if o.parent else None)
                 and (o.parent is None or [o.parent.name, o.parent_bone] == ours)):
-            world = o.matrix_world.copy()
             old = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
             o.parent = old
             if old is not None:
                 o.parent_type, o.parent_bone = rec["parent_type"], rec["parent_bone"]
                 o.matrix_parent_inverse = Matrix(rec["inverse"])
-            o.matrix_world = world
+            o.matrix_world = stands
+        if ours is not None and rec.get("channels") is not None:
+            let_go.append((o, stands, rec["channels"]))
         kit_groups = [g for g in o.vertex_groups if g.name not in rec["groups"]
                       and (g.name.startswith("DEF-") or g.name in rec.get("made", ()))]
         for g in kit_groups:
@@ -613,6 +648,7 @@ def to_baseline(context, rig):
                     g.add([i], float(w[i]), 'REPLACE')
                 else:
                     g.remove([i])
+    _own_numbers(context, let_go)
     for c in [c for c in arm.collections_all if c.name not in base["colls"]][::-1]:
         # the artist's own empty ones stay
         if build_part.made_by_kit(arm, c) and not len(c.bones) and not len(c.children):

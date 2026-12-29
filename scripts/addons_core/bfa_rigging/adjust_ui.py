@@ -217,8 +217,8 @@ class BFA_RIG_OT_adjust_flip(bpy.types.Operator):
         if p.get("model") is not None:          # the pieces of a flat limb turn round with the joints
             from . import flat_ui
             flat_ui.flip()
-            return {'FINISHED'}
-        A.flip_root(p)
+        else:
+            A.flip_root(p)
         q = mirror.twin_of(p) if mirror.on() else None
         if q is not None and q["kind"] == "built":
             self.report({'INFO'}, rpt_("%s is built and keeps its root") % q["label"])
@@ -632,7 +632,7 @@ def flip_entries():
     p = A.current()
     if p is None:
         return []
-    out = [("bfa_rig.adjust_flip", "Flip Root", 'ARROW_LEFTRIGHT', {})] if p["kind"] == "new" else []
+    out = [("bfa_rig.adjust_flip", "Flip Root", 'ARROW_LEFTRIGHT', {})] if A.can_flip(p) else []
     if len(p["joint_names"]) >= 3:
         out.append(("bfa_rig.adjust_flip_bend", "Flip Bend", 'UV_SYNC_SELECT', {}))
     return out

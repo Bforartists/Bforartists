@@ -683,7 +683,7 @@ def handlers():
 
 @section
 def drag_on_a_cutout():
-    """what a drop does today on a cutout: nothing reads it flat, the 3D finders and guesses answer"""
+    """a drop on a cutout takes the flat path and hands the drop state its reading"""
     open_flat()
     body = bpy.data.objects["upper_arm.L"]
     check("no white highlight for a cutout", drop._is_flat_name(body.name))
@@ -694,8 +694,9 @@ def drag_on_a_cutout():
     mid = (Vector(a) + Vector(b)) / 2
     st = drop.make_state(dg(), bpy.context.scene, d, "arm", Vector((mid.x, -20.0, mid.z)), Vector((0.0, 1.0, 0.0)),
                          sockets=[])
-    check("the drop takes no flat path", st.get("flat") is None and not st.get("flat_refused"),
-          kind=st.get("kind"), reason=st.get("reason"))
+    model = st.get("flat") or {}
+    check("the drop takes the flat path", st.get("kind") == "ok" and sorted(model.get("chosen", ())) == sorted(
+        READ["arm.L"]["chosen"]), kind=st.get("kind"), reason=st.get("reason"), chosen=model.get("chosen"))
 
 
 K.main("test_flat_reading")

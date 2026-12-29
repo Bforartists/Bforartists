@@ -163,7 +163,7 @@ def _status_keys(lay, context):
              ('EVENT_G', "Move selected")]
     if p is not None:          # a key is named only while it does something
         keys.append(('EVENT_X', "Remove asset"))
-        if p["kind"] == "new" and len(p["joint_names"]) > 1:
+        if A.can_flip(p) and len(p["joint_names"]) > 1:
             keys.append(('EVENT_F', "Flip root end"))
     if waiting():
         keys.append(('EVENT_RETURN', "Build" if A.pending_new() else "Apply"))

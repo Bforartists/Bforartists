@@ -146,7 +146,8 @@ def _session(context):
                    short=iface_("Drag more, adjust, or Build"))
         m = p.get("model") if p is not None else None
         if m is not None and m.get("apart") and not set(m["apart"]) & set(m["chosen"]):          # not left out silently
-            out["alert"] = flat_ui.APART[0].upper() + flat_ui.APART[1:]
+            apart = iface_(flat_ui.APART)
+            out["alert"] = apart[0].upper() + apart[1:]
         elif p is not None and p.get("bias_note"):
             out["alert"] = iface_("Check the joints of %s, then Build (%s)") % (p["label"], p["bias_note"])
         else:
@@ -184,7 +185,11 @@ def _session(context):
             lines.append((None, flat_ui.legend()))
     elif p is not None and p["kind"] == "new" and len(p.get("objs", {})) >= 2:
         lines.append(('object', iface_("Click an object to leave it out of the parenting, or take it in")))
-    if new and p is not None:
+    if new and p is not None and p.get("model") is not None:
+        if p.get("parent"):
+            lines.append((None, iface_("Build attaches the pieces to the bones, one over several bones with weights. "
+                                       "Change it under Options, at the right of the tool settings")))
+    elif new and p is not None:
         lines.append((None, iface_("Build binds the mesh with weights. Change it under Options, at the right of the "
                                    "tool settings") if p.get("skin")
                       else iface_("Build parents the pieces, no weights. Change it under Options, at the right of the "
@@ -201,7 +206,7 @@ def _session(context):
     keys = []
     if p is not None:
         keys.append(iface_("X: remove %s") % p["label"])
-    if p is not None and p["kind"] == "new" and len(p["joint_names"]) > 1:
+    if A.can_flip(p) and len(p["joint_names"]) > 1:
         keys.append(iface_("F: flip root end"))
     if A.pending():
         keys.append(iface_("Enter: %s") % (iface_("Build") if new else iface_("Apply")))

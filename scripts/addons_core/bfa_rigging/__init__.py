@@ -21,7 +21,8 @@ operators, the preferences), states (which bones are an asset, saved or changed)
 of an asset),
 wizard (the guided steps), picture (a picture of the artist's own), testdrop (Test Drop and the way back).
 flat (which targets are flat cutouts, and their pieces), flat_chain (from the pieces of a cutout to a limb),
-flat_attach and flat_ui (stand-ins until flat characters can be built).
+flat_attach (the pieces of a cutout follow the built bones), flat_ui (the drop on a cutout, the clicks that correct it,
+the area fills and their words).
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 
