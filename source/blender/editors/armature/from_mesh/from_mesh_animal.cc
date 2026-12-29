@@ -329,9 +329,10 @@ float head_end_score(const Body &body)
       std::log((share_at_end(body.positions, true) / share_at_end(body.samples, true)) /
                (share_at_end(body.positions, false) / share_at_end(body.samples, false))) /
       0.5f);
-  /* A thin end is the tail. */
+  /* A thin end is the tail. The same limit for both ends: with a higher one for a head at +Y, an
+   * animal lost its head when its data was turned by half a turn. */
   const float thinner = (width[0] - width[1]) / std::max(std::max(width[0], width[1]), 1e-9f);
-  if (thinner > 0.5f || thinner < -0.75f) {
+  if (std::abs(thinner) > 0.5f) {
     score += clip(thinner / 0.6f);
   }
   const Vector<Shell> shells = shells_of(body);
