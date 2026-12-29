@@ -292,20 +292,6 @@ def parent_to_bone(obj, rig, bone_name):
     return rec
 
 
-def restore_parent(rec):
-    obj = bpy.data.objects.get(rec["obj"])
-    if obj is None:
-        return False
-    mw = obj.matrix_world.copy()
-    old = bpy.data.objects.get(rec["parent"]) if rec["parent"] else None
-    obj.parent = old
-    obj.parent_type = rec["parent_type"] if old is not None else 'OBJECT'
-    obj.parent_bone = rec["parent_bone"] if old is not None else ""
-    obj.matrix_parent_inverse = Matrix(rec["parent_inverse"])
-    obj.matrix_basis = Matrix(rec["basis"])
-    return True
-
-
 def parent_objects(rig, deform_names, objs):
     """Parent `objs` (mesh objects) to the nearest of the deform bones; sub-trees under one bone are parented by their
     top. -> (records, plan)"""
@@ -349,7 +335,6 @@ def set_envelopes(rig, deform_names, joint_positions, radius_of):
     mode0 = rig.mode
     if mode0 != 'EDIT':
         bpy.ops.object.mode_set(mode='EDIT')
-    W2L = rig.matrix_world.inverted()
     scale = sum(rig.matrix_world.to_scale()) / 3.0
     out = {}
     for n in deform_names:

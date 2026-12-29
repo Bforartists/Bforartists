@@ -22,9 +22,11 @@ Session (ADJ, a dict; empty = none):
 """
 import itertools
 import json
+import textwrap
 import time
+import unicodedata
 import bpy
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_, pgettext_rpt as rpt_
 from mathutils import Vector
 
 from . import drop
@@ -44,8 +46,74 @@ JOINT_SHRUNK = 0.25
 JOINT_NONE = 0.001
 _uid = itertools.count(1)
 
-FRIENDLY = {"hand_tip": "Hand tip", "toe_tip": "Toe tip", "neck_base": "Neck base", "pelvis": "Hips",
-            "spine_1": "Spine 1", "spine_2": "Spine 2"}
+# the translation context of the kit's short words that the program already has in another sense: a limb named "Arm" is
+# not an armature, the button "Back" is not the rear side
+KIT_CTX = "Rigging Kit"
+
+
+def kit_(text, translate=iface_):
+    """`text` in the kit's context; where that has no other wording for it, what `translate` makes of it"""
+    found = iface_(text, KIT_CTX) if text else text
+    return found if found != text else translate(text)
+
+
+def kit_text(text):
+    """the arguments that put `text` on a layout: translated here if the kit's context words it, else left to the
+    layout, which looks it up in its own context"""
+    found = iface_(text, KIT_CTX) if text else text
+    return dict(text=found, translate=False) if found != text else dict(text=text)
+
+
+def wrapped(text, width):
+    """`text` in lines of at most `width` Latin letters. Chinese, Japanese and Korean letters are twice as wide, and
+    without spaces between their words a line may end after any letter"""
+    if text.isascii():
+        return textwrap.wrap(text, width)
+
+    def size(words):
+        return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in words)
+    lines, line = [], ""
+    for word in text.split():
+        if line and size(line) + 1 + size(word) <= width:
+            line += " " + word
+            continue
+        if line and size(word) <= width:
+            lines.append(line)
+            line = ""
+        elif line:
+            line += " "
+        for c in word:
+            if size(line + c) > width:
+                lines.append(line.rstrip())
+                line = ""
+            line += c
+    return lines + [line] if line else lines
+
+
+# the names the shipped assets show: written out, so that each has a translation entry
+FRIENDLY = {"shoulder": n_("Shoulder"), "elbow": n_("Elbow"), "wrist": n_("Wrist"), "hand_tip": n_("Hand tip"),
+            "hip": n_("Hip"), "knee": n_("Knee"), "ankle": n_("Ankle"), "toe_tip": n_("Toe tip"),
+            "pelvis": n_("Hips"), "chest": n_("Chest"), "neck_base": n_("Neck base"), "spine_1": n_("Spine 1"),
+            "spine_2": n_("Spine 2"), "root": n_("Root"), "tip": n_("Tip"),
+            "sock_shoulder_L": n_("Shoulder socket l"), "sock_shoulder_R": n_("Shoulder socket r"),
+            "sock_hip_L": n_("Hip socket l"), "sock_hip_R": n_("Hip socket r"), "sock_neck": n_("Neck socket")}
+# joint names that carry a number: translated as a format, then filled in
+NUMBERED = {"Bend": n_("Bend %d"), "Joint": n_("Joint %d"), "Tail": n_("Tail %d")}
+
+
+def shown(name, translate):
+    """a joint's friendly name in the interface language; `translate` is iface_ or rpt_. A name the artist typed has
+    no entry and stays as it is"""
+    head, _, number = name.rpartition(" ")
+    if head in NUMBERED and number.isdigit():
+        return translate(NUMBERED[head]) % int(number)
+    return translate(name)
+
+
+def lower_(translated, english):
+    """a noun or phrase put into the middle of a sentence: lower case only while no translation is in use. Languages
+    such as German write nouns with a capital, so a translated text is left as the translator wrote it"""
+    return translated.lower() if translated == english else translated
 
 
 def friendly(name):
@@ -494,7 +562,7 @@ def held_back():
 
 def together_words(p):
     """why an asset is held back and what to do, the one sentence of the report and of the guide"""
-    a, b = (rpt_(friendly(n)).lower() for n in joints_together(p))
+    a, b = (lower_(shown(friendly(n), rpt_), shown(friendly(n), str)) for n in joints_together(p))
     if p["kind"] == "new":
         words = rpt_("%s: %s and %s are on the same point. Move one of them, then build.")
     else:
@@ -599,8 +667,9 @@ def sync_built(context, rig):
         if p is None or p["sig"] != sig:
             try:
                 p = part_from_rig(rig, c)
-            except Exception as ex:
-                print("BFA_RIG: the asset %s cannot be read: %s" % (c.name, ex))
+            except Exception as ex:          # asked at every change of the armature: no report, which would repeat
+                if bpy.app.debug_python:
+                    print("BFA_RIG: the asset %s cannot be read: %s" % (c.name, ex))
                 continue
             p["uid"], p["sig"], p["twin"], p["kind"] = next(_uid), sig, None, "built"
             # bones moved by hand are where the handles start, not a change that waits for Apply
@@ -733,12 +802,12 @@ def _record(context, state, defn):
         each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=own) for o in objs]
         why = next((i["warning"] for i in each if not i["default"] and i["warning"]), None) if found else None
         refused = next((i["refused"] for i in each if i["refused"]), None)
-        skin = dict(offered=all(i["offered"] for i in each), default=found and why is None, reasons=["several objects"],
-                    refused=refused,
+        skin = dict(offered=all(i["offered"] for i in each), default=found and why is None,
+                    reasons=[rpt_("several objects")], refused=refused,
                     warning=why or rpt_("several objects: each is skinned on its own, "
                                         "weights are not shared across them"))
     elif len(objs) > 1:
-        skin = dict(offered=False, default=False, reasons=["several objects"],
+        skin = dict(offered=False, default=False, reasons=[rpt_("several objects")],
                     warning=rpt_("skinning is not offered for a pile of pieces: they are parented rigidly instead"))
     p["skin_info"] = skin or {}
     p["objs"] = {o.name: len(objs) >= 2 and not is_rigged(o) for o in objs}
@@ -940,7 +1009,7 @@ def _replug(context, rig, p, root_bone):
         st["attach"] = dict(kind="socket", rig=rig.name, bone=socks[k]["bone"], point=None, dist=None)
     elif root_bone is not None:
         st["attach"] = dict(kind="bone", rig=rig.name, bone=root_bone, point=None, dist=None,
-                            why="the armature's root bone")
+                            why=rpt_("the armature's root bone"))
 
 
 def _build_new(context, rig, held, built_as):
@@ -973,7 +1042,7 @@ def _build_new(context, rig, held, built_as):
                     flat_ui.replug(context, st, m, defn["plug"], forced)
                 if st.get("socket_index") is None and st.get("attach") is None and root_bone is not None:
                     st["attach"] = dict(kind="bone", rig=rig.name, bone=root_bone, point=None, dist=None,
-                                        why="the armature's root bone")
+                                        why=rpt_("the armature's root bone"))
                 flat = dict(model=m, replace=ADJ.get("replace_parents", True)) if p.get("parent") else None
                 opts = dict(skin=False, parent_objects=[], moved=sorted(p["moved"]),
                             flip_bend=bool(p.get("flip_bend")), flat=flat)

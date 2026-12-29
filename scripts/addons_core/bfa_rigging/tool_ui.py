@@ -17,10 +17,10 @@ in asset_details_ui.py).
 Every operator is reachable with the sidebar hidden. The session behind Build is in session.py.
 """
 import json
-import textwrap
 
 import bpy
-from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_, pgettext_tip as tip_
+from bpy.app.translations import contexts as i18n_contexts, pgettext_iface as iface_, pgettext_n as n_
+from bpy.app.translations import pgettext_rpt as rpt_, pgettext_tip as tip_
 from bpy.props import BoolProperty, EnumProperty
 
 from .heard import Heard
@@ -58,7 +58,7 @@ def parent_line():
 
 
 def _wrapped(layout, text, width=28):          # what the sidebar shows at its default width
-    for line in textwrap.wrap(text, width):
+    for line in A.wrapped(text, width):
         layout.label(text=line, translate=False)
 
 
@@ -130,8 +130,9 @@ class BFA_RIG_OT_build_cancel(Heard, bpy.types.Operator):
         n = len(A.pending())
         if n > 1 and not A.ADJ.get("ask_parent"):          # several assets' worth of work is not dropped by one click
             message = rpt_("Give up the %d assets that are not built? Ctrl+Z brings them back") % n
-            return context.window_manager.invoke_confirm(self, event, title="Cancel All", message=message,
-                                                         confirm_text="Cancel All", icon='WARNING')
+            return context.window_manager.invoke_confirm(self, event, title=iface_("Cancel All"), message=message,
+                                                         confirm_text=iface_("Cancel All"), icon='WARNING',
+                                                         translate=False)
         return self.execute(context)
 
     def execute(self, context):
@@ -158,8 +159,9 @@ class BFA_RIG_OT_asset_goto(Heard, bpy.types.Operator):
     def invoke(self, context, event):
         if self.cancel:
             message = rpt_("Give up the assets that wait on %s?") % A.rig_of().name
-            return context.window_manager.invoke_confirm(self, event, title="Cancel All", message=message,
-                                                         confirm_text="Cancel All", icon='WARNING')
+            return context.window_manager.invoke_confirm(self, event, title=iface_("Cancel All"), message=message,
+                                                         confirm_text=iface_("Cancel All"), icon='WARNING',
+                                                         translate=False)
         return self.execute(context)
 
     def execute(self, context):
@@ -525,7 +527,7 @@ class BFA_RIG_OT_asset_save(bpy.types.Operator):
                 s["bone"] = names.get(s.get("bone", ""), s.get("bone", ""))
         rig.update_from_editmode()
         asset_details.begin(context, rig, c, subset=json.loads(coll["bfa_rigging_bones"]), coll=coll.name,
-                       notice=rpt_("An asset dropped into a rig: Save copies its bones into a new armature."))
+                            notice=rpt_("An asset dropped into a rig: Save copies its bones into a new armature."))
         return {'FINISHED'}
 
 
@@ -537,7 +539,7 @@ def _asset_of_bone(context):
 
 # --------------------------------------------------------------------------------------------- the operators, once
 def snap_entry(context):
-    return ("bfa_rig.snap_toggle", "Snap", 'SNAP_ON' if context.scene.bfa_rig_snap else 'SNAP_OFF', {})
+    return ("bfa_rig.snap_toggle", n_("Snap"), 'SNAP_ON' if context.scene.bfa_rig_snap else 'SNAP_OFF', {})
 
 
 def entries(context):
@@ -546,24 +548,24 @@ def entries(context):
     if tool.make_on(context):
         return make_entries(context)
     if A.pending() and not here(context):          # what waits is on another armature: only the way there works
-        return [("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {})]
-    build = "Build" if A.pending_new() or not A.pending() else "Apply"
+        return [("bfa_rig.asset_goto", n_("Go to Armature"), 'FORWARD', {})]
+    build = n_("Build") if A.pending_new() or not A.pending() else n_("Apply")
     out = [("bfa_rig.build_apply", build, 'RIG_ASSET_BUILD', dict(parents='ASK')),
-           ("bfa_rig.build_cancel", "Cancel All" if len(A.pending()) > 1 else "Cancel", 'X', {}),
+           ("bfa_rig.build_cancel", n_("Cancel All") if len(A.pending()) > 1 else n_("Cancel"), 'X', {}),
            None,
-           ("bfa_rig.build_undo", "Undo Handle Step", 'LOOP_BACK', {}),
-           ("bfa_rig.build_redo", "Redo Handle Step", 'LOOP_FORWARDS', {}),
+           ("bfa_rig.build_undo", n_("Undo Handle Step"), 'LOOP_BACK', {}),
+           ("bfa_rig.build_redo", n_("Redo Handle Step"), 'LOOP_FORWARDS', {}),
            None,
-           ("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}),
-           ("bfa_rig.asset_remove", "Remove", 'RIG_ASSET_REMOVE', {}),
-           ("bfa_rig.asset_mirror", "Mirror to Other Side", 'RIG_ASSET_MIRROR_OTHER_SIDE', {})]
+           ("bfa_rig.asset_adjust", n_("Adjust"), 'TOOL_SETTINGS', {}),
+           ("bfa_rig.asset_remove", n_("Remove"), 'RIG_ASSET_REMOVE', {}),
+           ("bfa_rig.asset_mirror", n_("Mirror to Other Side"), 'RIG_ASSET_MIRROR_OTHER_SIDE', {})]
     if A.ADJ.get("ask_parent"):
-        out[0:2] = [("bfa_rig.build_apply", "Replace", 'RIG_ASSET_BUILD', dict(parents='REPLACE')),
-                    ("bfa_rig.build_apply", "Keep", 'PINNED', dict(parents='KEEP')),
-                    ("bfa_rig.build_cancel", "Cancel", 'X', {})]
+        out[0:2] = [("bfa_rig.build_apply", n_("Replace"), 'RIG_ASSET_BUILD', dict(parents='REPLACE')),
+                    ("bfa_rig.build_apply", n_("Keep"), 'PINNED', dict(parents='KEEP')),
+                    ("bfa_rig.build_cancel", n_("Cancel"), 'X', {})]
     if testdrop.info(context.edit_object):          # the way back stands first
-        again = [] if A.parts() else [("bfa_rig.test_again", "Test Drop", 'PLAY', {})]
-        out[0:0] = [("bfa_rig.test_back", "Back to Make Asset", 'LOOP_BACK', {})] + again + [None]
+        again = [] if A.parts() else [("bfa_rig.test_again", n_("Test Drop"), 'PLAY', {})]
+        out[0:0] = [("bfa_rig.test_back", n_("Back to Make Asset"), 'LOOP_BACK', {})] + again + [None]
     return out
 
 
@@ -574,25 +576,26 @@ def make_entries(context):
         return step_entries()
     if tool.details_on(context):
         if asset_details.PE.get("readonly"):
-            return [("bfa_rig.asset_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
-                    ("bfa_rig.asset_cancel", "Close", 'X', {})]
-        out = [("bfa_rig.asset_save", "Save Asset", 'RIG_ASSET_SAVE', {}),
-               ("bfa_rig.asset_test", "Test Drop", 'PLAY', {}), None] + picture.entries() + [None]
+            return [("bfa_rig.asset_duplicate", n_("Duplicate to Edit"), 'DUPLICATE', {}),
+                    ("bfa_rig.asset_cancel", n_("Close"), 'X', {})]
+        out = [("bfa_rig.asset_save", n_("Save Asset"), 'RIG_ASSET_SAVE', {}),
+               ("bfa_rig.asset_test", n_("Test Drop"), 'PLAY', {}), None] + picture.entries() + [None]
         sel = asset_details.selected()
         if sel:          # what works on the selected joint or socket only shows while one is selected
             if sel[0] == "joint":
-                out += [("bfa_rig.asset_plug", "Set as Plug", 'PINNED', {}),
-                        ("bfa_rig.asset_socket_here", "Add Socket", 'ADD', {})]
-            out += [("bfa_rig.asset_remove_joint", "Remove", 'TRASH', {}), None]
-        return out + [("bfa_rig.asset_done", "Done", 'CHECKMARK', {}), ("bfa_rig.asset_cancel", "Cancel", 'X', {})]
-    out = [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
-           ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {}), None]
+                out += [("bfa_rig.asset_plug", n_("Set as Plug"), 'PINNED', {}),
+                        ("bfa_rig.asset_socket_here", n_("Add Socket"), 'ADD', {})]
+            out += [("bfa_rig.asset_remove_joint", n_("Remove"), 'TRASH', {}), None]
+        return out + [("bfa_rig.asset_done", n_("Done"), 'CHECKMARK', {}),
+                      ("bfa_rig.asset_cancel", n_("Cancel"), 'X', {})]
+    out = [("bfa_rig.make_asset", n_("Start New Asset from Selected Bones"), 'RIG_ASSET_START', {}),
+           ("bfa_rig.asset_edit", n_("Edit Asset"), 'RIG_ASSET_EDIT', {}), None]
     # these two belong to certain armatures only: they show there, instead of standing greyed out everywhere else
     if BFA_RIG_OT_asset_save.poll(context):
         # opens the details and saves nothing yet, so not the disk of Save Asset
-        out.append(("bfa_rig.asset_save", "Asset Details", 'ASSET_MANAGER', {}))
+        out.append(("bfa_rig.asset_save", n_("Asset Details"), 'ASSET_MANAGER', {}))
     if bpy.types.BFA_RIG_OT_asset_save_library.poll(context):
-        out.append(("bfa_rig.asset_save_library", "Save to Library", 'EXPORT', {}))
+        out.append(("bfa_rig.asset_save_library", n_("Save to Library"), 'EXPORT', {}))
     return out
 
 
@@ -601,22 +604,25 @@ def step_entries():
     from . import picture, guided_steps
     st = guided_steps.step()
     step = "bfa_rig.guided_step"
-    leave = ("bfa_rig.guided_leave", "Leave", 'X', {})
+    leave = ("bfa_rig.guided_leave", n_("Leave"), 'X', {})
     if st == "what":
         return [("bfa_rig.guided_template", guided_steps.CARD_LABEL.get(t) or guided_steps.TEMPLATES[t]["label"],
                  guided_steps.CARD_ICON.get(t, 'BONE_DATA'), dict(template=t))
                 for t in guided_steps.ORDER] + [None, leave]
-    out = [(step, "Back", 'TRIA_LEFT', dict(action='BACK'))]
+    out = [(step, n_("Back"), 'TRIA_LEFT', dict(action='BACK'))]
     if st == "name":
-        return out + [None, ("bfa_rig.asset_save", "Save Asset", 'RIG_ASSET_SAVE', {}), None] + picture.entries() + [
-            None, leave]
-    out += [(step, "Next", 'TRIA_RIGHT', dict(action='NEXT')), (step, "Skip", 'FORWARD', dict(action='SKIP')), None]
+        return out + [None, ("bfa_rig.asset_save", n_("Save Asset"), 'RIG_ASSET_SAVE', {}),
+                      None] + picture.entries() + [None, leave]
+    out += [(step, n_("Next"), 'TRIA_RIGHT', dict(action='NEXT')),
+            (step, n_("Skip"), 'FORWARD', dict(action='SKIP')), None]
     if st == "bend":
-        out += [("bfa_rig.guided_bends", "Less Bends", 'REMOVE', dict(delta=-1)),
-                ("bfa_rig.guided_bends", "More Bends", 'ADD', dict(delta=1))]
+        out += [("bfa_rig.guided_bends", n_("Less Bends"), 'REMOVE', dict(delta=-1)),
+                ("bfa_rig.guided_bends", n_("More Bends"), 'ADD', dict(delta=1))]
     else:
         at = guided_steps.socket_index()
-        out.append(("bfa_rig.guided_socket", "Socket Here",
+        # an operator drawn as a checkbox, not the property the sidebar has: the caption names the joint and
+        # the answer, and the guide, the menu and the tool shelf only take operators
+        out.append(("bfa_rig.guided_socket", n_("Socket Here"),
                     'CHECKBOX_HLT' if at in guided_steps.WZ["sock"] else 'CHECKBOX_DEHLT', dict(index=at)))
     return out + [None, leave]
 
@@ -634,14 +640,14 @@ def flip_entries():
     p = A.current()
     if p is None:
         return []
-    out = [("bfa_rig.build_flip", "Flip Root", 'RIG_ASSET_FLIP_ROOT', {})] if A.can_flip(p) else []
+    out = [("bfa_rig.build_flip", n_("Flip Root"), 'RIG_ASSET_FLIP_ROOT', {})] if A.can_flip(p) else []
     if len(p["joint_names"]) >= 3:
-        out.append(("bfa_rig.build_flip_bend", "Flip Bend", 'RIG_ASSET_FLIP_BEND', {}))
+        out.append(("bfa_rig.build_flip_bend", n_("Flip Bend"), 'RIG_ASSET_FLIP_BEND', {}))
     return out
 
 
 def put(layout, idname, text, icon, kwargs, depress=False):
-    o = layout.operator(idname, text=text, depress=depress, icon=icon)
+    o = layout.operator(idname, depress=depress, icon=icon, **A.kit_text(text))
     for k, v in kwargs.items():
         setattr(o, k, v)
 
@@ -650,14 +656,14 @@ def activator(context, make):
     """the button that picks one of the two tools, with the picture of the tool's icon"""
     from . import tool
     if make:
-        return ("bfa_rig.make_toggle", "Make Armature Asset", 'RIG_MAKE_ASSET', {}), tool.make_on(context)
-    return ("bfa_rig.tool_toggle", "Build Rig from Assets", 'RIG_BUILD_FROM_ASSETS', {}), tool.build_on(context)
+        return ("bfa_rig.make_toggle", n_("Make Armature Asset"), 'RIG_MAKE_ASSET', {}), tool.make_on(context)
+    return ("bfa_rig.tool_toggle", n_("Build Rig from Assets"), 'RIG_BUILD_FROM_ASSETS', {}), tool.build_on(context)
 
 
 def draw_menu(layout, context):
     """Armature > Armature Asset: the two tools, then what the active one offers"""
     from . import tool
-    for make, words in ((False, "Build Rig from Assets Tool"), (True, "Make Armature Asset Tool")):
+    for make, words in ((False, n_("Build Rig from Assets Tool")), (True, n_("Make Armature Asset Tool"))):
         (idname, _text, icon, kwargs), _on = activator(context, make)
         put(layout, idname, words, icon, kwargs)
     layout.separator()
@@ -666,11 +672,11 @@ def draw_menu(layout, context):
     elif tool.build_on(context):
         shown = entries(context) + [None, snap_entry(context)] + flip_entries()
     else:          # what works without a tool
-        shown = [("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {})]
+        shown = [("bfa_rig.asset_adjust", n_("Adjust"), 'TOOL_SETTINGS', {})]
         if A.pending():
-            shown.append(("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {}))
-        shown += [None, ("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
-                  ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {})]
+            shown.append(("bfa_rig.asset_goto", n_("Go to Armature"), 'FORWARD', {}))
+        shown += [None, ("bfa_rig.make_asset", n_("Start New Asset from Selected Bones"), 'RIG_ASSET_START', {}),
+                  ("bfa_rig.asset_edit", n_("Edit Asset"), 'RIG_ASSET_EDIT', {})]
     down = emphasised(context)
     for e in shown:
         if e is None:
@@ -690,7 +696,7 @@ def draw_menu_details(layout):
     if not sel or sel[0] != "joint" or asset_details.PE.get("readonly"):
         return
     layout.separator()
-    for words, icon, delta in (("Move Joint Up", 'TRIA_UP', -1), ("Move Joint Down", 'TRIA_DOWN', 1)):
+    for words, icon, delta in ((n_("Move Joint Up"), 'TRIA_UP', -1), (n_("Move Joint Down"), 'TRIA_DOWN', 1)):
         o = layout.operator("bfa_rig.asset_move", text=words, icon=icon)
         o.index, o.delta = sel[1], delta
     layout.menu("BFA_RIG_MT_asset_names", text=asset_details_ui.names_title(asset_details.PE["c"]), translate=False)
@@ -744,10 +750,11 @@ def _bar(layout, context):
         # to spare keeps the shorter word
         if idname == "bfa_rig.build_cancel":
             if w < 800:
-                text = "Cancel"
+                text = n_("Cancel")
             else:
                 where = row.row(align=True)
-                where.ui_units_x = overlay.width_of(iface_("Cancel All"), overlay.font()) / overlay.unit() + 1.8
+                where.ui_units_x = overlay.width_of(iface_("Cancel All", i18n_contexts.operator_default),
+                                                    overlay.font()) / overlay.unit() + 1.8
         put(where, idname, text, icon, kwargs, depress=snap and context.scene.bfa_rig_snap)
 
 
@@ -824,13 +831,16 @@ def draw_asset_properties(layout, context):
     col = layout.column()
     col.label(text=p["label"], translate=False)
     end = p["side"].split(".")[0]          # "L.001" is a left one too
-    side = dict(L="Left", R="Right", C="Middle").get(end, p["side"] or "None")
+    side = dict(L=n_("Left"), R=n_("Right"), C=n_("Middle")).get(end, p["side"] or n_("None"))
     from . import contract
     kind = p["variant"]
     if kind not in contract.SHIPPED_IDS and kind in contract.REG:          # an own asset's variant is its name
         kind = contract.REG[kind]["contract"]["kind"]
-    kind = kind.replace("_", " ").title()
-    col.label(text=iface_("Kind: %s   Side: %s") % (iface_(kind), iface_(side)), translate=False)
+    # the two shipped chains keep their variant id as kind: show the name the Variant list gives them
+    from . import drop
+    variants = {vid: label for vid, label, _d in drop._VARIANT_ITEMS}
+    kind = variants[kind] if kind in ("chain2", "chain3") else kind.replace("_", " ").title()
+    _wrapped(col, iface_("Kind: %s   Side: %s") % (A.kit_(kind), iface_(side)))
     if p.get("model") is not None:          # flat
         from . import flat_ui
         col.prop(wm, "bfa_rig_adj_parent", text="Attach pieces to bones")
@@ -866,7 +876,9 @@ def draw_drop_properties(layout, context):
     col = layout.column()
     col.prop(wm, "bfa_rig_variant", text="Variant")
     col.prop(wm, "bfa_rig_flip_root", text="Flip root end")
-    col.prop(wm, "bfa_rig_max_radius", text="Limb radius limit")
+    p = A.current() if here(context) else None
+    if p is None or p.get("model") is None:          # a flat cutout is not read by thickness: no limit to set
+        col.prop(wm, "bfa_rig_max_radius", text="Limb radius limit")
 
 
 class VIEW3D_PT_bfa_rig_asset(bpy.types.Panel):
@@ -937,12 +949,25 @@ class _ShelfEntry:
         put(layout, idname, "" if as_icon else text, icon, kwargs, depress=self.depress)
 
 
-SHORT = {"Start New Asset from Selected Bones": "Start", "Mirror to Other Side": "Mirror",
-         "Duplicate to Edit": "Duplicate", "Save to Library": "To Library", "Build Rig from Assets": "Build Rig",
-         "Make Armature Asset": "Make Asset", "Back to Make Asset": "Back", "Undo Handle Step": "Undo",
-         "Redo Handle Step": "Redo", "Go to Armature": "Go to", "Set as Plug": "Plug", "Add Socket": "Socket",
-         "Capture Picture": "Capture", "Load Picture": "Load", "Clear Picture": "Clear", "Less Bends": "Less",
-         "More Bends": "More", "Socket Here": "Socket"}
+SHORT = {
+    "Start New Asset from Selected Bones": n_("Start"),
+    "Mirror to Other Side": n_("Mirror"),
+    "Duplicate to Edit": n_("Duplicate"),
+    "Save to Library": n_("To Library"),
+    "Build Rig from Assets": n_("Build Rig"),
+    "Make Armature Asset": n_("Make Asset"),
+    "Back to Make Asset": n_("Back"),
+    "Undo Handle Step": n_("Undo"),
+    "Redo Handle Step": n_("Redo"),
+    "Go to Armature": n_("Go to"),
+    "Set as Plug": n_("Plug"),
+    "Add Socket": n_("Socket"),
+    "Capture Picture": n_("Capture"),
+    "Load Picture": n_("Load"),
+    "Clear Picture": n_("Clear"),
+    "Less Bends": n_("Less"),
+    "More Bends": n_("More"),
+    "Socket Here": n_("Socket")}
 
 
 class _ShelfPanel:
@@ -986,9 +1011,9 @@ class VIEW3D_PT_bfa_rig_tools_build(_ShelfPanel, bpy.types.Panel):
             return entries(context) + [None, snap_entry(context)] + flip_entries()
         out = []
         if A.has_assets(context.edit_object):
-            out.append(("bfa_rig.asset_adjust", "Adjust", 'TOOL_SETTINGS', {}))
+            out.append(("bfa_rig.asset_adjust", n_("Adjust"), 'TOOL_SETTINGS', {}))
         if A.pending():
-            out.append(("bfa_rig.asset_goto", "Go to Armature", 'FORWARD', {}))
+            out.append(("bfa_rig.asset_goto", n_("Go to Armature"), 'FORWARD', {}))
         return out
 
 
@@ -1001,8 +1026,8 @@ class VIEW3D_PT_bfa_rig_tools_make(_ShelfPanel, bpy.types.Panel):
         from . import tool
         if tool.make_on(context):
             return make_entries(context)
-        return [("bfa_rig.make_asset", "Start New Asset from Selected Bones", 'RIG_ASSET_START', {}),
-                ("bfa_rig.asset_edit", "Edit Asset", 'RIG_ASSET_EDIT', {})]
+        return [("bfa_rig.make_asset", n_("Start New Asset from Selected Bones"), 'RIG_ASSET_START', {}),
+                ("bfa_rig.asset_edit", n_("Edit Asset"), 'RIG_ASSET_EDIT', {})]
 
 
 # --------------------------------------------------------------------------------------------- properties of the asset
@@ -1062,6 +1087,7 @@ def register():
     tweak = ToolSelectPanelHelper._icon_value_from_icon_handle("ops.generic.select")
     wm.bfa_rig_adj_mode = EnumProperty(
         name="Drag", default='TWEAK', options={'SKIP_SAVE'}, update=lambda _self, _context: A._redraw(),
+        translation_context=A.KIT_CTX,          # not the drag of air resistance
         items=[('TWEAK', "Tweak", "A click-drag selects the handle under the cursor and moves it", tweak, 0),
                ('MOVE', "Move Selected", "A drag anywhere moves the selected handles and never changes the selection",
                 'RIG_HANDLE_MOVE_SELECTED', 1)])

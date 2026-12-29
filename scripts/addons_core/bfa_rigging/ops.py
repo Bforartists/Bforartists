@@ -23,10 +23,11 @@ import math
 import re
 
 import bpy
-from bpy.app.translations import pgettext_iface as iface_
+from bpy.app.translations import contexts as i18n_contexts, pgettext_iface as iface_, pgettext_n as n_
 from bpy.app.translations import pgettext_rpt as rpt_
 from bpy.props import EnumProperty
-from mathutils import Matrix, Vector
+
+from .session import KIT_CTX
 
 LAST = {}          # numbers of the last operator run (residuals), read by the tests
 # a larger change of the pose than this is a warning: the artist sees the limb move
@@ -277,13 +278,14 @@ def snap_and_measure(context, d, part, snap, to_mode):
 class _Base:
     @classmethod
     def poll(cls, context):
-        d, part = active_part(context)
+        _d, part = active_part(context)
         return part is not None and context.mode == 'POSE'
 
     def finish(self, context, name, worst, keyed, extra=None):
         LAST.clear()
         LAST.update({"op": name, "residual_mm": worst[0], "residual_deg": worst[1], "keyed": keyed, **(extra or {})})
-        said = rpt_("%s: the pose is kept within %.2f mm and %.2f degrees") % (iface_(self.bl_label), *worst)
+        said = rpt_("%s: the pose is kept within %.2f mm and %.2f degrees") % (
+            iface_(self.bl_label, i18n_contexts.operator_default), *worst)
         if keyed:
             said += rpt_(", keyed %d") % len(keyed)
         LAST["exact"] = worst[0] <= POSE_KEPT_MM and worst[1] <= POSE_KEPT_DEG
@@ -329,7 +331,7 @@ class BFA_RIG_OT_switch_ikfk(_Base, bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):         # an asset without a switch (spine) has nothing to switch
-        d, part = active_part(context)
+        _d, part = active_part(context)
         return part is not None and "bfa_rig_switch_bone" in part and context.mode == 'POSE'
 
     def execute(self, context):
@@ -353,7 +355,7 @@ def _space_items(self, context):
     """the spaces of the follow property of the active control: the enum choices, else the integers 0..max"""
     _ITEMS.clear()
     rig = active_rig(context)
-    d, part, b = follow_control(context) if rig else (None, None, None)
+    d, _part, b = follow_control(context) if rig else (None, None, None)
     if b is not None:
         pb, path = d.bone(b["bfa_rig_follow_bone"]), b["bfa_rig_follow_path"]
         m = _KEY.match(path)
@@ -383,14 +385,15 @@ class BFA_RIG_OT_switch_parent(bpy.types.Operator):
     bl_label = "Switch Parent (keep pose)"
     bl_description = "Change the space the control follows. The control keeps its place in the world"
     bl_options = {'REGISTER', 'UNDO'}
-    space: EnumProperty(name="Space", items=_space_items)
+    # the context keeps "Space" from reading as a gap; the item names are a rig's own words or come translated
+    space: EnumProperty(name="Space", items=_space_items, translation_context=KIT_CTX)
 
     @classmethod
     def poll(cls, context):
         return context.mode == 'POSE' and follow_control(context)[2] is not None
 
     def execute(self, context):
-        d, part, b = follow_control(context)
+        d, _part, b = follow_control(context)
         rig = d.rig
         ctrl = rig.pose.bones[b.name]
         holder, path = d.bone(b["bfa_rig_follow_bone"]), b["bfa_rig_follow_path"]
@@ -422,22 +425,17 @@ def parent_text(context):
 
 
 def draw_parent(layout, context, text=None, icon='NONE'):
-    layout.operator_menu_enum("bfa_rig.switch_parent", "space", text=text, icon=icon)
+    layout.operator_menu_enum("bfa_rig.switch_parent", "space", text=text, translate=False, icon=icon)
 
 
 # (operator, menu text, tool shelf text, icon, properties). The four icons differ: a narrow tool shelf shows only them
 POSE_ENTRIES = (
-    ("bfa_rig.switch_ikfk", "Switch to FK (keep pose)", "To FK", 'BONE_DATA', {"mode": 'FK'}),
-    ("bfa_rig.switch_ikfk", "Switch to IK (keep pose)", "To IK", 'CON_KINEMATIC', {"mode": 'IK'}),
+    ("bfa_rig.switch_ikfk", n_("Switch to FK (keep pose)"), n_("To FK"), 'BONE_DATA', {"mode": 'FK'}),
+    ("bfa_rig.switch_ikfk", n_("Switch to IK (keep pose)"), n_("To IK"), 'CON_KINEMATIC', {"mode": 'IK'}),
     None,
-    ("bfa_rig.snap_fk_to_ik", "Snap FK to IK", "FK to IK", 'SNAP_ON', {}),
-    ("bfa_rig.snap_ik_to_fk", "Snap IK to FK", "IK to FK", 'SNAP_VERTEX', {}),
+    ("bfa_rig.snap_fk_to_ik", n_("Snap FK to IK"), n_("FK to IK"), 'SNAP_ON', {}),
+    ("bfa_rig.snap_ik_to_fk", n_("Snap IK to FK"), n_("IK to FK"), 'SNAP_VERTEX', {}),
 )
-
-
-def has_switch(context):
-    part = active_part(context)[1]
-    return part is not None and "bfa_rig_switch_bone" in part
 
 
 def draw_menu(self, context):
@@ -469,7 +467,7 @@ class _Entry:
 
     def draw(self, layout, *, as_icon):
         idname, text, icon, kwargs = self.entry
-        op = layout.operator(idname, text="" if as_icon else iface_(text), icon=icon)
+        op = layout.operator(idname, text="" if as_icon else text, icon=icon)
         for k, v in kwargs.items():
             setattr(op, k, v)
 

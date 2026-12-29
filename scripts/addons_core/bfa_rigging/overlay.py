@@ -30,7 +30,7 @@ import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
 from bpy_extras import view3d_utils
-from bpy.app.translations import pgettext_iface as iface_, pgettext_tip as tip_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_, pgettext_tip as tip_
 from mathutils import Matrix, Vector
 
 from . import session as A
@@ -40,11 +40,12 @@ from . import mirror
 
 # the looks of the handles: one look, one meaning
 KINDS = dict(
-    joint=("Joint", (1.00, 0.80, 0.15)),             # filled disc: where you (or the build) put the joint
-    proposed=("Proposed: check it", (1.00, 0.80, 0.15)),          # ring with a small centre: the add-on's guess
-    asked=("Click where it bends", (1.00, 0.55, 0.10)),           # empty ring with a question mark
-    plug=("Attaches here", (1.00, 0.80, 0.15)),      # disc inside a second, orange ring: where the asset joins the rig
-    socket=("Socket: others plug in", (0.35, 0.85, 1.00)),        # diamond
+    joint=(n_("Joint"), (1.00, 0.80, 0.15)),             # filled disc: where you (or the build) put the joint
+    proposed=(n_("Proposed: check it"), (1.00, 0.80, 0.15)),          # ring with a small centre: the add-on's guess
+    asked=(n_("Click where it bends"), (1.00, 0.55, 0.10)),           # empty ring with a question mark
+    # disc inside a second, orange ring: where the asset joins the rig
+    plug=(n_("Attaches here"), (1.00, 0.80, 0.15)),
+    socket=(n_("Socket: others plug in"), (0.35, 0.85, 1.00)),        # diamond
 )
 ASSET_COLOURS = ((0.35, 0.70, 1.00), (0.45, 0.90, 0.50), (0.85, 0.55, 1.00), (1.00, 0.55, 0.45),
                  (0.35, 0.90, 0.85), (0.95, 0.80, 0.30), (0.65, 0.65, 1.00), (1.00, 0.60, 0.80))
@@ -737,8 +738,10 @@ def _draw_handles(region, rv3d):
         for uid, n, q in pts:
             if (uid, n) in show:
                 p = A.part(uid)
-                what = iface_(KINDS[kind_of(p, n, asked[uid])][0]).lower()
-                words = "%s: %s, %s" % (p["label"], iface_(A.friendly(n)).lower(), what)
+                kind = KINDS[kind_of(p, n, asked[uid])][0]
+                what = A.lower_(iface_(kind), kind)
+                joint = A.lower_(A.shown(A.friendly(n), iface_), A.shown(A.friendly(n), str))
+                words = "%s: %s, %s" % (p["label"], joint, what)
                 w, h = tag_size(words, 11 * s)
                 x, y, _rect = place(spots_around(around(q, HANDLE_PX * s * 1.6), w, h), w, h, taken, region)
                 tag(x, y, words, 11 * s, KINDS[kind_of(p, n, asked[uid])][1])

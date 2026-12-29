@@ -23,7 +23,7 @@ import re
 import tempfile
 import time
 import bpy
-from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_, pgettext_rpt as rpt_
 from mathutils import Vector
 from bpy_extras import view3d_utils
 
@@ -302,7 +302,7 @@ def set_plug(i):
 
 
 def add_socket(bone, end, kind="limb_root", side="", direction=None):
-    c, v = PE["c"], view()
+    v = view()
     push_history()
     rig = rig_of()
     L = sum((joint_pos(b) - joint_pos(a)).length for a,
@@ -496,7 +496,7 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
             guessed = True
         elif c["builder"]["kind"] != "armature":
             readonly = True
-            notice = notice or "This asset is built from recipes: it opens read-only."
+            notice = notice or rpt_("This asset is built from recipes: it opens read-only.")
     c = copy.deepcopy(c)
     wm = context.window_manager
     PE.clear()
@@ -586,7 +586,7 @@ def outside_info():
 def validate():
     rig = rig_of()
     err, warn = C.validate(PE["c"], rig.data if rig is not None and not PE.get("readonly") else None)
-    sentences, refs = outside_info()
+    sentences, _refs = outside_info()
     if sentences:
         policy = ((PE["c"].get("builder") or {}).get("payload") or {}).get("outside", "warn")
         warn = list(warn) + sentences + [
@@ -1132,7 +1132,7 @@ def _draw_view():
         b.draw(sh_l)
     from . import entry          # Overlays can hide the dots and the labels
     if not ro and entry.disp("dots"):
-        for n, e, p in candidates():                        # the dots: every bone end that could become a joint
+        for _n, _e, p in candidates():                        # the dots: every bone end that could become a joint
             disc(p, DOT_PX, COL_DOT)
     from . import overlay
     mine = (*overlay.make_colour(), 1.0)          # the Make tool's own colour
@@ -1197,13 +1197,13 @@ def _draw_labels():
         drawn.append(p)
         if kind == "joint":
             j = v["joints"][i]
-            txt = "%d %s%s" % (i + 1, j["label"], " (plug)" if j["id"] == plug else "")
+            txt = "%d %s%s" % (i + 1, A.shown(j["label"], iface_), iface_(" (plug)") if j["id"] == plug else "")
             dy = (22 if i % 2 == 0 else -26) * ui
             col = COL_ACTIVE if sel == ("joint", i) else (COL_PLUG if j["id"] == plug else (1.0, 1.0, 1.0, 1.0))
         else:
             s = v["sockets"][i]
-            txt = "socket: %s%s" % (dict((k, l) for k, l, _d in C.SOCKET_KINDS).get(
-                s["kind"], s["kind"]), (" " + s["side"]) if s.get("side") else "")
+            sock_kind = dict((k, l) for k, l, _d in C.SOCKET_KINDS).get(s["kind"], s["kind"])
+            txt = iface_("socket: %s%s") % (iface_(sock_kind), (" " + s["side"]) if s.get("side") else "")
             dy = (-50 if i % 2 == 0 else 34) * ui
             col = COL_ACTIVE if sel == ("socket", i) else COL_SOCKET
         blf.color(font, 0.0, 0.0, 0.0, 0.8)
@@ -1432,6 +1432,7 @@ def register_library(context, folder):
     if any(norm(lib.path) == norm(folder) for lib in libs):
         return
     for lib in libs:
+        # the name an earlier test build gave the library: testers' preferences may still have it
         if lib.name in (name, "Rig Kit User Parts"):
             lib.name, lib.path = name, folder
             return
@@ -1448,27 +1449,31 @@ def register():
         return P.StringProperty(name=name, description=description, default="", update=_upd(attr),
                                 options={'SKIP_SAVE'})
 
-    def choice(name, description, items, default, attr):
+    def choice(name, description, items, default, attr, **kw):
         return P.EnumProperty(name=name, description=description, items=items, default=default, update=_upd(attr),
-                              options={'SKIP_SAVE'})
+                              options={'SKIP_SAVE'}, **kw)
 
-    wm.bfa_rig_pe_name = text("Name", "The asset's name in the shelf", "name")
-    wm.bfa_rig_pe_label = text("Label", "The label the asset gets in a rig (Arm.L, Tail)", "label")
-    wm.bfa_rig_pe_kind = choice("Kind", "What the asset is: the names offered for its joints and the finder it uses "
-                                "follow the kind", C.KINDS, "chain", "kind")
-    wm.bfa_rig_pe_sides = choice("Sides", "Left and right (names flip with the side) or built once on the middle",
-                                 C.SIDE_MODES, "LR", "sides")
-    plugs = [("NONE", "Nothing (root)", "The asset is the root of a character")]
+    kit = dict(translation_context=A.KIT_CTX)          # for the lists whose names mean something else in the program
+
+    wm.bfa_rig_pe_name = text(n_("Name"), n_("The asset's name in the shelf"), "name")
+    wm.bfa_rig_pe_label = text(n_("Label"), n_("The label the asset gets in a rig (Arm.L, Tail)"), "label")
+    wm.bfa_rig_pe_kind = choice(n_("Kind"), n_("What the asset is: the names offered for its joints and the finder it "
+                                               "uses follow the kind"), C.KINDS, "chain", "kind", **kit)
+    wm.bfa_rig_pe_sides = choice(n_("Sides"),
+                                 n_("Left and right (names flip with the side) or built once on the middle"),
+                                 C.SIDE_MODES, "LR", "sides", **kit)
+    plugs = [("NONE", n_("Nothing (root)"), n_("The asset is the root of a character"))]
     plugs += [(k, label, d) for k, label, d in C.SOCKET_KINDS]
-    wm.bfa_rig_pe_accepts = choice("Plugs into", "The kind of socket the asset's plug goes into", plugs, "limb_root",
-                                   "accepts")
-    finders = [("limb", "Limb", "Find a limb on a mesh by its thickness"), ("trunk", "Trunk", "Find a trunk on a mesh"),
-               ("chain", "Chain", "Place the joints along any chain at the proportions they were made with"),
-               ("none", "None", "No search: sockets and the default shape only")]
-    wm.bfa_rig_pe_use = choice("Finder", "Which search the drop uses to place the asset on a mesh", finders, "chain",
-                               "use")
+    wm.bfa_rig_pe_accepts = choice(n_("Plugs into"), n_("The kind of socket the asset's plug goes into"), plugs,
+                                   "limb_root", "accepts")
+    finders = [("limb", n_("Limb"), n_("Find a limb on a mesh by its thickness")),
+               ("trunk", n_("Trunk"), n_("Find a trunk on a mesh")),
+               ("chain", n_("Chain"), n_("Place the joints along any chain at the proportions they were made with")),
+               ("none", n_("None"), n_("No search: sockets and the default shape only"))]
+    wm.bfa_rig_pe_use = choice(n_("Finder"), n_("Which search the drop uses to place the asset on a mesh"), finders,
+                               "chain", "use", **kit)
     wm.bfa_rig_pe_joint_name = text(
-        "Joint name", "Name of the selected joint: type any text, or pick one from the list", "joint_name")
+        n_("Joint name"), n_("Name of the selected joint: type any text, or pick one from the list"), "joint_name")
     wm.bfa_rig_pe_click = P.EnumProperty(
         name="A click on a bone end adds", default="JOINT", options={'SKIP_SAVE'},
         items=[("JOINT", "Joint", "A click on a bone end makes it a joint"),

@@ -21,7 +21,7 @@ quit, read again after undo, redo and load.
 """
 import bpy
 from bpy.app.handlers import persistent
-from bpy.app.translations import pgettext_rpt as rpt_
+from bpy.app.translations import pgettext_n as n_, pgettext_rpt as rpt_
 
 from . import session as A
 from . import asset_details as P
@@ -114,7 +114,7 @@ def _view_hint(context):
     icons = dict(RIGHTMOUSE='MOUSE_RMB', MIDDLEMOUSE='MOUSE_MMB')
     for k in km.keymap_items if km is not None else ():
         if k.idname == "view3d.rotate" and k.active and k.type in icons and not (k.shift or k.ctrl or k.alt):
-            return [(icons[k.type], "Rotate view")]
+            return [(icons[k.type], n_("Rotate view"))]
     return []
 
 
@@ -131,34 +131,35 @@ def _status_hints(header, context):
 
 def _status_keys(lay, context):
     if make_on(context) and not (W.active() or P.active()):
-        for icon, text in [('MOUSE_LMB', "Select a bone"), ('MOUSE_LMB_DRAG', "Box select")] + _view_hint(context):
-            lay.label(text=text, icon=icon)
+        for icon, text in [('MOUSE_LMB', n_("Select a bone")), ('MOUSE_LMB_DRAG',
+                                                                n_("Box select"))] + _view_hint(context):
+            lay.label(icon=icon, **A.kit_text(text))
         return
     if make_on(context):          # the guided steps and the asset details have other keys
-        done = "Next" if W.active() else "Done"
-        hints = [('MOUSE_LMB', "Pick a joint"), ('EVENT_RETURN', done), ('EVENT_BACKSPACE', "Back"),
-                 ('EVENT_ESC', "Leave")]
+        done = n_("Next") if W.active() else n_("Done")
+        hints = [('MOUSE_LMB', n_("Pick a joint")), ('EVENT_RETURN', done), ('EVENT_BACKSPACE', n_("Back")),
+                 ('EVENT_ESC', n_("Leave"))]
         for icon, text in hints + _view_hint(context):
-            if text != "Back" or W.active():
-                lay.label(text=text, icon=icon)
+            if text != n_("Back") or W.active():
+                lay.label(icon=icon, **A.kit_text(text))
         return
     p = A.current()
     from . import testdrop
     test = testdrop.info(context.edit_object) is not None
-    keys = [('EVENT_ESC', "Back to Make Asset")] if test else []
-    keys += [('MOUSE_LMB_DRAG', "Move handle / box select"), ('MOUSE_LMB', "Pick (twice: other asset)"),
-             ('EVENT_SHIFT', "Fine"), ('EVENT_CTRL', "Snap off" if context.scene.bfa_rig_snap else "Snap"),
-             ('EVENT_G', "Move selected")]
+    keys = [('EVENT_ESC', n_("Back to Make Asset"))] if test else []
+    keys += [('MOUSE_LMB_DRAG', n_("Move handle / box select")), ('MOUSE_LMB', n_("Pick (twice: other asset)")),
+             ('EVENT_SHIFT', n_("Fine")), ('EVENT_CTRL', n_("Snap off") if context.scene.bfa_rig_snap else n_("Snap")),
+             ('EVENT_G', n_("Move selected"))]
     if p is not None:          # a key is named only while it does something
-        keys.append(('EVENT_X', "Remove asset"))
+        keys.append(('EVENT_X', n_("Remove asset")))
         if A.can_flip(p) and len(p["joint_names"]) > 1:
-            keys.append(('EVENT_F', "Flip root end"))
+            keys.append(('EVENT_F', n_("Flip root end")))
     if waiting():
-        keys.append(('EVENT_RETURN', "Build" if A.pending_new() else "Apply"))
+        keys.append(('EVENT_RETURN', n_("Build") if A.pending_new() else n_("Apply")))
     if not test:          # in a test Esc is named once, at the front
-        keys.append(('EVENT_ESC', "Cancel drag"))
+        keys.append(('EVENT_ESC', n_("Cancel drag")))
     for icon, text in keys + _view_hint(context):
-        lay.label(text=text, icon=icon)
+        lay.label(icon=icon, **A.kit_text(text))
 
 
 def _status_words():

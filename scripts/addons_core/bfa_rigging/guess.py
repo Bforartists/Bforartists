@@ -354,8 +354,8 @@ def tree_guess(obj, variant, depsgraph=None, hit_point=None):
         arc = tube._arc(clean)
         r = _radius_of_pieces(tree["meshes"])
         fs = limb.FINDERS[variant]
-        plan, bends = tube.plan_joints(clean, arc, [r] * len(clean), tube.SPECS[variant], fs["hand_frac"],
-                                       fs["elbow_frac"], use_bends=not limb.is_leg(variant))
+        plan, _bends = tube.plan_joints(clean, arc, [r] * len(clean), tube.SPECS[variant], fs["hand_frac"],
+                                        fs["elbow_frac"], use_bends=not limb.is_leg(variant))
         joints = [(n_, tube.point_at(clean, arc, sv), sv) for n_, sv in plan]
         conf = 0.5
         notes["chain"] = [n.name for n in path]

@@ -204,7 +204,7 @@ def start(context):
                  subset=sorted(pe["subset"]) if pe.get("subset") else None, temp=pe.get("temp_object"),
                  sel=pe.get("sel"), guessed=pe.get("guessed", False), notice=pe.get("notice", ""),
                  dirty=pe.get("dirty", False), back=pe.get("back"), came=sorted(pe.get("came") or ()))
-    source, state["source"] = _source(context, rig, state["name"])
+    _made, state["source"] = _source(context, rig, state["name"])
     P.end_session(context, quiet=True)
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
@@ -225,7 +225,7 @@ def drop_again(context):
     """the asset under the mouse, built where one clicks"""
     state = info(context.edit_object)
     bpy.ops.bfa_rig.asset_drop('INVOKE_DEFAULT', asset_library_type='LOCAL',
-                              relative_asset_identifier=state["source"] or state["asset"], click_start=True)
+                               relative_asset_identifier=state["source"] or state["asset"], click_start=True)
 
 
 def end(context, reopen=True):

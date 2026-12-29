@@ -1,16 +1,31 @@
-# Rigging Kit (research)
+# Rigging Kit
 
-Armature assets to build rigs from. Research code for the Bforartists rigging work (#7201), not a finished feature. It is **off by default**.
+Armature assets (an arm, a leg, a spine and your own) and two tools of Armature Edit Mode: **Build Rig from Assets**, which
+drags them onto a model and builds a rig with controls, and **Make Armature Asset**, which turns bones of your own into an
+asset for the shelf.
 
-Turned on (Preferences > Add-ons > Rigging Kit), it registers its own folder as the asset library **Rig Kit Assets**: an arm, a leg and a spine, listed in the Asset Browser.
-The library entry stays in Preferences when the add-on is turned off; its path is updated each time the add-on is turned on.
+## Turning it on
+
+The add-on is part of Bforartists and **off by default**: enable **Rigging Kit** in Preferences > Add-ons (category
+Bforartists). It then registers its own folder as the asset library **Rig Kit Assets** (arm, leg, spine, listed in the
+Asset Browser). The library entry stays in Preferences when the add-on is turned off; its path is updated each time the
+add-on is turned on.
+
+## Where the tools are
+
+* **Add > Armature > Rig from Assets** makes an armature with Build Rig from Assets picked.
+* The tool shelf of Armature Edit Mode: the two tools, and the tab **Rig** with their operators.
+* A button beside the mode dropdown, **Armature > Armature Asset** in the menu, and the tool settings.
+* The sidebar tab **Rig** holds properties; **Overlays > Armature Assets** holds the display switches.
+* In Pose Mode on a built rig: the tab **Rig** and the end of the **Pose** menu.
 
 ## Build Rig from Assets
 
 **Add > Armature > Rig from Assets** makes an armature and picks the tool in Armature Edit Mode. The operators are in the tool shelf (tab **Rig**, panel
 **Build Rig**), in the tool settings and under **Armature > Armature Asset**; the sidebar tab **Rig** holds properties. Assets wait until **Build**, are saved
 with the file, and can be removed, flipped and built. Drag an asset from the shelf onto a mesh to add one. **Build**
-binds the mesh with automatic weights (checkbox **Bind mesh** in the sidebar, on for a simple mesh).
+binds the mesh with automatic weights (checkbox **Bind mesh** in the sidebar, on for a simple mesh). Limbs are
+recognised by the English names of the parts when the model is a tree of named objects.
 
 ## The guide
 
@@ -93,7 +108,7 @@ constraints and bone collections of an arm, leg, spine or chain to a new or exis
 `build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. With a `mesh`
 the new deform bones are bound to it.
 
-A script can also build at a target, which is what the tools will do: `drop.make_state(...)` reads the limb under a ray
+A script can also build at a target, which is what the tools do: `drop.make_state(...)` reads the limb under a ray
 (or takes a socket) and `drop.build_from_state(...)` builds it, onto a new or an existing armature. A build that fails
 puts the scene back as it was (`restore.py`), weights included.
 
@@ -106,6 +121,11 @@ it was made on.
 
 ## Tests
 
+Headless, one file at a time, with the built program. Each prints one summary line and exits with 1 on a failure. Run them
+from an empty folder: `test_asset_save.py` checks that nothing is written beside the working folder. What a pointer does
+(drags, hover, the buttons of the guide) and what needs the GPU is not covered by them: try it in a window. A build
+without the IK solver leaves the IK constraints inert, so build with `WITH_IK_SOLVER` on to test rigs.
+
 ```sh
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_register.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_contract.py
@@ -113,9 +133,13 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flat_reading.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flat_building.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_build.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_binding.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_drop_state.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_tool_session.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_handles.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_mirror_snap_sockets.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flip.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_guide_text.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_states.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_save.py

@@ -687,7 +687,7 @@ def split_joints(F, node, entry, want):
 
 def on_centre_line(F, node, entry, q):
     """the point of a drawing's centre line next to a click (the middle of the thickness), else the click itself"""
-    pts, half, arc, _f = centre_line(F, node.all, entry)
+    pts, half, _arc, _f = centre_line(F, node.all, entry)
     best = None
     for k, (a, b) in enumerate(zip(pts, pts[1:])):
         d = b - a

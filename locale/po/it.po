@@ -85846,3 +85846,3744 @@ msgstr "Rotazione di base della punta del pennello attorno al suo centro\nScorci
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Rotazione della texture stencil\nScorciatoia nella mappa dei tasti predefinita: Ctrl + trascina con il tasto destro\nScorciatoia della texture maschera nella mappa dei tasti predefinita: Ctrl + Alt + trascina con il tasto destro"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (spinotto)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (il kit presume il sistema dell'oggetto: Z in alto, spalle lungo X, rivolto verso -Y; una mesh ruotata nei dati non viene trovata)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (i tuoi passi sono stati mantenuti)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " da %s"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% di bordi aperti (pelle non chiusa)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "%d risorse armatura non sono state costruite, la loro armatura non c'è più"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "%d risorse costruite"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "%d risorse ancora in attesa, non costruite: scegli Costruisci rig da risorse per continuare"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "%d risorse aspettano Costruisci su %s: modificala con Costruisci rig da risorse"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "%d risorse in attesa"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "%d risorse in attesa di Costruisci"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "%d pieghe"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "%d osso ha un genitore fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d osso non fa parte di questo arto e verrà salvato con esso. Per ora un arto per risorsa."
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d ossa non fanno parte di questo arto e verranno salvate con esso. Per ora un arto per risorsa."
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "%d ossa hanno un genitore fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "%d ossa selezionate"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "%d vincolo punta a ossa fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "%d vincoli puntano a ossa fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d non rileggibili (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d guida legge la lunghezza di un osso: il valore con cui è stata creata non segue quando la risorsa viene riadattata (%s)."
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "%d variabile di guida legge ossa fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "%d variabili di guida leggono ossa fuori da questa risorsa: %s."
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d guide leggono la lunghezza di un osso: il valore con cui sono state create non segue quando la risorsa viene riadattata (%s)."
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "%d pezzi sciolti pesati"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "%d oggetti imparentati"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "%d pezzi"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "%d pezzi: controlla"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "%d risorse armatura in attesa scartate: gli oggetti non ci sono più"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r non è una risorsa armatura (non ha dati di risorsa)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  modificata"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  non costruita"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: il modello è a %.0f cm di lato dal centro dell'armatura"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f cm, radice: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (modificata)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (non costruita)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (o clicca l'anello per tenerlo)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s esiste già. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s e %s sono nello stesso punto. Metti uno dei due su un'altra estremità d'osso."
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s attaccata a %s"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "%s non si può leggere come file Blender. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s Clicca un'immagine qui sopra, o Esc per uscire"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s esiste. Sovrascrivere?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s adattata al proprio arto: il modello non è uguale sui due lati"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s adattata al proprio arto: il modello è ruotato rispetto all'armatura"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "%s ha già il suo altro lato"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "%s non ha un altro lato"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "%s non ha un altro lato: Specchia sull'altro lato lo aggiunge"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s contiene la risorsa '%s', viene lasciato com'è. Rinomina la risorsa."
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s dentro"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s è una cartella. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s ora è una risorsa armatura: è nello scaffale"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s è costruita e mantiene la sua radice"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s è costruita da una ricetta inclusa: Inizia nuova risorsa dalle ossa selezionate crea la tua"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s è lasciata fuori"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s è collegata da un altro file: crea prima una sovrascrittura di libreria"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s non è un file di risorsa armatura, viene lasciato com'è. Rinomina la risorsa."
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s è ora nel segmento %d"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s è al centro del modello: non ha un altro lato"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s è la risorsa attiva"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s è il file aperto: salvalo con Salva. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s c'è già sull'altro lato"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s lasciata dov'è"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "%s specchiata"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s non specchiata: nessun arto trovato sull'altro lato"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s su %s - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s fuori"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "%s rimossa (Ctrl+Z la ripristina)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s seguirà le ossa"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f cm: %s. Rilascia per regolare"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s. Ctrl+Z: torna alle risorse in attesa"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: %d ossa spostate"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: %d pezzi sotto l'arto del cursore, rilascia per controllarli"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s e %s sono sullo stesso punto. Spostane uno, poi applica."
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s e %s sono sullo stesso punto. Spostane uno, poi costruisci."
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s si attacca qui"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: 1 pezzo sotto l'arto del cursore, rilascia per controllarlo"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: si attacca qui"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: controlla, poi Costruisci"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: controlla le maniglie, poi %s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: passa sopra una mesh o un connettore"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: nessun arto qui, forma predefinita. Posiziona le maniglie, poi %s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: nessun connettore, sull'osso radice"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: Sostituisci, Mantieni o Annulla"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: la posa è mantenuta entro %.2f mm e %.2f gradi"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "'%s' ha modifiche non salvate: prima Modifica risorsa e Salva risorsa. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s' è una risorsa (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(%d ossa girano lì; Avanti la prende)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(1 osso gira lì; Avanti la prende)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(sulla mesh con skinning su %s)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(destinazione: solo mesh selezionate)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", %.0f mm dalla radice della risorsa"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", %d hanno mantenuto il genitore e non seguono"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", %d pezzi attaccati"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", posa azzerata"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", con keyframe: %d"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", con skinning"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", la mesh non è stata ripesata: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". Non collegata: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "1 risorsa armatura non è stata costruita, la sua armatura non c'è più"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "1 risorsa costruita"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "1 risorsa ancora in attesa, non costruita: scegli Costruisci rig da risorse per continuare"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "1 risorsa in attesa"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "1 risorsa in attesa di Costruisci"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "1 risorsa aspetta Costruisci su %s: modificala con Costruisci rig da risorse"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "1 osso selezionato"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "1 pezzo: controlla"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "1 risorsa armatura in attesa scartata: i suoi oggetti non ci sono più"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "Vista 3D > Modalità Modifica e Modalità Posa dell'armatura > Scaffale strumenti > Rig"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": %d in attesa di Costruisci"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; %d ossa di risorse precedenti ora dipendono dai nuovi connettori"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "un pulsante della guida, come un pulsante dell'interfaccia: premuto finché tenuto, l'operatore parte al rilascio del mouse\nsopra di esso, non se trascinato fuori"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "Una catena che pende dalla schiena"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "Un clic su un'estremità d'osso aggiunge"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "Un clic su un'estremità d'osso la rende un giunto"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "Un clic su un'estremità d'osso la rende un giunto o un connettore (secondo quanto indicato nella barra laterale); un clic altrove fa\nciò che fa sempre"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "Un clic su un'estremità d'osso la rende un connettore"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "Un clic-trascinamento seleziona la maniglia sotto il cursore e la sposta"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "Una copia della risorsa in %s: Salva risorsa armatura la rende una risorsa di questo file."
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "Una copia della risorsa inclusa %s come armatura: modificala, poi Salva risorsa armatura."
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "Un trascinamento ovunque sposta le maniglie selezionate e non cambia mai la selezione"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "Una cartella per le tue risorse armatura: Salva nella libreria scrive qui un .blend per risorsa (le preferenze dell'add-on hanno la stessa impostazione)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "una mano o un dito"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "qui si attacca una mano o un dito"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "una testa"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "una testa è disegnata a parte: cliccala per aggiungerla"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "qui si attacca una testa o un collo"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "una gamba"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "qui si attacca una gamba"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "una gamba ha la radice all'estremità superiore"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "Un arto che termina con un piede"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "Un arto che termina con una mano"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "Una mesh più spessa di così sotto il cursore non viene presa per un arto"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "un modificatore aggiunge geometria a %s: applicalo prima"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "La maniglia di una nuova risorsa trascinata sulla mesh va al centro di essa"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "Risorsa inclusa: duplicala per modificarla"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "Risorsa inclusa: sola lettura. Duplica per modificare ne crea un'armatura modificabile."
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "La spina dorsale è la radice: non si attacca a nulla. Clicca un giunto per farci attaccare qualcosa"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "la spina dorsale ha la radice all'estremità inferiore"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "una coda"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "qui si attacca una coda"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "Aggiungi un connettore su questo giunto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "Aggiungi da estremità osso"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "Aggiungi connettore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "Aggiungi connettore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "Regola"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "Regola, Costruisci per vederlo"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "regolazione di %s"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "un braccio"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "qui si attacca un braccio"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "un modificatore Armatura da %s"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "Risorsa rilasciata in un rig: Salva risorsa armatura ne copia le ossa in una nuova armatura."
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "Risorsa rilasciata in un rig: Salva ne copia le ossa in una nuova armatura."
+
+# BFA - machine translated, please review
+msgid "Ankle"
+msgstr "Caviglia"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "Caviglia"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "caviglia"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "qualsiasi risorsa che lo accetti"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "Qualsiasi catena di giunti"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "Qualsiasi connettore del suo tipo"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "Qualsiasi altra cosa"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "Applicato %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "Braccio"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "Braccio (IK a due ossa)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "Radice braccio"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "Connettore braccio"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "armatura %s (Modalità Modifica)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "Risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "Risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "Risorsa armatura (non costruita)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "Guida risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "Pulsante guida risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "Passaggio su risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "Fine passaggio su risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "Tasto risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "Gizmo di spostamento risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "Risorsa armatura salvata, ma: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "Risorsa armatura salvata: è nello scaffale in Modalità Modifica armatura. Rilascio di prova la prova"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "Risorsa armatura: %d giunti, %s."
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "Risorsa armatura: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "Risorsa armatura: trascina una maniglia, clicca una risorsa o un pezzo"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "Risorse armatura"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "Risorse armatura da cui costruire rig: un braccio, una gamba e una spina dorsale"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "Chiedi"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "Risorsa '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "Dettagli risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "Dettagli risorsa (non completati)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "Dettagli risorsa: annullato, nulla è cambiato"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "Dettagli risorsa: fatto"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "Dettagli risorsa: modifica ripetuta"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "Dettagli risorsa: modifica annullata (%d rimaste)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "Dettagli risorsa: nulla da ripetere"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "Dettagli risorsa: nulla da annullare (nessuna modifica rimasta)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "Cartella libreria risorse"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "Stati delle risorse"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "risorsa: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "Risorse di questa armatura (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "Risorse in attesa di Costruisci su questa armatura: prima Costruisci o Annulla (Costruisci rig da risorse)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "Attacca i pezzi alle ossa"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "Si attacca qui"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "si attacca a %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "Indietro"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "Torna a Crea risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "Torna a Crea risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "Torna a Crea risorsa (non completato)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "Indietro, Avanti o Salta (su una piega: tieni la proposta per le restanti e passa all'attacco)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "Prima dei dettagli risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "Prima di Torna a Crea risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "Prima di Costruisci"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "prima che sia costruita"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "Prima di Rimuovi risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "Prima di Salva risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "Prima di Rilascio di prova"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "in modifica"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "ventre"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "Piega %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "Piega la catena sull'altro lato"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "Collega mesh"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "Collega la mesh alle nuove ossa con pesi automatici"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "Collegamento disattivato: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "corpo"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "solo ossa"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "Le ossa condividono ID di descrizione (ossa copiate?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "le due gambe sono un solo pezzo: tagliale in due pezzi, poi rilascia una Gamba su ciascuno"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "Selezione a riquadro"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "Costruisci"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "Costruisci"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "Costruisci %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "Costruisci (non completato)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "Costruisci un rig con risorse armatura trascinate dallo scaffale sul modello: aggiunge un'armatura al cursore 3D, o continua con quella che modifichi, poni in posa o con risorse in attesa"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "Costruisci attacca i pezzi alle ossa, uno su più ossa con pesi. Cambialo in Opzioni, a destra nelle impostazioni strumento"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "Costruisci collega la mesh con pesi. Cambialo in Opzioni, a destra nelle impostazioni strumento"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "Prima Costruisci o Annulla le risorse in attesa su %s"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "Costruisci imparenta i pezzi, senza pesi. Cambialo in Opzioni, a destra nelle impostazioni strumento"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "Costruisci rig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "Costruisci rig"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "Costruisci rig da risorse"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "Costruisci rig da risorse"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "Costruisci rig da risorse su %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "Strumento Costruisci rig da risorse"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "Costruisci rig da risorse: trascina una risorsa armatura dallo scaffale sul modello"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "Costruisci rig da risorse: trascina risorse dallo scaffale sul modello, regola le maniglie, Costruisci (clicca di nuovo per lo strumento Seleziona)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "Costruisci le risorse armatura in attesa e ricostruisci quelle costruite con maniglie spostate"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "Costruisci per vederlo"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "Costruito %s: %d ossa"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "costruito sul lato del rilascio; i nomi si invertono con il lato"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "costruito una volta al centro: senza lato"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "Qualcosa può attaccarsi qui?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "Annulla"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "Annulla tutto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "Annulla tutto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "Annulla dettagli risorsa"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "Annulla trascinamento"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "Annullato: %d non costruite (Ctrl+Z le ripristina)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "Cattura"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "Cattura immagine"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "Cattura immagine"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "Centro"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "Centro"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "Catena"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "proporzioni catena: controlla"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "Catena, tre gomiti"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "Catena, due gomiti"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "Cambia lo spazio seguito dal controllo. Il controllo mantiene il suo posto nel mondo"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "Controlla la risorsa, scrivila sull'armatura, segna l'armatura come risorsa con una miniatura: lo scaffale la mostra subito. Nulla viene scritto su disco"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "Controlla i giunti di %s, poi Costruisci (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "Petto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "Petto"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "petto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "Cancella immagine"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "Clicca un'estremità d'osso per aggiungere un giunto, poi Salva risorsa"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "Clicca un'estremità d'osso, poi Salva"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "Clicca un'estremità d'osso. Invio: Avanti   Backspace: Indietro   Esc: esci"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "Clicca un giunto: la risorsa si attacca lì. Shift+clic: lì si attacca qualcosa"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "Clicca un'immagine nella vista"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "Clicca un pezzo per toglierlo o includerlo."
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "Clicca un oggetto per escluderlo dall'imparentamento o includerlo"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "Clicca il giunto a cui si attacca"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "Clicca l'anello per tenere %s, o %s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "Clicca dove si piega"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "clicca dove si piega"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "Prima clicca dove si piega, o Salta"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "Clicca dove si piega, o il giunto a cui si attacca"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "Clicca dove si piega: piega %d di %d"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "Clicca dove si piega: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "clicca dove inizia il braccio"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "clicca dove inizia il piede"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "clicca dove inizia la mano"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "clicca dov'è il ginocchio"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "clicca dove inizia la gamba"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "Chiudi"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "Chiudi i dettagli risorsa e tieni i giunti sull'armatura come bozza (Salva risorsa armatura la rende rilasciabile)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "Chiudi i dettagli risorsa senza tenere le modifiche fatte"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "Conferma al rilascio del pulsante di avvio"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "Impossibile scrivere %s: %s. Nulla è stato cambiato."
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: aggancia"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: senza aggancio"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "predefinito"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "dettagli"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "dettagli (mantenuti)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "Fatto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "Fatto"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "Doppio clic su un'altra risorsa per passare ad essa"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "Doppio clic per passare a %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "Trascina"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "Trascina una maniglia per spostare un giunto (Shift: fine, %s, G: sposta i selezionati)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "Trascina un quadrato ovunque per l'immagine, rilascia per scattarla.    Esc o clic destro: annulla"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "Trascina una risorsa armatura su un connettore o un arto: il bersaglio si illumina, il rilascio vi mette la risorsa, pronta per\nCostruisci"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "Trascina una risorsa dallo scaffale sul modello"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "Trascina un'altra risorsa, regola le maniglie o Costruisci"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "Trascina un'altra risorsa o una maniglia"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "Trascina un'altra risorsa, o una maniglia di %s per regolarla"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "Trascina un'altra risorsa o cliccane una"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "Trascina un'altra risorsa o cliccane una per lavorarci"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "Trascina risorse armatura dallo scaffale sul modello, poi trascina le maniglie e Costruisci.\nDoppio clic su un'altra risorsa per passare ad essa; G sposta le maniglie selezionate"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "Trascina altre maniglie, poi Applica"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "Trascina altro, regola o Costruisci"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "Trascinane una dallo scaffale sul modello"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "Disegna un punto su ogni estremità d'osso che può diventare un giunto"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "Disegna le linee delle ossa che la risorsa costruirà"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "Scrive i nomi accanto alle maniglie"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "rilascia una Spina dorsale"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "rilascia, regola, Costruisci per vederlo"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "punto di rilascio"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "Rilascia la risorsa in prova: clicca un arto, un connettore o una mesh"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "rilascia la spina dorsale sul pezzo del torso"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "osso doppio %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "Duplica per modificare"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "Duplica per modificare"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "Duplica per modificare: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "bordo"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "centro bordo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "Modifica risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "Modifica risorsa armatura: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "Modifica risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "Modifica risorsa"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "Modifica risorsa apre la risorsa delle ossa selezionate. Salva nella libreria condivide una salvata"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "Modifica l'armatura con risorse in attesa di Costruisci"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "Gomito"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "Gomito"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "gomito"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "Termina il passaggio quando il mouse lascia la vista: la vista non riceve eventi, e un suggerimento o la guida\naperta resterebbero"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Invio: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Invio: fatto   Esc: annulla   X: rimuovi il giunto selezionato"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: torna a Crea risorsa"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: inverti radice    Esc: annulla"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: inverti estremità radice"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "centro faccia"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "Trova un arto su una mesh dal suo spessore"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "Trova un tronco su una mesh"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "Ricerca"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "Preciso"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "adattata al proprio arto"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "Catena FK con tre gomiti"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "Catena FK con due gomiti"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "Da FK a IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "Da FK a IK"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "piatto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "Inverti piega"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "Inverti radice"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "Inverti estremità radice"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "Inverti estremità radice"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "invertito"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "piede"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "Per la prossima risorsa rilasciata"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "avambraccio"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "Dal rig"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "dal connettore %s"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "Da questo rig"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "Dai al giunto selezionato un nome dalla lista"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "Rinunciare alle %d risorse non costruite? Ctrl+Z le ripristina"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "Rinunciare alle risorse in attesa su %s?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "Rinuncia a ciò che non è costruito: le risorse in attesa spariscono, le maniglie spostate tornano indietro (chiede prima se più di una è in attesa)"
+
+# BFA - machine translated, please review
+msgid "Gizmo"
+msgstr "Gizmo"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "Torna all'immagine disegnata dai giunti"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "Vai lì, o annullala"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "Vai lì, o annullale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "Vai a"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "Vai a %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "Vai all'armatura"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "Grease Pencil e curve non si leggono: usa pezzi immagine o mesh"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "griglia %g m"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "gruppo"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "Ipotesi: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "ipotizzato dal gruppo di %d mesh (misurata una copia fusa)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "ipotizzato dall'albero oggetti (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "ipotizzato dall'albero oggetti (forma dei pezzi: controlla)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "ipotizzato dalla forma: controlla"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "Guida"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "Passo guidato"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "Clic passo guidato"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "Passaggio su passo guidato"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "mano"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "Radice mano"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "Connettore mano"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "Punta mano"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "Punta mano"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "punta mano"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "Radice testa"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "Evidenzia"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "Opacità evidenziazione"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "Anca"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "Anca"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "anca"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "Connettore anca l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "Connettore anca r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "Anca, ginocchio, caviglia, piede; la gamba IK"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "Fianchi"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "fianchi"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "Fianchi, due ossa spinali e un petto, con connettori spalla, anca e collo"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "Intensità con cui è disegnata l'evidenziazione"
+
+# BFA - machine translated, please review
+msgid "IK"
+msgstr "IK"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "Da IK a FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "Da IK a FK"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "ancora in nessuna risorsa"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "in questo file la miniatura ha il nome dell'armatura, %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "le sue immagini sono sparite o cambiate"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "Giunto"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "Giunto %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "Il giunto %r è legato all'osso %r, che non è più nell'armatura."
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "Il giunto %r non è su un'estremità d'osso. Clicca un'estremità d'osso per posizionarlo."
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "giunto %r: l'osso %r non è nell'armatura della risorsa"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "Giunto %s aggiunto su %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "Giunto 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "Giunto 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "Giunto 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "Giunto 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "Giunto 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "Giunto 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "Giunto 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "Nome giunto"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "nomi giunti"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "giunto posizionato"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "giunto posizionato su %s"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "Giunti (%d)"
+
+# BFA - machine translated, please review
+msgid "Keep"
+msgstr "Mantieni"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "Mantieni"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "Mantieni e avvisa"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "Tienili nella risorsa, disattivati e vuoti nel rig costruito, e dillo"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "Tipo"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "Tipo"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "Tipo: %s   Lato: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "Ginocchio"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "Ginocchio"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "ginocchio"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "Etichette"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "Esci"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "Esci"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "Esci dai passi guidati"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "Esci dai passi guidati: i dettagli risorsa si aprono con le risposte compilate. Nulla viene scritto"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "Lasciali fuori dal rig costruito"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "Sinistra e destra"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "Sinistra e destra (i nomi si invertono con il lato) o costruito una volta al centro"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "Gamba"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "Gamba (IK a due ossa, rollio piede)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "Radice gamba"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "Connettore gamba"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "Meno"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "Meno pieghe"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "Meno pieghe"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "Illumina il bersaglio su cui verrà costruita la risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "Arto"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "arto"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "arto (%.0f cm) (imparentato all'osso %s)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "Limite raggio arto"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "Linee"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "Carica immagine"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "Carica immagine"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "Sciolto: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "Crea la tua risorsa armatura dalle ossa selezionate: rispondi dove si piega"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "Crea un'armatura modificabile da questa risorsa inclusa (costruita una volta nella forma predefinita) e apre la copia per modificarla"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "Crea risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "Crea risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "Strumento Crea risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "Crea risorsa armatura: trasforma le tue ossa in una risorsa per lo scaffale (clicca di nuovo per lo strumento Seleziona)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "Crea risorsa"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "Rende radice l'altra estremità dell'arto (F mentre trascini)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "Rende radice l'altra estremità dell'arto: le maniglie si scambiano di posto in ordine inverso"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "Rende il giunto selezionato lo spinotto: il punto in cui la risorsa si attacca al resto del rig"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "misurato sulla mesh"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "misurato sulla mesh: controlla (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "misurato sulla mesh: controlla (più corto o spesso di quanto la risorsa si aspetta)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "misurazione di %s..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "mesh troppo densa per una ricerca in tempo reale (%d vertici visitati)"
+
+# BFA - machine translated, please review
+msgid "Middle"
+msgstr "Centro"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "centro della mesh"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "centro del volume"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "Specchia sull'altro lato"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "specchiata com'è, nessun arto letto lì"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "specchiata da %s"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "riferimento %s mancante per la risorsa %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "Più"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "Più pieghe"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "Più pieghe"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "muovi liberamente"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "Sposta maniglia / selezione a riquadro"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "Sposta maniglie"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "Sposta giunto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "Sposta giunto giù"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "Sposta giunto su"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "Sposta selezionati"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "Sposta selezionati"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "Sposta i controlli FK così che la posa FK corrisponda alla posa attuale dell'arto"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "Sposta il controllo IK e il polo così che la posa IK corrisponda alla posa FK"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "Sposta il giunto su o giù nell'ordine della catena"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "Sposta le maniglie selezionate con il mouse. X, Y, Z: lungo un asse. Clic o Invio conferma, Esc annulla"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "Dagli un nome, poi Salva (Invio)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "Dagli un nome, poi Salva risorsa armatura (Invio)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "Nome del giunto selezionato: scrivi un testo o scegline uno dalla lista"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "Nomi per %s"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "osso più vicino"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "osso della spina dorsale più vicino"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "Base collo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "Base collo"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "Connettore collo"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "nuova armatura"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "Nuova risorsa"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "Nuova risorsa '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "Nuova risorsa da %s"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "Nuova risorsa: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "Avanti"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "no"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "nessuna armatura in cui specchiare"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "Nessuna cartella libreria risorse impostata (una cartella accanto al .blend richiede il file salvato). Scegline una nella barra laterale, scheda Rig. Non è stato scritto nulla."
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "nessuna risorsa da posizionare"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "ancora nessuna risorsa"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "Nessun osso deforma: la risorsa si costruisce, ma da sola non può fare skinning a una mesh."
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "Nessun file immagine scelto"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "nessun arto trovato (la zona di %d vertici non ha una linea centrale)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "nessun arto trovato da questo connettore"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "Nessun arto trovato qui: posiziona i giunti. Costruisci collega la mesh"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "Nessun arto trovato qui: posiziona i giunti. Costruisci crea solo ossa"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "nessun arto qui: la zona si è estesa a tutta la mesh (più del %d %% di essa)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "nessun arto qui: la superficie sotto il cursore è aperta o più spessa di un arto"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "Nessun arto o connettore sotto il cursore: nulla costruito"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "nessun arto sotto il cursore"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "nessun oggetto %r in %s"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "nessun pezzo nell'arto: cliccane uno"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "Nessuno spinotto: segna il giunto in cui la risorsa si attacca al resto del rig (di solito il primo)."
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "Nessuna ricerca: solo connettori e forma predefinita"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "nessuna superficie vicino al connettore"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "nessun tronco qui: la zona ha solo %d vertici"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "nessun tronco qui: la zona è alta solo %.0f cm"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "nessun tronco qui: la superficie sotto il cursore è aperta, più sottile o più spessa di un tronco"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "Nessuna finestra da cui scattare l'immagine"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "Nessuna"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "Ancora nessuno"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "non specchiata: nulla di disegnato sull'altro lato"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "Niente (radice)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "Nulla costruito: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "nulla è cambiato"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "nulla trovato sotto il cursore: forma predefinita della risorsa, posizionala"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "nulla di leggibile sotto il cursore: rilascia su un pezzo del personaggio"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "nulla da costruire: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "nulla da costruire: la mesh è già collegata a %s: rilascia su un connettore"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "nulla da costruire: il costruttore di questa risorsa è un grafo di nodi, in questa versione solo un aggancio"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "nulla da costruire: questo rig ha già una spina dorsale"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "Nulla da ripetere nelle maniglie"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "Nulla da annullare nelle maniglie"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "Nulla è stato salvato: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "Numero di pieghe"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "no"
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "sì"
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "Una piega in più o in meno"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "Una riga nella barra di stato, da codice eseguito fuori da un operatore"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "un'immagine contiene più di un arto: taglia il braccio in pezzi propri"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "un'immagine contiene più di un arto: taglia la gamba in pezzi propri"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "un'immagine di figura intera: il torso deve essere un pezzo a sé"
+
+# BFA - machine translated, please review
+msgid "Online Essentials"
+msgstr "Essenziali online"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "qui c'è solo un pezzo corto, senza nulla unito: rilascia sulla coscia o sullo stinco"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "qui c'è solo un pezzo corto, senza nulla unito: rilascia sul braccio o sull'avambraccio"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "Riapri i dettagli di una risorsa armatura: creata qui, da un file di libreria o rilasciata in un rig (una inclusa si apre in sola lettura)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "Altro"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "I riferimenti esterni vengono rimossi dal rig costruito."
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "I riferimenti esterni restano vuoti e disattivati nel rig costruito (non vengono mai cercati per nome nel rig di destinazione)."
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "Imparenta oggetti alle ossa"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "Imparenta gli oggetti (o i pezzi piatti) alle nuove ossa"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "Imparenta alle ossa"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "Genitore: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "imparentato all'osso %s di %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "Bacino"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "Bacino"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "Scegli (due volte: altra risorsa)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "Scegli un giunto"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "Scegli Costruisci rig da risorse e lavora sulla risorsa dell'osso attivo"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "Immagine: disegnata dai giunti al prossimo salvataggio"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "Posiziona risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "Posiziona i giunti lungo una catena con le proporzioni originali"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "Spinotto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "Spinotto"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "Si attacca a"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "Metti in posa rig"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "solo proprietà, e solo mentre lo strumento è attivo: gli operatori sono nello scaffale strumenti"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "solo proprietà: la risorsa in creazione con l'elenco dei giunti e le risorse di questa armatura"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "solo proprietà: gli operatori sono nello scaffale strumenti e nel menu Posa"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "Proponi da questo rig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "Proponi da questo rig"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "posizione proposta"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "Proposto: controlla"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "Mette un connettore sul giunto selezionato: prima chiede tipo e lato"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "Ripristina l'ultima modifica dei dettagli risorsa (hanno una cronologia propria; l'annulla del file non è toccato mentre sono aperti)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "Ripristina l'ultimo passo maniglie (lo strumento ha una cronologia propria finché qualcosa attende Costruisci)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "Mette la risorsa armatura attiva anche sull'altro lato: specchiata sul centro dell'armatura, un personaggio piatto sul proprio. Attende Costruisci come un rilascio"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "espressione della ricetta non consentita: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "Ripeti passo risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "Ripeti passo maniglie"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "Ripeti il passo maniglie che era stato ripristinato"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "Ripeti il passo dei dettagli risorsa che Ctrl+Z aveva ripristinato"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "Ripetuto"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "Riferimenti fuori dalla risorsa"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "il rilascio non posiziona nulla"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "il rilascio posiziona la forma predefinita"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "Rimuovi risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "Rimuovi risorsa armatura (non completato)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "Rimuovi risorsa"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "Rimuove la risorsa armatura attiva"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "Rimuove dalla risorsa il giunto o connettore selezionato (l'osso resta)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "Rimuovili"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "%s rimosso"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "Sostituire %d genitori? I pezzi mantenuti non seguiranno"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "Sostituire 1 genitore? I pezzi mantenuti non seguiranno"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "Sostituire i genitori? I pezzi mantenuti non seguiranno"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "Segnala"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "costole"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "Rig"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "Rig '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "Rig da risorse"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "Maniglie risorsa del kit di rigging"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "Kit di rigging"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "radice"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "radice all'estremità vicino al corpo"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "radice all'estremità vicino al resto dell'armatura"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "radice all'estremità vicino al connettore"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "radice all'estremità più vicina al centro (la punta va in fuori)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "radice all'estremità più alta (la punta va in giù)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "osso radice %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "Ruota vista"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "Salva risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "Salva risorsa armatura"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "Salva risorsa armatura (non completato)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "Salva risorsa armatura con queste risposte; dopo, Rilascio di prova è nelle impostazioni strumento"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "Salva risorsa"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "Salva prima l'armatura come risorsa armatura."
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "Salva la risorsa armatura: termina quella in creazione, o apre i dettagli della risorsa costruita attiva (nome, giunti) per salvarla nello scaffale"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "Salva nella libreria"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "salvata"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "Seleziona un osso"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "Seleziona un osso di una risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "Seleziona ossa della risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "Seleziona ossa della risorsa"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "Seleziona le ossa della risorsa"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "Seleziona le ossa di questa risorsa"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "Seleziona le ossa di cui fare una risorsa"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "Seleziona questo giunto o connettore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "Imposta come spinotto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "Imposta nome giunto"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "diversi oggetti"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "diversi oggetti: ognuno ha il suo skinning, i pesi non sono condivisi"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "forma"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+clic: segmento successivo."
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: fine"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "stinco"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "Spalla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "Spalla"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "spalla"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "Connettore spalla l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "Connettore spalla r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "Spalla, un gomito, polso; il braccio IK"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "Mostra frecce di spostamento sulle maniglie selezionate"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "Mostra la barra in basso nella vista che dice cosa fare, con i suoi pulsanti"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "Mostra il punto sotto il mouse"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "Mostra cosa farebbe un clic qui"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "Lati"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "lo skinning non è offerto per un mucchio di pezzi: sono imparentati rigidamente"
+
+# BFA - machine translated, please review
+msgid "Skip"
+msgstr "Salta"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "Salta"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "aggancia"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "Aggancia le maniglie trascinate a connettori, giunti e centro della mesh. Ctrl durante il trascinamento lo inverte"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "Aggancio maniglie trascinate: %s. Tieni Ctrl mentre trascini per %s.\nAggancia a %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "Aggancia FK a IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "Aggancia FK a IK"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "Aggancia le maniglie mentre sono trascinate"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "Aggancia IK a FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "Aggancia IK a FK"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "Senza aggancio"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "Aggancia i controlli della modalità a cui passi, poi cambia. La posa non salta"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "agganciato a %s"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "aggancia: %s"
+
+# BFA - machine translated, please review
+msgid "Socket"
+msgstr "Connettore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "Connettore"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "connettore"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "connettore %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "Connettore aggiunto su %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "Connettore su %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "Connettore su %s: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "Connettore qui"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "Connettore qui"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "Tipo di connettore"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "Lato del connettore"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "Connettore: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "connettore: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "Connettore: altri si attaccano"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "Connettori (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "connettori, giunti e centro della mesh. Il magnete del programma aggiunge i suoi bersagli"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "qualcosa"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "Qualcosa può attaccarsi a questo giunto"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "qualcos'altro in questo file si chiama %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "Spazio"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "Spazio %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "Spina dorsale"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "Spina dorsale"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "Spina 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "Spina 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "Spina 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "Spina 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "Inizio"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "Inizia nuova risorsa dalle ossa selezionate"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "Avviato da un pulsante, non trascinando: un clic successivo posiziona la risorsa"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "Passo %d di %d"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "passi di %g m"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "superficie"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "Cambia IK/FK (mantieni posa)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "Cambia genitore (mantieni posa)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "Passa a FK"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "Passa a FK (mantieni posa)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "Passa a FK (mantieni posa)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "Passa a IK"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "Passa a IK (mantieni posa)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "Passa a IK (mantieni posa)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "Coda"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "Coda %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "Coda 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "Coda 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "Coda 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "Coda 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "Coda 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "Base coda"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "Base coda"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "Radice coda"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "Connettore coda"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "Punta coda"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "Punta coda"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "Scatta l'immagine della risorsa: trascina un quadrato ovunque nella finestra, è presa al rilascio (Esc o clic destro:\nannulla)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "Rimuove la prova (ossa, pesi e raccolte) e torna a Crea risorsa armatura dove eri"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "destinazione: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "destinazione: solo mesh selezionate (quella sotto il cursore non è selezionata)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "Rilascio di prova"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "Rilascio di prova"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "Rilascio di prova terminato"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "Prova di '%s' rimossa"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "Prova della risorsa '%s'"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "La risposta dà i nomi ai giunti e propone dove sono"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "L'armatura non ha ossa."
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "L'armatura non c'è più"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "osso radice dell'armatura"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "la risorsa %r non è un'armatura"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "la risorsa %r non è più in questo file"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "la risorsa da cui è fatta %s non si trova: non specchiata"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "impossibile costruire la risorsa qui, nulla è cambiato. Prova un altro punto dell'arto o applica prima i modificatori della mesh (dettagli nella console di sistema)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "i dati risorsa su %r sono danneggiati e illeggibili; ricrea la risorsa da una copia dell'armatura"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "La risorsa ha %d giunto: ne servono almeno tre (radice, piega e punta) per poterla posizionare."
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "La risorsa ha %d giunti: ne servono almeno tre (radice, piega e punta) per poterla posizionare."
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "La risorsa non ha un costruttore (armatura, ricetta o grafo)."
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "La risorsa non ha ancora giunti. Clicca l'estremità di un osso per aggiungerne uno."
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "La risorsa non ha nome. Dagliene uno nei dettagli risorsa."
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "La risorsa è la radice di un personaggio"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "Il nome della risorsa nello scaffale"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "forma propria della risorsa al cursore: posizionala"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "le risorse dell'armatura in modifica: sceglierne una seleziona le sue ossa"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "l'armatura del personaggio"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "La copia salvata prima (%s) è cambiata o in uso: viene tenuta"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "il cursore non è su una faccia"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "Il file è sostituito da questa risorsa."
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "Il costruttore a grafo è solo un aggancio in questa versione: non si costruisce nulla da esso."
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "Il costruttore a grafo non nomina un albero di nodi. Una risorsa a grafo porta con sé il suo albero: imposta il nome dell'albero nei dati del costruttore."
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "la testa dentro"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "la testa fuori"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "I tasti dei due strumenti risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "Il tipo di connettore in cui va lo spinotto della risorsa"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "Il tipo di connettore a cui si attacca questa risorsa"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "L'etichetta che la risorsa riceve nel rig (Arm.L, Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "la gamba sta sulla o attraverso la linea mediana (cosce a contatto prese per una gamba): nessun arto qui"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "l'arto non è stato misurato su questa mesh"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "La lista di giunti e connettori è nella barra laterale, scheda Rig"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "impossibile misurare la mesh: remesh fallito. Applica i suoi modificatori o ripuliscila, poi riprova"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "i dati mesh vengono da una libreria"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "i dati mesh sono condivisi da %d oggetti"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "la mesh non ha vertici: non c'è nulla da misurare"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "La mesh non è collegata: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "la mesh non è collegata: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "la mesh ha già lo skinning su questa armatura"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "Nome e immagine sono anche nella barra laterale. Invio: Salva risorsa"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "Il nome della risorsa armatura sullo scaffale"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "L'altra catena non può prendere esattamente questa posa: scarto fino a %.1f mm e %.1f gradi"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "L'immagine disegnata dai giunti torna con Salva risorsa"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "Lo spinotto non accetta alcun tipo di connettore. Scegli in quali connettori va la risorsa."
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "Il giunto spinotto %r non è più tra i giunti. Segna di nuovo uno spinotto."
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "i bersagli di aggancio del programma, il magnete è attivo"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "il raggio non colpisce nessuna mesh"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "impossibile leggere il registro su %s"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "osso radice del rig (non ha spina dorsale)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "osso radice condiviso del rig; le risorse costruite prima passano ai suoi connettori"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "la radice è lontana da dove hai rilasciato"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "la radice è sulla linea mediana del corpo"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "La radice di un personaggio: dai fianchi al collo"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "la spalla è l'estremità inferiore"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "Il lato del corpo su cui è il connettore"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "Il connettore %r non ha un tipo."
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "Il connettore %r sta su un giunto rimosso. Rimuovilo o mettilo su un altro giunto."
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "la destinazione ha una scala non uniforme (%.3f, %.3f, %.3f): i vincoli della risorsa lavorano in spazio mondo e si stirerebbero. Applica prima la scala (Ctrl+A, Scala)."
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "il torso resta"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "il file scritto non contiene la risorsa"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "Queste ossa sono già la risorsa '%s': Salva sostituisce i suoi giunti, Modifica risorsa li mantiene"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "Queste maniglie e ossa sono la risorsa che crei (le maniglie di Costruisci sono gialle)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "estremità più spessa"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "coscia"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "questa risorsa non si può ancora posizionare su un personaggio piatto"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "Questa risorsa ha già il suo altro lato"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "Questa risorsa è costruita da ricette: si apre in sola lettura."
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "Questa risorsa è in sola lettura. Usa prima Duplica per modificare."
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "Questa risorsa punta fuori da se stessa"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "risorsa creata da una versione più recente del kit (versione contratto %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "questo pezzo piatto è visto di taglio: rilascia su uno rivolto a te, o ruota la vista finché il disegno lo è"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "Questa risorsa a grafo costruisce solo un'armatura intera: non le si offrono connettori o un rig esistente."
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "questo è lo sfondo: rilascia su un pezzo del personaggio"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "questo è lo sfondo: rilascia sul torso"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "questo è il corpo: rilascia su un pezzo di gamba"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "questo è il corpo: rilascia su un pezzo di braccio"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "questo tipo"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "questa mesh ha già pesi%s: lo skinning aggiunge i gruppi delle nuove ossa e un altro modificatore Armatura; i vecchi pesi restano, e la mesh mantiene il genitore (senza genitore riceve il nuovo rig)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "questa mesh ha un modificatore Specchia: il rig deformerebbe solo la metà base. Applica prima il modificatore (o costruisci sulla copia applicata)"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "questa mesh non è una pelle chiusa: i pesi automatici sarebbero disordinati"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "questa mesh non è nel sistema presunto dal kit (Z in alto, spalle lungo X, rivolta a -Y): le spalle distano %.0f cm lungo X, %.0f cm lungo Y, %.0f cm lungo Z. Ruota l'oggetto, non i dati"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "questo pezzo segue già una risorsa armatura: rilascia su un altro"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "questo pezzo è già in %s: cliccalo fuori lì, o rimuovi quell'arto (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "questo rig ha già una spina dorsale"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "questo torso segue già una risorsa armatura"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "anche se la mesh si unisce al corpo all'altra estremità"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "anche se i nomi dicono altro"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "anche se l'altra estremità è più spessa"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "Colora le ossa di una risorsa secondo lo stato: salvata, modifiche non salvate, in modifica (Crea risorsa armatura)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "A FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "A FK"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "A IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "A IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "Alla libreria"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "Al centro della mesh"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "Punta alluce"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "Punta alluce"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "punta alluce"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "troppo lungo per un tronco (%.0f cm, attesi circa %.0f cm): gambe o braccia fanno parte della zona%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "troppo lungo per questa risorsa (%.0f cm): un altro arto, il torso o un corpo"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "troppo corto per un tronco (%.0f cm, attesi circa %.0f cm): un pezzo di arto o una testa%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "troppo corto per questa risorsa (%.0f cm): un pezzo terminale come mano o piede; l'arto sopra non è raggiunto"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "troppo corto da questo connettore (%.0f cm): l'arto va verso il connettore, non via da esso. F lo gira"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "troppo spesso per un arto (raggio mediano %.0f cm)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "torso: controlla"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "albero"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "Tronco"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "tronco"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "Prova la risorsa: viene rilasciata in un'armatura di prova (clicca un arto, un connettore o una mesh). Torna a Crea risorsa toglie la prova"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "Trasforma le tue ossa in una risorsa armatura per lo scaffale.\nSeleziona le ossa, poi Inizio: cos'è, dove si piega, cosa si attacca, nome e immagine"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "capovolta: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "capovolta: %s, %s. Controlla"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "Ritocca"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "Due giunti hanno lo stesso nome (%s). Rinominane uno."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "Annulla passo risorsa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "Annulla passo maniglie"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "Annullato (%d rimasti)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "modifiche non salvate"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "superiore"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "Usa un file immagine come immagine della risorsa"
+
+# BFA - machine translated, please review
+msgid "Variant"
+msgstr "Variante"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "vertice"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "gruppi vertici con pesi"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "Vita"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "Le risorse armatura in attesa non si possono salvare nel file: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "Risorse armatura in attesa: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "Cos'è?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "Cos'è?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "Cos'è? Clicca un'immagine, o Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "Cos'è? La risposta dà i nomi ai giunti e propone dove sono"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "Cosa manca"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "Cosa si attacca a questo connettore"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "Cos'è la risorsa: i nomi proposti per i giunti e la ricerca usata seguono il tipo"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "Rotellina: variante"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "Dove si attacca? Clicca il giunto (ora %s). Shift+clic: qui si attacca qualcosa"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "Quale ricerca usa il rilascio per posizionare la risorsa su una mesh"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "Quale variante della risorsa costruisce il rilascio (la rotellina la cambia mentre trascini)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "Polso"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "Polso"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "polso"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "Scrive la risorsa nella cartella libreria risorse come <nome>.blend. Un file è sostituito solo dopo conferma, e solo se contiene questa risorsa"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: asse"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: rimuovi %s"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "sì"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "Le tue risorse armatura: Salva nella libreria scrive un .blend per risorsa in questa cartella, e lo scaffale le elenca"

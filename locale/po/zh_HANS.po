@@ -185053,3 +185053,3708 @@ msgstr "笔刷笔尖绕其中心的基础旋转\n默认键位映射中的快捷�
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "模板纹理的旋转\n默认键位映射中的快捷键: Ctrl + 鼠标右键拖动\n遮罩纹理在默认键位映射中的快捷键: Ctrl + Alt + 鼠标右键拖动"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (插头)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (套件以物体自身的坐标系为准: Z 向上, 肩部沿 X, 面向 -Y; 在数据中旋转过的网格无法识别)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (你的步骤已保留)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " 来自 %s"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% 开放边 (不是封闭外皮)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "%d 个骨架资产未建形, 它们的骨架已不存在"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "已建形 %d 个资产"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "%d 个资产仍待建形: 选择“从资产建形绑定”继续"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "%d 个资产在 %s 上等待建形: 用“从资产建形绑定”编辑它"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "%d 个资产待处理"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "%d 个资产待建形"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "%d 处弯曲"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "%d 根骨骼的父级在此资产之外: %s。"
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d 根骨骼不属于此肢体, 将一并保存。目前每个资产只含一个肢体。"
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d 根骨骼不属于此肢体, 将一并保存。目前每个资产只含一个肢体。"
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "%d 根骨骼的父级在此资产之外: %s。"
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "已选 %d 根骨骼"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "%d 个约束指向此资产之外的骨骼: %s。"
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "%d 个约束指向此资产之外的骨骼: %s。"
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d 个无法读回 (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d 个驱动器读取骨骼长度: 制作时的数值不会随资产重新适配而更新 (%s)。"
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "%d 个驱动器变量读取此资产之外的骨骼: %s。"
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "%d 个驱动器变量读取此资产之外的骨骼: %s。"
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d 个驱动器读取骨骼长度: 制作时的数值不会随资产重新适配而更新 (%s)。"
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "已为 %d 个零散部件赋权重"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "已为 %d 个物体设置父级"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "%d 个部件"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "%d 个部件: 请检查"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "已丢弃 %d 个待处理的骨架资产: 物体已不存在"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r 不是骨架资产 (没有资产数据)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  已更改"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  未建形"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: 模型偏离骨架中线 %.0f cm"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f cm, 根: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (已更改)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (未建形)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (或单击圆环保留)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s 已存在。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s 与 %s 位于同一处。请将其中一个放到另一个骨骼端点上。"
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s 已连接到 %s"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "%s 无法作为 Blender 文件读取。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s 单击上方图片, 或按 Esc 退出"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s 已存在。要覆盖吗?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s 按其自身肢体适配: 模型两侧不一致"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s 按其自身肢体适配: 模型相对骨架转过了方向"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "%s 已有另一侧"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "%s 没有另一侧"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "%s 没有另一侧: “镜像到另一侧”会添加一个"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s 含有资产 '%s', 保持原样。请重命名资产。"
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s 并入"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s 是文件夹。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s 现在是骨架资产: 已在资产架中"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s 已建形, 根保持不变"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s 由内置配方构建: “从所选骨骼开始新资产”可制作自己的资产"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s 已排除"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s 链接自另一文件: 请先创建库重写"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s 不是骨架资产文件, 保持原样。请重命名资产。"
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s 现在位于第 %d 段"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s 位于模型中线: 没有另一侧"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s 是活动资产"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s 是当前打开的文件: 请用“保存”来保存。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s 在另一侧已存在"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s 保留原位"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "%s 已镜像"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s 未镜像: 另一侧未找到肢体"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s 位于 %s - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s 移出"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "已移除 %s (Ctrl+Z 可恢复)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s 将跟随骨骼"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f cm: %s。松开后调整"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s。Ctrl+Z: 回到待处理资产"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: 已移动 %d 根骨骼"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: 光标下肢体有 %d 个部件, 松开以检查"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s 与 %s 位于同一点。移动其中一个, 然后应用。"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s 与 %s 位于同一点。移动其中一个, 然后建形。"
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s 插在这里"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: 光标下肢体有 1 个部件, 松开以检查"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: 在此连接"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: 检查后建形"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: 检查控制柄, 然后%s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: 移到网格或接口上"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: 此处无肢体, 使用默认形状。放置控制柄, 然后%s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: 无接口, 接到根骨骼"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: 替换、保留或取消"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: 姿态保持在 %.2f mm 与 %.2f 度以内"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "'%s' 有未保存的更改: 请先“编辑资产”再“保存资产”。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s' 是资产 (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(此处有 %d 根骨骼转折; “下一个”采用)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(此处有 1 根骨骼转折; “下一个”采用)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(在蒙皮到 %s 的网格上)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(目标: 仅选中网格)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", 距资产根部 %.0f mm"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", %d 个保留父级、不跟随"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", 已连接 %d 个部件"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", 已清除其姿态"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", 已插帧 %d"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", 已蒙皮"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", 网格未重新赋权重: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". 未绑定: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "1 个骨架资产未建形, 它的骨架已不存在"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "已建形 1 个资产"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "1 个资产仍待建形: 选择“从资产建形绑定”继续"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "1 个资产待处理"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "1 个资产待建形"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "1 个资产在 %s 上等待建形: 用“从资产建形绑定”编辑它"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "已选 1 根骨骼"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "1 个部件: 请检查"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "已丢弃 1 个待处理的骨架资产: 其物体已不存在"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "3D 视图 > 骨架编辑模式与姿态模式 > 工具架 > 绑定"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": %d 个待建形"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; 早先资产的 %d 根骨骼现在挂在新接口上"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "引导中的按钮, 同界面按钮: 按住时呈按下状态, 在其上松开鼠标才执行,\n拖出后不执行"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "垂在背后的链"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "单击骨骼端点添加"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "单击骨骼端点即设为关节"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "单击骨骼端点即设为关节或接口 (按侧栏所示的添加类型); 单击别处\n照常操作"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "单击骨骼端点即设为接口"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "单击拖动可选中光标下的控制柄并移动它"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "%s 中资产的副本: “保存骨架资产”会使它成为本文件的资产。"
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "内置资产 %s 的骨架副本: 修改后“保存骨架资产”。"
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "在任意处拖动移动所选控制柄, 不改变选择"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "存放自己骨架资产的文件夹: “保存到库”在此为每个资产写入一个 .blend (插件偏好设置中有同一选项)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "手或手指"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "手或手指插在这里"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "头部"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "头部是单独绘制的: 单击以加入"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "头或颈插在这里"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "腿"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "腿插在这里"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "腿的根在上端"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "末端为脚的肢体"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "末端为手的肢体"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "光标下比此值更粗的网格不视为肢体"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "有修改器给 %s 增加了几何体: 请先应用"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "拖到网格上的新资产控制柄会移到网格中央"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "内置资产: 复制后再修改"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "内置资产: 只读。“复制并编辑”会从中生成可编辑的骨架。"
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "脊柱是根: 不连接到任何东西。单击可让别的东西插入的关节"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "脊柱的根在下端"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "尾巴"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "尾巴插在这里"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "在此关节添加接口"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "从骨骼端点添加"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "添加接口"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "添加接口"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "校正"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "调整后建形即可查看"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "正在调整 %s"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "手臂"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "手臂插在这里"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "来自 %s 的骨架修改器"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "已放入绑定的资产: “保存骨架资产”会将其骨骼复制到新骨架。"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "已放入绑定的资产: 保存会将其骨骼复制到新骨架。"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "踝关节"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "踝部"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "任何接受它的资产"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "任意关节链"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "任意同类接口"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "其他"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "已应用 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "臂"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "手臂 (双骨 IK)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "手臂根"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "手臂接口"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "骨架 %s (编辑模式)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "骨架资产 (未建形)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "骨架资产引导"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "骨架资产引导按钮"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "骨架资产悬停"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "结束骨架资产悬停"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "骨架资产按键"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "骨架资产移动操控器"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "骨架资产已保存, 但: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "骨架资产已保存: 在骨架编辑模式的资产架上。用“测试放置”试用"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "骨架资产: %d 个关节, %s。"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "骨架资产: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "骨架资产: 拖动控制柄, 单击资产或部件"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "骨架资产"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "用来搭建绑定的骨架资产: 臂、腿和脊柱"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "询问"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "资产 '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "资产详情"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "资产详情 (未完成)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "资产详情: 已取消, 无任何更改"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "资产详情: 完成"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "资产详情: 已重做编辑"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "资产详情: 已撤销编辑 (剩 %d)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "资产详情: 无可重做"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "资产详情: 无可撤销 (没有剩余编辑)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "资产库文件夹"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "资产状态"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "资产: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "此骨架的资产 (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "此骨架上有资产等待建形: 请先建形或取消 (从资产建形绑定)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "将部件附到骨骼上"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "在此连接"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "连接到 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "返回"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "返回制作资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "返回制作资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "返回制作资产 (未完成)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "后退、下一步或跳过 (弯曲步骤中: 其余按建议保留, 进入连接步骤)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "资产详情之前"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "返回制作资产之前"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "建形之前"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "在建形之前"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "移除骨架资产之前"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "保存骨架资产之前"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "测试放置之前"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "编辑中"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "腹部"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "弯曲 %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "将链弯向另一侧"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "绑定网格"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "用自动权重将网格绑定到新骨骼"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "绑定已关闭: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "身体"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "仅骨骼"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "骨骼共用描述 ID (复制的骨骼?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "两条腿是一个部件: 切成两个部件, 再分别放置一条腿"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "框选"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "建形"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "建形"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "建形 %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "建形 (未完成)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "用从资产架拖到模型上的骨架资产建形绑定: 在 3D 游标处添加骨架, 或继续使用正在编辑、摆姿势或留有待处理资产的骨架"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "建形将部件附到骨骼上, 跨多根骨骼的部件用权重。可在工具设置右侧的“选项”中更改"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "建形用权重绑定网格。可在工具设置右侧的“选项”中更改"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "请先建形或取消在 %s 上等待的资产"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "建形将部件设为子级, 不用权重。可在工具设置右侧的“选项”中更改"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "建形绑定"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "建形绑定"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "从资产建形绑定"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "从资产建形绑定"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "在 %s 上从资产建形绑定"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "从资产建形绑定工具"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "从资产建形绑定: 将骨架资产从资产架拖到模型上"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "从资产建形绑定: 将资产从资产架拖到模型上, 调整控制柄, 建形 (再次单击切回选择工具)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "建形待处理的骨架资产, 并重建控制柄已移动的资产"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "建形即可查看"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "已建形 %s: %d 根骨骼"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "在放置的一侧建形; 名称随侧别改变"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "在中线建形一次: 无侧别"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "这里可以插入别的东西吗?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "取消"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "全部取消"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "全部取消"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "取消资产详情"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "取消拖动"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "已取消: %d 个未建形 (Ctrl+Z 可恢复)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "捕获"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "捕获图片"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "捕获图片"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "中心"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "中心"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "链"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "链的比例: 请检查"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "链, 三个肘"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "链, 两个肘"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "更改控制器跟随的空间。控制器在世界中的位置不变"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "检查资产, 写入骨架, 将骨架标记为带缩略图的资产: 资产架立即显示。不向磁盘写入任何内容"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "检查 %s 的关节, 然后建形 (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "胸部"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "胸部"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "胸部"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "清除图片"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "单击骨骼端点添加关节, 然后“保存资产”"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "单击骨骼端点, 然后保存"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "单击骨骼端点。Enter: 下一步   Backspace: 后退   Esc: 退出"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "单击关节: 资产在此连接。Shift+单击: 别的东西插在这里"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "单击视图中的图片"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "单击部件移出或加入。"
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "单击物体, 将其排除出父子设置或加入"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "单击连接处的关节"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "单击圆环保留%s, 或%s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "单击弯曲处"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "单击弯曲处"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "先单击弯曲处, 或跳过"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "单击弯曲处, 或连接处的关节"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "单击弯曲处: 第 %d 个, 共 %d 个"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "单击弯曲处: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "单击手臂起点"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "单击脚的起点"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "单击手的起点"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "单击膝盖位置"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "单击腿的起点"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "关闭"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "关闭资产详情, 关节作为草稿保留在骨架上 (“保存骨架资产”使其成为可放置的资产)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "关闭资产详情, 不保留其中所做的更改"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "松开起始按键时确认"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "无法写入 %s: %s。未作任何更改。"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: 吸附"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: 关闭吸附"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "默认"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "详情"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "详情 (保留)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "完成"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "完成"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "双击另一资产切换到它"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "双击切换到 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "拖拽"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "拖动控制柄移动关节 (Shift: 精细, %s, G: 移动所选)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "在任意处拖出方框选取图片, 松开即拍摄。    Esc 或右键单击: 取消"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "将骨架资产拖到接口或肢体上: 目标亮起, 松开即放到那里, 等待\n建形"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "将资产从资产架拖到模型上"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "拖入另一资产、调整控制柄或建形"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "拖动另一资产或控制柄"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "拖动另一资产, 或拖动 %s 的控制柄进行调整"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "拖动另一资产, 或单击一个"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "拖动另一资产, 或单击一个进行编辑"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "将骨架资产从资产架拖到模型上, 然后拖动控制柄并建形。\n双击另一资产切换; G 移动所选控制柄"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "继续拖动控制柄, 然后应用"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "继续拖动、调整或建形"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "从资产架拖一个到模型上"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "在每个可成为关节的骨骼端点上画点"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "画出资产将生成的骨骼线条"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "在控制柄旁显示名称"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "放置脊柱"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "放下、调整, 建形即可查看"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "放置点"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "放置测试中的资产: 单击肢体、接口或网格"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "将脊柱放到躯干部件上"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "复制骨骼 %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "复制并编辑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "复制并编辑"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "复制并编辑: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "边缘"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "边缘中点"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "编辑骨架资产"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "编辑骨架资产: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "编辑资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "编辑资产"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "“编辑资产”打开所选骨骼所属的资产。“保存到库”共享已保存的资产"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "编辑有资产等待建形的骨架"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "肘部"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "肘部"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "肘部"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "鼠标离开视图时结束悬停: 视图本身此时收不到事件, 否则工具提示或已打开的\n引导会一直停留"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Enter: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Enter: 完成   Esc: 取消   X: 移除所选关节"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: 返回制作资产"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: 翻转根    Esc: 取消"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: 翻转根端"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "面中点"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "按粗细在网格上查找肢体"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "在网格上查找躯干"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "查找器"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "精细"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "按其自身肢体适配"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "三个肘的 FK 链"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "两个肘的 FK 链"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "FK 到 IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "FK 到 IK"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "扁平"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "翻转弯曲"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "翻转根"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "翻转根端"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "翻转根端"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "已翻转"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "脚"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "用于下一个放置的资产"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "前臂"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "来自绑定"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "从接口 %s"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "来自此绑定"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "从列表中为所选关节命名"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "放弃 %d 个未建形的资产? Ctrl+Z 可恢复"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "放弃在 %s 上等待的资产?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "放弃未建形的内容: 待处理资产移除, 移动过的控制柄复位 (超过一个待处理时先询问)"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "恢复为根据关节绘制的图片"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "前往那里, 或取消它"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "前往那里, 或取消它们"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "前往"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "前往 %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "前往骨架"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "无法读取蜡笔和曲线: 请使用图片或网格部件"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "栅格 %g m"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "组"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "推测: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "根据 %d 个网格的组推测 (测量了合并副本)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "根据物体层级推测 (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "根据物体层级推测 (部件形状: 请检查)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "根据形状推测: 请检查"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "引导"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "引导步骤"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "引导步骤单击"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "引导步骤悬停"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "手"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "手部根"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "手部接口"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "手尖"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "手尖"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "手尖"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "头部根"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "高亮"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "高亮不透明度"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "髋部"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "髋部"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "髋部"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "髋接口 l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "髋接口 r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "髋、膝、踝、脚; IK 腿"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "臀部"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "臀部"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "臀部、两根脊柱骨和胸部, 带肩、髋、颈接口"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "高亮绘制的强度"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "IK 到 FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "IK 到 FK"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "尚未属于任何资产"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "在此文件中其缩略图使用骨架名称 %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "其图片已丢失或已更改"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "关节"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "关节 %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "关节 %r 绑定到骨骼 %r, 但该骨骼已不在骨架中。"
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "关节 %r 不在骨骼端点上。单击骨骼端点放置它。"
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "关节 %r: 骨骼 %r 不在资产的骨架中"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "关节 %s 已添加到 %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "关节 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "关节 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "关节 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "关节 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "关节 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "关节 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "关节 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "关节名称"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "关节名称"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "已放置关节"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "关节已放到 %s"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "关节 (%d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "维持"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "保留并警告"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "保留在资产中, 在建成的绑定中禁用并置空, 并给出提示"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "类型"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "类型"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "类型: %s   侧: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "膝盖"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "膝盖"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "膝盖"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "标签"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "退出"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "退出"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "退出引导步骤"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "退出引导步骤: 打开已填好答案的资产详情。不写入任何内容"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "不纳入建成的绑定"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "左右"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "左右 (名称随侧别改变) 或在中线建形一次"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "腿"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "腿 (双骨 IK, 脚部滚动)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "腿根"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "腿部接口"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "减少"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "减少弯曲"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "减少弯曲"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "高亮资产将建形到的目标"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "肢体"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "肢体"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "肢体 (%.0f cm) (父级为骨骼 %s)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "肢体半径上限"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "线条"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "载入图像"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "载入图片"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "未相连: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "用所选骨骼制作自己的骨架资产: 回答它在哪里弯曲"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "由此内置资产生成可编辑骨架 (按默认形状建形一次), 并打开该副本进行编辑"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "制作骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "制作骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "制作骨架资产工具"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "制作骨架资产: 将自己的骨骼做成资产架用的资产 (再次单击切回选择工具)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "制作资产"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "将肢体另一端设为根 (拖动时按 F)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "将肢体另一端设为根: 控制柄按相反顺序互换位置"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "将所选关节设为插头: 资产与绑定其余部分的连接点"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "在网格上量得"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "在网格上量得: 请检查 (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "在网格上量得: 请检查 (比此资产预期的更短或更粗)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "正在测量 %s..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "网格过密, 无法实时查找 (已访问 %d 个顶点)"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "网格中央"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "体积中央"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "镜像到另一侧"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "按原样镜像, 该处未读到肢体"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "镜像自 %s"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "定位点 %s 缺失, 资产 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "增加"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "增加弯曲"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "增加弯曲"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "自由移动"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "移动控制柄 / 框选"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "移动控制柄"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "移动关节"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "下移关节"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "上移关节"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "移动所选"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "移动所选"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "移动 FK 控制器, 使 FK 姿态匹配肢体当前姿态"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "移动 IK 控制器和极向目标, 使 IK 姿态匹配 FK 姿态"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "在链的顺序中上移或下移关节"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "用鼠标移动所选控制柄。X、Y、Z: 沿单轴。单击或 Enter 确认, Esc 取消"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "命名, 然后保存 (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "命名, 然后“保存骨架资产” (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "所选关节的名称: 可输入任意文字, 或从列表中选取"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "%s 的名称"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "最近的骨骼"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "脊柱最近的骨骼"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "颈根"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "颈根"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "颈部接口"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "新骨架"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "新资产"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "新资产 '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "从 %s 新建资产"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "新资产: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "下一个"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "否"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "没有可在其中镜像的骨架"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "未设置资产库文件夹 (.blend 旁的文件夹需先保存文件)。请在侧栏“绑定”标签页选择。未写入任何内容。"
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "没有可放置的资产"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "上面还没有资产"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "没有形变骨骼: 资产可以建形, 但无法单独给网格蒙皮。"
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "未选择图像文件"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "未找到肢体 (%d 个顶点的区域没有中心线)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "从此接口未找到肢体"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "此处未找到肢体: 请放置关节。建形会绑定网格"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "此处未找到肢体: 请放置关节。建形只生成骨骼"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "此处无肢体: 区域扩展到了整个网格 (超过 %d %%)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "此处无肢体: 光标下的表面是开放的, 或比肢体粗"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "光标下没有肢体或接口: 未建形任何内容"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "光标下没有肢体"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "物体 %r 不在 %s 中"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "肢体中没有部件: 单击一个"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "没有插头: 请标记资产与绑定其余部分连接的关节 (通常是第一个)。"
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "不查找: 仅接口和默认形状"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "接口附近没有表面"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "此处无躯干: 区域只有 %d 个顶点"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "此处无躯干: 区域仅高 %.0f cm"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "此处无躯干: 光标下的表面是开放的, 或比躯干细或粗"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "没有可拍摄图片的窗口"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "无"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "暂无"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "未镜像: 另一侧没有绘制任何内容"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "无 (根)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "未建形任何内容: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "无任何更改"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "光标下未找到任何内容: 使用资产默认形状, 请放置它"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "光标下没有可读取的内容: 放到角色的某个部件上"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "无可建形: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "无可建形: 网格已绑定到 %s: 请放到接口上"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "无可建形: 此资产的构建器是节点图, 在此版本中仅为挂接点"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "无可建形: 此绑定已有脊柱"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "控制柄没有可重做的操作"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "控制柄没有可撤销的操作"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "未保存任何内容: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "弯曲数量"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "关"
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "开"
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "增减一处弯曲"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "在状态栏显示一行, 由操作项之外的代码调用"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "此处一张图片含多个肢体: 将手臂切成独立部件"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "此处一张图片含多个肢体: 将腿切成独立部件"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "整个角色是一张图片: 躯干须是独立部件"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "此处只有一小块部件, 没有相连内容: 放到大腿或小腿上"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "此处只有一小块部件, 没有相连内容: 放到上臂或前臂上"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "重新打开骨架资产详情: 本文件制作的、资产库文件中的或放入绑定的 (内置资产以只读打开)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "其他"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "建成的绑定会移除外部引用。"
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "建成的绑定中外部引用保持为空并禁用 (绝不在目标绑定中按名称查找)。"
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "将物体设为骨骼的子级"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "将物体 (或扁平部件) 设为新骨骼的子级"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "设骨骼为父级"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "父级: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "父级设为骨骼 %s, 骨架 %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "骨盆"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "骨盆"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "点选 (两次: 另一资产)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "选取一个关节"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "选取“从资产建形绑定”并编辑活动骨骼所属资产"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "图片: 下次保存时根据关节绘制"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "放置骨架资产"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "按制作时的比例沿任意链放置关节"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "插头"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "插头"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "插入到"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "绑定摆姿势"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "仅属性, 且仅在工具工作时: 操作项在工具架中"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "仅属性: 正在制作的资产及其关节列表, 以及此骨架的资产"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "仅属性: 操作项在工具架和“姿态”菜单中"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "根据此绑定建议"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "根据此绑定建议"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "建议位置"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "建议值: 请检查"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "在所选关节上放置接口: 先询问类型和侧别"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "撤回资产详情的上一次编辑 (有独立历史; 打开期间不影响文件的撤销)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "撤回上一步控制柄操作 (有内容等待建形时, 工具保留自己的历史)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "将活动骨架资产也放到另一侧: 沿骨架中线镜像, 扁平角色沿自身中线。与放置一样等待建形"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "不允许的配方表达式: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "重做资产步骤"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "重做控制柄步骤"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "重做撤回的控制柄步骤"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "重做被 Ctrl+Z 撤回的资产详情步骤"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "已重做"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "资产之外的引用"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "松开不放置任何内容"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "松开放置默认形状"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "移除骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "移除骨架资产 (未完成)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "移除资产"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "移除活动骨架资产"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "从资产中移除所选关节或接口 (骨骼保留)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "移除它们"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "已移除 %s"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "替换 %d 个父级? 保留的部件将不跟随"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "替换 1 个父级? 保留的部件将不跟随"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "替换父级? 保留的部件将不跟随"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "报告"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "肋部"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "绑定"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "绑定 '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "从资产生成绑定"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "绑定套件资产控制柄"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "绑定套件"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "根"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "根在靠身体一端"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "根在靠骨架其余部分一端"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "根在靠接口一端"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "根在更靠中线的一端 (梢朝外)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "根在较高一端 (梢朝下)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "根骨骼 %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "旋转视图"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "保存骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "保存骨架资产"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "保存骨架资产 (未完成)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "按这些答案保存骨架资产; 之后“测试放置”在工具设置中"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "保存资产"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "请先将骨架保存为骨架资产。"
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "保存骨架资产: 完成正在制作的资产, 或打开活动已建形资产的详情 (名称、关节) 以保存到资产架"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "保存到库"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "已保存"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "选择一根骨骼"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "选择骨架资产的一根骨骼"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "选择资产骨骼"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "选择资产骨骼"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "选择资产的骨骼"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "选择此资产的骨骼"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "选择要做成资产的骨骼"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "选择此关节或接口"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "设为插头"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "设置关节名称"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "多个物体"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "多个物体: 各自单独蒙皮, 权重不在它们之间共享"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "形状"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+单击: 下一段。"
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: 精细"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "小腿"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "肩部"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "肩部"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "肩部"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "肩接口 l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "肩接口 r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "肩、一个肘、腕; IK 臂"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "在所选控制柄上显示移动箭头"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "在视图底部显示带按钮的下一步提示栏"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "显示鼠标下的位置"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "显示在此单击的效果"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "侧别"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "一堆部件不提供蒙皮: 改为刚性设父级"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "跳过"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "吸附"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "将拖动的控制柄吸附到接口、关节和网格中央。拖动时按 Ctrl 反转"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "吸附拖动的控制柄: %s。拖动时按住 Ctrl 可%s。\n吸附到 %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "FK 吸附到 IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "FK 吸附到 IK"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "拖动控制柄时吸附"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "IK 吸附到 FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "IK 吸附到 FK"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "吸附关闭"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "先吸附要切换到的模式的控制器, 再切换。姿态不会跳变"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "已吸附到 %s"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "吸附: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "接口"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "接口"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "接口 %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "已在 %s 上添加接口"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "接口位于 %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "接口位于 %s: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "在此放接口"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "此处为接口"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "接口类型"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "接口侧别"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "接口: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "接口: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "接口: 供其他插入"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "接口 (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "接口、关节和网格中央。程序的磁铁会添加它自己的吸附目标"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "某物"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "可以有东西插到此关节"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "本文件中另有内容名为 %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "空间"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "空间 %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "脊柱"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "脊柱"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "脊柱 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "脊柱 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "脊柱 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "脊柱 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "开始"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "从所选骨骼开始新资产"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "由按钮启动而非拖动: 之后单击放置资产"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "第 %d 步, 共 %d 步"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "步长 %g m"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "表面"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "切换 IK/FK (保持姿态)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "切换父级 (保持姿态)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "切换到 FK"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "切换到 FK (保持姿态)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "切换到 FK (保持姿态)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "切换到 IK"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "切换到 IK (保持姿态)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "切换到 IK (保持姿态)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "尾巴"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "尾巴 %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "尾巴 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "尾巴 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "尾巴 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "尾巴 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "尾巴 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "尾根"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "尾根"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "尾部根"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "尾部接口"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "尾尖"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "尾尖"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "拍摄资产图片: 在窗口任意处拖出方框, 松开即拍摄 (Esc 或右键单击:\n取消)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "撤去测试内容 (其骨骼、权重和集合), 回到中断处的“制作骨架资产”"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "目标: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "目标: 仅选中网格 (光标下的网格未被选中)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "测试放置"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "测试放置"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "测试放置已结束"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "已移除 '%s' 的测试"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "正在测试资产 '%s'"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "答案决定关节名称并建议其位置"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "骨架没有骨骼。"
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "骨架已不存在"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "骨架的根骨骼"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "资产 %r 不是骨架"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "资产 %r 已不在此文件中"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "找不到制作 %s 所用的资产: 未镜像"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "此处无法建形该资产, 未作任何更改。换肢体上的另一处试试, 或先应用网格的修改器 (详情见系统控制台)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "%r 上的资产数据已损坏, 无法读取; 请从骨架副本重新制作资产"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "资产有 %d 个关节: 至少需要三个 (根、弯曲处和梢) 才能放置。"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "资产有 %d 个关节: 至少需要三个 (根、弯曲处和梢) 才能放置。"
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "资产没有构建器 (骨架、配方或节点图)。"
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "资产还没有关节。单击某根骨骼的端点添加。"
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "资产没有名称。请在资产详情中命名。"
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "该资产是角色的根"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "资产在资产架中的名称"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "资产自身形状位于游标处: 请放置它"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "正在编辑的骨架的资产: 选取一个即选中其骨骼"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "角色的骨架"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "之前保存的副本 (%s) 已被更改或正在使用: 予以保留"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "光标不在任何面上"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "该文件将被此资产替换。"
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "节点图构建器在此版本中仅为挂接点: 不会由它构建任何内容。"
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "节点图构建器未指定节点树。图资产自带节点树: 请在构建器数据中设置树的名称。"
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "头部并入"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "头部移出"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "两个骨架资产工具的按键"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "资产插头插入的接口类型"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "此资产连接到的接口类型"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "资产在绑定中获得的标签 (Arm.L、Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "腿压在或跨过身体中线 (相贴的大腿被当成一条腿): 此处无腿"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "未在此网格上测量肢体"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "关节和接口列表在侧栏“绑定”标签页中"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "无法测量网格: 重构网格失败。应用其修改器或清理后重试"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "网格数据来自库"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "网格数据被 %d 个物体共用"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "网格没有顶点: 没有可测量的内容"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "网格未绑定: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "网格未绑定: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "网格已蒙皮到此骨架"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "名称和图片也在侧栏中。Enter: 保存资产"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "资产架上骨架资产的名称"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "另一条链无法精确呈现此姿态: 偏差最多 %.1f mm 和 %.1f 度"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "根据关节绘制的图片会随“保存资产”恢复"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "插头不接受任何接口类型。请选择资产插入哪些接口。"
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "插头关节 %r 已不在关节之列。请重新标记插头。"
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "程序自身的吸附目标, 其磁铁已开启"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "射线未击中任何网格"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "无法读取 %s 上的记录"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "绑定的根骨骼 (没有脊柱)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "绑定的共用根骨骼; 之前建形的资产移到其接口上"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "根离放置处很远"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "根位于身体中线上"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "角色的根: 臀部到颈部"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "肩部是较低一端"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "接口所在的身体侧别"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "接口 %r 没有类型。"
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "接口 %r 所在关节已被移除。请移除该接口或将其放到另一关节。"
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "目标缩放不均匀 (%.3f, %.3f, %.3f): 资产约束在世界空间运作, 会拉伸。请先应用目标的缩放 (Ctrl+A, 缩放)。"
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "躯干保留"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "写出的文件不含该资产"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "这些骨骼已是资产 '%s': 保存会替换其关节, “编辑资产”保留它们"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "这些控制柄和骨骼属于正在制作的资产 (建形的控制柄为黄色)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "较粗一端"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "大腿"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "此资产暂时无法放到扁平角色上"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "此资产已有另一侧"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "此资产由配方构建: 以只读打开。"
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "此资产为只读。请先用“复制并编辑”。"
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "此资产指向自身之外"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "此资产由更新版本的套件制作 (协议版本 %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "此扁平部件正以侧边对着视线: 放到朝向你的部件上, 或旋转视图直到画面正对你"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "此图资产只建形整个骨架: 不提供接口或现有绑定作为目标。"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "这是背景: 放到角色的部件上"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "这是背景: 放到躯干上"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "这是身体: 放到腿部件上"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "这是身体: 放到手臂部件上"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "此类型"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "此网格已有权重%s: 蒙皮会添加新骨骼的组和一个骨架修改器; 旧权重保留, 网格保留父级 (无父级的网格归到新绑定下)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "此网格有镜像修改器: 绑定只会形变原始半边。请先应用该修改器 (或在已应用的副本上建形)"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "此网格不是封闭外皮: 自动权重会很乱"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "此网格不在套件假定的坐标系中 (Z 向上, 肩沿 X, 面向 -Y): 两肩沿 X 相距 %.0f cm, 沿 Y %.0f cm, 沿 Z %.0f cm。请旋转物体, 而非其数据"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "此部件已跟随一个骨架资产: 放到另一部件上"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "此部件已在 %s 中: 在那里单击移出, 或移除该肢体 (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "此绑定已有脊柱"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "此躯干已跟随一个骨架资产"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "尽管网格在另一端与身体相连"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "尽管名称显示并非如此"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "尽管另一端更粗"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "按状态给属于资产的骨骼着色: 已保存、有未保存更改、编辑中 (制作骨架资产)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "转 FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "转 FK"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "转 IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "转 IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "到库"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "到网格中央"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "脚尖"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "脚尖"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "脚尖"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "对躯干而言过长 (%.0f cm, 预期约 %.0f cm): 区域中含有腿或臂%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "对此资产而言过长 (%.0f cm): 是另一肢体、躯干或整个身体"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "对躯干而言过短 (%.0f cm, 预期约 %.0f cm): 是肢体或头部的一块%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "对此资产而言过短 (%.0f cm): 是手或脚之类的末端部件; 未及其上的肢体"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "从此接口出发过短 (%.0f cm): 肢体伸进接口, 而非向外。按 F 调转"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "对肢体而言过粗 (半径中位数 %.0f cm)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "躯干: 请检查"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "层级"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "躯干"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "躯干"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "试用资产: 放入单独的测试骨架 (单击肢体、接口或网格)。“返回制作资产”撤去测试"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "将自己的骨骼做成资产架用的骨架资产。\n选择骨骼后“起始”: 它是什么、在哪弯曲、什么插入、名称和图片"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "已掉头: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "已掉头: %s, %s。请检查"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "调整"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "两个关节同名 (%s)。请重命名一个。"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "撤销资产步骤"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "撤销控制柄步骤"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "已撤销 (剩 %d)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "未保存的更改"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "上臂"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "使用图像文件作为资产图片"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "顶点"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "带权重的顶点组"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "腰部"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "待处理的骨架资产无法存入文件: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "待处理的骨架资产: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "这是什么?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "这是什么?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "这是什么? 单击图片, 或按 Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "这是什么? 答案决定关节名称并建议其位置"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "缺少什么"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "什么插入此接口"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "资产是什么: 关节的候选名称及所用查找器随类型而定"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "滚轮: 变体"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "它连接在哪里? 单击关节 (现为%s)。Shift+单击: 别的东西插在这里"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "放置时用哪种查找把资产放到网格上"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "放置时建形的资产变体 (拖动时用鼠标滚轮切换)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "腕部"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "腕部"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "腕部"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "将资产以 <name>.blend 写入资产库文件夹。仅在询问后且文件中存的是此资产时才替换"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: 轴向"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: 移除 %s"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "是"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "自己的骨架资产: “保存到库”为每个资产向此文件夹写入一个 .blend, 资产架会列出它们"

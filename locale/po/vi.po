@@ -184988,3 +184988,3708 @@ msgstr "Độ xoay cơ bản của đầu cọ quanh tâm của nó\nPhím tắt
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Độ xoay của kết cấu stencil\nPhím tắt trong bản đồ phím mặc định: Ctrl + kéo chuột phải\nPhím tắt kết cấu mặt nạ trong bản đồ phím mặc định: Ctrl + Alt + kéo chuột phải"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (phích cắm)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (bộ công cụ giả định hệ trục riêng của đối tượng: Z hướng lên, hai vai dọc theo X, mặt hướng -Y; không nhận ra khung lưới bị xoay trong dữ liệu)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (các bước của bạn được giữ lại)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " từ %s"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% cạnh hở (không phải bề mặt kín)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "%d tài sản khung rối chưa được xây, khung rối của chúng đã mất"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "Đã xây %d tài sản"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "%d tài sản vẫn đang chờ, chưa xây: chọn Xây Giàn từ Tài Sản để tiếp tục"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "%d tài sản đang chờ Xây Dựng trên %s: sửa bằng Xây Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "%d tài sản đang chờ"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "%d tài sản chờ Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "%d chỗ uốn"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "%d xương có phụ huynh nằm ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d xương không thuộc chi thể này và sẽ được lưu cùng. Hiện tại mỗi tài sản chỉ một chi thể."
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d xương không thuộc chi thể này và sẽ được lưu cùng. Hiện tại mỗi tài sản chỉ một chi thể."
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "%d xương có phụ huynh nằm ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "Đã chọn %d xương"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "%d ràng buộc trỏ tới xương ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "%d ràng buộc trỏ tới xương ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d mục không đọc lại được (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d điều vận đọc độ dài của xương: giá trị lúc tạo không đổi theo khi tài sản được khớp lại (%s)."
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "%d biến điều vận đọc xương ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "%d biến điều vận đọc xương ngoài tài sản này: %s."
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "%d điều vận đọc độ dài của xương: giá trị lúc tạo không đổi theo khi tài sản được khớp lại (%s)."
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "Đã gán trọng số cho %d mảnh rời"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "Đã gán phụ huynh cho %d đối tượng"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "%d mảnh"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "%d mảnh: vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "đã bỏ %d tài sản khung rối đang chờ: các đối tượng đã mất"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r không phải tài sản khung rối (không có dữ liệu tài sản)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  đã đổi"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  chưa xây"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: mô hình đứng lệch %.0f cm so với giữa khung rối"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f cm, gốc: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (đã đổi)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (chưa xây)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (hoặc nhấp vào vòng tròn để giữ)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s đã tồn tại. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s và %s ở cùng một chỗ. Hãy đặt một cái lên đầu xương khác."
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s đã gắn vào %s"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "Không thể đọc %s như tập tin Blender. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s Nhấp một hình ở trên, hoặc Esc để thoát"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s đã tồn tại. Ghi đè?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s được khớp theo chi thể riêng: mô hình hai bên không giống nhau"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s được khớp theo chi thể riêng: mô hình bị xoay so với khung rối"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "%s đã có bên kia"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "%s không có bên kia"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "%s không có bên kia: Đối Xứng sang Bên Kia sẽ thêm"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s đang chứa tài sản '%s', được giữ nguyên. Hãy đổi tên tài sản."
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s vào"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s là một thư mục. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s giờ là tài sản khung rối: đã có trên kệ"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s đã xây và giữ nguyên gốc"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s được xây từ công thức có sẵn: Bắt Đầu Tài Sản Mới từ Xương Đã Chọn để tạo của riêng bạn"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s bị bỏ ra"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s được liên kết từ tập tin khác: hãy tạo ghi đè thư viện trước"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s không phải tập tin tài sản khung rối, được giữ nguyên. Hãy đổi tên tài sản."
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s giờ ở phân đoạn %d"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s nằm ở giữa mô hình: không có bên kia"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s là tài sản đang hoạt động"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s là tập tin đang mở: hãy lưu bằng Lưu. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s đã có sẵn ở bên kia"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s được giữ nguyên chỗ"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "Đã đối xứng %s"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s chưa đối xứng: không tìm thấy chi thể ở bên kia"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s trên %s - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s ra"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "Đã xóa %s (Ctrl+Z để lấy lại)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s sẽ đi theo xương"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f cm: %s. Thả ra để điều chỉnh"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s. Ctrl+Z: trở về các tài sản đang chờ"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: đã di chuyển %d xương"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: %d mảnh của chi thể dưới con trỏ, thả ra để kiểm tra"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s và %s trùng một điểm. Di chuyển một cái rồi áp dụng."
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s và %s trùng một điểm. Di chuyển một cái rồi xây."
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: 1 mảnh của chi thể dưới con trỏ, thả ra để kiểm tra"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: gắn vào đây"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: kiểm tra, rồi Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: kiểm tra các tay cầm, rồi %s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: di chuyển lên khung lưới hoặc ổ cắm"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: không có chi thể ở đây, dùng hình mặc định. Đặt các tay cầm, rồi %s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: không có ổ cắm, gắn vào xương gốc"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: Thay Thế, Giữ hoặc Hủy"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: tư thế được giữ trong khoảng %.2f mm và %.2f độ"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "'%s' có thay đổi chưa lưu: hãy Sửa Tài Sản rồi Lưu Tài Sản trước. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s' là một tài sản (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(%d xương bẻ ở đó; Tiếp Theo sẽ lấy)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(1 xương bẻ ở đó; Tiếp Theo sẽ lấy)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(trên khung lưới đã gắn da vào %s)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(mục tiêu: chỉ các khung lưới được chọn)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", cách gốc tài sản %.0f mm"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", %d mục giữ phụ huynh cũ và không đi theo"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", đã gắn %d mảnh"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", tư thế đã bị xóa"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", đã đặt khóa %d"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", đã gắn da"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", khung lưới không được gán trọng số lại: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". Chưa kết buộc: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "1 tài sản khung rối chưa được xây, khung rối của nó đã mất"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "Đã xây 1 tài sản"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "1 tài sản vẫn đang chờ, chưa xây: chọn Xây Giàn từ Tài Sản để tiếp tục"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "1 tài sản đang chờ"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "1 tài sản chờ Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "1 tài sản đang chờ Xây Dựng trên %s: sửa bằng Xây Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "Đã chọn 1 xương"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "1 mảnh: vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "đã bỏ 1 tài sản khung rối đang chờ: các đối tượng đã mất"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "Khung Nhìn 3D > Chế Độ Biên Soạn và Chế Độ Tư Thế của Khung Rối > Kệ Công Cụ > Giàn Điều Khiển"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": %d chờ Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; %d xương của tài sản trước giờ treo vào các ổ cắm mới"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "một nút của dẫn hướng, như nút trên giao diện: lún khi giữ, thao tác chạy khi thả chuột\ntrên nút, không chạy khi kéo ra ngoài"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "Một chuỗi treo sau lưng"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "Nhấp đầu xương để thêm"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "Nhấp vào đầu xương biến nó thành khớp nối"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "Nhấp đầu xương biến nó thành khớp nối hoặc ổ cắm (theo thanh bên ghi sẽ thêm); nhấp chỗ khác\nthì làm như bình thường"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "Nhấp vào đầu xương biến nó thành ổ cắm"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "Nhấp kéo sẽ chọn tay cầm dưới con trỏ và di chuyển nó"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "Bản sao của tài sản trong %s: Lưu Tài Sản Khung Rối để biến nó thành tài sản của tập tin này."
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "Bản sao dạng khung rối của tài sản có sẵn %s: sửa nó, rồi Lưu Tài Sản Khung Rối."
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "Kéo ở bất cứ đâu sẽ di chuyển tay cầm đã chọn và không đổi vùng chọn"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "Thư mục cho tài sản khung rối của riêng bạn: Lưu vào Thư Viện ghi mỗi tài sản một tệp .blend ở đây (tùy chọn trình bổ sung có cùng thiết lập)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "bàn tay hoặc ngón tay"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "bàn tay hoặc ngón tay cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "đầu"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "đầu được vẽ riêng: nhấp để thêm"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "đầu hoặc cổ cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "chân"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "chân cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "gốc của chân là đầu trên"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "Chi thể kết thúc bằng bàn chân"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "Chi thể kết thúc bằng bàn tay"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "Khung lưới dưới con trỏ dày hơn mức này không được coi là chi thể"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "một bộ điều chỉnh thêm hình học vào %s: hãy áp dụng trước"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "Tay cầm của tài sản mới kéo trên khung lưới sẽ vào giữa nó"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "Tài sản có sẵn: hãy Nhân Đôi để sửa"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "Tài sản có sẵn: chỉ đọc. Nhân Đôi để Sửa sẽ tạo khung rối sửa được."
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "Cột sống là gốc: không gắn vào đâu. Nhấp một khớp để cho thứ khác cắm vào đó"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "gốc của cột sống là đầu dưới"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "đuôi"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "đuôi cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "Thêm ổ cắm ở khớp này"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "Thêm từ Đầu Xương"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "Thêm Ổ Cắm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "Thêm Ổ Cắm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "Điều Chỉnh"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "Chỉnh, Xây Dựng để xem"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "đang chỉnh %s"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "cánh tay"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "cánh tay cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "một bộ điều chỉnh Khung Rối từ %s"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "Tài sản đã thả vào giàn: Lưu Tài Sản Khung Rối sao chép xương của nó sang khung rối mới."
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "Tài sản đã thả vào giàn: Lưu sao chép xương của nó sang khung rối mới."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "Mắt Cá Chân"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "mắt cá chân"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "bất kỳ tài sản nào nhận nó"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "Chuỗi khớp nối bất kỳ"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "Ổ cắm bất kỳ cùng loại"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "Mọi thứ khác"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "Đã áp dụng %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "Cánh Tay"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "Cánh tay (IK hai xương)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "Gốc Cánh Tay"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "Ổ Cắm Cánh Tay"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "khung rối %s (Chế Độ Biên Soạn)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "Tài Sản Khung Rối (chưa xây)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "Dẫn hướng tài sản khung rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "Nút Dẫn Hướng Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "Rê Chuột Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "Kết Thúc Rê Chuột Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "Phím Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "Gizmo di chuyển Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "Đã lưu tài sản khung rối, nhưng: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "Đã lưu tài sản khung rối: có trên kệ trong Chế Độ Biên Soạn Khung Rối. Thả Thử để thử"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "Tài sản khung rối: %d khớp nối, %s."
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "Tài Sản Khung Rối: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "Tài Sản Khung Rối: kéo tay cầm, nhấp một tài sản hoặc một mảnh"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "Các tài sản khung rối để dựng giàn: cánh tay, chân và cột sống"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "Hỏi"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "Tài sản '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "Chi Tiết Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "Chi Tiết Tài Sản (chưa xong)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "Chi tiết tài sản: đã hủy, không đổi gì"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "Chi tiết tài sản: xong"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "Chi tiết tài sản: đã làm lại chỉnh sửa"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "Chi tiết tài sản: đã hoàn tác chỉnh sửa (còn %d)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "Chi tiết tài sản: không có gì để làm lại"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "Chi tiết tài sản: không có gì để hoàn tác (hết chỉnh sửa)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "Thư mục thư viện tài sản"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "Trạng thái tài sản"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "tài sản: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "Tài sản của khung rối này (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "Khung rối này có tài sản chờ Xây Dựng: hãy Xây Dựng hoặc Hủy trước (Xây Giàn từ Tài Sản)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "Gắn mảnh vào xương"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "Gắn vào đây"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "gắn vào %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "Quay Lại"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "Quay lại Tạo Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "Quay Lại Tạo Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "Quay Lại Tạo Tài Sản (chưa xong)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "Quay Lại, Tiếp Theo hoặc Bỏ Qua (ở chỗ uốn: giữ đề xuất cho phần còn lại và sang bước gắn)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "Trước Chi Tiết Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "Trước Khi Quay Lại Tạo Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "Trước Khi Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "trước khi xây"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "Trước Khi Xóa Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "Trước Khi Lưu Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "Trước Khi Thả Thử"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "đang sửa"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "bụng"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "Chỗ uốn %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "Uốn chuỗi sang phía bên kia"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "Kết buộc khung lưới"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "Kết buộc khung lưới vào xương mới bằng trọng số tự động"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "Kết buộc đang tắt: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "thân"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "chỉ xương"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "Các xương dùng chung id mô tả (xương bị sao chép?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "hai chân là một mảnh: cắt thành hai mảnh, rồi thả Chân lên từng mảnh"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "Chọn hộp"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "Xây Dựng"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "Xây %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "Xây Dựng (chưa xong)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "Xây giàn từ các tài sản khung rối kéo từ kệ tài sản lên mô hình: thêm khung rối tại con trỏ 3D, hoặc tiếp tục với khung rối đang sửa, đang tạo tư thế hay còn tài sản đang chờ"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "Xây Dựng gắn các mảnh vào xương, mảnh trải qua nhiều xương thì dùng trọng số. Đổi ở Các Tùy Chọn, bên phải thiết lập công cụ"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "Xây Dựng kết buộc khung lưới bằng trọng số. Đổi ở Các Tùy Chọn, bên phải thiết lập công cụ"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "Trước hết hãy Xây Dựng hoặc Hủy các tài sản đang chờ trên %s"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "Xây Dựng gán phụ huynh cho các mảnh, không trọng số. Đổi ở Các Tùy Chọn, bên phải thiết lập công cụ"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "Xây Giàn Điều Khiển"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "Xây Giàn Điều Khiển"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "Xây Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "Xây Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "Xây Giàn từ Tài Sản trên %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "Công Cụ Xây Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "Xây Giàn từ Tài Sản: kéo một tài sản khung rối từ kệ lên mô hình"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "Xây Giàn từ Tài Sản: kéo tài sản từ kệ lên mô hình, chỉnh tay cầm, Xây Dựng (nhấp lần nữa để về công cụ Chọn)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "Xây các tài sản khung rối đang chờ, và xây lại những cái đã xây có tay cầm bị di chuyển"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "Xây Dựng để xem"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "Đã xây %s: %d xương"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "xây ở bên được thả vào; tên đổi theo bên"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "xây một lần ở giữa: không có bên"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "Có thứ gì cắm được vào đây không?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "Hủy"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "Hủy Tất Cả"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "Hủy Tất Cả"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "Hủy Chi Tiết Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "Hủy kéo"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "Đã hủy: %d chưa xây (Ctrl+Z để lấy lại)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "Nắm Bắt"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "Chụp Hình"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "Chụp Hình"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "Tâm"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "Tâm"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "Móc Nối Dây Chuyền"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "tỉ lệ chuỗi: vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "Chuỗi, ba khuỷu"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "Chuỗi, hai khuỷu"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "Đổi không gian mà điều khiển đi theo. Điều khiển giữ nguyên vị trí trong thế giới"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "Kiểm tra tài sản, ghi vào khung rối, đánh dấu khung rối là tài sản kèm hình ô: kệ hiển thị ngay. Không ghi gì ra đĩa"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "Kiểm tra khớp nối của %s, rồi Xây Dựng (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "Ngực"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "Ngực"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "ngực"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "Xóa Hình"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "Nhấp đầu xương để thêm khớp, rồi Lưu Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "Nhấp đầu xương, rồi Lưu"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "Nhấp đầu xương. Enter: Tiếp   Trở Lùi: Quay lại   Esc: thoát"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "Nhấp một khớp: tài sản gắn vào đó. Shift+nhấp: thứ khác cắm vào đó"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "Nhấp một hình trong khung nhìn"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "Nhấp một mảnh để bỏ ra hoặc đưa vào."
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "Nhấp một đối tượng để bỏ khỏi việc gán phụ huynh, hoặc đưa vào"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "Nhấp khớp mà nó gắn vào"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "Nhấp vòng tròn để giữ %s, hoặc %s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "Nhấp chỗ nó uốn"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "nhấp chỗ nó uốn"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "Trước hết nhấp chỗ nó uốn, hoặc Bỏ Qua"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "Nhấp chỗ nó uốn, hoặc khớp mà nó gắn vào"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "Nhấp chỗ nó uốn: chỗ uốn %d trên %d"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "Nhấp chỗ nó uốn: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "nhấp chỗ cánh tay bắt đầu"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "nhấp chỗ bàn chân bắt đầu"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "nhấp chỗ bàn tay bắt đầu"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "nhấp chỗ đầu gối"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "nhấp chỗ chân bắt đầu"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "Đóng"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "Đóng chi tiết tài sản và giữ khớp nối trên khung rối dạng nháp (Lưu Tài Sản Khung Rối biến nó thành tài sản thả được)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "Đóng chi tiết tài sản mà không giữ thay đổi đã làm"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "Xác nhận khi thả nút đã bắt đầu"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "Không ghi được %s: %s. Chưa đổi gì cả."
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: bắt dính"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: tắt bắt dính"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "mặc định"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "chi tiết"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "chi tiết (đã giữ)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "Xong"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "Xong"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "Nháy đúp tài sản khác để chuyển sang"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "Nháy đúp để chuyển sang %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "Kéo Rê"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "Kéo tay cầm để di chuyển khớp (Shift: tinh chỉnh, %s, G: di chuyển mục đã chọn)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "Kéo một hình vuông ở bất kỳ đâu làm hình, thả để chụp.    Esc hoặc nhấp phải: hủy"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "Kéo tài sản khung rối lên ổ cắm hoặc chi thể: mục tiêu sáng lên, thả ra sẽ đặt tài sản ở đó, sẵn sàng\nXây Dựng"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "Kéo một tài sản từ kệ lên mô hình"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "Kéo tài sản khác, chỉnh tay cầm, hoặc Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "Kéo tài sản khác, hoặc tay cầm"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "Kéo tài sản khác, hoặc tay cầm của %s để chỉnh"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "Kéo tài sản khác, hoặc nhấp một cái"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "Kéo tài sản khác, hoặc nhấp một cái để làm việc"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "Kéo tài sản khung rối từ kệ lên mô hình, rồi kéo tay cầm và Xây Dựng.\nNháy đúp tài sản khác để chuyển; G di chuyển tay cầm đã chọn"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "Kéo thêm tay cầm, rồi Áp Dụng"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "Kéo thêm, chỉnh, hoặc Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "Kéo một cái từ kệ lên mô hình"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "Vẽ chấm trên mỗi đầu xương có thể thành khớp"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "Vẽ đường của các xương tài sản sẽ xây"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "Vẽ tên cạnh tay cầm"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "thả một Cột Sống"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "thả, chỉnh, Xây Dựng để xem"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "điểm thả"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "Thả tài sản đang thử: nhấp một chi thể, ổ cắm hoặc khung lưới"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "thả cột sống lên mảnh thân mình"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "xương trùng %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "Nhân Đôi để Sửa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "Nhân Đôi để Sửa"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "Nhân Đôi để Sửa: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "cạnh"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "giữa cạnh"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "Sửa Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "Sửa Tài Sản Khung Rối: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "Sửa Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "Sửa Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "Sửa Tài Sản mở tài sản chứa xương đã chọn. Lưu vào Thư Viện để chia sẻ tài sản đã lưu"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "Sửa khung rối có tài sản chờ Xây Dựng"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "Khuỷu Ống"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "Khuỷu Ống"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "khuỷu tay"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "Kết thúc rê khi chuột rời khung nhìn: lúc đó khung nhìn không nhận sự kiện, nên chú thích hoặc\ndẫn hướng đã mở sẽ bị kẹt lại"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Enter: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Enter: Xong   Esc: Hủy   X: xóa khớp đã chọn"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: Quay lại Tạo Tài Sản"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: đảo gốc    Esc: hủy"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: đảo đầu gốc"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "giữa mặt"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "Tìm chi thể trên khung lưới theo độ dày"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "Tìm thân mình trên khung lưới"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "Bộ Tìm"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "Tinh Chỉnh"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "đã khớp theo chi thể riêng"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "Chuỗi FK ba khuỷu"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "Chuỗi FK hai khuỷu"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "FK sang IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "FK sang IK"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "phẳng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "Đảo Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "Đảo Gốc"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "Đảo Đầu Gốc"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "Đảo đầu gốc"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "đã đảo"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "bàn chân"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "Cho tài sản thả tiếp theo"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "cẳng tay"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "Từ Giàn"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "từ ổ cắm %s"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "Từ giàn này"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "Đặt tên cho khớp đã chọn từ danh sách"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "Bỏ %d tài sản chưa xây? Ctrl+Z để lấy lại"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "Bỏ các tài sản đang chờ trên %s?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "Bỏ những gì chưa xây: tài sản đang chờ mất, tay cầm đã di chuyển trở về (hỏi trước nếu có hơn một cái chờ)"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "Trở lại hình vẽ từ các khớp nối"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "Đến đó, hoặc Hủy nó"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "Đến đó, hoặc Hủy chúng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "Đến"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "Đến %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "Đến Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "Không đọc được Bút Sáp và đường cong: hãy dùng mảnh hình hoặc khung lưới"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "lưới %g m"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "nhóm"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "Phỏng đoán: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "đoán từ nhóm %d khung lưới (đo bản sao đã gộp)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "đoán từ cây đối tượng (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "đoán từ cây đối tượng (hình dạng các mảnh: vui lòng kiểm tra)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "đoán từ hình dạng: vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "Dẫn Hướng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "Bước Hướng Dẫn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "Nhấp Bước Hướng Dẫn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "Rê Chuột Bước Hướng Dẫn"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "bàn tay"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "Gốc Bàn Tay"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "Ổ Cắm Bàn Tay"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "Đỉnh Tay"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "Đỉnh Tay"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "đỉnh tay"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "Gốc Đầu"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "Nêu Bật"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "Độ đục tô sáng"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "Hông"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "Hông"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "hông"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "Ổ cắm hông l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "Ổ cắm hông r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "Hông, gối, mắt cá, bàn chân; chân IK"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "Hông"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "hông"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "Hông, hai xương cột sống và ngực, kèm ổ cắm vai, hông và cổ"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "Độ đậm của phần tô sáng"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "IK sang FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "IK sang FK"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "chưa thuộc tài sản nào"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "trong tập tin này ô của nó mang tên khung rối, %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "hình của nó đã mất hoặc bị đổi"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "Khớp Nối"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "Khớp %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "Khớp %r được kết buộc với xương %r, xương đó không còn trong khung rối."
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "Khớp %r không nằm ở đầu xương. Nhấp một đầu xương để đặt."
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "khớp %r: xương %r không có trong khung rối của tài sản"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "Đã thêm khớp %s trên %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "Khớp 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "Khớp 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "Khớp 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "Khớp 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "Khớp 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "Khớp 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "Khớp 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "Tên khớp"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "tên khớp"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "đã đặt khớp"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "đã đặt khớp trên %s"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "Khớp Nối (%d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "Giữ"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "Giữ và cảnh báo"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "Giữ trong tài sản, tắt và để trống trong giàn đã xây, và thông báo như vậy"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "Loại"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "Loại"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "Loại: %s   Bên: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "Đầu Gối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "Đầu Gối"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "đầu gối"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "Nhãn"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "Thoát"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "Thoát"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "Thoát Các Bước Hướng Dẫn"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "Thoát các bước hướng dẫn: chi tiết tài sản mở ra với câu trả lời đã điền. Không ghi gì"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "Bỏ chúng khỏi giàn đã xây"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "Trái và phải"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "Trái và phải (tên đổi theo bên) hoặc xây một lần ở giữa"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "Chân"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "Chân (IK hai xương, lăn bàn chân)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "Gốc Chân"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "Ổ Cắm Chân"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "Bớt"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "Bớt Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "Bớt Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "Làm sáng mục tiêu tài sản sẽ xây lên"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "Chi Thể"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "chi thể"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "chi thể (%.0f cm) (gán phụ huynh xương %s)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "Giới hạn bán kính chi thể"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "Đường Nét"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "Nạp Ảnh"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "Nạp Hình"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "Rời: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "Tạo tài sản khung rối của riêng bạn từ xương đã chọn: trả lời chỗ nó uốn"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "Tạo khung rối sửa được từ tài sản có sẵn này (xây một lần theo hình mặc định) và mở bản sao đó để sửa"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "Tạo Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "Tạo Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "Công Cụ Tạo Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "Tạo Tài Sản Khung Rối: biến xương của bạn thành tài sản cho kệ (nhấp lần nữa để về công cụ Chọn)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "Tạo Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "Lấy đầu kia của chi thể làm gốc (F khi đang kéo)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "Lấy đầu kia của chi thể làm gốc: các tay cầm đổi chỗ theo thứ tự ngược"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "Biến khớp đã chọn thành phích cắm: điểm tài sản gắn vào phần còn lại của giàn"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "đo trên khung lưới"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "đo trên khung lưới: vui lòng kiểm tra (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "đo trên khung lưới: vui lòng kiểm tra (ngắn hơn hoặc dày hơn tài sản này mong đợi)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "đang đo %s..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "khung lưới quá dày để tìm trực tiếp (đã duyệt %d điểm đỉnh)"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "giữa khung lưới"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "giữa khối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "Đối Xứng sang Bên Kia"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "đối xứng nguyên trạng, không đọc được chi thể ở đó"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "đối xứng từ %s"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "thiếu mốc %s cho tài sản %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "Thêm"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "Thêm Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "Thêm Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "di chuyển tự do"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "Di chuyển tay cầm / chọn hộp"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "Di Chuyển Tay Cầm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "Di Chuyển Khớp Nối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "Đưa Khớp Nối Xuống"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "Đưa Khớp Nối Lên"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "Di Chuyển Mục Đã Chọn"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "Di chuyển mục đã chọn"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "Di chuyển các điều khiển FK để tư thế FK khớp với tư thế hiện tại của chi thể"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "Di chuyển điều khiển IK và điểm cực để tư thế IK khớp tư thế FK"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "Đưa khớp nối lên hoặc xuống trong thứ tự của chuỗi"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "Di chuyển tay cầm đã chọn bằng chuột. X, Y, Z: theo một trục. Nhấp hoặc Enter xác nhận, Esc hủy"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "Đặt tên, rồi Lưu (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "Đặt tên, rồi Lưu Tài Sản Khung Rối (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "Tên khớp đã chọn: gõ bất kỳ chữ nào, hoặc chọn từ danh sách"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "Tên cho %s"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "xương gần nhất"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "xương gần nhất của cột sống"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "Gốc Cổ"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "Gốc Cổ"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "Ổ Cắm Cổ"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "khung rối mới"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "Tài sản mới"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "Tài sản mới '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "Tài sản mới từ %s"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "Tài sản mới: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "Tiếp Theo"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "không"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "không có khung rối để đối xứng"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "Chưa đặt thư mục thư viện tài sản (thư mục cạnh tệp .blend cần tệp đã được lưu). Chọn ở thanh bên, thẻ Giàn Điều Khiển. Chưa ghi gì cả."
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "không có tài sản để đặt"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "chưa có tài sản nào trên đó"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "Không xương nào biến dạng: tài sản vẫn xây được, nhưng không thể tự gắn da khung lưới."
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "Chưa chọn tệp ảnh"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "không tìm thấy chi thể (mảng %d điểm đỉnh không có đường tâm)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "không tìm thấy chi thể từ ổ cắm này"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "Không thấy chi thể: hãy đặt khớp. Xây Dựng sẽ kết buộc khung lưới"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "Không thấy chi thể: hãy đặt khớp. Xây Dựng chỉ tạo xương"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "không có chi thể: mảng lan ra cả khung lưới (hơn %d %% của nó)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "không có chi thể: bề mặt dưới con trỏ bị hở hoặc dày hơn chi thể"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "Không có chi thể hay ổ cắm dưới con trỏ: chưa xây gì"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "không có chi thể dưới con trỏ"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "không có đối tượng %r trong %s"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "chi thể không có mảnh: nhấp một mảnh"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "Không có phích cắm: đánh dấu khớp nơi tài sản gắn vào phần còn lại của giàn (thường là khớp đầu)."
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "Không tìm: chỉ ổ cắm và hình mặc định"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "không có bề mặt gần ổ cắm"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "không có thân mình: mảng chỉ có %d điểm đỉnh"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "không có thân mình: mảng chỉ cao %.0f cm"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "không có thân mình: bề mặt dưới con trỏ bị hở, mỏng hơn hoặc dày hơn thân mình"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "Không có cửa sổ để chụp hình"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "Không Có"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "Chưa có"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "chưa đối xứng: bên kia không có gì được vẽ"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "Không gì (gốc)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "Chưa xây gì: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "không đổi gì"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "không tìm thấy gì dưới con trỏ: hình mặc định của tài sản, vui lòng đặt"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "không có gì đọc được dưới con trỏ: thả lên một mảnh của nhân vật"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "không có gì để xây: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "không có gì để xây: khung lưới đã kết buộc với %s: thả lên ổ cắm"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "không có gì để xây: bộ xây của tài sản này là đồ thị nút, trong phiên bản này mới chỉ là chỗ chờ"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "không có gì để xây: giàn này đã có cột sống"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "Không có gì để làm lại ở tay cầm"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "Không có gì để hoàn tác ở tay cầm"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "Chưa lưu gì: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "Số Chỗ Uốn"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "tắt"
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "bật"
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "Thêm hoặc bớt một chỗ uốn"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "Một dòng trên thanh trạng thái, từ mã chạy ngoài thao tác"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "một hình chứa hơn một chi thể: cắt cánh tay thành các mảnh riêng"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "một hình chứa hơn một chi thể: cắt chân thành các mảnh riêng"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "một hình chứa cả nhân vật: thân mình phải là mảnh riêng"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "ở đây chỉ có một mảnh ngắn, không nối với gì: thả lên đùi hoặc cẳng chân"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "ở đây chỉ có một mảnh ngắn, không nối với gì: thả lên bắp tay hoặc cẳng tay"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "Mở lại chi tiết của một tài sản khung rối: tạo ở đây, từ tệp thư viện tài sản, hoặc đã thả vào giàn (tài sản có sẵn mở dạng chỉ đọc)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "Cái Khác"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "Các tham chiếu ngoài bị xóa khỏi giàn đã xây."
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "Các tham chiếu ngoài để trống và tắt trong giàn đã xây (không bao giờ tra theo tên trong giàn đích)."
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "Gán xương làm phụ huynh đối tượng"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "Gán xương mới làm phụ huynh cho đối tượng (hoặc mảnh phẳng)"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "Gán phụ huynh là xương"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "Phụ huynh: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "đã gán phụ huynh xương %s của %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "Khung Chậu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "Khung Chậu"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "Chọn (hai lần: tài sản khác)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "Chọn một khớp"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "Chọn Xây Giàn từ Tài Sản và làm việc với tài sản của xương đang hoạt động"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "Hình: vẽ từ khớp nối ở lần lưu tới"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "Đặt Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "Đặt khớp dọc theo chuỗi bất kỳ theo tỉ lệ lúc tạo"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "Phích Cắm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "Phích Cắm"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "Cắm vào"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "Tạo Tư Thế Giàn"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "chỉ thuộc tính, và chỉ khi công cụ đang dùng: các thao tác nằm ở kệ công cụ"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "chỉ thuộc tính: tài sản đang tạo cùng danh sách khớp, và các tài sản của khung rối này"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "chỉ thuộc tính: các thao tác nằm ở kệ công cụ và trình đơn Tư Thế"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "Đề xuất từ giàn này"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "Đề Xuất từ Giàn Này"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "chỗ đề xuất"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "Đã đề xuất: hãy kiểm tra"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "Đặt ổ cắm lên khớp đã chọn: một câu hỏi nhỏ hỏi loại và bên trước"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "Trả lại chỉnh sửa cuối của chi tiết tài sản (có lịch sử riêng; hoàn tác của tập tin không bị đụng khi đang mở)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "Trả lại bước tay cầm cuối (công cụ giữ lịch sử riêng khi còn thứ chờ Xây Dựng)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "Đặt cả tài sản khung rối đang hoạt động sang bên kia: đối xứng qua giữa khung rối, nhân vật phẳng qua giữa của nó. Chờ Xây Dựng như khi thả"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "biểu thức công thức không được phép: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "Làm Lại Bước Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "Làm Lại Bước Tay Cầm"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "Làm lại bước tay cầm vừa trả về"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "Làm lại bước chi tiết tài sản mà Ctrl+Z đã trả về"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "Đã làm lại"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "Tham chiếu ngoài tài sản"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "thả ra không đặt gì"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "thả ra đặt hình mặc định"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "Xóa Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "Xóa Tài Sản Khung Rối (chưa xong)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "Xóa tài sản"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "Xóa tài sản khung rối đang hoạt động"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "Xóa khớp hoặc ổ cắm đã chọn khỏi tài sản (xương vẫn còn)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "Xóa chúng"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "Đã xóa %s"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "Thay %d phụ huynh? Mảnh được giữ sẽ không đi theo"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "Thay 1 phụ huynh? Mảnh được giữ sẽ không đi theo"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "Thay các phụ huynh? Mảnh được giữ sẽ không đi theo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "Thông Báo"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "xương sườn"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "Giàn Điều Khiển"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "Giàn '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "Giàn từ Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "Tay cầm tài sản bộ dựng giàn"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "Bộ Dựng Giàn"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "gốc"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "gốc ở đầu phía thân"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "gốc ở đầu phía phần còn lại của khung rối"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "gốc ở đầu phía ổ cắm"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "gốc ở đầu gần giữa hơn (đỉnh hướng ra ngoài)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "gốc ở đầu cao hơn (đỉnh hướng xuống)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "xương gốc %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "Xoay khung nhìn"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "Lưu Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "Lưu Tài Sản Khung Rối"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "Lưu Tài Sản Khung Rối (chưa xong)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "Lưu Tài Sản Khung Rối với các câu trả lời này; sau đó Thả Thử nằm ở thiết lập công cụ"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "Lưu Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "Hãy lưu khung rối thành tài sản khung rối trước."
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "Lưu tài sản khung rối: hoàn tất cái đang tạo, hoặc mở chi tiết của tài sản đã xây đang hoạt động (tên, khớp) để lưu lên kệ"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "Lưu vào Thư Viện"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "đã lưu"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "Chọn một xương"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "Chọn một xương của tài sản khung rối"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "Chọn Xương Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "Chọn Xương Tài Sản"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "Chọn xương của tài sản"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "Chọn xương của tài sản này"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "Chọn các xương muốn tạo thành tài sản"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "Chọn khớp hoặc ổ cắm này"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "Đặt làm Phích Cắm"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "Đặt Tên Khớp Nối"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "vài đối tượng"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "vài đối tượng: mỗi cái được gắn da riêng, trọng số không chia sẻ giữa chúng"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "hình dạng"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+nhấp: phân đoạn kế."
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: tinh chỉnh"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "cẳng chân"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "Vai"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "Vai"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "vai"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "Ổ cắm vai l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "Ổ cắm vai r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "Vai, một khuỷu, cổ tay; cánh tay IK"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "Hiện mũi tên di chuyển trên tay cầm đã chọn"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "Hiện thanh ở đáy khung nhìn cho biết việc cần làm tiếp, kèm các nút"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "Hiện chỗ dưới chuột"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "Hiện điều mà cú nhấp ở đây sẽ làm"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "Bên"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "không gắn da cho đống mảnh: thay vào đó chúng được gán phụ huynh cứng"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "Bỏ Qua"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "bắt dính"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "Bắt dính tay cầm đang kéo vào ổ cắm, khớp nối và giữa khung lưới. Ctrl khi kéo để đảo lại"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "Bắt dính tay cầm đang kéo: %s. Giữ Ctrl khi kéo để %s.\nBắt dính vào %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "Bắt Dính FK vào IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "Bắt Dính FK vào IK"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "Bắt dính tay cầm khi đang kéo"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "Bắt Dính IK vào FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "Bắt Dính IK vào FK"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "Tắt bắt dính"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "Bắt dính điều khiển của chế độ sắp chuyển rồi chuyển. Tư thế không bị nhảy"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "đã bắt dính vào %s"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "bắt dính: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "Ổ Cắm"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "ổ cắm"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "ổ cắm %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "Đã thêm ổ cắm trên %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "Ổ cắm tại %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "Ổ cắm tại %s: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "Ổ Cắm Tại Đây"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "Ổ cắm tại đây"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "Loại ổ cắm"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "Bên của ổ cắm"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "Ổ cắm: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "ổ cắm: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "Ổ cắm: thứ khác cắm vào"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "Ổ Cắm (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "ổ cắm, khớp nối và giữa khung lưới. Nam châm của chương trình thêm mục tiêu bắt dính riêng"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "thứ gì đó"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "Có thể cắm thứ khác vào khớp này"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "một thứ khác trong tập tin này có tên %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "Không Gian"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "Không gian %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "Cột Sống"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "Cột Sống"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "Cột Sống 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "Cột Sống 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "Cột Sống 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "Cột Sống 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "Bắt Đầu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "Bắt Đầu Tài Sản Mới từ Xương Đã Chọn"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "Bắt đầu từ nút, không phải kéo: lần nhấp sau sẽ đặt tài sản"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "Bước %d trên %d"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "bước %g m"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "bề mặt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "Chuyển IK/FK (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "Chuyển Phụ Huynh (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "Chuyển sang FK"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "Chuyển sang FK (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "Chuyển sang FK (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "Chuyển sang IK"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "Chuyển sang IK (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "Chuyển sang IK (giữ tư thế)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "Đuôi"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "Đuôi %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "Đuôi 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "Đuôi 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "Đuôi 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "Đuôi 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "Đuôi 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "Gốc Đuôi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "Gốc Đuôi"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "Gốc Đuôi"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "Ổ Cắm Đuôi"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "Đỉnh Đuôi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "Đỉnh Đuôi"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "Chụp hình tài sản: kéo một hình vuông ở bất kỳ đâu trong cửa sổ, thả ra là chụp (Esc hoặc nhấp phải:\nhủy)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "Gỡ phần thử (xương, trọng số và bộ sưu tập) và trở về Tạo Tài Sản Khung Rối nơi bạn đã rời"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "mục tiêu: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "mục tiêu: chỉ khung lưới được chọn (khung lưới dưới con trỏ chưa được chọn)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "Thả Thử"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "Thả Thử"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "Đã kết thúc Thả Thử"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "Đã xóa phần thử của '%s'"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "Đang thử tài sản '%s'"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "Câu trả lời đặt tên cho khớp và đề xuất vị trí"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "Khung rối không có xương."
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "Khung rối đã mất"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "xương gốc của khung rối"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "tài sản %r không phải khung rối"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "tài sản %r không còn trong tập tin này"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "không tìm thấy nguồn tạo ra tài sản %s: chưa đối xứng"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "không xây được tài sản ở đây và không đổi gì. Thử chỗ khác trên chi thể, hoặc áp dụng các bộ điều chỉnh của khung lưới trước (chi tiết trong bảng điều khiển hệ thống)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "dữ liệu tài sản trên %r bị hỏng, không đọc được; hãy tạo lại tài sản từ bản sao khung rối"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Tài sản có %d khớp: cần ít nhất ba (gốc, chỗ uốn và đỉnh) để khi thả đặt được."
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Tài sản có %d khớp: cần ít nhất ba (gốc, chỗ uốn và đỉnh) để khi thả đặt được."
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "Tài sản không có bộ xây (khung rối, công thức hoặc đồ thị)."
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "Tài sản chưa có khớp nào. Nhấp đầu một xương để thêm."
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "Tài sản chưa có tên. Hãy đặt trong chi tiết tài sản."
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "Tài sản là gốc của nhân vật"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "Tên tài sản trên kệ"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "hình riêng của tài sản tại con trỏ: vui lòng đặt"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "các tài sản của khung rối đang sửa: chọn một cái sẽ chọn xương của nó"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "khung rối của nhân vật"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "Bản sao lưu trước (%s) đã đổi hoặc đang dùng: được giữ lại"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "con trỏ không nằm trên mặt nào"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "Tập tin được thay bằng tài sản này."
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "Bộ xây đồ thị trong phiên bản này mới chỉ là chỗ chờ: không xây gì từ nó."
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "Bộ xây đồ thị không ghi tên cây nút. Tài sản đồ thị mang theo cây nút của nó: hãy đặt tên cây trong dữ liệu bộ xây."
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "đầu vào"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "đầu ra"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "Phím của hai công cụ tài sản khung rối"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "Loại ổ cắm mà phích cắm của tài sản cắm vào"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "Loại ổ cắm mà tài sản này gắn vào"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "Nhãn tài sản nhận trong giàn (Arm.L, Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "chân nằm trên hoặc vắt qua đường giữa thân (hai đùi chạm nhau bị coi là một chân): không có chân ở đây"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "chi thể không được đo trên khung lưới này"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "Danh sách khớp và ổ cắm ở thanh bên, thẻ Giàn Điều Khiển"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "không đo được khung lưới: dựng lại lưới thất bại. Áp dụng các bộ điều chỉnh hoặc dọn sạch rồi thử lại"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "dữ liệu khung lưới đến từ thư viện"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "dữ liệu khung lưới được %d đối tượng dùng chung"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "khung lưới không có điểm đỉnh: không có gì để đo"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "Khung lưới chưa được kết buộc: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "khung lưới chưa được kết buộc: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "khung lưới đã được gắn da vào khung rối này"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "Tên và hình cũng có ở thanh bên. Enter: Lưu Tài Sản"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "Tên tài sản khung rối trên kệ"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "Chuỗi kia không lấy được tư thế này chính xác: lệch tới %.1f mm và %.1f độ"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "Hình vẽ từ khớp nối trở lại khi Lưu Tài Sản"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "Phích cắm không nhận loại ổ cắm nào. Chọn các ổ cắm mà tài sản cắm vào."
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "Khớp phích cắm %r không còn là một trong các khớp. Đánh dấu lại phích cắm."
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "mục tiêu bắt dính của chương trình, nam châm đang bật"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "tia không trúng khung lưới nào"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "không đọc được bản ghi trên %s"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "xương gốc của giàn (không có cột sống)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "xương gốc chung của giàn; tài sản xây trước đó được chuyển vào các ổ cắm của nó"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "gốc ở xa chỗ bạn thả"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "gốc nằm trên đường giữa thân"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "Gốc của nhân vật: từ hông đến cổ"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "vai là đầu dưới"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "Bên thân mình có ổ cắm"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "Ổ cắm %r không có loại."
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "Ổ cắm %r nằm trên khớp đã bị xóa. Xóa ổ cắm hoặc đặt nó lên khớp khác."
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "mục tiêu có tỉ lệ không đều (%.3f, %.3f, %.3f): ràng buộc của tài sản làm việc trong không gian thế giới và sẽ bị giãn. Áp dụng tỉ lệ của mục tiêu trước (Ctrl+A, Tỷ Lệ)."
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "thân mình giữ nguyên"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "tập tin đã ghi không chứa tài sản"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "Các xương này đã là tài sản '%s': Lưu thay khớp của nó, Sửa Tài Sản giữ lại"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "Các tay cầm và xương này là tài sản đang tạo (tay cầm của Xây Dựng màu vàng)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "đầu dày hơn"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "đùi"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "tài sản này chưa đặt được lên nhân vật phẳng"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "Tài sản này đã có bên kia"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "Tài sản này được xây từ công thức: mở dạng chỉ đọc."
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "Tài sản này chỉ đọc. Dùng Nhân Đôi để Sửa trước."
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "Tài sản này trỏ ra ngoài nó"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "tài sản này do phiên bản mới hơn của bộ công cụ tạo ra (phiên bản quy ước %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "mảnh phẳng này đang nhìn từ cạnh: thả lên mảnh quay về phía bạn, hoặc xoay khung nhìn đến khi thấy hình vẽ"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "Tài sản đồ thị này chỉ xây cả khung rối: không xây được vào ổ cắm hay giàn có sẵn."
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "đây là nền: thả lên một mảnh của nhân vật"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "đây là nền: thả lên thân mình"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "đây là thân: thả lên mảnh chân"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "đây là thân: thả lên mảnh tay"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "loại này"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "khung lưới này đã có trọng số%s: gắn da thêm nhóm của xương mới và một bộ điều chỉnh Khung Rối nữa; trọng số cũ còn lại, khung lưới giữ phụ huynh (khung lưới không phụ huynh sẽ nhận giàn mới)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "khung lưới này có bộ điều chỉnh Đối Xứng: giàn chỉ biến dạng nửa gốc. Áp dụng bộ điều chỉnh (hoặc xây trên bản sao đã áp dụng) trước"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "khung lưới này không phải bề mặt kín: trọng số tự động sẽ lộn xộn"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "khung lưới không theo hệ trục bộ công cụ giả định (Z hướng lên, hai vai dọc X, mặt hướng -Y): hai vai cách nhau %.0f cm theo X, %.0f cm theo Y, %.0f cm theo Z. Xoay đối tượng, không xoay dữ liệu"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "mảnh này đã đi theo một tài sản khung rối: thả lên mảnh khác"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "mảnh này đã thuộc %s: nhấp ở đó để bỏ ra, hoặc Xóa chi thể đó (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "giàn này đã có cột sống"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "thân mình này đã đi theo một tài sản khung rối"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "dù khung lưới nối với thân ở đầu kia"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "dù tên nói khác"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "dù đầu kia dày hơn"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "Tô màu xương thuộc tài sản theo trạng thái: đã lưu, thay đổi chưa lưu, đang sửa (Tạo Tài Sản Khung Rối)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "Sang FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "Sang FK"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "Sang IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "Sang IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "Vào Thư Viện"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "Vào giữa khung lưới"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "Đỉnh Ngón Chân"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "Đỉnh Ngón Chân"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "đỉnh ngón chân"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "quá dài cho thân mình (%.0f cm, dự kiến khoảng %.0f cm): chân hoặc tay nằm trong mảng%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "quá dài cho tài sản này (%.0f cm): chi thể khác, thân mình hoặc cả cơ thể"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "quá ngắn cho thân mình (%.0f cm, dự kiến khoảng %.0f cm): một đoạn chi thể hoặc cái đầu%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "quá ngắn cho tài sản này (%.0f cm): mảnh cuối như bàn tay hay bàn chân; không với tới chi thể phía trên"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "quá ngắn từ ổ cắm này (%.0f cm): chi thể chạy vào ổ cắm chứ không đi ra. F để quay lại"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "quá dày cho chi thể (bán kính trung vị %.0f cm)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "thân mình: vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "cây"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "Thân Mình"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "thân mình"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "Thử tài sản: nó được thả vào khung rối thử riêng (nhấp chi thể, ổ cắm hoặc khung lưới). Quay Lại Tạo Tài Sản sẽ gỡ phần thử"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "Biến xương của bạn thành tài sản khung rối cho kệ.\nChọn xương, rồi Bắt Đầu: nó là gì, uốn ở đâu, cắm gì vào, tên và hình"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "đã lật lại: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "đã lật lại: %s, %s. Vui lòng kiểm tra"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "Hiệu Chỉnh"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "Hai khớp trùng tên (%s). Đổi tên một cái."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "Hoàn Tác Bước Tài Sản"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "Hoàn Tác Bước Tay Cầm"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "Đã hoàn tác (còn %d)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "thay đổi chưa lưu"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "trên"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "Dùng tệp ảnh làm hình của tài sản"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "điểm đỉnh"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "nhóm điểm đỉnh có trọng số"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "Eo"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "Không lưu được tài sản khung rối đang chờ vào tập tin: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "Tài sản khung rối đang chờ: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "Đây là gì?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "Đây Là Gì?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "Đây là gì? Nhấp một hình, hoặc Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "Đây là gì? Câu trả lời đặt tên cho khớp và đề xuất vị trí"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "Còn thiếu"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "Cái gì cắm vào ổ này"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "Tài sản là gì: tên gợi ý cho khớp và bộ tìm nó dùng theo loại này"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "Con lăn: biến thể"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "Nó gắn ở đâu? Nhấp khớp (hiện là %s). Shift+nhấp: thứ khác cắm vào đây"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "Kiểu tìm mà thao tác thả dùng để đặt tài sản lên khung lưới"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "Biến thể tài sản mà thao tác thả sẽ xây (con lăn chuột đổi khi đang kéo)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "Cổ Tay"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "Cổ Tay"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "cổ tay"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "Ghi tài sản vào thư mục thư viện tài sản dạng <name>.blend. Tập tin chỉ bị thay sau khi hỏi, và chỉ khi nó chứa tài sản này"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: trục"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: xóa %s"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "có"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "Tài sản khung rối của riêng bạn: Lưu vào Thư Viện ghi mỗi tài sản một tệp .blend vào thư mục này, và kệ liệt kê chúng"

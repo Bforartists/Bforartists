@@ -185054,3 +185054,3708 @@ msgstr "Базовое вращение кончика кисти вокруг �
 # BFA - machine translated, please review
 msgid "Rotation of the stencil texture\nHotkey in the default keymap: Ctrl RMB drag\nMask texture hotkey in the default keymap: Ctrl Alt RMB drag"
 msgstr "Вращение текстуры трафарета\nГорячая клавиша в стандартной раскладке: Ctrl + перетаскивание правой кнопкой мыши\nГорячая клавиша текстуры маски в стандартной раскладке: Ctrl + Alt + перетаскивание правой кнопкой мыши"
+
+# BFA - machine translated, please review
+msgid " (plug)"
+msgstr " (штекер)"
+
+# BFA - machine translated, please review
+msgid " (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)"
+msgstr " (набор рассчитывает на собственную систему объекта: Z вверх, плечи вдоль X, лицом к -Y; меш, повёрнутый в своих данных, не распознаётся)"
+
+# BFA - machine translated, please review
+msgid " (your steps were kept)"
+msgstr " (ваши шаги сохранены)"
+
+# BFA - machine translated, please review
+msgid " from %s"
+msgstr " из %s"
+
+# BFA - machine translated, please review
+msgid "%.0f %% open edges (not a closed skin)"
+msgstr "%.0f %% открытых рёбер (оболочка не замкнута)"
+
+# BFA - machine translated, please review
+msgid "%d armature assets were not built, their armature is gone"
+msgstr "Не собрано ассетов арматуры: %d, их арматура удалена"
+
+# BFA - machine translated, please review
+msgid "%d assets built"
+msgstr "Собрано ассетов: %d"
+
+# BFA - machine translated, please review
+msgid "%d assets still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "Ещё не собрано ассетов: %d. Чтобы продолжить, выберите «Собрать риг из ассетов»"
+
+# BFA - machine translated, please review
+msgid "%d assets wait for Build on %s: edit it with Build Rig from Assets"
+msgstr "Ассетов ждёт сборки: %d, на %s: редактируйте через «Собрать риг из ассетов»"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting"
+msgstr "Ассетов ждёт: %d"
+
+# BFA - machine translated, please review
+msgid "%d assets waiting for Build"
+msgstr "Ассетов ждёт сборки: %d"
+
+# BFA - machine translated, please review
+msgid "%d bends"
+msgstr "Изгибов: %d"
+
+# BFA - machine translated, please review
+msgid "%d bone has a parent outside this asset: %s."
+msgstr "Костей с родителем вне этого ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d bone is not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "%d кость не относится к этой конечности и сохранится вместе с ней. Пока одна конечность на ассет."
+
+# BFA - machine translated, please review
+msgid "%d bones are not part of this limb and will be saved with it. One limb per asset for now."
+msgstr "Костей не из этой конечности: %d, они сохранятся вместе с ней. Пока одна конечность на ассет."
+
+# BFA - machine translated, please review
+msgid "%d bones have a parent outside this asset: %s."
+msgstr "Костей с родителем вне этого ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d bones selected"
+msgstr "Выделено костей: %d"
+
+# BFA - machine translated, please review
+msgid "%d constraint points at bones outside this asset: %s."
+msgstr "Ограничителей на кости вне этого ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d constraints point at bones outside this asset: %s."
+msgstr "Ограничителей на кости вне этого ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d could not be read back (%s)"
+msgstr "%d не удалось прочитать обратно (%s)"
+
+# BFA - machine translated, please review
+msgid "%d driver reads a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "Драйверов, читающих длину кости: %d: заданное при создании значение не меняется при подгонке ассета (%s)."
+
+# BFA - machine translated, please review
+msgid "%d driver variable reads bones outside this asset: %s."
+msgstr "Переменных драйверов, читающих кости вне ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d driver variables read bones outside this asset: %s."
+msgstr "Переменных драйверов, читающих кости вне ассета: %d: %s."
+
+# BFA - machine translated, please review
+msgid "%d drivers read a bone's length: the value it was made with does not follow when the asset is refitted (%s)."
+msgstr "Драйверов, читающих длину кости: %d: заданное при создании значение не меняется при подгонке ассета (%s)."
+
+# BFA - machine translated, please review
+msgid "%d loose pieces weighted"
+msgstr "Взвешено отдельных частей: %d"
+
+# BFA - machine translated, please review
+msgid "%d objects parented"
+msgstr "Привязано объектов к родителю: %d"
+
+# BFA - machine translated, please review
+msgid "%d pieces"
+msgstr "Деталей: %d"
+
+# BFA - machine translated, please review
+msgid "%d pieces: please check"
+msgstr "Деталей: %d, проверьте"
+
+# BFA - machine translated, please review
+msgid "%d waiting armature assets dropped: the objects are gone"
+msgstr "Отброшено ждущих ассетов арматуры: %d, объектов больше нет"
+
+# BFA - machine translated, please review
+msgid "%r is not an armature asset (it has no asset data)"
+msgstr "%r не является ассетом арматуры (нет данных ассета)"
+
+# BFA - machine translated, please review
+msgid "%s  changed"
+msgstr "%s  изменён"
+
+# BFA - machine translated, please review
+msgid "%s  not built"
+msgstr "%s  не собран"
+
+# BFA - machine translated, please review
+msgid "%s %s: the model stands %.0f cm beside the armature's middle"
+msgstr "%s %s: модель стоит в %.0f см от середины арматуры"
+
+# BFA - machine translated, please review
+msgid "%s (%.0f cm, root: %s)"
+msgstr "%s (%.0f см, корень: %s)"
+
+# BFA - machine translated, please review
+msgid "%s (changed)"
+msgstr "%s (изменён)"
+
+# BFA - machine translated, please review
+msgid "%s (not built)"
+msgstr "%s (не собран)"
+
+# BFA - machine translated, please review
+msgid "%s (or click the ring to keep it)"
+msgstr "%s (или щёлкните кольцо, чтобы оставить)"
+
+# BFA - machine translated, please review
+msgid "%s already exists. Nothing was written."
+msgstr "%s уже существует. Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "%s and %s are at the same place. Put one of them on another bone end."
+msgstr "%s и %s находятся в одном месте. Перенесите одно на другой конец кости."
+
+# BFA - machine translated, please review
+msgid "%s attached to %s"
+msgstr "%s присоединён к %s"
+
+# BFA - machine translated, please review
+msgid "%s cannot be read as a Blender file. Nothing was written."
+msgstr "%s не читается как файл Blender. Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "%s Click a picture above, or Esc to leave"
+msgstr "%s Щёлкните картинку выше или Esc для выхода"
+
+# BFA - machine translated, please review
+msgid "%s exists. Overwrite it?"
+msgstr "%s существует. Перезаписать?"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is not alike on both sides"
+msgstr "%s подогнан по своей конечности: модель не одинакова с обеих сторон"
+
+# BFA - machine translated, please review
+msgid "%s fitted to its own limb: the model is turned against the armature"
+msgstr "%s подогнан по своей конечности: модель повёрнута относительно арматуры"
+
+# BFA - machine translated, please review
+msgid "%s has its other side already"
+msgstr "У %s уже есть другая сторона"
+
+# BFA - machine translated, please review
+msgid "%s has no other side"
+msgstr "У %s нет другой стороны"
+
+# BFA - machine translated, please review
+msgid "%s has no other side: Mirror to Other Side adds one"
+msgstr "У %s нет другой стороны: «Отразить на другую сторону» добавит её"
+
+# BFA - machine translated, please review
+msgid "%s holds the asset '%s', it is left as it is. Rename the asset."
+msgstr "%s содержит ассет '%s', он оставлен как есть. Переименуйте ассет."
+
+# BFA - machine translated, please review
+msgid "%s in"
+msgstr "%s внутрь"
+
+# BFA - machine translated, please review
+msgid "%s is a folder. Nothing was written."
+msgstr "%s это папка. Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "%s is an armature asset now: it is in the shelf"
+msgstr "%s теперь ассет арматуры: он на полке"
+
+# BFA - machine translated, please review
+msgid "%s is built and keeps its root"
+msgstr "%s собран и сохраняет свой корень"
+
+# BFA - machine translated, please review
+msgid "%s is built from a shipped recipe: Start New Asset from Selected Bones makes your own"
+msgstr "%s собран по встроенному рецепту: «Новый ассет из выделенных костей» создаст ваш собственный"
+
+# BFA - machine translated, please review
+msgid "%s is left out"
+msgstr "%s пропущен"
+
+# BFA - machine translated, please review
+msgid "%s is linked from another file: make a library override first"
+msgstr "%s связан из другого файла: сначала сделайте библиотечное переопределение"
+
+# BFA - machine translated, please review
+msgid "%s is not an armature asset file, it is left as it is. Rename the asset."
+msgstr "%s не файл ассета арматуры, он оставлен как есть. Переименуйте ассет."
+
+# BFA - machine translated, please review
+msgid "%s is now in segment %d"
+msgstr "%s теперь в сегменте %d"
+
+# BFA - machine translated, please review
+msgid "%s is on the model's middle: it has no other side"
+msgstr "%s в середине модели: другой стороны нет"
+
+# BFA - machine translated, please review
+msgid "%s is the active asset"
+msgstr "%s это активный ассет"
+
+# BFA - machine translated, please review
+msgid "%s is the file that is open: save it with Save. Nothing was written."
+msgstr "%s это открытый файл: сохраните его через «Сохранить». Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "%s is there already on the other side"
+msgstr "%s уже есть на другой стороне"
+
+# BFA - machine translated, please review
+msgid "%s kept where it is"
+msgstr "%s оставлен на месте"
+
+# BFA - machine translated, please review
+msgid "%s mirrored"
+msgstr "%s отражён"
+
+# BFA - machine translated, please review
+msgid "%s not mirrored: no limb found on the other side"
+msgstr "%s не отражён: на другой стороне нет конечности"
+
+# BFA - machine translated, please review
+msgid "%s on %s - %s"
+msgstr "%s на %s - %s"
+
+# BFA - machine translated, please review
+msgid "%s out"
+msgstr "%s наружу"
+
+# BFA - machine translated, please review
+msgid "%s removed (Ctrl+Z brings it back)"
+msgstr "%s удалён (Ctrl+Z вернёт)"
+
+# BFA - machine translated, please review
+msgid "%s will follow the bones"
+msgstr "%s будет следовать за костями"
+
+# BFA - machine translated, please review
+msgid "%s, %.0f cm: %s. Release to adjust"
+msgstr "%s, %.0f см: %s. Отпустите для коррекции"
+
+# BFA - machine translated, please review
+msgid "%s. Ctrl+Z: back to the waiting assets"
+msgstr "%s. Ctrl+Z: назад к ждущим ассетам"
+
+# BFA - machine translated, please review
+msgid "%s: %d bones moved"
+msgstr "%s: перемещено костей: %d"
+
+# BFA - machine translated, please review
+msgid "%s: %d pieces under the cursor's limb, release to check them"
+msgstr "%s: деталей под конечностью у курсора: %d, отпустите для проверки"
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then apply."
+msgstr "%s: %s и %s в одной точке. Сдвиньте одно и примените."
+
+# BFA - machine translated, please review
+msgid "%s: %s and %s are on the same point. Move one of them, then build."
+msgstr "%s: %s и %s в одной точке. Сдвиньте одно и соберите."
+
+# BFA - machine translated, please review
+msgid "%s: %s plugs in here"
+msgstr "%s: %s подключается здесь"
+
+# BFA - machine translated, please review
+msgid "%s: 1 piece under the cursor's limb, release to check it"
+msgstr "%s: 1 деталь под конечностью у курсора, отпустите для проверки"
+
+# BFA - machine translated, please review
+msgid "%s: attaches here"
+msgstr "%s: крепится здесь"
+
+# BFA - machine translated, please review
+msgid "%s: check it, then Build"
+msgstr "%s: проверьте и нажмите «Сборка»"
+
+# BFA - machine translated, please review
+msgid "%s: check the handles, then %s"
+msgstr "%s: проверьте ручки, затем %s"
+
+# BFA - machine translated, please review
+msgid "%s: move over a mesh or a socket"
+msgstr "%s: наведите на меш или сокет"
+
+# BFA - machine translated, please review
+msgid "%s: no limb here, default shape. Place its handles, then %s"
+msgstr "%s: конечности нет, форма по умолчанию. Расставьте ручки, затем %s"
+
+# BFA - machine translated, please review
+msgid "%s: no socket, on the root bone"
+msgstr "%s: нет сокета, на корневой кости"
+
+# BFA - machine translated, please review
+msgid "%s: Replace, Keep or Cancel"
+msgstr "%s: Заменить, Оставить или Отмена"
+
+# BFA - machine translated, please review
+msgid "%s: the pose is kept within %.2f mm and %.2f degrees"
+msgstr "%s: поза сохранена в пределах %.2f мм и %.2f градусов"
+
+# BFA - machine translated, please review
+msgid "'%s' has unsaved changes: Edit Asset and Save Asset first. Nothing was written."
+msgstr "В '%s' есть несохранённые изменения: сначала «Редактировать ассет» и «Сохранить ассет». Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "'%s' is an asset (%s)"
+msgstr "'%s' это ассет (%s)"
+
+# BFA - machine translated, please review
+msgid "(%d bones turn there; Next takes it)"
+msgstr "(там сгибается костей: %d; «Далее» берёт её)"
+
+# BFA - machine translated, please review
+msgid "(1 bone turns there; Next takes it)"
+msgstr "(там сгибается 1 кость; «Далее» берёт её)"
+
+# BFA - machine translated, please review
+msgid "(on the mesh skinned to %s)"
+msgstr "(на меше со скиннингом к %s)"
+
+# BFA - machine translated, please review
+msgid "(target: selected meshes only)"
+msgstr "(цель: только выделенные меши)"
+
+# BFA - machine translated, please review
+msgid ", %.0f mm from the asset's root"
+msgstr ", %.0f мм от корня ассета"
+
+# BFA - machine translated, please review
+msgid ", %d kept their parent and do not follow"
+msgstr ", сохранили родителя и не следуют: %d"
+
+# BFA - machine translated, please review
+msgid ", %d pieces attached"
+msgstr ", присоединено деталей: %d"
+
+# BFA - machine translated, please review
+msgid ", its pose was cleared"
+msgstr ", его поза очищена"
+
+# BFA - machine translated, please review
+msgid ", keyed %d"
+msgstr ", с ключами: %d"
+
+# BFA - machine translated, please review
+msgid ", skinned"
+msgstr ", со скиннингом"
+
+# BFA - machine translated, please review
+msgid ", the mesh was not weighted again: %s"
+msgstr ", меш не взвешен заново: %s"
+
+# BFA - machine translated, please review
+msgid ". Not bound: %s"
+msgstr ". Не привязано: %s"
+
+# BFA - machine translated, please review
+msgid "1 armature asset was not built, its armature is gone"
+msgstr "1 ассет арматуры не собран, его арматура удалена"
+
+# BFA - machine translated, please review
+msgid "1 asset built"
+msgstr "Собран 1 ассет"
+
+# BFA - machine translated, please review
+msgid "1 asset still waiting, not built: pick Build Rig from Assets to go on"
+msgstr "1 ассет ещё не собран: выберите «Собрать риг из ассетов», чтобы продолжить"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting"
+msgstr "1 ассет ждёт"
+
+# BFA - machine translated, please review
+msgid "1 asset waiting for Build"
+msgstr "1 ассет ждёт сборки"
+
+# BFA - machine translated, please review
+msgid "1 asset waits for Build on %s: edit it with Build Rig from Assets"
+msgstr "1 ассет ждёт сборки на %s: редактируйте через «Собрать риг из ассетов»"
+
+# BFA - machine translated, please review
+msgid "1 bone selected"
+msgstr "Выделена 1 кость"
+
+# BFA - machine translated, please review
+msgid "1 piece: please check"
+msgstr "1 деталь: проверьте"
+
+# BFA - machine translated, please review
+msgid "1 waiting armature asset dropped: its objects are gone"
+msgstr "Отброшен 1 ждущий ассет арматуры: его объектов нет"
+
+# BFA - machine translated, please review
+msgid "3D View > Armature Edit Mode and Pose Mode > Tool Shelf > Rig"
+msgstr "3D-вид > Арматура: редактирование и поза > Полка инструментов > Риг"
+
+# BFA - machine translated, please review
+msgid ": %d waiting for Build"
+msgstr ": ждёт сборки: %d"
+
+# BFA - machine translated, please review
+msgid "; %d bones of earlier assets now hang from the new sockets"
+msgstr "; на новые сокеты перевешено костей прежних ассетов: %d"
+
+# BFA - machine translated, please review
+msgid "a button of the guide, as a button of the interface: down while held, its operator runs when the mouse is let go\non it, not when dragged off"
+msgstr "кнопка подсказки, как кнопка интерфейса: нажата, пока удерживается, оператор запускается, когда мышь отпущена\nна ней, а не после увода в сторону"
+
+# BFA - machine translated, please review
+msgid "A chain that hangs off the back"
+msgstr "Цепочка, свисающая со спины"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end adds"
+msgstr "Щелчок по концу кости добавляет"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint"
+msgstr "Щелчок по концу кости делает его шарниром"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does\nwhat it always does"
+msgstr "Щелчок по концу кости делает его шарниром или сокетом (что именно добавляется, указано в боковой панели); щелчок в другом месте\nработает как обычно"
+
+# BFA - machine translated, please review
+msgid "A click on a bone end makes it a socket"
+msgstr "Щелчок по концу кости делает его сокетом"
+
+# BFA - machine translated, please review
+msgid "A click-drag selects the handle under the cursor and moves it"
+msgstr "Щелчок с перетаскиванием выделяет ручку под курсором и двигает её"
+
+# BFA - machine translated, please review
+msgid "A copy of the asset in %s: Save Armature Asset makes it an asset of this file."
+msgstr "Копия ассета в %s: «Сохранить ассет арматуры» сделает его ассетом этого файла."
+
+# BFA - machine translated, please review
+msgid "A copy of the shipped asset %s as an armature: change it, then Save Armature Asset."
+msgstr "Копия встроенного ассета %s как арматура: измените её, затем «Сохранить ассет арматуры»."
+
+# BFA - machine translated, please review
+msgid "A drag anywhere moves the selected handles and never changes the selection"
+msgstr "Перетаскивание в любом месте двигает выделенные ручки и не меняет выделение"
+
+# BFA - machine translated, please review
+msgid "A folder for your own armature assets: Save to Library writes one .blend per asset here (the add-on preferences hold the same setting)"
+msgstr "Папка для ваших ассетов арматуры: «Сохранить в библиотеку» пишет сюда по одному .blend на ассет (та же настройка есть в настройках аддона)"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger"
+msgstr "кисть или палец"
+
+# BFA - machine translated, please review
+msgid "a hand or a finger plugs in here"
+msgstr "сюда подключается кисть или палец"
+
+# BFA - machine translated, please review
+msgid "a head"
+msgstr "голова"
+
+# BFA - machine translated, please review
+msgid "a head is drawn apart: click it to add it"
+msgstr "голова нарисована отдельно: щёлкните, чтобы добавить"
+
+# BFA - machine translated, please review
+msgid "a head or neck plugs in here"
+msgstr "сюда подключается голова или шея"
+
+# BFA - machine translated, please review
+msgid "a leg"
+msgstr "нога"
+
+# BFA - machine translated, please review
+msgid "a leg plugs in here"
+msgstr "сюда подключается нога"
+
+# BFA - machine translated, please review
+msgid "a leg roots at its upper end"
+msgstr "у ноги корень на верхнем конце"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a foot"
+msgstr "Конечность со стопой на конце"
+
+# BFA - machine translated, please review
+msgid "A limb that ends in a hand"
+msgstr "Конечность с кистью на конце"
+
+# BFA - machine translated, please review
+msgid "A mesh thicker than this under the cursor is not taken for a limb"
+msgstr "Меш толще этого под курсором не считается конечностью"
+
+# BFA - machine translated, please review
+msgid "a modifier adds geometry to %s: apply it first"
+msgstr "модификатор добавляет геометрию в %s: сначала примените его"
+
+# BFA - machine translated, please review
+msgid "A new asset's handle dragged over the mesh goes to the middle of it"
+msgstr "Ручка нового ассета, перетащенная на меш, встаёт в его середину"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: Duplicate it to change it"
+msgstr "Встроенный ассет: дублируйте, чтобы изменить"
+
+# BFA - machine translated, please review
+msgid "A shipped asset: read-only. Duplicate to Edit makes an editable armature from it."
+msgstr "Встроенный ассет: только чтение. «Дублировать для правки» создаёт из него редактируемую арматуру."
+
+# BFA - machine translated, please review
+msgid "A spine is the root: it attaches to nothing. Click a joint to let something plug in there"
+msgstr "Позвоночник это корень: ни к чему не крепится. Щёлкните шарнир, чтобы там можно было подключить"
+
+# BFA - machine translated, please review
+msgid "a spine roots at its lower end"
+msgstr "у позвоночника корень на нижнем конце"
+
+# BFA - machine translated, please review
+msgid "a tail"
+msgstr "хвост"
+
+# BFA - machine translated, please review
+msgid "a tail plugs in here"
+msgstr "сюда подключается хвост"
+
+# BFA - machine translated, please review
+msgid "Add a socket on this joint"
+msgstr "Добавить сокет на этот шарнир"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add From Bone End"
+msgstr "Добавить с конца кости"
+
+# BFA - machine translated, please review
+msgid "Add Socket"
+msgstr "Добавить сокет"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Add Socket"
+msgstr "Добавить сокет"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Adjust"
+msgstr "Коррекция"
+
+# BFA - machine translated, please review
+msgid "Adjust, Build to see it"
+msgstr "Подгоните, соберите и посмотрите"
+
+# BFA - machine translated, please review
+msgid "adjusting %s"
+msgstr "коррекция %s"
+
+# BFA - machine translated, please review
+msgid "an arm"
+msgstr "рука"
+
+# BFA - machine translated, please review
+msgid "an arm plugs in here"
+msgstr "сюда подключается рука"
+
+# BFA - machine translated, please review
+msgid "an Armature modifier from %s"
+msgstr "модификатор «Арматура» от %s"
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save Armature Asset copies its bones into a new armature."
+msgstr "Ассет, брошенный в риг: «Сохранить ассет арматуры» копирует его кости в новую арматуру."
+
+# BFA - machine translated, please review
+msgid "An asset dropped into a rig: Save copies its bones into a new armature."
+msgstr "Ассет, брошенный в риг: «Сохранить» копирует его кости в новую арматуру."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Ankle"
+msgstr "Лодыжка"
+
+# BFA - machine translated, please review
+msgid "ankle"
+msgstr "лодыжка"
+
+# BFA - machine translated, please review
+msgid "any asset that accepts it"
+msgstr "любой принимающий его ассет"
+
+# BFA - machine translated, please review
+msgid "Any chain of joints"
+msgstr "Любая цепочка шарниров"
+
+# BFA - machine translated, please review
+msgid "Any socket of its kind"
+msgstr "Любой сокет своего типа"
+
+# BFA - machine translated, please review
+msgid "Anything else"
+msgstr "Что-то другое"
+
+# BFA - machine translated, please review
+msgid "Applied %s"
+msgstr "Применено: %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Arm"
+msgstr "Рука"
+
+# BFA - machine translated, please review
+msgid "Arm (two-bone IK)"
+msgstr "Рука (IK из двух костей)"
+
+# BFA - machine translated, please review
+msgid "Arm root"
+msgstr "Корень руки"
+
+# BFA - machine translated, please review
+msgid "Arm socket"
+msgstr "Сокет руки"
+
+# BFA - machine translated, please review
+msgid "armature %s (Edit Mode)"
+msgstr "арматура %s (редактирование)"
+
+# BFA - machine translated, please review
+msgid "Armature Asset"
+msgstr "Ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset"
+msgstr "Ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset (not built)"
+msgstr "Ассет арматуры (не собран)"
+
+# BFA - machine translated, please review
+msgid "Armature asset guide"
+msgstr "Подсказка ассета арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Guide Button"
+msgstr "Кнопка подсказки ассета арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover"
+msgstr "Наведение на ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Hover End"
+msgstr "Конец наведения на ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Armature Asset Key"
+msgstr "Клавиша ассета арматуры"
+
+# BFA - machine translated, please review
+msgid "Armature Asset move gizmo"
+msgstr "Гизмо перемещения ассета арматуры"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved, but: %s"
+msgstr "Ассет арматуры сохранён, но: %s"
+
+# BFA - machine translated, please review
+msgid "Armature asset saved: it is on the shelf in Armature Edit Mode. Test Drop tries it"
+msgstr "Ассет сохранён: он на полке в редактировании арматуры. Проверьте через «Пробный перенос»"
+
+# BFA - machine translated, please review
+msgid "Armature asset: %d joints, %s."
+msgstr "Ассет арматуры: шарниров: %d, %s."
+
+# BFA - machine translated, please review
+msgid "Armature Asset: %s"
+msgstr "Ассет арматуры: %s"
+
+# BFA - machine translated, please review
+msgid "Armature Asset: drag a handle, click an asset or a piece"
+msgstr "Ассет арматуры: тяните ручку, щёлкните ассет или деталь"
+
+# BFA - machine translated, please review
+msgid "Armature Assets"
+msgstr "Ассеты арматуры"
+
+# BFA - machine translated, please review
+msgid "Armature assets to build rigs from: an arm, a leg and a spine"
+msgstr "Ассеты арматуры для сборки ригов: рука, нога и позвоночник"
+
+# BFA - machine translated, please review
+msgid "Ask"
+msgstr "Спрашивать"
+
+# BFA - machine translated, please review
+msgid "Asset '%s'"
+msgstr "Ассет '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details"
+msgstr "Подробности об ассете"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Asset Details (not done)"
+msgstr "Подробности об ассете (не готово)"
+
+# BFA - machine translated, please review
+msgid "Asset details: cancelled, nothing changed"
+msgstr "Подробности ассета: отменено, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "Asset details: done"
+msgstr "Подробности ассета: готово"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit redone"
+msgstr "Подробности ассета: правка возвращена"
+
+# BFA - machine translated, please review
+msgid "Asset details: edit undone (%d left)"
+msgstr "Подробности ассета: правка отменена (осталось: %d)"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to redo"
+msgstr "Подробности ассета: возвращать нечего"
+
+# BFA - machine translated, please review
+msgid "Asset details: nothing to undo (no edit left)"
+msgstr "Подробности ассета: отменять нечего (правок не осталось)"
+
+# BFA - machine translated, please review
+msgid "Asset library folder"
+msgstr "Папка библиотеки ассетов"
+
+# BFA - machine translated, please review
+msgid "Asset states"
+msgstr "Состояния ассетов"
+
+# BFA - machine translated, please review
+msgid "asset: %s"
+msgstr "ассет: %s"
+
+# BFA - machine translated, please review
+msgid "Assets of this armature (%d)"
+msgstr "Ассеты этой арматуры (%d)"
+
+# BFA - machine translated, please review
+msgid "Assets wait for Build on this armature: Build or Cancel them first (Build Rig from Assets)"
+msgstr "На арматуре есть ассеты в ожидании: сначала соберите или отмените их («Собрать риг из ассетов»)"
+
+# BFA - machine translated, please review
+msgid "Attach pieces to bones"
+msgstr "Крепить детали к костям"
+
+# BFA - machine translated, please review
+msgid "Attaches here"
+msgstr "Крепится здесь"
+
+# BFA - machine translated, please review
+msgid "attaches to %s"
+msgstr "крепится к %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Back"
+msgstr "Назад"
+
+# BFA - machine translated, please review
+msgid "Back to Make Asset"
+msgstr "Назад к созданию ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset"
+msgstr "Назад к созданию ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Back to Make Asset (not done)"
+msgstr "Назад к созданию ассета (не готово)"
+
+# BFA - machine translated, please review
+msgid "Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"
+msgstr "Назад, Далее или Пропустить (на сгибе: оставить предложенное для остальных и перейти к шагу крепления)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Asset Details"
+msgstr "Перед подробностями ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Back to Make Asset"
+msgstr "Перед возвратом к созданию ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Build"
+msgstr "Перед сборкой"
+
+# BFA - machine translated, please review
+msgid "before it is built"
+msgstr "до сборки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Remove Armature Asset"
+msgstr "Перед удалением ассета арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Save Armature Asset"
+msgstr "Перед сохранением ассета арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Before Test Drop"
+msgstr "Перед пробным переносом"
+
+# BFA - machine translated, please review
+msgid "being edited"
+msgstr "редактируется"
+
+# BFA - machine translated, please review
+msgid "belly"
+msgstr "живот"
+
+# BFA - machine translated, please review
+msgid "Bend %d"
+msgstr "Изгиб %d"
+
+# BFA - machine translated, please review
+msgid "Bend the chain to the other side"
+msgstr "Согнуть цепочку в другую сторону"
+
+# BFA - machine translated, please review
+msgid "Bind mesh"
+msgstr "Привязать меш"
+
+# BFA - machine translated, please review
+msgid "Bind the mesh to the new bones with automatic weights"
+msgstr "Привязать меш к новым костям с автоматическими весами"
+
+# BFA - machine translated, please review
+msgid "Binding is off: %s"
+msgstr "Привязка выключена: %s"
+
+# BFA - machine translated, please review
+msgid "body"
+msgstr "тело"
+
+# BFA - machine translated, please review
+msgid "bones only"
+msgstr "только кости"
+
+# BFA - machine translated, please review
+msgid "Bones share description ids (copied bones?)"
+msgstr "У костей одинаковые id описания (скопированные кости?)"
+
+# BFA - machine translated, please review
+msgid "both legs are one piece: cut them apart into two pieces, then drop a Leg on each"
+msgstr "обе ноги одна деталь: разрежьте её на две, затем перетащите «Ногу» на каждую"
+
+# BFA - machine translated, please review
+msgid "Box select"
+msgstr "Выделение рамкой"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build"
+msgstr "Сборка"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Build"
+msgstr "Сборка"
+
+# BFA - machine translated, please review
+msgid "Build %d"
+msgstr "Собрать %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build (not done)"
+msgstr "Сборка (не готово)"
+
+# BFA - machine translated, please review
+msgid "Build a rig from armature assets, dragged from the asset shelf onto your model: adds an armature at the 3D cursor, or goes on with the one you edit, pose or left assets waiting on"
+msgstr "Соберите риг из ассетов арматуры, перетаскивая их с полки на модель: добавляет арматуру у 3D-курсора или продолжает ту, что вы редактируете, позируете или где ждут ассеты"
+
+# BFA - machine translated, please review
+msgid "Build attaches the pieces to the bones, one over several bones with weights. Change it under Options, at the right of the tool settings"
+msgstr "«Сборка» крепит детали к костям, деталь на нескольких костях с весами. Меняется в «Параметрах» справа в настройках инструмента"
+
+# BFA - machine translated, please review
+msgid "Build binds the mesh with weights. Change it under Options, at the right of the tool settings"
+msgstr "«Сборка» привязывает меш с весами. Меняется в «Параметрах» справа в настройках инструмента"
+
+# BFA - machine translated, please review
+msgid "Build or Cancel the assets that wait on %s first"
+msgstr "Сначала соберите или отмените ассеты, ждущие на %s"
+
+# BFA - machine translated, please review
+msgid "Build parents the pieces, no weights. Change it under Options, at the right of the tool settings"
+msgstr "«Сборка» назначает деталям родителя без весов. Меняется в «Параметрах» справа в настройках инструмента"
+
+# BFA - machine translated, please review
+msgid "Build Rig"
+msgstr "Собрать риг"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig"
+msgstr "Собрать риг"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets"
+msgstr "Собрать риг из ассетов"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets"
+msgstr "Собрать риг из ассетов"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets on %s"
+msgstr "Собрать риг из ассетов на %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Build Rig from Assets Tool"
+msgstr "Инструмент «Собрать риг из ассетов»"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag an armature asset from the shelf onto your model"
+msgstr "Собрать риг из ассетов: перетащите ассет арматуры с полки на модель"
+
+# BFA - machine translated, please review
+msgid "Build Rig from Assets: drag assets from the shelf onto your model, adjust their handles, Build (click again for the Select tool)"
+msgstr "Собрать риг из ассетов: перетащите ассеты с полки на модель, подгоните ручки, «Сборка» (повторный щелчок для инструмента выделения)"
+
+# BFA - machine translated, please review
+msgid "Build the waiting armature assets, and rebuild the built ones whose handles were moved"
+msgstr "Собрать ждущие ассеты арматуры и пересобрать собранные, чьи ручки передвинуты"
+
+# BFA - machine translated, please review
+msgid "Build to see it"
+msgstr "Соберите и посмотрите"
+
+# BFA - machine translated, please review
+msgid "Built %s: %d bones"
+msgstr "Собрано %s: костей: %d"
+
+# BFA - machine translated, please review
+msgid "built on the side it is dropped on; names flip with the side"
+msgstr "собран на стороне, куда брошен; имена меняются по стороне"
+
+# BFA - machine translated, please review
+msgid "built once on the middle: no side"
+msgstr "собран один раз посередине: без стороны"
+
+# BFA - machine translated, please review
+msgid "Can something plug in here?"
+msgstr "Можно ли здесь что-то подключить?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel"
+msgstr "Отмена"
+
+# BFA - machine translated, please review
+msgid "Cancel All"
+msgstr "Отменить всё"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel All"
+msgstr "Отменить всё"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Cancel Asset Details"
+msgstr "Отменить подробности ассета"
+
+# BFA - machine translated, please review
+msgid "Cancel drag"
+msgstr "Отменить перетаскивание"
+
+# BFA - machine translated, please review
+msgid "Cancelled: %d not built (Ctrl+Z brings them back)"
+msgstr "Отменено: не собрано %d (Ctrl+Z вернёт)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture"
+msgstr "Захват"
+
+# BFA - machine translated, please review
+msgid "Capture Picture"
+msgstr "Сделать снимок"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Capture Picture"
+msgstr "Сделать снимок"
+
+# BFA - machine translated, please review
+msgid "Centre"
+msgstr "Центр"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Centre"
+msgstr "Центр"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Chain"
+msgstr "Цепочка"
+
+# BFA - machine translated, please review
+msgid "chain proportions: please check"
+msgstr "пропорции цепочки: проверьте"
+
+# BFA - machine translated, please review
+msgid "Chain, three elbows"
+msgstr "Цепочка, три локтя"
+
+# BFA - machine translated, please review
+msgid "Chain, two elbows"
+msgstr "Цепочка, два локтя"
+
+# BFA - machine translated, please review
+msgid "Change the space the control follows. The control keeps its place in the world"
+msgstr "Сменить пространство, за которым следует контроллер. Он остаётся на месте в мире"
+
+# BFA - machine translated, please review
+msgid "Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf shows it at once. Nothing is written to disk"
+msgstr "Проверить ассет, записать на арматуру и пометить её ассетом с миниатюрой: полка покажет сразу. На диск ничего не пишется"
+
+# BFA - machine translated, please review
+msgid "Check the joints of %s, then Build (%s)"
+msgstr "Проверьте шарниры %s, затем «Сборка» (%s)"
+
+# BFA - machine translated, please review
+msgid "Chest"
+msgstr "Грудь"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Chest"
+msgstr "Грудь"
+
+# BFA - machine translated, please review
+msgid "chest"
+msgstr "грудь"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Clear Picture"
+msgstr "Очистить снимок"
+
+# BFA - machine translated, please review
+msgid "Click a bone end to add a joint, then Save Asset"
+msgstr "Щёлкните конец кости для шарнира, затем «Сохранить ассет»"
+
+# BFA - machine translated, please review
+msgid "Click a bone end, then Save"
+msgstr "Щёлкните конец кости, затем «Сохранить»"
+
+# BFA - machine translated, please review
+msgid "Click a bone end. Enter: Next   Backspace: Back   Esc: leave"
+msgstr "Щёлкните конец кости. Enter: Далее   Backspace: Назад   Esc: выход"
+
+# BFA - machine translated, please review
+msgid "Click a joint: the asset attaches there. Shift+click: something plugs in there"
+msgstr "Щёлкните шарнир: ассет крепится там. Shift+щелчок: там что-то подключается"
+
+# BFA - machine translated, please review
+msgid "Click a picture in the view"
+msgstr "Щёлкните картинку в виде"
+
+# BFA - machine translated, please review
+msgid "Click a piece to take it out or in."
+msgstr "Щёлкните деталь, чтобы убрать или вернуть."
+
+# BFA - machine translated, please review
+msgid "Click an object to leave it out of the parenting, or take it in"
+msgstr "Щёлкните объект, чтобы исключить его из родительской связи или добавить"
+
+# BFA - machine translated, please review
+msgid "Click the joint it attaches at"
+msgstr "Щёлкните шарнир крепления"
+
+# BFA - machine translated, please review
+msgid "Click the ring to keep the %s, or %s"
+msgstr "Щёлкните кольцо, чтобы оставить %s, или %s"
+
+# BFA - machine translated, please review
+msgid "Click where it bends"
+msgstr "Щёлкните, где сгибается"
+
+# BFA - machine translated, please review
+msgid "click where it bends"
+msgstr "щёлкните, где сгибается"
+
+# BFA - machine translated, please review
+msgid "Click where it bends first, or Skip"
+msgstr "Сначала щёлкните, где сгиб, или Пропустить"
+
+# BFA - machine translated, please review
+msgid "Click where it bends, or the joint where it attaches"
+msgstr "Щёлкните, где сгибается, или шарнир крепления"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: bend %d of %d"
+msgstr "Щёлкните сгиб: %d из %d"
+
+# BFA - machine translated, please review
+msgid "Click where it bends: the %s"
+msgstr "Щёлкните, где сгиб: %s"
+
+# BFA - machine translated, please review
+msgid "click where the arm starts"
+msgstr "щёлкните, где начинается рука"
+
+# BFA - machine translated, please review
+msgid "click where the foot starts"
+msgstr "щёлкните, где начинается стопа"
+
+# BFA - machine translated, please review
+msgid "click where the hand starts"
+msgstr "щёлкните, где начинается кисть"
+
+# BFA - machine translated, please review
+msgid "click where the knee is"
+msgstr "щёлкните, где колено"
+
+# BFA - machine translated, please review
+msgid "click where the leg starts"
+msgstr "щёлкните, где начинается нога"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Close"
+msgstr "Закрыть"
+
+# BFA - machine translated, please review
+msgid "Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an asset you can drop)"
+msgstr "Закрыть подробности ассета и оставить шарниры на арматуре черновиком («Сохранить ассет арматуры» сделает его ассетом для перетаскивания)"
+
+# BFA - machine translated, please review
+msgid "Close the asset details without keeping the changes made in them"
+msgstr "Закрыть подробности ассета без сохранения внесённых изменений"
+
+# BFA - machine translated, please review
+msgid "Confirm when the start button is released"
+msgstr "Подтвердить при отпускании начальной кнопки"
+
+# BFA - machine translated, please review
+msgid "Could not write %s: %s. Nothing was changed."
+msgstr "Не удалось записать %s: %s. Ничего не изменено."
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap"
+msgstr "Ctrl: привязка"
+
+# BFA - machine translated, please review
+msgid "Ctrl: snap off"
+msgstr "Ctrl: без привязки"
+
+# BFA - machine translated, please review
+msgid "default"
+msgstr "по умолчанию"
+
+# BFA - machine translated, please review
+msgid "details"
+msgstr "подробности"
+
+# BFA - machine translated, please review
+msgid "details (kept)"
+msgstr "подробности (сохранены)"
+
+# BFA - machine translated, please review
+msgid "Done"
+msgstr "Готово"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Done"
+msgstr "Готово"
+
+# BFA - machine translated, please review
+msgid "Double-click another asset to switch to it"
+msgstr "Двойной щелчок по другому ассету переключит на него"
+
+# BFA - machine translated, please review
+msgid "Double-click to switch to %s"
+msgstr "Двойной щелчок для перехода к %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Drag"
+msgstr "Перетаскивание"
+
+# BFA - machine translated, please review
+msgid "Drag a handle to move a joint (Shift: fine, %s, G: move the selected)"
+msgstr "Тяните ручку, чтобы двигать шарнир (Shift: точно, %s, G: двигать выделенные)"
+
+# BFA - machine translated, please review
+msgid "Drag a square anywhere for the picture, let go to take it.    Esc or right click: cancel"
+msgstr "Растяните квадрат в любом месте и отпустите для снимка.    Esc или ПКМ: отмена"
+
+# BFA - machine translated, please review
+msgid "Drag an armature asset onto a socket or a limb: the target lights up, release puts the asset there, ready for\nBuild"
+msgstr "Перетащите ассет арматуры на сокет или конечность: цель подсветится, отпускание ставит ассет там, готовый к\nсборке"
+
+# BFA - machine translated, please review
+msgid "Drag an asset from the shelf onto your model"
+msgstr "Перетащите ассет с полки на модель"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, adjust handles, or Build"
+msgstr "Перетащите ещё ассет, подгоните ручки или «Сборка»"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle"
+msgstr "Перетащите ещё ассет или ручку"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or a handle of %s to adjust it"
+msgstr "Перетащите ещё ассет или ручку %s для коррекции"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one"
+msgstr "Перетащите ещё ассет или щёлкните один"
+
+# BFA - machine translated, please review
+msgid "Drag another asset, or click one to work on it"
+msgstr "Перетащите ещё ассет или щёлкните один для работы"
+
+# BFA - machine translated, please review
+msgid "Drag armature assets from the shelf onto your model, then drag their handles and Build.\nDouble-click another asset to switch to it; G moves the selected handles"
+msgstr "Перетащите ассеты арматуры с полки на модель, затем тяните ручки и «Сборка».\nДвойной щелчок переключает на другой ассет; G двигает выделенные ручки"
+
+# BFA - machine translated, please review
+msgid "Drag more handles, then Apply"
+msgstr "Тяните ещё ручки, затем «Применить»"
+
+# BFA - machine translated, please review
+msgid "Drag more, adjust, or Build"
+msgstr "Тяните ещё, подгоняйте или «Сборка»"
+
+# BFA - machine translated, please review
+msgid "Drag one from the shelf onto your model"
+msgstr "Перетащите один с полки на модель"
+
+# BFA - machine translated, please review
+msgid "Draw a dot on every bone end that can become a joint"
+msgstr "Точка на каждом конце кости, который может стать шарниром"
+
+# BFA - machine translated, please review
+msgid "Draw the lines of the bones the asset will build"
+msgstr "Рисовать линии костей, которые соберёт ассет"
+
+# BFA - machine translated, please review
+msgid "Draw the names next to the handles"
+msgstr "Писать имена рядом с ручками"
+
+# BFA - machine translated, please review
+msgid "drop a Spine"
+msgstr "перетащите «Позвоночник»"
+
+# BFA - machine translated, please review
+msgid "drop it, adjust, Build to see it"
+msgstr "бросьте, подгоните, соберите и посмотрите"
+
+# BFA - machine translated, please review
+msgid "drop point"
+msgstr "точка сброса"
+
+# BFA - machine translated, please review
+msgid "Drop the asset being tested: click a limb, a socket or a mesh"
+msgstr "Бросить тестируемый ассет: щёлкните конечность, сокет или меш"
+
+# BFA - machine translated, please review
+msgid "drop the spine on the torso piece"
+msgstr "перетащите позвоночник на деталь торса"
+
+# BFA - machine translated, please review
+msgid "duplicate bone %s"
+msgstr "дубликат кости %s"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit"
+msgstr "Дублировать для правки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate to Edit"
+msgstr "Дублировать для правки"
+
+# BFA - machine translated, please review
+msgid "Duplicate to Edit: %s"
+msgstr "Дублировать для правки: %s"
+
+# BFA - machine translated, please review
+msgid "edge"
+msgstr "край"
+
+# BFA - machine translated, please review
+msgid "edge middle"
+msgstr "середина ребра"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Armature Asset"
+msgstr "Редактировать ассет арматуры"
+
+# BFA - machine translated, please review
+msgid "Edit Armature Asset: %s"
+msgstr "Редактировать ассет арматуры: %s"
+
+# BFA - machine translated, please review
+msgid "Edit Asset"
+msgstr "Редактировать ассет"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Edit Asset"
+msgstr "Редактировать ассет"
+
+# BFA - machine translated, please review
+msgid "Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved one"
+msgstr "«Редактировать ассет» открывает ассет выделенных костей. «Сохранить в библиотеку» делится сохранённым"
+
+# BFA - machine translated, please review
+msgid "Edit the armature whose assets wait for Build"
+msgstr "Редактировать арматуру, чьи ассеты ждут сборки"
+
+# BFA - machine translated, please review
+msgid "Elbow"
+msgstr "Локоть"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Elbow"
+msgstr "Локоть"
+
+# BFA - machine translated, please review
+msgid "elbow"
+msgstr "локоть"
+
+# BFA - machine translated, please review
+msgid "Ends the hover when the mouse leaves the view: the view itself gets no event then, and a tooltip or the opened\nguide would stay"
+msgstr "Завершает наведение, когда мышь уходит из вида: сам вид тогда не получает событий, и подсказка или открытое\nруководство остались бы"
+
+# BFA - machine translated, please review
+msgid "Enter: %s"
+msgstr "Enter: %s"
+
+# BFA - machine translated, please review
+msgid "Enter: Done   Esc: Cancel   X: remove the selected joint"
+msgstr "Enter: Готово   Esc: Отмена   X: удалить выделенный шарнир"
+
+# BFA - machine translated, please review
+msgid "Esc: Back to Make Asset"
+msgstr "Esc: Назад к созданию ассета"
+
+# BFA - machine translated, please review
+msgid "F: flip root    Esc: cancel"
+msgstr "F: перевернуть корень    Esc: отмена"
+
+# BFA - machine translated, please review
+msgid "F: flip root end"
+msgstr "F: перевернуть корневой конец"
+
+# BFA - machine translated, please review
+msgid "face middle"
+msgstr "середина грани"
+
+# BFA - machine translated, please review
+msgid "Find a limb on a mesh by its thickness"
+msgstr "Найти конечность на меше по толщине"
+
+# BFA - machine translated, please review
+msgid "Find a trunk on a mesh"
+msgstr "Найти торс на меше"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Finder"
+msgstr "Поиск"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Fine"
+msgstr "Точно"
+
+# BFA - machine translated, please review
+msgid "fitted to its own limb"
+msgstr "подогнан по своей конечности"
+
+# BFA - machine translated, please review
+msgid "FK"
+msgstr "FK"
+
+# BFA - machine translated, please review
+msgid "FK chain with three elbows"
+msgstr "FK-цепочка с тремя локтями"
+
+# BFA - machine translated, please review
+msgid "FK chain with two elbows"
+msgstr "FK-цепочка с двумя локтями"
+
+# BFA - machine translated, please review
+msgid "FK to IK"
+msgstr "FK в IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "FK to IK"
+msgstr "FK в IK"
+
+# BFA - machine translated, please review
+msgid "flat"
+msgstr "плоский"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Bend"
+msgstr "Перевернуть изгиб"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root"
+msgstr "Перевернуть корень"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Flip Root End"
+msgstr "Перевернуть корневой конец"
+
+# BFA - machine translated, please review
+msgid "Flip root end"
+msgstr "Перевернуть корневой конец"
+
+# BFA - machine translated, please review
+msgid "flipped"
+msgstr "перевёрнут"
+
+# BFA - machine translated, please review
+msgid "foot"
+msgstr "стопа"
+
+# BFA - machine translated, please review
+msgid "For the next asset dropped"
+msgstr "Для следующего брошенного ассета"
+
+# BFA - machine translated, please review
+msgid "forearm"
+msgstr "предплечье"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "From rig"
+msgstr "Из рига"
+
+# BFA - machine translated, please review
+msgid "from the socket %s"
+msgstr "от сокета %s"
+
+# BFA - machine translated, please review
+msgid "From this rig"
+msgstr "Из этого рига"
+
+# BFA - machine translated, please review
+msgid "Give the selected joint a name from the list"
+msgstr "Дать выделенному шарниру имя из списка"
+
+# BFA - machine translated, please review
+msgid "Give up the %d assets that are not built? Ctrl+Z brings them back"
+msgstr "Отказаться от несобранных ассетов (%d)? Ctrl+Z вернёт их"
+
+# BFA - machine translated, please review
+msgid "Give up the assets that wait on %s?"
+msgstr "Отказаться от ассетов, ждущих на %s?"
+
+# BFA - machine translated, please review
+msgid "Give up what is not built: waiting assets go, moved handles go back (asks first when more than one waits)"
+msgstr "Отказаться от несобранного: ждущие ассеты уходят, сдвинутые ручки возвращаются (спросит, если ждёт больше одного)"
+
+# BFA - machine translated, please review
+msgid "Go back to the picture drawn from the joints"
+msgstr "Вернуться к картинке, нарисованной по шарнирам"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel it"
+msgstr "Перейдите туда или «Отмена»"
+
+# BFA - machine translated, please review
+msgid "Go there, or Cancel them"
+msgstr "Перейдите туда или отмените их"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to"
+msgstr "Перейти к"
+
+# BFA - machine translated, please review
+msgid "Go to %s"
+msgstr "Перейти к %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Go to Armature"
+msgstr "Перейти к арматуре"
+
+# BFA - machine translated, please review
+msgid "Grease Pencil and curves cannot be read: use picture or mesh pieces"
+msgstr "Grease Pencil и кривые не читаются: используйте картинки или меши"
+
+# BFA - machine translated, please review
+msgid "grid %g m"
+msgstr "сетка %g м"
+
+# BFA - machine translated, please review
+msgid "group"
+msgstr "группа"
+
+# BFA - machine translated, please review
+msgid "Guess: %s"
+msgstr "Догадка: %s"
+
+# BFA - machine translated, please review
+msgid "guessed from the group of %d meshes (a fused copy measured)"
+msgstr "угадано по группе из %d мешей (измерена слитая копия)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (%s)"
+msgstr "угадано по дереву объектов (%s)"
+
+# BFA - machine translated, please review
+msgid "guessed from the object tree (shape of its pieces: please check)"
+msgstr "угадано по дереву объектов (форма деталей: проверьте)"
+
+# BFA - machine translated, please review
+msgid "guessed from the shape: please check"
+msgstr "угадано по форме: проверьте"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Guide"
+msgstr "Подсказка"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step"
+msgstr "Шаг мастера"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Click"
+msgstr "Щелчок шага мастера"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Guided Step Hover"
+msgstr "Наведение шага мастера"
+
+# BFA - machine translated, please review
+msgid "hand"
+msgstr "кисть"
+
+# BFA - machine translated, please review
+msgid "Hand root"
+msgstr "Корень кисти"
+
+# BFA - machine translated, please review
+msgid "Hand socket"
+msgstr "Сокет кисти"
+
+# BFA - machine translated, please review
+msgid "Hand tip"
+msgstr "Кончик кисти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hand tip"
+msgstr "Кончик кисти"
+
+# BFA - machine translated, please review
+msgid "hand tip"
+msgstr "кончик кисти"
+
+# BFA - machine translated, please review
+msgid "Head root"
+msgstr "Корень головы"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Highlight"
+msgstr "Подсветка"
+
+# BFA - machine translated, please review
+msgid "Highlight opacity"
+msgstr "Непрозрачность подсветки"
+
+# BFA - machine translated, please review
+msgid "Hip"
+msgstr "Бедро"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Hip"
+msgstr "Бедро"
+
+# BFA - machine translated, please review
+msgid "hip"
+msgstr "бедро"
+
+# BFA - machine translated, please review
+msgid "Hip socket l"
+msgstr "Сокет бедра l"
+
+# BFA - machine translated, please review
+msgid "Hip socket r"
+msgstr "Сокет бедра r"
+
+# BFA - machine translated, please review
+msgid "Hip, knee, ankle, foot; the IK leg"
+msgstr "Бедро, колено, лодыжка, стопа; IK-нога"
+
+# BFA - machine translated, please review
+msgid "Hips"
+msgstr "Таз"
+
+# BFA - machine translated, please review
+msgid "hips"
+msgstr "таз"
+
+# BFA - machine translated, please review
+msgid "Hips, two spine bones and a chest, with shoulder, hip and neck sockets"
+msgstr "Таз, две кости позвоночника и грудь с сокетами плеч, бёдер и шеи"
+
+# BFA - machine translated, please review
+msgid "How strong the highlight is drawn"
+msgstr "Насколько сильно рисуется подсветка"
+
+# BFA - machine translated, please review
+msgid "IK (1) / FK (0)"
+msgstr "IK (1) / FK (0)"
+
+# BFA - machine translated, please review
+msgid "IK to FK"
+msgstr "IK в FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "IK to FK"
+msgstr "IK в FK"
+
+# BFA - machine translated, please review
+msgid "in no asset yet"
+msgstr "пока ни в одном ассете"
+
+# BFA - machine translated, please review
+msgid "in this file its tile has the armature's name, %s"
+msgstr "в этом файле на миниатюре имя арматуры, %s"
+
+# BFA - machine translated, please review
+msgid "its pictures are gone or changed"
+msgstr "его снимки пропали или изменились"
+
+# BFA - machine translated, please review
+msgid "Joint"
+msgstr "Шарнир"
+
+# BFA - machine translated, please review
+msgid "Joint %d"
+msgstr "Шарнир %d"
+
+# BFA - machine translated, please review
+msgid "Joint %r is bound to the bone %r, which is not in the armature any more."
+msgstr "Шарнир %r привязан к кости %r, которой больше нет в арматуре."
+
+# BFA - machine translated, please review
+msgid "Joint %r is not on a bone end. Click a bone end to place it."
+msgstr "Шарнир %r не на конце кости. Щёлкните конец кости, чтобы поставить его."
+
+# BFA - machine translated, please review
+msgid "joint %r: the bone %r is not in the asset's armature"
+msgstr "шарнир %r: кости %r нет в арматуре ассета"
+
+# BFA - machine translated, please review
+msgid "Joint %s added on %s"
+msgstr "Шарнир %s добавлен на %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 1"
+msgstr "Шарнир 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 2"
+msgstr "Шарнир 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 3"
+msgstr "Шарнир 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 4"
+msgstr "Шарнир 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 5"
+msgstr "Шарнир 5"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 6"
+msgstr "Шарнир 6"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Joint 7"
+msgstr "Шарнир 7"
+
+# BFA - machine translated, please review
+msgid "Joint name"
+msgstr "Имя шарнира"
+
+# BFA - machine translated, please review
+msgid "joint names"
+msgstr "имена шарниров"
+
+# BFA - machine translated, please review
+msgid "joint placed"
+msgstr "шарнир поставлен"
+
+# BFA - machine translated, please review
+msgid "joint placed on %s"
+msgstr "шарнир поставлен на %s"
+
+# BFA - machine translated, please review
+msgid "Joints (%d)"
+msgstr "Шарниры (%d)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Keep"
+msgstr "Оставлять"
+
+# BFA - machine translated, please review
+msgid "Keep and warn"
+msgstr "Оставить и предупредить"
+
+# BFA - machine translated, please review
+msgid "Keep them in the asset, disabled and empty in the built rig, and say so"
+msgstr "Оставить в ассете, отключёнными и пустыми в собранном риге, и сообщить об этом"
+
+# BFA - machine translated, please review
+msgid "Kind"
+msgstr "Вид"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Kind"
+msgstr "Вид"
+
+# BFA - machine translated, please review
+msgid "Kind: %s   Side: %s"
+msgstr "Вид: %s   Сторона: %s"
+
+# BFA - machine translated, please review
+msgid "Knee"
+msgstr "Колено"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Knee"
+msgstr "Колено"
+
+# BFA - machine translated, please review
+msgid "knee"
+msgstr "колено"
+
+# BFA - machine translated, please review
+msgid "Labels"
+msgstr "Подписи"
+
+# BFA - machine translated, please review
+msgid "Leave"
+msgstr "Выйти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave"
+msgstr "Выйти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Leave the Guided Steps"
+msgstr "Выйти из мастера"
+
+# BFA - machine translated, please review
+msgid "Leave the guided steps: the asset details open with the answers filled in. Nothing is written"
+msgstr "Выйти из мастера: подробности ассета открываются с заполненными ответами. Ничего не записывается"
+
+# BFA - machine translated, please review
+msgid "Leave them out of the built rig"
+msgstr "Не включать их в собранный риг"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Left and right"
+msgstr "Левая и правая"
+
+# BFA - machine translated, please review
+msgid "Left and right (names flip with the side) or built once on the middle"
+msgstr "Левая и правая (имена меняются по стороне) или один раз посередине"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Leg"
+msgstr "Нога"
+
+# BFA - machine translated, please review
+msgid "Leg (two-bone IK, foot roll)"
+msgstr "Нога (IK из двух костей, перекат стопы)"
+
+# BFA - machine translated, please review
+msgid "Leg root"
+msgstr "Корень ноги"
+
+# BFA - machine translated, please review
+msgid "Leg socket"
+msgstr "Сокет ноги"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Less"
+msgstr "Меньше"
+
+# BFA - machine translated, please review
+msgid "Less Bends"
+msgstr "Меньше сгибов"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Less Bends"
+msgstr "Меньше сгибов"
+
+# BFA - machine translated, please review
+msgid "Light up the target the asset will be built on"
+msgstr "Подсвечивать цель, на которой соберётся ассет"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Limb"
+msgstr "Конечность"
+
+# BFA - machine translated, please review
+msgid "limb"
+msgstr "конечность"
+
+# BFA - machine translated, please review
+msgid "limb (%.0f cm) (parented to bone %s)"
+msgstr "конечность (%.0f см) (с родителем-костью %s)"
+
+# BFA - machine translated, please review
+msgid "Limb radius limit"
+msgstr "Предел радиуса конечности"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Lines"
+msgstr "Линии"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Load Image"
+msgstr "Загрузить изображение"
+
+# BFA - machine translated, please review
+msgid "Load Picture"
+msgstr "Загрузить картинку"
+
+# BFA - machine translated, please review
+msgid "Loose: %s (%s)"
+msgstr "Отдельно: %s (%s)"
+
+# BFA - machine translated, please review
+msgid "Make an armature asset of your own from the selected bones: answer where it bends"
+msgstr "Создать свой ассет арматуры из выделенных костей: ответьте, где он сгибается"
+
+# BFA - machine translated, please review
+msgid "Make an editable armature from this shipped asset (it is built once at its default shape) and open that copy for editing"
+msgstr "Создать редактируемую арматуру из этого встроенного ассета (собирается один раз в форме по умолчанию) и открыть копию для правки"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset"
+msgstr "Создать ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset"
+msgstr "Создать ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Armature Asset Tool"
+msgstr "Инструмент «Создать ассет арматуры»"
+
+# BFA - machine translated, please review
+msgid "Make Armature Asset: turn bones of your own into an asset for the shelf (click again for the Select tool)"
+msgstr "Создать ассет арматуры: превратите свои кости в ассет для полки (повторный щелчок для инструмента выделения)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Make Asset"
+msgstr "Создать ассет"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root (F while dragging)"
+msgstr "Сделать корнем другой конец конечности (F при перетаскивании)"
+
+# BFA - machine translated, please review
+msgid "Make the other end of the limb the root: the handles take each other's places in reverse order"
+msgstr "Сделать корнем другой конец конечности: ручки меняются местами в обратном порядке"
+
+# BFA - machine translated, please review
+msgid "Make the selected joint the plug: the point where the asset attaches to the rest of the rig"
+msgstr "Сделать выделенный шарнир штекером: точкой, где ассет крепится к остальному ригу"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh"
+msgstr "измерено по мешу"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (%s)"
+msgstr "измерено по мешу: проверьте (%s)"
+
+# BFA - machine translated, please review
+msgid "measured on the mesh: please check (shorter or thicker than this asset expects)"
+msgstr "измерено по мешу: проверьте (короче или толще, чем ждёт этот ассет)"
+
+# BFA - machine translated, please review
+msgid "measuring %s..."
+msgstr "измерение %s..."
+
+# BFA - machine translated, please review
+msgid "mesh too dense for a live search (%d vertices visited)"
+msgstr "меш слишком плотный для поиска на лету (пройдено вершин: %d)"
+
+# BFA - machine translated, please review
+msgid "middle of the mesh"
+msgstr "середина меша"
+
+# BFA - machine translated, please review
+msgid "middle of the volume"
+msgstr "середина объёма"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mirror to Other Side"
+msgstr "Отразить на другую сторону"
+
+# BFA - machine translated, please review
+msgid "mirrored as it is, no limb read there"
+msgstr "отражён как есть, конечность там не прочитана"
+
+# BFA - machine translated, please review
+msgid "mirrored from %s"
+msgstr "отражён с %s"
+
+# BFA - machine translated, please review
+msgid "missing landmark %s for asset %s"
+msgstr "не хватает ориентира %s для ассета %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "More"
+msgstr "Больше"
+
+# BFA - machine translated, please review
+msgid "More Bends"
+msgstr "Больше сгибов"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "More Bends"
+msgstr "Больше сгибов"
+
+# BFA - machine translated, please review
+msgid "move freely"
+msgstr "двигать свободно"
+
+# BFA - machine translated, please review
+msgid "Move handle / box select"
+msgstr "Двигать ручку / рамка"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Handles"
+msgstr "Двигать ручки"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint"
+msgstr "Переместить шарнир"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Down"
+msgstr "Переместить шарнир вниз"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Move Joint Up"
+msgstr "Переместить шарнир вверх"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Move Selected"
+msgstr "Двигать выделенные"
+
+# BFA - machine translated, please review
+msgid "Move selected"
+msgstr "Двигать выделенные"
+
+# BFA - machine translated, please review
+msgid "Move the FK controls so the FK pose matches the pose the limb shows now"
+msgstr "Подвинуть FK-контроллеры так, чтобы поза FK совпала с текущей позой конечности"
+
+# BFA - machine translated, please review
+msgid "Move the IK control and the pole so the IK pose matches the FK pose"
+msgstr "Подвинуть IK-контроллер и полюс так, чтобы поза IK совпала с позой FK"
+
+# BFA - machine translated, please review
+msgid "Move the joint up or down in the order of the chain"
+msgstr "Переместить шарнир выше или ниже в порядке цепочки"
+
+# BFA - machine translated, please review
+msgid "Move the selected handles with the mouse. X, Y, Z: along one axis. Click or Enter confirms, Esc cancels"
+msgstr "Двигать выделенные ручки мышью. X, Y, Z: по одной оси. Щелчок или Enter подтверждает, Esc отменяет"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save (Enter)"
+msgstr "Назовите, затем «Сохранить» (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name it, then Save Armature Asset (Enter)"
+msgstr "Назовите, затем «Сохранить ассет арматуры» (Enter)"
+
+# BFA - machine translated, please review
+msgid "Name of the selected joint: type any text, or pick one from the list"
+msgstr "Имя выделенного шарнира: введите любой текст или выберите из списка"
+
+# BFA - machine translated, please review
+msgid "Names for %s"
+msgstr "Имена для %s"
+
+# BFA - machine translated, please review
+msgid "nearest bone"
+msgstr "ближайшая кость"
+
+# BFA - machine translated, please review
+msgid "nearest bone of the spine"
+msgstr "ближайшая кость позвоночника"
+
+# BFA - machine translated, please review
+msgid "Neck base"
+msgstr "Основание шеи"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Neck base"
+msgstr "Основание шеи"
+
+# BFA - machine translated, please review
+msgid "Neck socket"
+msgstr "Сокет шеи"
+
+# BFA - machine translated, please review
+msgid "new armature"
+msgstr "новая арматура"
+
+# BFA - machine translated, please review
+msgid "New asset"
+msgstr "Новый ассет"
+
+# BFA - machine translated, please review
+msgid "New asset '%s'"
+msgstr "Новый ассет '%s'"
+
+# BFA - machine translated, please review
+msgid "New asset from %s"
+msgstr "Новый ассет из %s"
+
+# BFA - machine translated, please review
+msgid "New asset: %s"
+msgstr "Новый ассет: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Next"
+msgstr "Далее"
+
+# BFA - machine translated, please review
+msgid "no"
+msgstr "нет"
+
+# BFA - machine translated, please review
+msgid "no armature to mirror in"
+msgstr "нет арматуры для отражения"
+
+# BFA - machine translated, please review
+msgid "No asset library folder is set (a folder beside the .blend needs the file saved). Choose one in the sidebar, tab Rig. Nothing was written."
+msgstr "Папка библиотеки ассетов не задана (для папки рядом с .blend файл должен быть сохранён). Выберите в боковой панели, вкладка «Риг». Ничего не записано."
+
+# BFA - machine translated, please review
+msgid "no asset to place"
+msgstr "нет ассета для размещения"
+
+# BFA - machine translated, please review
+msgid "no assets on it yet"
+msgstr "на ней пока нет ассетов"
+
+# BFA - machine translated, please review
+msgid "No bone deforms: the asset builds, but it cannot skin a mesh by itself."
+msgstr "Ни одна кость не деформирует: ассет соберётся, но сам не сможет привязать меш."
+
+# BFA - machine translated, please review
+msgid "No image file chosen"
+msgstr "Файл изображения не выбран"
+
+# BFA - machine translated, please review
+msgid "no limb found (patch of %d vertices has no centre line)"
+msgstr "конечность не найдена (у участка из %d вершин нет осевой линии)"
+
+# BFA - machine translated, please review
+msgid "no limb found from this socket"
+msgstr "от этого сокета конечность не найдена"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build binds the mesh"
+msgstr "Конечность здесь не найдена: расставьте шарниры. «Сборка» привяжет меш"
+
+# BFA - machine translated, please review
+msgid "No limb found here: place the joints. Build makes bones only"
+msgstr "Конечность здесь не найдена: расставьте шарниры. «Сборка» создаст только кости"
+
+# BFA - machine translated, please review
+msgid "no limb here: the patch grew over the whole mesh (more than %d %% of it)"
+msgstr "здесь нет конечности: участок разросся на весь меш (больше %d %% меша)"
+
+# BFA - machine translated, please review
+msgid "no limb here: the surface under the cursor is open or thicker than a limb"
+msgstr "здесь нет конечности: поверхность под курсором открыта или толще конечности"
+
+# BFA - machine translated, please review
+msgid "No limb or socket under the cursor: nothing built"
+msgstr "Под курсором нет конечности или сокета: ничего не собрано"
+
+# BFA - machine translated, please review
+msgid "no limb under the cursor"
+msgstr "под курсором нет конечности"
+
+# BFA - machine translated, please review
+msgid "no object %r in %s"
+msgstr "нет объекта %r в %s"
+
+# BFA - machine translated, please review
+msgid "no piece in the limb: click one"
+msgstr "в конечности нет деталей: щёлкните одну"
+
+# BFA - machine translated, please review
+msgid "No plug: mark the joint where the asset attaches to the rest of the rig (usually the first one)."
+msgstr "Нет штекера: отметьте шарнир, которым ассет крепится к остальному ригу (обычно первый)."
+
+# BFA - machine translated, please review
+msgid "No search: sockets and the default shape only"
+msgstr "Без поиска: только сокеты и форма по умолчанию"
+
+# BFA - machine translated, please review
+msgid "no surface near the socket"
+msgstr "нет поверхности рядом с сокетом"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch has only %d vertices"
+msgstr "здесь нет торса: на участке всего %d вершин"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the patch is only %.0f cm high"
+msgstr "здесь нет торса: участок высотой всего %.0f см"
+
+# BFA - machine translated, please review
+msgid "no trunk here: the surface under the cursor is open, thinner or thicker than a trunk"
+msgstr "здесь нет торса: поверхность под курсором открыта, тоньше или толще торса"
+
+# BFA - machine translated, please review
+msgid "No window to take the picture from"
+msgstr "Нет окна для снимка"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "None"
+msgstr "Нет"
+
+# BFA - machine translated, please review
+msgid "None yet"
+msgstr "Пока нет"
+
+# BFA - machine translated, please review
+msgid "not mirrored: nothing drawn on the other side"
+msgstr "не отражено: на другой стороне ничего не нарисовано"
+
+# BFA - machine translated, please review
+msgid "Nothing (root)"
+msgstr "Ничего (корень)"
+
+# BFA - machine translated, please review
+msgid "Nothing built: %s"
+msgstr "Ничего не собрано: %s"
+
+# BFA - machine translated, please review
+msgid "nothing changed"
+msgstr "ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "nothing found under the cursor: the asset's default shape, please place it"
+msgstr "под курсором ничего не найдено: форма ассета по умолчанию, разместите её"
+
+# BFA - machine translated, please review
+msgid "nothing readable under the cursor: drop on a piece of the character"
+msgstr "под курсором нечего читать: бросьте на деталь персонажа"
+
+# BFA - machine translated, please review
+msgid "nothing to build: %s"
+msgstr "нечего собирать: %s"
+
+# BFA - machine translated, please review
+msgid "nothing to build: the mesh is already bound to %s: drop on a socket"
+msgstr "нечего собирать: меш уже привязан к %s: бросьте на сокет"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this asset's builder is a node graph, which is only a hook in this version"
+msgstr "нечего собирать: сборщик этого ассета это граф нод, который в этой версии лишь заготовка"
+
+# BFA - machine translated, please review
+msgid "nothing to build: this rig already has a spine"
+msgstr "нечего собирать: у этого рига уже есть позвоночник"
+
+# BFA - machine translated, please review
+msgid "Nothing to redo in the handles"
+msgstr "Нечего возвращать в ручках"
+
+# BFA - machine translated, please review
+msgid "Nothing to undo in the handles"
+msgstr "Нечего отменять в ручках"
+
+# BFA - machine translated, please review
+msgid "Nothing was saved: %s"
+msgstr "Ничего не сохранено: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Number of Bends"
+msgstr "Число сгибов"
+
+# BFA - machine translated, please review
+msgid "off"
+msgstr "выкл."
+
+# BFA - machine translated, please review
+msgid "on"
+msgstr "вкл."
+
+# BFA - machine translated, please review
+msgid "One bend more or fewer"
+msgstr "Сгибом больше или меньше"
+
+# BFA - machine translated, please review
+msgid "One line in the status bar, from code that runs outside an operator"
+msgstr "Одна строка в строке состояния от кода, работающего вне оператора"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the arm into pieces of its own"
+msgstr "одна картинка содержит здесь больше одной конечности: разрежьте руку на отдельные детали"
+
+# BFA - machine translated, please review
+msgid "one picture holds more than one limb here: cut the leg into pieces of its own"
+msgstr "одна картинка содержит здесь больше одной конечности: разрежьте ногу на отдельные детали"
+
+# BFA - machine translated, please review
+msgid "one picture of a whole figure: the torso has to be a piece of its own"
+msgstr "одна картинка целой фигуры: торс должен быть отдельной деталью"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the thigh or shin"
+msgstr "здесь только короткая деталь, к ней ничего не присоединено: бросьте на бедро или голень"
+
+# BFA - machine translated, please review
+msgid "only a short piece here, with nothing joined to it: drop on the upper arm or forearm"
+msgstr "здесь только короткая деталь, к ней ничего не присоединено: бросьте на плечо или предплечье"
+
+# BFA - machine translated, please review
+msgid "Open the details of an armature asset again: one made here, one from an asset library file, or one dropped into a rig (a shipped asset opens read-only)"
+msgstr "Снова открыть подробности ассета арматуры: созданного здесь, из файла библиотеки или брошенного в риг (встроенный открывается только для чтения)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Other"
+msgstr "Другое"
+
+# BFA - machine translated, please review
+msgid "Outside references are removed from the built rig."
+msgstr "Внешние ссылки удаляются из собранного рига."
+
+# BFA - machine translated, please review
+msgid "Outside references stay empty and disabled in the built rig (they are never looked up by name in the target rig)."
+msgstr "Внешние ссылки остаются пустыми и отключёнными в собранном риге (по имени в целевом риге они не ищутся)."
+
+# BFA - machine translated, please review
+msgid "Parent objects to bones"
+msgstr "Привязать объекты к костям"
+
+# BFA - machine translated, please review
+msgid "Parent the objects (or the flat pieces) to the new bones"
+msgstr "Сделать новые кости родителями объектов (или плоских деталей)"
+
+# BFA - machine translated, please review
+msgid "Parent to bones"
+msgstr "Родитель: кости"
+
+# BFA - machine translated, please review
+msgid "Parent: %s"
+msgstr "Родитель: %s"
+
+# BFA - machine translated, please review
+msgid "parented to bone %s of %s (%s%s)"
+msgstr "назначен родитель: кость %s из %s (%s%s)"
+
+# BFA - machine translated, please review
+msgid "Pelvis"
+msgstr "Таз"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pelvis"
+msgstr "Таз"
+
+# BFA - machine translated, please review
+msgid "Pick (twice: other asset)"
+msgstr "Выбор (дважды: другой ассет)"
+
+# BFA - machine translated, please review
+msgid "Pick a joint"
+msgstr "Выберите шарнир"
+
+# BFA - machine translated, please review
+msgid "Pick Build Rig from Assets and work on the asset of the active bone"
+msgstr "Выбрать «Собрать риг из ассетов» и работать с ассетом активной кости"
+
+# BFA - machine translated, please review
+msgid "Picture: drawn from the joints at the next save"
+msgstr "Картинка: нарисуется по шарнирам при следующем сохранении"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Place Armature Asset"
+msgstr "Разместить ассет арматуры"
+
+# BFA - machine translated, please review
+msgid "Place the joints along any chain at the proportions they were made with"
+msgstr "Расставить шарниры вдоль любой цепочки в пропорциях, с которыми они созданы"
+
+# BFA - machine translated, please review
+msgid "Plug"
+msgstr "Штекер"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Plug"
+msgstr "Штекер"
+
+# BFA - machine translated, please review
+msgid "Plugs into"
+msgstr "Подключается к"
+
+# BFA - machine translated, please review
+msgid "Pose Rig"
+msgstr "Позировать риг"
+
+# BFA - machine translated, please review
+msgid "properties only, and only while the tool is at work: the operators are in the tool shelf"
+msgstr "только свойства и только пока инструмент работает: операторы на полке инструментов"
+
+# BFA - machine translated, please review
+msgid "properties only: the asset being made with its list of joints, and the assets of this armature"
+msgstr "только свойства: создаваемый ассет со списком шарниров и ассеты этой арматуры"
+
+# BFA - machine translated, please review
+msgid "properties only: the operators are in the tool shelf and the Pose menu"
+msgstr "только свойства: операторы на полке инструментов и в меню «Поза»"
+
+# BFA - machine translated, please review
+msgid "Propose from this rig"
+msgstr "Предложить по этому ригу"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Propose from this rig"
+msgstr "Предложить по этому ригу"
+
+# BFA - machine translated, please review
+msgid "proposed place"
+msgstr "предложенное место"
+
+# BFA - machine translated, please review
+msgid "Proposed: check it"
+msgstr "Предложено: проверьте"
+
+# BFA - machine translated, please review
+msgid "Put a socket on the selected joint: a small question asks for the kind and the side first"
+msgstr "Поставить сокет на выделенный шарнир: сначала небольшой вопрос о виде и стороне"
+
+# BFA - machine translated, please review
+msgid "Put back the last edit of the asset details (they keep a history of their own; the file's undo is not touched while they are open)"
+msgstr "Вернуть последнюю правку подробностей ассета (у них своя история; отмена файла не затрагивается, пока они открыты)"
+
+# BFA - machine translated, please review
+msgid "Put back the last handle step (the tool keeps its own history while something waits for Build)"
+msgstr "Вернуть последний шаг ручек (инструмент ведёт свою историю, пока что-то ждёт сборки)"
+
+# BFA - machine translated, please review
+msgid "Put the active armature asset on the other side too: mirrored across the armature's middle, a flat character across its own. It waits for Build like a drop"
+msgstr "Поместить активный ассет арматуры и на другую сторону: отражение относительно середины арматуры, плоского персонажа относительно его середины. Ждёт сборки, как брошенный"
+
+# BFA - machine translated, please review
+msgid "recipe expression not allowed: %s"
+msgstr "выражение рецепта не разрешено: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Asset Step"
+msgstr "Вернуть шаг ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Handle Step"
+msgstr "Вернуть шаг ручек"
+
+# BFA - machine translated, please review
+msgid "Redo the handle step that was put back"
+msgstr "Вернуть отменённый шаг ручек"
+
+# BFA - machine translated, please review
+msgid "Redo the step of the asset details that Ctrl+Z put back"
+msgstr "Вернуть шаг подробностей ассета, отменённый Ctrl+Z"
+
+# BFA - machine translated, please review
+msgid "Redone"
+msgstr "Возвращено"
+
+# BFA - machine translated, please review
+msgid "References outside the asset"
+msgstr "Ссылки вне ассета"
+
+# BFA - machine translated, please review
+msgid "release places nothing"
+msgstr "отпускание ничего не поставит"
+
+# BFA - machine translated, please review
+msgid "release places the default shape"
+msgstr "отпускание поставит форму по умолчанию"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset"
+msgstr "Удалить ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Remove Armature Asset (not done)"
+msgstr "Удалить ассет арматуры (не готово)"
+
+# BFA - machine translated, please review
+msgid "Remove asset"
+msgstr "Удалить ассет"
+
+# BFA - machine translated, please review
+msgid "Remove the active armature asset"
+msgstr "Удалить активный ассет арматуры"
+
+# BFA - machine translated, please review
+msgid "Remove the selected joint or socket from the asset (the bone stays)"
+msgstr "Убрать выделенный шарнир или сокет из ассета (кость остаётся)"
+
+# BFA - machine translated, please review
+msgid "Remove them"
+msgstr "Удалить их"
+
+# BFA - machine translated, please review
+msgid "Removed %s"
+msgstr "Удалено: %s"
+
+# BFA - machine translated, please review
+msgid "Replace %d parents? Kept pieces will not follow"
+msgstr "Заменить родителей: %d? Сохранённые детали не будут следовать"
+
+# BFA - machine translated, please review
+msgid "Replace 1 parent? Kept pieces will not follow"
+msgstr "Заменить 1 родителя? Сохранённые детали не будут следовать"
+
+# BFA - machine translated, please review
+msgid "Replace the parents? Kept pieces will not follow"
+msgstr "Заменить родителей? Сохранённые детали не будут следовать"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Report"
+msgstr "Отчёт"
+
+# BFA - machine translated, please review
+msgid "ribs"
+msgstr "рёбра грудной клетки"
+
+# BFA - machine translated, please review
+msgid "Rig"
+msgstr "Риг"
+
+# BFA - machine translated, please review
+msgid "Rig '%s'"
+msgstr "Риг '%s'"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rig from Assets"
+msgstr "Риг из ассетов"
+
+# BFA - machine translated, please review
+msgid "Rig kit asset handles"
+msgstr "Ручки ассетов набора ригов"
+
+# BFA - machine translated, please review
+msgid "Rigging Kit"
+msgstr "Набор для риггинга"
+
+# BFA - machine translated, please review
+msgid "root"
+msgstr "корень"
+
+# BFA - machine translated, please review
+msgid "root at the end by the body"
+msgstr "корень на конце у тела"
+
+# BFA - machine translated, please review
+msgid "root at the end by the rest of the armature"
+msgstr "корень на конце у остальной арматуры"
+
+# BFA - machine translated, please review
+msgid "root at the end by the socket"
+msgstr "корень на конце у сокета"
+
+# BFA - machine translated, please review
+msgid "root at the end nearer the middle (the tip points out)"
+msgstr "корень на конце ближе к середине (конец направлен наружу)"
+
+# BFA - machine translated, please review
+msgid "root at the higher end (the tip points down)"
+msgstr "корень на верхнем конце (конец направлен вниз)"
+
+# BFA - machine translated, please review
+msgid "root bone %s"
+msgstr "корневая кость %s"
+
+# BFA - machine translated, please review
+msgid "Rotate view"
+msgstr "Вращать вид"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset"
+msgstr "Сохранить ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset"
+msgstr "Сохранить ассет арматуры"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save Armature Asset (not done)"
+msgstr "Сохранить ассет арматуры (не готово)"
+
+# BFA - machine translated, please review
+msgid "Save Armature Asset with these answers; Test Drop is in the tool settings after it"
+msgstr "Сохранить ассет арматуры с этими ответами; «Пробный перенос» после этого в настройках инструмента"
+
+# BFA - machine translated, please review
+msgid "Save Asset"
+msgstr "Сохранить ассет"
+
+# BFA - machine translated, please review
+msgid "Save the armature as an armature asset first."
+msgstr "Сначала сохраните арматуру как ассет арматуры."
+
+# BFA - machine translated, please review
+msgid "Save the armature asset: finish the one being made, or open the details of the active built asset (name, joints) to save it to the shelf"
+msgstr "Сохранить ассет арматуры: закончить создаваемый или открыть подробности активного собранного (имя, шарниры), чтобы сохранить на полку"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Save to Library"
+msgstr "Сохранить в библиотеку"
+
+# BFA - machine translated, please review
+msgid "saved"
+msgstr "сохранено"
+
+# BFA - machine translated, please review
+msgid "Select a bone"
+msgstr "Выделите кость"
+
+# BFA - machine translated, please review
+msgid "Select a bone of an armature asset"
+msgstr "Выделите кость ассета арматуры"
+
+# BFA - machine translated, please review
+msgid "Select Asset Bones"
+msgstr "Выделить кости ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Select Asset Bones"
+msgstr "Выделить кости ассета"
+
+# BFA - machine translated, please review
+msgid "Select the bones of the asset"
+msgstr "Выделите кости ассета"
+
+# BFA - machine translated, please review
+msgid "Select the bones of this asset"
+msgstr "Выделить кости этого ассета"
+
+# BFA - machine translated, please review
+msgid "Select the bones you want to make an asset of"
+msgstr "Выделите кости, из которых сделать ассет"
+
+# BFA - machine translated, please review
+msgid "Select this joint or socket"
+msgstr "Выделить этот шарнир или сокет"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set as Plug"
+msgstr "Назначить штекером"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Joint Name"
+msgstr "Задать имя шарнира"
+
+# BFA - machine translated, please review
+msgid "several objects"
+msgstr "несколько объектов"
+
+# BFA - machine translated, please review
+msgid "several objects: each is skinned on its own, weights are not shared across them"
+msgstr "несколько объектов: каждый скиннится отдельно, веса между ними не распределяются"
+
+# BFA - machine translated, please review
+msgid "shape"
+msgstr "форма"
+
+# BFA - machine translated, please review
+msgid "Shift+click: next segment."
+msgstr "Shift+щелчок: следующий сегмент."
+
+# BFA - machine translated, please review
+msgid "Shift: fine"
+msgstr "Shift: точно"
+
+# BFA - machine translated, please review
+msgid "shin"
+msgstr "голень"
+
+# BFA - machine translated, please review
+msgid "Shoulder"
+msgstr "Плечо"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Shoulder"
+msgstr "Плечо"
+
+# BFA - machine translated, please review
+msgid "shoulder"
+msgstr "плечо"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket l"
+msgstr "Сокет плеча l"
+
+# BFA - machine translated, please review
+msgid "Shoulder socket r"
+msgstr "Сокет плеча r"
+
+# BFA - machine translated, please review
+msgid "Shoulder, one elbow, wrist; the IK arm"
+msgstr "Плечо, один локоть, запястье; IK-рука"
+
+# BFA - machine translated, please review
+msgid "Show move arrows on the selected handles"
+msgstr "Показывать стрелки перемещения на выделенных ручках"
+
+# BFA - machine translated, please review
+msgid "Show the bar at the bottom of the view that says what to do next, with its buttons"
+msgstr "Показывать внизу вида полосу с подсказкой, что делать дальше, и её кнопки"
+
+# BFA - machine translated, please review
+msgid "Shows the place under the mouse"
+msgstr "Показывает место под мышью"
+
+# BFA - machine translated, please review
+msgid "Shows what a click here would do"
+msgstr "Показывает, что сделает щелчок здесь"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Sides"
+msgstr "Стороны"
+
+# BFA - machine translated, please review
+msgid "skinning is not offered for a pile of pieces: they are parented rigidly instead"
+msgstr "скиннинг для кучи деталей не предлагается: вместо этого они жёстко привязываются к костям"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Skip"
+msgstr "Пропустить"
+
+# BFA - machine translated, please review
+msgid "snap"
+msgstr "привязка"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles to sockets, joints and the middle of the mesh. Ctrl while dragging inverts it"
+msgstr "Привязывать перетаскиваемые ручки к сокетам, шарнирам и середине меша. Ctrl при перетаскивании меняет на обратное"
+
+# BFA - machine translated, please review
+msgid "Snap dragged handles: %s. Hold Ctrl while dragging to %s.\nSnaps to %s"
+msgstr "Привязка ручек при перетаскивании: %s. Удерживайте Ctrl: %s.\nПривязывает к %s"
+
+# BFA - machine translated, please review
+msgid "Snap FK to IK"
+msgstr "Подогнать FK к IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap FK to IK"
+msgstr "Подогнать FK к IK"
+
+# BFA - machine translated, please review
+msgid "Snap handles while they are dragged"
+msgstr "Привязывать ручки при перетаскивании"
+
+# BFA - machine translated, please review
+msgid "Snap IK to FK"
+msgstr "Подогнать IK к FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Snap IK to FK"
+msgstr "Подогнать IK к FK"
+
+# BFA - machine translated, please review
+msgid "Snap off"
+msgstr "Без привязки"
+
+# BFA - machine translated, please review
+msgid "Snap the controls of the mode you switch to, then switch. The pose does not jump"
+msgstr "Подогнать контроллеры режима, на который переключаетесь, затем переключить. Поза не прыгает"
+
+# BFA - machine translated, please review
+msgid "snapped to %s"
+msgstr "привязано к %s"
+
+# BFA - machine translated, please review
+msgid "snaps: %s"
+msgstr "привязка: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket"
+msgstr "Сокет"
+
+# BFA - machine translated, please review
+msgid "socket"
+msgstr "сокет"
+
+# BFA - machine translated, please review
+msgid "socket %s"
+msgstr "сокет %s"
+
+# BFA - machine translated, please review
+msgid "Socket added on %s"
+msgstr "Сокет добавлен на %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s"
+msgstr "Сокет на %s"
+
+# BFA - machine translated, please review
+msgid "Socket at %s: %s"
+msgstr "Сокет на %s: %s"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Socket Here"
+msgstr "Сокет здесь"
+
+# BFA - machine translated, please review
+msgid "Socket here"
+msgstr "Сокет здесь"
+
+# BFA - machine translated, please review
+msgid "Socket kind"
+msgstr "Вид сокета"
+
+# BFA - machine translated, please review
+msgid "Socket side"
+msgstr "Сторона сокета"
+
+# BFA - machine translated, please review
+msgid "Socket: %s"
+msgstr "Сокет: %s"
+
+# BFA - machine translated, please review
+msgid "socket: %s%s"
+msgstr "сокет: %s%s"
+
+# BFA - machine translated, please review
+msgid "Socket: others plug in"
+msgstr "Сокет: сюда подключаются"
+
+# BFA - machine translated, please review
+msgid "Sockets (%d)"
+msgstr "Сокеты (%d)"
+
+# BFA - machine translated, please review
+msgid "sockets, joints and the middle of the mesh. The program's magnet adds its own snap targets"
+msgstr "сокеты, шарниры и середина меша. Магнит программы добавляет свои цели привязки"
+
+# BFA - machine translated, please review
+msgid "something"
+msgstr "что-то"
+
+# BFA - machine translated, please review
+msgid "Something can plug into this joint"
+msgstr "К этому шарниру можно что-то подключить"
+
+# BFA - machine translated, please review
+msgid "something else in this file is called %s"
+msgstr "что-то другое в этом файле называется %s"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Space"
+msgstr "Пространство"
+
+# BFA - machine translated, please review
+msgid "Space %d"
+msgstr "Пространство %d"
+
+# BFA - machine translated, please review
+msgid "Spine"
+msgstr "Позвоночник"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Spine"
+msgstr "Позвоночник"
+
+# BFA - machine translated, please review
+msgid "Spine 1"
+msgstr "Позвоночник 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 1"
+msgstr "Позвоночник 1"
+
+# BFA - machine translated, please review
+msgid "Spine 2"
+msgstr "Позвоночник 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Spine 2"
+msgstr "Позвоночник 2"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Start"
+msgstr "Начать"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Start New Asset from Selected Bones"
+msgstr "Новый ассет из выделенных костей"
+
+# BFA - machine translated, please review
+msgid "Started from a button, not by a drag: a later click places the asset"
+msgstr "Запущено кнопкой, а не перетаскиванием: следующий щелчок разместит ассет"
+
+# BFA - machine translated, please review
+msgid "Step %d of %d"
+msgstr "Шаг %d из %d"
+
+# BFA - machine translated, please review
+msgid "steps of %g m"
+msgstr "шаг %g м"
+
+# BFA - machine translated, please review
+msgid "surface"
+msgstr "поверхность"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch IK/FK (keep pose)"
+msgstr "Переключить IK/FK (сохранить позу)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch Parent (keep pose)"
+msgstr "Переключить родителя (сохранить позу)"
+
+# BFA - machine translated, please review
+msgid "Switch to FK"
+msgstr "Переключить на FK"
+
+# BFA - machine translated, please review
+msgid "Switch to FK (keep pose)"
+msgstr "Переключить на FK (сохранить позу)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to FK (keep pose)"
+msgstr "Переключить на FK (сохранить позу)"
+
+# BFA - machine translated, please review
+msgid "Switch to IK"
+msgstr "Переключить на IK"
+
+# BFA - machine translated, please review
+msgid "Switch to IK (keep pose)"
+msgstr "Переключить на IK (сохранить позу)"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Switch to IK (keep pose)"
+msgstr "Переключить на IK (сохранить позу)"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tail"
+msgstr "Хвост"
+
+# BFA - machine translated, please review
+msgid "Tail %d"
+msgstr "Хвост %d"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 1"
+msgstr "Хвост 1"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 2"
+msgstr "Хвост 2"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 3"
+msgstr "Хвост 3"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 4"
+msgstr "Хвост 4"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail 5"
+msgstr "Хвост 5"
+
+# BFA - machine translated, please review
+msgid "Tail base"
+msgstr "Основание хвоста"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail base"
+msgstr "Основание хвоста"
+
+# BFA - machine translated, please review
+msgid "Tail root"
+msgstr "Корень хвоста"
+
+# BFA - machine translated, please review
+msgid "Tail socket"
+msgstr "Сокет хвоста"
+
+# BFA - machine translated, please review
+msgid "Tail tip"
+msgstr "Кончик хвоста"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tail tip"
+msgstr "Кончик хвоста"
+
+# BFA - machine translated, please review
+msgid "Take the asset's picture: drag a square anywhere in the window, it is taken when you let go (Esc or right click:\ncancel)"
+msgstr "Сделать снимок ассета: растяните квадрат в окне, снимок делается при отпускании (Esc или ПКМ:\nотмена)"
+
+# BFA - machine translated, please review
+msgid "Take the test out again (its bones, weights and collections) and go back to Make Armature Asset where you left it"
+msgstr "Убрать тест (его кости, веса и коллекции) и вернуться к созданию ассета там, где вы остановились"
+
+# BFA - machine translated, please review
+msgid "target: %s - %s"
+msgstr "цель: %s - %s"
+
+# BFA - machine translated, please review
+msgid "target: selected meshes only (the mesh under the cursor is not selected)"
+msgstr "цель: только выделенные меши (меш под курсором не выделен)"
+
+# BFA - machine translated, please review
+msgid "Test Drop"
+msgstr "Пробный перенос"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop"
+msgstr "Пробный перенос"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Test Drop ended"
+msgstr "Пробный перенос завершён"
+
+# BFA - machine translated, please review
+msgid "Test of '%s' removed"
+msgstr "Тест '%s' убран"
+
+# BFA - machine translated, please review
+msgid "Testing asset '%s'"
+msgstr "Тест ассета '%s'"
+
+# BFA - machine translated, please review
+msgid "The answer gives the joints their names and proposes where they are"
+msgstr "Ответ даст шарнирам имена и предложит, где они"
+
+# BFA - machine translated, please review
+msgid "The armature has no bones."
+msgstr "В арматуре нет костей."
+
+# BFA - machine translated, please review
+msgid "The armature is gone"
+msgstr "Арматуры больше нет"
+
+# BFA - machine translated, please review
+msgid "the armature's root bone"
+msgstr "корневая кость арматуры"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not an armature"
+msgstr "ассет %r не является арматурой"
+
+# BFA - machine translated, please review
+msgid "the asset %r is not in this file any more"
+msgstr "ассета %r больше нет в этом файле"
+
+# BFA - machine translated, please review
+msgid "the asset %s is made from is not to be found: not mirrored"
+msgstr "ассет, из которого сделан %s, не найден: не отражено"
+
+# BFA - machine translated, please review
+msgid "the asset could not be built here and nothing was changed. Try another spot on the limb, or apply the mesh's modifiers first (details in the system console)"
+msgstr "ассет здесь собрать не удалось, ничего не изменено. Попробуйте другое место на конечности или сначала примените модификаторы меша (подробности в системной консоли)"
+
+# BFA - machine translated, please review
+msgid "the asset data on %r is damaged and cannot be read; make the asset again from a copy of the armature"
+msgstr "данные ассета на %r повреждены и не читаются; создайте ассет заново из копии арматуры"
+
+# BFA - machine translated, please review
+msgid "The asset has %d joint: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Шарниров в ассете: %d. Нужно не меньше трёх (корень, сгиб и конец), чтобы разместить его при переносе."
+
+# BFA - machine translated, please review
+msgid "The asset has %d joints: it needs at least three (a root, a bend and a tip) so the drop can place it."
+msgstr "Шарниров в ассете: %d. Нужно не меньше трёх (корень, сгиб и конец), чтобы разместить его при переносе."
+
+# BFA - machine translated, please review
+msgid "The asset has no builder (armature, recipe or graph)."
+msgstr "У ассета нет сборщика (арматуры, рецепта или графа)."
+
+# BFA - machine translated, please review
+msgid "The asset has no joints yet. Click the end of a bone to add one."
+msgstr "У ассета ещё нет шарниров. Щёлкните конец кости, чтобы добавить."
+
+# BFA - machine translated, please review
+msgid "The asset has no name. Give it one in the asset details."
+msgstr "У ассета нет имени. Задайте его в подробностях ассета."
+
+# BFA - machine translated, please review
+msgid "The asset is the root of a character"
+msgstr "Ассет это корень персонажа"
+
+# BFA - machine translated, please review
+msgid "The asset's name in the shelf"
+msgstr "Имя ассета на полке"
+
+# BFA - machine translated, please review
+msgid "the asset's own shape at the cursor: please place it"
+msgstr "собственная форма ассета у курсора: разместите её"
+
+# BFA - machine translated, please review
+msgid "the assets of the armature being edited: picking one selects its bones"
+msgstr "ассеты редактируемой арматуры: выбор выделяет кости ассета"
+
+# BFA - machine translated, please review
+msgid "the character's armature"
+msgstr "арматура персонажа"
+
+# BFA - machine translated, please review
+msgid "The copy saved before (%s) was changed or is in use: it is kept"
+msgstr "Ранее сохранённая копия (%s) изменена или используется: она оставлена"
+
+# BFA - machine translated, please review
+msgid "the cursor is not on a face"
+msgstr "курсор не на грани"
+
+# BFA - machine translated, please review
+msgid "The file is replaced by this asset."
+msgstr "Файл заменяется этим ассетом."
+
+# BFA - machine translated, please review
+msgid "The graph builder is only a hook in this version: nothing is built from it."
+msgstr "Сборщик графа в этой версии лишь заготовка: из него ничего не собирается."
+
+# BFA - machine translated, please review
+msgid "The graph builder names no node tree. A graph asset carries its node tree with it: set the name of the tree in the builder data."
+msgstr "Сборщик графа не называет дерево нод. Ассет-граф несёт своё дерево нод: задайте его имя в данных сборщика."
+
+# BFA - machine translated, please review
+msgid "the head in"
+msgstr "голову добавить"
+
+# BFA - machine translated, please review
+msgid "the head out"
+msgstr "голову убрать"
+
+# BFA - machine translated, please review
+msgid "The keys of the two armature asset tools"
+msgstr "Клавиши двух инструментов ассетов арматуры"
+
+# BFA - machine translated, please review
+msgid "The kind of socket the asset's plug goes into"
+msgstr "Вид сокета, в который входит штекер ассета"
+
+# BFA - machine translated, please review
+msgid "The kind of socket this asset attaches to"
+msgstr "Вид сокета, к которому крепится этот ассет"
+
+# BFA - machine translated, please review
+msgid "The label the asset gets in a rig (Arm.L, Tail)"
+msgstr "Подпись ассета в риге (Arm.L, Tail)"
+
+# BFA - machine translated, please review
+msgid "the leg lies on or across the body's midline (the touching thighs were taken for one leg): no leg here"
+msgstr "нога лежит на средней линии тела или пересекает её (соприкасающиеся бёдра приняты за одну ногу): ноги здесь нет"
+
+# BFA - machine translated, please review
+msgid "the limb was not measured on this mesh"
+msgstr "конечность не измерялась на этом меше"
+
+# BFA - machine translated, please review
+msgid "The list of joints and sockets is in the sidebar, tab Rig"
+msgstr "Список шарниров и сокетов в боковой панели, вкладка «Риг»"
+
+# BFA - machine translated, please review
+msgid "the mesh could not be measured: remeshing it failed. Apply its modifiers or clean it up, then try again"
+msgstr "меш измерить не удалось: ремеш не получился. Примените модификаторы или очистите меш и повторите"
+
+# BFA - machine translated, please review
+msgid "the mesh data comes from a library"
+msgstr "данные меша из библиотеки"
+
+# BFA - machine translated, please review
+msgid "the mesh data is shared by %d objects"
+msgstr "данные меша общие для объектов: %d"
+
+# BFA - machine translated, please review
+msgid "the mesh has no vertices: there is nothing to measure"
+msgstr "у меша нет вершин: измерять нечего"
+
+# BFA - machine translated, please review
+msgid "The mesh is not bound: %s"
+msgstr "Меш не привязан: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is not bound: %s"
+msgstr "меш не привязан: %s"
+
+# BFA - machine translated, please review
+msgid "the mesh is skinned to this armature already"
+msgstr "меш уже скиннится к этой арматуре"
+
+# BFA - machine translated, please review
+msgid "The name and the picture are in the sidebar too. Enter: Save Asset"
+msgstr "Имя и картинка есть и в боковой панели. Enter: Сохранить ассет"
+
+# BFA - machine translated, please review
+msgid "The name of the armature asset on the shelf"
+msgstr "Имя ассета арматуры на полке"
+
+# BFA - machine translated, please review
+msgid "The other chain cannot take this pose exactly: it is off by up to %.1f mm and %.1f degrees"
+msgstr "Другая цепь не может принять позу точно: отклонение до %.1f мм и %.1f градусов"
+
+# BFA - machine translated, please review
+msgid "The picture drawn from the joints comes back with Save Asset"
+msgstr "Картинка по шарнирам вернётся после «Сохранить ассет»"
+
+# BFA - machine translated, please review
+msgid "The plug accepts no socket kind. Choose which sockets the asset plugs into."
+msgstr "Штекер не принимает ни один вид сокета. Выберите, в какие сокеты входит ассет."
+
+# BFA - machine translated, please review
+msgid "The plug joint %r is not one of the joints any more. Mark a plug again."
+msgstr "Шарнир штекера %r больше не среди шарниров. Отметьте штекер заново."
+
+# BFA - machine translated, please review
+msgid "the program's own snap targets, its magnet is on"
+msgstr "собственные цели привязки программы, её магнит включён"
+
+# BFA - machine translated, please review
+msgid "the ray hits no mesh"
+msgstr "луч не попадает ни в один меш"
+
+# BFA - machine translated, please review
+msgid "the record on %s cannot be read"
+msgstr "запись на %s не читается"
+
+# BFA - machine translated, please review
+msgid "the rig's root bone (it has no spine)"
+msgstr "корневая кость рига (позвоночника нет)"
+
+# BFA - machine translated, please review
+msgid "the rig's shared root bone; assets built before it are moved to its sockets"
+msgstr "общая корневая кость рига; собранные ранее ассеты переносятся на его сокеты"
+
+# BFA - machine translated, please review
+msgid "the root is far from where you dropped"
+msgstr "корень далеко от места, куда бросили"
+
+# BFA - machine translated, please review
+msgid "the root is on the middle line of the body"
+msgstr "корень на средней линии тела"
+
+# BFA - machine translated, please review
+msgid "The root of a character: hips to neck"
+msgstr "Корень персонажа: от таза до шеи"
+
+# BFA - machine translated, please review
+msgid "the shoulder is the lower end"
+msgstr "плечо это нижний конец"
+
+# BFA - machine translated, please review
+msgid "The side of the body the socket is on"
+msgstr "Сторона тела, на которой сокет"
+
+# BFA - machine translated, please review
+msgid "The socket %r has no kind."
+msgstr "У сокета %r нет вида."
+
+# BFA - machine translated, please review
+msgid "The socket %r sits on a joint that was removed. Remove the socket or put it on another joint."
+msgstr "Сокет %r стоит на удалённом шарнире. Уберите сокет или переставьте его на другой шарнир."
+
+# BFA - machine translated, please review
+msgid "the target has a non-uniform scale (%.3f, %.3f, %.3f): the asset's constraints work in world space and would stretch. Apply the scale of the target first (Ctrl+A, Scale)."
+msgstr "у цели неравномерный масштаб (%.3f, %.3f, %.3f): ограничители ассета работают в мировом пространстве и растянулись бы. Сначала примените масштаб цели (Ctrl+A, Масштаб)."
+
+# BFA - machine translated, please review
+msgid "the torso stays"
+msgstr "торс остаётся"
+
+# BFA - machine translated, please review
+msgid "the written file does not hold the asset"
+msgstr "в записанном файле нет ассета"
+
+# BFA - machine translated, please review
+msgid "These bones are the asset '%s' already: Save replaces its joints, Edit Asset keeps them"
+msgstr "Эти кости уже ассет '%s': «Сохранить» заменит шарниры, «Редактировать ассет» сохранит их"
+
+# BFA - machine translated, please review
+msgid "These handles and bones are the asset you are making (Build's handles are yellow)"
+msgstr "Эти ручки и кости это создаваемый ассет (ручки «Сборки» жёлтые)"
+
+# BFA - machine translated, please review
+msgid "thicker end"
+msgstr "более толстый конец"
+
+# BFA - machine translated, please review
+msgid "thigh"
+msgstr "бедро"
+
+# BFA - machine translated, please review
+msgid "this asset cannot be placed on a flat character yet"
+msgstr "этот ассет пока нельзя разместить на плоском персонаже"
+
+# BFA - machine translated, please review
+msgid "This asset has its other side already"
+msgstr "У этого ассета уже есть другая сторона"
+
+# BFA - machine translated, please review
+msgid "This asset is built from recipes: it opens read-only."
+msgstr "Ассет собран по рецептам: открывается только для чтения."
+
+# BFA - machine translated, please review
+msgid "This asset is read-only. Use Duplicate to Edit first."
+msgstr "Ассет только для чтения. Сначала «Дублировать для правки»."
+
+# BFA - machine translated, please review
+msgid "This asset points outside itself"
+msgstr "Этот ассет ссылается наружу"
+
+# BFA - machine translated, please review
+msgid "this asset was made by a newer version of the kit (contract version %s)"
+msgstr "этот ассет создан более новой версией набора (версия контракта %s)"
+
+# BFA - machine translated, please review
+msgid "this flat piece is seen edge-on: drop on a piece that faces you, or turn the view until the drawing does"
+msgstr "эта плоская деталь видна с ребра: бросьте на деталь лицом к вам или поверните вид"
+
+# BFA - machine translated, please review
+msgid "This graph asset builds a whole armature only: it is not offered sockets or an existing rig to build into."
+msgstr "Ассет-граф строит только целую арматуру: сокеты и сборка в готовый риг ему не предлагаются."
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on a piece of the character"
+msgstr "это фон: бросьте на деталь персонажа"
+
+# BFA - machine translated, please review
+msgid "this is the background: drop on the torso"
+msgstr "это фон: бросьте на торс"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on a leg piece"
+msgstr "это тело: бросьте на деталь ноги"
+
+# BFA - machine translated, please review
+msgid "this is the body: drop on an arm piece"
+msgstr "это тело: бросьте на деталь руки"
+
+# BFA - machine translated, please review
+msgid "this kind"
+msgstr "этот вид"
+
+# BFA - machine translated, please review
+msgid "this mesh already has weights%s: skinning adds the new bones' groups and one more Armature modifier; the old weights stay, and the mesh keeps its parent (a mesh with no parent gets the new rig)"
+msgstr "у этого меша уже есть веса%s: скиннинг добавит группы новых костей и ещё один модификатор «Арматура»; старые веса останутся, а родитель меша сохранится (меш без родителя получит новый риг)"
+
+# BFA - machine translated, please review
+msgid "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+msgstr "у этого меша есть модификатор «Зеркало»: риг деформировал бы только базовую половину. Сначала примените модификатор (или соберите на применённой копии)"
+
+# BFA - machine translated, please review
+msgid "this mesh is not a closed skin: automatic weights would be messy"
+msgstr "это незамкнутая оболочка: автоматические веса будут плохими"
+
+# BFA - machine translated, please review
+msgid "this mesh is not in the frame the kit assumes (Z up, shoulders along X, facing -Y): the shoulders are %.0f cm apart along X, %.0f cm along Y, %.0f cm along Z. Rotate the object, not its data"
+msgstr "меш не в той системе, что ждёт набор (Z вверх, плечи вдоль X, лицом к -Y): между плечами %.0f см по X, %.0f см по Y, %.0f см по Z. Поверните объект, а не его данные"
+
+# BFA - machine translated, please review
+msgid "this piece already follows an armature asset: drop on another piece"
+msgstr "эта деталь уже следует ассету арматуры: бросьте на другую деталь"
+
+# BFA - machine translated, please review
+msgid "this piece is in %s already: click it out there, or Remove that limb (X)"
+msgstr "эта деталь уже в %s: щёлкните, чтобы убрать, или «Удалить» эту конечность (X)"
+
+# BFA - machine translated, please review
+msgid "this rig already has a spine"
+msgstr "у этого рига уже есть позвоночник"
+
+# BFA - machine translated, please review
+msgid "this torso already follows an armature asset"
+msgstr "этот торс уже следует ассету арматуры"
+
+# BFA - machine translated, please review
+msgid "though the mesh joins the body at the other end"
+msgstr "хотя меш соединяется с телом другим концом"
+
+# BFA - machine translated, please review
+msgid "though the names say otherwise"
+msgstr "хотя имена говорят иначе"
+
+# BFA - machine translated, please review
+msgid "though the other end is thicker"
+msgstr "хотя другой конец толще"
+
+# BFA - machine translated, please review
+msgid "Tint the bones that are an asset by its state: saved, unsaved changes, being edited (Make Armature Asset)"
+msgstr "Окрашивать кости ассета по состоянию: сохранён, есть несохранённые изменения, редактируется (Создать ассет арматуры)"
+
+# BFA - machine translated, please review
+msgid "To FK"
+msgstr "В FK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To FK"
+msgstr "В FK"
+
+# BFA - machine translated, please review
+msgid "To IK"
+msgstr "В IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To IK"
+msgstr "В IK"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Library"
+msgstr "В библиотеку"
+
+# BFA - machine translated, please review
+msgid "To the middle of the mesh"
+msgstr "В середину меша"
+
+# BFA - machine translated, please review
+msgid "Toe tip"
+msgstr "Кончик пальца ноги"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Toe tip"
+msgstr "Кончик пальца ноги"
+
+# BFA - machine translated, please review
+msgid "toe tip"
+msgstr "кончик пальца ноги"
+
+# BFA - machine translated, please review
+msgid "too long for a trunk (%.0f cm, expected about %.0f cm): legs or arms are part of the patch%s"
+msgstr "слишком длинно для торса (%.0f см, ожидалось около %.0f см): в участок попали ноги или руки%s"
+
+# BFA - machine translated, please review
+msgid "too long for this asset (%.0f cm): another limb, the torso or a body"
+msgstr "слишком длинно для этого ассета (%.0f см): другая конечность, торс или тело"
+
+# BFA - machine translated, please review
+msgid "too short for a trunk (%.0f cm, expected about %.0f cm): a piece of a limb or a head%s"
+msgstr "слишком коротко для торса (%.0f см, ожидалось около %.0f см): часть конечности или голова%s"
+
+# BFA - machine translated, please review
+msgid "too short for this asset (%.0f cm): an end piece such as a hand or a foot; the limb above it is not reached"
+msgstr "слишком коротко для этого ассета (%.0f см): концевая деталь вроде кисти или стопы; конечность выше не достигается"
+
+# BFA - machine translated, please review
+msgid "too short from this socket (%.0f cm): the limb runs into the socket, not away from it. F turns it round"
+msgstr "слишком коротко от этого сокета (%.0f см): конечность идёт в сокет, а не от него. F разворачивает"
+
+# BFA - machine translated, please review
+msgid "too thick for a limb (median radius %.0f cm)"
+msgstr "слишком толсто для конечности (средний радиус %.0f см)"
+
+# BFA - machine translated, please review
+msgid "torso: please check"
+msgstr "торс: проверьте"
+
+# BFA - machine translated, please review
+msgid "tree"
+msgstr "дерево"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Trunk"
+msgstr "Торс"
+
+# BFA - machine translated, please review
+msgid "trunk"
+msgstr "торс"
+
+# BFA - machine translated, please review
+msgid "Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to Make Asset takes the test out again"
+msgstr "Опробовать ассет: он бросается в отдельную тестовую арматуру (щёлкните конечность, сокет или меш). «Назад к созданию ассета» убирает тест"
+
+# BFA - machine translated, please review
+msgid "Turn bones of your own into an armature asset for the shelf.\nSelect the bones, then Start: what is it, where it bends, what plugs in, name and picture"
+msgstr "Превратите свои кости в ассет арматуры для полки.\nВыделите кости, затем «Начало»: что это, где сгибается, что подключается, имя и картинка"
+
+# BFA - machine translated, please review
+msgid "turned over: %s"
+msgstr "перевернуто: %s"
+
+# BFA - machine translated, please review
+msgid "turned over: %s, %s. Please check"
+msgstr "перевернуто: %s, %s. Проверьте"
+
+# BFA - machine translated, please review
+msgctxt "Rigging Kit"
+msgid "Tweak"
+msgstr "Подстройка"
+
+# BFA - machine translated, please review
+msgid "Two joints have the same name (%s). Rename one."
+msgstr "У двух шарниров одно имя (%s). Переименуйте один."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Asset Step"
+msgstr "Отменить шаг ассета"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Handle Step"
+msgstr "Отменить шаг ручек"
+
+# BFA - machine translated, please review
+msgid "Undone (%d left)"
+msgstr "Отменено (осталось: %d)"
+
+# BFA - machine translated, please review
+msgid "unsaved changes"
+msgstr "несохранённые изменения"
+
+# BFA - machine translated, please review
+msgid "upper"
+msgstr "плечо"
+
+# BFA - machine translated, please review
+msgid "Use an image file as the asset's picture"
+msgstr "Использовать файл изображения как картинку ассета"
+
+# BFA - machine translated, please review
+msgid "vertex"
+msgstr "вершина"
+
+# BFA - machine translated, please review
+msgid "vertex groups with weights"
+msgstr "группы вершин с весами"
+
+# BFA - machine translated, please review
+msgid "Waist"
+msgstr "Талия"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets cannot be stored in the file: %s"
+msgstr "Ждущие ассеты арматуры не могут сохраниться в файле: %s"
+
+# BFA - machine translated, please review
+msgid "Waiting armature assets: %s"
+msgstr "Ждущие ассеты арматуры: %s"
+
+# BFA - machine translated, please review
+msgid "What is it?"
+msgstr "Что это?"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "What is it?"
+msgstr "Что это?"
+
+# BFA - machine translated, please review
+msgid "What is it? Click a picture, or Esc"
+msgstr "Что это? Щёлкните картинку или Esc"
+
+# BFA - machine translated, please review
+msgid "What is it? The answer gives the joints their names and proposes where they are"
+msgstr "Что это? Ответ даст шарнирам имена и предложит, где они"
+
+# BFA - machine translated, please review
+msgid "What is missing"
+msgstr "Чего не хватает"
+
+# BFA - machine translated, please review
+msgid "What plugs into this socket"
+msgstr "Что подключается в этот сокет"
+
+# BFA - machine translated, please review
+msgid "What the asset is: the names offered for its joints and the finder it uses follow the kind"
+msgstr "Что за ассет: имена для шарниров и используемый поиск зависят от вида"
+
+# BFA - machine translated, please review
+msgid "Wheel: variant"
+msgstr "Колесо: вариант"
+
+# BFA - machine translated, please review
+msgid "Where does it attach? Click the joint (now the %s). Shift+click: something plugs in here"
+msgstr "Где крепится? Щёлкните шарнир (сейчас %s). Shift+щелчок: сюда что-то подключается"
+
+# BFA - machine translated, please review
+msgid "Which search the drop uses to place the asset on a mesh"
+msgstr "Какой поиск использует перенос, чтобы разместить ассет на меше"
+
+# BFA - machine translated, please review
+msgid "Which variant of the asset the drop builds (the mouse wheel changes it while dragging)"
+msgstr "Какой вариант ассета собирается при переносе (колесо мыши меняет во время перетаскивания)"
+
+# BFA - machine translated, please review
+msgid "Wrist"
+msgstr "Запястье"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Wrist"
+msgstr "Запястье"
+
+# BFA - machine translated, please review
+msgid "wrist"
+msgstr "запястье"
+
+# BFA - machine translated, please review
+msgid "Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and only when it holds this asset"
+msgstr "Записать ассет в папку библиотеки как <name>.blend. Файл заменяется только после вопроса и только если содержит этот ассет"
+
+# BFA - machine translated, please review
+msgid "X/Y/Z: axis"
+msgstr "X/Y/Z: ось"
+
+# BFA - machine translated, please review
+msgid "X: remove %s"
+msgstr "X: убрать %s"
+
+# BFA - machine translated, please review
+msgid "yes"
+msgstr "да"
+
+# BFA - machine translated, please review
+msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
+msgstr "Ваши ассеты арматуры: «Сохранить в библиотеку» пишет по одному .blend на ассет в эту папку, а полка их показывает"

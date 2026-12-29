@@ -10,7 +10,7 @@ button. overlay.py lays them out and draws them.
 One row says what is being made, where one is and what comes next; a second small line holds a question or a warning.
 Buttons carry the icons their operators have in the tool settings.
 """
-from bpy.app.translations import pgettext_iface as iface_
+from bpy.app.translations import pgettext_iface as iface_, pgettext_n as n_
 
 from . import session as A
 from . import contract as C
@@ -35,16 +35,12 @@ def button(text, op, icon, primary=False, enabled=True, wide="", down=False, **k
     return dict(text=text, op=op, icon=icon, primary=primary, enabled=enabled, wide=wide, down=down, kwargs=kwargs)
 
 
-def plural(n, word="asset"):
-    return "%d %s%s" % (n, word, "" if n == 1 else "s")
-
-
 def build_text():
     n, changed = len(A.pending_new()), [p for p in A.parts() if A.changed(p)]
     if not n:
         return iface_("Apply")
     total = n + len(changed)
-    return iface_("Build %d") % total if total > 1 else iface_("Build")
+    return iface_("Build %d") % total if total > 1 else A.kit_(n_("Build"), iface_)
 
 
 def cancel_text():
@@ -209,7 +205,7 @@ def _session(context):
     if A.can_flip(p) and len(p["joint_names"]) > 1:
         keys.append(iface_("F: flip root end"))
     if A.pending():
-        keys.append(iface_("Enter: %s") % (iface_("Build") if new else iface_("Apply")))
+        keys.append(iface_("Enter: %s") % (A.kit_(n_("Build"), iface_) if new else iface_("Apply")))
     lines.append((None, "   ".join(keys)))
     if p is not None:
         out["buttons"].append(button(iface_("Remove"), "bfa_rig.asset_remove", 'RIG_ASSET_REMOVE'))
@@ -222,15 +218,15 @@ def _session(context):
 
 
 def _guided(context):
-    number, line = W.title()
+    _number, line = W.title()
     st = W.step()
     name = (W.WZ.get("name") or "").strip()
     what = iface_("New asset '%s'") % name if name else iface_("New asset from %s") % W.WZ["rig"]
-    short = iface_({"what": "What is it?", "bend": "Click where it bends", "attach": "Click the joint it attaches at",
-                    "name": "Name it, then Save (Enter)"}[st])
+    short = iface_({"what": n_("What is it?"), "bend": n_("Click where it bends"),
+                    "attach": n_("Click the joint it attaches at"), "name": n_("Name it, then Save (Enter)")}[st])
     kept = iface_(" (your steps were kept)") if W.WZ.get("kept") else ""
     # what to do matters more here than the name
-    out = said(what, number.lower() + kept, line, short=short, steps=True, room=14)
+    out = said(what, W.step_number_inside() + kept, line, short=short, steps=True, room=14)
     b = out["buttons"]
     if st == "what":
         out.update(next=iface_("%s Click a picture above, or Esc to leave") % line,
@@ -239,7 +235,7 @@ def _guided(context):
         if st == "bend":          # before Back, so that Back, Next and Skip stand where the next step has them
             b.append(button(iface_("Less Bends"), "bfa_rig.guided_bends", 'REMOVE', delta=-1))
             b.append(button(iface_("More Bends"), "bfa_rig.guided_bends", 'ADD', delta=1))
-        b.append(button(iface_("Back"), "bfa_rig.guided_step", 'TRIA_LEFT', action='BACK'))
+        b.append(button(A.kit_(n_("Back"), iface_), "bfa_rig.guided_step", 'TRIA_LEFT', action='BACK'))
         if st == "name":
             b.append(button(iface_("Save Asset"), "bfa_rig.guided_save", 'RIG_ASSET_SAVE', True))
             b.append(button(iface_("Capture Picture"), "bfa_rig.picture_capture", 'MAKE_SCREENSHOT'))
@@ -272,7 +268,7 @@ def _asset_details(context):
     if ro:
         out.update(next=iface_("A shipped asset: Duplicate it to change it"), short="")
         out["buttons"] = [button(iface_("Duplicate to Edit"), "bfa_rig.asset_duplicate", 'DUPLICATE', True),
-                          button(iface_("Close"), "bfa_rig.asset_cancel", 'X')]
+                          button(A.kit_(n_("Close"), iface_), "bfa_rig.asset_cancel", 'X')]
     else:
         out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.asset_mark", 'RIG_ASSET_SAVE', True),
                           button(iface_("Test Drop"), "bfa_rig.asset_test", 'PLAY'),
@@ -296,7 +292,7 @@ def _make_idle(context):
     rig = context.edit_object
     n = sum(1 for b in rig.data.edit_bones if b.select)
     e = states.selected_entry(context)
-    start = button(iface_("Start"), "bfa_rig.make_asset", 'RIG_ASSET_START', e is None, n > 0)
+    start = button(A.kit_(n_("Start"), iface_), "bfa_rig.make_asset", 'RIG_ASSET_START', e is None, n > 0)
     edit = button(iface_("Edit Asset"), "bfa_rig.asset_edit", 'RIG_ASSET_EDIT', e is not None,
                   e is not None or C.has(rig), down=e is not None)
     lines = [(None, iface_("Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved "
@@ -309,7 +305,7 @@ def _make_idle(context):
                    short=iface_("Select the bones of the asset"), lines=lines, room=14)
     else:
         chosen = iface_("1 bone selected") if n == 1 else iface_("%d bones selected") % n
-        out = said(iface_("New asset"), chosen, iface_("Start"), lines=lines)
+        out = said(iface_("New asset"), chosen, A.kit_(n_("Start"), iface_), lines=lines)
     out.update(buttons=[start, edit], legend=state_legend(context))
     return out
 
