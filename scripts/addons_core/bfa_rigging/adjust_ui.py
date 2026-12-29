@@ -430,8 +430,7 @@ class BFA_RIG_OT_make_toggle(bpy.types.Operator):
 
 
 class BFA_RIG_OT_make_asset(Heard, bpy.types.Operator):
-    # BFA - slice 11 (#7201): "answer where it bends", with the guided steps
-    """Make an armature asset of your own from the selected bones: its details open with a first guess of the joints"""
+    """Make an armature asset of your own from the selected bones: answer where it bends"""
     bl_idname = "bfa_rig.make_asset"
     bl_label = "Start New Asset from Selected Bones"
     bl_options = {'REGISTER'}
@@ -506,8 +505,9 @@ class BFA_RIG_OT_asset_save(bpy.types.Operator):
         return context.mode == 'EDIT_ARMATURE' and _asset_of_bone(context) is not None and not A.pending()
 
     def execute(self, context):
-        from . import partedit
-        # BFA - slice 11 (#7201): with the guided steps on, wizard_save()
+        from . import partedit, wizard
+        if wizard.active():
+            return bpy.ops.bfa_rig.wizard_save()
         if partedit.active():
             return bpy.ops.bfa_rig.part_mark('INVOKE_DEFAULT')
         rig = context.edit_object
@@ -569,13 +569,15 @@ def entries(context):
 
 def make_entries(context):
     """the operators of Make Armature Asset: those of the asset details while one is open, else the ways into one"""
-    from . import partedit, tool
-    # BFA - slice 11 (#7201): the operators of the guided steps (tool.wizard_on), Test Drop, Capture and Load Picture
+    from . import partedit, picture, tool
+    if tool.wizard_on(context):
+        return step_entries()
     if tool.details_on(context):
         if partedit.PE.get("readonly"):
             return [("bfa_rig.part_duplicate", "Duplicate to Edit", 'DUPLICATE', {}),
                     ("bfa_rig.part_cancel", "Close", 'X', {})]
-        out = [("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), None]
+        out = [("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}),
+               ("bfa_rig.part_test", "Test Drop", 'PLAY', {}), None] + picture.entries() + [None]
         sel = partedit.selected()
         if sel:          # what works on the selected joint or socket only shows while one is selected
             if sel[0] == "joint":
@@ -591,6 +593,30 @@ def make_entries(context):
     if bpy.types.BFA_RIG_OT_part_save_library.poll(context):
         out.append(("bfa_rig.part_save_library", "Save to Library", 'EXPORT', {}))
     return out
+
+
+def step_entries():
+    """the operators of the guided steps: only those that do something at the step"""
+    from . import picture, wizard
+    st = wizard.step()
+    step = "bfa_rig.wizard_step"
+    leave = ("bfa_rig.wizard_leave", "Leave", 'X', {})
+    if st == "what":
+        return [("bfa_rig.wizard_template", wizard.CARD_LABEL.get(t) or wizard.TEMPLATES[t]["label"], 'BONE_DATA',
+                 dict(template=t)) for t in wizard.ORDER] + [None, leave]
+    out = [(step, "Back", 'TRIA_LEFT', dict(action='BACK'))]
+    if st == "name":
+        return out + [None, ("bfa_rig.asset_save", "Save Asset", 'ASSET_MANAGER', {}), None] + picture.entries() + [
+            None, leave]
+    out += [(step, "Next", 'TRIA_RIGHT', dict(action='NEXT')), (step, "Skip", 'FORWARD', dict(action='SKIP')), None]
+    if st == "bend":
+        out += [("bfa_rig.wizard_bends", "Less Bends", 'REMOVE', dict(delta=-1)),
+                ("bfa_rig.wizard_bends", "More Bends", 'ADD', dict(delta=1))]
+    else:
+        at = wizard.socket_index()
+        out.append(("bfa_rig.wizard_socket", "Socket Here",
+                    'CHECKBOX_HLT' if at in wizard.WZ["sock"] else 'CHECKBOX_DEHLT', dict(index=at)))
+    return out + [None, leave]
 
 
 def emphasised(context):
@@ -746,8 +772,12 @@ def draw_settings(layout, context):
 
 def draw_make_settings(layout, context):
     """the tool settings of Make Armature Asset: its operators in the tool's own group, nothing after Options"""
+    from . import tool, wizard
     # the sidebar's Tool tab and the Properties editor call this too: they hold properties
     if context.region.type != 'TOOL_HEADER':
+        return
+    if tool.wizard_on(context):          # a step has controls of its own (what is it, bends, socket, name)
+        wizard.draw_header(layout, context)
         return
     w = context.region.width / max(0.5, context.preferences.view.ui_scale)
     down = emphasised(context)
@@ -876,10 +906,13 @@ class VIEW3D_PT_bfa_rig_make(bpy.types.Panel):
         return tool.make_on(context)
 
     def draw(self, context):
-        from . import partedit_ui, picture, states, tool
+        from . import partedit_ui, picture, states, tool, wizard
         lay = self.layout
-        # BFA - slice 11 (#7201): the sidebar of the guided steps (wizard.draw_sidebar)
-        if tool.details_on(context):
+        if tool.wizard_on(context):
+            if wizard.step() == "name":
+                picture.draw(lay, context)
+            wizard.draw_sidebar(lay.column(), context)          # properties only: the buttons are elsewhere
+        elif tool.details_on(context):
             picture.draw(lay, context)
             partedit_ui.draw_settings(lay, context)
             lay.separator()
@@ -908,7 +941,9 @@ class _ShelfEntry:
 SHORT = {"Start New Asset from Selected Bones": "Start", "Mirror to Other Side": "Mirror",
          "Duplicate to Edit": "Duplicate", "Save to Library": "To Library", "Build Rig from Assets": "Build Rig",
          "Make Armature Asset": "Make Asset", "Back to Make Asset": "Back", "Undo Handle Step": "Undo",
-         "Redo Handle Step": "Redo", "Go to Armature": "Go to", "Set as Plug": "Plug", "Add Socket": "Socket"}
+         "Redo Handle Step": "Redo", "Go to Armature": "Go to", "Set as Plug": "Plug", "Add Socket": "Socket",
+         "Capture Picture": "Capture", "Load Picture": "Load", "Clear Picture": "Clear", "Less Bends": "Less",
+         "More Bends": "More", "Socket Here": "Socket"}
 
 
 class _ShelfPanel:

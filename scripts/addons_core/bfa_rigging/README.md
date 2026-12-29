@@ -22,11 +22,24 @@ stays in the tool shelf, the tool settings and the menu.
 ## Make Armature Asset
 
 A second tool, beside Build Rig from Assets in the tool shelf, for armature assets of your own. Select bones (or the whole
-armature) and press **Start**: the joints are drawn on the bones, a click on a bone end adds one, and the sidebar tab **Rig**
-holds the name, kind, plug, finder and the list of joints and sockets. **Save Asset** marks the armature as an asset (selected
+armature) and press **Start**: the guided steps ask what it is (arm, leg, spine, tail, chain), where it bends (a click per
+joint; a proposed one is taken with Next), where it attaches and what it is called. Enter is Next (Save on the last step),
+Backspace or Ctrl+Z is Back, Esc leaves to the asset details with the answers filled in; nothing is written before Save.
+A bone moved or deleted meanwhile is what Ctrl+Z takes back first. Bones that are an asset already get a warning: Save would
+replace its joints, **Edit Asset** keeps them.
+In the details a click on a bone end adds a joint, and the sidebar tab **Rig** holds the name, kind, plug, finder and the
+list of joints and sockets. **Save Asset** marks the armature as an asset (selected
 bones: a copy of them), **Edit Asset** opens one again, a shipped one read-only. The operators are in the tool settings, the
 tool shelf and under **Armature > Armature Asset**. With the tool on, the bones of an asset are tinted by their state
 (saved, unsaved changes, being edited); **Overlays > Armature Assets > Asset states** hides the tints.
+
+The asset's picture is drawn from its joints. **Capture Picture** (drag a square in the window: the model with the asset's
+bones and joints on it) or **Load Picture** gives it one of your own, which stays through later saves, as does one set with
+the program's preview tools; **Clear Picture** brings the drawn one back with the next save.
+
+**Test Drop** in the details tries the asset on a model: drop and Build as in Build Rig from Assets, then **Back to Make
+Asset** (or Esc) takes all of it out again, weights, modifiers and parenting included. Saving the file, another tool or
+turning the add-on off ends a test the same way, and so does deleting the test armature.
 
 **Save to Library** writes the asset to the folder chosen in the sidebar (or in the add-on's preferences) as `<name>.blend`
 and lists the folder as an asset library. The file is written beside its place, read back and only then moved there. A file
@@ -87,4 +100,7 @@ bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_co
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_guide_text.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_states.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_asset_save.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_guided_steps.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_picture.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_test_drop.py
 ```

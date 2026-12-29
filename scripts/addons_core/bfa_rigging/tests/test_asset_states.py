@@ -12,6 +12,7 @@ else, loses nothing; saving never renames or changes the artist's own armature.
 
 import os
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +20,8 @@ import kit_test
 import kit_tool as kit
 from kit_tool import A, bpy, check, section
 from asset_kit import OTHER, P, W, details, entries, fresh, own, save, select_bones, states
+
+from bfa_rigging import testdrop
 
 
 def only_states(rig=None):
@@ -330,9 +333,10 @@ def details_and_guide():
     h = hint.content(bpy.context)
     names = [b["op"] for b in h["buttons"]]
     check(
-        "guide of the details: no Test Drop",
+        "guide of the details: Save Asset, Test Drop, Done, Cancel",
         names == [
             "bfa_rig.part_mark",
+            "bfa_rig.part_test",
             "bfa_rig.part_done",
             "bfa_rig.part_cancel"],
         got=names)
@@ -352,5 +356,23 @@ def _cls(idname):
     return "%s_OT_%s" % (module.upper(), name)
 
 
-kit_test.SKIPPED.append("2 state checks need Test Drop: not before slice 11 (#7201)")
+@section
+def left_by_another_tool():
+    """a test left by another tool, then another file with an armature of the same name"""
+    testdrop.drop_again = lambda context: None          # the drop itself needs a window
+    fresh()
+    own()
+    details()
+    path = os.path.join(tempfile.mkdtemp(dir=bpy.app.tempdir), "other.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=path, copy=True)
+    if not P.active():
+        details()
+    P.PE["c"]["name"] = "Asset of file one"
+    bpy.ops.bfa_rig.part_test()
+    testdrop.end(bpy.context, reopen=False)
+    check("left by another tool: kept for later", bool(testdrop.LATER))
+    bpy.ops.wm.open_mainfile(filepath=path)
+    check("another file: nothing of the last file is reopened", not testdrop.LATER, later=testdrop.LATER.get("name"))
+
+
 kit.main("test_asset_states")
