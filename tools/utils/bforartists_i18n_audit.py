@@ -88,7 +88,9 @@ C_UI = re.compile(
 # A row of an `EnumPropertyItem` array: {VALUE, "IDENTIFIER", ICON, "Name", "Description"}.
 C_ENUM_ROW = re.compile(r'^\s*[\w:]+\s*,\s*"[^"]*"\s*,\s*\w+\s*,\s*(?:"(?:[^"\\]|\\.)*"\s*,\s*)?$')
 PY_UI_KEYWORDS = {"text", "name", "description", "heading"}
-PY_UI_CALLS = {"iface_", "tip_", "rpt_", "pgettext", "pgettext_iface", "pgettext_tip", "pgettext_rpt"}
+# BFA - n_ marks a string where it is written and another line translates it (tables of names)
+PY_UI_CALLS = {"iface_", "tip_", "rpt_", "n_", "pgettext", "pgettext_iface", "pgettext_tip", "pgettext_rpt",
+               "pgettext_n"}
 PY_UI_ATTRS = {"bl_label", "bl_description"}
 
 
