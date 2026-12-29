@@ -25,7 +25,7 @@ import kit_tool as kit
 from kit_tool import A, bpy, check, section
 from asset_kit import OTHER, P, details, fresh, own, save, select_bones, shot, differ, states
 
-from bfa_rigging import drop, partedit_ui
+from bfa_rigging import drop, asset_details_ui
 from bfa_rigging import contract as C
 
 LIB = os.path.join(kit.TMP, "library")
@@ -173,7 +173,7 @@ class broken:
 def refused_save():
     """presses Save Armature Asset -> True when it said no"""
     try:
-        return 'CANCELLED' in bpy.ops.bfa_rig.part_mark()
+        return 'CANCELLED' in bpy.ops.bfa_rig.asset_mark()
     except RuntimeError:          # a warning report raises in a script
         return True
 
@@ -211,7 +211,7 @@ def save_selected_bones():
           sorted(bpy.data.objects["Limb"].data.bones.keys()) == ["a", "b", "c"])
     first = everything()
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     check("saved twice: one asset of that name", assets() == ["Limb"], assets=assets())
     check("saved twice: the source is as after the first save",
@@ -229,7 +229,7 @@ def copy_in_use_is_kept():
     bpy.context.scene.collection.objects.link(me)
     me.modifiers["Armature"].object = old
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     check("a copy a mesh uses is not removed", old.name == "Limb" and me.modifiers["Armature"].object == old,
           assets=assets())
@@ -243,7 +243,7 @@ def copy_in_use_is_kept():
     old = bpy.data.objects["Limb"]
     old.pose.bones["b"].constraints.new('LIMIT_ROTATION')
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     check("a copy changed by hand is not removed", "Limb" in assets() and len(assets()) == 2, assets=assets())
 
@@ -270,7 +270,7 @@ def failed_save_leaves_the_file():
     details()
     save("Limb")
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     was = everything()
     from bfa_rigging import refit
     for where, module, fn in (("the copy", refit, "extract_armature"), ("the picture", P.T, "write_png")):
@@ -338,7 +338,7 @@ def what_the_artist_gave_an_asset():
     shelf.objects.link(ob)
     bpy.context.scene.collection.objects.unlink(ob)
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save("Limb")
     ob = bpy.data.objects["Limb"]
     check("saved again from selected bones: the new copy has them", kept(ob) == ("Me", "My words", uid, True),
@@ -375,13 +375,13 @@ def edit_never_takes_a_namesake():
     bpy.ops.object.mode_set(mode='OBJECT')
     was = shot()
     shipped = kit.PARTS.replace("\\", "/") + "/Object/Arm"
-    r = bpy.ops.bfa_rig.part_edit(asset_library_type='ALL', relative_asset_identifier=shipped)
+    r = bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL', relative_asset_identifier=shipped)
     check("library All: the shipped Arm opens, read-only, not the artist's own",
           P.active() and P.PE["readonly"] and P.PE["rig"] == "", ret=list(r), rig=P.PE.get("rig"))
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("closing it leaves the scene", differ(was, shot()) == [], diff=differ(was, shot()))
     check("the artist's own Arm is as it was", mine == everything(), changed=changed(mine, everything()))
-    bpy.ops.bfa_rig.part_edit(asset_library_type='LOCAL', relative_asset_identifier="Arm")
+    bpy.ops.bfa_rig.asset_edit(asset_library_type='LOCAL', relative_asset_identifier="Arm")
     check("library Current File: the artist's own Arm opens", P.active() and P.PE["rig"] == ob.name,
           rig=P.PE.get("rig"))
 
@@ -391,7 +391,7 @@ def cancel_at_every_point():
     rigged(extra=())
     was = everything()
     details()
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("Start then Cancel", was == everything(), changed=changed(was, everything()))
     details()
     P.add_socket("a", "tail")
@@ -402,7 +402,7 @@ def cancel_at_every_point():
     wm = bpy.context.window_manager
     wm.bfa_rig_pe_name = "Other name"
     wm.bfa_rig_pe_kind = 'arm'
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("edited then Cancel", was == everything(), changed=changed(was, everything()))
 
 
@@ -417,22 +417,22 @@ def library_copies_go_again():
     saved_asset("Other")          # another file: its own armature asset is the active object
     was, what = shot(), everything()
     ident = path.replace("\\", "/") + "/Object/Shared"
-    bpy.ops.bfa_rig.part_edit(asset_library_type='ALL', relative_asset_identifier=ident)
+    bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL', relative_asset_identifier=ident)
     check("Edit Asset of a library file brings a copy", P.active() and P.PE["rig"] == "Shared", rig=P.PE.get("rig"))
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("Cancel takes the copy out and gives back mode and selection",
           what == everything() and differ(was, shot()) == [], changed=changed(what, everything()),
           diff=differ(was, shot()))
-    bpy.ops.bfa_rig.part_edit(asset_library_type='ALL', relative_asset_identifier=kit.PARTS + "/Object/Arm")
-    r = bpy.ops.bfa_rig.part_duplicate()
+    bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL', relative_asset_identifier=kit.PARTS + "/Object/Arm")
+    r = bpy.ops.bfa_rig.asset_duplicate()
     check("Duplicate to Edit makes an armature", P.active() and not P.PE["readonly"], ret=list(r))
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("Cancel takes the duplicate out", sorted(o.name for o in bpy.data.objects) == sorted(was["all objects"]),
           objects=[o.name for o in bpy.data.objects])
     # edit, change, save, save to the library again
-    bpy.ops.bfa_rig.part_edit(asset_library_type='ALL', relative_asset_identifier=ident)
+    bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL', relative_asset_identifier=ident)
     P.PE["c"]["label"] = "Changed"
-    bpy.ops.bfa_rig.part_mark()
+    bpy.ops.bfa_rig.asset_mark()
     ok, again = P.save_to_library(bpy.context, overwrite=True) if P.active() else (False, "no details")
     if not ok:
         bpy.context.view_layer.objects.active = bpy.data.objects["Shared"]
@@ -511,7 +511,7 @@ def unsaved_changes_are_not_published():
     check("a bone moved since Save Asset: said, the file stays", not ok and "unsaved changes" in msg
           and digest(path) == old, msg=msg)
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     save()
     ok, msg = to_library(folder, overwrite=True)
     want = [round(x, 4) for x in ob.data.edit_bones["c"].tail]
@@ -527,11 +527,11 @@ def unsaved_changes_are_not_published():
     details()
     save("Part")
     select_bones(["a"])
-    check("its bones selected: Save to Library is offered", bpy.ops.bfa_rig.part_save_library.poll())
+    check("its bones selected: Save to Library is offered", bpy.ops.bfa_rig.asset_save_library.poll())
     ok, path = to_library(folder)
     check("it writes the saved copy", ok and sorted(in_file(path, "Part")) == ["a", "b", "c"], msg=path)
     select_bones(["other"])
-    check("bones of none selected: not offered", not bpy.ops.bfa_rig.part_save_library.poll())
+    check("bones of none selected: not offered", not bpy.ops.bfa_rig.asset_save_library.poll())
     select_bones(["a"])
     bpy.context.edit_object.data.edit_bones["c"].tail.z += 0.25
     ok, msg = to_library(folder, overwrite=True)
@@ -549,11 +549,11 @@ def linked_armatures():
     bpy.context.scene.collection.objects.link(ob)
     bpy.context.view_layer.objects.active = ob
     ops = bpy.ops.bfa_rig
-    check("a linked armature: no Edit Asset, no Save to Library", not ops.part_edit.poll()
-          and not ops.part_save_library.poll())
+    check("a linked armature: no Edit Asset, no Save to Library", not ops.asset_edit.poll()
+          and not ops.asset_save_library.poll())
     own_copy = ob.override_create(remap_local_usages=True)
     bpy.context.view_layer.objects.active = own_copy
-    check("a library override: no Edit Asset", not ops.part_edit.poll())
+    check("a library override: no Edit Asset", not ops.asset_edit.poll())
 
 
 @section
@@ -570,10 +570,10 @@ def nothing_stays_from_a_look_into_a_file():
     drop._defs.clear()
     drop.read_definition_from_file(path, "Shaped")
     check("reading an asset for a drop", was == sorted(repr(i) for i in bpy.data.user_map()))
-    bpy.ops.bfa_rig.part_edit(asset_library_type='ALL', relative_asset_identifier=path.replace("\\", "/")
+    bpy.ops.bfa_rig.asset_edit(asset_library_type='ALL', relative_asset_identifier=path.replace("\\", "/")
                               + "/Object/Shaped")
     check("Edit Asset brings the shapes", "Shape" in bpy.data.objects)
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     left = set(repr(i) for i in bpy.data.user_map()) - set(was)
     check("Cancel takes everything out that came", not left, left=sorted(left))
     ok, _msg = to_library(os.path.join(kit.TMP, "shapes_2"))
@@ -595,7 +595,7 @@ def the_library_tile_beside_its_source():
     check("it is known by its name in the file", ok and d["asset"] == "Twice", got=d["asset"])
     place(d, 0.45, 1.43)
     try:
-        r = bpy.ops.bfa_rig.adjust_apply(parents='KEEP')
+        r = bpy.ops.bfa_rig.build_apply(parents='KEEP')
     except RuntimeError as ex:
         r = str(ex)
     built = len(bpy.data.objects["Rig"].data.edit_bones)

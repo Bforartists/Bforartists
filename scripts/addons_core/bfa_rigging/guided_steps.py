@@ -31,8 +31,8 @@ from .heard import Heard
 from . import prefs_aa
 from . import contract as C
 from . import refit as R
-from . import partedit as P
-from . import adjust as A
+from . import asset_details as P
+from . import session as A
 from . import tile as T
 
 WZ = {}          # the session; empty when off
@@ -85,7 +85,8 @@ def bend_index():
 
 # --------------------------------------------------------------------------------------------- the places of the rig
 def arm_bones(arm=None):
-    """the bones the wizard is about: all, or the ones that were selected for Start New Asset from Selected Bones"""
+    """the bones the guided steps are about: all, or the ones that were selected for Start New Asset from
+    Selected Bones"""
     arm = arm or rig_of().data
     sub = WZ.get("subset")
     return [b for b in arm.bones if not sub or b.name in sub]
@@ -454,7 +455,7 @@ def begin(context, rig, subset=None):
 
 
 def end(context=None):
-    """takes the wizard down; writes nothing"""
+    """takes the guided steps down; writes nothing"""
     if not WZ:
         return
     WZ.clear()
@@ -462,7 +463,7 @@ def end(context=None):
 
 
 def leave(context):
-    """out of the wizard, into Asset Edit Mode with the answers filled in. -> the armature, or None"""
+    """out of the guided steps, into Asset Edit Mode with the answers filled in. -> the armature, or None"""
     if not WZ:
         return None
     rig = rig_of()
@@ -737,22 +738,22 @@ def draw_header(layout, context):
         row = group()
         for t in ORDER:
             if w < 900 and t == "propose":
-                row.operator("bfa_rig.wizard_template", text="From rig", icon='BONE_DATA').template = t
+                row.operator("bfa_rig.guided_template", text="From rig", icon='BONE_DATA').template = t
             else:
-                row.operator("bfa_rig.wizard_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"],
+                row.operator("bfa_rig.guided_template", text=CARD_LABEL.get(t) or TEMPLATES[t]["label"],
                              icon='BONE_DATA').template = t
     else:
         row = group()
-        row.operator("bfa_rig.wizard_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
+        row.operator("bfa_rig.guided_step", text="Back" if w >= 640 else "", icon='TRIA_LEFT').action = 'BACK'
         if st != "name":
-            row.operator("bfa_rig.wizard_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
-            row.operator("bfa_rig.wizard_step", text="Skip" if w >= 640 else "", icon='FORWARD').action = 'SKIP'
+            row.operator("bfa_rig.guided_step", text="Next", icon='TRIA_RIGHT').action = 'NEXT'
+            row.operator("bfa_rig.guided_step", text="Skip" if w >= 640 else "", icon='FORWARD').action = 'SKIP'
         if st == "bend":
             n = len(WZ["joints"]) - 2
             row = layout.row(align=True)
-            row.operator("bfa_rig.wizard_bends", text="", icon='REMOVE').delta = -1
+            row.operator("bfa_rig.guided_bends", text="", icon='REMOVE').delta = -1
             row.label(text=iface_("%d bends") % n if w >= 760 else "%d" % n, translate=False)
-            row.operator("bfa_rig.wizard_bends", text="", icon='ADD').delta = 1
+            row.operator("bfa_rig.guided_bends", text="", icon='ADD').delta = 1
         if st == "attach":
             at = socket_index()
             if WZ["template"] != "spine":
@@ -764,7 +765,7 @@ def draw_header(layout, context):
             yes = iface_("yes") if at in WZ["sock"] else iface_("no")
             text = (iface_("Socket at %s: %s") % (WZ["names"][at].lower(), yes) if w >= 640
                     else iface_("Socket: %s") % yes)
-            row.operator("bfa_rig.wizard_socket", text=text, translate=False,
+            row.operator("bfa_rig.guided_socket", text=text, translate=False,
                          icon='CHECKBOX_HLT' if at in WZ["sock"] else 'CHECKBOX_DEHLT',
                          depress=at in WZ["sock"]).index = at
         if st == "name":
@@ -772,10 +773,10 @@ def draw_header(layout, context):
             sub.ui_units_x = 9 if w >= 640 else 6
             sub.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
             row = group()
-            row.operator("bfa_rig.wizard_save", text="Save Armature Asset" if w >= 760 else "Save",
+            row.operator("bfa_rig.guided_save", text="Save Armature Asset" if w >= 760 else "Save",
                          icon='CHECKMARK')
             picture.draw_buttons(group(), context, words=w >= 1500)
-    layout.operator("bfa_rig.wizard_leave", text="Leave" if w >= 640 else "", icon='X')
+    layout.operator("bfa_rig.guided_leave", text="Leave" if w >= 640 else "", icon='X')
 
 
 def draw_sidebar(layout, context):
@@ -797,9 +798,9 @@ def draw_sidebar(layout, context):
         layout.prop(wm, "bfa_rig_wiz_name", text="", placeholder="Name")
 
 
-class BFA_RIG_OT_wizard_template(bpy.types.Operator):
+class BFA_RIG_OT_guided_template(bpy.types.Operator):
     """What is it? The answer gives the joints their names and proposes where they are"""
-    bl_idname = "bfa_rig.wizard_template"
+    bl_idname = "bfa_rig.guided_template"
     bl_label = "What is it?"
     bl_options = {'INTERNAL'}
     template: bpy.props.StringProperty()
@@ -819,9 +820,9 @@ class BFA_RIG_OT_wizard_template(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_wizard_step(Heard, bpy.types.Operator):
+class BFA_RIG_OT_guided_step(Heard, bpy.types.Operator):
     """Back, Next, or Skip (on a bend: keep what is proposed for the rest and go on to the attach step)"""
-    bl_idname = "bfa_rig.wizard_step"
+    bl_idname = "bfa_rig.guided_step"
     bl_label = "Guided Step"
     bl_options = {'INTERNAL'}
     action: bpy.props.EnumProperty(
@@ -840,7 +841,7 @@ class BFA_RIG_OT_wizard_step(Heard, bpy.types.Operator):
         elif st == "bend" and self.action == 'SKIP':
             go(len(WZ["joints"]) - bend_index())
         elif st == "name":          # Enter on the name step saves (there is no next step), as the Save button does
-            return BFA_RIG_OT_wizard_save.execute(self, context)
+            return BFA_RIG_OT_guided_save.execute(self, context)
         else:
             if st == "bend" and asked_joint() is None:
                 self.report({'WARNING'}, rpt_("Click where it bends first, or Skip"))
@@ -849,9 +850,9 @@ class BFA_RIG_OT_wizard_step(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_wizard_bends(Heard, bpy.types.Operator):
+class BFA_RIG_OT_guided_bends(Heard, bpy.types.Operator):
     """One bend more or fewer"""
-    bl_idname = "bfa_rig.wizard_bends"
+    bl_idname = "bfa_rig.guided_bends"
     bl_label = "Number of Bends"
     bl_options = {'INTERNAL'}
     delta: bpy.props.IntProperty()
@@ -865,9 +866,9 @@ class BFA_RIG_OT_wizard_bends(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_wizard_socket(bpy.types.Operator):
+class BFA_RIG_OT_guided_socket(bpy.types.Operator):
     """Can something plug in here?"""
-    bl_idname = "bfa_rig.wizard_socket"
+    bl_idname = "bfa_rig.guided_socket"
     bl_label = "Socket Here"
     bl_options = {'INTERNAL'}
     index: bpy.props.IntProperty()
@@ -891,9 +892,9 @@ def toggle_socket(i):
     _changed()
 
 
-class BFA_RIG_OT_wizard_save(Heard, bpy.types.Operator):
+class BFA_RIG_OT_guided_save(Heard, bpy.types.Operator):
     """Save Armature Asset with these answers; Test Drop is in the tool settings after it"""
-    bl_idname = "bfa_rig.wizard_save"
+    bl_idname = "bfa_rig.guided_save"
     bl_label = "Save Armature Asset"
     bl_options = {'REGISTER'}          # save() takes the undo steps
 
@@ -919,9 +920,9 @@ class BFA_RIG_OT_wizard_save(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_wizard_leave(Heard, bpy.types.Operator):
+class BFA_RIG_OT_guided_leave(Heard, bpy.types.Operator):
     """Leave the guided steps: the asset details open with the answers filled in. Nothing is written"""
-    bl_idname = "bfa_rig.wizard_leave"
+    bl_idname = "bfa_rig.guided_leave"
     bl_label = "Leave the Guided Steps"
     bl_options = {'INTERNAL'}
 
@@ -934,9 +935,9 @@ class BFA_RIG_OT_wizard_leave(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_wizard_pick(bpy.types.Operator):
+class BFA_RIG_OT_guided_pick(bpy.types.Operator):
     """Click where it bends, or the joint where it attaches"""
-    bl_idname = "bfa_rig.wizard_pick"
+    bl_idname = "bfa_rig.guided_pick"
     bl_label = "Guided Step Click"
     bl_options = {'INTERNAL'}
     socket: bpy.props.BoolProperty()
@@ -990,9 +991,9 @@ class BFA_RIG_OT_wizard_pick(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-class BFA_RIG_OT_wizard_hover(bpy.types.Operator):
+class BFA_RIG_OT_guided_hover(bpy.types.Operator):
     """Shows the place under the mouse"""
-    bl_idname = "bfa_rig.wizard_hover"
+    bl_idname = "bfa_rig.guided_hover"
     bl_label = "Guided Step Hover"
     bl_options = {'INTERNAL'}
 
@@ -1014,9 +1015,9 @@ class BFA_RIG_OT_wizard_hover(bpy.types.Operator):
         return {'PASS_THROUGH'}
 
 
-classes = (BFA_RIG_OT_wizard_template, BFA_RIG_OT_wizard_step, BFA_RIG_OT_wizard_bends, BFA_RIG_OT_wizard_socket,
-           BFA_RIG_OT_wizard_save,
-           BFA_RIG_OT_wizard_leave, BFA_RIG_OT_wizard_pick, BFA_RIG_OT_wizard_hover)
+classes = (BFA_RIG_OT_guided_template, BFA_RIG_OT_guided_step, BFA_RIG_OT_guided_bends, BFA_RIG_OT_guided_socket,
+           BFA_RIG_OT_guided_save,
+           BFA_RIG_OT_guided_leave, BFA_RIG_OT_guided_pick, BFA_RIG_OT_guided_hover)
 
 
 def _name_changed(wm, _context):

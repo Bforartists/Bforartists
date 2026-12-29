@@ -33,7 +33,7 @@ from bpy_extras import view3d_utils
 from bpy.app.translations import pgettext_iface as iface_, pgettext_tip as tip_
 from mathutils import Matrix, Vector
 
-from . import adjust as A
+from . import session as A
 from . import drop
 from . import prefs_aa
 from . import mirror
@@ -799,12 +799,12 @@ def draw_canvas(context):
     region, rv3d = context.region, context.region_data
     if rv3d is None:
         return
-    from . import partedit
+    from . import asset_details
     with together():
         _draw_over(context, region, rv3d, region.as_pointer())
-    if partedit._shown():
+    if asset_details._shown():
         gpu.state.blend_set('ALPHA')
-        partedit._draw_labels()
+        asset_details._draw_labels()
         gpu.state.blend_set('NONE')
     if drop._session_handles:          # an asset is being dragged
         with together():
@@ -843,7 +843,7 @@ def forget(key):
 
 def _draw_over(context, region, rv3d, key):
     """everything of the two tools that lies over the model"""
-    from . import editor, tool, wizard
+    from . import editor, tool, guided_steps
     rig = context.edit_object
     gpu.state.blend_set('ALPHA')
     if tool.make_on(context):          # which bones are an asset, under everything else the tool draws
@@ -851,12 +851,12 @@ def _draw_over(context, region, rv3d, key):
         states.draw_tints(context, region, rv3d, rig)
         flush()
         gpu.state.blend_set('ALPHA')
-    if tool.wizard_on(context) and tool.session_here(context):
+    if tool.guided_on(context) and tool.session_here(context):
         gpu.state.blend_set('NONE')
-        wizard.draw(context)
+        guided_steps.draw(context)
         return
     if tool.details_on(context) and tool.session_here(context):
-        return          # the joint editor draws itself (partedit.py)
+        return          # the joint editor draws itself (asset_details.py)
     here = tool.session_here(context) and tool.build_on(context)
     if tool.build_on(context) and rig is not None and rig.type == 'ARMATURE':
         _draw_veil(context, region, rv3d, rig)
@@ -1164,8 +1164,8 @@ def layout(context):
     y1 = y0 + row_height() + (round(LINE * s) if second else 0)
     if y1 > top_of(area, region):          # a view so low that it would lie over the headers
         return None
-    # the wizard's mark: not a button, it says what the strip is and leads the row, apart from the buttons at the other
-    # end; a second line does not move it
+    # the guided steps' mark: not a button, it says what the strip is and leads the row, apart from the buttons at the
+    # other end; a second line does not move it
     mark = (x0 + round(EDGE * s), y0 + pad + (u - round(ICON * s)) // 2)
     mark = (*mark, mark[0] + round(ICON * s), mark[1] + round(ICON * s))
     bx = x1 - 6 * s - (sum(widths) + GAP * s * (len(widths) - 1) if widths else 0.0)
@@ -1243,8 +1243,8 @@ def covers(region, mouse):
 
 
 def over(region, mouse):
-    """True on the guide's words and background, which open the keys and the legend; not on the wizard's mark, which
-    answers to nothing"""
+    """True on the guide's words and background, which open the keys and the legend; not on the guided steps' mark,
+    which answers to nothing"""
     return covers(region, mouse) and not _inside(HINT.get(region.as_pointer(), {}).get("mark"), mouse)
 
 
@@ -1531,20 +1531,20 @@ def _strip(context, region, key):
 # tool's keymap (editor.py), which presses and releases as a button does. A button gizmo keeps the icon it was made
 # with: two per button that can ever show
 BUTTONS = (
-    ("bfa_rig.adjust_apply", 'CHECKMARK', dict(parents='ASK')),
-    ("bfa_rig.adjust_apply", 'CHECKMARK', dict(parents='REPLACE')),
-    ("bfa_rig.adjust_apply", 'PINNED', dict(parents='KEEP')),
-    ("bfa_rig.adjust_cancel", 'X', {}), ("bfa_rig.asset_remove", 'TRASH', {}),
+    ("bfa_rig.build_apply", 'CHECKMARK', dict(parents='ASK')),
+    ("bfa_rig.build_apply", 'CHECKMARK', dict(parents='REPLACE')),
+    ("bfa_rig.build_apply", 'PINNED', dict(parents='KEEP')),
+    ("bfa_rig.build_cancel", 'X', {}), ("bfa_rig.asset_remove", 'TRASH', {}),
     ("bfa_rig.asset_goto", 'FORWARD', {}), ("bfa_rig.asset_goto", 'X', dict(cancel=True)),
-    ("bfa_rig.make_asset", 'BONE_DATA', {}), ("bfa_rig.part_edit", 'GREASEPENCIL', {}),
-    ("bfa_rig.part_mark", 'ASSET_MANAGER', {}), ("bfa_rig.part_done", 'CHECKMARK', {}),
-    ("bfa_rig.part_cancel", 'X', {}), ("bfa_rig.part_duplicate", 'DUPLICATE', {}),
-    ("bfa_rig.test_back", 'LOOP_BACK', {}), ("bfa_rig.test_again", 'PLAY', {}), ("bfa_rig.part_test", 'PLAY', {}),
-    ("bfa_rig.wizard_step", 'TRIA_LEFT', dict(action='BACK')),
-    ("bfa_rig.wizard_step", 'TRIA_RIGHT', dict(action='NEXT')),
-    ("bfa_rig.wizard_step", 'FORWARD', dict(action='SKIP')),
-    ("bfa_rig.wizard_bends", 'REMOVE', dict(delta=-1)), ("bfa_rig.wizard_bends", 'ADD', dict(delta=1)),
-    ("bfa_rig.wizard_save", 'ASSET_MANAGER', {}), ("bfa_rig.wizard_leave", 'X', {}),
+    ("bfa_rig.make_asset", 'BONE_DATA', {}), ("bfa_rig.asset_edit", 'GREASEPENCIL', {}),
+    ("bfa_rig.asset_mark", 'ASSET_MANAGER', {}), ("bfa_rig.asset_done", 'CHECKMARK', {}),
+    ("bfa_rig.asset_cancel", 'X', {}), ("bfa_rig.asset_duplicate", 'DUPLICATE', {}),
+    ("bfa_rig.test_back", 'LOOP_BACK', {}), ("bfa_rig.test_again", 'PLAY', {}), ("bfa_rig.asset_test", 'PLAY', {}),
+    ("bfa_rig.guided_step", 'TRIA_LEFT', dict(action='BACK')),
+    ("bfa_rig.guided_step", 'TRIA_RIGHT', dict(action='NEXT')),
+    ("bfa_rig.guided_step", 'FORWARD', dict(action='SKIP')),
+    ("bfa_rig.guided_bends", 'REMOVE', dict(delta=-1)), ("bfa_rig.guided_bends", 'ADD', dict(delta=1)),
+    ("bfa_rig.guided_save", 'ASSET_MANAGER', {}), ("bfa_rig.guided_leave", 'X', {}),
     ("bfa_rig.picture_capture", 'MAKE_SCREENSHOT', {}), ("bfa_rig.picture_load", 'FILE_FOLDER', {}),
 )
 

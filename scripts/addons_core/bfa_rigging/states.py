@@ -27,9 +27,9 @@ from bpy.props import IntProperty
 from mathutils import Vector
 
 from . import contract as C
-from . import adjust as A
-from . import partedit as P
-from . import wizard as W
+from . import session as A
+from . import asset_details as P
+from . import guided_steps as W
 
 KEY = "bfa_rig_made"
 # on the saved armature object: the uid of the record it was saved from (its name could be another armature's by now)

@@ -22,7 +22,7 @@ import bpy
 from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_
 from mathutils import Vector
 
-from . import adjust as A
+from . import session as A
 from . import attach
 from . import build as build_part
 from . import contract as C
@@ -144,7 +144,7 @@ def defn_for(context, variant):
             if holds(d):
                 return d
     from . import shelf
-    from . import partedit as P
+    from . import asset_details as P
     files = [os.path.join(shelf.ADDON_DIR, "parts.blend")]
     folder = P.library_folder(context)
     if folder and os.path.isdir(folder):

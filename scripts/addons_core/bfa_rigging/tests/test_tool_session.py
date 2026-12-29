@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit_tool as kit
 from kit_tool import A, bpy, check, drop, section
 
-from bfa_rigging import adjust_ui, keep, mirror, restore
+from bfa_rigging import tool_ui, keep, mirror, restore
 
 THREE = ("spine", "arm.L", "leg.L")
 
@@ -57,7 +57,7 @@ def build_on_the_body():
     for limb in ("arm.L", "leg.L", "spine"):
         add(limb) if "." in limb else kit.add(limb)
     check("3d drops", len(A.pending_new()) >= 3, parts=kit.labels())
-    check("shelf entries", len(adjust_ui.entries(bpy.context)) > 3, n=len(adjust_ui.entries(bpy.context)))
+    check("shelf entries", len(tool_ui.entries(bpy.context)) > 3, n=len(tool_ui.entries(bpy.context)))
     before = kit.points()
     words = kit.build_all()
     rig = bpy.context.edit_object
@@ -195,7 +195,7 @@ def undo_five_times():
 def flips_stored():
     start()
     kit.tool().sync()
-    for op, label in ((bpy.ops.bfa_rig.adjust_flip, "Arm.L"), (bpy.ops.bfa_rig.adjust_flip_bend, "Leg.L")):
+    for op, label in ((bpy.ops.bfa_rig.build_flip, "Arm.L"), (bpy.ops.bfa_rig.build_flip_bend, "Leg.L")):
         A.select(next(p["uid"] for p in A.parts() if p["label"] == label))
         was = kit.waiting()
         op()
@@ -215,7 +215,7 @@ def other_armatures():
     kit.tool().ensure(bpy.context, other)
     kit.tool().sync(force=True)
     check("another armature: nothing stored, no Build", keep.KEY not in other and A.ADJ["rig"] == rig.name
-          and not bpy.ops.bfa_rig.adjust_apply.poll(), rig=A.ADJ["rig"])
+          and not bpy.ops.bfa_rig.build_apply.poll(), rig=A.ADJ["rig"])
     bpy.ops.bfa_rig.asset_goto()
     rig.name = "Renamed"
     kit.tool().sync()
@@ -274,14 +274,14 @@ def shown_where():
     check("not in Object Mode", not shelf_type.poll(bpy.context))
     bpy.ops.object.mode_set(mode='EDIT')
     check("the armature asset shelf in Armature Edit Mode", shelf_type.poll(bpy.context))
-    panel = adjust_ui.VIEW3D_PT_bfa_rig_asset
+    panel = tool_ui.VIEW3D_PT_bfa_rig_asset
     log = []
     panel.draw(type("P", (), {"layout": Layout(log)})(), bpy.context)
     props = {a[0] for n, a, _t in log if n == "prop"}
     check("sidebar: the settings of the drag",
           panel.poll(bpy.context) and {"bfa_rig_adj_gizmo", "bfa_rig_adj_mode", "bfa_rig_variant",
                                        "bfa_rig_flip_root", "bfa_rig_max_radius"} <= props, props=sorted(props))
-    shelf = adjust_ui.VIEW3D_PT_bfa_rig_tools_build
+    shelf = tool_ui.VIEW3D_PT_bfa_rig_tools_build
     check("tool shelf: Armature Edit Mode", getattr(shelf, "bl_context", "") == "armature_edit")
     A.select(None)
     check("sidebar: the settings stay with no asset selected", panel.poll(bpy.context))
@@ -532,13 +532,13 @@ def undo_handle_steps():
     n = len(A.pending())
     bpy.ops.bfa_rig.asset_remove()
     check("removed", len(A.pending()) == n - 1, n=len(A.pending()))
-    bpy.ops.bfa_rig.adjust_undo()
+    bpy.ops.bfa_rig.build_undo()
     check("Undo Handle Step brings it back", len(A.pending()) == n, n=len(A.pending()))
-    bpy.ops.bfa_rig.adjust_redo()
+    bpy.ops.bfa_rig.build_redo()
     check("Redo Handle Step removes it again", len(A.pending()) == n - 1, n=len(A.pending()))
-    bpy.ops.bfa_rig.adjust_cancel()
+    bpy.ops.bfa_rig.build_cancel()
     check("cancelled", not A.pending())
-    bpy.ops.bfa_rig.adjust_undo()
+    bpy.ops.bfa_rig.build_undo()
     check("cancel undone", len(A.pending()) == n - 1, n=len(A.pending()))
 
 
@@ -564,8 +564,8 @@ class Ops:
 
 def shelf_ops():
     seen = {}
-    panel = adjust_ui.VIEW3D_PT_bfa_rig_tools_build
-    seen["bfa_rig.tool_toggle"] = adjust_ui.activator(bpy.context, False)[0][2]
+    panel = tool_ui.VIEW3D_PT_bfa_rig_tools_build
+    seen["bfa_rig.tool_toggle"] = tool_ui.activator(bpy.context, False)[0][2]
     for e in panel.shown(None, bpy.context):
         if e is not None:
             seen[e[0]] = e[2]
@@ -574,15 +574,15 @@ def shelf_ops():
 
 def menu_ops():
     seen = {}
-    adjust_ui.draw_menu(Ops(seen), bpy.context)
+    tool_ui.draw_menu(Ops(seen), bpy.context)
     return seen
 
 
 @section
 def reachable():
     """every operator of the tool that a button stands for is in the tool shelf and the Armature menu, with an icon"""
-    all_of = {"tool_toggle", "adjust_apply", "adjust_cancel", "adjust_undo", "adjust_redo", "adjust_flip",
-              "adjust_flip_bend", "asset_adjust", "asset_remove"}
+    all_of = {"tool_toggle", "build_apply", "build_cancel", "build_undo", "build_redo", "build_flip",
+              "build_flip_bend", "asset_adjust", "asset_remove"}
     start()
     for place, ops in (("shelf", shelf_ops()), ("menu", menu_ops())):
         missing = sorted(n for n in all_of if "bfa_rig." + n not in ops)
@@ -596,7 +596,7 @@ def reachable():
     kit.tool().sync(force=True)
     for place, ops in (("shelf", shelf_ops()), ("menu", menu_ops())):
         check("%s: on another armature the way to the waiting assets" % place,
-              "bfa_rig.asset_goto" in ops and "bfa_rig.adjust_apply" not in ops, ops=sorted(ops))
+              "bfa_rig.asset_goto" in ops and "bfa_rig.build_apply" not in ops, ops=sorted(ops))
     bpy.ops.bfa_rig.asset_goto()
     check("Go to Armature goes there", bpy.context.edit_object.name == A.ADJ.get("rig"), rig=A.ADJ.get("rig"))
 
@@ -615,9 +615,9 @@ def flips_without_tool_settings():
 
         def separator(self):
             pass
-    adjust_ui.draw_menu(Menu(), bpy.context)
+    tool_ui.draw_menu(Menu(), bpy.context)
     check("Flip Root and Flip Bend are in the Armature menu (the tool settings can be hidden)",
-          {"bfa_rig.adjust_flip", "bfa_rig.adjust_flip_bend"} <= set(seen), entries=seen)
+          {"bfa_rig.build_flip", "bfa_rig.build_flip_bend"} <= set(seen), entries=seen)
 
 
 kit.main("test_tool_session")

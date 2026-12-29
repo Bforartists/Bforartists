@@ -29,7 +29,7 @@ from bpy_extras import view3d_utils
 
 from . import prefs_aa
 from . import contract as C
-from . import adjust as A
+from . import session as A
 from . import drop
 from . import restore as R
 from . import tile as T
@@ -480,8 +480,8 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     """Opens the asset details on an armature object. The contract is `c`, else the armature's own (an earlier Done or
     Save Armature Asset), else the first guess from its deform chain. `readonly`: a shipped asset (no armature of its
     own to edit): the joints are shown, nothing can be changed, and Duplicate to Edit makes an armature from it."""
-    from . import wizard
-    wizard.end(context)
+    from . import guided_steps
+    guided_steps.end(context)
     end_session(context, quiet=True)
     A.end_session(context, quiet=True)
     from . import tool          # the details are part of Armature Edit Mode, with Make Armature Asset as its tool
@@ -522,7 +522,7 @@ def begin(context, rig, c=None, *, readonly=False, notice="", subset=None, coll=
     PE["draw_view"] = bpy.types.SpaceView3D.draw_handler_add(_draw_view, (), 'WINDOW', 'POST_VIEW')
     PE["draw_px"] = bpy.types.SpaceView3D.draw_handler_add(_draw_pixels, (), 'WINDOW', 'POST_PIXEL')
     try:
-        wm.gizmo_group_type_ensure("BFA_RIG_GGT_part")
+        wm.gizmo_group_type_ensure("BFA_RIG_GGT_asset")
     except (KeyError, RuntimeError):          # no window (a script in the background): there are no handles to show
         if bpy.app.debug_python:
             print("BFA_RIG: the handles of the asset details are not shown")
@@ -541,7 +541,7 @@ def end_session(context=None, quiet=False, restore=False):          # restore: a
             except (ValueError, RuntimeError):          # the area type is already gone at quit
                 pass
     try:
-        bpy.context.window_manager.gizmo_group_type_unlink_delayed("BFA_RIG_GGT_part")
+        bpy.context.window_manager.gizmo_group_type_unlink_delayed("BFA_RIG_GGT_asset")
     except (KeyError, RuntimeError):          # no window, the group was never linked
         pass
     PE.clear()
@@ -972,10 +972,10 @@ def nearest_end(region, rv3d, mouse, px):
     return best
 
 
-class BFA_RIG_GT_part_handle(bpy.types.Gizmo):
+class BFA_RIG_GT_asset_handle(bpy.types.Gizmo):
     """One handle: a joint or a socket. A click selects it; a drag moves it onto another bone end (it snaps to the
     nearest end and takes it when released)."""
-    bl_idname = "BFA_RIG_GT_part_handle"
+    bl_idname = "BFA_RIG_GT_asset_handle"
 
     def _item(self):
         it = _items()
@@ -1049,8 +1049,8 @@ class BFA_RIG_GT_part_handle(bpy.types.Gizmo):
             context.area.tag_redraw()
 
 
-class BFA_RIG_GGT_part(bpy.types.GizmoGroup):
-    bl_idname = "BFA_RIG_GGT_part"
+class BFA_RIG_GGT_asset(bpy.types.GizmoGroup):
+    bl_idname = "BFA_RIG_GGT_asset"
     bl_label = "Rig kit asset handles"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'WINDOW'
@@ -1065,7 +1065,7 @@ class BFA_RIG_GGT_part(bpy.types.GizmoGroup):
         self.gizmos.clear()
         n = len(_items()) if PE.get("active") else 0
         for i in range(n):
-            gz = self.gizmos.new(BFA_RIG_GT_part_handle.bl_idname)
+            gz = self.gizmos.new(BFA_RIG_GT_asset_handle.bl_idname)
             gz.idx = i
         self._sig = n
 
@@ -1439,7 +1439,7 @@ def register_library(context, folder):
 
 
 def register():
-    for c in (BFA_RIG_GT_part_handle, BFA_RIG_GGT_part):
+    for c in (BFA_RIG_GT_asset_handle, BFA_RIG_GGT_asset):
         bpy.utils.register_class(c)
     wm = bpy.types.WindowManager
     P = bpy.props
@@ -1495,7 +1495,7 @@ def register_saved_library():
 
 def unregister():
     end_session(quiet=True)
-    for c in (BFA_RIG_GGT_part, BFA_RIG_GT_part_handle):
+    for c in (BFA_RIG_GGT_asset, BFA_RIG_GT_asset_handle):
         try:
             bpy.utils.unregister_class(c)
         except RuntimeError:

@@ -31,8 +31,8 @@ def is_part(asset):
 class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
     bl_space_type = 'VIEW_3D'
     bl_options = {'DEFAULT_VISIBLE'}
-    bl_activate_operator = "BFA_RIG_OT_drop_part"
-    bl_drag_operator = "BFA_RIG_OT_drop_part"
+    bl_activate_operator = "BFA_RIG_OT_asset_drop"
+    bl_drag_operator = "BFA_RIG_OT_asset_drop"
     bl_default_preview_size = 64
 
     @classmethod
@@ -46,9 +46,9 @@ class VIEW3D_AST_bfa_rig_parts(bpy.types.AssetShelf):
 
     @classmethod
     def draw_context_menu(cls, context, asset, layout):
-        layout.operator("bfa_rig.drop_part", text="Place Armature Asset", icon='BONE_DATA')
-        from . import partedit_ui
-        partedit_ui.asset_context_menu(layout, context, asset)
+        layout.operator("bfa_rig.asset_drop", text="Place Armature Asset", icon='BONE_DATA')
+        from . import asset_details_ui
+        asset_details_ui.asset_context_menu(layout, context, asset)
 
 
 def register_library():

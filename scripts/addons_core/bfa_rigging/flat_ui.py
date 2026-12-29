@@ -453,7 +453,7 @@ def status_text(st, label):
 # --------------------------------------------------------------------------------------------- the waiting limbs
 def limbs():
     """the limbs of the open flat session, in drop order (empty when there is none)"""
-    from . import adjust as A
+    from . import session as A
     return [p for p in A.pending_new() if p.get("model") is not None]
 
 
@@ -470,7 +470,7 @@ def settle_pair(model):
     """two limbs of one kind on one character that read as the same side are a pair: the one further to the character's
     left is L, the other R (on a figure turned a little both legs were built as right legs). Legs of a body on all fours
     have their own rule and stay."""
-    from . import adjust as A
+    from . import session as A
     side = flat_chain.side_of(model)
     if model.get("spine") or side not in ("L", "R") or not model["joints"]:
         return
@@ -489,14 +489,14 @@ def settle_pair(model):
 
 def model():
     """the active limb's model, None when the active asset is not a flat one waiting for Build"""
-    from . import adjust as A
+    from . import session as A
     p = A.current()
     return p.get("model") if p is not None and p["kind"] == "new" else None
 
 
 def pending(part=None):
     """the joints the artist is still asked for in a limb (default: the active one); a dragged handle is an answer"""
-    from . import adjust as A
+    from . import session as A
     if part is None:
         if model() is None:
             return []
@@ -507,7 +507,7 @@ def pending(part=None):
 
 def _read_handles(part):
     """the handles go where the model has its joints (a handle the artist dragged stays)"""
-    from . import adjust as A
+    from . import session as A
     m = part["model"]
     for name, p in zip(m["names"], world_joints(m)):
         if name not in part["moved"]:
@@ -518,7 +518,7 @@ def _read_handles(part):
 
 def update_part(uid=None):
     """the handles follow the model, and the ones the artist placed are placed on the other side too"""
-    from . import adjust as A
+    from . import session as A
     part = A.current() if uid is None else A.part(uid)
     m = part["model"]
     _read_handles(part)
@@ -545,7 +545,7 @@ def _hit(origin, direction, shift):
     """what a click along the ray lands on, for the active limb -> None, or (limbs, index of the active one, piece,
     point, index of the limb that holds the piece or None, True when the click answers the active limb's question, True
     when the piece is another limb's)"""
-    from . import adjust as A
+    from . import session as A
     parts = limbs()
     sel = next((k for k, p in enumerate(parts) if p["uid"] == A.ADJ["sel"]), None)
     if sel is None:
@@ -579,7 +579,7 @@ def click(context, origin, direction, shift=False):
     """a click in the viewport on a waiting flat limb. -> a short message, or None when nothing of the active limb was
     hit (the click is not ours). A single click works on the active limb only; a piece of another limb is left alone (a
     double click switches limbs, editor.py)."""
-    from . import adjust as A
+    from . import session as A
     found = _hit(origin, direction, shift)
     if found is None or found[6]:
         return None
@@ -620,8 +620,8 @@ def click(context, origin, direction, shift=False):
 
 
 def flip():
-    """the other end of the limb is its root; with X-Axis Mirror on, its twin's too, as adjust.flip_root does"""
-    from . import adjust as A, mirror
+    """the other end of the limb is its root; with X-Axis Mirror on, its twin's too, as session.flip_root does"""
+    from . import session as A, mirror
     part = A.current()
     if part["model"].get("spine"):
         return
@@ -643,7 +643,7 @@ def flip():
 
 def _turn(part):
     """what the artist placed, by a click or a drag, stays where it is and goes to the joint that now has that place"""
-    from . import adjust as A
+    from . import session as A
     m = part["model"]
     names = m["names"]
     last = len(names) - 1
@@ -663,7 +663,7 @@ def _turn(part):
 
 
 def snapshot():
-    """what the artist did to the pieces of each limb (the handles are in adjust.snapshot)"""
+    """what the artist did to the pieces of each limb (the handles are in session.snapshot)"""
     return {p["uid"]: flat_chain.copy_of(p["model"]) for p in limbs()}
 
 
@@ -686,7 +686,7 @@ def loose_words():
     """"Loose: torso, head (drop a Spine)" for the pieces of the characters under work that no asset holds and no rig
     carries, else "": Build attaches only what the assets hold, and a body with no Spine looked like a failed attach.
     The guide says it before Build, the report after (asked before the pieces are attached)"""
-    from . import adjust as A
+    from . import session as A
     mine = [p for p in limbs() if p.get("parent")]          # with Attach off nothing follows: the artist's own choice
     if not mine:
         return ""
@@ -726,7 +726,7 @@ def parent_questions():
 
 def blocked_limb():
     """(uid, why) of the first limb Build has to wait for, else None"""
-    from . import adjust as A
+    from . import session as A
     parts = limbs()
     many = len(parts) > 1
     for p in sorted(parts, key=lambda p: p["uid"] != A.ADJ.get("sel")):          # the active limb's question first
@@ -802,7 +802,7 @@ def fills(m, colours=None, alpha=None, dim=True):
 def session_fills():
     """the fills of every limb of the session: the active one strong, the others in their own colours, weaker; the rest
     of the character dim"""
-    from . import adjust as A
+    from . import session as A
     parts = limbs()
     sel = next((k for k, p in enumerate(parts) if p["uid"] == A.ADJ.get("sel")), 0)
     key = (sel, tuple((id(p["model"]), p["model"].get("rev", 0)) for p in parts))

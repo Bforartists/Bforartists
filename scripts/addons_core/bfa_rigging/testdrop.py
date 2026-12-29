@@ -24,9 +24,9 @@ import bpy
 from bpy.app.translations import pgettext_rpt as rpt_
 from mathutils import Matrix
 
-from . import adjust as A
+from . import session as A
 from . import contract as C
-from . import partedit as P
+from . import asset_details as P
 
 MARK = "bfa_rig_test"
 LATER = {}          # a test that ended while another tool was picked: the details open again with Make Armature Asset
@@ -224,7 +224,7 @@ def start(context):
 def drop_again(context):
     """the asset under the mouse, built where one clicks"""
     state = info(context.edit_object)
-    bpy.ops.bfa_rig.drop_part('INVOKE_DEFAULT', asset_library_type='LOCAL',
+    bpy.ops.bfa_rig.asset_drop('INVOKE_DEFAULT', asset_library_type='LOCAL',
                               relative_asset_identifier=state["source"] or state["asset"], click_start=True)
 
 

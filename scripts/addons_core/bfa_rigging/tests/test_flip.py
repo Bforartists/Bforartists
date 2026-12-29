@@ -43,7 +43,7 @@ def part(label):
 
 
 def flip(which):
-    return (bpy.ops.bfa_rig.adjust_flip if which == FLIP else bpy.ops.bfa_rig.adjust_flip_bend)()
+    return (bpy.ops.bfa_rig.build_flip if which == FLIP else bpy.ops.bfa_rig.build_flip_bend)()
 
 
 def move(p, i, by=STEP):
@@ -200,10 +200,10 @@ def undo_redo():
         was = state(p), state(q)
         flip(which)
         now = state(p), state(q)
-        r = bpy.ops.bfa_rig.adjust_undo()
+        r = bpy.ops.bfa_rig.build_undo()
         check("%s: undo takes back both sides" % which, r == {'FINISHED'} and near(state(p), was[0])
               and near(state(q), was[1]), was=was[0], now=state(p))
-        r = bpy.ops.bfa_rig.adjust_redo()
+        r = bpy.ops.bfa_rig.build_redo()
         check("%s: redo turns both sides again" % which, r == {'FINISHED'} and near(state(p), now[0])
               and near(state(q), now[1]), was=now[0], now=state(p))
 
@@ -460,7 +460,7 @@ def built_limb():
     kit.back_to_edit()
     p = A.parts()[0]
     A.select(p["uid"])
-    check("no Flip Root on a built asset", not bpy.ops.bfa_rig.adjust_flip.poll())
+    check("no Flip Root on a built asset", not bpy.ops.bfa_rig.build_flip.poll())
     was, bones = state(p), rig_bones()
     flip(BEND)
     check("Flip Bend of a built arm waits for Apply", [x["label"] for x in A.pending()] == ["Arm.L"])
@@ -616,7 +616,7 @@ def refused_adjusted_asset():
     p = part("Arm.L")
     check("the arm's edit is still there", [x["label"] for x in A.pending()] == ["Arm.L"]
           and all((p["pos"][n] - Vector(was["pos"][n])).length < 1e-5 for n in p["joint_names"]), parts=kit.labels())
-    r = bpy.ops.bfa_rig.adjust_apply(parents='REPLACE')
+    r = bpy.ops.bfa_rig.build_apply(parents='REPLACE')
     check("alone it is refused", r == {'CANCELLED'}, r=str(r))
 
 

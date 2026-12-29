@@ -286,7 +286,7 @@ def flip(rig, variant):
     R.to_edit(rig)
     p = next(x for x in A.parts() if x["kind"] == "built" and x["variant"] == variant)
     A.select(p["uid"])
-    bpy.ops.bfa_rig.adjust_flip_bend()
+    bpy.ops.bfa_rig.build_flip_bend()
     return kit.build_all()
 
 
@@ -596,7 +596,7 @@ def a_failed_bind():
             p = next(x for x in A.parts() if x["kind"] == "built")
             R.to_edit(rig)
             A.select(p["uid"])
-            bpy.ops.bfa_rig.adjust_flip_bend()
+            bpy.ops.bfa_rig.build_flip_bend()
         else:
             if mode:
                 R.to_edit(rig)
@@ -864,7 +864,7 @@ def rebend_more():
     p = R.drop_leg(V, lo, H)
     A.select(p["uid"])
     a = {n: v.copy() for n, v in p["pos"].items()}
-    bpy.ops.bfa_rig.adjust_flip_bend()
+    bpy.ops.bfa_rig.build_flip_bend()
     far = {n: round((p["pos"][n] - a[n]).length * 1000, 1) for n in a}
     check("Flip Bend moves the knee and nothing else", all((v > 1) == ("knee" in n) for n, v in far.items()),
           moved_mm=far)

@@ -464,6 +464,8 @@ About 38 `print("BFA_RIG ...")` lines in adjust, adjust_ui, drop, editor, entry,
 
 Do this as one mechanical commit after the final check (question 4). **Never rename stored data:** `bfa_rig_part`, `bfa_rigging_part`, `bfa_rig_id`, `bfa_rig_waiting`, `bfa_rig_socket*`, `bfa_rigging_*`. They are saved in files.
 
+**The rename is done.** Two names differ from the table: `bfa_rig.part_remove` became `bfa_rig.asset_remove_joint` (`asset_remove` is taken by Remove of a whole asset), and `bfa_rig.wizard_*` became `bfa_rig.guided_*`. The other sections keep the old names.
+
 ## 4. Convention breaks to fix
 
 ### 4.1 Interface rules

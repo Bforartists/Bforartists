@@ -184,7 +184,7 @@ class VIEW3D_HT_tool_header(Header):
             # an add-on can only append to the header, which lands after Options
             if context.preferences.addons.get("bfa_rigging"):
                 try:
-                    from bfa_rigging.adjust_ui import draw_mirror_beside_x
+                    from bfa_rigging.tool_ui import draw_mirror_beside_x
                     draw_mirror_beside_x(sub, context)
                 except Exception:  # a broken add-on must not take the tool settings away; a warning prints once
                     import traceback

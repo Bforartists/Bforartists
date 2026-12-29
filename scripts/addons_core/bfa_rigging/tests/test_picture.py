@@ -68,7 +68,7 @@ def start():
 def again():
     """the details of the saved asset once more, as Edit Asset opens them"""
     select_bones(["a", "b", "c"])
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
 
 
 def stock_tool(path):
@@ -166,7 +166,7 @@ def clear():
 def cancel_forgets():
     start()
     bpy.ops.bfa_rig.picture_load(filepath=image("cancel", RED))
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     details()
     check("Cancel: the picked picture is gone", not picture.choice()["path"])
     save("Arm")

@@ -64,9 +64,9 @@ def one_handle():
     check("no other handle of the asset moves", all((arm["pos"][k] - was[k]).length < 1e-6 for k in was if k != n))
     check("no handle of another asset moves", same(leg, other))
     check("one step in the history", history() == (before_move[0] + 1, 0), history=history(), before=before_move)
-    r = bpy.ops.bfa_rig.adjust_undo()
+    r = bpy.ops.bfa_rig.build_undo()
     check("handle undo", r == {'FINISHED'} and same(arm, was) and n not in arm["moved"], r=str(r))
-    r = bpy.ops.bfa_rig.adjust_redo()
+    r = bpy.ops.bfa_rig.build_redo()
     check(
         "handle redo",
         r == {'FINISHED'} and (
@@ -108,7 +108,7 @@ def steps_in_order():
         A.push_history()
         A.move_anchor(p["uid"], n, was + STEP * k)
     seen = []
-    for op in ("adjust_undo", "adjust_undo", "adjust_redo", "adjust_redo"):
+    for op in ("build_undo", "build_undo", "build_redo", "build_redo"):
         getattr(bpy.ops.bfa_rig, op)()
         seen.append(round((p["pos"][n] - was).length / STEP.length, 4))
     check("undo, undo, redo, redo", seen == [1.0, 0.0, 1.0, 2.0], seen=seen)
@@ -263,12 +263,12 @@ def one_release_one_asset():
     op = types.SimpleNamespace(report=lambda _kind, words: said.append(words))
     op.defn, st = kit.drop_state("arm", "L")
     drop.prepare_build(bpy.context, st)
-    drop.BFA_RIG_OT_drop_part.add_to_tool(op, bpy.context, st)
+    drop.BFA_RIG_OT_asset_drop.add_to_tool(op, bpy.context, st)
     check("the release adds one asset", kit.labels() == ["Arm.L"], parts=kit.labels())
     right, up = Vector((1, 0, 0)), Vector((0, 0, 1))
     st = drop.default_state("arm", op.defn, Vector((-1, 0, 1)), right, up, 1.0, [])
     drop.prepare_build(bpy.context, st)
-    drop.BFA_RIG_OT_drop_part.add_to_tool(op, bpy.context, st)
+    drop.BFA_RIG_OT_asset_drop.add_to_tool(op, bpy.context, st)
     words = ["default shape" in w for w in said]
     check("the default shape is said to be one", words == [False, True], said=said)
 
@@ -286,7 +286,7 @@ def carried_by_a_click():
             inside[:] = [1] * over_view
             op = types.SimpleNamespace(release_mode=release_mode, update=lambda *_a: None,
                                        session=types.SimpleNamespace(stop_count=drop.STOPPED[0]))
-            r = drop.BFA_RIG_OT_drop_part._modal(op, bpy.context, at(5, 5))
+            r = drop.BFA_RIG_OT_asset_drop._modal(op, bpy.context, at(5, 5))
             check("mouse move, by a %s, %s the view" % ("drag" if release_mode else "click",
                                                         "over" if over_view else "outside"), r == {want}, r=str(r))
     finally:
@@ -312,9 +312,9 @@ def preview_look():
 def drop_only_in_edit_mode():
     kit.open_body3d()
     kit.new_armature()
-    check("Edit Mode: an asset can be placed", bpy.ops.bfa_rig.drop_part.poll())
+    check("Edit Mode: an asset can be placed", bpy.ops.bfa_rig.asset_drop.poll())
     bpy.ops.object.mode_set(mode='OBJECT')
-    check("Object Mode: no drop", not bpy.ops.bfa_rig.drop_part.poll())
+    check("Object Mode: no drop", not bpy.ops.bfa_rig.asset_drop.poll())
 
 
 @section
@@ -367,13 +367,13 @@ def remove_and_cancel():
     A.push_history()
     A.move_anchor(p["uid"], n, p["pos"][n] + STEP)
     was = kit.waiting()
-    r = bpy.ops.bfa_rig.adjust_cancel()
+    r = bpy.ops.bfa_rig.build_cancel()
     check(
         "cancel gives up what waits",
         r == {'FINISHED'} and not A.pending() and not A.parts(),
         r=str(r),
         parts=kit.labels())
-    r = bpy.ops.bfa_rig.adjust_undo()
+    r = bpy.ops.bfa_rig.build_undo()
     check("ctrl z brings the cancelled assets and their handles back",
           r == {'FINISHED'} and kit.waiting() == was, n=len(A.pending()))
 
@@ -384,7 +384,7 @@ def flip_root():
     p = A.current()
     names = p["joint_names"]
     was = where(p)
-    r = bpy.ops.bfa_rig.adjust_flip()
+    r = bpy.ops.bfa_rig.build_flip()
     check("flip root: the handles take each other's places", r == {'FINISHED'} and all(
         (p["pos"][a] - was[b]).length < 1e-6 for a, b in zip(names, names[::-1])), r=str(r))
     A.history_undo()

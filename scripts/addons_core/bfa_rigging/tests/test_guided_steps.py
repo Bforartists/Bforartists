@@ -24,7 +24,7 @@ import kit_tool as kit
 from kit_tool import A, bpy, check, section
 from asset_kit import P, differ, fresh, own, select_bones, shot
 
-from bfa_rigging import adjust_ui, contract as C, hint, wizard as W
+from bfa_rigging import tool_ui, contract as C, hint, guided_steps as W
 
 
 def shown():
@@ -36,13 +36,13 @@ def shown():
                 accepts=wz.get("accepts"), plug=wz.get("plug"), sock=sorted(wz["sock"].items()), name=wz["name"],
                 contract=json.dumps(W.contract(), sort_keys=True),
                 buttons=[(b["text"], b["op"], sorted(b["kwargs"].items())) for b in h["buttons"]],
-                entries=[(e[0], e[1]) for e in adjust_ui.step_entries() if e])
+                entries=[(e[0], e[1]) for e in tool_ui.step_entries() if e])
 
 
 def dead():
     """the buttons of this step that cannot be run: in the guide and in the tool's menus and shelf"""
     out = []
-    ids = [b["op"] for b in hint.content(bpy.context)["buttons"]] + [e[0] for e in adjust_ui.step_entries() if e]
+    ids = [b["op"] for b in hint.content(bpy.context)["buttons"]] + [e[0] for e in tool_ui.step_entries() if e]
     for idname in ids:
         group, name = idname.split(".")
         if not getattr(getattr(bpy.ops, group), name).poll():
@@ -57,7 +57,7 @@ def start(template=None, **kw):
     before = shot()
     bpy.ops.bfa_rig.make_asset()
     if template:
-        bpy.ops.bfa_rig.wizard_template(template=template)
+        bpy.ops.bfa_rig.guided_template(template=template)
     return ob, before
 
 
@@ -69,7 +69,7 @@ def step_to(name):
     for _i in range(20):
         if W.step() == name:
             return True
-        bpy.ops.bfa_rig.wizard_step(action='NEXT')
+        bpy.ops.bfa_rig.guided_step(action='NEXT')
     return False
 
 
@@ -81,7 +81,7 @@ def start_opens_the_steps():
           or "What is it?" in hint.content(bpy.context).get("next", ""), h=hint.content(bpy.context)["title"])
     check("what: no dead button", not dead(), dead=dead())
     check("what: no Back, no Next", not [b for b in hint.content(bpy.context)["buttons"]
-                                         if b["op"] == "bfa_rig.wizard_step"])
+                                         if b["op"] == "bfa_rig.guided_step"])
     check("Start writes nothing", differ(before, shot()) == [], diff=differ(before, shot()))
 
 
@@ -98,19 +98,19 @@ def forward_and_back():
                 opts = W.places()
                 W.set_joint(W.bend_index(), opts[-1][0], opts[-1][1])
                 seen[-1] = shown()
-            bpy.ops.bfa_rig.wizard_step(action='NEXT')
+            bpy.ops.bfa_rig.guided_step(action='NEXT')
             seen.append(shown())
         check("%s: reaches the name step" % template, W.step() == "name", step=W.step())
         steps = [s["step"] for s in seen]
         check("%s: one screen per joint, then attach and name" % template,
               steps == ["bend"] * len(W.WZ["joints"]) + ["attach", "name"], steps=steps)
         for k in range(len(seen) - 2, -1, -1):
-            bpy.ops.bfa_rig.wizard_step(action='BACK')
+            bpy.ops.bfa_rig.guided_step(action='BACK')
             now = shown()
             changed = [n for n in now if now[n] != seen[k][n]]
             check("%s: Back to screen %d shows what it showed" % (template, k + 1), not changed, changed=changed,
                   was={n: seen[k][n] for n in changed}, now={n: now[n] for n in changed})
-        bpy.ops.bfa_rig.wizard_step(action='BACK')
+        bpy.ops.bfa_rig.guided_step(action='BACK')
         check("%s: Back from the first bend asks What is it?" % template, W.step() == "what")
         check("%s: nothing was written" % template, differ(before, shot()) == [], diff=differ(before, shot()))
 
@@ -121,13 +121,13 @@ def cancel_at_every_step():
     for k in range(7):
         ob, before = start()
         if k:
-            bpy.ops.bfa_rig.wizard_template(template="arm")
+            bpy.ops.bfa_rig.guided_template(template="arm")
         for _i in range(k - 1):
-            bpy.ops.bfa_rig.wizard_step(action='NEXT')
+            bpy.ops.bfa_rig.guided_step(action='NEXT')
         at = W.step()
-        bpy.ops.bfa_rig.wizard_leave()
+        bpy.ops.bfa_rig.guided_leave()
         check("leave at %s %d: the details, the steps off" % (at, k), P.active() and not W.active())
-        bpy.ops.bfa_rig.part_cancel()
+        bpy.ops.bfa_rig.asset_cancel()
         check("Cancel after %s %d: the scene as before Start" % (at, k), differ(before, shot()) == [],
               diff=differ(before, shot()))
 
@@ -153,16 +153,16 @@ def keys():
 def bends_and_attach():
     ob, _before = start("chain")
     n = len(W.WZ["joints"])
-    bpy.ops.bfa_rig.wizard_bends(delta=1)
+    bpy.ops.bfa_rig.guided_bends(delta=1)
     check("More Bends: one more", len(W.WZ["joints"]) == n + 1)
-    bpy.ops.bfa_rig.wizard_bends(delta=-1)
+    bpy.ops.bfa_rig.guided_bends(delta=-1)
     check("Less Bends: as before", len(W.WZ["joints"]) == n)
     check("to the attach step", step_to("attach"))
     at = W.socket_index()
     had = at in W.WZ["sock"]
     bpy.context.window_manager.bfa_rig_wiz_socket = not had
     check("sidebar switch: the socket is toggled", (at in W.WZ["sock"]) != had)
-    bpy.ops.bfa_rig.wizard_socket(index=at)
+    bpy.ops.bfa_rig.guided_socket(index=at)
     check("the button toggles it back", (at in W.WZ["sock"]) == had)
     bpy.context.window_manager.bfa_rig_wiz_accepts = "tail_root"
     check("plugs into: a tail socket", W.contract()["plug"]["accepts"] == ["tail_root"], plug=W.contract()["plug"])
@@ -171,7 +171,7 @@ def bends_and_attach():
 @section
 def skip_goes_to_attach():
     start("arm")
-    bpy.ops.bfa_rig.wizard_step(action='SKIP')
+    bpy.ops.bfa_rig.guided_step(action='SKIP')
     check("Skip: the attach step", W.step() == "attach", step=W.step())
 
 
@@ -188,7 +188,7 @@ def save_from_the_last_step():
     check("the contract has the name and the joints", c["name"] == "Tentacle" and len(c["variants"][0]["joints"]) >= 3,
           c=c["name"])
     check("the details stay open", P.active())
-    bpy.ops.bfa_rig.part_done()
+    bpy.ops.bfa_rig.asset_done()
     for _i in range(8):          # Done, then the save
         if bpy.data.objects["Own"].asset_data is None:
             break
@@ -200,7 +200,7 @@ def save_from_the_last_step():
 def saved_without_a_name():
     start("arm")
     step_to("name")
-    bpy.ops.bfa_rig.wizard_save()
+    bpy.ops.bfa_rig.guided_save()
     check("no name typed: armature and template", C.read(bpy.context.edit_object)["name"] == "Own Arm",
           got=C.read(bpy.context.edit_object)["name"])
 
@@ -213,10 +213,10 @@ def some_bones():
     before = shot()
     bpy.ops.bfa_rig.make_asset()
     check("selected bones: the steps are about them", W.WZ.get("subset") == {"a", "b", "c"}, subset=W.WZ.get("subset"))
-    bpy.ops.bfa_rig.wizard_leave()
+    bpy.ops.bfa_rig.guided_leave()
     used = {j["bone"] for j in P.PE["c"]["variants"][0]["joints"]}
     check("left at once: the first guess is made of the selected bones", used and used <= {"a", "b", "c"}, used=used)
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     check("Cancel: as before", differ(before, shot()) == [], diff=differ(before, shot()))
 
 
@@ -226,16 +226,16 @@ def a_saved_asset_again():
     start("chain")
     step_to("name")
     bpy.context.window_manager.bfa_rig_wiz_name = "Tentacle"
-    bpy.ops.bfa_rig.wizard_save()
-    bpy.ops.bfa_rig.part_done()
+    bpy.ops.bfa_rig.guided_save()
+    bpy.ops.bfa_rig.asset_done()
     stored = C.read(bpy.context.edit_object)
-    bpy.ops.bfa_rig.part_edit()
+    bpy.ops.bfa_rig.asset_edit()
     check("Edit Asset: the saved answers", P.active() and P.PE["c"]["name"] == "Tentacle")
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.asset_cancel()
     bpy.ops.bfa_rig.make_asset()
     check("Start: the steps", W.active() and not P.active())
-    bpy.ops.bfa_rig.wizard_leave()
-    bpy.ops.bfa_rig.part_cancel()
+    bpy.ops.bfa_rig.guided_leave()
+    bpy.ops.bfa_rig.asset_cancel()
     check("left and cancelled: the saved answers are kept", C.read(bpy.context.edit_object) == stored)
 
 
@@ -246,12 +246,12 @@ def an_asset_already_is_said():
     step_to("name")
     check("bones that are no asset: nothing to warn of", not W.again_words(), words=W.again_words())
     bpy.context.window_manager.bfa_rig_wiz_name = "Tentacle"
-    bpy.ops.bfa_rig.wizard_save()
-    bpy.ops.bfa_rig.part_done()
+    bpy.ops.bfa_rig.guided_save()
+    bpy.ops.bfa_rig.asset_done()
     bpy.ops.bfa_rig.make_asset()
     check("What is it?: the guide names the asset", "Tentacle" in (hint.content(bpy.context)["alert"] or ""),
           alert=hint.content(bpy.context)["alert"])
-    bpy.ops.bfa_rig.wizard_template(template="chain")
+    bpy.ops.bfa_rig.guided_template(template="chain")
     check("the bends: not said again", not W.again_words())
     step_to("name")
     check("the save step: said again", "Tentacle" in (hint.content(bpy.context)["alert"] or ""))
@@ -261,7 +261,7 @@ def an_asset_already_is_said():
 def undo_of_a_bone_edit():
     """Ctrl+Z is Back in the steps, but a bone moved or deleted by hand meanwhile comes back first"""
     start("chain")
-    bpy.ops.bfa_rig.wizard_step(action='NEXT')
+    bpy.ops.bfa_rig.guided_step(action='NEXT')
     at = W.WZ["step"]
     bone = bpy.context.edit_object.data.edit_bones["c"]
     bone.tail.x += 0.1
@@ -269,7 +269,7 @@ def undo_of_a_bone_edit():
           step=W.WZ["step"])
     check("a moved bone: Backspace is still Back", key('BACK') == {'FINISHED'} and W.WZ["step"] == at - 1)
     bone.tail.x -= 0.1
-    bpy.ops.bfa_rig.wizard_step(action='NEXT')
+    bpy.ops.bfa_rig.guided_step(action='NEXT')
     check("the bone back in its place: Ctrl+Z is Back", key('UNDO') == {'FINISHED'} and W.WZ["step"] == at - 1)
 
 
@@ -283,7 +283,7 @@ def a_bone_deleted_during_the_steps():
     ob.update_from_editmode()
     try:
         words = W.title()[1]
-        r = bpy.ops.bfa_rig.wizard_step(action='NEXT')
+        r = bpy.ops.bfa_rig.guided_step(action='NEXT')
     except Exception as ex:
         words, r = repr(ex), None
     check("a deleted bone: the bend asks for its joint", r == {'CANCELLED'} and W.asked_joint() is None, words=words)
@@ -292,7 +292,7 @@ def a_bone_deleted_during_the_steps():
 @section
 def templates_have_their_own_tooltips():
     """a narrow tool shelf shows the icons alone"""
-    tips = [W.BFA_RIG_OT_wizard_template.description(bpy.context, types.SimpleNamespace(template=t)) for t in W.ORDER]
+    tips = [W.BFA_RIG_OT_guided_template.description(bpy.context, types.SimpleNamespace(template=t)) for t in W.ORDER]
     check("each template says which it is", len(set(tips)) == len(W.ORDER), tips=tips)
 
 
@@ -313,7 +313,7 @@ def left_at_once_beside_a_longer_chain():
     bpy.context.edit_object.data.edit_bones["other2"].parent = bpy.context.edit_object.data.edit_bones["other"]
     select_bones(["a", "b", "c"])
     bpy.ops.bfa_rig.make_asset()
-    bpy.ops.bfa_rig.wizard_leave()
+    bpy.ops.bfa_rig.guided_leave()
     used = {j["bone"] for j in P.PE["c"]["variants"][0]["joints"]}
     check("left at once: the selected bones, not the longest chain", used and used <= {"a", "b", "c"}, used=used)
 
@@ -330,9 +330,9 @@ def bends_keep_the_plug_and_the_sockets():
     W.WZ["plug"], W.WZ["sock"] = 2, {3: "other"}
     was = on()
     W.set_joint(W.bend_index(), "a", "head")
-    bpy.ops.bfa_rig.wizard_bends(delta=1)
+    bpy.ops.bfa_rig.guided_bends(delta=1)
     check("More Bends: plug and socket on their joints", on() == was and W.WZ["plug"] == 3, was=was, now=on())
-    bpy.ops.bfa_rig.wizard_bends(delta=-1)
+    bpy.ops.bfa_rig.guided_bends(delta=-1)
     check("Less Bends: plug and socket on their joints", on() == was and W.WZ["plug"] == 2, was=was, now=on())
 
 
@@ -341,8 +341,8 @@ def unsaved_changes_are_not_published_from_the_steps():
     """Save to Library while the steps are open on a saved asset with a bone moved since"""
     start("chain")
     step_to("name")
-    bpy.ops.bfa_rig.wizard_save()
-    bpy.ops.bfa_rig.part_done()
+    bpy.ops.bfa_rig.guided_save()
+    bpy.ops.bfa_rig.asset_done()
     bpy.context.edit_object.data.edit_bones["c"].tail.x += 0.1
     bpy.ops.bfa_rig.make_asset()
     folder = os.path.join(bpy.app.tempdir, "steps_library")

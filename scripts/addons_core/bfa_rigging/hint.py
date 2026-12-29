@@ -12,11 +12,11 @@ Buttons carry the icons their operators have in the tool settings.
 """
 from bpy.app.translations import pgettext_iface as iface_
 
-from . import adjust as A
+from . import session as A
 from . import contract as C
 from . import mirror
-from . import partedit as P
-from . import wizard as W
+from . import asset_details as P
+from . import guided_steps as W
 from . import testdrop
 
 
@@ -54,8 +54,8 @@ def cancel_text():
 def held_buttons():
     """the buttons the guide keeps room for in every state of a rig with assets on it, so that Remove stands where it
     stood when Build and Cancel leave the row"""
-    return [button(iface_("Build %d") % 2, "bfa_rig.adjust_apply", 'CHECKMARK'),
-            button(iface_("Cancel All"), "bfa_rig.adjust_cancel", 'X'),
+    return [button(iface_("Build %d") % 2, "bfa_rig.build_apply", 'CHECKMARK'),
+            button(iface_("Cancel All"), "bfa_rig.build_cancel", 'X'),
             button(iface_("Remove"), "bfa_rig.asset_remove", 'TRASH')]
 
 
@@ -63,15 +63,15 @@ def confirm_buttons():
     wide_cancel = iface_("Cancel All")
     if A.ADJ.get("ask_parent"):
         # here Cancel gives nothing up, so it is never "Cancel All"
-        return [button(iface_("Replace"), "bfa_rig.adjust_apply", 'CHECKMARK', True, parents='REPLACE'),
-                button(iface_("Keep"), "bfa_rig.adjust_apply", 'PINNED', parents='KEEP'),
-                button(iface_("Cancel"), "bfa_rig.adjust_cancel", 'X', wide=wide_cancel)]
+        return [button(iface_("Replace"), "bfa_rig.build_apply", 'CHECKMARK', True, parents='REPLACE'),
+                button(iface_("Keep"), "bfa_rig.build_apply", 'PINNED', parents='KEEP'),
+                button(iface_("Cancel"), "bfa_rig.build_cancel", 'X', wide=wide_cancel)]
     out = []
     if A.pending():
         from . import flat_ui
-        out.append(button(build_text(), "bfa_rig.adjust_apply", 'CHECKMARK', True, flat_ui.blocked() is None,
+        out.append(button(build_text(), "bfa_rig.build_apply", 'CHECKMARK', True, flat_ui.blocked() is None,
                           wide=iface_("Build %d") % 2, parents='ASK'))
-        out.append(button(cancel_text(), "bfa_rig.adjust_cancel", 'X', wide=wide_cancel))
+        out.append(button(cancel_text(), "bfa_rig.build_cancel", 'X', wide=wide_cancel))
     return out
 
 
@@ -128,7 +128,7 @@ def _session(context):
     if not parts:
         return _no_assets(what, confirm_buttons(), legend())
     if A.ADJ.get("ask_parent"):
-        from .adjust_ui import parent_line
+        from .tool_ui import parent_line
         return said(what, iface_("before it is built"), parent_line(), question=True, buttons=confirm_buttons(),
                     hold=held_buttons())
     why = flat_ui.blocked()
@@ -221,7 +221,7 @@ def _session(context):
     return out
 
 
-def _wizard(context):
+def _guided(context):
     number, line = W.title()
     st = W.step()
     name = (W.WZ.get("name") or "").strip()
@@ -237,16 +237,16 @@ def _wizard(context):
                    short=iface_("What is it? Click a picture, or Esc"))
     else:
         if st == "bend":          # before Back, so that Back, Next and Skip stand where the next step has them
-            b.append(button(iface_("Less Bends"), "bfa_rig.wizard_bends", 'REMOVE', delta=-1))
-            b.append(button(iface_("More Bends"), "bfa_rig.wizard_bends", 'ADD', delta=1))
-        b.append(button(iface_("Back"), "bfa_rig.wizard_step", 'TRIA_LEFT', action='BACK'))
+            b.append(button(iface_("Less Bends"), "bfa_rig.guided_bends", 'REMOVE', delta=-1))
+            b.append(button(iface_("More Bends"), "bfa_rig.guided_bends", 'ADD', delta=1))
+        b.append(button(iface_("Back"), "bfa_rig.guided_step", 'TRIA_LEFT', action='BACK'))
         if st == "name":
-            b.append(button(iface_("Save Asset"), "bfa_rig.wizard_save", 'ASSET_MANAGER', True))
+            b.append(button(iface_("Save Asset"), "bfa_rig.guided_save", 'ASSET_MANAGER', True))
             b.append(button(iface_("Capture Picture"), "bfa_rig.picture_capture", 'MAKE_SCREENSHOT'))
             b.append(button(iface_("Load Picture"), "bfa_rig.picture_load", 'FILE_FOLDER'))
         else:
-            b.append(button(iface_("Next"), "bfa_rig.wizard_step", 'TRIA_RIGHT', True, action='NEXT'))
-            b.append(button(iface_("Skip"), "bfa_rig.wizard_step", 'FORWARD', action='SKIP'))
+            b.append(button(iface_("Next"), "bfa_rig.guided_step", 'TRIA_RIGHT', True, action='NEXT'))
+            b.append(button(iface_("Skip"), "bfa_rig.guided_step", 'FORWARD', action='SKIP'))
         if st == "bend":
             out["lines"] = [('asset', iface_("Click a bone end. Enter: Next   Backspace: Back   Esc: leave"))]
         elif st == "attach":
@@ -255,12 +255,12 @@ def _wizard(context):
             out["legend"] = ['plug', 'socket']
         else:
             out["lines"] = [(None, iface_("The name and the picture are in the sidebar too. Enter: Save Asset"))]
-    b.append(button(iface_("Leave"), "bfa_rig.wizard_leave", 'X'))
+    b.append(button(iface_("Leave"), "bfa_rig.guided_leave", 'X'))
     out["alert"] = W.again_words() or W.limb_warning()
     return out
 
 
-def _partedit(context):
+def _asset_details(context):
     """the guide of the asset details"""
     ro = P.PE.get("readonly")
     state = iface_("details (kept)") if P.PE.get("kept") else iface_("details")
@@ -271,13 +271,13 @@ def _partedit(context):
                       (None, iface_("Enter: Done   Esc: Cancel   X: remove the selected joint"))])
     if ro:
         out.update(next=iface_("A shipped asset: Duplicate it to change it"), short="")
-        out["buttons"] = [button(iface_("Duplicate to Edit"), "bfa_rig.part_duplicate", 'DUPLICATE', True),
-                          button(iface_("Close"), "bfa_rig.part_cancel", 'X')]
+        out["buttons"] = [button(iface_("Duplicate to Edit"), "bfa_rig.asset_duplicate", 'DUPLICATE', True),
+                          button(iface_("Close"), "bfa_rig.asset_cancel", 'X')]
     else:
-        out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.part_mark", 'ASSET_MANAGER', True),
-                          button(iface_("Test Drop"), "bfa_rig.part_test", 'PLAY'),
-                          button(iface_("Done"), "bfa_rig.part_done", 'CHECKMARK'),
-                          button(iface_("Cancel"), "bfa_rig.part_cancel", 'X')]
+        out["buttons"] = [button(iface_("Save Asset"), "bfa_rig.asset_mark", 'ASSET_MANAGER', True),
+                          button(iface_("Test Drop"), "bfa_rig.asset_test", 'PLAY'),
+                          button(iface_("Done"), "bfa_rig.asset_done", 'CHECKMARK'),
+                          button(iface_("Cancel"), "bfa_rig.asset_cancel", 'X')]
     return out
 
 
@@ -297,7 +297,7 @@ def _make_idle(context):
     n = sum(1 for b in rig.data.edit_bones if b.select)
     e = states.selected_entry(context)
     start = button(iface_("Start"), "bfa_rig.make_asset", 'BONE_DATA', e is None, n > 0)
-    edit = button(iface_("Edit Asset"), "bfa_rig.part_edit", 'GREASEPENCIL', e is not None,
+    edit = button(iface_("Edit Asset"), "bfa_rig.asset_edit", 'GREASEPENCIL', e is not None,
                   e is not None or C.has(rig), down=e is not None)
     lines = [(None, iface_("Edit Asset opens the asset the selected bones belong to. Save to Library shares a saved "
                            "one"))]
@@ -318,13 +318,13 @@ def content(context):
     """the guide's words and buttons for this view, None where there is no guide"""
     from . import tool
     if tool.make_on(context):
-        if tool.session_here(context) and (tool.wizard_on(context) or tool.details_on(context)):
-            out = _wizard(context) if tool.wizard_on(context) else _partedit(context)
+        if tool.session_here(context) and (tool.guided_on(context) or tool.details_on(context)):
+            out = _guided(context) if tool.guided_on(context) else _asset_details(context)
             # which colour is which tool's: no colour named, it is the theme's
             out["lines"] = [*out.get("lines", ()),
                             (None, iface_("These handles and bones are the asset you are making (Build's handles are "
                                           "yellow)"))]
-            if tool.wizard_on(context) and W.step() == "what":
+            if tool.guided_on(context) and W.step() == "what":
                 # the pictures to click stand right above the guide: nothing opens over them
                 out["closed"] = True
             out["legend"] = [*out.get("legend", ()), *state_legend(context)]

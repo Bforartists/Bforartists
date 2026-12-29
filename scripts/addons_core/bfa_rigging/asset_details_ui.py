@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """The operators of the asset details, the list of joints and sockets the sidebar shows, the entry of the asset shelf's
-context menu and the add-on preferences. The session, the handles, the drawing and the saving are in partedit.py; the
-tool shelf, tool settings and menu that show these operators are in adjust_ui.py.
+context menu and the add-on preferences. The session, the handles, the drawing and the saving are in asset_details.py;
+the tool shelf, tool settings and menu that show these operators are in tool_ui.py.
 """
 import copy
 import json
@@ -14,7 +14,7 @@ from mathutils import Vector
 from bpy.props import BoolProperty, EnumProperty, IntProperty, StringProperty
 from bpy.app.translations import pgettext_iface as iface_, pgettext_rpt as rpt_, pgettext_tip as tip_
 
-from . import partedit as P
+from . import asset_details as P
 from . import contract as C
 from . import drop
 
@@ -77,17 +77,17 @@ def draw_settings(layout, context):
     for i, j in enumerate(v["joints"]):
         row = col.row(align=True)
         words = "%d %s%s" % (i + 1, j["label"], iface_(" (plug)") if j["id"] == plug else "")
-        o = row.operator("bfa_rig.part_select", text=words, translate=False,
+        o = row.operator("bfa_rig.asset_select", text=words, translate=False,
                          icon='RADIOBUT_ON' if sel == ("joint", i) else 'RADIOBUT_OFF')
         o.kind, o.index = 'joint', i
         if not ro:
-            o = row.operator("bfa_rig.part_move", text="", icon='TRIA_UP')
+            o = row.operator("bfa_rig.asset_move", text="", icon='TRIA_UP')
             o.index, o.delta = i, -1
-            o = row.operator("bfa_rig.part_move", text="", icon='TRIA_DOWN')
+            o = row.operator("bfa_rig.asset_move", text="", icon='TRIA_DOWN')
             o.index, o.delta = i, 1
     if sel and sel[0] == "joint" and not ro and sel[1] < len(v["joints"]):
         layout.prop(wm, "bfa_rig_pe_joint_name", text="Joint")
-        layout.menu("BFA_RIG_MT_part_names", text=names_title(c), translate=False)
+        layout.menu("BFA_RIG_MT_asset_names", text=names_title(c), translate=False)
     if v.get("sockets"):
         layout.label(text=iface_("Sockets (%d)") % len(v["sockets"]), translate=False)
         col = layout.column(align=True)
@@ -95,11 +95,11 @@ def draw_settings(layout, context):
         for k, s in enumerate(v["sockets"]):
             row = col.row(align=True)
             words = "%s %s" % (iface_(kinds.get(s["kind"], s["kind"])), s.get("side", ""))
-            o = row.operator("bfa_rig.part_select", text=words, translate=False,
+            o = row.operator("bfa_rig.asset_select", text=words, translate=False,
                              icon='RADIOBUT_ON' if sel == ("socket", k) else 'RADIOBUT_OFF')
             o.kind, o.index = 'socket', k
             if not ro:
-                o = row.operator("bfa_rig.part_remove", text="", icon='X')
+                o = row.operator("bfa_rig.asset_remove_joint", text="", icon='X')
                 o.kind, o.index = 'socket', k
     if not ro:
         layout.label(text="A click on a bone end adds")
@@ -123,14 +123,14 @@ def names_title(c):
     return iface_("Names for %s") % iface_(kind)
 
 
-class BFA_RIG_MT_part_names(bpy.types.Menu):
+class BFA_RIG_MT_asset_names(bpy.types.Menu):
     bl_label = "Names"
 
     def draw(self, context):
         if not P.active():
             return
         for n in C.NAMES_BY_KIND.get(PE["c"]["kind"], C.NAMES_BY_KIND["chain"]):
-            o = self.layout.operator("bfa_rig.part_set_name", text=C.label_from_id(n), icon='RADIOBUT_OFF')
+            o = self.layout.operator("bfa_rig.asset_set_name", text=C.label_from_id(n), icon='RADIOBUT_OFF')
             o.name = n
 
 
@@ -147,10 +147,10 @@ class _Editing(_Active):
         return P.active() and not PE.get("readonly")
 
 
-class BFA_RIG_OT_part_edit(Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_edit(Heard, bpy.types.Operator):
     """Open the details of an armature asset again: one made here, one from an asset library file, or one """ \
         """dropped into a rig (a shipped asset opens read-only)"""
-    bl_idname = "bfa_rig.part_edit"
+    bl_idname = "bfa_rig.asset_edit"
     bl_label = "Edit Armature Asset"
     bl_options = {'REGISTER'}
     asset_library_type: EnumProperty(
@@ -259,10 +259,10 @@ class BFA_RIG_OT_part_edit(Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_duplicate(_Active, Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_duplicate(_Active, Heard, bpy.types.Operator):
     """Make an editable armature from this shipped asset (it is built once at its default shape) and open that """ \
         """copy for editing"""
-    bl_idname = "bfa_rig.part_duplicate"
+    bl_idname = "bfa_rig.asset_duplicate"
     bl_label = "Duplicate to Edit"
     bl_options = {'REGISTER', 'UNDO'}
 
@@ -340,10 +340,10 @@ def armature_contract_from_built(rig, rep, c0, v):
     return c
 
 
-class BFA_RIG_OT_part_done(_Active, Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_done(_Active, Heard, bpy.types.Operator):
     """Close the asset details and keep the joints on the armature as a draft (Save Armature Asset makes it an """ \
         """asset you can drop)"""
-    bl_idname = "bfa_rig.part_done"
+    bl_idname = "bfa_rig.asset_done"
     bl_label = "Done"
     bl_options = {'REGISTER'}          # it takes its own undo steps, as Save Armature Asset
 
@@ -357,9 +357,9 @@ class BFA_RIG_OT_part_done(_Active, Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_cancel(_Active, Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_cancel(_Active, Heard, bpy.types.Operator):
     """Close the asset details without keeping the changes made in them"""
-    bl_idname = "bfa_rig.part_cancel"
+    bl_idname = "bfa_rig.asset_cancel"
     bl_label = "Cancel Asset Details"
     bl_options = {'REGISTER'}
 
@@ -368,10 +368,10 @@ class BFA_RIG_OT_part_cancel(_Active, Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_mark(_Editing, Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_mark(_Editing, Heard, bpy.types.Operator):
     """Check the asset, write it on the armature, mark the armature as an asset with a tile picture: the shelf """ \
         """shows it at once. Nothing is written to disk"""
-    bl_idname = "bfa_rig.part_mark"
+    bl_idname = "bfa_rig.asset_mark"
     bl_label = "Save Armature Asset"
     bl_options = {'REGISTER'}          # it takes its own undo steps, see execute
     outside: EnumProperty(
@@ -416,10 +416,10 @@ class BFA_RIG_OT_part_mark(_Editing, Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_test(_Editing, Heard, bpy.types.Operator):
+class BFA_RIG_OT_asset_test(_Editing, Heard, bpy.types.Operator):
     """Try the asset: it is dropped into a test armature of its own (click a limb, a socket or a mesh). Back to """\
         """Make Asset takes the test out again"""
-    bl_idname = "bfa_rig.part_test"
+    bl_idname = "bfa_rig.asset_test"
     bl_label = "Test Drop"
     bl_options = {'REGISTER'}
 
@@ -436,10 +436,10 @@ class BFA_RIG_OT_part_test(_Editing, Heard, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_pick(bpy.types.Operator):
+class BFA_RIG_OT_asset_pick(bpy.types.Operator):
     """A click on a bone end makes it a joint or a socket (what the sidebar says it adds); a click anywhere else does
     what it always does"""
-    bl_idname = "bfa_rig.part_pick"
+    bl_idname = "bfa_rig.asset_pick"
     bl_label = "Add From Bone End"
     bl_options = {'REGISTER'}
 
@@ -474,9 +474,9 @@ class BFA_RIG_OT_part_pick(bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_select(_Active, bpy.types.Operator):
+class BFA_RIG_OT_asset_select(_Active, bpy.types.Operator):
     """Select this joint or socket"""
-    bl_idname = "bfa_rig.part_select"
+    bl_idname = "bfa_rig.asset_select"
     bl_label = "Select"
     bl_options = set()
     kind: StringProperty(default="joint", options={'HIDDEN'})
@@ -489,9 +489,9 @@ class BFA_RIG_OT_part_select(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_move(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_asset_move(_Editing, bpy.types.Operator):
     """Move the joint up or down in the order of the chain"""
-    bl_idname = "bfa_rig.part_move"
+    bl_idname = "bfa_rig.asset_move"
     bl_label = "Move Joint"
     bl_options = set()
     index: IntProperty(default=0, options={'HIDDEN'})
@@ -501,9 +501,9 @@ class BFA_RIG_OT_part_move(_Editing, bpy.types.Operator):
         return {'FINISHED'} if P.move_joint(self.index, self.delta) else {'CANCELLED'}
 
 
-class BFA_RIG_OT_part_remove(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_asset_remove_joint(_Editing, bpy.types.Operator):
     """Remove the selected joint or socket from the asset (the bone stays)"""
-    bl_idname = "bfa_rig.part_remove"
+    bl_idname = "bfa_rig.asset_remove_joint"
     bl_label = "Remove"
     bl_options = set()
     kind: StringProperty(default="", options={'HIDDEN'})
@@ -516,9 +516,9 @@ class BFA_RIG_OT_part_remove(_Editing, bpy.types.Operator):
         return {'FINISHED'} if kind == "joint" and P.remove_joint(i) else {'CANCELLED'}
 
 
-class BFA_RIG_OT_part_plug(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_asset_plug(_Editing, bpy.types.Operator):
     """Make the selected joint the plug: the point where the asset attaches to the rest of the rig"""
-    bl_idname = "bfa_rig.part_plug"
+    bl_idname = "bfa_rig.asset_plug"
     bl_label = "Set as Plug"
     bl_options = set()
 
@@ -527,9 +527,9 @@ class BFA_RIG_OT_part_plug(_Editing, bpy.types.Operator):
         return {'FINISHED'} if s and s[0] == "joint" and P.set_plug(s[1]) else {'CANCELLED'}
 
 
-class BFA_RIG_OT_part_socket_here(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_asset_socket_here(_Editing, bpy.types.Operator):
     """Put a socket on the selected joint: a small question asks for the kind and the side first"""
-    bl_idname = "bfa_rig.part_socket_here"
+    bl_idname = "bfa_rig.asset_socket_here"
     bl_label = "Add Socket"
     bl_options = set()
     kind: EnumProperty(name="Kind", items=C.SOCKET_KINDS, default="limb_root",
@@ -564,9 +564,9 @@ class BFA_RIG_OT_part_socket_here(_Editing, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_set_name(_Editing, bpy.types.Operator):
+class BFA_RIG_OT_asset_set_name(_Editing, bpy.types.Operator):
     """Give the selected joint a name from the list"""
-    bl_idname = "bfa_rig.part_set_name"
+    bl_idname = "bfa_rig.asset_set_name"
     bl_label = "Set Joint Name"
     bl_options = set()
     name: StringProperty(default="", options={'HIDDEN'})
@@ -580,10 +580,10 @@ class BFA_RIG_OT_part_set_name(_Editing, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_undo(_Active, bpy.types.Operator):
+class BFA_RIG_OT_asset_undo(_Active, bpy.types.Operator):
     """Put back the last edit of the asset details (they keep a history of their own; the file's undo is not """ \
         """touched while they are open)"""
-    bl_idname = "bfa_rig.part_undo"
+    bl_idname = "bfa_rig.asset_undo"
     bl_label = "Undo Asset Step"
     bl_options = set()
 
@@ -594,9 +594,9 @@ class BFA_RIG_OT_part_undo(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_redo(_Active, bpy.types.Operator):
+class BFA_RIG_OT_asset_redo(_Active, bpy.types.Operator):
     """Redo the step of the asset details that Ctrl+Z put back"""
-    bl_idname = "bfa_rig.part_redo"
+    bl_idname = "bfa_rig.asset_redo"
     bl_label = "Redo Asset Step"
     bl_options = set()
 
@@ -607,10 +607,10 @@ class BFA_RIG_OT_part_redo(_Active, bpy.types.Operator):
         return {'FINISHED'}
 
 
-class BFA_RIG_OT_part_save_library(bpy.types.Operator):
+class BFA_RIG_OT_asset_save_library(bpy.types.Operator):
     """Write the asset to your asset library folder as <name>.blend. A file is only replaced after asking, and """ \
         """only when it holds this asset"""
-    bl_idname = "bfa_rig.part_save_library"
+    bl_idname = "bfa_rig.asset_save_library"
     bl_label = "Save to Library"
     bl_options = {'REGISTER'}
     overwrite: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
@@ -646,7 +646,7 @@ class BFA_RIG_OT_part_save_library(bpy.types.Operator):
 
 def asset_context_menu(layout, context, asset):
     """entry of the armature asset shelf's context menu (shelf.py calls this)"""
-    o = layout.operator("bfa_rig.part_edit", text="Edit Armature Asset", icon='GREASEPENCIL')
+    o = layout.operator("bfa_rig.asset_edit", text="Edit Armature Asset", icon='GREASEPENCIL')
     if asset.local_id is not None:
         o.asset_library_type = 'LOCAL'
         o.relative_asset_identifier = asset.local_id.name
@@ -666,12 +666,12 @@ class BFA_RIG_AP_prefs(bpy.types.AddonPreferences):
         self.layout.prop(self, "library_folder")
 
 
-classes = (BFA_RIG_AP_prefs, BFA_RIG_MT_part_names, BFA_RIG_OT_part_edit, BFA_RIG_OT_part_duplicate,
-           BFA_RIG_OT_part_done, BFA_RIG_OT_part_cancel, BFA_RIG_OT_part_mark, BFA_RIG_OT_part_test,
-           BFA_RIG_OT_part_pick,
-           BFA_RIG_OT_part_select, BFA_RIG_OT_part_move, BFA_RIG_OT_part_remove, BFA_RIG_OT_part_plug,
-           BFA_RIG_OT_part_socket_here, BFA_RIG_OT_part_set_name, BFA_RIG_OT_part_undo, BFA_RIG_OT_part_redo,
-           BFA_RIG_OT_part_save_library)
+classes = (BFA_RIG_AP_prefs, BFA_RIG_MT_asset_names, BFA_RIG_OT_asset_edit, BFA_RIG_OT_asset_duplicate,
+           BFA_RIG_OT_asset_done, BFA_RIG_OT_asset_cancel, BFA_RIG_OT_asset_mark, BFA_RIG_OT_asset_test,
+           BFA_RIG_OT_asset_pick,
+           BFA_RIG_OT_asset_select, BFA_RIG_OT_asset_move, BFA_RIG_OT_asset_remove_joint, BFA_RIG_OT_asset_plug,
+           BFA_RIG_OT_asset_socket_here, BFA_RIG_OT_asset_set_name, BFA_RIG_OT_asset_undo, BFA_RIG_OT_asset_redo,
+           BFA_RIG_OT_asset_save_library)
 
 
 @bpy.app.handlers.persistent
