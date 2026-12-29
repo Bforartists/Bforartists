@@ -74,7 +74,7 @@ constexpr float NECK_THIN = 0.2f, NECK_LENGTH = 0.2f, BASE_AREA = 0.1f;
 /** A wheel is flat: its depth against the radius of its rim. Legs stand off that plane. */
 constexpr float WHEEL_DEPTH = 0.5f;
 
-/** A closed ring that is a shell of its own. */
+/** A shell of its own with one handle: a closed ring. */
 struct Loop {
   float3 centre = float3(0.0f);
   /** Through the hole, unit. */
@@ -93,7 +93,7 @@ struct Surface {
   float3 axes[3];
   Vector<float3> samples;
   Vector<Loop> loops;
-  /** The ring every triangle is part of, -1 for none. Links of a chain are turned against each
+  /** The loop every triangle is part of, -1 for none. Links of a chain are turned against each
    * other, so they are not asked whether the shape comes back. */
   Array<int> ring;
 };
@@ -235,51 +235,72 @@ static void find_rings(Surface &s)
   }
 }
 
-/** Does the line meet a surface that is not part of a ring? Another link of the chain or the hub
- * of a wheel does not fill a loop. */
-static bool meets_body(
-    const Surface &s, const SurfaceBVH &bvh, float3 start, const float3 &direction, float length)
+/** What the hole of a ring is asked to be free of. */
+enum class Filling { Itself, Body };
+
+/** Does the line meet the ring itself, or a surface that is no ring? Another link of the chain or
+ * the hub of a wheel does not fill a loop. */
+static bool line_meets(const Surface &s,
+                       const SurfaceBVH &bvh,
+                       const Loop &loop,
+                       const float3 &offset,
+                       const Filling filling)
 {
   const float step = WELD * s.diagonal;
+  float3 start = loop.centre + offset - loop.normal * loop.radius;
+  float length = 2.0f * loop.radius;
   while (length > 0.0f) {
-    const SurfaceBVH::Hit hit = bvh.ray_cast(start, direction, length);
+    const SurfaceBVH::Hit hit = bvh.ray_cast(start, loop.normal, length);
     if (hit.tri < 0) {
       return false;
     }
-    if (s.ring[hit.tri] < 0) {
+    if (s.ring[hit.tri] == (filling == Filling::Itself ? loop.ring : -1)) {
       return true;
     }
-    start += direction * (hit.distance + step);
+    start += loop.normal * (hit.distance + step);
     length -= hit.distance + step;
   }
   return false;
 }
 
 /**
- * Only the loops with nothing in the hole stay: no line through the middle of it meets a surface.
- * Four lines, one alone may slip through the edge between two faces of a limb in a collar.
+ * Only the loops with nothing in the hole stay, the others are part of the body again. A shell
+ * with a handle (a mug, a figure with a hand on its hip) meets itself and goes first, so that it
+ * can fill the rings it wears. Four lines through the middle of the hole, one alone may slip
+ * through the edge between two faces of a limb in a collar.
  */
 static void keep_open_loops(Surface &s, const SurfaceBVH &bvh)
 {
-  s.loops.remove_if([&](const Loop &loop) {
-    const float3 side = math::normalize(math::orthogonal(loop.normal));
-    const float3 other = math::cross(loop.normal, side);
-    const float step = LINE_SPREAD * loop.hole;
-    for (const float3 &from : {float3(0.0f),
-                               side * step,
-                               (other * 0.8f - side * 0.6f) * step,
-                               (other * -0.7f - side * 0.7f) * step})
-    {
-      const float3 start = loop.centre + from - loop.normal * loop.radius;
-      if (meets_body(s, bvh, start, loop.normal, 2.0f * loop.radius)) {
-        return true;
+  for (const Filling filling : {Filling::Itself, Filling::Body}) {
+    Vector<Loop> open;
+    Set<int> filled;
+    for (const Loop &loop : s.loops) {
+      const float3 side = math::normalize(math::orthogonal(loop.normal));
+      const float3 other = math::cross(loop.normal, side);
+      const float step = LINE_SPREAD * loop.hole;
+      const float3 offsets[4] = {float3(0.0f),
+                                 side * step,
+                                 (other * 0.8f - side * 0.6f) * step,
+                                 (other * -0.7f - side * 0.7f) * step};
+      if (std::any_of(
+              offsets,
+              offsets + 4,
+              [&](const float3 &offset) { return line_meets(s, bvh, loop, offset, filling); }))
+      {
+        filled.add(loop.ring);
+      }
+      else {
+        open.append(loop);
       }
     }
-    return false;
-  });
+    for (int &ring : s.ring) {
+      ring = filled.contains(ring) ? -1 : ring;
+    }
+    s.loops = std::move(open);
+  }
 }
 
-/** The middle, the principal axes and evenly spread points of the surface without its rings. */
+/** The middle, the principal axes and evenly spread points of the surface without its loops. */
 static bool sample_surface(Surface &s)
 {
   const Span<float3> V = s.mesh.positions;
@@ -477,12 +498,12 @@ std::optional<PropShape> find_prop(const TriMeshRef &mesh)
   Surface s{mesh};
   /* First what nearly every mesh fails: it is fast, the turns are not. */
   find_rings(s);
-  if (s.loops.size() < LOOPS_MIN || !sample_surface(s)) {
+  if (s.loops.size() < LOOPS_MIN) {
     return std::nullopt;
   }
   const SurfaceBVH bvh(mesh.positions, mesh.tris);
   keep_open_loops(s, bvh);
-  if (s.loops.size() < LOOPS_MIN) {
+  if (s.loops.size() < LOOPS_MIN || !sample_surface(s)) {
     return std::nullopt;
   }
 
