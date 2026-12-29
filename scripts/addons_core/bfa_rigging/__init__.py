@@ -20,7 +20,8 @@ removing a built asset), hint (words), heard, editor (the handles: hover, press,
 operators, the preferences), states (which bones are an asset, saved or changed), tile (the diagram picture
 of an asset),
 wizard (the guided steps), picture (a picture of the artist's own), testdrop (Test Drop and the way back).
-flat, flat_chain, flat_attach and flat_ui are stand-ins until their features come.
+flat (which targets are flat cutouts, and their pieces), flat_chain (from the pieces of a cutout to a limb),
+flat_attach and flat_ui (stand-ins until flat characters can be built).
 parts.blend holds the shipped assets. Nothing runs at import: register() is the only entry point.
 """
 
@@ -42,7 +43,9 @@ from . import editor, tool, tile, picture
 from . import states, testdrop
 
 # register() runs in this order, unregister() backwards. tool is last: its keys name operators of the others
-_REGISTER = (drop, ops, adjust_ui, partedit_ui, shelf, wizard, entry, picture, states, testdrop, editor, overlay, tool)
+# (flat only adds the handlers that keep its reading fresh)
+_REGISTER = (flat, drop, ops, adjust_ui, partedit_ui, shelf, wizard, entry, picture, states, testdrop, editor,
+             overlay, tool)
 
 
 def register():

@@ -71,6 +71,11 @@ The add-on can read a mesh: `limb.py` finds limbs, the trunk and their joints, `
 skin. Dense or messy meshes are measured on a voxel remesh (`proxy.py`); a build
 without the voxel Remesh modifier gives the mesh back unchanged and the finder measures that.
 
+A flat cutout character (every loose part of every mesh a flat sheet, also with a little Solidify thickness) is read
+from what is seen, not from thickness: `flat.py` turns the pieces into masks on the character's plane, `flat_chain.py`
+finds limbs, the spine and their joints in them. No tool uses that reading yet: a drop on a cutout still takes the 3D
+finders and their guesses, only without the white highlight of the target. Grease Pencil and curves are not read.
+
 A script can build from a recipe: `build.build_part(variant="arm", landmarks={...})` adds the bones, controls,
 constraints and bone collections of an arm, leg, spine or chain to a new or existing armature, and
 `build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. With a `mesh`
@@ -93,6 +98,7 @@ it was made on.
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_register.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_contract.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_reading.py
+bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_flat_reading.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_build.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_drop_state.py
 bforartists -b --factory-startup --python-exit-code 1 --python scripts/addons_core/bfa_rigging/tests/test_restore.py
