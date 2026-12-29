@@ -43,20 +43,23 @@ Set<int> mouth_bones(const RigResult &rig);
 /**
  * Cut the weights of `body` at the mouth plane: in front of the hinge a vertex belongs to the jaw
  * on its side of the mouth alone, behind it the weight fades out. A loose shell inside the mouth
- * (teeth, tongue, gums) follows one jaw as a whole. `rigid`: every vertex keeps one bone.
+ * (teeth, tongue, gums) and a small one on a jaw (an eyeball) follow one bone as a whole. `rigid`:
+ * every vertex keeps one bone.
  */
 void apply_mouth_weights(Object &body, const RigResult &rig, bool rigid);
 
 /**
  * The follow rule for another object of the selection that sits inside the mouth (teeth, tongue,
- * gums). Returns the jaw bone it follows as a whole, or -1: not a part of a mouth. `r_weights` is
- * filled, and #MOUTH_BOTH returned, when its loose pieces belong to both jaws.
+ * gums) or, when it is a small `prop`, on the outside of a jaw (an eyeball, a hat). Returns the
+ * jaw bone it follows as a whole, or -1: not a part of a mouth. `r_weights` is filled, and
+ * #MOUTH_BOTH returned, when its loose pieces belong to both jaws.
  */
 constexpr int MOUTH_BOTH = -2;
 int mouth_bone_holding(const RigResult &rig,
                        StringRef name,
                        Span<float3> world_points,
                        Span<int2> edges,
+                       bool prop,
                        VertexWeights &r_weights);
 
 }  // namespace blender::ed::armature::from_mesh

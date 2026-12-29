@@ -27,8 +27,11 @@
  *   same head (the hinge). Neither has a child that was not inside its jaw before.
  * - The hinge frame (#PuppetMouth) is orthonormal: forward and up lie in the mirror plane, side is
  *   its normal.
- * - In front of the hinge no vertex of the skin above the mouth line has weight on `jaw`, none
- *   below it on `jaw.upper`. A loose piece (a tooth, a tongue) follows one jaw as a whole.
+ * - In front of the hinge a vertex has weight on one jaw only: the one its skin leads back to, or
+ *   where that is not known, the one on its side of the mouth line. A loose piece (a tooth, an
+ *   eyeball) follows one bone as a whole.
+ * - Vertices at the same place get the same weights (split edges do not open).
+ * - A `head` far from the mouth, and the jaw of another figure in the same mesh, are left alone.
  * - Bones named head, neck, spine, arm, leg, ear, hand or shoulder are never taken away.
  */
 
@@ -98,6 +101,21 @@ constexpr float OPEN_MIN = 7.0f, OPEN_MAX = 68.0f;
 constexpr float AHEAD_MAX = 0.35f;
 /** The hinge lies behind the corner of the mouth by this, in D. */
 constexpr float HINGE_BACK = 0.1f;
+/** Where the underside of the lower jaw drops steeper than #NECK_DROP on its way back to the hinge
+ * (50 degrees, over #NECK_WINDOW in D), a neck or a chest starts and the jaw goes on above it with
+ * the slope #THROAT_SLOPE. Looked for from #THROAT_FROM of the jaw's length back: the chin itself
+ * is round. */
+constexpr float NECK_DROP = 1.2f, NECK_WINDOW = 0.08f, THROAT_SLOPE = 0.35f, THROAT_FROM = 0.6f;
+/** The skin of a jaw is at least this long (share of the shorter jaw) when it meets the other jaw,
+ * and the middle of its height is this far from the mouth line (share of half its height). */
+constexpr float JAW_PATCH_LENGTH = 0.35f, JAW_PATCH_SIDE = 0.4f;
+/** Skin that never reaches the upper lip, and past the lower one by less than this (share of the
+ * thickness of the lower jaw), is a tongue. */
+constexpr float TONGUE_PAST = 0.3f;
+/** A loose piece smaller than this (box diagonal in D) moves as a whole: an eyeball, a nostril. */
+constexpr float SMALL_PIECE = 0.8f;
+/** A bone called head further from the hinge than this, in D, is not the head of this mouth. */
+constexpr float HEAD_REACH = 1.5f;
 /** Behind the hinge the jaw weights fade out over this, in D. */
 constexpr float FADE_BACK = 0.2f;
 
@@ -505,6 +523,49 @@ std::optional<Found> find_mouth(const AnalysisInput &input,
   return best ? std::optional<Found>(*best) : std::nullopt;
 }
 
+/** Under a head on a neck the lines across the lower jaw run on into the neck: the underside of
+ * the jaw goes straight on instead, and its thickness is measured again. */
+void leave_out_neck(PuppetMouth &mouth, const float step)
+{
+  const int last = mouth.stations.size() - 1;
+  const int window = std::max(int(NECK_WINDOW * mouth.depth / step), 1);
+  Vector<float> under;
+  for (const MouthStation &st : mouth.stations) {
+    under.append(st.lo);
+  }
+  /* The station where the neck starts, seen from the chin. */
+  int neck = -1;
+  for (int i = last - window; i >= 0 && neck < 0; i--) {
+    const MouthStation &front = mouth.stations[i + window];
+    const float back = front.s - mouth.stations[i].s;
+    if (front.s < THROAT_FROM * mouth.length_low &&
+        under[i + window] - under[i] > NECK_DROP * back)
+    {
+      neck = i + window;
+    }
+  }
+  if (neck < 0) {
+    return;
+  }
+  for (int i = neck; i >= 0; i--) {
+    MouthStation &st = mouth.stations[i];
+    const float line = under[neck] - THROAT_SLOPE * (mouth.stations[neck].s - st.s);
+    if (st.lo < line) {
+      st.lo = line;
+      st.free_below = 0.0f;
+    }
+  }
+  Vector<float> thick;
+  for (const MouthStation &st : mouth.stations) {
+    if (st.s > mouth.corner && st.s <= mouth.length_low) {
+      thick.append(st.lip_low - st.lo);
+    }
+  }
+  if (!thick.is_empty()) {
+    mouth.thick_low = std::clamp(median(thick), 0.3f * mouth.thick_low, mouth.thick_low);
+  }
+}
+
 PuppetMouth make_mouth(const Profile &profile, const Found &found)
 {
   const Scan &scan = found.scan;
@@ -557,6 +618,7 @@ PuppetMouth make_mouth(const Profile &profile, const Found &found)
                                   fork.upper[std::min<int>(i, fork.upper.size() - 1)],
                                   true));
   }
+  leave_out_neck(mouth, scan.step);
   return mouth;
 }
 
@@ -587,7 +649,8 @@ MouthStation station_at(const PuppetMouth &mouth, const float s)
           math::interpolate(a.lip_low, b.lip_low, t),
           math::interpolate(a.middle, b.middle, t),
           math::interpolate(a.lip_up, b.lip_up, t),
-          math::interpolate(a.hi, b.hi, t)};
+          math::interpolate(a.hi, b.hi, t),
+          math::interpolate(a.free_below, b.free_below, t)};
 }
 
 /** The point in the frame of the hinge: forward, up, sideways. */
@@ -598,36 +661,54 @@ float3 in_mouth(const PuppetMouth &mouth, const float3 &p)
       math::dot(rel, mouth.forward), math::dot(rel, mouth.up), math::dot(rel, mouth.side));
 }
 
-/**
- * How much the point belongs to the lower (x) and the upper jaw (y), 0 to 1. In front of the
- * hinge the mouth line cuts hard between the two, behind it the shares fade out over #FADE_BACK.
- * `tooth_room`: how far past the outline on the mirror plane still counts, as a share of the
- * thickness of a jaw.
- */
-float2 jaw_shares(const PuppetMouth &mouth, const float3 &point)
+/** How much a point belongs to the mouth at all, apart from its height: in front of the hinge and
+ * not beside the jaws. Behind the hinge the share fades out over #FADE_BACK. */
+float mouth_share(const PuppetMouth &mouth, const float3 &p)
 {
-  const float3 p = in_mouth(mouth, point);
   const float depth = mouth.depth;
   const float length = std::max(mouth.length_low, mouth.length_up);
   if (p.x < -FADE_BACK * depth || p.x > length + 0.15f * depth) {
-    return float2(0.0f);
+    return 0.0f;
   }
   const float side = 1.0f -
                      ramp((std::abs(p.z) - 1.15f * mouth.half_width) / (0.35f * mouth.half_width));
-  const float along = ramp((p.x + FADE_BACK * depth) / (FADE_BACK * depth));
-  const MouthStation st = station_at(mouth, p.x);
-  /* Between the hinge and the corner the two jaws are one skin: a narrow band there. */
-  const float band = 0.06f * depth * (1.0f - ramp(p.x / std::max(mouth.corner, 1e-6f)));
-  const float low_side = band > 1e-6f ? 1.0f - ramp((p.y - st.middle + band) / (2.0f * band)) :
-                                        float(p.y < st.middle);
+  return side * ramp((p.x + FADE_BACK * depth) / (FADE_BACK * depth));
+}
+
+/** 1 in the height of the lower jaw (x) and of the upper jaw (y), 0 under and above them. */
+float2 height_shares(const PuppetMouth &mouth, const MouthStation &st, const float height)
+{
   /* From the lips on: the wider the mouth is open, the farther the jaws are from its line. */
-  const float low_floor = std::max(st.lo - 0.25f * mouth.thick_low,
+  const float low_floor = std::max(st.lo - (0.45f * st.free_below - 0.2f) * mouth.thick_low,
                                    st.lip_low - 1.6f * mouth.thick_low);
   const float up_ceiling = std::min(st.hi + 0.25f * mouth.thick_up,
                                     st.lip_up + 1.5f * mouth.thick_up);
-  const float low_in = ramp((p.y - low_floor + 0.2f * mouth.thick_low) / (0.2f * mouth.thick_low));
-  const float up_in = ramp((up_ceiling + 0.3f * mouth.thick_up - p.y) / (0.3f * mouth.thick_up));
-  return float2(along * side * low_side * low_in, along * side * (1.0f - low_side) * up_in);
+  return float2(ramp((height - low_floor + 0.2f * mouth.thick_low) / (0.2f * mouth.thick_low)),
+                ramp((up_ceiling + 0.3f * mouth.thick_up - height) / (0.3f * mouth.thick_up)));
+}
+
+/**
+ * How much the point belongs to the lower (x) and the upper jaw (y), 0 to 1. In front of the
+ * hinge the mouth line cuts hard between the two. `jaw`: the skin the point is on is known to be
+ * the lower (0) or the upper (1) jaw, whatever side of the line it is on; -1: the line decides.
+ */
+float2 jaw_shares(const PuppetMouth &mouth, const float3 &point, const int jaw = -1)
+{
+  const float3 p = in_mouth(mouth, point);
+  const float share = mouth_share(mouth, p);
+  if (share <= 0.0f) {
+    return float2(0.0f);
+  }
+  const MouthStation st = station_at(mouth, p.x);
+  const float2 inside = height_shares(mouth, st, p.y);
+  if (jaw >= 0) {
+    return jaw == 0 ? float2(share * inside.x, 0.0f) : float2(0.0f, share * inside.y);
+  }
+  /* Between the hinge and the corner the two jaws are one skin: a narrow band there. */
+  const float band = 0.06f * mouth.depth * (1.0f - ramp(p.x / std::max(mouth.corner, 1e-6f)));
+  const float low_side = band > 1e-6f ? 1.0f - ramp((p.y - st.middle + band) / (2.0f * band)) :
+                                        float(p.y < st.middle);
+  return float2(share * low_side * inside.x, share * (1.0f - low_side) * inside.y);
 }
 
 /** A bone end inside one of the jaws, in front of the hinge: 0 lower, 1 upper, -1 neither. */
@@ -657,28 +738,199 @@ int jaw_of_point(const PuppetMouth &mouth, const float3 &point)
 /** \name Loose pieces (teeth, tongue, gums)
  * \{ */
 
-/** The first vertex of the connected piece of every vertex. */
-Array<int> pieces_of(const int verts_num, const Span<int2> edges)
-{
-  Array<int> parent(verts_num);
-  for (const int i : parent.index_range()) {
-    parent[i] = i;
+/** Vertices of connected edges in groups. The name of a group is its smallest vertex. */
+class VertexGroups {
+  Array<int> parent_;
+
+ public:
+  VertexGroups(const int verts_num) : parent_(verts_num)
+  {
+    for (const int i : parent_.index_range()) {
+      parent_[i] = i;
+    }
   }
-  auto find = [&](int i) {
-    while (parent[i] != i) {
-      parent[i] = parent[parent[i]];
-      i = parent[i];
+  int find(int i)
+  {
+    while (parent_[i] != i) {
+      parent_[i] = parent_[parent_[i]];
+      i = parent_[i];
     }
     return i;
-  };
+  }
+  int join(const int a, const int b)
+  {
+    const int low = std::min(a, b);
+    parent_[std::max(a, b)] = low;
+    return low;
+  }
+};
+
+/** The first vertex at the same place, for every vertex. An imported mesh is often split along its
+ * hard edges and UV seams, down to single faces: that is one skin all the same. */
+Array<int> first_at_place(const Span<float3> points)
+{
+  Array<int> first(points.size());
+  Map<float3, int> places;
+  places.reserve(points.size());
+  for (const int i : points.index_range()) {
+    first[i] = places.lookup_or_add(points[i], i);
+  }
+  return first;
+}
+
+/** The first vertex of the connected piece of every vertex. */
+Array<int> pieces_of(const Span<int> place, const Span<int2> edges)
+{
+  VertexGroups groups(place.size());
   for (const int2 &e : edges) {
-    const int a = find(e.x), b = find(e.y);
-    parent[std::max(a, b)] = std::min(a, b);
+    const int a = groups.find(place[e.x]), b = groups.find(place[e.y]);
+    if (a != b) {
+      groups.join(a, b);
+    }
   }
-  for (const int i : parent.index_range()) {
-    parent[i] = find(i);
+  Array<int> piece(place.size());
+  for (const int i : place.index_range()) {
+    piece[i] = groups.find(place[i]);
   }
-  return parent;
+  return piece;
+}
+
+/**
+ * The jaw every vertex in front of the hinge grows on (0 lower, 1 upper), or -1: the mouth line
+ * has to decide. A fang, a lip or a palate hangs over the mouth line, it still belongs to the jaw
+ * its skin leads back to. So the skin is followed from the tips of the mouth back to the hinge:
+ * the two jaws are two patches of skin that grow and meet somewhere at the corner of the mouth.
+ * What was in either patch before they met is that jaw. Teeth that are welded to both jaws join
+ * them before a patch is as long as a jaw, then nothing is known and the line cuts as before.
+ */
+Array<int> jaws_by_skin(const PuppetMouth &mouth,
+                        const Span<float3> points,
+                        const Span<int> place,
+                        const Span<int2> edges,
+                        const Span<int> whole)
+{
+  Array<int> result(points.size(), -1);
+  /* Position in the mouth, `along` is negative outside of it. `past`: how far below the lower (x)
+   * and above the upper lip (y), in thicknesses of that jaw. */
+  Array<float> along(points.size(), -1.0f), height(points.size(), 0.0f);
+  Array<float2> past(points.size(), float2(0.0f));
+  Vector<int> verts;
+  for (const int i : points.index_range()) {
+    if (whole[i] >= 0) {
+      continue;
+    }
+    const float3 p = in_mouth(mouth, points[i]);
+    if (p.x <= 0.0f || mouth_share(mouth, p) < 0.5f) {
+      continue;
+    }
+    const MouthStation st = station_at(mouth, p.x);
+    const float2 inside = height_shares(mouth, st, p.y);
+    if (std::min(inside.x, inside.y) < 0.5f) {
+      continue;
+    }
+    along[i] = p.x;
+    height[i] = p.y - st.middle;
+    past[i] = float2((st.lip_low - p.y) / mouth.thick_low, (p.y - st.lip_up) / mouth.thick_up);
+    verts.append(i);
+  }
+  struct Join {
+    float s;
+    int a, b;
+  };
+  Vector<Join> joins;
+  for (const int2 &e : edges) {
+    if (along[e.x] > 0.0f && along[e.y] > 0.0f) {
+      joins.append({std::min(along[e.x], along[e.y]), place[e.x], place[e.y]});
+    }
+  }
+  std::stable_sort(
+      joins.begin(), joins.end(), [](const Join &a, const Join &b) { return a.s > b.s; });
+
+  struct Patch {
+    float tip = 0.0f, lo = std::numeric_limits<float>::max(),
+          hi = std::numeric_limits<float>::lowest();
+    float2 past = float2(std::numeric_limits<float>::lowest());
+    /** Both jaws, met already. */
+    bool both = false;
+  };
+  Array<Patch> patches(points.size());
+  for (const int i : verts) {
+    Patch &patch = patches[place[i]];
+    patch.tip = std::max(patch.tip, along[i]);
+    patch.lo = std::min(patch.lo, height[i]);
+    patch.hi = std::max(patch.hi, height[i]);
+    patch.past = math::max(patch.past, past[i]);
+  }
+  /* A jaw is long, and lies on one side of the mouth line with most of its height. */
+  const float long_enough = JAW_PATCH_LENGTH * std::min(mouth.length_low, mouth.length_up);
+  constexpr int TONGUE = 2;
+  auto jaw_of_patch = [&](const Patch &patch, const float s) {
+    if (patch.both || patch.tip - s < long_enough) {
+      return -1;
+    }
+    if (patch.past.x < TONGUE_PAST && patch.past.y < 0.0f) {
+      return TONGUE;
+    }
+    const float middle = 0.5f * (patch.lo + patch.hi), half = 0.5f * (patch.hi - patch.lo);
+    return std::abs(middle) < JAW_PATCH_SIDE * half ? -1 : (middle < 0.0f ? 0 : 1);
+  };
+  VertexGroups groups(points.size());
+  /* The jaw of a patch by its name at the moment it was known, and the vertices of the patch. */
+  Array<Vector<int, 0>> members(points.size());
+  for (const int i : verts) {
+    members[place[i]].append(i);
+  }
+  auto settle = [&](const int patch, const int jaw) {
+    for (const int i : members[patch]) {
+      result[i] = jaw;
+    }
+  };
+  for (const Join &join : joins) {
+    const int a = groups.find(join.a), b = groups.find(join.b);
+    if (a == b) {
+      continue;
+    }
+    const int jaw_a = jaw_of_patch(patches[a], join.s), jaw_b = jaw_of_patch(patches[b], join.s);
+    Patch patch;
+    if ((jaw_a == TONGUE) != (jaw_b == TONGUE)) {
+      /* A tongue that grows out of the throat or the lower jaw: it goes with the lower jaw, and
+       * the skin it meets stays what it was. */
+      const int tongue = jaw_a == TONGUE ? a : b;
+      settle(tongue, 0);
+      members[tongue].clear_and_shrink();
+      patch = patches[tongue == a ? b : a];
+    }
+    else {
+      const bool meet = jaw_a >= 0 && jaw_b >= 0 && jaw_a != jaw_b;
+      if (meet) {
+        settle(a, jaw_a);
+        settle(b, jaw_b);
+      }
+      patch.tip = std::max(patches[a].tip, patches[b].tip);
+      patch.lo = std::min(patches[a].lo, patches[b].lo);
+      patch.hi = std::max(patches[a].hi, patches[b].hi);
+      patch.past = math::max(patches[a].past, patches[b].past);
+      patch.both = meet || patches[a].both || patches[b].both;
+    }
+    const int name = groups.join(a, b), other = name == a ? b : a;
+    patches[name] = patch;
+    /* The shorter list goes to the longer one. */
+    if (members[name].size() < members[other].size()) {
+      std::swap(members[name], members[other]);
+    }
+    members[name].extend(members[other]);
+    members[other].clear_and_shrink();
+  }
+  /* Two jaws that are separate shells never meet. */
+  for (const int i : verts) {
+    if (place[i] == i && groups.find(i) == i) {
+      const int jaw = jaw_of_patch(patches[i], 0.0f);
+      if (jaw >= 0) {
+        settle(i, jaw == TONGUE ? 0 : jaw);
+      }
+    }
+  }
+  return result;
 }
 
 /** How close the nearest fifth of the points of a piece comes to the lower (x) and the upper lip
@@ -747,9 +999,58 @@ int jaw_of_piece(const PuppetMouth &mouth, const Span<float3> points, const Span
   if (below * 5 >= verts.size() * 4) {
     return 0;
   }
+  /* A long tooth reaches both lips: it grows on the jaw its thick end is in. */
+  float lo = std::numeric_limits<float>::max(), hi = std::numeric_limits<float>::lowest();
+  float past_low = -lo, past_up = -lo;
+  for (const int v : verts) {
+    const float3 p = in_mouth(mouth, points[v]);
+    const MouthStation st = station_at(mouth, p.x);
+    lo = std::min(lo, p.y);
+    hi = std::max(hi, p.y);
+    past_low = std::max(past_low, st.lip_low - p.y);
+    past_up = std::max(past_up, p.y - st.lip_up);
+  }
+  if (past_low > 0.0f && past_up > 0.0f) {
+    float3 low_min(std::numeric_limits<float>::max()), up_min = low_min;
+    float3 low_max(std::numeric_limits<float>::lowest()), up_max = low_max;
+    for (const int v : verts) {
+      const float height = in_mouth(mouth, points[v]).y;
+      if (height < math::interpolate(lo, hi, 0.3f)) {
+        low_min = math::min(low_min, points[v]);
+        low_max = math::max(low_max, points[v]);
+      }
+      if (height > math::interpolate(lo, hi, 0.7f)) {
+        up_min = math::min(up_min, points[v]);
+        up_max = math::max(up_max, points[v]);
+      }
+    }
+    const float low_size = math::distance(low_min, low_max);
+    const float up_size = math::distance(up_min, up_max);
+    if (std::max(low_size, up_size) > 1.5f * std::min(low_size, up_size)) {
+      return low_size > up_size ? 0 : 1;
+    }
+  }
   const float2 near = lip_distances(mouth, points, verts);
   /* A tongue lies loose between the two: in doubt a piece goes with the lower jaw. */
   return near.x <= 1.3f * near.y ? 0 : 1;
+}
+
+/** The jaw a small loose piece on the outside of the head sits on (an eyeball, a nostril), so that
+ * it keeps its shape and its place: 0 lower, 1 upper, 2 the skull, -1 it is not small. */
+int jaw_under_piece(const PuppetMouth &mouth, const Span<float3> points, const Span<int> verts)
+{
+  float3 lo(std::numeric_limits<float>::max()), hi(std::numeric_limits<float>::lowest());
+  float2 sum(0.0f);
+  for (const int v : verts) {
+    lo = math::min(lo, points[v]);
+    hi = math::max(hi, points[v]);
+    sum += jaw_shares(mouth, points[v]);
+  }
+  if (math::distance(lo, hi) > SMALL_PIECE * mouth.depth) {
+    return -1;
+  }
+  sum /= float(verts.size());
+  return sum.x + sum.y < 0.5f ? 2 : (sum.x > sum.y ? 0 : 1);
 }
 
 /** \} */
@@ -772,6 +1073,21 @@ bool is_kept_name(const StringRef name)
 bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
 {
   const int n = rig.bones.size();
+  auto reach = [&](const int i) {
+    const BoneSpec &b = rig.bones[i];
+    return std::sqrt(dist_squared_to_line_segment_v3(mouth.hinge, b.head, b.tail));
+  };
+  /* The bone that carries the skull: the nearest `head`. The name alone proves nothing: the chain
+   * rules call the tail of some fishes a head, and a rig of several figures has several. */
+  int carrier = -1;
+  for (const int i : IndexRange(n)) {
+    const StringRef name = rig.bones[i].name;
+    if (!rig.bones[i].no_deform && (name == "head" || name.endswith(".head")) &&
+        reach(i) < HEAD_REACH * mouth.depth && (carrier < 0 || reach(i) < reach(carrier)))
+    {
+      carrier = i;
+    }
+  }
   /* -1 = stays, 0 = goes, its children hang on the lower jaw, 1 = on the upper jaw. */
   Vector<int> gone(n, -1);
   for (const int i : IndexRange(n)) {
@@ -780,11 +1096,6 @@ bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
       continue;
     }
     const StringRef name = b.name;
-    /* A jaw of the older head paths: the mouth is here, ours takes its place. */
-    if (name.endswith("jaw")) {
-      gone[i] = 0;
-      continue;
-    }
     const bool replaced = name.endswith("snout");
     const int head_jaw = jaw_of_point(mouth, b.head), tail_jaw = jaw_of_point(mouth, b.tail);
     const int middle_jaw = jaw_of_point(mouth, math::midpoint(b.head, b.tail));
@@ -801,39 +1112,22 @@ bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
     }
   }
 
-  /* The bone that carries the skull: `head`, else the middle bone nearest to the hinge. */
-  int carrier = -1;
-  for (const int i : IndexRange(n)) {
-    const StringRef name = rig.bones[i].name;
-    if (!rig.bones[i].no_deform && gone[i] < 0 && (name == "head" || name.endswith(".head"))) {
-      carrier = i;
-    }
-  }
   if (carrier < 0) {
-    float nearest = std::numeric_limits<float>::max();
+    /* Else the middle bone nearest to the hinge. */
     for (const int i : IndexRange(n)) {
-      const BoneSpec &b = rig.bones[i];
-      const StringRef name = b.name;
-      if (b.no_deform || gone[i] >= 0 || name.endswith(".L") || name.endswith(".R")) {
+      const StringRef name = rig.bones[i].name;
+      if (rig.bones[i].no_deform || gone[i] >= 0 || name.endswith(".L") || name.endswith(".R") ||
+          name.endswith("jaw"))
+      {
         continue;
       }
-      const float d = dist_squared_to_line_segment_v3(mouth.hinge, b.head, b.tail);
-      if (d < nearest) {
-        nearest = d;
+      if (carrier < 0 || reach(i) < reach(carrier)) {
         carrier = i;
       }
     }
   }
   /* A rig of jaws alone would have no bone to hold the skull. */
   const bool new_head = carrier < 0;
-
-  int removed = 0;
-  for (const int i : IndexRange(n)) {
-    removed += gone[i] >= 0;
-  }
-  if (n - removed + 2 + int(new_head) > max_bones) {
-    return false;
-  }
 
   std::string prefix;
   if (carrier >= 0) {
@@ -844,14 +1138,30 @@ bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
       at++;
     }
     prefix = at > 0 && at < name.size() && name[at] == '.' ? name.substr(0, at + 1) : "";
+  }
+  mouth.jaw = prefix + "jaw";
+  mouth.upper = prefix + "jaw.upper";
+  int removed = 0;
+  bool named_head = false;
+  for (const int i : IndexRange(n)) {
+    /* The jaw of the older head paths: ours takes its place. Another figure keeps its own. */
+    if (rig.bones[i].name == mouth.jaw) {
+      gone[i] = 0;
+    }
+    removed += gone[i] >= 0;
+    named_head |= rig.bones[i].name == prefix + "head";
+  }
+  if (n - removed + 2 + int(new_head) > max_bones) {
+    return false;
+  }
+  if (carrier >= 0 && !named_head) {
+    const std::string &name = rig.bones[carrier].name;
     /* A chain name on the bone of the skull would mislead: it is the head. */
     const StringRef base = StringRef(name).drop_prefix(prefix.size());
     if (base.startswith("limb") || base.startswith("tail") || base.startswith("snout")) {
       rig.bones[carrier].name = prefix + "head";
     }
   }
-  mouth.jaw = prefix + "jaw";
-  mouth.upper = prefix + "jaw.upper";
 
   auto jaw_bone = [&](const std::string &name, const int jaw, const int joint) {
     const float length = jaw == 0 ? mouth.length_low : mouth.length_up;
@@ -909,7 +1219,11 @@ bool set_mouth_bones(RigResult &rig, PuppetMouth &mouth, const int max_bones)
     }
     if (jaw >= 0 && !holds_skull[i]) {
       /* A child in the mouth hangs on the jaw it was in, one behind the hinge on the skull. */
-      p = in_mouth(mouth, all[i].head).x > HINGE_BACK * mouth.depth ? jaw_at + jaw : skull;
+      const float3 at = in_mouth(mouth, all[i].head);
+      const MouthStation st = station_at(mouth, at.x);
+      /* Between the two lips it is a tongue, which goes with the lower jaw. */
+      jaw = at.y > st.lip_low && at.y < st.lip_up ? 0 : jaw;
+      p = at.x > HINGE_BACK * mouth.depth ? jaw_at + jaw : skull;
     }
     parent[i] = p;
   }
@@ -1070,7 +1384,8 @@ void apply_mouth_weights(Object &body, const RigResult &rig, const bool rigid)
   for (const int i : local.index_range()) {
     points[i] = math::transform_point(object_to_world, local[i]);
   }
-  const Array<int> piece = pieces_of(mesh.verts_num, mesh.edges());
+  const Array<int> place = first_at_place(points);
+  const Array<int> piece = pieces_of(place, mesh.edges());
   Map<int, Vector<int>> members;
   for (const int i : piece.index_range()) {
     members.lookup_or_add_default(piece[i]).append(i);
@@ -1084,13 +1399,16 @@ void apply_mouth_weights(Object &body, const RigResult &rig, const bool rigid)
     /* The loose pieces in the mouth follow one jaw as a whole. */
     Array<int> whole(mesh.verts_num, -1);
     for (const Vector<int> &verts : members.values()) {
-      if (verts.size() < body_size && piece_in_mouth(mouth, points, verts)) {
-        const int jaw = jaw_of_piece(mouth, points, verts);
+      if (verts.size() < body_size) {
+        const int jaw = piece_in_mouth(mouth, points, verts) ?
+                            jaw_of_piece(mouth, points, verts) :
+                            jaw_under_piece(mouth, points, verts);
         for (const int v : verts) {
           whole[v] = jaw;
         }
       }
     }
+    const Array<int> skin = jaws_by_skin(mouth, points, place, mesh.edges(), whole);
     /* With Rigid weights a jaw can have no vertex yet, and then no group. */
     auto ensure_group = [&](const std::string &name) {
       const int group = BKE_object_defgroup_name_index(&body, name);
@@ -1115,7 +1433,7 @@ void apply_mouth_weights(Object &body, const RigResult &rig, const bool rigid)
     MutableSpan<MDeformVert> dverts = mesh.deform_verts_for_write();
     for (const int i : dverts.index_range()) {
       MDeformVert &dvert = dverts[i];
-      float2 share = whole[i] < 0 ? jaw_shares(mouth, points[i]) :
+      float2 share = whole[i] < 0 ? jaw_shares(mouth, points[i], skin[i]) :
                                     float2(whole[i] == 0, whole[i] == 1);
       if (rigid) {
         share = float2(share.x > 0.5f, share.y > 0.5f);
@@ -1167,6 +1485,7 @@ int mouth_bone_holding(const RigResult &rig,
                        const StringRef name,
                        const Span<float3> world_points,
                        const Span<int2> edges,
+                       const bool prop,
                        VertexWeights &r_weights)
 {
   if (rig.mouths.is_empty() || world_points.is_empty()) {
@@ -1187,9 +1506,11 @@ int mouth_bone_holding(const RigResult &rig,
     all[i] = i;
   }
   if (!piece_in_mouth(mouth, world_points, all)) {
-    return -1;
+    /* An eyeball or a hat sits on the outside of a jaw. */
+    const int side = prop ? jaw_under_piece(mouth, world_points, all) : -1;
+    return side == 0 ? jaw : (side == 1 ? upper : -1);
   }
-  const Array<int> piece = pieces_of(n, edges);
+  const Array<int> piece = pieces_of(first_at_place(world_points), edges);
   Map<int, Vector<int>> members;
   for (const int i : piece.index_range()) {
     members.lookup_or_add_default(piece[i]).append(i);

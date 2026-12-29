@@ -3816,7 +3816,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         /* The edges of the mesh as it is, a modifier that adds vertices has none for them. */
         if (points.size() == part.verts_num) {
           mouth_bone = mouth_bone_holding(
-              rig, ob.id.name + 2, points, part.edges(), mouth_weights);
+              rig, ob.id.name + 2, points, part.edges(), !follower.clothes, mouth_weights);
         }
       }
       if (mouth_bone == MOUTH_BOTH) {
