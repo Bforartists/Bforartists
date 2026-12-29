@@ -165,6 +165,9 @@ struct Settings {
   float path_thickness = 2.0f;
   /** Distance per frame that gets the hottest colour. 0: the 95th percentile of the path. */
   float speed_scale = 0.0f;
+  /** With more than #focus_above paths, only some are drawn in full (#Snapshot::focus). */
+  bool focus_active = true;
+  int focus_above = 12;
   /** Upper number of objects whose paths are followed (each has a cache of its own). */
   int max_objects = 32;
 
@@ -294,6 +297,8 @@ struct PathData {
   std::string bone;
   /** Shown because it is pinned, also while its owner is not selected (#pins_resolved). */
   bool pinned = false;
+  /** A key of the path is selected, such a path is never drawn faint (#Snapshot::focus). */
+  bool has_selected_keys = false;
   /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
   bool editable = false;
   /** Why not, translated, for the note on the path under the pointer. Only set while editing is on
@@ -341,6 +346,12 @@ struct Snapshot {
   uint32_t scene_uid = 0;
   Settings settings;
   Vector<std::shared_ptr<const PathData>> paths;
+  /**
+   * How much of each path of #paths is drawn: 1 in full, 0 faint (a thin see-through line without
+   * any mark), in between while the pointer brings it up or leaves it. Empty when all are full,
+   * else one value per path. Kept apart from #PathData, which only changes with the animation.
+   */
+  Vector<float> focus;
   /** In draw order: far in time first, the hover ghost last. */
   Vector<GhostEntry> ghosts;
   /** `ID::session_uid` of all objects that belong to the subjects, of any type, with or without a

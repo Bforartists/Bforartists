@@ -269,6 +269,9 @@ def draw_paths_settings(col, settings, wide):
         left.layout.prop(settings, "dots")
         right.layout.prop(settings, "ticks")
         left.layout.prop(settings, "keyframes")
+        display.switch(settings, "focus_active")
+        if settings.focus_active:
+            display.children().field(settings, "focus_above")
 
     colors = col.section("paths_colors", default_closed=True, text="Colors")
     if colors:

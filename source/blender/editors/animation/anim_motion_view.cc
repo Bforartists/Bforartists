@@ -392,6 +392,12 @@ struct Runtime {
   /** All paths of the subjects, also those that are not published (#Settings::paths off). */
   Vector<std::shared_ptr<const PathData>> paths;
   Hover hover;
+  /** Focus on Active: the paths the pointer brings up or has just left, by object uid and label.
+   * The uid and not the cache id, so that an undo under a resting mouse does not blink. */
+  std::map<std::pair<uint32_t, std::string>, Fade> focus_fades;
+  /** The last step drew some paths faint (#focus_step): the mouse has to pick them up even with
+   * nothing else to show on hover (#hover_wanted). */
+  bool focus_on = false;
   GizmoPick gizmo_pick;
   Hold hold;
   std::map<GhostKey, Ghost> ghosts;
@@ -1013,6 +1019,7 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
         path->flags[frame - start] |= PATH_FRAME_KEY;
         if (keys->selected(frame, bone_index < 0 || use_head)) {
           path->flags[frame - start] |= PATH_FRAME_SELECTED;
+          path->has_selected_keys = true;
         }
       }
     }
@@ -1225,11 +1232,88 @@ void fade_to(Ghost &ghost, const bool on, const float seconds)
   ghost.fade = {on, ghost.fade.alpha(now), now, duration_of(seconds)};
 }
 
-/** The mouse over a path shows something: the onion skin of the frame, or its rotation axes and
- * the axis tracers around it. */
+/** The mouse over a path shows something: the onion skin of the frame, its rotation axes and the
+ * axis tracers around it, or a faint path in full. */
 bool hover_wanted(const Settings &settings)
 {
-  return settings.paths && (settings.hover_ghost || settings.rotation_axes);
+  return settings.paths && (settings.hover_ghost || settings.rotation_axes ||
+                            (settings.focus_active && runtime().focus_on));
+}
+
+/**
+ * Focus on Active: with more than #Settings::focus_above paths, fill #Snapshot::focus. In full are
+ * the path of the active bone or object, pinned paths (pinned to be seen), paths with selected
+ * keys (their marks must show) and the one under the pointer. That one comes up and leaves with
+ * the calm hover fades, everything else follows the selection at once.
+ */
+void focus_step(const Span<Subject> subjects, Snapshot &snapshot)
+{
+  Runtime &r = runtime();
+  const Settings &settings = r.settings;
+  if (!settings.focus_active || snapshot.paths.size() <= settings.focus_above) {
+    r.focus_fades.clear();
+    r.focus_on = false;
+    return;
+  }
+  const bool was_on = r.focus_on;
+  r.focus_on = true;
+
+  /* The active path: of the active armature in Pose Mode (or weight painting) the one of the
+   * active bone, else the one of the active object. */
+  uint32_t active_uid = 0;
+  std::optional<std::string> active_bone = std::string();
+  for (const Subject &s : subjects) {
+    if (!s.active) {
+      continue;
+    }
+    active_uid = s.ob->id.session_uid;
+    if (s.ob->type == OB_ARMATURE && (s.ob->mode & OB_MODE_POSE)) {
+      const bArmature *arm = id_cast<const bArmature *>(s.ob->data);
+      /* No active bone: nothing is active, not the object's own path either. */
+      active_bone.reset();
+      if (arm->act_bone) {
+        active_bone = arm->act_bone->name;
+      }
+    }
+  }
+
+  const double now = time_now();
+  std::map<std::pair<uint32_t, std::string>, Fade> fades;
+  snapshot.focus.reserve(snapshot.paths.size());
+  for (const std::shared_ptr<const PathData> &path : snapshot.paths) {
+    const bool full = path->pinned || (settings.keys && path->has_selected_keys) ||
+                      (path->object_uid == active_uid && path->bone == active_bone);
+    const bool hovered = r.hover.picked && r.hover.pick.subject_id == path->subject_id &&
+                         r.hover.pick.label == path->label;
+    const std::pair<uint32_t, std::string> key(path->object_uid, path->label);
+    const auto it = r.focus_fades.find(key);
+    float value = full ? 1.0f : 0.0f;
+    if (hovered) {
+      /* A path that was full a moment ago, also with all of them full, does not drop first. */
+      Fade fade = it != r.focus_fades.end() ? it->second : Fade{full || !was_on};
+      if (full) {
+        fade = {true, 1.0f, now, 0.0f};
+      }
+      else if (!fade.on) {
+        fade = {true, fade.alpha(now), now, duration_of(settings.hover_fade_in)};
+      }
+      value = fade.alpha(now);
+      fades.emplace(key, fade);
+    }
+    else if (!full && it != r.focus_fades.end()) {
+      Fade fade = it->second;
+      if (fade.on) {
+        fade = {false, fade.alpha(now), now, duration_of(settings.hover_fade_out)};
+      }
+      value = fade.alpha(now);
+      if (fade.busy(now)) {
+        fades.emplace(key, fade);
+      }
+    }
+    snapshot.focus.append(value);
+  }
+  /* Entries of paths that are gone are dropped with the old map. */
+  r.focus_fades = std::move(fades);
 }
 
 /** Let the current hover ghost fade out. None is cut short, a cut shows as a flash. */
@@ -1990,7 +2074,8 @@ bool snapshots_equal(const Snapshot &a, const Snapshot &b)
   if (a.scene_uid != b.scene_uid || a.paths != b.paths || a.mask_uids != b.mask_uids ||
       a.hover_subject != b.hover_subject || a.hover_label != b.hover_label ||
       a.hover_frame != b.hover_frame || a.status != b.status || a.edit_label != b.edit_label ||
-      a.edit_label_position != b.edit_label_position || a.ghosts.size() != b.ghosts.size())
+      a.edit_label_position != b.edit_label_position || a.ghosts.size() != b.ghosts.size() ||
+      a.focus.as_span() != b.focus.as_span())
   {
     return false;
   }
@@ -2066,6 +2151,8 @@ void clear_ghosts()
   r.ghosts.clear();
   r.hover = {};
   r.paths.clear();
+  r.focus_fades.clear();
+  r.focus_on = false;
 }
 
 /** \} */
@@ -2105,6 +2192,14 @@ bool project_point(const ARegion *region, const float3 &co, float2 &r_screen)
   return true;
 }
 
+/** Focus on Active: a faint path shows no dots and no key marks, so where it runs beside a path
+ * drawn in full, that one has to be clearly farther from the mouse before the faint one is meant.
+ * In pixels. */
+float focus_pick_penalty(const Snapshot &snapshot, const int path)
+{
+  return !snapshot.focus.is_empty() && snapshot.focus[path] < 1.0f ? 3.0f * UI_SCALE_FAC : 0.0f;
+}
+
 /**
  * The point nearest the mouse within reach, the one pick of hover and editing. A key wins over the
  * frame dots around it unless the dot is clearly nearer, and of two points on one spot the one
@@ -2134,6 +2229,7 @@ PickHit pick_in(const ARegion *region,
     if (!visible.contains(path.object_uid)) {
       continue;
     }
+    const float behind = focus_pick_penalty(snapshot, pi);
     for (const int i : path.positions.index_range()) {
       if (!(path.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD))) {
         continue;
@@ -2152,7 +2248,8 @@ PickHit pick_in(const ARegion *region,
         continue;
       }
       const float score = d + 0.05f * float(std::abs(path.frame_start + i - cfra)) -
-                          (is_key ? 2.0f : 0.0f) + (edit && !path.editable ? radius : 0.0f);
+                          (is_key ? 2.0f : 0.0f) + (edit && !path.editable ? radius : 0.0f) +
+                          behind;
       if (is_key ? score < key_score : score < dot_score) {
         (is_key ? key_score : dot_score) = score;
         (is_key ? key : dot) = {is_key ? PickKind::Key : PickKind::Dot, pi, i, 0, d};
@@ -2168,6 +2265,7 @@ PickHit pick_in(const ARegion *region,
           continue;
         }
         const float d = math::distance(screen, mval);
+        /* Only paths with selected keys have handles, those are never faint. */
         if (d < handle_radius && d - 1.0f < handle_score) {
           handle_score = d - 1.0f;
           handle = {PickKind::Handle, pi, h.frame - path.frame_start, side, d};
@@ -2335,6 +2433,42 @@ void pick_update(
       }
       if (best_path >= 0) {
         break;
+      }
+    }
+  }
+  /* A faint path is found by its line, not only by the points it does not show: the frame dots of
+   * a fast move are far apart. Editable paths have that from the gizmo (#pick_path_target). */
+  if (best_path < 0 && !plan->focus.is_empty() && !(decided && gizmo.blocked)) {
+    float best = settings.pick_radius * UI_SCALE_FAC;
+    for (const int pi : plan->paths.index_range()) {
+      const PathData &pd = *plan->paths[pi];
+      const bool is_picked = h.picked && pd.subject_id == h.pick.subject_id &&
+                             pd.label == h.pick.label;
+      if (!visible.contains(pd.object_uid) || (decided && pd.editable) ||
+          (plan->focus[pi] >= 1.0f && !is_picked))
+      {
+        continue;
+      }
+      for (const int i : pd.positions.index_range().drop_back(1)) {
+        float2 a, b;
+        if (!(pd.flags[i] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)) ||
+            !(pd.flags[i + 1] & (PATH_FRAME_CACHED | PATH_FRAME_HELD)) ||
+            !project_point(region, pd.positions[i], a) ||
+            !project_point(region, pd.positions[i + 1], b))
+        {
+          continue;
+        }
+        const float2 segment = b - a;
+        const float length_sq = math::dot(segment, segment);
+        const float u = length_sq > 0.0f ?
+                            std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
+                            0.0f;
+        const float d = math::distance(a + u * segment, mval);
+        if (d < best) {
+          best = d;
+          best_path = pi;
+          best_point = u < 0.5f ? i : i + 1;
+        }
       }
     }
   }
@@ -2800,6 +2934,7 @@ void tick(bContext *C)
   if (r.settings.paths) {
     snapshot->paths = r.paths;
   }
+  focus_step(subjects, *snapshot);
   snapshot_ghosts(scene->r.cfra, *snapshot);
   if (r.hover.picked && r.settings.paths) {
     snapshot->hover_subject = r.hover.pick.subject_id;
@@ -3370,6 +3505,8 @@ std::string json_state(Main &bmain)
       s += path.editable ? "true" : "false";
       s += ",\"pinned\":";
       s += path.pinned ? "true" : "false";
+      SNPRINTF(buf, ",\"focus\":%.3f", snapshot->focus.is_empty() ? 1.0f : snapshot->focus[p]);
+      s += buf;
       s += ",\"handles\":[";
       for (const int i : path.handles.index_range()) {
         const PathHandle &h = path.handles[i];
@@ -3610,8 +3747,9 @@ PickHit pick_path_segment(bContext *C,
                           std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
                           0.0f;
       const float d = math::distance(a + u * segment, mval);
-      if (d < best) {
-        best = d;
+      const float score = d + focus_pick_penalty(snapshot, pi);
+      if (score < best) {
+        best = score;
         const int point = u < 0.5f ? i : i + 1;
         const bool key = snapshot.settings.keys && (path.flags[point] & PATH_FRAME_KEY);
         result = {key ? PickKind::Key : PickKind::Dot, pi, point, 0, d, true};

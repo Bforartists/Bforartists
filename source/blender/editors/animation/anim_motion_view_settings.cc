@@ -117,6 +117,8 @@ const Field fields[] = {
     {"path_alpha", &Settings::path_alpha, 0.05f, 1.0f},
     {"path_thickness", &Settings::path_thickness, 1.0f, 10.0f},
     {"speed_scale", &Settings::speed_scale, 0.0f, 1000.0f},
+    {"focus_active", &Settings::focus_active},
+    {"focus_above", &Settings::focus_above, 1, 10000},
     {"max_objects", &Settings::max_objects, 1, 256},
     {"rotation_axes", &Settings::rotation_axes},
     {"rotation_axis_x", &Settings::rotation_axis_x},

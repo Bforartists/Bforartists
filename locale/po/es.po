@@ -185919,3 +185919,19 @@ msgstr "«Mostrar manipuladores» está desactivado"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Muestra los manipuladores de esta vista para editar trayectorias de movimiento"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Destacar la activa"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
+msgstr "Con muchas trayectorias, dibuja por completo solo la activa, las fijadas y las seleccionadas, y las demás tenues hasta que el ratón pase sobre ellas"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "A partir de"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
+msgstr "Con más trayectorias que este número, solo se dibujan por completo la del hueso u objeto activo, las fijadas y las que tienen puntos de fotograma clave seleccionados"

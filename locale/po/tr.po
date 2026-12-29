@@ -138835,3 +138835,19 @@ msgstr "\"Gizmo'ları Göster\" kapalı"
 # BFA - machine translated, please review
 msgid "Show the gizmos of this view to edit motion paths"
 msgstr "Hareket yollarını düzenlemek için bu görünümün gizmolarını gösterin"
+
+# BFA - machine translated, please review
+msgid "Focus on Active"
+msgstr "Etkin Olana Odaklan"
+
+# BFA - machine translated, please review
+msgid "With many paths, draw only the active, pinned and selected ones in full and the others faint until the mouse is on them"
+msgstr "Çok sayıda yol olduğunda yalnızca etkin, sabitlenmiş ve seçili olanları tam çiz; diğerleri fare üzerlerine gelene kadar soluk kalsın"
+
+# BFA - machine translated, please review
+msgid "Above Paths"
+msgstr "Yol Sayısı Üstünde"
+
+# BFA - machine translated, please review
+msgid "With more paths than this, only the path of the active bone or object, pinned paths and paths with selected keyframe points are drawn in full"
+msgstr "Bu sayıdan fazla yol olduğunda yalnızca etkin kemiğin veya nesnenin yolu, sabitlenmiş yollar ve seçili anahtar kare noktası olan yollar tam çizilir"
