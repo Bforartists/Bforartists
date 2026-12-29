@@ -2536,9 +2536,15 @@ static Vector<std::string> summary_option_text(PointerRNA *ptr, const RigResult 
   {
     out.append(RPT_("Shape: Blocks - some changed options do not apply"));
   }
-  else if (rig.method == "PIECES" &&
-           /* BFA - few bones for props (#7373): there Detail does apply. */
-           ((!rig.prop && option_changed(ptr, "detail")) || option_changed(ptr, "straighten") ||
+  /* BFA - Prop (#7373): Detail does apply. */
+  else if (rig.prop && (option_changed(ptr, "straighten") || option_changed(ptr, "spacing") ||
+                        option_changed(ptr, "root") || option_changed(ptr, "bone_length_auto") ||
+                        option_changed(ptr, "variation")))
+  {
+    out.append(RPT_("Shape: Prop - some changed options do not apply"));
+  }
+  else if (!rig.prop && rig.method == "PIECES" &&
+           (option_changed(ptr, "detail") || option_changed(ptr, "straighten") ||
             option_changed(ptr, "spacing") || option_changed(ptr, "root") ||
             option_changed(ptr, "bone_length_auto") || option_changed(ptr, "variation")))
   {
@@ -2666,6 +2672,10 @@ static std::string summary_method_text(const RigResult &rig)
     }
     case FallbackKind::None:
       break;
+  }
+  /* BFA - Prop (#7373): chosen, or found by Auto. */
+  if (rig.prop) {
+    return RPT_("Shape: Prop");
   }
   /* BFA - a rule of Shape Auto (#7373): say why, the user chose Auto. */
   if (rig.auto_rule == AutoRule::BoxParts && rig.method == "PIECES") {
@@ -3099,7 +3109,64 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * Detail High looks for them. */
   Vector<float3> other_positions;
   Vector<int3> other_tris;
-  if (options.detail >= HAND_DEPTH_HIGH_FROM && options.recognize_parts) {
+  /* BFA - Prop (#7373): the other meshes that belong to the thing are parts of it and get bones of
+   * their own. What Selected Objects leaves alone (a floor, something far away) is no part, and
+   * nothing is when they are asked to bend as Clothes. */
+  const bool prop_chosen = options.shape == Shape::Prop;
+  Vector<const Object *> prop_parts;
+  Vector<int> prop_offsets;
+  Vector<std::string> prop_names;
+  if (prop_chosen && !others.is_empty() &&
+      FollowMode(RNA_enum_get(op->ptr, "selected_objects")) != FollowMode::Clothes)
+  {
+    const FollowMode mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
+    /* The same list as later, its warnings come from there. */
+    Lines unused;
+    const Vector<Follower> found = read_followers(*bmain, depsgraph, scene, body, others, unused);
+    /* Near the thing as far as it is known: the back of a chair touches its posts and not the
+     * seat that was clicked, so it is asked again when a part has been added. */
+    Vector<float3> thing(gathered.positions);
+    Vector<int3> thing_tris(gathered.tris);
+    Vector<bool> taken(found.size(), false);
+    for (bool added = true; added;) {
+      added = false;
+      const FollowBody place_of(thing, thing_tris, {}, {}, float3x3::identity());
+      for (const int i : found.index_range()) {
+        const Follower &follower = found[i];
+        if (taken[i] || follower.ob->type != OB_MESH || follower.shape.tris.is_empty()) {
+          continue;
+        }
+        FollowShape shape;
+        for (const float3 &p : follower.shape.points) {
+          shape.points.append(gathered.frame.point_to_frame(p));
+        }
+        shape.tris = follower.shape.tris;
+        if (reason_to_leave(place_of, mode, {follower.ob, {}, shape}, float3(0.0f)) != nullptr) {
+          continue;
+        }
+        taken[i] = added = true;
+        const int first = int(other_positions.size());
+        prop_parts.append(follower.ob);
+        prop_offsets.append(first);
+        prop_names.append(follower.ob->id.name + 2);
+        other_positions.extend(shape.points);
+        for (const int3 &tri : shape.tris) {
+          other_tris.append(tri + int3(first));
+        }
+        const int in_thing = int(thing.size());
+        thing.extend(shape.points);
+        for (const int3 &tri : shape.tris) {
+          thing_tris.append(tri + int3(in_thing));
+        }
+      }
+    }
+    if (!prop_parts.is_empty()) {
+      prop_offsets.append(int(other_positions.size()));
+    }
+    input.others_offsets = prop_offsets;
+    input.others_names = prop_names;
+  }
+  if (!prop_chosen && options.detail >= HAND_DEPTH_HIGH_FROM && options.recognize_parts) {
     for (Object *ob : others) {
       if (ob->type != OB_MESH || find_invalid_input(*depsgraph, {ob}) != nullptr) {
         continue;
@@ -3182,6 +3249,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   std::string auto_pick_line;
   const WeightMode weight_mode = resolve_auto_weights(
       requested_weights, rig, options.shape == Shape::Blob, auto_pick_line);
+  if (prop_chosen) {
+    /* BFA - Prop (#7373): its parts are no "separate pieces in one object". */
+    auto_pick_line.clear();
+  }
   const bool heavy_smooth = weight_mode == WeightMode::Automatic && heavy_mesh;
 
   /* BFA - the weights of a Rigid body are made before the armature exists: bones that carry no
@@ -3553,7 +3624,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     bool done = false;
     /* BFA - Blocks (#7373): Rigid gives every vertex the bone of its block; Automatic is the
      * bone heat like for every other shape. */
-    if ((rig.method == "PIECES" &&
+    /* BFA - Prop (#7373): every bone moves its part stiffly, with every weight method. */
+    if (prop_chosen ||
+        (rig.method == "PIECES" &&
          (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid)) ||
         (rig.method == "BLOCKS" && weight_mode == WeightMode::Rigid))
     {
@@ -3742,14 +3815,19 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     const std::unique_ptr<FollowBody> follow = follow_body(
         depsgraph, *body, rig.bones, capsules, deform_ids);
     for (Follower &follower : followers) {
-      classify_follower(depsgraph, *follow, follow_mode, follower, follow_lines);
+      /* BFA - Prop (#7373): a part of the thing is stiff and never left alone, it has its bone. */
+      if (!prop_parts.contains(follower.ob)) {
+        classify_follower(depsgraph, *follow, follow_mode, follower, follow_lines);
+      }
     }
     /* Mesh props and what hangs on them. */
     Set<const Object *> riding;
     for (Follower &follower : followers) {
       Object &ob = *follower.ob;
-      /* A prop hung on a mesh prop stays there and rides with it. */
-      if (!follower.clothes && follower.old.parent != nullptr &&
+      /* A prop hung on a mesh prop stays there and rides with it.
+       * BFA - Prop (#7373): not a part of the thing, it has a bone of its own. */
+      const int part = int(prop_parts.first_index_of_try(&ob));
+      if (!follower.clothes && part < 0 && follower.old.parent != nullptr &&
           riding.contains(follower.old.parent))
       {
         riding.add(&ob);
@@ -3875,6 +3953,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         }
         bone = head_carrier >= 0 ? head_carrier : bone;
         bone = mouth_bone >= 0 ? mouth_bone : bone;
+        bone = part >= 0 ? rig.other_bones[part] : bone;
         parent_to_bone(
             bmain, depsgraph, scene, ob, *armature, rig.bones[bone].name.c_str(), follower.old);
         if (ob.type == OB_MESH) {
@@ -3953,6 +4032,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   }
   else if (weight_mode == WeightMode::None) {
     weights_line = RPT_("Weights: None - the mesh is not weighted to the bones yet");
+  }
+  else if (prop_chosen) {
+    weights_line = RPT_("Weights: Rigid - every vertex follows one bone");
   }
   else if (rig.method == "PIECES" &&
            (weight_mode == WeightMode::Automatic || weight_mode == WeightMode::Rigid))
@@ -4201,13 +4283,18 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
     const WeightMode weights = WeightMode(RNA_enum_get(op->ptr, "weights"));
     /* BFA - the exec function does this, the user is told before it runs. */
     const char *note = nullptr;
-    if (weights == WeightMode::Automatic) {
+    const Shape chosen = Shape(RNA_enum_get(op->ptr, "shape"));
+    /* BFA - Prop (#7373): weighted stiffly whatever the choice, nothing to say. */
+    if (chosen == Shape::Prop) {
+      note = nullptr;
+    }
+    else if (weights == WeightMode::Automatic) {
       note = IFACE_("Smooth weights are used instead of automatic weights.");
     }
     else if (weights == WeightMode::Auto) {
       /* BFA - leftovers (#7373): Auto is only known after the rig is built, separate pieces are
        * weighted rigid and this does not concern them. */
-      const bool pieces = Shape(RNA_enum_get(op->ptr, "shape")) == Shape::Pieces;
+      const bool pieces = chosen == Shape::Pieces;
       note = pieces ? nullptr :
                       IFACE_("If Weights Auto picks automatic weights, Smooth weights are used.");
     }
@@ -4266,7 +4353,7 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
 
   /* BFA - the building method as a grid of icon buttons at the top: it was hidden in a
    * dropdown and the maintainer did not find the modes (#7373). Auto on a row of its own, the
-   * four ways to build below it in two rows of two. */
+   * four ways to build below it in two rows of two, Prop last. */
   {
     layout.use_property_split_set(false);
     /* BFA - pieces and presets (#7373): the property's name above the grid (plain text, no icon)
@@ -4281,6 +4368,9 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     ui::Layout &bottom = grid.row(true);
     bottom.prop_enum(ptr, "shape", "PIECES", std::nullopt, ICON_SEPARATE_LOOSE);
     bottom.prop_enum(ptr, "shape", "BLOCKS", std::nullopt, ICON_MESH_CUBE);
+    /* BFA - Prop (#7373): on a row of its own like Auto, it is not a way to build a body. */
+    ui::Layout &last = grid.row(true);
+    last.prop_enum(ptr, "shape", "PROP", std::nullopt, ICON_PACKAGE);
     layout.separator();
     layout.use_property_split_set(true);
   }
@@ -5112,6 +5202,13 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Blocks",
        "For blocky and voxel style meshes: cut into box-like parts with one bone each, elbows and "
        "knees. Other meshes are built as with Auto"},
+      /* BFA - Prop (#7373). */
+      {int(Shape::Prop),
+       "PROP",
+       ICON_PACKAGE,
+       "Prop",
+       "A few bones to move an object and swing its parts, with no limbs (furniture, tools, "
+       "vehicles)"},
   };
   /* BFA - pieces and presets (#7373): icons on the entries of Spacing, Root and Weights (existing
    * icons, dedicated ones can replace them later). */

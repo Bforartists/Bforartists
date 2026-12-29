@@ -659,6 +659,39 @@ static std::string piece_name(const AnalysisInput &in, const Assembly &as, const
   return base + num;
 }
 
+/** One bone per part of the assembly `as` of the mesh of `in`, method "PIECES". */
+static void fill_assembly_rig(RigResult &R,
+                              const AnalysisInput &in,
+                              const Assembly &as,
+                              const float diag)
+{
+  const AssemblyRig rig = build_assembly_rig(in.mesh, as, diag);
+  for (const int i : rig.bones.index_range()) {
+    const PieceBone &pb = rig.bones[i];
+    BoneSpec b;
+    b.name = pb.shell < 0 ? "root" : piece_name(in, as, pb.shell);
+    b.head = pb.head;
+    b.tail = pb.tail;
+    b.radius_head = b.radius_tail = b.weight_radius_head = pb.radius;
+    b.parent = pb.parent;
+    b.roll_axis = pb.roll;
+    b.connect = false;
+    b.joint_head = 2 * i;
+    b.joint_tail = 2 * i + 1;
+    /* BFA - only the extra root of the assembly (several groups) is a handle in the Root
+     * collection; a part at the base is a part of the shape and deforms. A single group gets
+     * its root from #ensure_root_bone. The first part of a group is Main, the others Limbs. */
+    b.group = pb.shell < 0 ? BoneGroup::Root : pb.parent < 0 ? BoneGroup::Main : BoneGroup::Limbs;
+    b.no_deform = pb.shell < 0;
+    R.bones.append(std::move(b));
+  }
+  R.vertex_bone = rig.vertex_bone;
+  R.method = "PIECES";
+  R.symmetric = false;
+  R.symmetry_status = SymmetryStatus::Pieces;
+  R.chains = rig.bones.size();
+}
+
 /** Summary of the default result for the variation check. */
 struct Summary {
   int bones = 0;
@@ -1041,33 +1074,7 @@ static RigResult analyse_once(const AnalysisInput &in,
         detect_assembly(mesh, diag, false, as, in.patches_merged, true, opts.group_small_parts);
     if (found || rigid_parts) {
       R.pieces_for_rigid_weights = rigid_parts;
-      const AssemblyRig rig = build_assembly_rig(mesh, as, diag);
-      for (const int i : rig.bones.index_range()) {
-        const PieceBone &pb = rig.bones[i];
-        BoneSpec b;
-        b.name = pb.shell < 0 ? "root" : piece_name(in, as, pb.shell);
-        b.head = pb.head;
-        b.tail = pb.tail;
-        b.radius_head = b.radius_tail = b.weight_radius_head = pb.radius;
-        b.parent = pb.parent;
-        b.roll_axis = pb.roll;
-        b.connect = false;
-        b.joint_head = 2 * i;
-        b.joint_tail = 2 * i + 1;
-        /* BFA - only the extra root of the assembly (several groups) is a handle in the Root
-         * collection; a part at the base is a part of the shape and deforms. A single group gets
-         * its root from #ensure_root_bone. The first part of a group is Main, the others Limbs. */
-        b.group = pb.shell < 0  ? BoneGroup::Root :
-                  pb.parent < 0 ? BoneGroup::Main :
-                                  BoneGroup::Limbs;
-        b.no_deform = pb.shell < 0;
-        R.bones.append(std::move(b));
-      }
-      R.vertex_bone = rig.vertex_bone;
-      R.method = "PIECES";
-      R.symmetric = false;
-      R.symmetry_status = SymmetryStatus::Pieces;
-      R.chains = rig.bones.size();
+      fill_assembly_rig(R, in, as, diag);
       R.timing.append({"pieces", now_seconds() - t0});
       return R;
     }
@@ -2992,8 +2999,150 @@ static void use_few_prop_bones(RigResult &R, const AnalysisInput &in, const RigO
   R = std::move(small);
 }
 
+/* -------------------------------------------------------------------- */
+/** \name Shape Prop
+ * \{ */
+
+/** The most moving parts that still get one bone each, at Detail Medium and High. More than that
+ * is not a small rig to move a thing with. */
+constexpr int PROP_PARTS_MEDIUM = 12;
+constexpr int PROP_PARTS_HIGH = 32;
+
+/** One bone for the whole thing, from the floor up: it is moved and tipped about where it stands.
+ */
+static RigResult one_bone_prop(const AnalysisInput &in)
+{
+  float3 lo = in.mesh.positions[0], hi = in.mesh.positions[0];
+  for (const float3 &p : in.mesh.positions) {
+    lo = math::min(lo, p);
+    hi = math::max(hi, p);
+  }
+  const float3 middle = math::midpoint(lo, hi);
+  BoneSpec b;
+  b.name = in.object_names.is_empty() ? std::string("main") : in.object_names.first();
+  b.head = float3(middle.x, middle.y, lo.z);
+  /* A flat thing still shows its bone. */
+  b.tail = b.head + float3(0.0f, 0.0f, std::max(hi.z - lo.z, 0.1f * math::distance(lo, hi)));
+  b.radius_head = b.radius_tail = b.weight_radius_head = 0.25f * math::distance(lo, hi);
+  b.roll_axis = float3(0.0f, -1.0f, 0.0f);
+  b.parent = -1;
+  b.connect = false;
+  b.joint_head = 0;
+  b.joint_tail = 1;
+  b.group = BoneGroup::Main;
+  RigResult R;
+  R.method = "PIECES";
+  R.symmetry_status = SymmetryStatus::Pieces;
+  R.bones.append(std::move(b));
+  R.vertex_bone.resize(in.mesh.positions.size(), 0);
+  R.chains = 1;
+  return R;
+}
+
+/** The bone most vertices of the range follow, else the first that deforms. */
+static int main_bone(const RigResult &R, const IndexRange vertices)
+{
+  Vector<int> count(R.bones.size(), 0);
+  for (const int v : vertices) {
+    const int b = R.vertex_bone[v];
+    if (b >= 0) {
+      count[b]++;
+    }
+  }
+  int best = -1;
+  for (const int i : R.bones.index_range()) {
+    if (!R.bones[i].no_deform && (best < 0 || count[i] > count[best])) {
+      best = i;
+    }
+  }
+  return std::max(best, 0);
+}
+
+/**
+ * BFA - Prop (#7373): the user says that the selection is a made thing, so it gets a few bones to
+ * move it and to swing its parts, never limbs, a spine, a head, jaws or hands. A thing that hangs
+ * and a wheel get the rigs of from_mesh_prop.cc. Else, above Detail Low, one bone per part as
+ * Shape Separate Pieces builds it (tiny parts grouped), as long as the parts are few. Else one
+ * bone. The other selected objects that belong to it are parts too, one each.
+ */
+static RigResult analyse_rig_prop(const AnalysisInput &in,
+                                  const RigOptions &opts,
+                                  ProgressFn progress)
+{
+  if (progress && !progress(0.0f)) {
+    RigResult R;
+    R.finished = false;
+    return R;
+  }
+  /* The active mesh and the other objects as one mesh, the active mesh first. */
+  Vector<float3> positions(in.mesh.positions);
+  Vector<int3> tris(in.mesh.tris);
+  Vector<std::string> names(in.object_names);
+  Vector<int> offsets = {0, int(in.mesh.positions.size())};
+  Vector<int> others_offsets;
+  const int first = int(in.mesh.positions.size());
+  positions.extend(in.others.positions);
+  for (const int3 &t : in.others.tris) {
+    tris.append(t + int3(first));
+  }
+  names.extend(in.others_names);
+  for (const int offset : in.others_offsets) {
+    others_offsets.append(first + offset);
+  }
+  if (!others_offsets.is_empty()) {
+    offsets.extend(others_offsets.as_span().drop_front(1));
+  }
+  AnalysisInput whole = in;
+  whole.mesh = TriMeshRef{positions, tris};
+  whole.object_offsets = offsets;
+  whole.object_names = names;
+
+  const bool medium = opts.detail >= HAND_DEPTH_MEDIUM_FROM;
+  RigResult R;
+  if (const std::optional<PropShape> prop = find_prop(whole.mesh, true)) {
+    R = build_prop_rig(whole, *prop, medium);
+  }
+  else if (medium) {
+    float3 lo = positions[0], hi = positions[0];
+    for (const float3 &p : positions) {
+      lo = math::min(lo, p);
+      hi = math::max(hi, p);
+    }
+    const float diag = math::distance(lo, hi);
+    Assembly as;
+    if (detect_assembly(whole.mesh, diag, true, as, 0, false, true, others_offsets)) {
+      RigResult pieces;
+      fill_assembly_rig(pieces, whole, as, diag);
+      const int parts = deform_bones(pieces);
+      if (parts <= (opts.detail >= HAND_DEPTH_HIGH_FROM ? PROP_PARTS_HIGH : PROP_PARTS_MEDIUM)) {
+        R = std::move(pieces);
+      }
+    }
+  }
+  if (R.bones.is_empty()) {
+    R = one_bone_prop(whole);
+  }
+  R.prop = true;
+  ensure_root_bone(R, whole, opts);
+  limit_bones(R, opts.max_bones);
+  if (!others_offsets.is_empty()) {
+    for (const int i : IndexRange(others_offsets.size() - 1)) {
+      R.other_bones.append(
+          main_bone(R, IndexRange::from_begin_end(others_offsets[i], others_offsets[i + 1])));
+    }
+    R.vertex_bone.resize(first);
+  }
+  return R;
+}
+
+/** \} */
+
 RigResult analyse_rig(const AnalysisInput &input, const RigOptions &opts, ProgressFn progress)
 {
+  /* BFA - Prop (#7373): none of the body steps below, no jaws and no face bones. */
+  if (opts.shape == Shape::Prop) {
+    return analyse_rig_prop(input, opts, progress);
+  }
   CentreMemo memo;
   AnalysisInput in = input;
   in.memo = &memo;
