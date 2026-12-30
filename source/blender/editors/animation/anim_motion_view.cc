@@ -3357,6 +3357,7 @@ void on_undo_post(Main *bmain, PointerRNA **pointers, const int num, void *arg)
   if (bmain) {
     settings_undo_post(*bmain);
   }
+  pins_index_clear();
   on_data_new(bmain, pointers, num, arg);
 }
 
@@ -3374,6 +3375,7 @@ void on_scene_shown(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, 
 void on_data_end(Main *bmain, PointerRNA ** /*pointers*/, const int /*num*/, void * /*arg*/)
 {
   stop(bmain ? static_cast<wmWindowManager *>(bmain->wm.first()) : nullptr);
+  pins_index_clear();
   runtime().loading = true;
 }
 
@@ -3387,6 +3389,7 @@ void release_memory(void * /*user_data*/)
   clear_ghosts();
   publish(nullptr);
   settings_undo_clear();
+  pins_index_clear();
 }
 
 /** The window manager frees the handlers of a window: it closes (or, with a file load or exit, the

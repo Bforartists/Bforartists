@@ -428,6 +428,9 @@ bool setting_store(Scene &scene, StringRef name, float value);
 bool setting_store_color(Scene &scene, StringRef name, const float3 &value);
 /** Keep the settings of all scenes over an undo or redo: call before and after it. */
 void settings_undo_pre(Main &bmain);
+/** Forget where the bones with a pin number are (anim_motion_view_settings.cc): after undo and
+ * loading the data is another one, and before the program ends the memory goes. */
+void pins_index_clear();
 void settings_undo_post(Main &bmain);
 void settings_undo_clear();
 
