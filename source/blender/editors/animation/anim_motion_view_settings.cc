@@ -333,7 +333,8 @@ BoneMarkIndex &bone_index()
 }
 
 /**
- * What tells that the bones of the file may be others: the objects with a pose, their pose and
+ * What tells that the bones of the file may be others: the objects with a pose (their address too,
+ * undo and library reload can give an object with the same number another one), their pose and
  * its number of bones. Joining, separating, leaving Edit Mode after adding or removing bones,
  * appending and duplicating change one of these. One step per object, none per bone.
  */
@@ -346,6 +347,7 @@ uint64_t pose_signature(Main &bmain)
   for (Object &ob : bmain.objects) {
     if (ob.pose) {
       BKE_pose_channels_hash_ensure(ob.pose);
+      mix(uint64_t(uintptr_t(&ob)));
       mix(ob.id.session_uid);
       mix(uint64_t(uintptr_t(ob.pose)));
       mix(uint64_t(ob.pose->runtime->chanhash.size()));

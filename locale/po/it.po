@@ -86882,5 +86882,5 @@ msgid "Locked to the global {} axis"
 msgstr "Vincolato all'asse {} globale"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z: vincola a un asse, con Maiusc a un piano"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: vincola a un asse, {}, {}, {}: vincola a un piano"

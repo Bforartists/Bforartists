@@ -123,6 +123,9 @@ constexpr float PICK_HANDLE_RATIO = 10.0f / 14.0f;
 constexpr float PICK_DOT_RATIO = 9.0f / 14.0f;
 /** A visible bone this close wins over a frame dot the mouse is not on. */
 constexpr float PICK_BONE_WINS = 6.0f;
+/** A resting path, one point on the joint of its bone, reaches only this part of a key's radius:
+ * beside it a click is for the bone or object. */
+constexpr float PICK_RESTING_RATIO = 0.5f;
 
 enum class EditKind : int8_t {
   /** Drag a key point: the pose at the key follows. */
@@ -212,7 +215,9 @@ struct EditFeedback {
   int frame = 0, frame_prev = 0, frame_next = 0;
   /** Move and Handle: the lines of a locked axis (one) or plane (two) through #lock_origin, the
    * point as it was when the drag began. Empty without a lock. #lock_axis: 0, 1, 2 for the theme
-   * colour of X, Y and Z. */
+   * colour of X, Y and Z. Drawn in #lock_region only, the region of the drag, as the Move tool
+   * does (only compared, never read: it can be gone). */
+  const ARegion *lock_region = nullptr;
   float3 lock_origin = float3(0.0f);
   Vector<float3> lock_dirs;
   Vector<int> lock_axis;
@@ -221,6 +226,7 @@ const EditFeedback *edit_feedback_get();
 /** The lock the drag of \a session runs with, for drawing (#EditFeedback::lock_dirs). Empty spans
  * take the lines away. */
 void edit_lock_set(EditSession &session,
+                   const ARegion *region,
                    const float3 &origin,
                    Span<float3> directions,
                    Span<int> axes);

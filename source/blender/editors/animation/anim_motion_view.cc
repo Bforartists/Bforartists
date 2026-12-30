@@ -992,10 +992,11 @@ bool path_complete(const PathData &path)
 /**
  * \a bone_index is -1 for the object origin. A path that rests in one place over the whole range
  * is published when its owner has keys on its transform channels (#KeyInfo::transform_keys): a
- * holding bone stays visible and editable as one point. Null when nothing of it moves and nothing
- * of it is keyed, or a selected rig would put a point on each of its hundreds of unanimated bones.
- * While the cache fills, a path not shown yet waits for all its frames: a moving one whose first
- * frames agree must not appear as a resting point first.
+ * holding bone stays visible and editable as one point, and so is every pinned one, keyed or not
+ * (NLA strip, driver, constraint): a pin means "show me this". Null when nothing of it moves,
+ * nothing of it is keyed and it is not pinned, or a selected rig would put a point on each of its
+ * hundreds of unanimated bones. While the cache fills, a path not shown yet waits for all its
+ * frames: a moving one whose first frames agree must not appear as a resting point first.
  */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
                                            SubjectState &state,
@@ -1068,8 +1069,9 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   /* Held points keep a moving path moving here while it is refilled, so neither of the two blinks.
    */
   path->still = path_is_static(*path);
+  const bool keeps_point = path->pinned || (keys && keys->transform_keys);
   if (!held && path->still && !rotation_changes(*path) &&
-      !(keys && keys->transform_keys && (previous ? path_has_point(*path) : path_complete(*path))))
+      !(keeps_point && (previous ? path_has_point(*path) : path_complete(*path))))
   {
     return nullptr;
   }
@@ -1280,11 +1282,13 @@ bool hover_wanted(const Settings &settings)
 
 /**
  * Focus on Active per view, fills #Snapshot::view_focus: a view goes into focus when it draws more
- * than #Settings::focus_above paths (local view, hidden objects and collections and object types
- * of the view count), and fades there and back with the hover fade times instead of jumping. A
- * view seen for the first time with paths starts where it belongs. Returns true when some view
- * focuses or is still fading, then the per path values are needed. Only computed with the runtime
- * step, and the views of a resting scene give equal values: no redraw follows.
+ * than #Settings::focus_above paths that move (local view, hidden objects and collections and
+ * object types of the view count). Resting ones (#PathData::still) are one point each and clutter
+ * nothing: with a key on every bone of a rig they would make the few that move faint. A
+ * view fades there and back with the hover fade times instead of jumping, and one seen for the
+ * first time with paths starts where it belongs. Returns true when some view focuses or is still
+ * fading, then the per path values are needed. Only computed with the runtime step, and the views
+ * of a resting scene give equal values: no redraw follows.
  */
 bool view_focus_step(Main &bmain,
                      const wmWindowManager &wm,
@@ -1298,7 +1302,7 @@ bool view_focus_step(Main &bmain,
     return false;
   }
   /* A view draws a part of the paths, with few of them nothing has to be counted. */
-  const bool many = snapshot.paths.size() > settings.focus_above;
+  const bool many = snapshot.moving_paths_num() > settings.focus_above;
   Set<uint32_t> owners;
   if (many) {
     for (const std::shared_ptr<const PathData> &path : snapshot.paths) {
@@ -1334,7 +1338,7 @@ bool view_focus_step(Main &bmain,
         }
         const int64_t count = std::count_if(
             snapshot.paths.begin(), snapshot.paths.end(), [&](const auto &path) {
-              return visible.contains(path->object_uid);
+              return !path->still && visible.contains(path->object_uid);
             });
         on = count > settings.focus_above;
       }
@@ -2348,6 +2352,14 @@ float focus_pick_penalty(const Snapshot &snapshot, const int path, const View3D 
   return snapshot.path_focus(path, v3d) < 1.0f ? 3.0f * UI_SCALE_FAC : 0.0f;
 }
 
+/** A resting path is one point and sits on the joint of its bone: with half the reach a click a
+ * little beside it still selects the bone or object, as without Motion View. For hover too, so
+ * that only what a click would take lights up. */
+float resting_reach(const PathData &path, const float reach)
+{
+  return path.still ? reach * PICK_RESTING_RATIO : reach;
+}
+
 /**
  * The point nearest the mouse within reach, the one pick of hover and editing. A key wins over the
  * frame dots around it unless the dot is clearly nearer, and of two points on one spot the one
@@ -2393,7 +2405,7 @@ PickHit pick_in(const ARegion *region,
         continue;
       }
       const float d = math::distance(screen, mval);
-      if (d >= (is_key ? radius : dot_radius)) {
+      if (d >= std::min(is_key ? radius : dot_radius, resting_reach(path, radius))) {
         continue;
       }
       const float score = d + 0.05f * float(std::abs(path.frame_start + i - cfra)) -
@@ -2614,7 +2626,7 @@ void pick_update(
                             std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
                             0.0f;
         const float d = math::distance(a + u * segment, mval);
-        if (d < best) {
+        if (d < std::min(best, resting_reach(pd, settings.pick_radius * UI_SCALE_FAC))) {
           best = d;
           best_path = pi;
           best_point = u < 0.5f ? i : i + 1;
@@ -2702,7 +2714,11 @@ std::string pointer_note_at(
                     segment * std::clamp(math::dot(mval - last, segment) / length_sq, 0.0f, 1.0f);
         }
       }
-      nearest = std::min(nearest, math::distance(closest, mval));
+      /* Out of a resting path's reach counts as not there. */
+      const float distance = math::distance(closest, mval);
+      if (distance < resting_reach(*path, plan->settings.pick_radius * UI_SCALE_FAC)) {
+        nearest = std::min(nearest, distance);
+      }
       last = screen;
       has_last = true;
     }
@@ -3950,6 +3966,9 @@ PickHit pick_path_segment(bContext *C,
                           std::clamp(math::dot(mval - a, segment) / length_sq, 0.0f, 1.0f) :
                           0.0f;
       const float d = math::distance(a + u * segment, mval);
+      if (d >= resting_reach(path, snapshot.settings.pick_radius * UI_SCALE_FAC)) {
+        continue;
+      }
       const float score = d + focus_pick_penalty(snapshot, pi, CTX_wm_view3d(C));
       if (score < best) {
         best = score;

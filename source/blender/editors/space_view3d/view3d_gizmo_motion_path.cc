@@ -402,7 +402,7 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   }
 
   /* The locked axis or plane of a move, through the point where the drag began. */
-  if (feedback && !feedback->lock_dirs.is_empty()) {
+  if (feedback && !feedback->lock_dirs.is_empty() && feedback->lock_region == CTX_wm_region(C)) {
     const RegionView3D *rv3d = CTX_wm_region_view3d(C);
     /* Long enough to leave the view on both sides at any zoom. */
     const float reach = std::max(rv3d ? rv3d->dist * 20.0f : 0.0f, 100.0f);

@@ -166,7 +166,7 @@ struct Settings {
   float path_thickness = 2.0f;
   /** Distance per frame that gets the hottest colour. 0: the 95th percentile of the path. */
   float speed_scale = 0.0f;
-  /** With more than #focus_above paths in a view, only some are drawn in full there
+  /** With more than #focus_above moving paths in a view, only some are drawn in full there
    * (#Snapshot::path_focus). */
   bool focus_active = true;
   int focus_above = 12;
@@ -381,7 +381,16 @@ struct Snapshot {
     }
     /* A view the runtime has not seen (made since its last step, or no view at all in a script):
      * by all paths. */
-    return paths.size() > settings.focus_above ? 1.0f : 0.0f;
+    return this->moving_paths_num() > settings.focus_above ? 1.0f : 0.0f;
+  }
+  /** The paths that count for #Settings::focus_above: a resting one is only a point. */
+  int moving_paths_num() const
+  {
+    int num = 0;
+    for (const std::shared_ptr<const PathData> &path : paths) {
+      num += path->still ? 0 : 1;
+    }
+    return num;
   }
   /** How much of the path at \a index of #paths \a view draws, 0 to 1. */
   float path_focus(const int index, const View3D *view) const

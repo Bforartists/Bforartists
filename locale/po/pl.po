@@ -185964,5 +185964,5 @@ msgid "Locked to the global {} axis"
 msgstr "Ograniczono do globalnej osi {}"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z: ogranicz do osi, z Shift do płaszczyzny"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: ogranicz do osi, {}, {}, {}: ogranicz do płaszczyzny"

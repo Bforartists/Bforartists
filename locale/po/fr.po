@@ -184600,5 +184600,5 @@ msgid "Locked to the global {} axis"
 msgstr "Contraint à l'axe {} global"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z : contraindre à un axe, avec Maj à un plan"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {} : contraindre à un axe, {}, {}, {} : contraindre à un plan"

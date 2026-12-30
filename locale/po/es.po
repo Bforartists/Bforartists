@@ -185965,5 +185965,5 @@ msgid "Locked to the global {} axis"
 msgstr "Bloqueado al eje {} global"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z: bloquear a un eje, con Mayús a un plano"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: bloquear a un eje, {}, {}, {}: bloquear a un plano"

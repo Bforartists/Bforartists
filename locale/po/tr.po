@@ -138881,5 +138881,5 @@ msgid "Locked to the global {} axis"
 msgstr "Genel {} eksenine kilitli"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z: bir eksene kilitle, Shift ile bir düzleme"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: bir eksene kilitle, {}, {}, {}: bir düzleme kilitle"

@@ -186065,5 +186065,5 @@ msgid "Locked to the global {} axis"
 msgstr "锁定到全局 {} 轴"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X、Y、Z：锁定到轴，加 Shift 锁定到平面"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}、{}、{}：锁定到轴，{}、{}、{}：锁定到平面"

@@ -169431,5 +169431,5 @@ msgid "Locked to the global {} axis"
 msgstr "전역 {} 축에 고정"
 
 # BFA - machine translated, please review
-msgid "X, Y, Z: lock to an axis, with Shift to a plane"
-msgstr "X, Y, Z: 축에 고정, Shift와 함께 누르면 평면에 고정"
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: 축에 고정, {}, {}, {}: 평면에 고정"
