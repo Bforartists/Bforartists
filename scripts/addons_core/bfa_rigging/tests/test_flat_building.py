@@ -891,6 +891,35 @@ def mirror_to_other_side():
 
 
 @section
+def one_by_one_beside_the_middle():
+    """a cutout 0.5 m beside the armature's middle, its arms dropped one by one and paired by the second drop: a drag of
+    either hand moves the other as its mirror across the figure's middle, so nothing jumps"""
+    beside = 0.5
+
+    def aside():
+        for o in pieces():
+            o.location.x += beside
+
+    open_flat(prepare=aside)
+    add("arm.L", middle("arm.L") + Vector((beside, 0, 0)))
+    bpy.context.edit_object.data.use_mirror_x = True
+    add("arm.R", middle("arm.R") + Vector((beside, 0, 0)))
+    p, q = of("Arm.L"), of("Arm.R")
+    check("beside, one by one: a pair", mirror.twin_of(p) is q, parts=kit.labels())
+    off = 0.0
+    for a, b in ((p, q), (q, p)):
+        for n in a["joint_names"][1:]:
+            was_a, was_b = a["pos"][n].copy(), b["pos"][n].copy()
+            move = Vector((0.03, 0.0, 0.02))
+            A.move_anchor(a["uid"], n, was_a + move)
+            off = max(off, (b["pos"][n] - was_b - Vector((-move.x, 0.0, move.z))).length)
+            A.move_anchor(a["uid"], n, was_a)
+            off = max(off, (b["pos"][n] - was_b).length)
+    check("beside, one by one: a dragged handle moves the other arm as its mirror", off < 1e-4,
+          off_mm=round(off * 1000, 2))
+
+
+@section
 def same_kind_pair():
     open_flat()
     add("leg.L")

@@ -793,8 +793,14 @@ def partner_for(context, rig, p):
                 <= 0.2 * max(_length(pts), 1e-6)):
             o["twin"], p["twin"] = p["uid"], o["uid"]
             _frame(rig, p, o)
-            if p.get("across"):          # the two were placed one by one: they keep how far they are from the mirror
+            # placed one by one on a model that is turned or beside the armature's middle: the mirror of this pair is
+            # not the armature's X = 0 that follow() reflects about, so both keep how far they are from that one and a
+            # drag moves the twin as the model's own mirror does
+            if p.get("across") or middle:
                 _apart(rig, p, o)
+            else:          # what a former pair left, made before the armature was put under the model, is not theirs
+                for a in (p, o):
+                    a.pop("apart", None)
             return None, rpt_("%s is there already on the other side") % o["label"]
     # beside the middle the plain mirror misses the limb, so it is read from the mesh there; a flat limb needs its
     # pieces read in any case

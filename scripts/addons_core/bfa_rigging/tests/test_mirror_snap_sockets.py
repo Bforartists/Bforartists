@@ -491,6 +491,165 @@ def turned_body_preview():
         check("turned %d: the preview shows the other arm" % deg, off < 0.03, off=off)
 
 
+# --------------------------------------------------------------------------------------------- one by one, then a pair
+def one_by_one(beside, order=(1, -1), mirrored_second=True):
+    """the body `beside` metres off the armature's middle, an arm dropped on each side on its own (X-Axis Mirror off);
+    mirrored_second: the option is on for the second drop, which pairs the two -> (body, armature)"""
+    b = placed(loc=(beside, 0, 0))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = False
+    drop_on_side(b, "arm", order[0])
+    rig.data.use_mirror_x = mirrored_second
+    drop_on_side(b, "arm", order[1])
+    return b, rig
+
+
+def pair_follows(tag, b, state="waiting"):
+    """the two are a pair and a drag of either moves the other as its mirror across the model's middle: at the first
+    drag too, so nothing jumps"""
+    p, q = pair_of(state)
+    if q is None:
+        check(tag + ": a pair", False, parts=kit.labels())
+        return
+    off = max(twin_follows(b, a, c, j) for a, c in ((p, q), (q, p)) for j in (1, 2))
+    check(tag + ": the twin moves as the model's mirror, no jump", off < 1e-4, off_mm=round(off * 1000, 2))
+
+
+def on_middle(b, p, q):
+    """how far (m) the joints of q are from the mirror of p's across the middle of the body"""
+    middle = b.matrix_world.translation.x
+    return max((Vector((2 * middle - v.x, v.y, v.z)) - q["pos"][n]).length for n, v in p["pos"].items()
+               if n in p["joint_names"])
+
+
+@section
+def one_by_one_waiting():
+    """two arms dropped one by one on a model beside the middle: paired by the second drop or by Mirror to Other Side;
+    through Ctrl Z, redo, save and reload"""
+    for beside in (0.1, 0.5, 2.0, -0.5):
+        tag = "%+.1f m beside" % beside
+        for order in ((1, -1), (-1, 1)):
+            b, rig = one_by_one(beside, order)
+            pair_follows(tag + ", sides %+d %+d, the second drop mirrored" % order, b)
+        p, q = pair_of()
+        if q is None:
+            continue
+        off = on_middle(b, p, q)
+        check(tag + ": the two lie across the model's middle", off < 0.01, off_mm=round(off * 1000, 1))
+        A.history_undo()
+        check(tag + ": one handle step back leaves one arm, no pair",
+              len(A.pending_new()) == 1 and mirror.twin_of(A.pending_new()[0]) is None, parts=kit.labels())
+        A.history_redo()
+        pair_follows(tag + ", after handle redo", b)
+        # Flip Root and Flip Bend go to the twin and leave it in the same mirror
+        A.flip_root(pair_of()[0])
+        pair_follows(tag + ", after Flip Root", b)
+        p, q = pair_of()
+        A.select(p["uid"])
+        n = p["joint_names"][1]
+        was_p, was_q = p["pos"][n].copy(), q["pos"][n].copy()
+        bpy.ops.bfa_rig.build_flip_bend()
+        move = p["pos"][n] - was_p
+        off = (q["pos"][n] - was_q - model_mirrored(b, move)).length
+        check(tag + ": Flip Bend bends the twin as the model's mirror", off < 1e-4, off_mm=round(off * 1000, 2),
+              moved_mm=round(move.length * 1000, 2))
+        keep.write(rig)
+        reopened("one_by_one_waiting")
+        pair_follows(tag + ", saved and opened", kit.body())
+
+        b, rig = one_by_one(beside, mirrored_second=False)
+        rig.data.use_mirror_x = True
+        A.select(A.pending_new()[0]["uid"])
+        bpy.ops.bfa_rig.asset_mirror()
+        pair_follows(tag + ", paired by Mirror to Other Side", b)
+
+
+@section
+def one_by_one_undo():
+    """Ctrl Z and redo of the second drop, the one that pairs the two"""
+    b = placed(loc=(0.5, 0, 0))
+    rig = kit.new_armature()
+    drop_on_side(b, "arm", 1)
+    keep.write(rig)
+    bpy.ops.ed.undo_push(message="first")
+    rig.data.use_mirror_x = True
+    drop_on_side(b, "arm", -1)
+    keep.write(rig)
+    bpy.ops.ed.undo_push(message="second")
+    kit.step()
+    check("Ctrl Z takes the second drop back", len(A.pending_new()) == 1, parts=kit.labels())
+    kit.step(redo=True)
+    pair_follows("0.5 m beside, after Ctrl Z and redo", kit.body())
+
+
+@section
+def one_by_one_built():
+    """the same for built arms: built one by one and then paired, paired while waiting and built together, or the first
+    built before the second drop"""
+    for beside in (0.1, 0.5, 2.0):
+        tag = "%.1f m beside" % beside
+        b, rig = one_by_one(beside)
+        kit.build_all()
+        kit.back_to_edit()
+        pair_follows(tag + ", paired waiting, built", b, "built")
+        reopened("one_by_one_built")
+        pair_follows(tag + ", paired waiting, built, saved and opened", kit.body(), "built")
+
+        b, rig = one_by_one(beside, mirrored_second=False)
+        kit.build_all()
+        kit.back_to_edit()
+        rig = bpy.context.edit_object
+        rig.data.use_mirror_x = True
+        A.ADJ["parts"] = []
+        A.sync_built(bpy.context, rig)
+        pair_follows(tag + ", built unpaired, then paired", b, "built")
+
+        b = placed(loc=(beside, 0, 0))
+        rig = kit.new_armature()
+        drop_on_side(b, "arm", 1)
+        kit.build_all()
+        kit.back_to_edit()
+        rig = bpy.context.edit_object
+        rig.data.use_mirror_x = True
+        drop_on_side(b, "arm", -1)
+        p = next((x for x in A.parts() if x["side"] == "L"), None)
+        q = mirror.twin_of(p)
+        off = max(twin_follows(b, a, c, j) for a, c in ((p, q), (q, p)) for j in (1, 2)) if q else None
+        check(tag + ", one built, the other dropped after: the twin moves as the model's mirror",
+              off is not None and off < 1e-4, off=off, parts=kit.labels())
+
+
+@section
+def one_by_one_at_the_middle():
+    """a model at the armature's middle stores no distance from the mirror: the twin's joint goes to the exact mirror"""
+    b, rig = one_by_one(0.0)
+    p, q = pair_of()
+    check("at the middle: a pair with nothing stored beside it",
+          q is not None and not [k for x in (p, q) for k in ("apart", "across") if k in x], parts=kit.labels())
+    # a pair beside the middle loses one arm, the armature is put under the model and the arm is dropped again
+    b, rig = one_by_one(0.5)
+    rig.data.use_mirror_x = False
+    A.remove_new(pair_of()[1]["uid"])
+    rig.matrix_world = Matrix.Translation((0.5, 0, 0))
+    bpy.context.view_layer.update()
+    rig.data.use_mirror_x = True
+    drop_on_side(b, "arm", -1)
+    pair_follows("paired anew after the armature was put under the model", b)
+
+
+@section
+def one_by_one_other_poses():
+    """the roots make the pair: arms in different poses are a pair, and beside the middle each keeps its pose"""
+    b, rig = one_by_one(0.5, mirrored_second=False)
+    check("dropped with the mirror off: no pair", not [x for x in A.pending_new() if mirror.twin_of(x)])
+    p, q = (next(x for x in A.pending_new() if x["side"] == s) for s in ("L", "R"))
+    A.move_anchor(q["uid"], q["joint_names"][2], q["pos"][q["joint_names"][2]] + Vector((0, 0, 0.15)))
+    rig.data.use_mirror_x = True
+    A.select(p["uid"])
+    bpy.ops.bfa_rig.asset_mirror()
+    pair_follows("0.5 m beside, one hand raised: paired by the roots", b)
+
+
 # --------------------------------------------------------------------------------------------- a prop, a second body
 def add_box(bm, lo, hi):
     for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
