@@ -75897,3 +75897,7 @@ msgstr "Auf die globale {}-Achse beschränkt"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: auf eine Achse beschränken, {}, {}, {}: auf eine Ebene beschränken"
+
+# BFA - machine translated, please review
+msgid "Precision Mode"
+msgstr "Präzisionsmodus"

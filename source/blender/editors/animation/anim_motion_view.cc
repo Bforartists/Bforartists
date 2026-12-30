@@ -1343,6 +1343,12 @@ bool view_focus_step(Main &bmain,
         on = count > settings.focus_above;
       }
       const Fade *old = r.view_fades.lookup_ptr(v3d);
+      if (r.hold.active && old && !old->appearing) {
+        /* Dragging the point of a resting path makes it a moving one, and back at its start it
+         * rests again. That may cross #Settings::focus_above, but the paths around a drag must not
+         * fade under the hand: decided again when the button is released. */
+        on = old->on;
+      }
       Fade fade = old ? *old : Fade{on, on ? 1.0f : 0.0f, now, 0.0f};
       /* Paths that come from nothing arrive over several steps when the cache is slow. The count
        * crosses #Settings::focus_above on the way, which is no change to show calmly: the switch

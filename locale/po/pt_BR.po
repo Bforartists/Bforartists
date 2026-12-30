@@ -84662,3 +84662,7 @@ msgstr "Travado no eixo {} global"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: travar num eixo, {}, {}, {}: travar num plano"
+
+# BFA - machine translated, please review
+msgid "Precision Mode"
+msgstr "Modo de precisão"

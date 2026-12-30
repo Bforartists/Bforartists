@@ -77,6 +77,7 @@
 #include "BKE_lib_id.hh"
 #include "BKE_library.hh"
 #include "BKE_main.hh"
+#include "BKE_nla.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
 
@@ -696,6 +697,30 @@ bool nla_strips_move(const ListBaseT<NlaStrip> &strips, const std::string &prefi
           strip.act->wrap(), strip.action_slot_handle, [&](const FCurve &fcu) {
             const StringRef path = fcu.rna_path_ptr ? fcu.rna_path_ptr : "";
             found |= prefix.empty() ? !path.startswith("pose.bones[") : path.startswith(prefix);
+          });
+    }
+    if (found) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** True when a strip that plays has keys for this one channel. Muted strips add nothing, so they
+ * don't count. A meta strip has no Action itself, the strips inside it are what plays. */
+bool nla_strips_have_channel(const ListBaseT<NlaStrip> &strips,
+                             const StringRef path,
+                             const int index)
+{
+  for (const NlaStrip &strip : strips) {
+    if (strip.flag & NLASTRIP_FLAG_MUTED) {
+      continue;
+    }
+    bool found = nla_strips_have_channel(strip.strips, path, index);
+    if (strip.act) {
+      animrig::foreach_fcurve_in_action_slot(
+          strip.act->wrap(), strip.action_slot_handle, [&](const FCurve &fcu) {
+            found |= fcu.rna_path_ptr && path == fcu.rna_path_ptr && fcu.array_index == index;
           });
     }
     if (found) {
@@ -1446,6 +1471,51 @@ bool can_insert_key(const FCurve &fcu, const int frame, std::string &r_reason)
     {
       r_reason = RPT_("A curve is baked or changed by modifiers");
       return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * An edit gives a transform channel without keys a curve that holds its value (#prepare_keys).
+ * When an NLA strip animates that channel this would not keep the motion: the held value is added
+ * to the strip or takes its place, on every frame. False with the reason then.
+ *
+ * #model_build does not notice: at the current frame the value read from the bone or object is
+ * the strip's own, so the point comes out right.
+ *
+ * Only tracks that play count, and none when the NLA stack is off: what is silent cannot be
+ * changed by a held value, and must not block the edit.
+ */
+bool can_create_channels(const Object &ob,
+                         const std::string &bone,
+                         const PointMode mode,
+                         const eRotationModes rotmode,
+                         std::string &r_reason)
+{
+  const AnimData *adt = BKE_animdata_from_id(&ob.id);
+  if (!adt || BLI_listbase_is_empty(&adt->nla_tracks) || (adt->flag & ADT_NLA_EVAL_OFF)) {
+    return true;
+  }
+  const char *prop = mode == PointMode::Loc ? "location" : rotation_property(rotmode);
+  const std::string prefix = bone_prefix(bone);
+  const std::string path = prefix.empty() ? std::string(prop) : prefix + "." + prop;
+  const Vector<FCurve *> curves = column_curves(ob, bone);
+  for (const int index : IndexRange(mode == PointMode::Loc ? 3 : rotation_size(rotmode))) {
+    const bool keyed = std::any_of(curves.begin(), curves.end(), [&](const FCurve *fcu) {
+      return fcu->array_index == index && path == fcu->rna_path_ptr && !BKE_fcurve_is_empty(fcu);
+    });
+    if (keyed) {
+      continue;
+    }
+    for (const NlaTrack &track : adt->nla_tracks) {
+      /* Not the mute flag alone: a soloed track silences all others. */
+      if (BKE_nlatrack_is_enabled(*adt, track) &&
+          nla_strips_have_channel(track.strips, path, index))
+      {
+        r_reason = TIP_("The Action is mixed with NLA strips");
+        return false;
+      }
     }
   }
   return true;
@@ -2604,7 +2674,7 @@ EditSessionPtr edit_begin(
           return false;
         }
       }
-      return true;
+      return can_create_channels(owner, target.bone, target.mode, target.rotmode, r_reason);
     };
     if (!can_prepare(session->targets.first(), r_error)) {
       edit_cancel(C, *session);
@@ -3127,7 +3197,7 @@ static bool smooth_target(Object &ob,
       return false;
     }
   }
-  return true;
+  return can_create_channels(ob, column.bone, r_target.mode, r_target.rotmode, r_reason);
 }
 
 void smooth_apply(bContext *C, EditSession &session)

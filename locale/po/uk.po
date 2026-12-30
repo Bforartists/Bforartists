@@ -105722,3 +105722,7 @@ msgstr "Обмежено глобальною віссю {}"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: обмежити віссю, {}, {}, {}: обмежити площиною"
+
+# BFA - machine translated, please review
+msgid "Precision Mode"
+msgstr "Режим точності"
