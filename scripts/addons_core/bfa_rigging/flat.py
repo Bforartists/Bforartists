@@ -640,5 +640,6 @@ def unregister():
         if fn in where:
             where.remove(fn)
     from . import mirror
-    mirror._surfaces.clear()
+    for kept in (mirror._surfaces, mirror._piece_points, mirror._family):
+        kept.clear()
     _on_replaced()

@@ -491,6 +491,311 @@ def turned_body_preview():
         check("turned %d: the preview shows the other arm" % deg, off < 0.03, off=off)
 
 
+# ------------------------------------------------------------------------------------- a figure of separate objects
+def capsule(name, a, b, ra, rb, rings=24, segs=20):
+    """a closed tube from a to b with round ends, an object of its own"""
+    a, b = Vector(a), Vector(b)
+    d = (b - a).normalized()
+    u = d.orthogonal().normalized()
+    v = d.cross(u)
+    length = (b - a).length
+    ends = (0.15, 0.7, 1.2)
+    rows = [(-ra * math.cos(t), ra * math.sin(t)) for t in ends]
+    rows += [(length * i / rings, ra + (rb - ra) * i / rings) for i in range(rings + 1)]
+    rows += [(length + rb * math.cos(t), rb * math.sin(t)) for t in reversed(ends)]
+    angles = [2 * math.pi * k / segs for k in range(segs)]
+    verts = [a + d * s + (u * math.cos(w) + v * math.sin(w)) * r for s, r in rows for w in angles]
+    faces = [(i * segs + k, i * segs + (k + 1) % segs, (i + 1) * segs + (k + 1) % segs, (i + 1) * segs + k)
+             for i in range(len(rows) - 1) for k in range(segs)]
+    faces += [tuple(range(segs))[::-1], tuple(range((len(rows) - 1) * segs, len(rows) * segs))]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def joined(*objs):
+    bpy.context.view_layer.update()
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o in objs)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    objs[0].select_set(False)
+    return objs[0]
+
+
+def jointed(loc=(0, 0, 0), rot=0.0, hang=0.0, split=False, one_arms=False, torso=True, second=0.0):
+    """a straight figure of separate objects facing -Y: torso, arms (split: upper arm and forearm), legs with feet.
+    hang: degrees the arms hang down from a T pose; one_arms: both arms in one object; second: another such figure so
+    far beside it -> (objects by name, the figure's matrix)"""
+    A.end_session(quiet=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    kit.forget()
+    place = Matrix.LocRotScale(Vector(loc), Euler((0, 0, rot)), None)
+    figures = []
+    for shift in (0.0, second) if second else (0.0,):
+        out = {}
+        if torso:
+            out["torso"] = capsule("torso", (0, 0, 1.0), (0, 0, 1.42), 0.15, 0.17)
+        for s, side in ((1, "L"), (-1, "R")):
+            top = Vector((s * 0.28, 0, 1.42))
+            way = Matrix.Rotation(math.radians(s * hang), 3, 'Y') @ Vector((s, 0, 0))
+            if split:
+                out["upper_" + side] = capsule("upper_" + side, top, top + way * 0.28, 0.055, 0.042)
+                out["fore_" + side] = capsule("fore_" + side, top + way * 0.33, top + way * 0.62, 0.042, 0.032)
+            else:
+                out["arm_" + side] = capsule("arm_" + side, top, top + way * 0.6, 0.055, 0.032)
+            leg = capsule("leg_" + side, (s * 0.11, 0, 0.9), (s * 0.11, 0, 0.09), 0.08, 0.045)
+            foot = capsule("foot", (s * 0.11, 0.02, 0.05), (s * 0.11, -0.17, 0.045), 0.045, 0.035)
+            out["leg_" + side] = joined(leg, foot)
+        if one_arms:
+            out["arms"] = joined(out.pop("arm_L"), out.pop("arm_R"))
+        for o in out.values():
+            o.matrix_world = Matrix.Translation((shift, 0, 0)) @ place
+        figures.append(out)
+    bpy.context.view_layer.update()
+    return figures[0], place
+
+
+def limb_drop(objs, place, kind, side):
+    """X-Axis Mirror on, a drop from the front on the limb on the figure's side `side`"""
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    if kind == "leg":
+        at = place @ Vector((side * 0.11, 0, 0.5))
+    else:
+        name = next((n for n in ("arms", "arm_" + "LR"[side < 0], "upper_" + "LR"[side < 0]) if n in objs))
+        V = [objs[name].matrix_world @ v.co for v in objs[name].data.vertices]
+        inv = place.inverted()
+        V = [v for v in V if (inv @ v).x * side > 0]
+        at = Vector([(max(v[k] for v in V) + min(v[k] for v in V)) / 2 for k in range(3)])
+    d = place.to_3x3() @ Vector((0, 1, 0))
+    return put(kind, at - d * 10.0, d, kit.sockets_of(rig, kit.definition(kind)))
+
+
+def on_other_limb(tag, place, p, q):
+    """the twin lies on the mirror limb of the figure, within 30 mm, and is the other side"""
+    inv = place.inverted()
+
+    def across(point):
+        local = inv @ point
+        local.x = -local.x
+        return place @ local
+
+    off = max((across(p["pos"][n]) - q["pos"][n]).length for n in p["joint_names"])
+    check(tag + ": the twin is on the other limb", off < 0.03, off_mm=round(off * 1000, 1))
+    check(tag + ": left and right", {p["side"], q["side"]} == {"L", "R"}, sides=(p["side"], q["side"]))
+    # a limb read from its own object alone is named by the figure's middle (read as a group of objects, the drop
+    # names it itself)
+    if len(p.get("objs") or ()) == 1:
+        check(tag + ": named by its side of the figure", ((inv @ p["pos"][p["joint_names"][0]]).x > 0)
+              == (p["side"] == "L"), side=p["side"])
+
+
+POSES = (("in the middle", {}), ("0.5 m beside", dict(loc=(0.5, 0, 0))),
+         ("turned 30", dict(loc=(0.3, 0.2, 0), rot=math.radians(30))))
+
+
+@section
+def figure_of_separate_objects():
+    for how, kw in (("arms level", {}), ("arms hanging 45", dict(hang=45)), ("split arms", dict(split=True, hang=45)),
+                    ("arms in one object", dict(one_arms=True))):
+        for pose, at in POSES:
+            for kind in ("arm", "leg"):
+                if kind == "leg" and how != "arms level":
+                    continue
+                for side in (1, -1):
+                    tag = "%s, %s, %s %+d" % (how, pose, kind, side)
+                    objs, place = jointed(**kw, **at)
+                    p, note = limb_drop(objs, place, kind, side)
+                    q = mirror.twin_of(p) if p else None
+                    if q is None:
+                        check(tag + ": both sides", False, note=note)
+                        continue
+                    on_other_limb(tag, place, p, q)
+                    rig = bpy.context.edit_object
+                    pts = [p["pos"][n] for n in p["joint_names"]]
+                    got = mirror.preview_points(bpy.context, rig, mirror._meshes_of(p), pts, p["radius"])
+                    off = max((a - q["pos"][n]).length for a, n in zip(got, q["joint_names"]))
+                    check(tag + ": the preview shows that limb", off < 0.04, off_mm=round(off * 1000, 1))
+
+
+@section
+def figure_of_objects_beside_another():
+    for pose, at in POSES[:2]:
+        for kind in ("arm", "leg"):
+            for side in (1, -1):
+                objs, place = jointed(second=1.5, hang=45, **at)
+                p, note = limb_drop(objs, place, kind, side)
+                q = mirror.twin_of(p) if p else None
+                tag = "a second figure 1.5 m beside, %s, %s %+d" % (pose, kind, side)
+                if q is None:
+                    check(tag + ": both sides", False, note=note)
+                    continue
+                on_other_limb(tag, place, p, q)
+
+
+@section
+def figure_of_objects_selected_or_parented():
+    """the pieces told by the selection, or by the parent they share, with another figure in the same collection"""
+    for how in ("selected", "parented"):
+        for side in (1, -1):
+            objs, place = jointed(loc=(0.5, 0, 0), hang=45, second=2.5)
+            if how == "selected":
+                for o in objs.values():
+                    o.select_set(True)
+            else:
+                for name, o in objs.items():
+                    if name != "torso":
+                        o.parent = objs["torso"]
+                        o.matrix_parent_inverse = objs["torso"].matrix_world.inverted()
+                bpy.context.view_layer.update()
+            p, note = limb_drop(objs, place, "arm", side)
+            q = mirror.twin_of(p) if p else None
+            tag = "pieces %s, arm %+d" % (how, side)
+            if q is None:
+                check(tag + ": both sides", False, note=note)
+                continue
+            on_other_limb(tag, place, p, q)
+            check(tag + ": read from this figure's pieces", set(q["objs"]) <= {o.name for o in objs.values()},
+                  objs=list(q["objs"]))
+
+
+@section
+def figure_of_objects_with_nothing_there():
+    """the kit cannot tell, or nothing is there: one limb and the message it has for that, never a twin on the limb
+    itself"""
+    for pose, at in POSES:
+        for how, kw, drop_side in (("one arm only", dict(hang=45), 1), ("no torso", dict(hang=45, torso=False), -1)):
+            objs, place = jointed(**kw, **at)
+            if how == "one arm only":
+                bpy.data.objects.remove(objs.pop("arm_R"))
+            p, note = limb_drop(objs, place, "arm", drop_side)
+            q = mirror.twin_of(p) if p else None
+            tag = "%s, %s" % (how, pose)
+            if q is None:
+                check(tag + ": single, and said", p is not None and ("no limb found on the other side" in note
+                                                                    or "on the model's middle" in note), note=note)
+                continue
+            own = [p["pos"][n] for n in p["joint_names"]]
+            apart = min((q["pos"][n] - x).length for n in q["joint_names"] for x in own)
+            check(tag + ": the twin is not on the dropped limb", apart > 0.15, apart_mm=round(apart * 1000), note=note)
+
+
+@section
+def figure_of_objects_one_arm_at_the_torso():
+    """an arm that touches the torso is read together with it: with nothing on the other side no twin is made"""
+    for pose, at in POSES:
+        for drop_side in (1, -1):
+            objs, place = jointed(**at)
+            side, gone = ("L", "arm_R") if drop_side > 0 else ("R", "arm_L")
+            bpy.data.objects.remove(objs.pop(gone))
+            arm = objs["arm_" + side]
+            arm.matrix_world = arm.matrix_world @ Matrix.Translation((-0.09 * drop_side, 0, 0))
+            bpy.context.view_layer.update()
+            p, note = limb_drop(objs, place, "arm", drop_side)
+            check("one arm %+d at the torso, %s: single, and said" % (drop_side, pose), p is not None
+                  and mirror.twin_of(p) is None and "no limb found on the other side" in note, note=note)
+
+
+@section
+def one_mesh_with_a_detailed_head_and_shoes():
+    """a character in one mesh whose head and feet hold most of its vertices is no limb of a figure of pieces"""
+    for pose, at in POSES:
+        for kind in ("arm", "leg"):
+            for side in (1, -1):
+                objs, place = jointed(hang=45)
+                parts = list(objs.values()) + [capsule("head", (0, 0, 1.68), (0, 0, 1.8), 0.09, 0.1, 200, 64)]
+                parts += [capsule("shoulder", (s * 0.1, 0, 1.42), (s * 0.3, 0, 1.42), 0.06, 0.055) for s in (1, -1)]
+                parts += [capsule("shoe", (s * 0.11, 0, 0.05), (s * 0.11, -0.17, 0.05), 0.05, 0.04, 100, 64)
+                          for s in (1, -1)]
+                body = joined(*parts)
+                body.matrix_world = Matrix.LocRotScale(Vector(at.get("loc", (0, 0, 0))),
+                                                       Euler((0, 0, at.get("rot", 0.0))), None)
+                place = body.matrix_world.copy()
+                bpy.context.view_layer.update()
+                rig = kit.new_armature()
+                rig.data.use_mirror_x = True
+                mid = Vector((side * 0.49, 0, 1.21)) if kind == "arm" else Vector((side * 0.11, 0, 0.5))
+                d = place.to_3x3() @ Vector((0, 1, 0))
+                p, note = put(kind, place @ mid - d * 10.0, d, kit.sockets_of(rig, kit.definition(kind)))
+                q = mirror.twin_of(p) if p else None
+                tag = "one mesh, detailed head and shoes, %s, %s %+d" % (pose, kind, side)
+                check(tag + ": not a piece", p is not None and mirror._figure(
+                    bpy.context, rig, mirror._meshes_of(p), [p["pos"][n] for n in p["joint_names"]]) is None)
+                if q is None:
+                    check(tag + ": both sides", False, note=note)
+                    continue
+                on_other_limb(tag, place, p, q)
+
+
+@section
+def one_mesh_with_separate_boots():
+    """boots of their own over the legs of a character in one mesh do not make the legs pieces of a figure"""
+    for pose, at in POSES:
+        for side in (1, -1):
+            objs, place = jointed(**at)
+            body = joined(*objs.values(), *[capsule("shoulder", (s * 0.1, 0, 1.42), (s * 0.3, 0, 1.42), 0.06, 0.055)
+                                            for s in (1, -1)])
+            for s in (1, -1):
+                boot = capsule("boot", (s * 0.11, 0, 0.62), (s * 0.11, 0, 0.09), 0.08, 0.06)
+                foot = capsule("foot", (s * 0.11, 0.02, 0.05), (s * 0.11, -0.17, 0.045), 0.055, 0.045)
+                joined(boot, foot).matrix_world = place
+            bpy.context.view_layer.update()
+            p, note = limb_drop(dict(body=body), place, "leg", side)
+            tag = "one mesh, separate boots, %s, leg %+d" % (pose, side)
+            check(tag + ": read with the boots", p is not None and len(p["objs"]) > 1, objs=p and list(p["objs"]))
+            check(tag + ": not a piece", p is not None and mirror._figure(
+                bpy.context, bpy.context.edit_object, mirror._meshes_of(p),
+                [p["pos"][n] for n in p["joint_names"]]) is None, note=note)
+
+
+@section
+def arms_alone_in_one_object():
+    """a pair of arms without a body, in one object: its own box tells the middle, as for a character in one mesh"""
+    for pose, at in POSES:
+        for side in (1, -1):
+            objs, place = jointed(one_arms=True, torso=False, **at)
+            for name in ("leg_L", "leg_R"):
+                bpy.data.objects.remove(objs.pop(name))
+            p, note = limb_drop(objs, place, "arm", side)
+            q = mirror.twin_of(p) if p else None
+            tag = "arms alone, %s, arm %+d" % (pose, side)
+            if q is None:
+                check(tag + ": both sides", False, note=note)
+                continue
+            inv = place.inverted()
+            a, b = (inv @ x["pos"][x["joint_names"][0]] for x in (p, q))
+            check(tag + ": the twin is on the other arm", abs(a.x + b.x) < 0.03 and a.x * side > 0.2, a=a.x, b=b.x)
+
+
+@section
+def figure_of_objects_built_and_read_again():
+    """after Build the pair is still a pair, and Mirror to Other Side finds the other limb"""
+    for pose, at in POSES[:2]:
+        objs, place = jointed(hang=45, **at)
+        p, _note = limb_drop(objs, place, "arm", 1)
+        A.apply(bpy.context)
+        built = [x for x in A.parts() if x["kind"] == "built"]
+        check("built, %s: still a pair" % pose, len(built) == 2 and all(mirror.twin_of(x) for x in built),
+              parts=[(x["label"], x.get("twin")) for x in built])
+        objs, place = jointed(hang=45, **at)
+        rig = kit.new_armature()
+        d = place.to_3x3() @ Vector((0, 1, 0))
+        V = [objs["arm_L"].matrix_world @ v.co for v in objs["arm_L"].data.vertices]
+        mid = Vector([(max(v[k] for v in V) + min(v[k] for v in V)) / 2 for k in range(3)])
+        p, _note = put("arm", mid - d * 10.0, d, kit.sockets_of(rig, kit.definition("arm")))
+        A.apply(bpy.context)
+        rig = bpy.context.edit_object
+        rig.data.use_mirror_x = False
+        done = next(x for x in A.parts() if x["kind"] == "built")
+        q, note = mirror.partner_for(bpy.context, rig, done)
+        check("Mirror to Other Side of a built arm, %s: the other arm" % pose, q is not None, note=note)
+        if q is not None:
+            on_other_limb("Mirror to Other Side, " + pose, place, done, q)
+
+
 # --------------------------------------------------------------------------------------------- one by one, then a pair
 def one_by_one(beside, order=(1, -1), mirrored_second=True):
     """the body `beside` metres off the armature's middle, an arm dropped on each side on its own (X-Axis Mirror off);

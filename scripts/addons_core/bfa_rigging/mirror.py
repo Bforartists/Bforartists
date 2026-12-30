@@ -17,6 +17,10 @@ plane's distance from the armature's origin. Every mirroring of the pair goes th
 moving the mesh later changes nothing. Built assets keep it on their collection (PLANE). Without it, on straight models
 and in files that stored none, the armature's X is the mirror.
 
+A figure may be made of separate objects, one per body part. The object of the dropped limb then says nothing about the
+figure's middle: _figure takes it from a waiting spine or from the trunk piece at the limb's root, and the twin is read
+from the pieces on the other side or not made at all.
+
 Twins: two assets that mirror each other carry each other's uid in part["twin"]. While the option is on, a handle moved
 on one moves its counterpart, and Remove takes both.
 """
@@ -36,6 +40,25 @@ from . import contract as C
 from . import drop
 from . import limb
 
+# a figure of separate objects (one per body part). Its limb object's box says nothing about the figure's middle: it
+# is a piece when this share of its surface lies within PIECE_REACH of the limb's length of the limb
+PIECE_SHARE = 0.8
+PIECE_REACH = 0.3
+# the trunk of such a figure is looked for this close to the limb's root, in shares of the limb's length
+TRUNK_REACH = 0.35
+# only part of a piece is read at times. An object this thin (its second size by its first), no longer than
+# PIECE_LONGEST limbs and with nothing beside the limb is one limb all the same. A slim character with its arms down is
+# as thin, but has another limb beside this one
+PIECE_THIN = 0.22
+# nothing longer than this many limbs is a piece of a figure (a floor, a backdrop)
+PIECE_LONGEST = 4.0
+# nor anything as thin as this share of its size (a floor again)
+PIECE_FLAT = 0.02
+# object's session_uid -> (key, points spread over its surface in its own space): read once per drop search, not per
+# mouse move
+_piece_points = {}
+# what _gathered found last: one list, asked again at every mouse move of a drag
+_family = {}
 # a limb whose joints lie closer than this share of its length to the plane is on the middle and has no other side
 MIDDLE_SHARE = 0.08
 # the custom property of a built asset's collection that keeps part["across"] in the file
@@ -594,9 +617,10 @@ def _middle_of(rig, meshes, pts, body):
     return off if abs(off) > 0.02 * _length(pts) else 0.0
 
 
-def _on_mesh(context, p, pts):
+def _on_mesh(context, p, pts, others=None):
     """True when the limb along the joints `pts` lies in the mesh `p` is on as the limb of `p` itself does (or `p` is on
-    none): the middle of each of its first two segments is inside, or about as far from the surface as on `p`. Compared
+    none): the middle of each of its first two segments is inside, or about as far from the surface as on `p`. `others`:
+    the meshes to look for `pts` in, where they are not the ones of `p` (another piece of a figure). Compared
     with `p` because clothes over the skin, holes and flipped faces leave no sure inside. Asked so that no asset is left
     in the air where the model has nothing on the other side"""
     meshes = _meshes_of(p)
@@ -604,7 +628,7 @@ def _on_mesh(context, p, pts):
         return True
     dg = context.evaluated_depsgraph_get()
 
-    def far(points):
+    def far(points, meshes):
         """how far the middle of the first two segments lies from the surface; 0 for one well inside, and where there
         is no mesh to ask"""
         out = []
@@ -624,7 +648,8 @@ def _on_mesh(context, p, pts):
 
     own = [p["pos"][n] for n in p["joint_names"]]
     near = max(0.6 * p.get("radius", 0.03), 0.05 * _length(pts))
-    return all(there <= max(near, 1.25 * here) for there, here in zip(far(pts), far(own)))
+    found = zip(far(pts, meshes if others is None else others), far(own, meshes))
+    return all(there <= max(near, 1.25 * here) for there, here in found)
 
 
 def _is_turned(rig, meshes):
@@ -713,8 +738,270 @@ def _turned_plain(context, rig, p, pts, middle):
     return there if not _on_mesh(context, p, pts) and _on_mesh(context, p, there) else pts
 
 
+# ------------------------------------------------------------------------------------- a figure of separate objects
+def _points_of(o):
+    """points spread evenly over the surface of `o` in world space, from the mesh as stored: cheap, and nothing is
+    evaluated. By area and not by vertices: the detailed head and shoes of a character would outweigh the rest of it"""
+    from . import flat
+    key = (flat._count["update"], len(o.data.vertices))
+    kept = _piece_points.get(o.session_uid)
+    if kept is None or kept[0] != key or flat._on_update not in bpy.app.handlers.depsgraph_update_post:
+        if len(_piece_points) > 256:
+            _piece_points.clear()
+        kept = _piece_points[o.session_uid] = (key, _spread(o.data))
+    M = np.array(o.matrix_world)
+    return kept[1] @ M[:3, :3].T + M[:3, 3]
+
+
+def _spread(me, count=1500):
+    """`count` points spread by area over the faces of the mesh `me`; its vertices where it has no faces"""
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3).astype(np.float64)
+    if not len(me.polygons):
+        return co[::max(len(co) // count, 1)]
+    start, total = np.empty(len(me.polygons), np.int32), np.empty(len(me.polygons), np.int32)
+    me.polygons.foreach_get("loop_start", start)
+    me.polygons.foreach_get("loop_total", total)
+    corner = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", corner)
+    rng = np.random.default_rng(0)          # the same mesh always gives the same answer
+    if len(start) > 4 * count:          # a dense mesh: some of its faces tell enough
+        some = rng.integers(0, len(start), 4 * count)
+        start, total = start[some], total[some]
+    # every face as a fan of triangles
+    fan = total - 2
+    first = np.repeat(start, fan)
+    step = np.arange(len(first)) - np.repeat(np.cumsum(fan) - fan, fan)
+    p0, p1, p2 = co[corner[first]], co[corner[first + step + 1]], co[corner[first + step + 2]]
+    area = np.cumsum(np.linalg.norm(np.cross(p1 - p0, p2 - p0), axis=1))
+    if not area[-1] > 0.0:
+        return co[::max(len(co) // count, 1)]
+    pick = np.minimum(np.searchsorted(area, rng.random(count) * area[-1]), len(area) - 1)
+    u, v = rng.random((count, 1)), rng.random((count, 1))
+    over = u + v > 1.0
+    u[over], v[over] = 1.0 - u[over], 1.0 - v[over]
+    return p0[pick] + (p1 - p0)[pick] * u + (p2 - p0)[pick] * v
+
+
+def _far_from(V, pts):
+    """how far each of the points `V` lies from the limb through `pts`"""
+    q = np.array([tuple(p) for p in pts])
+    far = np.full(len(V), np.inf)
+    for a, b in zip(q, q[1:]):
+        t = np.clip((V - a) @ (b - a) / max(float((b - a) @ (b - a)), 1e-12), 0.0, 1.0)
+        far = np.minimum(far, np.linalg.norm(V - a - t[:, None] * (b - a), axis=1))
+    return far
+
+
+def _share_along(objs, pts):
+    """the share of the surface of `objs` that lies along the limb through `pts`"""
+    V = np.concatenate([_points_of(o) for o in objs])
+    return float((_far_from(V, pts) <= PIECE_REACH * _length(pts)).mean()) if len(V) else 0.0
+
+
+def _is_piece(objs, pts):
+    """True when the objects of a drop hold the limb through `pts` and no more"""
+    # each of them, not their sum: boots over the skin would outweigh the character that wears them
+    along = all(_share_along([o], pts) >= PIECE_SHARE for o in objs)
+    if len(objs) != 1 or len(objs[0].data.vertices) < 3:
+        return along
+    V = _points_of(objs[0])
+    if not along:
+        size = np.linalg.svd(V - V.mean(axis=0), compute_uv=False)
+        longest = max(float(np.ptp(V[:, k])) for k in range(3))
+        if size[1] > PIECE_THIN * size[0] or longest > PIECE_LONGEST * _length(pts):
+            return False
+    # beside the limb a character in one mesh has its other limbs: much of its surface there is farther away than the
+    # limb is thick. Without this a slim one with its arms down is taken for one limb
+    a, way = np.array(tuple(pts[0])), np.array(tuple(pts[-1] - pts[0]))
+    t = (V - a) @ way / max(float(way @ way), 1e-12)
+    far = _far_from(V[(t > 0.0) & (t < 1.0)], pts)
+    if not len(far):
+        return along
+    skin, most = np.percentile(far, (20, 70))
+    return bool(most <= max(2.5 * skin, 0.12 * _length(pts)))
+
+
+def _own_of(objs, pts):
+    """the objects among those of a drop that are the limb through `pts`: a limb touching the trunk is read from the
+    whole group. Where another of them reaches to the elbow or knee (the skin under a sleeve) the limb is not made of
+    objects of its own, and all stay"""
+    if len(objs) < 2 or len(pts) < 3:
+        return objs
+    own = [o for o in objs if _share_along([o], pts) >= PIECE_SHARE]
+    if own and len(own) < len(objs):
+        V = np.concatenate([_points_of(o) for o in objs if o not in own])
+        near = 0.15 * _length(pts)
+        if not len(V) or all(np.linalg.norm(V - np.array(tuple(q)), axis=1).min() > near for q in pts[1:-1]):
+            return own
+    return objs
+
+
+def _holds_both(context, rig, own, pts):
+    """True when the one object in `own` holds a limb on either side of its own middle, two loose parts of its mesh:
+    a pair of arms without a body, modelled in one object"""
+    surface = _surface(own[0])[0]
+    if surface is None:
+        return False
+    if model_across(rig, own) is not None:
+        across = _object_mirror(rig, own, pts)
+        there = [across(q) for q in pts]
+    else:
+        centre = model_middle(rig, own, pts)
+        there = [reflect(rig, q, centre) for q in pts]
+    _co, _island, samples, of = surface
+    # another loose part: of one arm alone at times only a piece is read, and the mirror of that lies on the same arm
+    if of[_far_from(samples, pts).argmin()] == of[_far_from(samples, there).argmin()]:
+        return False
+    limb_ = dict(state=dict(targets=[o.name for o in own]), pos=dict(enumerate(pts)), joint_names=range(len(pts)))
+    return not _is_that_limb(own, pts, there) and _on_mesh(context, limb_, there)
+
+
+def _relatives(context, own, wide=False):
+    """the visible mesh objects that may belong to the figure the objects `own` are pieces of: the selected ones when
+    several are selected; else those under the same parent, else (or `wide`) those in the same collections or on the
+    same armature modifier. A second character or a floor may be among them: _figure looks for the
+    trunk at the limb's root only"""
+    picked = [o for o in context.selected_objects if o.type == 'MESH']
+    if len(picked) > 1 and own[0] in picked and not wide:
+        return picked
+    first = own[0]
+    seen = [o for o in context.view_layer.objects if o.type == 'MESH' and o.visible_get()]
+    top = first
+    # not up to an armature: Build parents a rigid piece to its bone, and the pieces still to be rigged are not under it
+    while top.parent is not None and top.parent.type != 'ARMATURE':
+        top = top.parent
+    found = []
+    if top != first and not wide:
+        family = set(top.children_recursive) | {top}
+        found = [o for o in seen if o in family]
+    if len(found) <= len(own):          # nothing but the limb under its parent
+        # one set, not one after the other: after a Build the limbs have the armature modifier and the trunk has not
+        rigs = {m.object for m in first.modifiers if m.type == 'ARMATURE' and m.object is not None}
+        colls = set(first.users_collection)
+        found = [o for o in seen if not colls.isdisjoint(o.users_collection)
+                 or any(m.type == 'ARMATURE' and m.object in rigs for m in o.modifiers)]
+    return found
+
+
+def _gathered(context, own, wide):
+    """_relatives of `own` -> (their names, the low corners of their boxes, the high corners) without `own` itself. Kept
+    while nothing changes: it walks every object of the scene, too much to do at each mouse move. Names, and the boxes
+    in arrays, because looking up thousands of objects by name at each mouse move is too much as well"""
+    from . import flat
+    key = (flat._count["update"], context.view_layer.as_pointer(), wide, tuple(o.session_uid for o in own))
+    kept = _family.get(wide)
+    if kept is None or kept[0] != key or flat._on_update not in bpy.app.handlers.depsgraph_update_post:
+        found = [o for o in _relatives(context, own, wide) if o not in own]
+        box = np.array([[tuple(o.matrix_world @ Vector(c)) for c in o.bound_box] for o in found]).reshape(-1, 8, 3)
+        kept = _family[wide] = (key, ([o.name for o in found], box.min(axis=1), box.max(axis=1)))
+    return kept[1]
+
+
+def _figure(context, rig, meshes, pts):
+    """None where the objects `meshes` hold more than the limb through `pts` (a character in one mesh: its own reading
+    stands). Else they are pieces of a figure, and its middle plane is -> dict(across(point): the mirrored point,
+    normal: the plane's normal in armature space where the figure is turned, else None, middle: the armature X of the
+    plane, pieces: the names of the figure's meshes, known: False where it does not tell which side the limb is on: no
+    trunk, so the armature's X = 0 is taken, or no limb across the plane to confirm it).
+
+    The middle, in order of trust: a spine that waits or is built near the limb; the trunk, which is the largest other
+    object at the limb's root; of several the first whose mirrored side has something where the limb would be. The
+    trunk's own turn may be the figure's, or say nothing (a barrel turned about itself): then the armature's X is
+    tried"""
+    own = _own_of([o for o in meshes if o.type == 'MESH'], pts)
+    if not own or len(pts) < 2 or not _is_piece(own, pts):
+        return None
+    pts = [Vector(q) for q in pts]
+    length = _length(pts)
+    spines = [s for s in (A.parts() if rig == A.rig_of() else ())
+              if _is_trunk(s["variant"], s.get("defn") or {})
+              and min((s["pos"][n] - pts[0]).length for n in s["joint_names"]) <= length]
+    # the root first; near a wall, or on an arm alone at its torso, the limb may have been read from its other end
+    ends = [np.array(tuple(pts[i])) for i in (0, -1)]
+    for wide in (False, True):          # under the limb's own parent there may be no more than the limb
+        names, lo, hi = _gathered(context, own, wide)
+        size = hi - lo
+        # no floor or backdrop
+        fits = (size.max(axis=1) <= PIECE_LONGEST * length) & (size.min(axis=1) > PIECE_FLAT * size.max(axis=1))
+        gap = np.array([np.linalg.norm(np.maximum(np.maximum(lo - e, e - hi), 0.0), axis=1) for e in ends])
+        trunks = []
+        for i in np.nonzero(fits & (gap.min(axis=0) <= TRUNK_REACH * length))[0]:
+            o = bpy.data.objects.get(names[i])
+            # not the next segment of the same limb (a hand, a forearm)
+            if o is not None and _share_along([o], pts) < PIECE_SHARE:
+                trunks.append((bool(gap[0][i] <= TRUNK_REACH * length), float(size[i].prod()), o.name, o))
+        # a hand at the limb's other end is no reason to stop looking for the trunk
+        if spines or any(t[0] for t in trunks):
+            break
+    if not trunks and not spines and len(own) == 1 and _holds_both(context, rig, own, pts):
+        return None          # both arms in one object and no body there: its own box tells the middle
+    if len(own) < sum(o.type == 'MESH' for o in meshes) and not trunks:
+        return None          # read from a group, and nothing tells how the figure is turned better than the group
+    pieces = {o.name for o in own} | {names[i] for i in np.nonzero(fits)[0]}
+
+    def plane(trunk, straight=False):
+        normal = model_across(rig, [trunk]) if trunk is not None and not straight else None
+        frame = trunk.matrix_world.copy() if normal is not None else rig.matrix_world.copy()
+        inv = frame.inverted()
+        if spines:
+            x = [(inv @ q).x for q in (spines[0]["pos"][n] for n in spines[0]["joint_names"])]
+            centre = sum(x) / len(x)
+        elif trunk is not None:
+            x = [(inv @ trunk.matrix_world @ Vector(c)).x for c in trunk.bound_box]
+            centre = (min(x) + max(x)) / 2
+        else:
+            centre = 0.0
+
+        def across(point):
+            local = inv @ Vector(point)
+            local.x = 2.0 * centre - local.x
+            return frame @ local
+
+        middle = centre if normal is None and abs(centre) > 0.02 * length else 0.0
+        return dict(across=across, normal=normal, middle=middle, pieces=pieces, known=trunk is not None or bool(spines))
+
+    trunks = [t[-1] for t in sorted(trunks, key=lambda t: t[:3], reverse=True)[:4]]
+    planes = [(plane(o), o) for o in trunks] or [(plane(None), None)]
+    planes += [(plane(o, True), o) for found, o in planes if found["normal"] is not None]
+    limb_ = dict(state=dict(targets=[o.name for o in own]), pos=dict(enumerate(pts)), joint_names=range(len(pts)))
+    # first the trunk itself does not confirm its plane: across a wrong one the limb often lies inside the trunk
+    for strict in (True, False):
+        for found, trunk in planes:
+            there = [found["across"](q) for q in pts]
+            # only the pieces about there: asking every mesh costs milliseconds at each mouse move
+            q = np.array([tuple(v) for v in there])[:, None]
+            about = fits & np.all((lo - length / 2 <= q) & (q <= hi + length / 2), axis=2).any(axis=0)
+            near = [o for o in (bpy.data.objects.get(names[i]) for i in np.nonzero(about)[0]) if o is not None
+                    and not (strict and o in (trunk, *trunks[:1]))]
+            if near and _on_mesh(context, limb_, there, near):
+                return found
+    # nothing confirms the turn of the trunk
+    found = planes[0][0]
+    found["known"] = found["known"] and found["normal"] is None
+    return found
+
+
+def _figure_partner(context, p, defn, figure):
+    """the other side's limb of a figure of separate objects, read from its pieces as a drop there would be -> state or
+    None. No plain mirror stands in: where nothing is read the kit cannot tell, and a twin is not guessed"""
+    across = figure["across"]
+    own = [p["pos"][n] for n in p["joint_names"]]
+    goal = [across(q) for q in own]
+    ray = (p.get("state") or {}).get("ray")
+    look = Vector(ray[1]) if ray else Vector((0.0, 1.0, 0.0))
+    direction = (across(own[0] + look) - across(own[0])).normalized()
+    found = _read_at(context, defn, p["variant"], goal, direction, figure["pieces"],
+                     across(ray[0]) if ray else None)
+    return found[1] if found is not None and not _same_limb(found[1], p) else None
+
+
 def preview_points(context, rig, meshes, pts, radius):
     """where the drop preview shows the other side of the limb `pts`"""
+    figure = _figure(context, rig, meshes, pts)
+    if figure is not None:
+        return [figure["across"](q) for q in pts]
     if model_across(rig, meshes) is not None:
         across = _object_mirror(rig, meshes, pts)
         there = [across(q) for q in pts]
@@ -756,6 +1043,20 @@ def _same_limb(state, p):
     return there < 0.05 * _length(own) * len(own)
 
 
+def _figure_side(p, figure):
+    """L or R of a new limb on a figure of pieces, told by the figure's middle: the drop could only look at the limb's
+    own object"""
+    if p["kind"] != "new" or p.get("side") not in ("L", "R") or not figure["known"]:
+        return
+    root = p["pos"][p["joint_names"][0]]
+    way = root - figure["across"](root)
+    normal = Vector(figure["normal"]) if figure["normal"] is not None else Vector((1.0, 0.0, 0.0))
+    side = "L" if way.dot(A.rig_of().matrix_world.to_3x3() @ normal) > 0.0 else "R"
+    if side != p["side"]:
+        p["side"], p["side_set"], p["label"] = side, True, A.part_label(p["variant"], side)
+        A.unique_label(p)
+
+
 def partner_for(context, rig, p):
     """the unbuilt asset for the other side of `p` (a new drop, or a built asset for Mirror to Other Side)
     -> (part or None, words why none)"""
@@ -767,25 +1068,41 @@ def partner_for(context, rig, p):
     if _is_trunk(p["variant"], defn):
         return None, ""
     flat_part = p.get("model") is not None or p.get("flat_plane") is not None
-    if not flat_part:
+    own = [p["pos"][n] for n in p["joint_names"]]
+    # a limb that is an object of its own: the figure's middle comes from the other pieces (flat ones: flat*.py)
+    figure = None if flat_part else _figure(context, rig, _meshes_of(p), own)
+    if figure is not None:
+        if figure["known"]:
+            p.pop("across", None)          # the drop took the turn of the limb's object for the figure's
+        if figure["normal"] is not None:
+            p["across"] = figure["normal"]
+        _figure_side(p, figure)
+    elif not flat_part:
         # a new pair finds its plane anew; a built asset that has none yet gets the model's normal
         normal = (p.get("across") or model_across(rig, _meshes_of(p)) or ())[:3]
         if normal:
             p["across"] = tuple(normal)
-    own = [p["pos"][n] for n in p["joint_names"]]
-    if p.get("model") is not None:
+    if figure is not None:
+        middle = figure["middle"]
+    elif p.get("model") is not None:
         middle = centre_of(rig, p["model"])
         middle = middle if abs(middle) > 0.02 * _length(own) else 0.0
     else:
         middle = model_middle(rig, _meshes_of(p), own)
-    if not flat_part and is_middle(rig, p, middle):
+    if figure is not None:
+        on_middle = max((figure["across"](q) - q).length for q in own) <= 2 * MIDDLE_SHARE * _length(own)
+    else:
+        on_middle = not flat_part and is_middle(rig, p, middle)
+    if on_middle:
         return None, rpt_("%s is on the model's middle: it has no other side") % p["label"]
     # where the object's box is not the middle of the body the limb is on, the armature's X = 0 says nothing either
-    one_body = (not flat_part and model_across(rig, _meshes_of(p)) is None
+    one_body = (figure is None and not flat_part and model_across(rig, _meshes_of(p)) is None
                 and body_middle(rig, rig.matrix_world, _meshes_of(p), own) is not None)
     pts = [reflect(rig, q, middle if one_body else 0.0) for q in own]
     there = [pts[0], reflect(rig, own[0], middle)]
-    if not flat_part and _is_turned(rig, _meshes_of(p)):
+    if figure is not None:
+        there = [figure["across"](own[0])]
+    elif not flat_part and _is_turned(rig, _meshes_of(p)):
         there.append(_object_mirror(rig, _meshes_of(p), own)(own[0]))
     for o in A.parts():          # an asset that is there already on the other side is not doubled
         if (o is not p and o["variant"] == p["variant"] and o["side"] == _other_side(p["side"])
@@ -805,9 +1122,18 @@ def partner_for(context, rig, p):
     # beside the middle the plain mirror misses the limb, so it is read from the mesh there; a flat limb needs its
     # pieces read in any case
     # on a model turned against the armature the mirrored limb is where the object's own mirror puts it
-    state = None if flat_part else _turned(context, rig, p, defn, middle)
+    state = None if flat_part or figure is not None else _turned(context, rig, p, defn, middle)
     turned = state is not None and not _same_limb(state, p)
-    if not turned:
+    if figure is not None:
+        state = _figure_partner(context, p, defn, figure)
+        turned = state is not None and figure["normal"] is not None
+        if state is None:
+            note = rpt_("%s not mirrored: no limb found on the other side") % p["label"]
+            p["mirror_note"] = note
+            return None, note
+        if figure["normal"] is None:
+            p.pop("across", None)
+    elif not turned:
         state = _fitted(context, rig, p, defn, middle, one_body) if middle or flat_part else None
         if state is None and not flat_part and not one_body and not _on_mesh(context, p, pts):
             # a model that is not alike on both sides, one arm lower than the other: a limb read near the mirror
@@ -889,6 +1215,11 @@ def pair_built(rig):
             places = [reflect(rig, pts[0], c) for c in centres]
             if p.get("flat_plane") is None and _is_turned(rig, meshes):
                 places.append(_object_mirror(rig, meshes, pts)(pts[0]))
+            # a figure of pieces beside the armature's middle: its own middle, not that of the limb's object
+            figure = _figure(bpy.context, rig, meshes, pts) if p.get("flat_plane") is None else None
+            if figure is not None:
+                places = [places[0], figure["across"](pts[0])]
+                centres = [0.0, figure["middle"]]
             # the stored plane holds also after the mesh was moved
             places += [mirrored(rig, pts[0], a["across"]) for a in (p, q) if len(a.get("across") or ()) > 3]
             for place in places:
