@@ -2933,6 +2933,14 @@ void tick(bContext *C)
     path_end = path_start + r.settings.max_frames - 1;
   }
 
+  /* A time slip can carry the held key out of the shown frames (#Settings::path_range, Max Frames,
+   * a preview range): the window grows to it until the release, or its point and frame label would
+   * leave the view with the button still down. */
+  if (r.hold.active) {
+    path_start = std::min(path_start, r.hold.ref.frame);
+    path_end = std::max(path_end, r.hold.ref.frame);
+  }
+
   uint64_t signature = hash_mix(scene->id.session_uid, uint64_t(uint32_t(path_start)));
   signature = hash_mix(signature, uint64_t(uint32_t(path_end)));
   Vector<int> dead;
