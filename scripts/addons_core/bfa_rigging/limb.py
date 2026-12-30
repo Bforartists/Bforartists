@@ -25,6 +25,7 @@ face. Steps:
 find_trunk reads the trunk (spine asset) the same way, with limits of its own.
 Pure functions and a cache class, no UI, no GPU. World space at the interface, local space inside.
 """
+import heapq
 import math
 import time
 import numpy as np
@@ -60,6 +61,17 @@ SAME_BODY_AXIS = 0.15
 BODY_MIN_DEPTH = 0.08
 # a body among several is at least this tall against the tallest one (a child beside an adult; no prop)
 BODY_MIN_HEIGHT = 0.45
+# A limb on its own (the arms of a jointed figure in one object) is no body: a tube, at least this many times longer
+# than thick, both measured along the surface so that a bent one counts the same ...
+LIMB_MIN_SLENDER = 3.5
+# (one of two pieces, a forearm after its upper arm, may be this stout; a torso is stouter)
+LIMB_MIN_SLENDER_PART = 3.0
+# ... with no more than this share of its vertices on side branches (fingers, a heel). A body as slender has its other
+# leg and its arms there
+LIMB_MAX_BRANCHED = 0.1
+# beside a body with branches, a tube this long against it is no limb of a body but a thing of its own (a column, a
+# staff), and stays what it was taken for: a second body, the first then measured by itself
+LIMB_MAX_OF_BODY = 0.65
 # the proxy of a mesh with several bodies gets the vertices of one body for each, up to this many
 MAX_PROXY_BODIES = 4
 
@@ -100,6 +112,92 @@ def _near(a, b, gap):
     ka, kb = np.unique(ca @ step), cb @ step
     around = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]) @ step
     return bool(np.isin((kb[:, None] + around).ravel(), ka).any())
+
+
+def _shape(co, edges):
+    """
+    (slenderness, branched share) of one connected piece, its edges numbered within it: the length along the surface from
+    one tip against the thickness of the slices cut at equal distances from it, and the share of the vertices that lie
+    beside the largest part of their slice
+    """
+    n = len(co)
+    length = np.linalg.norm(co[edges[:, 0]] - co[edges[:, 1]], axis=1)
+    adj = [[] for _ in range(n)]
+    for (a, b), d in zip(edges.tolist(), length.tolist()):
+        adj[a].append((b, d))
+        adj[b].append((a, d))
+    # from the point farthest from the middle: the tip of a limb
+    end = int(((co - co.mean(axis=0)) ** 2).sum(axis=1).argmax())
+    start = [np.inf] * n
+    start[end] = 0.0
+    todo = [(0.0, end)]
+    while todo:
+        d, v = heapq.heappop(todo)
+        if d > start[v]:
+            continue
+        for w, step in adj[v]:
+            if d + step < start[w]:
+                start[w] = d + step
+                heapq.heappush(todo, (d + step, w))
+    start = np.array(start)
+    long = float(start.max())
+    # a slice narrower than two edges would fall apart by itself
+    width = max(long / 20, 2.0 * float(np.median(length)), 1e-12)
+    level = (start / width).astype(np.int64)
+    part = _pieces(n, edges[level[edges[:, 0]] == level[edges[:, 1]]])
+    size = np.bincount(part)
+    at = np.zeros(len(size), np.int64)
+    at[part] = level
+    largest = np.zeros(int(level.max()) + 1, np.int64)
+    np.maximum.at(largest, at, size)
+    middle = np.stack([np.bincount(part, co[:, k]) for k in range(3)], axis=1) / size[:, None]
+    radius = np.bincount(part, np.linalg.norm(co - middle[part], axis=1)) / size
+    thick = 2.0 * float(np.median(radius[part]))
+    return long / max(thick, 1e-12), 1.0 - float(largest.sum()) / n
+
+
+def _has_legs(g, lows, highs, size):
+    """
+    True for a jointed figure, each piece of which may well be a tube: two long pieces of the group stand side by side,
+    as legs do, and it has a third (a torso). The pieces of one limb follow each other, a sleeve lies around its arm
+    """
+    large = g[size[g] >= 0.3 * size[g].max()]
+    if len(large) < 3:
+        return False
+    for n, i in enumerate(large):
+        for j in large[n + 1:]:
+            along = np.argmax(highs[i] - lows[i])
+            both = np.minimum(highs[i], highs[j]) - np.maximum(lows[i], lows[j])
+            if both[along] >= 0.5 * max(size[i], size[j]) and both.min() < 0.0:
+                return True
+    return False
+
+
+def _without_limbs(groups, co, edges, verts, lows, highs, size):
+    """
+    The groups of pieces (`verts`: the vertices of each piece; `lows`, `highs`: its box) that are no limbs on their own:
+    a group is one when all its large pieces are, and no two of them are legs
+    """
+    limbs, longest, body = [], [], 0.0
+    for g in groups:
+        longest.append(size[g].max())
+        if _has_legs(g, lows, highs, size):
+            limbs.append(False)
+            body = max(body, (highs[g].max(axis=0) - lows[g].min(axis=0)).max())
+            continue
+        shapes = []
+        for i in g[size[g] >= 0.5 * longest[-1]]:
+            v = np.sort(verts[i])
+            shapes.append(_shape(co[v], np.searchsorted(v, edges[np.isin(edges[:, 0], v)])))
+        slender, branched = zip(*shapes)
+        limbs.append(max(slender) >= LIMB_MIN_SLENDER and min(slender) >= LIMB_MIN_SLENDER_PART
+                     and max(branched) <= LIMB_MAX_BRANCHED)
+        if max(branched) > LIMB_MAX_BRANCHED:
+            body = max(body, longest[-1])
+    limbs = [limb and (body == 0.0 or long < LIMB_MAX_OF_BODY * body) for limb, long in zip(limbs, longest)]
+    # what is short against the limbs beside it belongs to them: the loose hands of two arms
+    least = BODY_MIN_HEIGHT * max((long for limb, long in zip(limbs, longest) if limb), default=0.0)
+    return [g for g, limb, long in zip(groups, limbs, longest) if not limb and long >= least]
 
 
 def _bodies(co, world, edges):
@@ -162,6 +260,9 @@ def _bodies(co, world, edges):
                 n = -1          # it may reach another one now
                 break
         n += 1
+    # asked last and only of an object that would hold several: what is a limb and no more is not one of them
+    if len(bodies) > 1:
+        bodies = _without_limbs(bodies, co, edges, verts, lows, highs, size)
     if len(bodies) < 2:
         return None
     box = [(lows[g].min(axis=0), highs[g].max(axis=0)) for g in bodies]
@@ -239,8 +340,12 @@ class LimbCache:
             if found is not None:
                 # the proxy's vertices are counted for one body: shared out, each would be measured coarser than alone
                 target = P.TARGET_VERTS * min(len(found[1]), MAX_PROXY_BODIES)
-                pr = P.build(depsgraph, obj, real_bvh=real_bvh, target=target)
-                co, tri = pr["co"], pr["tris"]
+                finer = P.build(depsgraph, obj, real_bvh=real_bvh, target=target)
+                found = _bodies(finer["co"], finer["co"] @ (M3 / self.scale).T, _edges_of(finer["tris"]))
+                # looked at closer, thin parts may show that these are limbs: the mesh is then measured as any other
+                if found is not None:
+                    pr = finer
+                    co, tri = pr["co"], pr["tris"]
             nt = len(tri)
             # every proxy triangle is its own "polygon": nearest_face gives a face index
             tp = np.arange(nt, dtype=np.int32)
@@ -281,7 +386,8 @@ class LimbCache:
         self.size_scale = _size_of(ext)
         self.xmid = float(np.median(self.co[:, 0]))
         self.body_of, self.bodies = None, ()
-        found = _bodies(self.co, self.co @ (M3 / self.scale).T, self.edges)
+        if not self.is_proxy:           # a proxy was asked above
+            found = _bodies(self.co, self.co @ (M3 / self.scale).T, self.edges)
         if found is not None:
             self.body_of, masks = found
             self.bodies = [(_size_of(float(np.ptp(self.co[m], axis=0).max()) * self.scale),

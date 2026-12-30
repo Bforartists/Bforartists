@@ -406,6 +406,106 @@ def capsule(name, a, b, ra, rb, rings=24, steps=12):
     return ob
 
 
+def tubes(*parts):
+    """one object of separate tapered tubes (end, end, radius, radius) -> as scene_parts gives"""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bm = bmesh.new()
+    for part in parts:
+        piece = capsule("piece", *part)
+        bm.from_mesh(piece.data)
+        bpy.data.objects.remove(piece)
+    body = bpy.data.objects.new("limbs", bpy.data.meshes.new("limbs"))
+    bm.to_mesh(body.data)
+    bm.free()
+    bpy.context.scene.collection.objects.link(body)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    return body, dg, limb.LimbCache(dg, body)
+
+
+@section
+def limbs_only():
+    """an object that holds limbs and no body is measured whole: the arms of a jointed figure joined in one object"""
+    arms = [((s * 0.28, 0.0, 1.42), (s * 0.88, 0.0, 1.42), 0.055, 0.032) for s in (1, -1)]
+    legs = [((s * 0.11, 0.0, 0.9), (s * 0.11, 0.0, 0.09), 0.08, 0.045) for s in (1, -1)]
+    head = [((0.0, 0.0, 1.62), (0.0, 0.0, 1.66), 0.11, 0.11)]
+    bent = [p for s in (1, -1) for p in (((s * 0.3, 0.0, 1.4), (s * 0.6, 0.0, 1.4), 0.05, 0.045),
+                                         ((s * 0.6, 0.0, 1.4), (s * 0.6, -0.3, 1.4), 0.045, 0.032))]
+    for tag, parts in (("both arms", arms), ("both legs", legs), ("four limbs", arms + legs),
+                       ("four limbs and a head", arms + legs + head), ("two bent arms", bent)):
+        _body, _dg, cache = tubes(*parts)
+        ext = float((cache.co.max(axis=0) - cache.co.min(axis=0)).max())
+        whole = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else ext / 1.8
+        got = size_at(cache, Vector(parts[0][0]).lerp(Vector(parts[0][1]), 0.5))
+        check(tag + ": the size of the whole mesh", abs(got - whole) < 1e-9 and not cache.bodies, got=got,
+              whole=whole, bodies=cache.bodies)
+    # the joints the arm has at the size of the whole object, 1.0
+    want = dict(shoulder=(0.2872, 0.0, 1.4197), elbow=(0.5128, 0.0104, 1.4199), wrist=(0.7012, 0.0, 1.42),
+                hand_tip=(0.8614, 0.0, 1.42))
+    _body, dg, cache = tubes(*arms)
+    r = find(cache, dg, Vector((0.45, 0.0, 1.42)), part="arm")
+    off = {n: round((p - Vector(want[n])).length * 1000, 1) for n, p, _s in r["joints"]}
+    check("both arms in one object: an arm is read as of the whole", r["ok"] and len(off) == 4
+          and max(off.values()) <= TOL_PINNED * 1000, reason=r["reason"], mm=off)
+    # a column as tall as the figure beside it is no limb of it: the figure is still measured by itself
+    _body, _dg, cache = joined(pieces=[((1.4, -0.15, 0.0), (1.7, 0.15, 2.5))])
+    got = size_at(cache, Vector((0.0, 0.0, 1.2)))
+    check("a column beside one figure: the figure's own size", got == 1.0, got=got, bodies=cache.bodies)
+    # two figures with their arms down are slender too, and are bodies: a second leg and the arms branch off
+    figure = [((0.0, 0.0, 0.92), (0.0, 0.0, 1.42), 0.063, 0.077), ((0.0, 0.0, 1.4), (0.0, 0.0, 1.66), 0.06, 0.08)]
+    for s in (1, -1):
+        figure.append(((s * 0.07, 0.0, 0.95), (s * 0.1, 0.0, 0.05), 0.045, 0.028))
+        figure.append(((s * 0.1, 0.0, 1.38), (s * 0.24, 0.0, 0.75), 0.028, 0.02))
+    body, _dg, _cache = tubes(*figure)
+    body.data.remesh_voxel_size = 0.012          # one skin
+    bpy.context.view_layer.objects.active = body
+    body.select_set(True)
+    bpy.ops.object.voxel_remesh()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    made = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])["geom"]
+    bmesh.ops.translate(bm, verts=[v for v in made if isinstance(v, bmesh.types.BMVert)], vec=(1.5, 0.0, 0.0))
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    cache = limb.LimbCache(bpy.context.evaluated_depsgraph_get(), body)
+    check("two very slim figures, arms down: two bodies", len(cache.bodies) == 2, bodies=cache.bodies)
+    # two jointed figures, every piece a tube: the arms go through the torso, or the torso is short or slim
+    for tag, low, wide, inner in (("arms through the torso", 0.93, 0.13, 0.05), ("short torso", 0.98, 0.09, 0.2),
+                                  ("slim torso", 0.93, 0.07, 0.18)):
+        parts = []
+        for x in (0.0, 2.6):
+            parts.append(((x, 0.0, low + wide), (x, 0.0, 1.42 - wide * 0.5), wide, wide))
+            for s in (1, -1):
+                parts.append(((x + s * 0.1, 0.0, low - 0.1), (x + s * 0.1, 0.0, 0.06), 0.055, 0.04))
+                parts.append(((x + s * inner, 0.0, 1.36), (x + s * 0.8, 0.0, 1.36), 0.05, 0.032))
+        _body, _dg, cache = tubes(*parts)
+        check("two jointed figures, %s: two bodies" % tag, len(cache.bodies) == 2, bodies=cache.bodies)
+    # arms that hang and legs, each of two stout pieces with a gap between them
+    stout = []
+    for s in (1, -1):
+        stout += [((s * 0.27, 0.0, 1.4), (s * 0.33, 0.0, 1.17), 0.05, 0.042),
+                  ((s * 0.38, 0.0, 0.97), (s * 0.44, 0.0, 0.74), 0.042, 0.032),
+                  ((s * 0.1, 0.0, 0.86), (s * 0.1, 0.0, 0.53), 0.065, 0.055),
+                  ((s * 0.1, 0.0, 0.4), (s * 0.1, 0.0, 0.06), 0.055, 0.04)]
+    _body, _dg, cache = tubes(*stout)
+    check("four limbs of two pieces each: no bodies", not cache.bodies, bodies=cache.bodies)
+    # an arm in a sleeve and a glove has long pieces beside each other too: one lies around the other
+    dressed = []
+    for s in (1, -1):
+        dressed += [((s * 0.28, 0.0, 1.42), (s * 0.82, 0.0, 1.42), 0.05, 0.03),
+                    ((s * 0.3, 0.0, 1.42), (s * 0.7, 0.0, 1.42), 0.075, 0.055),
+                    ((s * 0.88, 0.0, 1.42), (s * 1.0, 0.0, 1.42), 0.045, 0.045)]
+    _body, _dg, cache = tubes(*dressed)
+    check("two arms with sleeves and gloves: no bodies", not cache.bodies, bodies=cache.bodies)
+    # loose limbs beside two bodies are none of them
+    _body, _dg, cache = joined(copies=[(2.0, 0.0, 1.0)], pieces=[((x - 0.05, -0.05, 0.0), (x + 0.05, 0.05, 0.9))
+                                                                  for x in (-1.3, 3.3)])
+    check("two bodies and two loose legs: two bodies", len(cache.bodies) == 2
+          and all(size == 1.0 for size, _xmid in cache.bodies), bodies=cache.bodies)
+
+
 @section
 def guesses():
     body = K.open_body3d()
