@@ -473,7 +473,8 @@ struct Drag {
   bool lock_local = false;
   /** False when the cache had no pose for the frame: "local" then is the global lock. */
   bool has_local = false;
-  /** The precision key is held (#precision_key_event), and which key it was, to see its release. */
+  /** The precision key is held (#precision_key_event), and which key it was, to see its release.
+   */
   bool precision = false;
   wmEventType precision_key = EVENT_NONE;
   /** The mouse as it came in, and as the move takes it: the same until precision slows it. */
@@ -581,8 +582,9 @@ float3 lock_apply(const RegionView3D &rv3d, const Drag &drag, const float3 &delt
    * is somewhere else: beside the line it drifts away from the mouse, on a steep axis it can even
    * go the other way.
    *
-   * \a across is the normal of the plane through the eye and the axis, \a on_screen the direction of
-   * the axis as it looks in the view. Seen exactly end on there is none, that is handled below. */
+   * \a across is the normal of the plane through the eye and the axis, \a on_screen the direction
+   * of the axis as it looks in the view. Seen exactly end on there is none, that is handled below.
+   */
   const float3 across = math::cross(view_ray(drag.start), axis);
   const float3 on_screen = math::normalize(math::cross(across, view_z));
   const float3 target = drag.start + (math::length_squared(on_screen) > 0.0f ?
@@ -810,7 +812,8 @@ constexpr wmEventType LOCK_FALLBACK_KEYS[3] = {EVT_XKEY, EVT_YKEY, EVT_ZKEY};
  * key for keeps X, Y or Z, with Shift or Alt for the plane. */
 const LockAction *lock_key_pressed(const bContext *C, const wmEvent *event)
 {
-  if (event->val != KM_PRESS || (event->flag & WM_EVENT_IS_REPEAT)) {
+  /* A release too: the user's map can lock on release, #WM_event_match then looks at the value. */
+  if (!ELEM(event->val, KM_PRESS, KM_RELEASE) || (event->flag & WM_EVENT_IS_REPEAT)) {
     return nullptr;
   }
   const wmKeyMap *map = move_modal_map(C);
@@ -822,7 +825,8 @@ const LockAction *lock_key_pressed(const bContext *C, const wmEvent *event)
         return &action;
       }
     }
-    if (items.is_empty() && event->type == LOCK_FALLBACK_KEYS[action.axis] &&
+    if (items.is_empty() && event->val == KM_PRESS &&
+        event->type == LOCK_FALLBACK_KEYS[action.axis] &&
         !(event->modifier & (KM_CTRL | KM_OSKEY)) &&
         action.plane == ((event->modifier & (KM_SHIFT | KM_ALT)) != 0))
     {
@@ -917,6 +921,15 @@ std::string lock_status(const Drag &drag)
                                                   IFACE_("Locked to the global {} plane")) :
                                          (local ? IFACE_("Locked to the local {} axis") :
                                                   IFACE_("Locked to the global {} axis"));
+  /* A bone that only rotates has its tip on a sphere: the lock steers where it aims, it can't
+   * hold the tip on the axis. Don't call that locked. */
+  if (edit_point_aims(*drag.session)) {
+    format = drag.lock_plane ?
+                 (local ? IFACE_("Aiming along the local {} plane, rotation can't stay on it") :
+                          IFACE_("Aiming along the global {} plane, rotation can't stay on it")) :
+                 (local ? IFACE_("Aiming along the local {} axis, rotation can't stay on it") :
+                          IFACE_("Aiming along the global {} axis, rotation can't stay on it"));
+  }
   return fmt::format(fmt::runtime(format),
                      drag.lock_plane ? plane_names[drag.lock_axis] : axis_names[drag.lock_axis]);
 }
