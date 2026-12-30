@@ -185946,3 +185946,23 @@ msgstr "Największa liczba klatek ścieżki pokazywanych naraz. Dłuższy zakres
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Widok ruchu: wyświetlane klatki: {} z {} (Maks. klatek)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Ograniczono do lokalnej płaszczyzny {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Ograniczono do globalnej płaszczyzny {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Ograniczono do lokalnej osi {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Ograniczono do globalnej osi {}"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: ogranicz do osi, z Shift do płaszczyzny"

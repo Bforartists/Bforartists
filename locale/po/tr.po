@@ -138863,3 +138863,23 @@ msgstr "Bir yolun aynı anda gösterilen en fazla kare sayısı. Daha uzun aral�
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Hareket Görünümü: {} / {} kare gösteriliyor (En Fazla Kare)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Yerel {} düzlemine kilitli"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Genel {} düzlemine kilitli"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Yerel {} eksenine kilitli"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Genel {} eksenine kilitli"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: bir eksene kilitle, Shift ile bir düzleme"

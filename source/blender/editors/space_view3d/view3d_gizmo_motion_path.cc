@@ -401,6 +401,20 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
     draw_lines(feedback->guide, 4.0f * line_scale(), color, true);
   }
 
+  /* The locked axis or plane of a move, through the point where the drag began. */
+  if (feedback && !feedback->lock_dirs.is_empty()) {
+    const RegionView3D *rv3d = CTX_wm_region_view3d(C);
+    /* Long enough to leave the view on both sides at any zoom. */
+    const float reach = std::max(rv3d ? rv3d->dist * 20.0f : 0.0f, 100.0f);
+    for (const int i : feedback->lock_dirs.index_range()) {
+      ui::theme::get_color_4fv(TH_AXIS_X + feedback->lock_axis[i], color);
+      color[3] = 1.0f;
+      const float3 line[2] = {feedback->lock_origin - feedback->lock_dirs[i] * reach,
+                              feedback->lock_origin + feedback->lock_dirs[i] * reach};
+      draw_lines(Span(line, 2), 1.5f * line_scale(), color, false);
+    }
+  }
+
   /* The sizes of curve Edit Mode, as the overlay engine computes them. */
   const float handle_width = std::max(1.0f, ui::theme::get_value_f(TH_EDGE_WIDTH)) * line_scale();
   const float handle_size = 2.0f * U.pixelsize *

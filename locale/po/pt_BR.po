@@ -84642,3 +84642,23 @@ msgstr "Máximo de quadros de uma trajetória mostrados de uma vez. Um intervalo
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Visão de movimento: mostrando {} de {} quadros (Máx. de quadros)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Travado no plano {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Travado no plano {} global"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Travado no eixo {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Travado no eixo {} global"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: travar num eixo, com Shift num plano"

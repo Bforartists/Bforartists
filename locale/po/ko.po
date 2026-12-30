@@ -169413,3 +169413,23 @@ msgstr "한 번에 표시하는 경로의 최대 프레임 수입니다. 더 긴
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "모션 뷰: {}/{} 프레임 표시 중 (최대 프레임)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "로컬 {} 평면에 고정"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "전역 {} 평면에 고정"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "로컬 {} 축에 고정"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "전역 {} 축에 고정"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: 축에 고정, Shift와 함께 누르면 평면에 고정"

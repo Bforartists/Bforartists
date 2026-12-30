@@ -186048,3 +186048,23 @@ msgstr "Наибольшее число кадров траектории, по�
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Обзор движения: показано кадров: {} из {} (Макс. кадров)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Ограничено локальной плоскостью {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Ограничено глобальной плоскостью {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Ограничено локальной осью {}"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Ограничено глобальной осью {}"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: ограничить осью, с Shift плоскостью"

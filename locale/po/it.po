@@ -86864,3 +86864,23 @@ msgstr "Numero massimo di fotogrammi di un percorso mostrati insieme. Un interva
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Vista movimento: mostrati {} di {} fotogrammi (Fotogrammi max)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Vincolato al piano {} locale"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Vincolato al piano {} globale"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Vincolato all'asse {} locale"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Vincolato all'asse {} globale"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: vincola a un asse, con Maiusc a un piano"

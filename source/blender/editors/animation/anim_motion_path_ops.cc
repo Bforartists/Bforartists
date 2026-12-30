@@ -20,6 +20,12 @@
  * Emulate 3 Button Mouse with Alt) Ctrl+Shift slides instead. A drag on the line between two
  * points acts on the nearer one.
  *
+ * While a key point or handle is moved, X, Y and Z lock the move to that axis and Shift with them
+ * to the plane without it, as in the Move tool: the same key again switches from global to local
+ * and then removes the lock. The keys are read by the drag itself (like Esc), the transform system
+ * is not involved. Local is the orientation of the bone or object at the frame of the dragged
+ * point, as cached when the drag began: all dragged keys move by the same world vector.
+ *
  * Threading: main thread only. Undo: one step for a finished edit, none for a cancelled one or a
  * click that changes nothing.
  */
@@ -33,6 +39,8 @@
 
 #include "BLI_listbase.hh"
 #include "BLI_listbase_iterator.hh"
+#include "BLI_math_geom_c.hh"
+#include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
 
@@ -71,6 +79,7 @@
 #include "WM_toolsystem.hh"
 #include "WM_types.hh"
 
+#include "ED_anim_motion_cache.hh"
 #include "ED_armature.hh"
 #include "ED_object.hh"
 #include "ED_outliner.hh"
@@ -453,7 +462,103 @@ struct Drag {
   float3 start = float3(0.0f);
   /** The button that ends the drag when it is released: the keymap can use another one. */
   int launch_event = LEFTMOUSE;
+  /** Axis lock of a Move or Handle drag: -1 none, else 0, 1, 2 for X, Y, Z. */
+  int lock_axis = -1;
+  /** Locked to the plane without #lock_axis, not to the axis. */
+  bool lock_plane = false;
+  bool lock_local = false;
+  /** Orientation of the bone or object at the frame of the point, unit columns (zero where scaled
+   * to nothing: global then). */
+  float3x3 local = float3x3::identity();
 };
+
+/** The orientation of the path point of \a path at \a frame: of the bone or object, from the pose
+ * the cache holds. Identity when it holds none, then local is the same as global. */
+float3x3 local_orientation(const PathData &path, const int frame)
+{
+  const motion_cache::Handle cache{path.subject_id};
+  const motion_cache::PosePtr pose = motion_cache::frame_data(cache, frame).poses;
+  if (!pose) {
+    return float3x3::identity();
+  }
+  float4x4 matrix = pose->object_to_world;
+  if (!path.bone.empty()) {
+    const Vector<std::string> names = motion_cache::bone_names(cache);
+    const int bone = int(names.as_span().first_index_try(path.bone));
+    if (bone < 0 || bone >= pose->pose_mats.size()) {
+      return float3x3::identity();
+    }
+    matrix = matrix * pose->pose_mats[bone];
+  }
+  float3x3 result;
+  for (const int axis : IndexRange(3)) {
+    result[axis] = math::normalize(float3(matrix[axis]));
+  }
+  return result;
+}
+
+/** The three axes the lock of \a drag refers to, unit length. */
+float3x3 lock_orientation(const Drag &drag)
+{
+  float3x3 result = float3x3::identity();
+  if (drag.lock_local) {
+    for (const int axis : IndexRange(3)) {
+      if (math::length_squared(drag.local[axis]) > 0.5f) {
+        result[axis] = drag.local[axis];
+      }
+    }
+  }
+  return result;
+}
+
+/** A view ray this close to the locked axis, or to the locked plane, gives no usable projection:
+ * the cosine and sine of 5 degrees, the limit of the Move tool. */
+constexpr float LOCK_PARALLEL_COS = 0.9962f;
+constexpr float LOCK_PARALLEL_SIN = 0.0872f;
+
+/**
+ * The movement \a delta of the point from its start (in the plane that faces the view, so it is
+ * what the mouse did) held to the locked axis or plane, along the view ray through the mouse, with
+ * the public line and plane math that the transform constraints use.
+ */
+float3 lock_apply(const RegionView3D &rv3d, const Drag &drag, const float3 &delta)
+{
+  if (drag.lock_axis < 0 || math::length_squared(delta) == 0.0f) {
+    return delta;
+  }
+  const float3 target = drag.start + delta;
+  /* From the eye through the mouse, parallel to the view direction in an orthographic view. */
+  const float3 view_z = math::normalize(float3(rv3d.viewinv[2]));
+  const float3 ray = rv3d.is_persp ? math::normalize(target - float3(rv3d.viewinv[3])) : -view_z;
+  const float3x3 axes = lock_orientation(drag);
+  if (drag.lock_plane) {
+    const float3 normal = math::normalize(
+        math::cross(axes[(drag.lock_axis + 1) % 3], axes[(drag.lock_axis + 2) % 3]));
+    /* The plane seen edge-on: the ray would meet it far away, keep the movement in the plane. */
+    float factor = 0.0f;
+    if (std::abs(math::dot(ray, normal)) < LOCK_PARALLEL_SIN ||
+        !isect_ray_plane_v3_factor(target, ray, drag.start, normal, &factor))
+    {
+      return delta - normal * math::dot(delta, normal);
+    }
+    return delta + ray * factor;
+  }
+  const float3 axis = axes[drag.lock_axis];
+  if (std::abs(math::dot(axis, view_z)) > LOCK_PARALLEL_COS ||
+      std::abs(math::dot(axis, ray)) > LOCK_PARALLEL_COS)
+  {
+    /* Looking along the axis: the vertical movement of the mouse, squared, as the Move tool does.
+     * Up moves away. */
+    float factor = math::dot(math::normalize(float3(rv3d.viewinv[1])), delta) * 2.0f;
+    factor *= std::abs(factor);
+    return axis * -factor;
+  }
+  float along = 0.0f;
+  if (!isect_ray_ray_v3(drag.start, axis, target, ray, &along, nullptr) || !std::isfinite(along)) {
+    return float3(0.0f);
+  }
+  return axis * along;
+}
 
 const EnumPropertyItem edit_kind_items[] = {
     {int(EditKind::Move), "MOVE", 0, "Move", "Move the pose of the key"},
@@ -533,7 +638,8 @@ EditInput drag_input(bContext *C, const Drag &drag, const wmEvent *event)
     float from[3], to[3];
     ED_view3d_win_to_3d(v3d, region, drag.start, drag.press, from);
     ED_view3d_win_to_3d(v3d, region, drag.start, mval, to);
-    input.delta = float3(to) - float3(from);
+    const RegionView3D *rv3d = static_cast<const RegionView3D *>(region->regiondata);
+    input.delta = lock_apply(*rv3d, drag, float3(to) - float3(from));
     input.position = drag.start + input.delta;
     return input;
   }
@@ -572,12 +678,77 @@ void drag_end(bContext *C, wmOperator *op)
   ED_region_tag_redraw(CTX_wm_region(C));
 }
 
+/** Axis locks are for moving a point in space, not for timing drags. */
+bool drag_can_lock()
+{
+  const EditFeedback *feedback = edit_feedback_get();
+  return feedback && ELEM(feedback->kind, EditKind::Move, EditKind::Handle);
+}
+
+/** Hand the lines of the lock to the gizmo. */
+void lock_draw_update(Drag &drag)
+{
+  Vector<float3> directions;
+  Vector<int> axes;
+  if (drag.lock_axis >= 0) {
+    const float3x3 orientation = lock_orientation(drag);
+    for (const int axis : IndexRange(3)) {
+      if ((axis == drag.lock_axis) != drag.lock_plane) {
+        directions.append(orientation[axis]);
+        axes.append(axis);
+      }
+    }
+  }
+  edit_lock_set(*drag.session, drag.start, directions, axes);
+}
+
+/** X, Y, Z (with Shift: the plane) as in the Move tool: global, then local, then off. */
+void lock_toggle(Drag &drag, const int axis, const bool plane)
+{
+  if (drag.lock_axis != axis || drag.lock_plane != plane) {
+    drag.lock_axis = axis;
+    drag.lock_plane = plane;
+    drag.lock_local = false;
+  }
+  else if (!drag.lock_local) {
+    drag.lock_local = true;
+  }
+  else {
+    drag.lock_axis = -1;
+    drag.lock_local = false;
+  }
+  lock_draw_update(drag);
+}
+
+/** The lock for the status bar, empty without one. */
+std::string lock_status(const Drag &drag)
+{
+  if (drag.lock_axis < 0) {
+    return "";
+  }
+  static const char *const axis_names[3] = {"X", "Y", "Z"};
+  static const char *const plane_names[3] = {"YZ", "XZ", "XY"};
+  const char *format = drag.lock_plane ?
+                           (drag.lock_local ? IFACE_("Locked to the local {} plane") :
+                                              IFACE_("Locked to the global {} plane")) :
+                           (drag.lock_local ? IFACE_("Locked to the local {} axis") :
+                                              IFACE_("Locked to the global {} axis"));
+  return fmt::format(fmt::runtime(format),
+                     drag.lock_plane ? plane_names[drag.lock_axis] : axis_names[drag.lock_axis]);
+}
+
 void drag_status(bContext *C, const Drag &drag)
 {
-  const std::string text = fmt::format("{}  |  {}  |  {}",
-                                       edit_status(*drag.session),
-                                       IFACE_("Release to confirm, Esc or right mouse to cancel"),
-                                       IFACE_("Keys are written also with Auto Key off"));
+  std::string text = edit_status(*drag.session);
+  if (const std::string lock = lock_status(drag); !lock.empty()) {
+    text += "  |  " + lock;
+  }
+  if (drag_can_lock()) {
+    text += "  |  " + std::string(IFACE_("X, Y, Z: lock to an axis, with Shift to a plane"));
+  }
+  text += fmt::format("  |  {}  |  {}",
+                      IFACE_("Release to confirm, Esc or right mouse to cancel"),
+                      IFACE_("Keys are written also with Auto Key off"));
   ED_workspace_status_text(C, text.c_str());
 }
 
@@ -680,6 +851,7 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   drag->press = float2(press);
   drag->start = start;
   drag->launch_event = event->type;
+  drag->local = local_orientation(path, ref.frame);
   op->customdata = drag;
   edit_hold_set(ref, "");
   WM_event_add_modal_handler(C, op);
@@ -713,7 +885,16 @@ wmOperatorStatus edit_modal(bContext *C, wmOperator *op, const wmEvent *event)
     drag_end(C, op);
     return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
   }
-  if (event->type == MOUSEMOVE) {
+  /* Blender's own modal keys, read like Esc: single plain keys, and Shift for the plane. */
+  const bool lock_key = ELEM(event->type, EVT_XKEY, EVT_YKEY, EVT_ZKEY) &&
+                        event->val == KM_PRESS && !(event->flag & WM_EVENT_IS_REPEAT) &&
+                        !(event->modifier & (KM_CTRL | KM_ALT | KM_OSKEY)) && drag_can_lock();
+  if (lock_key) {
+    lock_toggle(drag,
+                event->type == EVT_XKEY ? 0 : (event->type == EVT_YKEY ? 1 : 2),
+                event->modifier & KM_SHIFT);
+  }
+  if (event->type == MOUSEMOVE || lock_key) {
     const EditInput input = drag_input(C, drag, event);
     edit_update(C, *drag.session, input);
     const EditFeedback *feedback = edit_feedback_get();

@@ -185982,3 +185982,23 @@ msgstr "Số khung tối đa của một đường được hiện cùng lúc. K
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Khung Xem Chuyển Động: đang hiện {} trên {} khung (Số Khung Tối Đa)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Khóa vào mặt phẳng {} cục bộ"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Khóa vào mặt phẳng {} toàn cục"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Khóa vào trục {} cục bộ"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Khóa vào trục {} toàn cục"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: khóa theo một trục, kèm Shift theo một mặt phẳng"

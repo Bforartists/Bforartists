@@ -35,6 +35,7 @@
 #include "BLI_function_ref.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
+#include "BLI_span.hh"
 #include "BLI_vector.hh"
 
 namespace blender {
@@ -209,8 +210,20 @@ struct EditFeedback {
   float frame_step = 1.0f;
   /** The pressed frame and its neighbouring keys, equal to it on a side without one. */
   int frame = 0, frame_prev = 0, frame_next = 0;
+  /** Move and Handle: the lines of a locked axis (one) or plane (two) through #lock_origin, the
+   * point as it was when the drag began. Empty without a lock. #lock_axis: 0, 1, 2 for the theme
+   * colour of X, Y and Z. */
+  float3 lock_origin = float3(0.0f);
+  Vector<float3> lock_dirs;
+  Vector<int> lock_axis;
 };
 const EditFeedback *edit_feedback_get();
+/** The lock the drag of \a session runs with, for drawing (#EditFeedback::lock_dirs). Empty spans
+ * take the lines away. */
+void edit_lock_set(EditSession &session,
+                   const float3 &origin,
+                   Span<float3> directions,
+                   Span<int> axes);
 
 /* Runtime hooks, anim_motion_view.cc. */
 

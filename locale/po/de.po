@@ -75877,3 +75877,23 @@ msgstr "Höchstzahl der gleichzeitig gezeigten Frames eines Pfads. Ein längerer
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Bewegungsansicht: {} von {} Frames werden angezeigt (Max. Frames)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Auf die lokale {}-Ebene beschränkt"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Auf die globale {}-Ebene beschränkt"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Auf die lokale {}-Achse beschränkt"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Auf die globale {}-Achse beschränkt"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X, Y, Z: auf eine Achse beschränken, mit Umschalt auf eine Ebene"

@@ -3173,6 +3173,16 @@ void edit_cancel(bContext *C, EditSession &session)
   notify_selection(C);
 }
 
+void edit_lock_set(EditSession &session,
+                   const float3 &origin,
+                   const Span<float3> directions,
+                   const Span<int> axes)
+{
+  session.feedback.lock_origin = origin;
+  session.feedback.lock_dirs = directions;
+  session.feedback.lock_axis = axes;
+}
+
 int edit_frame(const EditSession &session)
 {
   const int frame = session.targets.first().frame;

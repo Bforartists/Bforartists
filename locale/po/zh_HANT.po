@@ -116315,3 +116315,23 @@ msgstr "一次最多顯示的路徑影格數。更長的範圍僅顯示目前影
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "運動檢視：正在顯示 {} / {} 影格（最大影格數）"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "鎖定到局部 {} 平面"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "鎖定到全域 {} 平面"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "鎖定到局部 {} 軸"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "鎖定到全域 {} 軸"
+
+# BFA - machine translated, please review
+msgid "X, Y, Z: lock to an axis, with Shift to a plane"
+msgstr "X、Y、Z：鎖定到軸，加 Shift 鎖定到平面"
