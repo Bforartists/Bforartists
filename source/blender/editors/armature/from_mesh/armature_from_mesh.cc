@@ -134,6 +134,7 @@
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
 #include "../from_selection/from_selection.hh"
 #include "from_mesh_rig.hh"
+#include "from_mesh_squash.hh"
 
 namespace blender {
 
@@ -1547,6 +1548,7 @@ static bool clean_mesh(Main *bmain,
                        Object *ob,
                        Vector<Object *> &r_rigs,
                        const bool keep_world,
+                       Vector<Object *> &r_lattices,
                        const Set<const Object *> *restoring = nullptr)
 {
   if (!has_leftovers(bmain, ob)) {
@@ -1611,6 +1613,17 @@ static bool clean_mesh(Main *bmain,
   for (ModifierData *md : mods) {
     ed::object::modifier_remove(reports, bmain, scene, ob, md);
   }
+  /* BFA - Squash and Stretch (#7373): also of objects that follow by a bone parent. */
+  std::string squash_name;
+  if (ob->id.properties != nullptr) {
+    if (const IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, PROP_SQUASH_MODIFIER))
+    {
+      if (prop->type == IDP_STRING) {
+        squash_name = IDP_string_get(prop);
+      }
+    }
+  }
+  remove_squash_modifiers(bmain, scene, reports, *ob, armature, squash_name, r_lattices);
 
   if (mesh != nullptr && !shares_data_with_live_rig(bmain, ob)) {
     Vector<bDeformGroup *> groups;
@@ -1646,7 +1659,7 @@ static bool clean_mesh(Main *bmain,
   }
   remove_parent_props(*ob);
   if (ob->id.properties != nullptr) {
-    for (const char *name : {PROP_MODIFIER, PROP_ACTIVE, PROP_FOLLOWS}) {
+    for (const char *name : {PROP_MODIFIER, PROP_ACTIVE, PROP_FOLLOWS, PROP_SQUASH_MODIFIER}) {
       if (IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, name)) {
         IDP_FreeFromGroup(ob->id.properties, prop);
       }
@@ -1675,6 +1688,8 @@ static void delete_unused_rigs(Main *bmain,
     if (armature_in_use(bmain, armature)) {
       continue;
     }
+    /* BFA - Squash and Stretch (#7373): the lattice is a part of the rig. */
+    delete_squash_lattices(bmain, scene, armature);
     /* BFA - objects the user hung on the rig later (a prop on a bone, a controller) would jump
      * when the rig goes: they are unparented first and keep their place in the world, as the
      * pose is right now. A mesh the run rigged is not among them, its parent was given back. */
@@ -2947,6 +2962,33 @@ static const Object *larger_selected_mesh(const Depsgraph *depsgraph,
   return found;
 }
 
+/** BFA - Squash and Stretch (#7373): the deform bone that is an ancestor of every deform bone,
+ * else the root above them all, else empty. */
+static std::string common_bone(const Span<BoneSpec> bones)
+{
+  int common = -2;
+  for (const int i : bones.index_range()) {
+    if (bones[i].no_deform) {
+      continue;
+    }
+    if (common == -2) {
+      common = i;
+      continue;
+    }
+    /* Up from the common bone until it is above this one too. */
+    for (; common >= 0; common = bones[common].parent) {
+      int b = i;
+      while (b >= 0 && b != common) {
+        b = bones[b].parent;
+      }
+      if (b == common) {
+        break;
+      }
+    }
+  }
+  return common >= 0 ? bones[common].name : std::string();
+}
+
 static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
@@ -3432,7 +3474,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * goes on instead of asking for a Remove first. Objects whose rig still exists are skipped, so
    * there is no rig to delete here, and nothing moves in world space. */
   {
-    Vector<Object *> no_rigs;
+    Vector<Object *> no_rigs, old_lattices;
     Vector<Object *> leftovers = {body};
     for (Object *ob : others) {
       if (ID_IS_EDITABLE(&ob->id) && !has_live_rig(*bmain, *ob)) {
@@ -3445,8 +3487,9 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
     }
     for (Object *ob : leftovers) {
-      cleaned += clean_mesh(bmain, scene, depsgraph, op->reports, ob, no_rigs, true);
+      cleaned += clean_mesh(bmain, scene, depsgraph, op->reports, ob, no_rigs, true, old_lattices);
     }
+    delete_unused_squash_lattices(bmain, scene, old_lattices);
     if (cleaned > 0) {
       char line[160];
       BLI_snprintf_utf8(line,
@@ -3989,10 +4032,34 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         C, apply_rig, deformed, {MESH_PARENT_KEYS, ed::armature::from_selection::PARENT_KEYS});
   }
 
+  /* BFA - Squash and Stretch (#7373): last, so that the box holds everything as it ends up and
+   * Apply Transforms does not have to see it. */
+  int squash_bones = 0;
+  Vector<std::string> squash_notes;
+  if (rig.prop && RNA_boolean_get(op->ptr, "squash_and_stretch")) {
+    Vector<Object *> moved = deformed;
+    for (const Object *ob : prop_objects) {
+      moved.append_non_duplicates(const_cast<Object *>(ob));
+    }
+    SquashRig squash;
+    squash.armature = armature;
+    squash.anchor = common_bone(rig.bones);
+    squash.objects = moved;
+    squash.axes = reference_rotation;
+    squash.bone_colors = bone_colors;
+    squash_bones = add_squash_stretch(C, op->reports, squash, squash_notes);
+  }
+
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
   Vector<Object *> deselect = others;
   deselect.append(body);
+  /* BFA - Squash and Stretch (#7373): a new object is selected. */
+  for (Object &ob : bmain->objects) {
+    if (ob.parent == armature && is_squash_lattice(ob)) {
+      deselect.append(&ob);
+    }
+  }
   for (Object *ob : deselect) {
     if (Base *base = BKE_view_layer_base_find(view_layer, ob)) {
       ed::object::base_select(base, ed::object::BA_DESELECT);
@@ -4064,7 +4131,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   BLI_snprintf_utf8(bones_line,
                     sizeof(bones_line),
                     RPT_("Bones: %d. The root bone is a handle and deforms nothing"),
-                    int(rig.bones.size()));
+                    int(rig.bones.size()) + squash_bones);
 
   ReportList *reports = CTX_wm_reports(C);
   Vector<std::pair<eReportType, std::string>> stage_lines;
@@ -4096,6 +4163,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   add_lines(modifier_notes);
   add_lines(data_notes);
   add_lines(apply_notes);
+  add_lines(squash_notes);
   /* BFA - "Selected Objects": what was decided about them and why, then the ones left alone. */
   if (!clothes_objects.is_empty() || !prop_objects.is_empty()) {
     const char *format =
@@ -4247,7 +4315,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   BLI_snprintf_utf8(summary,
                     sizeof(summary),
                     final_text,
-                    int(rig.bones.size()),
+                    int(rig.bones.size()) + squash_bones,
                     seconds,
                     int(clothes_objects.size()),
                     int(prop_objects.size()));
@@ -4468,6 +4536,10 @@ static void armature_from_mesh_ui(bContext * /*C*/, wmOperator *op)
     layout.prop(ptr, "weights", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
   layout.use_property_split_set(false);
+  /* BFA - Squash and Stretch (#7373): for a prop rig only. */
+  if (used_prop) {
+    layout.prop(ptr, "squash_and_stretch", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  }
   layout.prop(ptr, "apply_transforms", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   if (!pieces) {
     layout.prop(ptr, "symmetry", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -4534,6 +4606,10 @@ static Vector<Object *> remove_targets(bContext *C)
     selected.add(&ob->id);
     if (ob->type == OB_ARMATURE) {
       armatures.append(ob);
+    }
+    /* BFA - Squash and Stretch (#7373): its lattice stands for the rig. */
+    if (is_squash_lattice(*ob) && ob->parent != nullptr && is_rig_object(ob->parent)) {
+      armatures.append_non_duplicates(ob->parent);
     }
     if ((ob->type == OB_MESH || has_run_marker(*ob)) && !bound_by_hand(bmain, ob)) {
       out.append(ob);
@@ -4976,6 +5052,7 @@ static bool remove_tool_rigs(bContext *C, wmOperator *op, const Span<Object *> t
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   Vector<Object *> armatures_touched;
   Vector<Object *> cleaned;
+  Vector<Object *> old_lattices;
   Object *was_active = nullptr;
   /* BFA - one Remove for both tools (#7381): rigs of Armature from Selection first. The targets of
    * this tool are read before that, it selects the objects it gives back. */
@@ -4991,7 +5068,15 @@ static bool remove_tool_rigs(bContext *C, wmOperator *op, const Span<Object *> t
   for (Object *ob : targets) {
     const bool active_flag = ob->id.properties != nullptr &&
                              IDP_GetPropertyFromGroup(ob->id.properties, PROP_ACTIVE) != nullptr;
-    if (clean_mesh(bmain, scene, depsgraph, op->reports, ob, armatures_touched, false, &restoring))
+    if (clean_mesh(bmain,
+                   scene,
+                   depsgraph,
+                   op->reports,
+                   ob,
+                   armatures_touched,
+                   false,
+                   old_lattices,
+                   &restoring))
     {
       cleaned.append(ob);
       if (active_flag) {
@@ -5003,6 +5088,8 @@ static bool remove_tool_rigs(bContext *C, wmOperator *op, const Span<Object *> t
     return restored > 0;
   }
   delete_unused_rigs(bmain, scene, op->reports, armatures_touched);
+  /* BFA - Squash and Stretch (#7373): a lattice whose rig the user had deleted. */
+  delete_unused_squash_lattices(bmain, scene, old_lattices);
 
   /* The meshes are selected again and the active one is the one that was: the state the run
    * started from. */
@@ -5126,15 +5213,16 @@ int clean_mesh_leftovers(bContext *C, ReportList *reports, const Span<Object *> 
   Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  Vector<Object *> no_rigs;
+  Vector<Object *> no_rigs, old_lattices;
   int cleaned = 0;
   for (Object *ob : objects) {
     if (ID_IS_EDITABLE(&ob->id) && (ob->type != OB_MESH || ID_IS_EDITABLE(ob->data)) &&
         rig_to_remove_of(ob) == nullptr)
     {
-      cleaned += clean_mesh(bmain, scene, depsgraph, reports, ob, no_rigs, true);
+      cleaned += clean_mesh(bmain, scene, depsgraph, reports, ob, no_rigs, true, old_lattices);
     }
   }
+  delete_unused_squash_lattices(bmain, scene, old_lattices);
   if (cleaned > 0) {
     DEG_relations_tag_update(bmain);
   }
@@ -5434,6 +5522,13 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
           "Apply the rotation and scale of the meshes and the armature. Nothing moves, and a mesh "
           "where this is not safe is skipped")
       .default_value(true);
+  /* BFA - Squash and Stretch (#7373): for a prop rig only, see #add_squash_stretch. */
+  srna.add_bool("squash_and_stretch")
+      .label("Squash and Stretch")
+      .description(
+          "Add a lattice around the prop with a control at the top and one at the bottom, to "
+          "squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones")
+      .default_value(false);
   srna.add_bool("symmetry")
       .label("Symmetry")
       .description(
