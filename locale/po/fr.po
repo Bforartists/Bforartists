@@ -184582,3 +184582,23 @@ msgstr "Nombre maximal d'images d'une trajectoire affichées à la fois. Une pla
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Vue du mouvement : {} images affichées sur {} (Images max.)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Contraint au plan {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Contraint au plan {} global"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Contraint à l'axe {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Contraint à l'axe {} global"
+
+# BFA - machine translated, please review
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {} : contraindre à un axe, {}, {}, {} : contraindre à un plan"

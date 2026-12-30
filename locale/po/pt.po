@@ -158608,3 +158608,23 @@ msgstr "Máximo de fotogramas de uma trajetória mostrados de cada vez. Um inter
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Vista de movimento: a mostrar {} de {} fotogramas (Fotogramas máx.)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Restringido ao plano {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Restringido ao plano {} global"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Restringido ao eixo {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Restringido ao eixo {} global"
+
+# BFA - machine translated, please review
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: restringir a um eixo, {}, {}, {}: restringir a um plano"

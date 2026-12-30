@@ -20,6 +20,14 @@
  * Emulate 3 Button Mouse with Alt) Ctrl+Shift slides instead. A drag on the line between two
  * points acts on the nearer one.
  *
+ * While a key point or handle is moved, the axis and plane keys of the Move tool lock the move, as
+ * the user's "Transform Modal Map" has them (#lock_key_pressed): the plane is Alt+X/Y/Z in the
+ * Bforartists keymap and Shift+X/Y/Z in the Blender one, and remapped keys work. The same key
+ * again switches from global to local and then removes the lock. The precision key of that map
+ * slows the move down while it is held. The drag reads the keys itself (like Esc), the transform
+ * system is not involved. Local is the orientation of the bone or object at the frame of the
+ * dragged point, as cached when the drag began: all dragged keys move by the same world vector.
+ *
  * Threading: main thread only. Undo: one step for a finished edit, none for a cancelled one or a
  * click that changes nothing.
  */
@@ -33,6 +41,8 @@
 
 #include "BLI_listbase.hh"
 #include "BLI_listbase_iterator.hh"
+#include "BLI_math_geom_c.hh"
+#include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_rect.hh"
 
@@ -71,6 +81,7 @@
 #include "WM_toolsystem.hh"
 #include "WM_types.hh"
 
+#include "ED_anim_motion_cache.hh"
 #include "ED_armature.hh"
 #include "ED_object.hh"
 #include "ED_outliner.hh"
@@ -453,7 +464,146 @@ struct Drag {
   float3 start = float3(0.0f);
   /** The button that ends the drag when it is released: the keymap can use another one. */
   int launch_event = LEFTMOUSE;
+  /** Only compared: the lock is drawn in this view and in no other. */
+  const ARegion *region = nullptr;
+  /** Axis lock of a Move or Handle drag: -1 none, else 0, 1, 2 for X, Y, Z. */
+  int lock_axis = -1;
+  /** Locked to the plane without #lock_axis, not to the axis. */
+  bool lock_plane = false;
+  bool lock_local = false;
+  /** False when the cache had no pose for the frame: "local" then is the global lock. */
+  bool has_local = false;
+  /** The precision key is held (#precision_key_event), and which key it was, to see its release. */
+  bool precision = false;
+  wmEventType precision_key = EVENT_NONE;
+  /** The mouse as it came in, and as the move takes it: the same until precision slows it. */
+  float2 mouse_raw = float2(0.0f);
+  float2 mouse_slowed = float2(0.0f);
+  /** Orientation of the bone or object at the frame of the point, unit columns (zero where scaled
+   * to nothing: global then). */
+  float3x3 local = float3x3::identity();
 };
+
+/** The orientation of the path point of \a path at \a frame: of the bone or object, from the pose
+ * the cache holds. Nothing when it holds none. */
+std::optional<float3x3> local_orientation(const PathData &path, const int frame)
+{
+  const motion_cache::Handle cache{path.subject_id};
+  const motion_cache::PosePtr pose = motion_cache::frame_data(cache, frame).poses;
+  if (!pose) {
+    return std::nullopt;
+  }
+  float4x4 matrix = pose->object_to_world;
+  if (!path.bone.empty()) {
+    const Vector<std::string> names = motion_cache::bone_names(cache);
+    const int bone = int(names.as_span().first_index_try(path.bone));
+    if (bone < 0 || bone >= pose->pose_mats.size()) {
+      return std::nullopt;
+    }
+    matrix = matrix * pose->pose_mats[bone];
+  }
+  float3x3 result;
+  for (const int axis : IndexRange(3)) {
+    result[axis] = math::normalize(float3(matrix[axis]));
+  }
+  return result;
+}
+
+/** Whether the lock of \a drag really is a local one: asked for, a pose was cached, and no axis it
+ * uses is scaled to nothing. Else it is global, and the status bar says so. */
+bool lock_is_local(const Drag &drag)
+{
+  if (drag.lock_axis < 0 || !drag.lock_local || !drag.has_local) {
+    return false;
+  }
+  for (const int axis : IndexRange(3)) {
+    if ((axis == drag.lock_axis) != drag.lock_plane &&
+        math::length_squared(drag.local[axis]) < 0.5f)
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** The three axes the lock of \a drag refers to, unit length. */
+float3x3 lock_orientation(const Drag &drag)
+{
+  return lock_is_local(drag) ? drag.local : float3x3::identity();
+}
+
+/** An axis this close to the view direction gives no usable projection: the cosine of 5 degrees,
+ * the limit of the Move tool. */
+constexpr float LOCK_PARALLEL_COS = 0.9962f;
+/** The ray through the mouse all but parallel to the axis: the limit of the Move tool too
+ * (1 - cosine). In a perspective view rays off the middle reach it at other angles than the view
+ * direction does. */
+constexpr float LOCK_PARALLEL_RAY = 0.0002f;
+/** A view ray this close to the locked plane meets it far away: the sine of 5 degrees. Move only
+ * gives up when the ray is all but parallel (0.001) and near edge-on a few pixels then throw the
+ * point many meters away, so we stop earlier: the movement stays beside the mouse, flattened onto
+ * the plane. */
+constexpr float LOCK_PARALLEL_SIN = 0.0872f;
+
+/**
+ * The movement \a delta of the point from its start (in the plane that faces the view, so it is
+ * what the mouse did) held to the locked axis or plane, along the view ray through the mouse, with
+ * the public line and plane math that the transform constraints use.
+ */
+float3 lock_apply(const RegionView3D &rv3d, const Drag &drag, const float3 &delta)
+{
+  if (drag.lock_axis < 0 || math::length_squared(delta) == 0.0f) {
+    return delta;
+  }
+  /* From the eye through \a point, parallel to the view direction in an orthographic view. */
+  const float3 view_z = math::normalize(float3(rv3d.viewinv[2]));
+  auto view_ray = [&](const float3 &point) {
+    return rv3d.is_persp ? math::normalize(point - float3(rv3d.viewinv[3])) : -view_z;
+  };
+  const float3x3 axes = lock_orientation(drag);
+  if (drag.lock_plane) {
+    const float3 target = drag.start + delta;
+    const float3 ray = view_ray(target);
+    const float3 normal = math::normalize(
+        math::cross(axes[(drag.lock_axis + 1) % 3], axes[(drag.lock_axis + 2) % 3]));
+    /* The plane seen edge-on: the ray would meet it far away, keep the movement in the plane. */
+    float factor = 0.0f;
+    if (std::abs(math::dot(ray, normal)) < LOCK_PARALLEL_SIN ||
+        !isect_ray_plane_v3_factor(target, ray, drag.start, normal, &factor))
+    {
+      return delta - normal * math::dot(delta, normal);
+    }
+    return delta + ray * factor;
+  }
+  const float3 axis = axes[drag.lock_axis];
+  /* Only the part of the movement along the axis as it is seen on screen counts, as in the Move
+   * tool. In a perspective view the point of the axis nearest to the ray through the mouse itself
+   * is somewhere else: beside the line it drifts away from the mouse, on a steep axis it can even
+   * go the other way.
+   *
+   * \a across is the normal of the plane through the eye and the axis, \a on_screen the direction of
+   * the axis as it looks in the view. Seen exactly end on there is none, that is handled below. */
+  const float3 across = math::cross(view_ray(drag.start), axis);
+  const float3 on_screen = math::normalize(math::cross(across, view_z));
+  const float3 target = drag.start + (math::length_squared(on_screen) > 0.0f ?
+                                          on_screen * math::dot(delta, on_screen) :
+                                          delta);
+  const float3 ray = view_ray(target);
+  if (std::abs(math::dot(axis, view_z)) > LOCK_PARALLEL_COS ||
+      1.0f - std::abs(math::dot(axis, ray)) < LOCK_PARALLEL_RAY)
+  {
+    /* Looking along the axis: the vertical movement of the mouse, squared, as the Move tool does.
+     * Up moves away. */
+    float factor = math::dot(math::normalize(float3(rv3d.viewinv[1])), delta) * 2.0f;
+    factor *= std::abs(factor);
+    return axis * -factor;
+  }
+  float along = 0.0f;
+  if (!isect_ray_ray_v3(drag.start, axis, target, ray, &along, nullptr) || !std::isfinite(along)) {
+    return float3(0.0f);
+  }
+  return axis * along;
+}
 
 const EnumPropertyItem edit_kind_items[] = {
     {int(EditKind::Move), "MOVE", 0, "Move", "Move the pose of the key"},
@@ -515,7 +665,17 @@ bool nearest_guide_frame(const ARegion *region,
   return true;
 }
 
-EditInput drag_input(bContext *C, const Drag &drag, const wmEvent *event)
+/** Where the move takes the mouse to be: each step of the real mouse counts in full, or by a tenth
+ * while the precision key is held, as in the Move tool. Asking again for one position adds
+ * nothing. */
+float2 drag_mouse(Drag &drag, const float2 &mval)
+{
+  drag.mouse_slowed += (mval - drag.mouse_raw) * (drag.precision ? 0.1f : 1.0f);
+  drag.mouse_raw = mval;
+  return drag.mouse_slowed;
+}
+
+EditInput drag_input(bContext *C, Drag &drag, const wmEvent *event)
 {
   const ARegion *region = CTX_wm_region(C);
   const View3D *v3d = CTX_wm_view3d(C);
@@ -532,8 +692,9 @@ EditInput drag_input(bContext *C, const Drag &drag, const wmEvent *event)
     /* The movement of the mouse in the plane that faces the view through the start point. */
     float from[3], to[3];
     ED_view3d_win_to_3d(v3d, region, drag.start, drag.press, from);
-    ED_view3d_win_to_3d(v3d, region, drag.start, mval, to);
-    input.delta = float3(to) - float3(from);
+    ED_view3d_win_to_3d(v3d, region, drag.start, drag_mouse(drag, mval), to);
+    const RegionView3D *rv3d = static_cast<const RegionView3D *>(region->regiondata);
+    input.delta = lock_apply(*rv3d, drag, float3(to) - float3(from));
     input.position = drag.start + input.delta;
     return input;
   }
@@ -572,12 +733,206 @@ void drag_end(bContext *C, wmOperator *op)
   ED_region_tag_redraw(CTX_wm_region(C));
 }
 
+/** Axis locks are for moving a point in space, not for timing drags. */
+bool drag_can_lock()
+{
+  const EditFeedback *feedback = edit_feedback_get();
+  return feedback && ELEM(feedback->kind, EditKind::Move, EditKind::Handle);
+}
+
+/** Hand the lines of the lock to the gizmo. */
+void lock_draw_update(Drag &drag)
+{
+  Vector<float3> directions;
+  Vector<int> axes;
+  if (drag.lock_axis >= 0) {
+    const float3x3 orientation = lock_orientation(drag);
+    for (const int axis : IndexRange(3)) {
+      if ((axis == drag.lock_axis) != drag.lock_plane) {
+        directions.append(orientation[axis]);
+        axes.append(axis);
+      }
+    }
+  }
+  edit_lock_set(*drag.session, drag.region, drag.start, directions, axes);
+}
+
+/**
+ * The keys of the Move tool, read from the user's "Transform Modal Map" so that the preset in use
+ * (Alt or Shift for a plane) and remapped keys count. Only read, nothing of the transform system
+ * or the keymap is changed, and its item values are looked up by their identifiers, so that
+ * Blender may renumber them.
+ *
+ * For mergers: the map name and the identifiers ("AXIS_X" to "PLANE_Z", "PRECISION") are
+ * Blender's (transform_modal_keymap() in transform.cc). When one of them is renamed, nothing
+ * breaks loudly: the lock falls back to plain X, Y, Z with Shift or Alt for the planes, remapped
+ * keys are ignored and the precision key does nothing. Rename it here as well then.
+ */
+const wmKeyMap *move_modal_map(const bContext *C)
+{
+  const wmWindowManager *wm = CTX_wm_manager(C);
+  wmKeyConfig *defaults = wm->runtime->defaultconf;
+  return defaults ? WM_keymap_active(wm, WM_modalkeymap_find(defaults, "Transform Modal Map")) :
+                    nullptr;
+}
+
+/** The active items of \a map for the action \a identifier. */
+Vector<const wmKeyMapItem *> move_key_items(const wmKeyMap *map, const char *identifier)
+{
+  Vector<const wmKeyMapItem *> result;
+  int value = 0;
+  if (map && map->modal_items &&
+      RNA_enum_value_from_id(WM_modalkeymap_items(map), identifier, &value))
+  {
+    for (const wmKeyMapItem &item : map->items) {
+      if (item.propvalue == value && !(item.flag & KMI_INACTIVE)) {
+        result.append(&item);
+      }
+    }
+  }
+  return result;
+}
+
+struct LockAction {
+  const char *identifier;
+  int axis;
+  bool plane;
+};
+constexpr LockAction LOCK_ACTIONS[6] = {{"AXIS_X", 0, false},
+                                        {"AXIS_Y", 1, false},
+                                        {"AXIS_Z", 2, false},
+                                        {"PLANE_X", 0, true},
+                                        {"PLANE_Y", 1, true},
+                                        {"PLANE_Z", 2, true}};
+constexpr wmEventType LOCK_FALLBACK_KEYS[3] = {EVT_XKEY, EVT_YKEY, EVT_ZKEY};
+
+/** The axis or plane lock \a event asks for, null for any other event. An action the map has no
+ * key for keeps X, Y or Z, with Shift or Alt for the plane. */
+const LockAction *lock_key_pressed(const bContext *C, const wmEvent *event)
+{
+  if (event->val != KM_PRESS || (event->flag & WM_EVENT_IS_REPEAT)) {
+    return nullptr;
+  }
+  const wmKeyMap *map = move_modal_map(C);
+  const LockAction *fallback = nullptr;
+  for (const LockAction &action : LOCK_ACTIONS) {
+    const Vector<const wmKeyMapItem *> items = move_key_items(map, action.identifier);
+    for (const wmKeyMapItem *item : items) {
+      if (WM_event_match(event, item)) {
+        return &action;
+      }
+    }
+    if (items.is_empty() && event->type == LOCK_FALLBACK_KEYS[action.axis] &&
+        !(event->modifier & (KM_CTRL | KM_OSKEY)) &&
+        action.plane == ((event->modifier & (KM_SHIFT | KM_ALT)) != 0))
+    {
+      fallback = &action;
+    }
+  }
+  return fallback;
+}
+
+/** True when \a event starts or ends precision: hold to move precisely, with the key of the Move
+ * tool. Shift, Ctrl and Alt choose the kind of drag only at the press, so one pressed during a
+ * move is free. */
+bool precision_key_event(const bContext *C, const Drag &drag, const wmEvent *event)
+{
+  if (drag.precision) {
+    return event->type == drag.precision_key && event->val == KM_RELEASE;
+  }
+  if (event->val != KM_PRESS) {
+    return false;
+  }
+  for (const wmKeyMapItem *item : move_key_items(move_modal_map(C), "PRECISION")) {
+    if (WM_event_match(event, item)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** The keys that lock, as the status bar shows them. */
+std::string lock_keys_text(const bContext *C)
+{
+  const wmKeyMap *map = move_modal_map(C);
+  std::string names[6];
+  for (const int i : IndexRange(6)) {
+    const LockAction &action = LOCK_ACTIONS[i];
+    const Vector<const wmKeyMapItem *> items = move_key_items(map, action.identifier);
+    if (!items.is_empty()) {
+      names[i] = WM_keymap_item_to_string(items.first(), true).value_or("");
+    }
+    else {
+      names[i] = WM_key_event_string(LOCK_FALLBACK_KEYS[action.axis], true);
+      if (action.plane) {
+        names[i] = std::string(WM_key_event_string(EVT_LEFTSHIFTKEY, true)) + " " + names[i];
+      }
+    }
+  }
+  std::string text = fmt::format(
+      fmt::runtime(IFACE_("{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane")),
+      names[0],
+      names[1],
+      names[2],
+      names[3],
+      names[4],
+      names[5]);
+  const Vector<const wmKeyMapItem *> precision = move_key_items(map, "PRECISION");
+  if (!precision.is_empty()) {
+    text += fmt::format("  |  {}: {}",
+                        WM_keymap_item_to_string(precision.first(), true).value_or(""),
+                        IFACE_("Precision Mode"));
+  }
+  return text;
+}
+
+/** An axis or plane key: global, then local, then off, as in the Move tool. */
+void lock_toggle(Drag &drag, const int axis, const bool plane)
+{
+  if (drag.lock_axis != axis || drag.lock_plane != plane) {
+    drag.lock_axis = axis;
+    drag.lock_plane = plane;
+    drag.lock_local = false;
+  }
+  else if (!drag.lock_local) {
+    drag.lock_local = true;
+  }
+  else {
+    drag.lock_axis = -1;
+    drag.lock_local = false;
+  }
+  lock_draw_update(drag);
+}
+
+/** The lock for the status bar, empty without one. */
+std::string lock_status(const Drag &drag)
+{
+  if (drag.lock_axis < 0) {
+    return "";
+  }
+  static const char *const axis_names[3] = {"X", "Y", "Z"};
+  static const char *const plane_names[3] = {"YZ", "XZ", "XY"};
+  const bool local = lock_is_local(drag);
+  const char *format = drag.lock_plane ? (local ? IFACE_("Locked to the local {} plane") :
+                                                  IFACE_("Locked to the global {} plane")) :
+                                         (local ? IFACE_("Locked to the local {} axis") :
+                                                  IFACE_("Locked to the global {} axis"));
+  return fmt::format(fmt::runtime(format),
+                     drag.lock_plane ? plane_names[drag.lock_axis] : axis_names[drag.lock_axis]);
+}
+
 void drag_status(bContext *C, const Drag &drag)
 {
-  const std::string text = fmt::format("{}  |  {}  |  {}",
-                                       edit_status(*drag.session),
-                                       IFACE_("Release to confirm, Esc or right mouse to cancel"),
-                                       IFACE_("Keys are written also with Auto Key off"));
+  std::string text = edit_status(*drag.session);
+  if (const std::string lock = lock_status(drag); !lock.empty()) {
+    text += "  |  " + lock;
+  }
+  if (drag_can_lock()) {
+    text += "  |  " + lock_keys_text(C);
+  }
+  text += fmt::format("  |  {}  |  {}",
+                      IFACE_("Release to confirm, Esc or right mouse to cancel"),
+                      IFACE_("Keys are written also with Auto Key off"));
   ED_workspace_status_text(C, text.c_str());
 }
 
@@ -680,6 +1035,11 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   drag->press = float2(press);
   drag->start = start;
   drag->launch_event = event->type;
+  drag->region = region;
+  const std::optional<float3x3> local = local_orientation(path, ref.frame);
+  drag->has_local = local.has_value();
+  drag->local = local.value_or(float3x3::identity());
+  drag->mouse_raw = drag->mouse_slowed = float2(press);
   op->customdata = drag;
   edit_hold_set(ref, "");
   WM_event_add_modal_handler(C, op);
@@ -713,7 +1073,19 @@ wmOperatorStatus edit_modal(bContext *C, wmOperator *op, const wmEvent *event)
     drag_end(C, op);
     return changed ? OPERATOR_FINISHED : OPERATOR_CANCELLED;
   }
-  if (event->type == MOUSEMOVE) {
+  /* The keys of the Move tool, read like Esc. */
+  const LockAction *lock = drag_can_lock() ? lock_key_pressed(C, event) : nullptr;
+  const bool lock_key = lock != nullptr;
+  if (lock_key) {
+    lock_toggle(drag, lock->axis, lock->plane);
+  }
+  else if (drag_can_lock() && precision_key_event(C, drag, event)) {
+    /* The mouse up to here still counts at the old speed. */
+    drag_input(C, drag, event);
+    drag.precision = !drag.precision;
+    drag.precision_key = event->type;
+  }
+  if (event->type == MOUSEMOVE || lock_key) {
     const EditInput input = drag_input(C, drag, event);
     edit_update(C, *drag.session, input);
     const EditFeedback *feedback = edit_feedback_get();

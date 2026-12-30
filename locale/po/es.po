@@ -185947,3 +185947,23 @@ msgstr "Máximo de fotogramas de una trayectoria mostrados a la vez. Un rango m�
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "Vista de movimiento: se muestran {} de {} fotogramas (Fotogramas máx.)"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "Bloqueado al plano {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "Bloqueado al plano {} global"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "Bloqueado al eje {} local"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "Bloqueado al eje {} global"
+
+# BFA - machine translated, please review
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}, {}, {}: bloquear a un eje, {}, {}, {}: bloquear a un plano"

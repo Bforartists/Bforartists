@@ -186898,3 +186898,23 @@ msgstr "一度に表示するパスの最大フレーム数。これより長い
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "モーションビュー：{} / {} フレームを表示中（最大フレーム数）"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "ローカルの {} 平面にロック"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "グローバルの {} 平面にロック"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "ローカルの {} 軸にロック"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "グローバルの {} 軸にロック"
+
+# BFA - machine translated, please review
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}、{}、{}：軸にロック、{}、{}、{}：平面にロック"

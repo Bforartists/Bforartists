@@ -186047,3 +186047,23 @@ msgstr "一次最多显示的路径帧数。更长的范围仅显示当前帧周
 # BFA - machine translated, please review
 msgid "Motion View: showing {} of {} frames (Max Frames)"
 msgstr "运动视图：正在显示 {} / {} 帧（最大帧数）"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} plane"
+msgstr "锁定到局部 {} 平面"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} plane"
+msgstr "锁定到全局 {} 平面"
+
+# BFA - machine translated, please review
+msgid "Locked to the local {} axis"
+msgstr "锁定到局部 {} 轴"
+
+# BFA - machine translated, please review
+msgid "Locked to the global {} axis"
+msgstr "锁定到全局 {} 轴"
+
+# BFA - machine translated, please review
+msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
+msgstr "{}、{}、{}：锁定到轴，{}、{}、{}：锁定到平面"

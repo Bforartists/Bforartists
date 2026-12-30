@@ -48,6 +48,11 @@
  * is rewritten then, so that undo needs nothing: #pins_refresh moves the pin to its new object
  * when the file is saved or loaded. The pin of an object's own path ends with the object.
  * A full copy of a scene copies its pins: they mean the objects of the copied scene.
+ * Finding a bone outside its object means looking at every bone of every armature, too much for
+ * every timer step while a pin stays unresolved (its bone deleted, kept for undo). The bones with
+ * a number are therefore indexed once (#BoneMarkIndex) and the index is made again only when the
+ * armatures change (#pose_signature), a number is set or taken off here, an entry no longer
+ * matches its bone, or after undo and loading (#pins_index_clear).
  * Pins of deleted owners stay for undo, #pins_drop_dead removes them when the file is loaded.
  */
 
@@ -309,6 +314,48 @@ int object_marker(const Object &ob)
   return read_key(IDP_ID_system_properties_get(&const_cast<ID &>(ob.id)), MARKER_KEY);
 }
 
+/**
+ * Where the bones with a number are (#MarkedObjects::lookup_bones), kept from one timer step to
+ * the next. Invariants: #valid is false after every number this module sets or takes off, and
+ * #signature covers the object pointers in #bones, which are not followed before it was compared.
+ * Bones are named, not pointed to, and checked against their number on every use.
+ */
+struct BoneMarkIndex {
+  bool valid = false;
+  uint64_t signature = 0;
+  Map<int, Vector<std::pair<Object *, std::string>>> bones;
+};
+
+BoneMarkIndex &bone_index()
+{
+  static BoneMarkIndex index;
+  return index;
+}
+
+/**
+ * What tells that the bones of the file may be others: the objects with a pose (their address too,
+ * undo and library reload can give an object with the same number another one), their pose and
+ * its number of bones. Joining, separating, leaving Edit Mode after adding or removing bones,
+ * appending and duplicating change one of these. One step per object, none per bone.
+ */
+uint64_t pose_signature(Main &bmain)
+{
+  uint64_t signature = 0;
+  auto mix = [&](const uint64_t value) {
+    signature ^= value + 0x9e3779b97f4a7c15ull + (signature << 6) + (signature >> 2);
+  };
+  for (Object &ob : bmain.objects) {
+    if (ob.pose) {
+      BKE_pose_channels_hash_ensure(ob.pose);
+      mix(uint64_t(uintptr_t(&ob)));
+      mix(ob.id.session_uid);
+      mix(uint64_t(uintptr_t(ob.pose)));
+      mix(uint64_t(ob.pose->runtime->chanhash.size()));
+    }
+  }
+  return signature;
+}
+
 void marker_store(IDProperty *root, const int key)
 {
   if (!group_is_sound(root) || read_key(root, MARKER_KEY) == key) {
@@ -318,12 +365,14 @@ void marker_store(IDProperty *root, const int key)
     IDP_FreeFromGroup(root, old);
   }
   IDP_AddToGroup(root, idprop::create(MARKER_KEY, int32_t(key)).release());
+  bone_index().valid = false;
 }
 
 void marker_remove(IDProperty *root)
 {
   if (read_key(root, MARKER_KEY) != 0) {
     IDP_FreeFromGroup(root, IDP_GetPropertyFromGroup(root, MARKER_KEY));
+    bone_index().valid = false;
   }
 }
 
@@ -362,7 +411,10 @@ struct MarkedBone {
 class MarkedObjects {
   Main &bmain_;
   std::optional<Map<int, Vector<Object *>>> by_key_;
-  std::optional<Map<int, Vector<MarkedBone>>> bones_by_key_;
+  /** #pose_signature of this instance, it is made once per instance. */
+  std::optional<uint64_t> signature_;
+  /** The result of the last #lookup_bones. */
+  Vector<MarkedBone> found_bones_;
 
  public:
   MarkedObjects(Main &bmain) : bmain_(bmain) {}
@@ -384,27 +436,65 @@ class MarkedObjects {
     return found ? found->as_span() : Span<Object *>();
   }
 
-  /** Also the bones of linked objects, which join and separate do not change, but pins name. */
+  /** Also the bones of linked objects, which join and separate do not change, but pins name.
+   * Valid until the next call. */
   Span<MarkedBone> lookup_bones(const int key)
   {
     if (key == 0) {
       return {};
     }
-    if (!bones_by_key_) {
-      bones_by_key_.emplace();
-      for (Object &ob : bmain_.objects) {
-        if (!ob.pose) {
-          continue;
-        }
-        for (bPoseChannel &pchan : ob.pose->chanbase) {
-          if (const int bone_key = read_key(pchan.system_properties, MARKER_KEY)) {
-            bones_by_key_->lookup_or_add_default(bone_key).append({&ob, &pchan});
-          }
+    if (!signature_) {
+      signature_ = pose_signature(bmain_);
+    }
+    BoneMarkIndex &index = bone_index();
+    bool fresh = false;
+    if (!index.valid || index.signature != *signature_) {
+      index_build(*signature_);
+      fresh = true;
+    }
+    if (!bones_check(key) && !fresh) {
+      /* A bone was renamed or lost its number without a change of the armatures. */
+      index_build(*signature_);
+      bones_check(key);
+    }
+    return found_bones_;
+  }
+
+ private:
+  void index_build(const uint64_t signature)
+  {
+    BoneMarkIndex &index = bone_index();
+    index.bones.clear();
+    for (Object &ob : bmain_.objects) {
+      if (!ob.pose) {
+        continue;
+      }
+      for (bPoseChannel &pchan : ob.pose->chanbase) {
+        if (const int bone_key = read_key(pchan.system_properties, MARKER_KEY)) {
+          index.bones.lookup_or_add_default(bone_key).append({&ob, pchan.name});
         }
       }
     }
-    const Vector<MarkedBone> *found = bones_by_key_->lookup_ptr(key);
-    return found ? found->as_span() : Span<MarkedBone>();
+    index.signature = signature;
+    index.valid = true;
+  }
+
+  /** Fill #found_bones_ from the index, false when an entry is not that bone any more. */
+  bool bones_check(const int key)
+  {
+    found_bones_.clear();
+    const Vector<std::pair<Object *, std::string>> *entries = bone_index().bones.lookup_ptr(key);
+    if (!entries) {
+      return true;
+    }
+    for (const auto &[ob, name] : *entries) {
+      bPoseChannel *pchan = BKE_pose_channel_find_name(ob->pose, name.c_str());
+      if (!pchan || read_key(pchan->system_properties, MARKER_KEY) != key) {
+        return false;
+      }
+      found_bones_.append({ob, pchan});
+    }
+    return true;
   }
 };
 
@@ -558,6 +648,13 @@ void store_key(IDProperty &group, const char *name, const int value)
 }
 
 }  // namespace
+
+void pins_index_clear()
+{
+  bone_index().valid = false;
+  bone_index().signature = 0;
+  bone_index().bones = {};
+}
 
 Vector<Pin> pins_resolved(Main &bmain, const Scene &scene)
 {
