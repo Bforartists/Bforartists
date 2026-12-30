@@ -392,6 +392,25 @@ def remove_all():
 
 
 @section
+def groups_of_the_artist():
+    """a drawing that is weighted keeps the artist's groups that are named like the asset's bones"""
+    def paint():
+        torso = bpy.data.objects["torso"]
+        torso.vertex_groups.new(name="spine_1").add(list(range(len(torso.data.vertices))), 0.37, 'REPLACE')
+    open_flat(prepare=paint)
+    add("spine")
+    kit.build_all()
+    torso = bpy.data.objects["torso"]
+    names = {g.index: g.name for g in torso.vertex_groups}
+    mine = [g.weight for v in torso.data.vertices for g in v.groups if names[g.group] == "spine_1"]
+    bones = bpy.context.edit_object.data.edit_bones
+    sums = [sum(g.weight for g in v.groups if names[g.group] in bones) for v in torso.data.vertices]
+    check("a group named like a bone: the artist's weights stay, the drawing is weighted beside it",
+          len(mine) == len(sums) and max(abs(w - 0.37) for w in mine) < 1e-6
+          and max(abs(s - 1.0) for s in sums) < 1e-4, groups=sorted(names.values()), sums=(min(sums), max(sums)))
+
+
+@section
 def remove_gives_back():
     open_flat(prepare=own_things)
     before = record()

@@ -188657,3 +188657,7 @@ msgstr "tak"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Twoje zasoby armatury: „Zapisz w bibliotece” zapisuje po jednym .blend na zasób w tym folderze, a półka je pokazuje"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "grupa wierzchołków %s ma nazwę kości z %s"

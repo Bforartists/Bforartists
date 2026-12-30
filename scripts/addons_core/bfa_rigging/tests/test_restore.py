@@ -514,7 +514,9 @@ def baseline_kit_things():
     T.check("kit things: the starter bone is gone", "Bone" not in rig.data.edit_bones)
     bpy.ops.object.mode_set(mode='OBJECT')
     build.ensure_hold(rig)
-    # a group from the time before the record of made groups, known by its name, and one that is known by the record
+    # a group from the time before the record of made groups, known by its name on a mesh the armature deforms, and one
+    # that is known by the record
+    body.modifiers.new("Armature", 'ARMATURE').object = rig
     body.vertex_groups.new(name="my_bone").add([1], 1.0, 'REPLACE')
     restore.note_made(rig, snap.objects)
     body.vertex_groups.new(name="DEF-hand.L").add([0], 1.0, 'REPLACE')

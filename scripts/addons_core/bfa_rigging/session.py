@@ -740,6 +740,16 @@ def _closest_on(a, b, p):
     return a + d * max(0.0, min(1.0, (p - a).dot(d) / max(d.length_squared, 1e-12)))
 
 
+def _builds_into(state, rig):
+    """the armature a waiting asset goes into: the one of the session, else the one of the socket or bone it was dropped
+    on; None for a new armature"""
+    if rig is not None:
+        return rig
+    i = state.get("socket_index")
+    name = state["sockets"][i]["armature"] if i is not None else (state.get("attach") or {}).get("rig")
+    return bpy.data.objects.get(name or "")
+
+
 def _new_record(context, state, defn):
     if state.get("flat") is not None:
         # two limbs of one kind that read as the same side are a pair, one L and one R
@@ -803,11 +813,12 @@ def _record(context, state, defn):
     skin = None
     found = g.get("kind") != "default"          # the asset's own shape, placed by hand, says nothing about the mesh
     own = context.edit_object if context.mode == 'EDIT_ARMATURE' else None
+    into = _builds_into(state, own)
     if len(objs) == 1:
-        skin = attach.skin_info(objs[0], context.evaluated_depsgraph_get(), found, own=own)
+        skin = attach.skin_info(objs[0], context.evaluated_depsgraph_get(), found, own=own, into=into)
     elif 1 < len(objs) <= GROUP_SKIN_MAX:
         # off by default where binding would touch somebody else's work, the same rule as for one mesh
-        each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=own) for o in objs]
+        each = [attach.skin_info(o, context.evaluated_depsgraph_get(), found, own=own, into=into) for o in objs]
         why = next((i["warning"] for i in each if not i["default"] and i["warning"]), None) if found else None
         refused = next((i["refused"] for i in each if i["refused"]), None)
         skin = dict(offered=all(i["offered"] for i in each), default=found and why is None,
@@ -1066,16 +1077,19 @@ def _build_new(context, rig, held, built_as):
                     _replug(context, rig, p, root_bone)
                 info = p.get("skin_info") or {}
                 skin = bool(p.get("skin") and info.get("offered", False))
-                # read again now: the mesh data may be shared or linked only since the drop
+                into = _builds_into(st, rig)
+                # read again now: the mesh data may be shared or linked, or have groups in the way, only since the drop
                 if p.get("skin") or info.get("refused"):
                     for o in [st["tube"]["obj"]] + st["tube"]["objs"]:
-                        why = attach.bind_refusal(o) if o is not None else None
+                        why = (attach.bind_refusal(o) or attach.group_in_the_way(o, into)) if o is not None else None
                         if why:
                             refused.add(why)
                 # a mesh an earlier asset of this Build skinned to the armature already follows it (parenting it too
                 # would move it twice and make the armature its own parent); nor one an earlier asset took
+                # nor one refused for its groups: a mesh that is not bound keeps its parent as well
                 taken = [o for o in taken_objects(p) if not _skinned_to_a_kit_rig(o)
-                         and not is_rigged(o)] if p.get("parent") and not skin else []
+                         and not is_rigged(o) and not (info.get("refused") and attach.group_in_the_way(o, into))
+                         ] if p.get("parent") and not skin else []
                 opts = dict(skin=skin, skin_foreign_ok=bool(skin and info.get("foreign")), parent_objects=taken,
                             moved=sorted(p["moved"]), flip_bend=bool(p.get("flip_bend")),
                             joints_were=[p["pos0"][n].copy() for n in p["joint_names"]])
@@ -1141,7 +1155,7 @@ def _apply_built(context, rig, todo, fresh):
             kids = attach.release_children(rig, bones)
             worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
             skin = bpy.data.objects.get(p.get("mesh") or "") if p["options"]["skin"] else None
-            refused = attach.bind_refusal(skin) if skin is not None else None
+            refused = (attach.bind_refusal(skin) or attach.group_in_the_way(skin, rig)) if skin is not None else None
             if refused:
                 skin = None
             # the share of every vertex the asset holds, read before the bones move

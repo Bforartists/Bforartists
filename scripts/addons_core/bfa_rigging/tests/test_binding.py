@@ -405,6 +405,9 @@ def locked_groups():
     check("locked: a piece with a locked weight is not taken", got == (0, 0) and len(cuff.vertex_groups) == 1
           and not cuff.modifiers, got=got)
     other.lock_weight = False
+    # a piece with an earlier limb's group is one the armature deforms: without the modifier the group would be the
+    # artist's own, and the piece is left alone (loose_pieces_with_groups_in_the_way)
+    cuff.modifiers.new("Armature", 'ARMATURE').object = rig
     got = module("attach").follow_pieces(rig, ["DEF-hand.L"], [cuff])
     check("unlocked: the same piece is taken", got == (1, 1), got=got)
 
@@ -812,6 +815,374 @@ def one_drop_on_two_meshes():
           and arms_of(body, rig) and arms_of(other, rig))
     check("two meshes: the artist's DEF-hold on the second one is as it was", weights(other).get("DEF-hold") == was,
           groups=other.vertex_groups.keys())
+
+
+# ---------------------------------------------------------------------------- an armature with bones, a mesh new to it
+def onto(mesh, fn):
+    """runs fn with the drops of kit_tool aimed at `mesh` instead of the largest mesh of the file"""
+    largest = kit.body
+    kit.body = lambda: mesh
+    try:
+        return fn()
+    finally:
+        kit.body = largest
+
+
+def second_body(body):
+    """the same figure a second time, data of its own, out of reach of the first"""
+    other = body.copy()
+    other.data, other.name = body.data.copy(), "Body 2"
+    bpy.context.scene.collection.objects.link(other)
+    other.location.x += 4.0
+    bpy.context.view_layer.update()
+    return other
+
+
+def edit(rig):
+    """Edit Mode on this armature, whichever was built last"""
+    object_mode()
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o == rig)
+    bpy.context.view_layer.objects.active = rig
+    R.to_edit(rig)
+
+
+def not_bound(tag, rig, mesh, group, kind="leg", side="L"):
+    """a limb dropped on `mesh` into `rig`, binding asked for: the option says no before the Build, the Build says why,
+    and nothing of the mesh is touched"""
+    was = mesh_state(mesh)
+    edit(rig)
+    part = onto(mesh, lambda: kit.add(kind, side)[0])
+    info = part.get("skin_info") or {}
+    check(tag + ": said before the Build", not info.get("offered") and not part["skin"]
+          and group in (info.get("warning") or "") and group in (info.get("refused") or ""), info=info)
+    part["skin"] = True          # a script or an old setting: still not written
+    said = kit.build_all()
+    object_mode()
+    check(tag + ": the report names the group", "Not bound" in said and group in said, said=said)
+    same_state(tag + ": the mesh is as it was", mesh, was)
+
+
+@section
+def another_armatures_mesh():
+    body = kit.open_body3d()
+    other = second_body(body)
+    first = built("arm")
+    object_mode()
+    onto(other, lambda: built("arm"))
+    second = bpy.context.object
+    object_mode()
+    was, arm_was = mesh_state(other), arm_posed(other, second)
+    not_bound("two bodies", first, other, "DEF-")
+    now = arm_posed(other, second)
+    check("two bodies: the second arm poses as before", off_mm(arm_was, now) <= 0.1, mm=off_mm(arm_was, now))
+    removed(first, "Leg.L")
+    removed(first, "Arm.L")
+    same_state("two bodies: Remove Rig of the first leaves the other body alone", other, was)
+
+
+@section
+def the_artists_groups_on_a_new_mesh():
+    body = kit.open_body3d()
+    other = second_body(body)
+    paint(other, "DEF-hold")
+    paint(other, "DEF-hand.L", step=5)
+    untouched = mesh_state(other)
+    first = built("arm")
+    object_mode()
+    not_bound("the artist's groups", first, other, "DEF-h")
+    removed(first, "Leg.L")
+    removed(first, "Arm.L")
+    same_state("the artist's groups: Remove Rig leaves them", other, untouched)
+    # without such groups the same armature binds a second body as before
+    body = kit.open_body3d()
+    other = second_body(body)
+    first = built("arm")
+    edit(first)
+    onto(other, lambda: kit.add("leg", "L")[0]).update(skin=True)
+    said = kit.build_all()
+    object_mode()
+    check("a clean second body is still bound", arms_of(other, first) and "Not bound" not in said
+          and "DEF-foot.L" in other.vertex_groups, said=said)
+
+
+@section
+def built_without_skin_then_skinned():
+    """one mesh: the second armature's arm was built without binding, so its bones have the names the first one's arm
+    then gets as groups"""
+    body = kit.open_body3d()
+    second = second_armature("arm", skin=False)
+    first = second_armature("arm")
+    was, arm_was = mesh_state(body), arm_posed(body, first)
+    not_bound("first without skin", second, body, "DEF-")
+    now = arm_posed(body, first)
+    check("first without skin: the other arm poses as before", off_mm(arm_was, now) <= 0.1, mm=off_mm(arm_was, now))
+
+
+@section
+def shared_names_on_a_bound_mesh():
+    """as above, but the armature with the unbound arm holds the mesh already, through a leg"""
+    body = kit.open_body3d()
+    second = second_armature("leg")
+    add_to(second, "arm")          # bound: its groups are its own
+    object_mode()
+    removed(second, "Arm.L")
+    edit(second)
+    kit.add("arm", "L")[0]["skin"] = False
+    kit.build_all()
+    object_mode()
+    first = second_armature("arm")
+    was = mesh_state(body)
+    not_bound("shared names", second, body, "DEF-", "arm", "R")
+    said = (edit(second), flip(second, "leg"))[1]
+    object_mode()
+    check("shared names: built again, the mesh is not weighted again and that is said",
+          weights(body) == was["weights"] and "DEF-" in said and "not weighted" in said, said=said)
+
+
+@section
+def the_kits_own_groups_are_not_in_the_way():
+    """the artist took the Armature modifier off: the groups are still the ones this armature made"""
+    body = kit.open_body3d()
+    rig = built("arm")
+    object_mode()
+    body.modifiers.remove(arms_of(body, rig)[0])
+    edit(rig)
+    part = kit.add("leg", "L")[0]
+    part["skin"] = True
+    said = kit.build_all()
+    object_mode()
+    check("modifier taken off: the next limb is bound", arms_of(body, rig) and "Not bound" not in said, said=said)
+
+
+@section
+def loose_pieces_with_groups_in_the_way():
+    body = kit.open_body3d()
+    rig = built("arm")
+    object_mode()
+    hand = rig.data.bones["DEF-hand.L"]
+    at = rig.matrix_world @ ((hand.head_local + hand.tail_local) / 2)
+    me = bpy.data.meshes.new("cuff")
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=0.02, matrix=Matrix.Translation(at))
+    bm.to_mesh(me)
+    bm.free()
+    cuff = bpy.data.objects.new("cuff", me)
+    bpy.context.scene.collection.objects.link(cuff)
+    paint(cuff, "DEF-hand.L")
+    was = mesh_state(cuff)
+    got = module("attach").follow_pieces(rig, ["DEF-hand.L"], [cuff])
+    check("a piece with a group of the artist's: not taken", got == (0, 0), got=got)
+    same_state("a piece with a group of the artist's: as it was", cuff, was)
+
+
+@section
+def two_meshes_with_the_artists_groups():
+    """a new armature on two objects at once: its bones take names that are free on both"""
+    body = kit.open_body3d()
+    body.modifiers.clear()
+    other = body.copy()
+    other.data, other.name = body.data.copy(), "outer arm"
+    bpy.context.scene.collection.objects.link(other)
+    for o, outer in ((body, False), (other, True)):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f.calc_center_median().x > 0.55) != outer],
+                         context='FACES')
+        bm.to_mesh(o.data)
+        bm.free()
+    bpy.context.view_layer.update()
+    paint(other, "DEF-hand.L")
+    was = weights(other)["DEF-hand.L"]
+    kit.new_armature()
+    kit.add("arm", "L")[0]["skin"] = True
+    kit.build_all()
+    rig = bpy.context.object
+    object_mode()
+    check("two meshes: the artist's group named like a bone is as it was, both are skinned",
+          weights(other).get("DEF-hand.L") == was and arms_of(body, rig) and arms_of(other, rig),
+          groups=other.vertex_groups.keys())
+
+
+@section
+def groups_that_come_after_the_drop():
+    """the group is there only when Build is pressed: the option was on, and still nothing is written"""
+    body = kit.open_body3d()
+    other = second_body(body)
+    first = built("arm")
+    edit(first)
+    part = onto(other, lambda: kit.add("leg", "L")[0])
+    part["skin"] = True
+    paint(other, "DEF-hold")
+    was = mesh_state(other)
+    said = kit.build_all()
+    object_mode()
+    check("a group painted after the drop: said", part["skin_info"]["offered"] and "Not bound" in said
+          and "DEF-hold" in said, said=said)
+    same_state("a group painted after the drop: the mesh is as it was", other, was)
+
+
+@section
+def one_of_two_meshes_in_the_way():
+    """an arm that is two objects, dropped into an armature with bones; one of them has a group in the way"""
+    for tag, late in (("before the drop", False), ("after the drop", True)):
+        body = kit.open_body3d()
+        inner = second_body(body)
+        inner.modifiers.clear()
+        outer = second_body(body)
+        outer.modifiers.clear()
+        outer.name = "outer arm"
+        for o, out in ((inner, False), (outer, True)):
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f.calc_center_median().x > 0.55) != out],
+                             context='FACES')
+            bm.to_mesh(o.data)
+            bm.free()
+        bpy.context.view_layer.update()
+        first = built("arm")
+        edit(first)
+        if not late:
+            paint(outer, "DEF-hold")
+        part = onto(inner, lambda: kit.add("arm", "L")[0])
+        check("one of two, %s: both are the target" % tag, len(part["objs"]) == 2, objs=part["objs"])
+        part["skin"] = True
+        if late:
+            paint(outer, "DEF-hold")
+        was = mesh_state(outer)
+        said = kit.build_all()
+        object_mode()
+        same_state("one of two, %s: the one in the way is as it was" % tag, outer, was)
+        check("one of two, %s: the other follows and the group is named" % tag, "DEF-hold" in said
+              and (arms_of(inner, first) if late else inner.parent == first), said=said,
+              parent=inner.parent and inner.parent.name)
+
+
+@section
+def two_limbs_in_one_build_beside_shared_names():
+    """the arm gets groups named like the other armature's unskinned arm; the leg of the same Build is not refused for
+    them, though the record of the Build is not written yet"""
+    body = kit.open_body3d()
+    second = second_armature("leg")
+    edit(second)
+    kit.add("arm", "L")[0]["skin"] = False
+    kit.build_all()
+    object_mode()
+    kit.new_armature()
+    bpy.context.edit_object.data.use_mirror_x = False
+    for kind, side in (("arm", "L"), ("leg", "R")):
+        kit.add(kind, side)[0]["skin"] = True
+    said = kit.build_all()
+    first = bpy.context.object
+    object_mode()
+    check("two limbs in one Build: both are bound", "Not bound" not in said and arms_of(body, first)
+          and {"DEF-hand.L", "DEF-foot.R"} <= set(body.vertex_groups.keys()), said=said,
+          groups=body.vertex_groups.keys())
+
+
+@section
+def names_of_another_armature_at_remove():
+    """the second armature holds the mesh through its leg; its arm was built without skin, so the first one's arm got
+    groups of the same names. Removing the second one's arm takes none of them"""
+    body = kit.open_body3d()
+    second = second_armature("leg")
+    edit(second)
+    kit.add("arm", "L")[0]["skin"] = False
+    kit.build_all()
+    object_mode()
+    first = second_armature("arm")
+    was, arm_was = weights(body), arm_posed(body, first)
+    arm = [n for n in was if n in second.data.bones and ("arm" in n or "hand" in n)]
+    removed(second, "Arm.L")
+    now = weights(body)
+    lost = [n for n in arm if now.get(n) != was[n]]
+    check("an unskinned arm removed: the other armature's groups of its names stay", len(arm) == 5 and not lost,
+          names=arm, lost=lost)
+    off = off_mm(arm_was, arm_posed(body, first))
+    check("an unskinned arm removed: the other arm poses as before", off <= 0.1, mm=off)
+    removed(second, "Leg.L")
+    removed(first, "Arm.L")
+    check("an unskinned arm removed: nothing is left at the end", not body.vertex_groups and not arms_of(body)
+          and body.parent is None, groups=body.vertex_groups.keys())
+
+
+@section
+def groups_painted_later_on_another_mesh():
+    """the artist's groups came after the armature's first Build, on a mesh it never held: the last Remove leaves them
+    """
+    body = kit.open_body3d()
+    other = second_body(body)
+    first = built("arm")
+    object_mode()
+    paint(other, "DEF-hold")
+    paint(other, "DEF-hand.L", step=5)
+    was = mesh_state(other)
+    removed(first, "Arm.L")
+    same_state("groups painted later on another mesh: Remove Rig leaves them", other, was)
+    check("groups painted later on another mesh: its own mesh is cleared", not body.vertex_groups)
+
+
+@section
+def a_duplicated_armature():
+    """the copy brings the record of what was made for the first one along, and the name of its mesh"""
+    body = kit.open_body3d()
+    first = built("arm")
+    object_mode()
+    copy = first.copy()
+    copy.data = first.data.copy()
+    bpy.context.scene.collection.objects.link(copy)
+    not_bound("a duplicated armature", copy, body, "DEF-")
+    was = mesh_state(body)
+    said = flip(copy, "arm")
+    object_mode()
+    same_state("a duplicated armature: its arm built again leaves the first one's mesh alone", body, was)
+    check("a duplicated armature: and that is said", "not weighted" in said, said=said)
+    edit(first)
+    said = add_to(first, "leg")
+    object_mode()
+    check("a duplicated armature: the first one still binds its own mesh", "Not bound" not in said
+          and "DEF-foot.L" in body.vertex_groups, said=said)
+
+
+@section
+def a_pile_with_groups_of_a_deleted_armature():
+    """more than four objects are parented, and a loose piece that lies along the limb is weighted: with groups left on
+    its object too, under names that are free there"""
+    body = kit.open_body3d()
+    lo_hi, V = kit.bounds(), kit.body_points()
+    cut = V[np.abs(V[:, 0] - 0.5) < 0.05]
+    at = Vector((0.5, float(cut[:, 1].mean()), float(cut[:, 2].mean())))
+    body.modifiers.clear()
+    edges = (2.0, 1.5, 1.2, 0.8, 0.4, -1.0)
+    parts = []
+    for k in range(6):          # the outer arm, then the rest in five slices by height
+        o = body.copy()
+        o.data = body.data.copy()
+        bpy.context.scene.collection.objects.link(o)
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, context='FACES', geom=[
+            f for f in bm.faces for c in [f.calc_center_median()]
+            if (c.x <= 0.55 if k == 0 else c.x > 0.55 or not edges[k] < c.z <= edges[k - 1])])
+        if k == 5:
+            bmesh.ops.create_cube(bm, size=0.05, matrix=Matrix.Translation(at))
+        bm.to_mesh(o.data)
+        bm.free()
+        parts.append(o)
+    bpy.data.objects.remove(body)
+    paint(parts[5], "DEF-forearm.L")
+    was = weights(parts[5])["DEF-forearm.L"]
+    real = kit.bounds, kit.body_points
+    kit.bounds, kit.body_points = (lambda: lo_hi), (lambda: V)
+    try:
+        rig = built("arm")
+    finally:
+        kit.bounds, kit.body_points = real
+    object_mode()
+    pieces = A.ADJ.get("last_report", {}).get("pieces")
+    check("a pile with a group left: its loose piece follows, the group is as it was", pieces == (1, 1)
+          and arms_of(parts[5], rig) and weights(parts[5]).get("DEF-forearm.L") == was, pieces=pieces,
+          groups=parts[5].vertex_groups.keys())
 
 
 # --------------------------------------------------------------------------------------------- dense meshes

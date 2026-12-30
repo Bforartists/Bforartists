@@ -955,11 +955,22 @@ def _remove_built(context, rig, coll_names):
             mw = o.matrix_world.copy()
             o.parent, o.parent_type = None, 'OBJECT'
             o.matrix_world = mw
+        base = json.loads(rig.data.get(restore.BASE, "{}"))
         for o in bpy.data.objects:
             if o.type == 'MESH' and any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers):
-                for g in [o.vertex_groups.get(n) for n in deform]:
+                # bones built without skin can have the names of another armature's groups here: those are its own
+                theirs = {b.name for m in o.modifiers if m.type == 'ARMATURE' and m.object not in (None, rig)
+                          for b in m.object.data.bones if b.use_deform} - attach.made_here(o, rig, True)
+                for g in [o.vertex_groups.get(n) for n in deform if n not in theirs]:
                     if g is not None:
                         o.vertex_groups.remove(g)
+                # the record of what the kit made here must not go on naming them: a group of that name made later is
+                # somebody else's (attach.group_in_the_way)
+                rec = base.get("meshes", {}).get(o.name, {})
+                if rec.get("made"):
+                    rec["made"] = [n for n in rec["made"] if n not in deform]
+        if base:
+            rig.data[restore.BASE] = json.dumps(base, separators=(",", ":"))
         context.view_layer.objects.active = rig
         bpy.ops.object.mode_set(mode='EDIT')
         ebs = rig.data.edit_bones
