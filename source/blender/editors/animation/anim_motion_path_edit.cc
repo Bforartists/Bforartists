@@ -2827,7 +2827,7 @@ EditSessionPtr smooth_begin(bContext *C, const KeyRef &start, std::string &r_err
     first = first ? first : ob;
     /* Motion View never changes a key the artist cannot see: a faint path is brushed only when the
      * stroke starts on it. Decided once, a path the stroke passes over later stays out. */
-    const bool full = snapshot->focus.is_empty() || snapshot->focus[p] >= 1.0f;
+    const bool full = snapshot->path_focus(p, CTX_wm_view3d(C)) >= 1.0f;
     if (!full && !(ref.object == start.object && ref.bone == start.bone)) {
       continue;
     }

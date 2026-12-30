@@ -427,7 +427,8 @@ void motion_path_draw(const bContext *C, wmGizmo *gz)
   for (const int pi : snapshot->paths.index_range()) {
     const std::shared_ptr<const PathData> &path = snapshot->paths[pi];
     /* A faint path (Focus on Active) has no handles. */
-    if (path->handles.is_empty() || snapshot->is_faint(pi) || !visible.contains(path->object_uid))
+    if (path->handles.is_empty() || snapshot->is_faint(pi, CTX_wm_view3d(C)) ||
+        !visible.contains(path->object_uid))
     {
       continue;
     }

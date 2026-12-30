@@ -289,8 +289,7 @@ class MotionView : Overlay {
     for (const int i : snapshot_->paths.index_range()) {
       if (!added_[i] && snapshot_->paths[i]->object_uid == ob->id.session_uid) {
         added_[i] = true;
-        path_sync(
-            state, *snapshot_->paths[i], snapshot_->focus.is_empty() ? 1.0f : snapshot_->focus[i]);
+        path_sync(state, *snapshot_->paths[i], snapshot_->path_focus(i, state.v3d));
       }
     }
   }
@@ -455,8 +454,9 @@ class MotionView : Overlay {
     return float4(dot, key, std::max(key * 1.5f, dot * 2.7f), std::max(key * 1.8f, dot * 3.4f));
   }
 
-  /** \a focus: how much of the path is drawn (#ed::motion_view::Snapshot::focus). A faint path is
-   * its line and the marks of its selected keys, no batch and no draw is made for the rest. */
+  /** \a focus: how much of the path this view draws (#ed::motion_view::Snapshot::path_focus). A
+   * faint path is its line and the marks of its selected keys, no batch and no draw is made for
+   * the rest. */
   void path_sync(const State &state, const ed::motion_view::PathData &path, const float focus)
   {
     const ed::motion_view::Settings &settings = snapshot_->settings;

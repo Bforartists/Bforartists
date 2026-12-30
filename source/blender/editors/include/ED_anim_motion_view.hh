@@ -71,6 +71,7 @@ struct BLFStyle;
 struct Main;
 struct Object;
 struct Scene;
+struct View3D;
 struct ScrArea;
 struct bContext;
 struct wmOperatorType;
@@ -165,7 +166,8 @@ struct Settings {
   float path_thickness = 2.0f;
   /** Distance per frame that gets the hottest colour. 0: the 95th percentile of the path. */
   float speed_scale = 0.0f;
-  /** With more than #focus_above paths, only some are drawn in full (#Snapshot::focus). */
+  /** With more than #focus_above paths in a view, only some are drawn in full there
+   * (#Snapshot::path_focus). */
   bool focus_active = true;
   int focus_above = 12;
   /** Upper number of objects whose paths are followed (each has a cache of its own). */
@@ -353,16 +355,43 @@ struct Snapshot {
   Settings settings;
   Vector<std::shared_ptr<const PathData>> paths;
   /**
-   * How much of each path of #paths is drawn: 1 in full, 0 faint (a thin see-through line, its
-   * only marks are those of selected keys), in between while the pointer brings it up or leaves
-   * it. Empty when all are full, else one value per path. Kept apart from #PathData, which only
-   * changes with the animation.
+   * How much of each path of #paths a view with Focus on Active draws: 1 in full, 0 faint (a thin
+   * see-through line, its only marks are those of selected keys), in between while the pointer
+   * brings it up or leaves it. Empty when no view focuses, else one value per path. Kept apart
+   * from #PathData, which only changes with the animation. Read it through #path_focus.
    */
   Vector<float> focus;
-  /** The path at \a index of #paths is faint: its handles are neither drawn nor grabbed. */
-  bool is_faint(const int index) const
+  /**
+   * Focus on Active is per 3D view, by the number of paths the view draws: a local view with two
+   * paths shows them in full. #amount is how far that view has moved into focus, 0 to 1, in
+   * between while it fades (#Settings::hover_fade_in and out, at once with Reduce Motion). The
+   * view is only compared, never read: it can be gone.
+   */
+  struct ViewFocus {
+    const View3D *view = nullptr;
+    float amount = 0.0f;
+  };
+  Vector<ViewFocus> view_focus;
+  float focus_amount(const View3D *view) const
   {
-    return !focus.is_empty() && focus[index] <= 0.0f;
+    for (const ViewFocus &item : view_focus) {
+      if (item.view == view) {
+        return item.amount;
+      }
+    }
+    /* A view the runtime has not seen (made since its last step, or no view at all in a script):
+     * by all paths. */
+    return paths.size() > settings.focus_above ? 1.0f : 0.0f;
+  }
+  /** How much of the path at \a index of #paths \a view draws, 0 to 1. */
+  float path_focus(const int index, const View3D *view) const
+  {
+    return focus.is_empty() ? 1.0f : 1.0f + (focus[index] - 1.0f) * this->focus_amount(view);
+  }
+  /** The path is faint in \a view: its handles are neither drawn nor grabbed there. */
+  bool is_faint(const int index, const View3D *view) const
+  {
+    return this->path_focus(index, view) <= 0.0f;
   }
   /** In draw order: far in time first, the hover ghost last. */
   Vector<GhostEntry> ghosts;
