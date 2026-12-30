@@ -1380,6 +1380,8 @@ static void normalize_bone_weights(Object &ob, Span<BoneSpec> bones)
  * - on the mesh OBJECT: `bfa_rig_modifier` (name of the Armature modifier), `bfa_rig_active` (it
  *   was the active object), and the parent properties of #write_parent_props, whose
  *   `bfa_rig_parented` is the marker "the tool ran on this object".
+ * - with Squash and Stretch, on every mesh: `bfa_rig_squash_modifier`, the name of its Lattice
+ *   modifier. A prop that rides on another prop has only this and `bfa_rig_follows`.
  * - on a follower ("Selected Objects"), of any object type: `bfa_rig_follows` and the parent
  *   properties; clothes also the modifier name and the group list. A prop (bone parent) has no
  *   modifier name: Remove never touches its vertex groups or data.
@@ -1440,6 +1442,24 @@ static bool has_run_marker(const Object &ob)
          IDP_GetPropertyFromGroup(ob.id.properties, PROP_PARENTED) != nullptr;
 }
 
+/** BFA - Squash and Stretch (#7373): the run gave it a Lattice modifier. It may have no run
+ * marker: an object that rides on a prop keeps its parent. */
+static bool has_squash_modifier(const Object &ob)
+{
+  return ob.id.properties != nullptr &&
+         IDP_GetPropertyFromGroup(ob.id.properties, PROP_SQUASH_MODIFIER) != nullptr;
+}
+
+/** The rigged mesh \a ob follows (#PROP_FOLLOWS), null for any other object. */
+static const Object *followed_mesh(const Object &ob)
+{
+  const IDProperty *prop = ob.id.properties != nullptr ?
+                               IDP_GetPropertyFromGroup(ob.id.properties, PROP_FOLLOWS) :
+                               nullptr;
+  const ID *id = prop != nullptr && prop->type == IDP_ID ? IDP_ID_get(prop) : nullptr;
+  return id != nullptr && GS(id->name) == ID_OB ? id_cast<const Object *>(id) : nullptr;
+}
+
 /** Another object that uses the same mesh data and has a live rig from the tool. */
 static bool shares_data_with_live_rig(Main *bmain, const Object *ob)
 {
@@ -1467,7 +1487,7 @@ static Object *rig_to_remove_of(const Object *ob)
 /** Does the mesh still carry something of the tool (a rig, a marker, a list of groups)? */
 static bool has_leftovers(Main *bmain, const Object *ob)
 {
-  if (rig_to_remove_of(ob) != nullptr || has_run_marker(*ob)) {
+  if (rig_to_remove_of(ob) != nullptr || has_run_marker(*ob) || has_squash_modifier(*ob)) {
     return true;
   }
   if (ob->type != OB_MESH) {
@@ -1823,7 +1843,11 @@ static Set<const ID *> modifier_links(Object &ob)
 /** Objects that already belong to a rig of either tool are not touched by a run. */
 static bool has_live_rig(Main &bmain, Object &ob)
 {
+  /* BFA - Squash and Stretch (#7373): what rides on a prop has a lattice of the rig, no link to it
+   * of its own. */
+  const Object *followed = has_squash_modifier(ob) ? followed_mesh(ob) : nullptr;
   return rig_to_remove_of(&ob) != nullptr ||
+         (followed != nullptr && rig_to_remove_of(followed) != nullptr) ||
          ed::armature::from_selection::live_rig(bmain, ob) != nullptr;
 }
 
@@ -4048,6 +4072,13 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     squash.axes = reference_rotation;
     squash.bone_colors = bone_colors;
     squash_bones = add_squash_stretch(C, op->reports, squash, squash_notes);
+    /* An object that rides on a prop keeps its own parent, so nothing but its Lattice modifier is
+     * the rig's. This link to the body is how Remove finds it. */
+    for (Object *ob : moved) {
+      if (has_squash_modifier(*ob) && !has_run_marker(*ob)) {
+        set_property(IDP_EnsureProperties(&ob->id), bke::idprop::create(PROP_FOLLOWS, &body->id));
+      }
+    }
   }
 
   /* Selection: the armature alone, active. */
@@ -4630,16 +4661,8 @@ static Vector<Object *> remove_targets(bContext *C)
    * is selected (as Armature from Selection already did): the operator is called Remove Armature.
    */
   for (const Object *ob : Vector<Object *>(out)) {
-    const Object *body = ob;
-    if (ob->id.properties != nullptr) {
-      const IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, PROP_FOLLOWS);
-      if (prop != nullptr && prop->type == IDP_ID && IDP_ID_get(prop) != nullptr &&
-          GS(IDP_ID_get(prop)->name) == ID_OB)
-      {
-        body = id_cast<const Object *>(IDP_ID_get(prop));
-      }
-    }
-    if (Object *armature = rig_to_remove_of(body)) {
+    const Object *followed = followed_mesh(*ob);
+    if (Object *armature = rig_to_remove_of(followed != nullptr ? followed : ob)) {
       if (!armatures.as_span().contains(armature)) {
         armatures.append(armature);
       }
@@ -4651,12 +4674,11 @@ static Vector<Object *> remove_targets(bContext *C)
     if (out.as_span().contains(ob) || !can_give_back(ob)) {
       continue;
     }
-    bool uses = false;
-    if (ob->id.properties != nullptr) {
-      const IDProperty *prop = IDP_GetPropertyFromGroup(ob->id.properties, PROP_FOLLOWS);
-      uses = prop != nullptr && prop->type == IDP_ID && IDP_ID_get(prop) != nullptr &&
-             selected.contains(IDP_ID_get(prop));
-    }
+    const Object *followed = followed_mesh(*ob);
+    bool uses = followed != nullptr && selected.contains(&followed->id);
+    /* BFA - Squash and Stretch (#7373): what rides on a prop has no link to the rig of its own. */
+    uses |= followed != nullptr && has_squash_modifier(*ob) &&
+            armatures.as_span().contains(rig_to_remove_of(followed));
     uses |= ob->parent != nullptr && has_run_marker(*ob) &&
             armatures.as_span().contains(ob->parent);
     for (const ModifierData &md_ref : ob->modifiers) {

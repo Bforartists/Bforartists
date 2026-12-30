@@ -24,6 +24,11 @@
  *
  * Invariants:
  * - At rest nothing is deformed.
+ * - Dragging one control past the other never turns the thing inside out: `squash.tip` stays a
+ *   share of the height above `squash.base` (Floor), see #FLATTEST. That also limits how wide the
+ *   volume keeping makes it. The control itself goes on, so its keys are kept as made and nothing
+ *   jumps on the way back. Not covered: a control moved far sideways while the thing is flat, the
+ *   levels tilt with the B-Bone then and can cut through each other.
  * - Hooks, not an Armature modifier on the lattice: the lattice already follows the bone it hangs
  *   on, an Armature modifier would add the movement of that bone to the points a second time. A
  *   hook works relative to the lattice object, so only the pose of the squash bones is left.
@@ -64,6 +69,7 @@
 
 #include "DNA_armature_types.h"
 #include "DNA_constraint_types.h"
+#include "DNA_key_types.h"
 #include "DNA_lattice_types.h"
 #include "DNA_mesh_types.h"
 #include "DNA_modifier_types.h"
@@ -103,6 +109,18 @@ constexpr float MARGIN = 0.02f;
 constexpr float THINNEST = 0.05f;
 /** Length of the controls against the height of the box. */
 constexpr float CONTROL_LENGTH = 0.15f;
+/**
+ * The flattest the thing gets, as a share of its rest height (at this share it is 2.2 times as
+ * wide). Below 0.143 the mesh folds back on itself: between the last two levels at each end the
+ * slope of #LATTICE_CURVE reaches 7 / 6 of the average one, and 1 - 6 / 7 is 0.143.
+ */
+constexpr float FLATTEST = 0.2f;
+/**
+ * How the lattice goes from level to level: smoothly and through its points. Not #KEY_CARDINAL:
+ * its slope at a level is 1.42 times the average one, it would fold below a height of 0.3.
+ * #KEY_BSPLINE misses its points, the thing would lean and turn less than asked.
+ */
+constexpr KeyInterpolationType LATTICE_CURVE = KEY_CATMULL_ROM;
 /** A thing smaller than this has bones that Blender removes. */
 constexpr float SMALLEST = 1e-4f;
 /** The theme color of the root bone: handles that deform nothing. */
@@ -302,6 +320,25 @@ void add_copy_rotation(const SquashRig &rig,
   con.enforce = influence;
 }
 
+/**
+ * Keep the upper end above the lower one along the up axis of the rest pose, sideways it is free.
+ * In the local space of the two ends (they have the same parent and rest direction), so it holds
+ * however the whole thing is moved, turned or scaled. Dragging the lower end up pushes the upper
+ * one along.
+ */
+void add_floor(const SquashRig &rig, const SquashBones &bones, const float height)
+{
+  bConstraint &con = add_constraint(rig, bones.tip, CONSTRAINT_TYPE_MINMAX);
+  bMinMaxConstraint &floor = *static_cast<bMinMaxConstraint *>(con.data);
+  floor.tar = rig.armature;
+  STRNCPY_UTF8(floor.subtarget, bones.base.c_str());
+  floor.minmaxflag = TRACK_Y;
+  /* Both locations are zero at rest, where the ends are \a height apart. */
+  floor.offset = -(1.0f - FLATTEST) * height;
+  con.ownspace = CONSTRAINT_SPACE_LOCAL;
+  con.tarspace = CONSTRAINT_SPACE_OWNLOCAL;
+}
+
 void add_constraints(const SquashRig &rig, const SquashBones &bones, const Box &box)
 {
   Object &armature = *rig.armature;
@@ -317,6 +354,13 @@ void add_constraints(const SquashRig &rig, const SquashBones &bones, const Box &
     con.tarspace = CONSTRAINT_SPACE_OWNLOCAL;
   }
 
+  /* The length of the B-Bone at rest, in the units of the pose. */
+  const float height = BKE_armature_find_bone_name(id_cast<bArmature *>(armature.data),
+                                                   bones.stretch.c_str())
+                           ->length;
+  /* After the Copy Transforms of the tip: it limits what the control asks for. */
+  add_floor(rig, bones, height);
+
   bLocateLikeConstraint &place = *static_cast<bLocateLikeConstraint *>(
       add_constraint(rig, bones.stretch, CONSTRAINT_TYPE_LOCLIKE).data);
   place.tar = &armature;
@@ -329,9 +373,7 @@ void add_constraints(const SquashRig &rig, const SquashBones &bones, const Box &
   stretch.volmode = VOLUME_XZ;
   stretch.plane = SWING_Y;
   stretch.bulge = 1.0f;
-  stretch.orglength = BKE_armature_find_bone_name(id_cast<bArmature *>(armature.data),
-                                                  bones.stretch.c_str())
-                          ->length;
+  stretch.orglength = height;
 
   /* How much of the tilt of the B-Bone a level takes: all of it up to a cube, less the wider the
    * thing is, so that its edges never swing further than those of a cube of the same height. */
@@ -341,15 +383,15 @@ void add_constraints(const SquashRig &rig, const SquashBones &bones, const Box &
     bTransLikeConstraint &copy = *static_cast<bTransLikeConstraint *>(con.data);
     copy.tar = &armature;
     STRNCPY_UTF8(copy.subtarget, bones.stretch.c_str());
-    const float height = float(i) / (LEVELS - 1);
-    con.headtail = height;
+    const float share = float(i) / (LEVELS - 1);
+    con.headtail = share;
     con.flag |= CONSTRAINT_BBONE_SHAPE;
     /* The first and the last level have the direction of their control already. */
     if (tilt < 1.0f && !ELEM(i, 0, LEVELS - 1)) {
       /* The shares of the result: `tilt` for the B-Bone, the rest goes from the bottom control to
        * the top one with the height. The second constraint also takes from the first. */
-      const float share_top = (1.0f - tilt) * height;
-      const float share_base = (1.0f - tilt) * (1.0f - height);
+      const float share_top = (1.0f - tilt) * share;
+      const float share_base = (1.0f - tilt) * (1.0f - share);
       add_copy_rotation(rig, bones.level[i], bones.base, share_base / (1.0f - share_top));
       add_copy_rotation(rig, bones.level[i], bones.tip, share_top);
     }
@@ -373,8 +415,7 @@ Object &add_lattice(bContext *C, const SquashRig &rig, const Box &box)
   Lattice &lattice = *id_cast<Lattice *>(ob.data);
   BKE_id_rename(*bmain, lattice.id, ob.id.name + 2);
   BKE_lattice_resize(&lattice, ACROSS, ACROSS, LEVELS, nullptr);
-  /* Passes through its points, smoothly. */
-  lattice.typew = KEY_CARDINAL;
+  lattice.typew = LATTICE_CURVE;
   lattice.typeu = lattice.typev = KEY_LINEAR;
 
   Collection *collection = nullptr;
