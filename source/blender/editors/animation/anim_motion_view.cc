@@ -79,6 +79,7 @@
 #include <fmt/format.h>
 
 #include "BLI_fileops.hh"
+#include "BLI_function_ref.hh"
 #include "BLI_listbase.hh"
 #include "BLI_map.hh"
 #include "BLI_math_matrix.hh"
@@ -259,6 +260,8 @@ struct Fade {
   float from = 0.0f;
   double start = 0.0;
   float duration = 0.0f;
+  /** Focus of a view only: its first paths are still coming in from the cache. */
+  bool appearing = false;
 
   float alpha(const double now) const
   {
@@ -1283,7 +1286,10 @@ bool hover_wanted(const Settings &settings)
  * focuses or is still fading, then the per path values are needed. Only computed with the runtime
  * step, and the views of a resting scene give equal values: no redraw follows.
  */
-bool view_focus_step(Main &bmain, const wmWindowManager &wm, Snapshot &snapshot)
+bool view_focus_step(Main &bmain,
+                     const wmWindowManager &wm,
+                     const FunctionRef<bool()> filling,
+                     Snapshot &snapshot)
 {
   Runtime &r = runtime();
   const Settings &settings = r.settings;
@@ -1334,13 +1340,18 @@ bool view_focus_step(Main &bmain, const wmWindowManager &wm, Snapshot &snapshot)
       }
       const Fade *old = r.view_fades.lookup_ptr(v3d);
       Fade fade = old ? *old : Fade{on, on ? 1.0f : 0.0f, now, 0.0f};
+      /* Paths that come from nothing arrive over several steps when the cache is slow. The count
+       * crosses #Settings::focus_above on the way, which is no change to show calmly: the switch
+       * is at once until all have arrived (the step they arrive in included). */
+      const bool appearing = (!old || old->appearing) && filling();
       if (fade.on != on) {
         /* Going into focus most paths leave, going out of it they come up. */
-        fade = {on,
-                fade.alpha(now),
-                now,
-                duration_of(on ? settings.hover_fade_out : settings.hover_fade_in)};
+        const float duration = old && old->appearing ? 0.0f :
+                                                       duration_of(on ? settings.hover_fade_out :
+                                                                        settings.hover_fade_in);
+        fade = {on, fade.alpha(now), now, duration};
       }
+      fade.appearing = appearing;
       const float amount = fade.alpha(now);
       any |= on || amount > 0.0f;
       fades.add(v3d, fade);
@@ -1362,11 +1373,12 @@ bool view_focus_step(Main &bmain, const wmWindowManager &wm, Snapshot &snapshot)
 void focus_step(Main &bmain,
                 const wmWindowManager &wm,
                 const Span<Subject> subjects,
+                const FunctionRef<bool()> filling,
                 Snapshot &snapshot)
 {
   Runtime &r = runtime();
   const Settings &settings = r.settings;
-  if (!view_focus_step(bmain, wm, snapshot)) {
+  if (!view_focus_step(bmain, wm, filling, snapshot)) {
     r.focus_fades.clear();
     r.focus_on = false;
     snapshot.view_focus.clear();
@@ -3105,7 +3117,12 @@ void tick(bContext *C)
   if (r.settings.paths) {
     snapshot->paths = r.paths;
   }
-  focus_step(*CTX_data_main(C), *CTX_wm_manager(C), subjects, *snapshot);
+  focus_step(
+      *CTX_data_main(C),
+      *CTX_wm_manager(C),
+      subjects,
+      [&]() { return !status_text(subjects, path_start, path_end).empty(); },
+      *snapshot);
   snapshot_ghosts(scene->r.cfra, *snapshot);
   if (r.hover.picked && r.settings.paths) {
     snapshot->hover_subject = r.hover.pick.subject_id;
