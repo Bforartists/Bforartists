@@ -677,14 +677,15 @@ def socket_only_tube(socket, variant, flip=False, fs=None):
                 tip_end="-", finder="socket", casts=0, ms=0.0, socket=Vector(socket["pos"]))
 
 
-def leg_side_limit(cache, rig, local_point, side=None):
+def leg_side_limit(cache, rig, world_point, side=None):
     """(x of the body's midline, +1 or -1): a leg stays on its side of it. The midline is the spine's centre line when
-    the rig has one, else the median x of the mesh. The side is the socket's (L is +X, the character's left) or, with
-    none, the side of the cursor's hit point."""
-    xc = float(rig.data["bfa_rig_trunk_xc"]) if rig is not None and "bfa_rig_trunk_xc" in rig.data else cache.xmid
+    the rig has one, else the median x of the body at `world_point` (the cursor's hit or the socket). The side is the
+    socket's (L is +X, the character's left) or, with none, the side of that point."""
+    xc = (float(rig.data["bfa_rig_trunk_xc"]) if rig is not None and "bfa_rig_trunk_xc" in rig.data
+          else cache.body_at(world_point)[1])
     if side in ("L", "R"):
         return (xc, 1.0 if side == "L" else -1.0)
-    return (xc, 1.0 if local_point.x >= xc else -1.0)
+    return (xc, 1.0 if (cache.M.inverted() @ Vector(world_point)).x >= xc else -1.0)
 
 
 def _socket_dir(so):
@@ -798,9 +799,10 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         rig = _kit_rig_of(body)
         if rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data:
             # the spine knows where the crotch is: a leg starts below it
-            zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 * cache.size_scale / cache.scale
+            size = cache.body_at(mine[0]["location"])[0]          # of the body under the cursor, not of the mesh
+            zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 * size / cache.scale
         if limb.is_leg(variant):
-            xlim = leg_side_limit(cache, rig, cache.M.inverted() @ mine[0]["location"])
+            xlim = leg_side_limit(cache, rig, mine[0]["location"])
         if fs["kind"] == "trunk":
             t = limb.find_trunk(cache, mine[0]["face"], mine[0]["location"], flip=flip, max_radius=max_radius, fspec=fs)
         else:
@@ -825,6 +827,7 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         so = sockets[i]
         d_s = _socket_dir(so)
         cache_b = get_cache(depsgraph, body)
+        size_b = cache_b.body_at(so["pos"])[0]          # of the body the socket is at
         down = Vector((0, 0, -1))
         dirs = [d_s]
         if abs(d_s.dot(down)) <= 0.9:
@@ -834,14 +837,14 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         cands += [(a, b_) for b_ in (0.12, 0.20, 0.30) for a in range(len(dirs))]
         t2, reasons = None, []
         for a, b_ in cands:
-            out = dirs[min(a, len(dirs) - 1)] * b_ * max_radius * cache_b.size_scale / limb.ARM_RADIUS
+            out = dirs[min(a, len(dirs) - 1)] * b_ * max_radius * size_b / limb.ARM_RADIUS
             sf, sl = cache_b.seed_near(Vector(so["pos"]) + out)
             if sf is None:
                 continue
-            xl_ = leg_side_limit(cache_b, rig, None, side=so.get("side")) if limb.is_leg(variant) else None
+            xl_ = leg_side_limit(cache_b, rig, so["pos"], side=so.get("side")) if limb.is_leg(variant) else None
             tt = limb.find_limb(cache_b, sf, sl, part=variant, flip=flip, max_radius=max_radius, fspec=fs, zmax=zmax,
                                 xlim=xl_)
-            reach = 1.6 * REACH * max_radius * cache_b.size_scale / limb.ARM_RADIUS
+            reach = 1.6 * REACH * max_radius * size_b / limb.ARM_RADIUS
             if tt["ok"] and (tt["joints"][0][1] - Vector(so["pos"])).length <= reach:
                 t2 = tt
                 _seed_memo[key] = (a, b_)
@@ -886,7 +889,7 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         root = t["joints"][0][1]
         near = [(k, (Vector(s["pos"]) - root).length) for k, s in enumerate(sockets) if s["armature"] == rig.name]
         knee = t["joints"][1][1] if len(t["joints"]) > 1 else root
-        size = get_cache(depsgraph, body).size_scale if body is not None else 1.0
+        size = get_cache(depsgraph, body).body_at(root)[0] if body is not None else 1.0
         reach = REACH * max_radius * size / limb.ARM_RADIUS
         near = [x for x in near if x[1] <= reach and same_side(sockets, x[0], knee)]
         if near:
@@ -977,8 +980,11 @@ def make_state(depsgraph, scene, defn, variant, origin, direction, flip=False, m
     edit = bpy.context.edit_object
     rig = edit if edit is not None and edit.type == 'ARMATURE' else None
     evidence = _evidence_of(st)
+    points = None          # of the body the limb is on, where its mesh holds several
+    if t.get("obj") is not None and t.get("finder") == "limb":
+        points = get_cache(depsgraph, t["obj"]).points_at(t["joints"][len(t["joints"]) // 2][1])
     turn, rule, why = bias.decide(depsgraph, t["joints"][0][1], t["joints"][-1][1], kind, sockets, st.get("targets"),
-                                  rig=rig, memo=_guess_memo, mesh_says=evidence is not None)
+                                  rig=rig, memo=_guess_memo, mesh_says=evidence is not None, points=points)
     if turn != bool(flip):
         other = _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, flip=True, **kw)
         if other["kind"] != "ok" or not (other.get("tube") or {}).get("joints"):
@@ -1014,7 +1020,8 @@ def _odd_root(depsgraph, st, kind):
         return rpt_("the shoulder is the lower end")
     cache = get_cache(depsgraph, body)
     size = max(body.matrix_world.to_scale()) * max((cache.co.max(axis=0) - cache.co.min(axis=0)).tolist())
-    if size > 1.25 * L and abs((cache.M.inverted() @ root).x - cache.xmid) * cache.scale < ROOT_ON_MIDLINE * L:
+    xmid = cache.body_at(root)[1]          # of the body the root is at: the mesh may hold several
+    if size > 1.25 * L and abs((cache.M.inverted() @ root).x - xmid) * cache.scale < ROOT_ON_MIDLINE * L:
         return rpt_("the root is on the middle line of the body")
     return None
 
@@ -1155,7 +1162,8 @@ def _relaxed_find(depsgraph, scene, defn, variant, origin, direction, flip, max_
                               max_radius=max_radius * wider, sockets=sockets, allowed=allowed, picked=picked)
         t = st.get("tube") or {}
         # the wider radius must not let the limb run on into the body
-        longest = limb.max_length(max_radius * get_cache(depsgraph, body).size_scale, fs)
+        under = next(h["location"] for h in picked[0] if h["obj"] == body)
+        longest = limb.max_length(max_radius * get_cache(depsgraph, body).body_at(under)[0], fs)
         if (st["kind"] == "ok" and t.get("finder") != "socket" and st.get("socket_index") is None
                 and t.get("length", 0.0) <= longest):
             st["targets"] = [body.name]

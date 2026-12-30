@@ -25,6 +25,7 @@ face. Steps:
 find_trunk reads the trunk (spine asset) the same way, with limits of its own.
 Pure functions and a cache class, no UI, no GPU. World space at the interface, local space inside.
 """
+import heapq
 import math
 import time
 import numpy as np
@@ -50,6 +51,228 @@ BEND_OFFSET = 0.025        # of the limb length: how far the hinted elbow sits o
 KEEPS_VERTEX_ORDER = {'SUBSURF', 'MULTIRES', 'ARMATURE'}
 # below this turning angle at the elbow the limb counts as straight: the hint decides the plane
 STRAIGHT_DEG = 15.0
+# One mesh object may hold several bodies: each then has its own size. Pieces (connected parts of the surface) are one
+# body when their surfaces come this close (x the larger piece's size: eyes, clothes) ...
+SAME_BODY_GAP = 0.02
+# ... or their middles stand on one upright axis, horizontally this close (x the larger size: a cape that hangs free,
+# the two legs of a jointed figure)
+SAME_BODY_AXIS = 0.15
+# a piece thinner than this x its size is no body and joins none: a floor, a staff, a shield, a hair card
+BODY_MIN_DEPTH = 0.08
+# a body among several is at least this tall against the tallest one (a child beside an adult; no prop)
+BODY_MIN_HEIGHT = 0.45
+# A limb on its own (the arms of a jointed figure in one object) is no body: a tube, at least this many times longer
+# than thick, both measured along the surface so that a bent one counts the same ...
+LIMB_MIN_SLENDER = 3.5
+# (one of two pieces, a forearm after its upper arm, may be this stout; a torso is stouter)
+LIMB_MIN_SLENDER_PART = 3.0
+# ... with no more than this share of its vertices on side branches (fingers, a heel). A body as slender has its other
+# leg and its arms there
+LIMB_MAX_BRANCHED = 0.1
+# beside a body with branches, a tube this long against it is no limb of a body but a thing of its own (a column, a
+# staff), and stays what it was taken for: a second body, the first then measured by itself
+LIMB_MAX_OF_BODY = 0.65
+# the proxy of a mesh with several bodies gets the vertices of one body for each, up to this many
+MAX_PROXY_BODIES = 4
+
+
+def _size_of(ext):
+    """the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of
+    15 % leaves ordinary bodies alone). The bounds are wide, so that a body scaled 0.1 or 10 still has limbs"""
+    return 1.0 if 0.85 <= ext / 1.8 <= 1.15 else min(50.0, max(0.02, ext / 1.8))
+
+
+def _pieces(nv, edges):
+    """for every vertex the number (0, 1, ...) of the connected piece it belongs to"""
+    label = np.arange(nv)
+    a = np.concatenate([edges[:, 0], edges[:, 1]])
+    b = np.concatenate([edges[:, 1], edges[:, 0]])
+    while True:
+        la, lb = label[a], label[b]
+        if np.array_equal(la, lb):
+            break
+        np.minimum.at(label, np.maximum(la, lb), np.minimum(la, lb))
+        # pointer jumping: the passes do not grow with the length of a piece
+        while not np.array_equal(label, label[label]):
+            label = label[label]
+    return np.unique(label, return_inverse=True)[1]
+
+
+def _edges_of(tri):
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    return np.unique(e, axis=0)
+
+
+def _near(a, b, gap):
+    """True when a point of `a` and one of `b` are in the same or in neighbouring cells of size `gap`"""
+    lo = np.minimum(a.min(axis=0), b.min(axis=0))
+    ca, cb = ((a - lo) / gap).astype(np.int64) + 1, ((b - lo) / gap).astype(np.int64) + 1
+    n = np.maximum(ca.max(axis=0), cb.max(axis=0)) + 2
+    step = np.array((n[1] * n[2], n[2], 1))
+    ka, kb = np.unique(ca @ step), cb @ step
+    around = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]) @ step
+    return bool(np.isin((kb[:, None] + around).ravel(), ka).any())
+
+
+def _shape(co, edges):
+    """
+    (slenderness, branched share) of one connected piece, its edges numbered within it: the length along the surface from
+    one tip against the thickness of the slices cut at equal distances from it, and the share of the vertices that lie
+    beside the largest part of their slice
+    """
+    n = len(co)
+    length = np.linalg.norm(co[edges[:, 0]] - co[edges[:, 1]], axis=1)
+    adj = [[] for _ in range(n)]
+    for (a, b), d in zip(edges.tolist(), length.tolist()):
+        adj[a].append((b, d))
+        adj[b].append((a, d))
+    # from the point farthest from the middle: the tip of a limb
+    end = int(((co - co.mean(axis=0)) ** 2).sum(axis=1).argmax())
+    start = [np.inf] * n
+    start[end] = 0.0
+    todo = [(0.0, end)]
+    while todo:
+        d, v = heapq.heappop(todo)
+        if d > start[v]:
+            continue
+        for w, step in adj[v]:
+            if d + step < start[w]:
+                start[w] = d + step
+                heapq.heappush(todo, (d + step, w))
+    start = np.array(start)
+    long = float(start.max())
+    # a slice narrower than two edges would fall apart by itself
+    width = max(long / 20, 2.0 * float(np.median(length)), 1e-12)
+    level = (start / width).astype(np.int64)
+    part = _pieces(n, edges[level[edges[:, 0]] == level[edges[:, 1]]])
+    size = np.bincount(part)
+    at = np.zeros(len(size), np.int64)
+    at[part] = level
+    largest = np.zeros(int(level.max()) + 1, np.int64)
+    np.maximum.at(largest, at, size)
+    middle = np.stack([np.bincount(part, co[:, k]) for k in range(3)], axis=1) / size[:, None]
+    radius = np.bincount(part, np.linalg.norm(co - middle[part], axis=1)) / size
+    thick = 2.0 * float(np.median(radius[part]))
+    return long / max(thick, 1e-12), 1.0 - float(largest.sum()) / n
+
+
+def _has_legs(g, lows, highs, size):
+    """
+    True for a jointed figure, each piece of which may well be a tube: two long pieces of the group stand side by side,
+    as legs do, and it has a third (a torso). The pieces of one limb follow each other, a sleeve lies around its arm
+    """
+    large = g[size[g] >= 0.3 * size[g].max()]
+    if len(large) < 3:
+        return False
+    for n, i in enumerate(large):
+        for j in large[n + 1:]:
+            along = np.argmax(highs[i] - lows[i])
+            both = np.minimum(highs[i], highs[j]) - np.maximum(lows[i], lows[j])
+            if both[along] >= 0.5 * max(size[i], size[j]) and both.min() < 0.0:
+                return True
+    return False
+
+
+def _without_limbs(groups, co, edges, verts, lows, highs, size):
+    """
+    The groups of pieces (`verts`: the vertices of each piece; `lows`, `highs`: its box) that are no limbs on their own:
+    a group is one when all its large pieces are, and no two of them are legs
+    """
+    limbs, longest, body = [], [], 0.0
+    for g in groups:
+        longest.append(size[g].max())
+        if _has_legs(g, lows, highs, size):
+            limbs.append(False)
+            body = max(body, (highs[g].max(axis=0) - lows[g].min(axis=0)).max())
+            continue
+        shapes = []
+        for i in g[size[g] >= 0.5 * longest[-1]]:
+            v = np.sort(verts[i])
+            shapes.append(_shape(co[v], np.searchsorted(v, edges[np.isin(edges[:, 0], v)])))
+        slender, branched = zip(*shapes)
+        limbs.append(max(slender) >= LIMB_MIN_SLENDER and min(slender) >= LIMB_MIN_SLENDER_PART
+                     and max(branched) <= LIMB_MAX_BRANCHED)
+        if max(branched) > LIMB_MAX_BRANCHED:
+            body = max(body, longest[-1])
+    limbs = [limb and (body == 0.0 or long < LIMB_MAX_OF_BODY * body) for limb, long in zip(limbs, longest)]
+    # what is short against the limbs beside it belongs to them: the loose hands of two arms
+    least = BODY_MIN_HEIGHT * max((long for limb, long in zip(limbs, longest) if limb), default=0.0)
+    return [g for g, limb, long in zip(groups, limbs, longest) if not limb and long >= least]
+
+
+def _bodies(co, world, edges):
+    """
+    The bodies of a surface that clearly holds several, -> (for every vertex the index of its body, or of the body
+    nearest to its piece; the vertex mask of each body without what is only near it). None for one body, with whatever
+    loose parts: the whole mesh is measured then. `co` are the local places (sizes), `world` the same points turned as
+    the object is (up is Z).
+    """
+    of = _pieces(len(co), edges)
+    count = int(of.max()) + 1
+    if count < 2:
+        return None
+    order = np.argsort(of, kind="stable")
+    start = np.searchsorted(of[order], np.arange(count))
+    lows, highs = np.minimum.reduceat(co[order], start), np.maximum.reduceat(co[order], start)
+    wlo, whi = np.minimum.reduceat(world[order], start), np.maximum.reduceat(world[order], start)
+    dims = np.sort(highs - lows, axis=1)
+    size = dims[:, 2]
+    solid = np.nonzero((dims[:, 0] >= BODY_MIN_DEPTH * size) & (size > 0.0))[0]
+    if len(solid) < 2:
+        return None
+    mid = (wlo + whi)[:, :2] / 2
+    group = np.arange(count)
+    verts = np.split(order, start[1:])
+    # largest first: most small parts then join a body by one look at their boxes
+    solid = solid[np.argsort(-size[solid])]
+    for k, i in enumerate(solid):
+        rest = solid[k + 1:]
+        big = size[i]          # the larger of each pair: they come sorted
+        gap = SAME_BODY_GAP * big
+        # asked of all the later pieces at once: a mesh may have hundreds
+        axis = np.linalg.norm(mid[rest] - mid[i], axis=1) <= SAME_BODY_AXIS * big
+        meet = np.all((wlo[i] <= whi[rest] + gap) & (wlo[rest] <= whi[i] + gap), axis=1)
+        for j, same in zip(rest[axis | meet], axis[axis | meet]):
+            if group[i] == group[j]:
+                continue
+            if not same:
+                # only the vertices where the two boxes meet can be near each other
+                lo, hi = np.maximum(wlo[i], wlo[j]) - gap, np.minimum(whi[i], whi[j]) + gap
+                a, b = (world[verts[x]] for x in (i, j))
+                a = a[np.all((a >= lo) & (a <= hi), axis=1)]
+                b = b[np.all((b >= lo) & (b <= hi), axis=1)]
+                same = len(a) > 0 and len(b) > 0 and _near(a, b, gap)
+            if same:
+                group[group == group[j]] = group[i]
+    groups = [solid[group[solid] == g] for g in np.unique(group[solid])]
+    tall = np.array([whi[g, 2].max() - wlo[g, 2].min() for g in groups])
+    bodies = [g for g, t in zip(groups, tall) if t >= BODY_MIN_HEIGHT * tall.max()]
+    # the pieces of a figure with gaps at its joints meet nowhere, and a thigh alone is too short to reach the torso's
+    # axis: asked again of what they have become, the whole legs and the torso
+    n = 0
+    while n < len(bodies):
+        lo, hi = wlo[bodies[n]].min(axis=0), whi[bodies[n]].max(axis=0)
+        for k in range(n + 1, len(bodies)):
+            lo2, hi2 = wlo[bodies[k]].min(axis=0), whi[bodies[k]].max(axis=0)
+            reach = SAME_BODY_AXIS * max((hi - lo).max(), (hi2 - lo2).max())
+            if np.linalg.norm((lo + hi - lo2 - hi2)[:2] / 2) <= reach:
+                bodies[n] = np.concatenate([bodies[n], bodies.pop(k)])
+                n = -1          # it may reach another one now
+                break
+        n += 1
+    # asked last and only of an object that would hold several: what is a limb and no more is not one of them
+    if len(bodies) > 1:
+        bodies = _without_limbs(bodies, co, edges, verts, lows, highs, size)
+    if len(bodies) < 2:
+        return None
+    box = [(lows[g].min(axis=0), highs[g].max(axis=0)) for g in bodies]
+    # every piece, a body's or not (a prop, a hair card), is read with the body whose box its middle is nearest to
+    middles = (lows + highs) / 2
+    far = np.array([np.linalg.norm(np.maximum(0.0, np.maximum(lo - middles, middles - hi)), axis=1) for lo, hi in box])
+    body_of_piece = far.argmin(axis=0)
+    for n, g in enumerate(bodies):
+        body_of_piece[g] = n
+    return body_of_piece[of], [np.isin(of, g) for g in bodies]
 
 
 class LimbCache:
@@ -113,12 +336,21 @@ class LimbCache:
                 # the voxel remesh of a thin open sheet (a wing, a cape) can leave nothing: measure the mesh itself then
                 self.__init__(depsgraph, obj, proxy="never")
                 return
+            found = _bodies(co, co @ (M3 / self.scale).T, _edges_of(tri))
+            if found is not None:
+                # the proxy's vertices are counted for one body: shared out, each would be measured coarser than alone
+                target = P.TARGET_VERTS * min(len(found[1]), MAX_PROXY_BODIES)
+                finer = P.build(depsgraph, obj, real_bvh=real_bvh, target=target)
+                found = _bodies(finer["co"], finer["co"] @ (M3 / self.scale).T, _edges_of(finer["tris"]))
+                # looked at closer, thin parts may show that these are limbs: the mesh is then measured as any other
+                if found is not None:
+                    pr = finer
+                    co, tri = pr["co"], pr["tris"]
             nt = len(tri)
             # every proxy triangle is its own "polygon": nearest_face gives a face index
             tp = np.arange(nt, dtype=np.int32)
             nrm = _vertex_normals(co, tri)
-            e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
-            ed = np.unique(e, axis=0)
+            ed = _edges_of(tri)
             self.proxy_info = dict(verts=len(co), tris=nt, voxel=pr["voxel"], ms=pr["ms"], ms_remesh=pr["ms_remesh"],
                                    ms_snap=pr["ms_snap"], snapped=pr["snapped"],
                                    real_verts=self.real_nv, health=self.health)
@@ -149,14 +381,37 @@ class LimbCache:
         self.patch_cache = {}
         self._nn = None
         ext = float((self.co.max(axis=0) - self.co.min(axis=0)).max()) * self.scale
-        # the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of
-        # 15 % leaves ordinary bodies alone). The bounds are wide, so that a body scaled 0.1 or 10 still has limbs
-        self.size_scale = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else min(50.0, max(0.02, ext / 1.8))
-        # the body's midline x (local): legs stay on their side of it
+        # the size of the target and its midline x (local; legs stay on their side of it), of the whole mesh. Where it
+        # holds several bodies each has its own: ask body_at, not these two
+        self.size_scale = _size_of(ext)
         self.xmid = float(np.median(self.co[:, 0]))
+        self.body_of, self.bodies = None, ()
+        if not self.is_proxy:           # a proxy was asked above
+            found = _bodies(self.co, self.co @ (M3 / self.scale).T, self.edges)
+        if found is not None:
+            self.body_of, masks = found
+            self.bodies = [(_size_of(float(np.ptp(self.co[m], axis=0).max()) * self.scale),
+                            float(np.median(self.co[m, 0]))) for m in masks]
         if self.is_proxy:
             self.precompute()
         self.build_ms = (time.perf_counter() - t0) * 1000.0
+
+    def body_at(self, world_point=None, vert=None):
+        """(size_scale, midline x) of the body a vertex of this cache belongs to, or the one nearest a world point"""
+        if not self.bodies:
+            return self.size_scale, self.xmid
+        if vert is None:
+            d = self.co - np.array(self.M.inverted() @ Vector(world_point))
+            vert = np.einsum("ij,ij->i", d, d).argmin()
+        return self.bodies[self.body_of[vert]]
+
+    def points_at(self, world_point):
+        """the world places of the surface points of the body nearest a world point; None where the mesh is one body"""
+        if not self.bodies:
+            return None
+        d = self.co - np.array(self.M.inverted() @ Vector(world_point))
+        M = np.array(self.M)
+        return self.co[self.body_of == self.body_of[np.einsum("ij,ij->i", d, d).argmin()]] @ M[:3, :3].T + M[:3, 3]
 
     def nearest_face(self, world_point):
         """face (triangle) index of the proxy nearest to a world point; None when the tree is empty"""
@@ -374,7 +629,7 @@ def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=M
     xl = cache.co[:, 0].tolist() if xlim is not None else None
     xc_, xs_ = (xlim if xlim is not None else (0.0, 1.0))
     # the touching inner thighs overlap the midline by a little
-    XMARGIN = 0.02 * cache.size_scale / cache.scale
+    XMARGIN = 0.02 * cache.body_at(vert=seed_verts[0])[0] / cache.scale
     # 0 unseen, 1 queued, 2 accepted, 3 rejected (jump), 4 rejected (open or above the limit)
     state = bytearray(nv)
     if pre is not None:
@@ -688,7 +943,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
     if len(sv) == 0:
         out["reason"] = rpt_("the cursor is not on a face")
         return _fin(out, cache, n0, t0)
-    max_radius = max_radius * cache.size_scale          # size of the target
+    max_radius = max_radius * cache.body_at(vert=sv[0])[0]          # size of the body under the seed
     rs = max_radius / ARM_RADIUS
     rmax = fs["radius_max"] * rs
     limit = 2.0 * rmax / cache.scale
@@ -842,7 +1097,7 @@ def find_trunk(cache, seed_poly, seed_point, flip=False, max_radius=0.12, fspec=
     if len(sv) == 0:
         out["reason"] = rpt_("the cursor is not on a face")
         return _fin(out, cache, n0, t0)
-    max_radius = max_radius * cache.size_scale
+    max_radius = max_radius * cache.body_at(vert=sv[0])[0]          # size of the body under the seed
     rs = max_radius / ARM_RADIUS
     limit = 2.0 * fs["radius_max"] * rs / cache.scale
     low = 2.0 * fs["radius_min"] * rs / cache.scale
