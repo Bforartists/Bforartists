@@ -175,6 +175,8 @@ void edit_cancel(bContext *C, EditSession &session);
 std::string edit_status(const EditSession &session);
 /** The frame the pressed key is at now, after the clamping of a time slip. */
 int edit_frame(const EditSession &session);
+/** True when the pressed point is the tip of a bone that moves by rotation only. */
+bool edit_point_aims(const EditSession &session);
 
 /* The smooth brush. A stroke is an edit session like a drag: #edit_cancel puts everything back and
  * #edit_finish keeps it. In between, #smooth_dab evens out the keys under the brush and

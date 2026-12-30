@@ -29,7 +29,11 @@
  * frame has to be evaluated here. With them the point is a simple function of the channel values
  * at that frame (#Model): linear in the location, or the bone tip turned around the head. A model
  * that does not reproduce the cached point is not trusted: the bone is moved by something else
- * (constraint, driver, NLA) and the edit is refused.
+ * (constraint, driver) and the edit is refused.
+ *
+ * Over NLA strips (anim_motion_path_nla.cc) the curves and the pose differ. The model and every
+ * solve work in pose values, reading and writing a curve goes through #NlaValues. Every frame
+ * here is a scene frame, the frame on the curve comes from #KeyTime (NLA tweak mode).
  *
  * Motion View never changes a key the artist cannot see. An edit of the selection takes only the
  * selected keys a path shows (#ShownKeys), and the smooth brush only the frames a path shows, on
@@ -43,6 +47,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <optional>
@@ -203,21 +208,30 @@ bool curve_is_driving(const FCurve &fcu,
          (mode == PointMode::Loc ? "location" : rotation_property(rotmode));
 }
 
-int find_key(const FCurve &fcu, const int frame)
+/** \param frame: a scene frame. */
+int find_key(const FCurve &fcu, const KeyTime &time, const int frame)
 {
   if (!fcu.bezt) {
     return -1;
   }
   for (const int i : IndexRange(fcu.totvert)) {
-    if (std::abs(fcu.bezt[i].vec[1][0] - float(frame)) < 1e-3f) {
+    if (std::abs(time.to_scene(fcu.bezt[i].vec[1][0]) - float(frame)) < 2e-3f) {
       return i;
     }
   }
   return -1;
 }
 
-/** Whole frames that have a key in one of the curves, sorted. */
-Vector<int> frames_of(const Span<FCurve *> curves)
+/** True with the scene frame when the key is at a whole one that shows it. */
+bool key_frame(const KeyTime &time, const float action_frame, int &r_frame)
+{
+  const float x = time.to_scene(action_frame);
+  r_frame = int(std::round(x));
+  return std::abs(x - std::round(x)) < 2e-3f && time.plays(x);
+}
+
+/** Whole scene frames that have a key in one of the curves, sorted. */
+Vector<int> frames_of(const Span<FCurve *> curves, const KeyTime &time)
 {
   Vector<int> frames;
   for (const FCurve *fcu : curves) {
@@ -225,9 +239,9 @@ Vector<int> frames_of(const Span<FCurve *> curves)
       continue;
     }
     for (const int i : IndexRange(fcu->totvert)) {
-      const float x = fcu->bezt[i].vec[1][0];
-      if (std::abs(x - std::round(x)) < 1e-3f) {
-        frames.append(int(std::round(x)));
+      int frame;
+      if (key_frame(time, fcu->bezt[i].vec[1][0], frame)) {
+        frames.append(frame);
       }
     }
   }
@@ -287,12 +301,14 @@ struct Channels {
   }
 };
 
-/** The values of the column at \a frame: the curves over the values the pose or object has. */
+/** The values of the column at \a frame: the curves over the values the pose or object has. These
+ * are the values of the keys; what the NLA stack makes of them is #channels_to_final. */
 Channels channels_at(Object &ob,
                      const std::string &bone,
                      const Span<FCurve *> curves,
                      const float frame)
 {
+  const float curve_frame = key_time(ob).to_action(frame);
   Channels c;
   c.rotmode = column_rotmode(ob, bone);
   if (bone.empty()) {
@@ -334,7 +350,7 @@ Channels channels_at(Object &ob,
       target = index == 0 ? &c.angle : &c.axis[index - 1];
     }
     if (target) {
-      *target = evaluate_fcurve_only_curve(fcu, frame);
+      *target = evaluate_fcurve_only_curve(fcu, curve_frame);
     }
   }
   return c;
@@ -353,6 +369,171 @@ float channel_value(const Channels &c, const PointMode mode, const int index)
     return index == 0 ? c.angle : c.axis[index - 1];
   }
   return c.eul[index];
+}
+
+/** Channel \a index of a transform property in \a c. */
+float &channel_ref(Channels &c, const StringRef property, const int index)
+{
+  if (property == "location") {
+    return c.loc[index];
+  }
+  if (property == "scale") {
+    return c.scale[index];
+  }
+  if (property == "rotation_quaternion") {
+    return c.quat[index];
+  }
+  if (property == "rotation_euler") {
+    return c.eul[index];
+  }
+  return index == 0 ? c.angle : c.axis[index - 1];
+}
+
+/** The value of a key that changes nothing on top of the strips below. */
+float neutral_value(const int blend_mode, const StringRef property, const int index)
+{
+  if (ELEM(blend_mode, NLASTRIP_MODE_ADD, NLASTRIP_MODE_SUBTRACT)) {
+    return 0.0f;
+  }
+  if (blend_mode == NLASTRIP_MODE_MULTIPLY || property == "scale") {
+    return 1.0f;
+  }
+  if (property == "rotation_quaternion") {
+    return index == 0 ? 1.0f : 0.0f;
+  }
+  /* The default axis of an axis-angle rotation is Y. */
+  return property == "rotation_axis_angle" && index == 2 ? 1.0f : 0.0f;
+}
+
+std::string property_path(const std::string &bone, const StringRef property)
+{
+  const std::string prefix = bone_prefix(bone);
+  return prefix.empty() ? std::string(property) : prefix + "." + std::string(property);
+}
+
+/** Which channels of one property have a curve with keys. */
+std::array<bool, 4> keyed_channels(const Span<FCurve *> curves,
+                                   const std::string &bone,
+                                   const StringRef property)
+{
+  std::array<bool, 4> keyed = {false, false, false, false};
+  for (const FCurve *fcu : curves) {
+    if (curve_property(*fcu, bone) == property && fcu->array_index >= 0 && fcu->array_index < 4 &&
+        !BKE_fcurve_is_empty(fcu))
+    {
+      keyed[fcu->array_index] = true;
+    }
+  }
+  return keyed;
+}
+
+/** True when a new quaternion channel has to hold the identity to change nothing: Combine mixes
+ * the four as one rotation, and a channel without a curve counts as identity then. */
+bool quaternion_combined(const Object &ob,
+                         const StringRef property,
+                         const std::array<bool, 4> &keyed)
+{
+  return property == "rotation_quaternion" && nla_blend_mode(ob) == NLASTRIP_MODE_COMBINE &&
+         (keyed[0] || keyed[1] || keyed[2] || keyed[3]);
+}
+
+/**
+ * Turn the key values \a c into pose values, with the NLA stack as it is at \a nla_frame. A
+ * channel without keys keeps the value of the pose, unless it is one that the keys add to the
+ * strips below: then it is what those strips give.
+ *
+ * False when the channels that move the point can't be solved.
+ */
+bool channels_to_final(NlaValues &nla,
+                       Object &ob,
+                       const std::string &bone,
+                       const Span<FCurve *> curves,
+                       const PointMode mode,
+                       const float nla_frame,
+                       Channels &c)
+{
+  if (!nla.mixes()) {
+    return true;
+  }
+  const int blend = nla_blend_mode(ob);
+  const char *driving = mode == PointMode::Loc ? "location" : rotation_property(c.rotmode);
+  for (const char *property : {"location", rotation_property(c.rotmode), "scale"}) {
+    const int size = StringRef(property).startswith("rotation_") ? rotation_size(c.rotmode) : 3;
+    const std::string path = property_path(bone, property);
+    const std::array<bool, 4> keyed = keyed_channels(curves, bone, property);
+    const bool combined = quaternion_combined(ob, property, keyed);
+    std::array<bool, 4> solved = {false, false, false, false};
+    Vector<float, 4> values;
+    bool any = false;
+    for (const int i : IndexRange(size)) {
+      const bool below = !keyed[i] && nla_additive(ob) && nla_below_has_channel(ob, path, i);
+      solved[i] = keyed[i] || below || combined;
+      any |= solved[i];
+      values.append(keyed[i]  ? channel_ref(c, property, i) :
+                    solved[i] ? neutral_value(blend, property, i) :
+                                channel_ref(c, property, i));
+    }
+    if (!any) {
+      continue;
+    }
+    if (!nla.to_final(nla_frame, path.c_str(), values, Span<bool>(solved.data(), size))) {
+      if (StringRef(property) == driving) {
+        return false;
+      }
+      continue;
+    }
+    for (const int i : IndexRange(size)) {
+      if (solved[i]) {
+        channel_ref(c, property, i) = values[i];
+      }
+    }
+  }
+  return true;
+}
+
+/**
+ * Turn the pose values of the driving channels in \a c into the values the keys need at
+ * \a frame. \a old: the values the keys have now. False when no key can give them.
+ */
+bool channels_to_keys(NlaValues &nla,
+                      Object &ob,
+                      const std::string &bone,
+                      const PointMode mode,
+                      const float frame,
+                      const Span<float> old,
+                      Channels &c)
+{
+  if (!nla.mixes()) {
+    return true;
+  }
+  const char *property = mode == PointMode::Loc ? "location" : rotation_property(c.rotmode);
+  const int size = mode == PointMode::Loc ? 3 : rotation_size(c.rotmode);
+  Vector<float, 4> values;
+  for (const int i : IndexRange(size)) {
+    values.append(channel_ref(c, property, i));
+  }
+  if (!nla.to_action(frame, property_path(bone, property).c_str(), values)) {
+    return false;
+  }
+  /* Both signs of a quaternion are one rotation when the keys count in full: take the one near the
+   * old key, or the curve turns the long way round. */
+  if (size == 4 && c.rotmode == ROT_MODE_QUAT && nla_blend_mode(ob) == NLASTRIP_MODE_COMBINE &&
+      old.size() == 4)
+  {
+    float dot = 0.0f;
+    for (const int i : IndexRange(4)) {
+      dot += values[i] * old[i];
+    }
+    if (dot < 0.0f) {
+      for (float &value : values) {
+        value = -value;
+      }
+    }
+  }
+  for (const int i : IndexRange(size)) {
+    channel_ref(c, property, i) = values[i];
+  }
+  return true;
 }
 
 /** The point at one frame as a function of the channel values at that frame. */
@@ -706,38 +887,16 @@ bool nla_strips_move(const ListBaseT<NlaStrip> &strips, const std::string &prefi
   return false;
 }
 
-/** True when a strip that plays has keys for this one channel. Muted strips add nothing, so they
- * don't count. A meta strip has no Action itself, the strips inside it are what plays. */
-bool nla_strips_have_channel(const ListBaseT<NlaStrip> &strips,
-                             const StringRef path,
-                             const int index)
-{
-  for (const NlaStrip &strip : strips) {
-    if (strip.flag & NLASTRIP_FLAG_MUTED) {
-      continue;
-    }
-    bool found = nla_strips_have_channel(strip.strips, path, index);
-    if (strip.act) {
-      animrig::foreach_fcurve_in_action_slot(
-          strip.act->wrap(), strip.action_slot_handle, [&](const FCurve &fcu) {
-            found |= fcu.rna_path_ptr && path == fcu.rna_path_ptr && fcu.array_index == index;
-          });
-    }
-    if (found) {
-      return true;
-    }
-  }
-  return false;
-}
-
 /** Why a path without keys of its own moves. The note on such a path has to say what to edit
  * instead, "there are no keys" alone does not. */
 const char *no_keys_reason(const Object &ob, const std::string &bone, const PointMode mode)
 {
   const AnimData *adt = BKE_animdata_from_id(&ob.id);
-  if (adt) {
+  if (adt && !(adt->flag & ADT_NLA_EVAL_OFF)) {
     for (const NlaTrack &track : adt->nla_tracks) {
-      if (!(track.flag & NLATRACK_MUTED) && nla_strips_move(track.strips, bone_prefix(bone))) {
+      /* Not the mute flag alone: a soloed track silences all others. */
+      if (BKE_nlatrack_is_enabled(*adt, track) && nla_strips_move(track.strips, bone_prefix(bone)))
+      {
         return TIP_("Moved by an NLA strip");
       }
     }
@@ -817,6 +976,7 @@ Set<int> column_selected_frames(Object &ob, const std::string &bone)
 {
   const PointMode mode = column_point_mode(ob, bone);
   const eRotationModes rotmode = column_rotmode(ob, bone);
+  const KeyTime time = key_time(ob);
   Map<int, bool> driving, any;
   for (const FCurve *fcu : column_curves(ob, bone)) {
     if (!fcu->bezt) {
@@ -824,14 +984,14 @@ Set<int> column_selected_frames(Object &ob, const std::string &bone)
     }
     const bool is_driving = curve_is_driving(*fcu, bone, mode, rotmode);
     for (const int i : IndexRange(fcu->totvert)) {
-      const float x = fcu->bezt[i].vec[1][0];
-      if (std::abs(x - std::round(x)) >= 1e-3f) {
+      int frame;
+      if (!key_frame(time, fcu->bezt[i].vec[1][0], frame)) {
         continue;
       }
       const bool selected = key_selected(fcu->bezt[i]);
-      any.lookup_or_add(int(std::round(x)), false) |= selected;
+      any.lookup_or_add(frame, false) |= selected;
       if (is_driving) {
-        driving.lookup_or_add(int(std::round(x)), false) |= selected;
+        driving.lookup_or_add(frame, false) |= selected;
       }
     }
   }
@@ -877,8 +1037,25 @@ uint64_t object_lock_hash(const Object &ob)
     }
   }
   if (const AnimData *adt = BKE_animdata_from_id(&ob.id)) {
-    mix(uint64_t(adt->flag & ADT_NLA_EDIT_ON) << 32 | uint64_t(adt->act_blendmode) << 1 |
-        uint64_t(adt->act_influence < 1.0f));
+    /* Everything #nla_refusal looks at. */
+    mix(uint64_t(adt->flag));
+    mix(uint64_t(adt->act_blendmode) << 2 | uint64_t(adt->act_influence < 1.0f) << 1 |
+        uint64_t(adt->act_influence <= 0.0f));
+    auto mix_strips = [&](const auto &self, const ListBaseT<NlaStrip> &strips) -> void {
+      for (const NlaStrip &strip : strips) {
+        /* Not the influence itself: the evaluation writes it, it changes with the frame. */
+        mix(uint64_t(strip.flag & (NLASTRIP_FLAG_MUTED | NLASTRIP_FLAG_USR_INFLUENCE)) << 32 |
+            uint64_t(strip.blendmode));
+        mix(strip.act ? uint64_t(strip.act->id.session_uid) : 0);
+        mix(uint64_t(strip.action_slot_handle));
+        mix(uint64_t(strip.blendin != 0.0f) << 1 | uint64_t(strip.blendout != 0.0f));
+        self(self, strip.strips);
+      }
+    };
+    for (const NlaTrack &track : adt->nla_tracks) {
+      mix(uint64_t(track.flag & (NLATRACK_MUTED | NLATRACK_SOLO | NLATRACK_DISABLED)));
+      mix_strips(mix_strips, track.strips);
+    }
   }
   mix(uint64_t(ob.protectflag));
   if (ob.pose) {
@@ -892,7 +1069,6 @@ uint64_t object_lock_hash(const Object &ob)
 bool column_editable(Object &ob, const std::string &bone, std::string &r_reason)
 {
   const PointMode mode = column_point_mode(ob, bone);
-  const AnimData *adt = BKE_animdata_from_id(&ob.id);
   animrig::slot_handle_t slot;
   animrig::Action *action = object_action(ob, slot);
   auto refuse = [&](const char *reason) {
@@ -905,21 +1081,13 @@ bool column_editable(Object &ob, const std::string &bone, std::string &r_reason)
   if (!object_editable_data(ob) || !ID_IS_EDITABLE(&action->id)) {
     return refuse(TIP_("The data is linked from another file"));
   }
-  if (!choice::ALLOW_NLA_TWEAK && (adt->flag & ADT_NLA_EDIT_ON)) {
-    return refuse(TIP_("Not possible in NLA tweak mode yet"));
-  }
-  /* The keys have only a part in the pose then: the point would not land where it is dragged. The
-   * modes that add to the strips below are fine while those add nothing, else #model_build finds
-   * that the values don't give the point. It can't tell for an object with a parent. */
-  if (!BLI_listbase_is_empty(&adt->nla_tracks) &&
-      (adt->act_influence < 1.0f ||
-       ELEM(adt->act_blendmode, NLASTRIP_MODE_SUBTRACT, NLASTRIP_MODE_MULTIPLY) ||
-       (bone.empty() && ob.parent && adt->act_blendmode != NLASTRIP_MODE_REPLACE)))
-  {
-    return refuse(TIP_("The Action is mixed with NLA strips"));
+  /* Only what rules out every frame. Whether the strips leave a way to a pose at one frame is
+   * found when a drag starts there (#NlaValues). */
+  if (const char *reason = nla_refusal(ob)) {
+    return refuse(reason);
   }
   const Vector<FCurve *> curves = column_curves(ob, bone);
-  if (frames_of(curves).is_empty()) {
+  if (frames_of(curves, key_time(ob)).is_empty()) {
     return refuse(no_keys_reason(ob, bone, mode));
   }
   const eRotationModes rotmode = column_rotmode(ob, bone);
@@ -1022,9 +1190,15 @@ bool key_handles(Object &ob,
                  const Span<std::string> bone_names,
                  const mc::PoseFrame &pose,
                  const int frame,
+                 NlaValues &nla,
                  PathHandle &result)
 {
-  const Channels values = channels_at(ob, bone, curves, float(frame));
+  const Channels keys = channels_at(ob, bone, curves, float(frame));
+  const KeyTime time = key_time(ob);
+  Channels values = keys;
+  if (!channels_to_final(nla, ob, bone, curves, mode, float(frame), values)) {
+    return false;
+  }
   Model model;
   std::string reason;
   if (!model_build(ob, bone, mode, pose, bone_names, values, model, reason)) {
@@ -1033,22 +1207,24 @@ bool key_handles(Object &ob,
   result.frame = frame;
   result.key = model.point(values);
   for (const int side : IndexRange(2)) {
-    Channels handle_values = values;
+    Channels handle_values = keys;
+    /* A reversed strip plays the outgoing handle of the curve first. */
+    const int curve_side = time.reversed ? 1 - side : side;
     bool found = false;
     for (const FCurve *fcu : curves) {
       if (!curve_is_driving(*fcu, bone, mode, rotmode)) {
         continue;
       }
-      const int i = find_key(*fcu, frame);
+      const int i = find_key(*fcu, time, frame);
       /* A handle shapes the curve only when the segment on its side is a Bezier one. */
-      const int segment = side == 0 ? i - 1 : i;
+      const int segment = curve_side == 0 ? i - 1 : i;
       if (i < 0 || segment < 0 || segment >= int(fcu->totvert) - 1 ||
           fcu->bezt[segment].ipo != BEZT_IPO_BEZ)
       {
         found = false;
         break;
       }
-      const float value = fcu->bezt[i].vec[side == 0 ? 0 : 2][1];
+      const float value = fcu->bezt[i].vec[curve_side == 0 ? 0 : 2][1];
       const int index = fcu->array_index;
       if (mode == PointMode::Loc) {
         handle_values.loc[index] = value;
@@ -1062,10 +1238,12 @@ bool key_handles(Object &ob,
       else {
         handle_values.eul[index] = value;
       }
-      result.type[side] = uint8_t(side == 0 ? fcu->bezt[i].h1 : fcu->bezt[i].h2);
-      result.selected[side] |= ((side == 0 ? fcu->bezt[i].f1 : fcu->bezt[i].f3) & SELECT) != 0;
+      result.type[side] = uint8_t(curve_side == 0 ? fcu->bezt[i].h1 : fcu->bezt[i].h2);
+      result.selected[side] |= ((curve_side == 0 ? fcu->bezt[i].f1 : fcu->bezt[i].f3) & SELECT) !=
+                               0;
       found = true;
     }
+    found = found && channels_to_final(nla, ob, bone, curves, mode, float(frame), handle_values);
     result.has[side] = found;
     result.pos[side] = found ? model.point(handle_values) : result.key;
   }
@@ -1084,10 +1262,13 @@ Vector<PathHandle> column_handles(Object &ob,
   const eRotationModes rotmode = column_rotmode(ob, bone);
   const Vector<FCurve *> curves = column_curves(ob, bone);
   Vector<PathHandle> result;
+  NlaValues nla(ob);
   for (const int frame : frames) {
     const mc::PosePtr pose = mc::frame_data(cache, frame).poses;
     PathHandle handle;
-    if (pose && key_handles(ob, bone, mode, rotmode, curves, bone_names, *pose, frame, handle)) {
+    if (pose &&
+        key_handles(ob, bone, mode, rotmode, curves, bone_names, *pose, frame, nla, handle))
+    {
       result.append(handle);
     }
   }
@@ -1233,13 +1414,14 @@ bool column_select_set(Object &ob,
 {
   const PointMode mode = column_point_mode(ob, bone);
   const eRotationModes rotmode = column_rotmode(ob, bone);
+  const KeyTime time = key_time(ob);
   bool changed = false;
   for (FCurve *fcu : column_curves(ob, bone)) {
     if (!choice::SELECT_WHOLE_COLUMN && !curve_is_driving(*fcu, bone, mode, rotmode)) {
       continue;
     }
     for (const int frame : frames) {
-      const int i = find_key(*fcu, frame);
+      const int i = find_key(*fcu, time, frame);
       if (i >= 0 && key_selected(fcu->bezt[i]) != select) {
         key_select_set(fcu->bezt[i], select);
         changed = true;
@@ -1320,7 +1502,8 @@ void tag_keys(bContext *C, Object &ob, const float lo, const float hi)
   if (action) {
     DEG_id_tag_update_ex(bmain, &action->id, ID_RECALC_SYNC_TO_EVAL);
   }
-  if (float(scene->r.cfra) >= lo && float(scene->r.cfra) <= hi) {
+  /* A tweaked strip can show a key again outside of its frames, by repeat or hold. */
+  if (key_time(ob).mapped || (float(scene->r.cfra) >= lo && float(scene->r.cfra) <= hi)) {
     DEG_id_tag_update_ex(bmain, &ob.id, ID_RECALC_ANIMATION);
     /* Others that use the same keys. */
     if (const animrig::Slot *slot = action ? action->slot_for_handle(slot_handle) : nullptr) {
@@ -1401,7 +1584,9 @@ bool select_all_columns(bContext *C, int action)
         continue;
       }
       const Set<int> selected = column_selected_frames(*column.ob, column.bone);
-      for (const int frame : frames_of(column_curves(*column.ob, column.bone))) {
+      for (const int frame :
+           frames_of(column_curves(*column.ob, column.bone), key_time(*column.ob)))
+      {
         changed |= column_select_set(
             *column.ob, column.bone, {frame}, action == SEL_SELECT || !selected.contains(frame));
       }
@@ -1438,12 +1623,12 @@ bool select_columns(bContext *C, const Vector<KeyRef> &refs, const int select_op
 
 namespace {
 
-/** The key before the gap between two keys that \a frame is in, -1 before the first and after the
- * last key. */
-int find_segment(const FCurve &fcu, const int frame)
+/** The key before the gap between two keys that \a x (a frame on the curve) is in, -1 before the
+ * first and after the last key. */
+int find_segment(const FCurve &fcu, const float x)
 {
   for (int i = 0; i + 1 < int(fcu.totvert); i++) {
-    if (fcu.bezt[i].vec[1][0] < float(frame) && float(frame) < fcu.bezt[i + 1].vec[1][0]) {
+    if (fcu.bezt[i].vec[1][0] < x && x < fcu.bezt[i + 1].vec[1][0]) {
       return i;
     }
   }
@@ -1451,12 +1636,12 @@ int find_segment(const FCurve &fcu, const int frame)
 }
 
 /** False with the reason when no key can be added at \a frame without another motion. */
-bool can_insert_key(const FCurve &fcu, const int frame, std::string &r_reason)
+bool can_insert_key(const FCurve &fcu, const KeyTime &time, const int frame, std::string &r_reason)
 {
-  if (!fcu.bezt || fcu.totvert == 0 || find_key(fcu, frame) >= 0) {
+  if (!fcu.bezt || fcu.totvert == 0 || find_key(fcu, time, frame) >= 0) {
     return true;
   }
-  const int segment = find_segment(fcu, frame);
+  const int segment = find_segment(fcu, time.to_action(float(frame)));
   if (segment >= 0) {
     if (!ELEM(fcu.bezt[segment].ipo, BEZT_IPO_CONST, BEZT_IPO_LIN, BEZT_IPO_BEZ)) {
       r_reason = RPT_("A segment with easing can't take a key without changing its shape");
@@ -1477,63 +1662,112 @@ bool can_insert_key(const FCurve &fcu, const int frame, std::string &r_reason)
 }
 
 /**
- * An edit gives a transform channel without keys a curve that holds its value (#prepare_keys).
- * When an NLA strip animates that channel this would not keep the motion: the held value is added
- * to the strip or takes its place, on every frame. False with the reason then.
+ * An edit gives a transform channel without keys a curve with one value on every key
+ * (#prepare_keys). The motion has to stay as it is, with NLA strips the value is not simply the
+ * one of the pose. False with the reason when there is no such value.
  *
  * #model_build does not notice: at the current frame the value read from the bone or object is
  * the strip's own, so the point comes out right.
  *
- * Only tracks that play count, and none when the NLA stack is off: what is silent cannot be
- * changed by a held value, and must not block the edit.
+ * \param values: the pose values at \a frame.
  */
-bool can_create_channels(const Object &ob,
-                         const std::string &bone,
-                         const PointMode mode,
-                         const eRotationModes rotmode,
-                         std::string &r_reason)
+bool channel_fill(NlaValues &nla,
+                  Object &ob,
+                  const std::string &bone,
+                  const PointMode mode,
+                  const int index,
+                  const Channels &values,
+                  const Span<FCurve *> curves,
+                  const Span<int> key_frames,
+                  const int frame,
+                  float &r_value,
+                  std::string &r_reason)
 {
-  const AnimData *adt = BKE_animdata_from_id(&ob.id);
-  if (!adt || BLI_listbase_is_empty(&adt->nla_tracks) || (adt->flag & ADT_NLA_EVAL_OFF)) {
+  const char *property = mode == PointMode::Loc ? "location" : rotation_property(values.rotmode);
+  const int size = mode == PointMode::Loc ? 3 : rotation_size(values.rotmode);
+  const std::string path = property_path(bone, property);
+  if (nla_below_has_channel(ob, path, index)) {
+    /* Keys that replace the strips below would freeze their motion between the keys. Keys that
+     * add to them can add nothing. */
+    if (!nla_additive(ob)) {
+      r_reason = TIP_("An NLA strip below animates a channel that has no keys here");
+      return false;
+    }
+    r_value = neutral_value(nla_blend_mode(ob), property, index);
     return true;
   }
-  const char *prop = mode == PointMode::Loc ? "location" : rotation_property(rotmode);
-  const std::string prefix = bone_prefix(bone);
-  const std::string path = prefix.empty() ? std::string(prop) : prefix + "." + prop;
-  const Vector<FCurve *> curves = column_curves(ob, bone);
-  for (const int index : IndexRange(mode == PointMode::Loc ? 3 : rotation_size(rotmode))) {
-    const bool keyed = std::any_of(curves.begin(), curves.end(), [&](const FCurve *fcu) {
-      return fcu->array_index == index && path == fcu->rna_path_ptr && !BKE_fcurve_is_empty(fcu);
-    });
-    if (keyed) {
-      continue;
+  r_value = channel_value(values, mode, index);
+  if (!nla.mixes()) {
+    return true;
+  }
+  if (quaternion_combined(ob, property, keyed_channels(curves, bone, property))) {
+    r_value = neutral_value(NLASTRIP_MODE_COMBINE, property, index);
+    return true;
+  }
+  Channels pose = values;
+  Vector<int> frames = key_frames;
+  frames.append_non_duplicates(frame);
+  for (const int i : frames.index_range()) {
+    Vector<float, 4> keys;
+    for (const int k : IndexRange(size)) {
+      keys.append(channel_ref(pose, property, k));
     }
-    for (const NlaTrack &track : adt->nla_tracks) {
-      /* Not the mute flag alone: a soloed track silences all others. */
-      if (BKE_nlatrack_is_enabled(*adt, track) &&
-          nla_strips_have_channel(track.strips, path, index))
-      {
-        r_reason = TIP_("The Action is mixed with NLA strips");
-        return false;
-      }
+    if (!nla.to_action(float(frames[i]), path.c_str(), keys)) {
+      r_reason = TIP_("The NLA stack hides these keys at this frame");
+      return false;
+    }
+    if (i == 0) {
+      r_value = keys[index];
+    }
+    else if (std::abs(keys[index] - r_value) > 1e-4f) {
+      r_reason = TIP_("The NLA stack changes over time, key this channel first");
+      return false;
+    }
+  }
+  return true;
+}
+
+/** False with the reason when the curves a move needs can't be created (#channel_fill). */
+bool can_create_channels(Object &ob,
+                         const std::string &bone,
+                         const PointMode mode,
+                         const Channels &values,
+                         const int frame,
+                         std::string &r_reason)
+{
+  if (!nla_has_stack(ob)) {
+    return true;
+  }
+  NlaValues nla(ob);
+  const Vector<FCurve *> curves = column_curves(ob, bone);
+  const Vector<int> key_frames = frames_of(curves, key_time(ob));
+  const std::array<bool, 4> keyed = keyed_channels(
+      curves, bone, mode == PointMode::Loc ? "location" : rotation_property(values.rotmode));
+  for (const int index : IndexRange(mode == PointMode::Loc ? 3 : rotation_size(values.rotmode))) {
+    float value;
+    if (!keyed[index] &&
+        !channel_fill(
+            nla, ob, bone, mode, index, values, curves, key_frames, frame, value, r_reason))
+    {
+      return false;
     }
   }
   return true;
 }
 
 /** A key on the curve at \a frame that leaves its shape as it is. */
-bool insert_key_on_curve(FCurve &fcu, const int frame, std::string &r_reason)
+bool insert_key_on_curve(FCurve &fcu, const KeyTime &time, const int frame, std::string &r_reason)
 {
-  if (find_key(fcu, frame) >= 0) {
+  if (find_key(fcu, time, frame) >= 0) {
     return false;
   }
   if (BKE_fcurve_is_protected(fcu) || fcu.fpt || !BKE_fcurve_are_keyframes_usable(fcu) ||
-      !can_insert_key(fcu, frame, r_reason))
+      !can_insert_key(fcu, time, frame, r_reason))
   {
     return false;
   }
-  const float x = float(frame);
-  const int segment = find_segment(fcu, frame);
+  const float x = time.to_action(float(frame));
+  const int segment = find_segment(fcu, x);
   /* Before the first or after the last key: that key gets a neighbour. */
   const bool outside = segment < 0 && fcu.totvert > 0;
   const bool after = outside && x > fcu.bezt[0].vec[1][0];
@@ -1581,7 +1815,7 @@ bool insert_key_on_curve(FCurve &fcu, const int frame, std::string &r_reason)
   {
     return false;
   }
-  const int index = find_key(fcu, frame);
+  const int index = find_key(fcu, time, frame);
   if (index < 0) {
     return false;
   }
@@ -1659,9 +1893,26 @@ bool insert_key_column(bContext *C, const KeyRef &ref, ReportList *reports)
     BKE_report(reports, RPT_ERROR, reason.empty() ? RPT_("Nothing to edit") : reason.c_str());
     return false;
   }
+  const KeyTime time = key_time(*ob);
+  if (!time.plays(float(ref.frame))) {
+    BKE_report(reports, RPT_ERROR, RPT_("The tweaked strip does not play its keys at this frame"));
+    return false;
+  }
+  if (!nla_action_extrapolates(*ob)) {
+    /* A key outside of the keys would make the Action play there, over the strips. */
+    const AnimData *adt = BKE_animdata_from_id(&ob->id);
+    const float2 range = adt->action->wrap().get_frame_range_of_keys(true);
+    if (float(ref.frame) < range.x || float(ref.frame) > range.y) {
+      BKE_report(
+          reports,
+          RPT_ERROR,
+          RPT_("The Action does not play outside of its keys, set its extrapolation to Hold"));
+      return false;
+    }
+  }
   Vector<FCurve *> added;
   for (FCurve *fcu : column_curves(*ob, ref.bone)) {
-    if (insert_key_on_curve(*fcu, ref.frame, reason)) {
+    if (insert_key_on_curve(*fcu, time, ref.frame, reason)) {
       added.append(fcu);
     }
   }
@@ -1694,8 +1945,10 @@ bool delete_key_columns(bContext *C, const KeyRef *ref, ReportList *reports)
     animrig::slot_handle_t slot;
     animrig::Action *action = object_action(*ob, slot);
     bool deleted = false;
+    const KeyTime time = key_time(*ob);
     for (FCurve *fcu : column_curves(*ob, key.bone)) {
-      if (animrig::fcurve_delete_keyframe_at_time(fcu, float(key.frame))) {
+      const int at = find_key(*fcu, time, key.frame);
+      if (at >= 0 && animrig::fcurve_delete_keyframe_at_time(fcu, fcu->bezt[at].vec[1][0])) {
         deleted = true;
         if (BKE_fcurve_is_empty(fcu)) {
           animrig::action_fcurve_remove(*action, *fcu);
@@ -1723,8 +1976,9 @@ bool set_handle_type_selected(bContext *C, const int handle_type, ReportList *re
     if (!ob || !column_editable(*ob, ref.bone, reason)) {
       continue;
     }
+    const KeyTime time = key_time(*ob);
     for (FCurve *fcu : column_curves(*ob, ref.bone)) {
-      const int i = find_key(*fcu, ref.frame);
+      const int i = find_key(*fcu, time, ref.frame);
       if (i < 0 || BKE_fcurve_is_protected(*fcu)) {
         continue;
       }
@@ -1798,7 +2052,10 @@ struct Target {
   mc::PosePtr pose;
   Vector<std::string> bone_names;
   Model model;
+  /** The pose values at the frame, and the values of the curves there. They differ over NLA
+   * strips. */
   Channels values;
+  Channels curve_values;
 };
 
 /* One key of a path for the smooth brush. */
@@ -2000,16 +2257,42 @@ bool build_target(bContext *C, Target &target, std::string &r_error)
     return false;
   }
   target.bone_names = mc::bone_names(cache);
-  target.values = channels_at(
-      *ob, target.bone, column_curves(*ob, target.bone), float(target.frame));
-  return model_build(*ob,
-                     target.bone,
-                     target.mode,
-                     *target.pose,
-                     target.bone_names,
-                     target.values,
-                     target.model,
-                     r_error);
+  const Vector<FCurve *> curves = column_curves(*ob, target.bone);
+  target.curve_values = channels_at(*ob, target.bone, curves, float(target.frame));
+  target.values = target.curve_values;
+  NlaValues nla(*ob);
+  if (!channels_to_final(
+          nla, *ob, target.bone, curves, target.mode, float(target.frame), target.values))
+  {
+    r_error = TIP_("The NLA stack hides these keys at this frame");
+    return false;
+  }
+  if (model_build(*ob,
+                  target.bone,
+                  target.mode,
+                  *target.pose,
+                  target.bone_names,
+                  target.values,
+                  target.model,
+                  r_error))
+  {
+    return true;
+  }
+  /* A channel without keys was read at the current frame, say so when a strip moves it. */
+  const char *property = target.mode == PointMode::Loc ? "location" :
+                                                         rotation_property(target.rotmode);
+  const std::array<bool, 4> keyed = keyed_channels(curves, target.bone, property);
+  for (const int i : IndexRange(target.mode == PointMode::Loc ? 3 : rotation_size(target.rotmode)))
+  {
+    if (!keyed[i] && nla_below_has_channel(*ob, property_path(target.bone, property), i)) {
+      r_error = TIP_("An NLA strip below animates a channel that has no keys here");
+    }
+    /* The value of such a channel at another frame is unknown, the model can't be checked. */
+    else if (!keyed[i] && nla_above_has_channel(*ob, property_path(target.bone, property), i)) {
+      r_error = TIP_("An NLA strip above animates a channel that has no keys here");
+    }
+  }
+  return false;
 }
 
 /** Both read the same curves: two objects can share an Action slot. */
@@ -2050,6 +2333,42 @@ bool is_below(const Object &ob,
 int driving_index_count(const Target &target)
 {
   return target.mode == PointMode::Loc ? 3 : rotation_size(target.rotmode);
+}
+
+/**
+ * False with the reason when the NLA stack leaves no key value for another pose than the current
+ * one, Multiply over zero for example. An edit that writes poses asks before it writes anything,
+ * else it would end up half applied.
+ */
+bool can_write_pose(Object &ob, const Target &target, std::string &r_reason)
+{
+  NlaValues nla(ob);
+  if (!nla.mixes()) {
+    return true;
+  }
+  /* A pose a little off the one there is: every channel that moves the point has to take it. */
+  Channels moved = target.values;
+  for (const int i : IndexRange(driving_index_count(target))) {
+    if (target.mode == PointMode::Loc) {
+      moved.loc[i] += 0.1f;
+    }
+    else if (target.rotmode == ROT_MODE_QUAT) {
+      moved.quat[i] += 0.1f;
+    }
+    else if (target.rotmode == ROT_MODE_AXISANGLE) {
+      (i == 0 ? moved.angle : moved.axis[i - 1]) += 0.1f;
+    }
+    else {
+      moved.eul[i] += 0.1f;
+    }
+  }
+  if (!channels_to_keys(nla, ob, target.bone, target.mode, float(target.frame), {}, moved)) {
+    r_reason = nla_blend_mode(ob) == NLASTRIP_MODE_MULTIPLY ?
+                   TIP_("A Multiply strip over zero leaves no key value for a new pose") :
+                   TIP_("The NLA stack hides these keys at this frame");
+    return false;
+  }
+  return true;
 }
 
 /** The stored value of one transform channel of the bone or object, null when there is none. */
@@ -2152,8 +2471,28 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
                                                        rotation_property(target.rotmode);
     const std::string prefix = bone_prefix(target.bone);
     const std::string path = prefix.empty() ? std::string(prop) : prefix + "." + prop;
-    const Vector<int> key_frames = frames_of(column_curves(*ob, target.bone));
+    const KeyTime time = key_time(*ob);
+    const Vector<FCurve *> old_curves = column_curves(*ob, target.bone);
+    const Vector<int> key_frames = frames_of(old_curves, time);
     const Set<int> selected = column_selected_frames(*ob, target.bone);
+    /* The values of the new curves, all read before the first one exists. */
+    NlaValues nla(*ob);
+    std::array<float, 4> fill = {0.0f, 0.0f, 0.0f, 0.0f};
+    for (const int index : IndexRange(driving_index_count(target))) {
+      std::string reason;
+      /* #can_create_channels has said yes. */
+      channel_fill(nla,
+                   *ob,
+                   target.bone,
+                   target.mode,
+                   index,
+                   target.values,
+                   old_curves,
+                   key_frames,
+                   target.frame,
+                   fill[index],
+                   reason);
+    }
     for (const int index : IndexRange(driving_index_count(target))) {
       FCurve *fcu = nullptr;
       for (FCurve *other : column_curves(*ob, target.bone)) {
@@ -2171,14 +2510,14 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
         const std::string group = target.bone.empty() ? "Object Transforms" : target.bone;
         fcu = &animrig::action_fcurve_ensure(
             bmain, *action, ob->id, {path.c_str(), index, PROP_FLOAT, PROP_NONE, group.c_str()});
-        const float value = channel_value(target.values, target.mode, index);
         const animrig::KeyframeSettings settings = animrig::get_keyframe_settings(true);
         for (const int frame : key_frames) {
-          animrig::insert_vert_fcurve(fcu, {float(frame), value}, settings, INSERTKEY_NOFLAGS);
+          animrig::insert_vert_fcurve(
+              fcu, {time.to_action(float(frame)), fill[index]}, settings, INSERTKEY_NOFLAGS);
         }
         /* New keys come selected, the curve has to show the selection of its column. */
         for (BezTriple &bezt : MutableSpan(fcu->bezt, fcu->totvert)) {
-          key_select_set(bezt, selected.contains(int(std::lround(bezt.vec[1][0]))));
+          key_select_set(bezt, selected.contains(int(std::lround(time.to_scene(bezt.vec[1][0])))));
         }
         if (created) {
           CurveState state;
@@ -2197,8 +2536,8 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
           }
         }
       }
-      const bool added = insert_key_on_curve(*fcu, target.frame, reason);
-      if (const int i = find_key(*fcu, target.frame); i >= 0) {
+      const bool added = insert_key_on_curve(*fcu, time, target.frame, reason);
+      if (const int i = find_key(*fcu, time, target.frame); i >= 0) {
         if (select) {
           key_select_set(fcu->bezt[i], true);
         }
@@ -2213,14 +2552,16 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
 }
 
 /** The curves the edit of this target writes, with the key index at its frame. */
-Vector<std::pair<FCurve *, int>> driving_keys(const Span<FCurve *> curves, const Target &target)
+Vector<std::pair<FCurve *, int>> driving_keys(const Span<FCurve *> curves,
+                                              const KeyTime &time,
+                                              const Target &target)
 {
   Vector<std::pair<FCurve *, int>> result;
   for (FCurve *fcu : curves) {
     if (curve_is_driving(*fcu, target.bone, target.mode, target.rotmode) &&
         fcu->array_index < driving_index_count(target))
     {
-      const int i = find_key(*fcu, target.frame);
+      const int i = find_key(*fcu, time, target.frame);
       if (i >= 0) {
         result.append({fcu, i});
       }
@@ -2231,7 +2572,7 @@ Vector<std::pair<FCurve *, int>> driving_keys(const Span<FCurve *> curves, const
 
 Vector<std::pair<FCurve *, int>> driving_keys(Object &ob, const Target &target)
 {
-  return driving_keys(column_curves(ob, target.bone), target);
+  return driving_keys(column_curves(ob, target.bone), key_time(ob), target);
 }
 
 /** A curve with the keys an update moved: key index to value change. */
@@ -2277,10 +2618,21 @@ void write_key_values(EditSession &session,
                       const Target &target,
                       const Channels &c,
                       const Span<std::pair<FCurve *, int>> keys,
+                      NlaValues &nla,
                       Map<FCurve *, MovedKeys> &r_moved)
 {
+  Channels written = c;
+  Vector<float, 4> old(driving_index_count(target), 0.0f);
   for (const auto &[fcu, i] : keys) {
-    const float value = channel_value(c, target.mode, fcu->array_index);
+    old[fcu->array_index] = fcu->bezt[i].vec[1][1];
+  }
+  /* The start of the edit could be solved here, a pose out of reach leaves the key as it was. */
+  if (!channels_to_keys(nla, ob, target.bone, target.mode, float(target.frame), old, written)) {
+    session.limit = true;
+    return;
+  }
+  for (const auto &[fcu, i] : keys) {
+    const float value = channel_value(written, target.mode, fcu->array_index);
     const float delta = value - fcu->bezt[i].vec[1][1];
     BKE_fcurve_keyframe_move_value_with_handles(&fcu->bezt[i], value);
     MovedKeys &moved = r_moved.lookup_or_add_default(fcu);
@@ -2314,7 +2666,7 @@ void reach_span(Object &ob, const std::string &bone, const int frame, float &r_l
     }
   }
   /* In ascending order. */
-  const Vector<int> keys = frames_of(curves);
+  const Vector<int> keys = frames_of(curves, key_time(ob));
   const int64_t i = std::lower_bound(keys.begin(), keys.end(), frame) - keys.begin();
   if (i >= 2) {
     r_lo = float(keys[i - 2]);
@@ -2403,29 +2755,49 @@ bool slip_range(bContext *C, EditSession &session, std::string &r_error)
       continue;
     }
     const Set<int> selected = slip_frames(session, target);
+    const KeyTime time = key_time(*ob);
+    int first_shown = INT_MIN / 2, last_shown = INT_MAX / 2;
+    if (time.mapped && !time.sync) {
+      /* A key slipped out of the strip would not play any more. */
+      float first, last;
+      time.pass(first, last);
+      first_shown = int(std::ceil(first - 1e-3f));
+      last_shown = int(std::floor(last + 1e-3f));
+    }
+    else if (time.mapped && time.reversed) {
+      /* The strip follows the Action from its first frame, reversed all keys would shift. */
+      r_error = TIP_("A reversed strip with Sync Length shifts all keys, switch Sync Length off");
+      return false;
+    }
     for (const FCurve *fcu : column_curves(*ob, target.bone)) {
       if (BKE_fcurve_is_protected(*fcu) || fcu->fpt) {
         r_error = TIP_("A channel is locked");
         return false;
       }
+      auto moving = [&](const int k) {
+        int frame;
+        return key_frame(time, fcu->bezt[k].vec[1][0], frame) && selected.contains(frame);
+      };
       for (const int i : IndexRange(fcu->bezt ? fcu->totvert : 0)) {
-        const float x = fcu->bezt[i].vec[1][0];
-        if (!selected.contains(int(std::round(x))) || std::abs(x - std::round(x)) >= 1e-3f) {
+        if (!moving(i)) {
           continue;
         }
-        session.delta_min = std::max(session.delta_min, lo - int(std::round(x)));
-        session.delta_max = std::min(session.delta_max, hi - int(std::round(x)));
-        auto moving = [&](const int k) {
-          const float kx = fcu->bezt[k].vec[1][0];
-          return selected.contains(int(std::round(kx))) && std::abs(kx - std::round(kx)) < 1e-3f;
-        };
-        if (i > 0 && !moving(i - 1)) {
-          const int first = int(std::floor(fcu->bezt[i - 1].vec[1][0] + 1e-3f)) + 1;
-          session.delta_min = std::max(session.delta_min, first - int(std::round(x)));
-        }
-        if (i + 1 < int(fcu->totvert) && !moving(i + 1)) {
-          const int last = int(std::ceil(fcu->bezt[i + 1].vec[1][0] - 1e-3f)) - 1;
-          session.delta_max = std::min(session.delta_max, last - int(std::round(x)));
+        const int x = int(std::round(time.to_scene(fcu->bezt[i].vec[1][0])));
+        session.delta_min = std::max(session.delta_min, std::max(lo, first_shown) - x);
+        session.delta_max = std::min(session.delta_max, std::min(hi, last_shown) - x);
+        /* The keys that stay, in scene frames: a reversed strip has them in the other order. */
+        for (const int k : {i - 1, i + 1}) {
+          if (k < 0 || k >= int(fcu->totvert) || moving(k)) {
+            continue;
+          }
+          const float other = time.to_scene(fcu->bezt[k].vec[1][0]);
+          if (other < float(x)) {
+            session.delta_min = std::max(session.delta_min,
+                                         int(std::floor(other + 1e-3f)) + 1 - x);
+          }
+          else {
+            session.delta_max = std::min(session.delta_max, int(std::ceil(other - 1e-3f)) - 1 - x);
+          }
         }
       }
     }
@@ -2436,19 +2808,23 @@ bool slip_range(bContext *C, EditSession &session, std::string &r_error)
 }
 
 /** Move the selected keys of one curve by \a delta frames: times only, the segments to the keys
- * that stay are stretched, which keeps their values at the matching times. */
-void slip_curve(FCurve &fcu, const Set<int> &selected, const int delta)
+ * that stay are stretched, which keeps their values at the matching times. \a selected and
+ * \a delta are in scene frames. */
+void slip_curve(FCurve &fcu, const KeyTime &time, const Set<int> &selected, const int delta)
 {
   const Vector<BezTriple> old = keys_of(fcu);
   const int n = int(old.size());
   auto moving = [&](const int i) {
-    const float x = old[i].vec[1][0];
-    return selected.contains(int(std::round(x))) && std::abs(x - std::round(x)) < 1e-3f;
+    int frame;
+    return key_frame(time, old[i].vec[1][0], frame) && selected.contains(frame);
   };
+  const float curve_delta = time.mapped ?
+                                float(delta) / (time.reversed ? -time.scale : time.scale) :
+                                float(delta);
   for (const int i : IndexRange(n)) {
     if (moving(i)) {
       for (const int j : IndexRange(3)) {
-        fcu.bezt[i].vec[j][0] += float(delta);
+        fcu.bezt[i].vec[j][0] += curve_delta;
       }
     }
   }
@@ -2493,14 +2869,19 @@ double segment_time(const double u, const double len, const double a, const doub
 }
 
 /** Bunch or spread the segment around the pressed dot: the dot at frame \a dot gets the value the
- * curve had at \a aim. Only the two handle times change. */
+ * curve had at \a aim. Only the two handle times change. All frames are frames on the curve. */
 void spacing_curve(
-    FCurve &fcu, const int t0, const int t1, const int dot, const float aim, bool &limit)
+    FCurve &fcu, const float t0, const float t1, const float dot, const float aim, bool &limit)
 {
-  const int i = find_key(fcu, t0);
-  if (i < 0 || i + 1 >= int(fcu.totvert) ||
-      std::abs(fcu.bezt[i + 1].vec[1][0] - float(t1)) >= 1e-3f)
-  {
+  int i = -1;
+  for (int k = 0; k + 1 < int(fcu.totvert); k++) {
+    if (std::abs(fcu.bezt[k].vec[1][0] - t0) < 1e-3f &&
+        std::abs(fcu.bezt[k + 1].vec[1][0] - t1) < 1e-3f)
+    {
+      i = k;
+    }
+  }
+  if (i < 0) {
     return;
   }
   BezTriple &k0 = fcu.bezt[i];
@@ -2532,7 +2913,7 @@ void spacing_curve(
   double lo = 0.0, hi = 1.0;
   for (int step = 0; step < 60; step++) {
     const double u = 0.5 * (lo + hi);
-    (segment_time(u, len, a0, b0) < double(aim) - t0 ? lo : hi) = u;
+    (segment_time(u, len, a0, b0) < double(aim - t0) ? lo : hi) = u;
   }
   const double u = 0.5 * (lo + hi);
   auto handles = [&](const double g, double &a, double &b) {
@@ -2590,7 +2971,7 @@ EditSessionPtr edit_begin(
   if (!build_target(C, pressed, r_error)) {
     return nullptr;
   }
-  Vector<int> keys = frames_of(column_curves(*ob, ref.bone));
+  Vector<int> keys = frames_of(column_curves(*ob, ref.bone), key_time(*ob));
   if (kind == EditKind::Spacing ? keys.contains(ref.frame) : !keys.contains(ref.frame)) {
     r_error = TIP_("Nothing to edit");
     return nullptr;
@@ -2645,15 +3026,18 @@ EditSessionPtr edit_begin(
     /* A curve without a key at the frame gets one. Where that would change the motion the edit
      * can't be made: without that channel the point would go somewhere else. */
     auto can_prepare = [&](const Target &target, std::string &r_reason) {
-      const Object &owner = *target_object(bmain, target);
+      Object &owner = *target_object(bmain, target);
+      const KeyTime time = key_time(owner);
       for (const FCurve *fcu : column_curves(owner, target.bone)) {
         if (curve_is_driving(*fcu, target.bone, target.mode, target.rotmode) &&
-            !can_insert_key(*fcu, target.frame, r_reason))
+            !can_insert_key(*fcu, time, target.frame, r_reason))
         {
           return false;
         }
       }
-      return can_create_channels(owner, target.bone, target.mode, target.rotmode, r_reason);
+      return can_write_pose(owner, target, r_reason) &&
+             can_create_channels(
+                 owner, target.bone, target.mode, target.values, target.frame, r_reason);
     };
     if (!can_prepare(session->targets.first(), r_error)) {
       edit_cancel(C, *session);
@@ -2681,7 +3065,8 @@ EditSessionPtr edit_begin(
   }
 
   const Vector<FCurve *> column = column_curves(*ob, ref.bone);
-  keys = frames_of(column);
+  const KeyTime time = key_time(*ob);
+  keys = frames_of(column, time);
   if (kind == EditKind::Slip) {
     const Set<int> selected = slip_frames(*session, session->targets.first());
     neighbour_frames(keys, selected, ref.frame, session->frame_prev, session->frame_next);
@@ -2702,11 +3087,13 @@ EditSessionPtr edit_begin(
         if (!curve_is_driving(*fcu, target.bone, target.mode, target.rotmode)) {
           continue;
         }
-        if (kind == EditKind::Slide && find_key(*fcu, ref.frame) < 0) {
+        if (kind == EditKind::Slide && find_key(*fcu, time, ref.frame) < 0) {
           r_error = TIP_("The channels are keyed on different frames");
         }
         else if (kind == EditKind::Spacing) {
-          const int i = find_key(*fcu, session->frame_prev);
+          /* The segment starts at the later scene frame when the strip is reversed. */
+          const int i = find_key(
+              *fcu, time, time.reversed ? session->frame_next : session->frame_prev);
           if (i >= 0 && fcu->bezt[i].ipo == BEZT_IPO_CONST) {
             r_error = TIP_("A constant segment has no spacing");
           }
@@ -2749,10 +3136,13 @@ EditSessionPtr edit_begin(
       /* The dot slides on the arc the channels make with the parents of the dot's frame: with a
        * moving parent that is not the drawn path. */
       session->arc.clear();
+      NlaValues nla(*ob);
       for (float frame = float(session->frame_prev); frame <= float(session->frame_next) + 1e-3f;
            frame += 0.25f)
       {
-        session->arc.append(target.model.point(channels_at(*ob, target.bone, column, frame)));
+        Channels values = channels_at(*ob, target.bone, column, frame);
+        channels_to_final(nla, *ob, target.bone, column, target.mode, float(target.frame), values);
+        session->arc.append(target.model.point(values));
       }
     }
     session->feedback.guide = session->arc;
@@ -2766,14 +3156,11 @@ EditSessionPtr edit_begin(
       }
       Model other;
       std::string reason;
-      if (model_build(*ob,
-                      target.bone,
-                      target.mode,
-                      *pose,
-                      target.bone_names,
-                      channels_at(*ob, target.bone, column, float(frame)),
-                      other,
-                      reason))
+      NlaValues nla(*ob);
+      Channels values = channels_at(*ob, target.bone, column, float(frame));
+      channels_to_final(nla, *ob, target.bone, column, target.mode, float(frame), values);
+      if (model_build(
+              *ob, target.bone, target.mode, *pose, target.bone_names, values, other, reason))
       {
         const float3x3 &a = target.mode == PointMode::Loc ? target.model.A : target.model.M;
         const float3x3 &b = target.mode == PointMode::Loc ? other.A : other.M;
@@ -2790,12 +3177,19 @@ EditSessionPtr edit_begin(
     }
   }
 
+  if (ELEM(kind, EditKind::Slide, EditKind::Handle) &&
+      !can_write_pose(*ob, session->targets.first(), r_error))
+  {
+    edit_cancel(C, *session);
+    return nullptr;
+  }
+
   if (kind == EditKind::Handle) {
     const Target &target = session->targets.first();
     bool have = false;
     for (const FCurve *fcu : column) {
       have |= curve_is_driving(*fcu, target.bone, target.mode, target.rotmode) &&
-              find_key(*fcu, ref.frame) >= 0;
+              find_key(*fcu, time, ref.frame) >= 0;
     }
     if (!have) {
       r_error = TIP_("Nothing to edit");
@@ -2845,14 +3239,18 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
   switch (session.kind) {
     case EditKind::Move: {
       Map<FCurve *, MovedKeys> moved;
+      Map<const Object *, std::unique_ptr<NlaValues>> nlas;
       for (const Target &target : session.targets) {
         Object *owner = target_object(bmain, target);
         if (owner && !target.follows) {
+          std::unique_ptr<NlaValues> &nla = nlas.lookup_or_add_cb(
+              owner, [&]() { return std::make_unique<NlaValues>(*owner); });
           write_key_values(session,
                            *owner,
                            target,
                            target.model.solve(target.values, target.model.point0 + input.delta),
                            driving_keys(*owner, target),
+                           *nla,
                            moved);
         }
       }
@@ -2877,9 +3275,11 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
         }
       }
       for (const auto &[target, selected] : columns) {
-        for (FCurve *fcu : column_curves(*target_object(bmain, *target), target->bone)) {
+        Object &owner = *target_object(bmain, *target);
+        const KeyTime time = key_time(owner);
+        for (FCurve *fcu : column_curves(owner, target->bone)) {
           if (fcu->bezt) {
-            slip_curve(*fcu, selected, session.delta);
+            slip_curve(*fcu, time, selected, session.delta);
             session.changed = true;
           }
         }
@@ -2890,24 +3290,31 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       const float g = std::clamp(
           input.frame_at, float(session.frame_prev), float(session.frame_next));
       const Vector<FCurve *> column = column_curves(*ob, pressed.bone);
-      const Channels along = channels_at(*ob, pressed.bone, column, g);
+      NlaValues nla(*ob);
+      Channels along = channels_at(*ob, pressed.bone, column, g);
+      channels_to_final(nla, *ob, pressed.bone, column, pressed.mode, float(pressed.frame), along);
       /* The parents at the key differ from those at g: aim from there onto the arc. */
       const float3 target = arc_point(session, g);
       const Channels solved = pressed.model.solve(along, target);
       session.error = math::distance(pressed.model.point(solved), target);
       Map<FCurve *, MovedKeys> moved;
-      write_key_values(session, *ob, pressed, solved, driving_keys(*ob, pressed), moved);
+      write_key_values(session, *ob, pressed, solved, driving_keys(*ob, pressed), nla, moved);
       recalc_moved(session, moved);
       break;
     }
     case EditKind::Handle: {
       const Vector<FCurve *> column = column_curves(*ob, pressed.bone);
-      const int vec = session.side == 0 ? 0 : 2;
+      /* A reversed strip plays the outgoing handle of the curve first. */
+      const int side = key_time(*ob).reversed ? 1 - session.side : session.side;
+      const int vec = side == 0 ? 0 : 2;
       /* The handle as channel values, where it was and where it goes. */
-      Channels old = pressed.values;
+      NlaValues nla(*ob);
+      Channels old = pressed.curve_values;
+      Vector<float, 4> old_keys(driving_index_count(pressed), 0.0f);
       for (const auto &[fcu, i] : driving_keys(*ob, pressed)) {
         const float value = fcu->bezt[i].vec[vec][1];
         const int index = fcu->array_index;
+        old_keys[index] = value;
         if (pressed.mode == PointMode::Loc) {
           old.loc[index] = value;
         }
@@ -2921,10 +3328,22 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
           old.eul[index] = value;
         }
       }
-      const Channels moved = pressed.model.solve(old, input.position);
+      if (!channels_to_final(
+              nla, *ob, pressed.bone, column, pressed.mode, float(pressed.frame), old))
+      {
+        session.limit = true;
+        break;
+      }
+      Channels moved = pressed.model.solve(old, input.position);
+      if (!channels_to_keys(
+              nla, *ob, pressed.bone, pressed.mode, float(pressed.frame), old_keys, moved))
+      {
+        session.limit = true;
+        break;
+      }
       for (const auto &[fcu, i] : driving_keys(*ob, pressed)) {
         BezTriple &key = fcu->bezt[i];
-        eBezTriple_Handle &type = session.side == 0 ? key.h1 : key.h2;
+        eBezTriple_Handle &type = side == 0 ? key.h1 : key.h2;
         if (ELEM(key.h1, HD_AUTO, HD_AUTO_ANIM) || ELEM(key.h2, HD_AUTO, HD_AUTO_ANIM)) {
           key.h1 = key.h2 = HD_ALIGN;
         }
@@ -2933,9 +3352,8 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
         }
         key.vec[vec][1] = channel_value(moved, pressed.mode, fcu->array_index);
         const float dt = key.vec[vec][0] - key.vec[1][0];
-        const int other = session.side == 0 ? 2 : 0;
-        if (type == HD_ALIGN && (session.side == 0 ? key.h2 : key.h1) == HD_ALIGN &&
-            std::abs(dt) > 1e-6f)
+        const int other = side == 0 ? 2 : 0;
+        if (type == HD_ALIGN && (side == 0 ? key.h2 : key.h1) == HD_ALIGN && std::abs(dt) > 1e-6f)
         {
           const float slope = (key.vec[vec][1] - key.vec[1][1]) / dt;
           key.vec[other][1] = key.vec[1][1] + slope * (key.vec[other][0] - key.vec[1][0]);
@@ -2947,9 +3365,19 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
     case EditKind::Spacing: {
       const float aim = std::clamp(
           input.frame_at, float(session.frame_prev), float(session.frame_next));
+      const KeyTime time = key_time(*ob);
+      float t0 = time.to_action(float(session.frame_prev));
+      float t1 = time.to_action(float(session.frame_next));
+      if (time.reversed) {
+        std::swap(t0, t1);
+      }
       for (FCurve *fcu : column_curves(*ob, pressed.bone)) {
-        spacing_curve(
-            *fcu, session.frame_prev, session.frame_next, pressed.frame, aim, session.limit);
+        spacing_curve(*fcu,
+                      t0,
+                      t1,
+                      time.to_action(float(pressed.frame)),
+                      time.to_action(aim),
+                      session.limit);
         session.changed = true;
       }
       break;
@@ -3014,7 +3442,7 @@ EditSessionPtr smooth_begin(bContext *C, const KeyRef &start, std::string &r_err
       bone_index = path.bone.empty() ? -1 :
                                        int(column.bone_names.as_span().first_index_try(path.bone));
     }
-    for (const int frame : frames_of(curves)) {
+    for (const int frame : frames_of(curves, key_time(*ob))) {
       SmoothKey key;
       key.frame = frame;
       key.shown = frame >= path.frame_start &&
@@ -3157,13 +3585,26 @@ static bool smooth_target(Object &ob,
   r_target.mode = column.mode;
   r_target.rotmode = column_rotmode(ob, column.bone);
   r_target.pose = key.pose;
+  r_target.curve_values = key.values;
   r_target.values = key.values;
+  NlaValues nla(ob);
+  if (!channels_to_final(nla,
+                         ob,
+                         column.bone,
+                         column_curves(ob, column.bone),
+                         column.mode,
+                         float(key.frame),
+                         r_target.values))
+  {
+    r_reason = TIP_("The NLA stack hides these keys at this frame");
+    return false;
+  }
   if (!model_build(ob,
                    column.bone,
                    column.mode,
                    *key.pose,
                    column.bone_names,
-                   key.values,
+                   r_target.values,
                    r_target.model,
                    r_reason))
   {
@@ -3171,12 +3612,13 @@ static bool smooth_target(Object &ob,
   }
   for (const FCurve *fcu : column_curves(ob, column.bone)) {
     if (curve_is_driving(*fcu, column.bone, r_target.mode, r_target.rotmode) &&
-        !can_insert_key(*fcu, key.frame, r_reason))
+        !can_insert_key(*fcu, key_time(ob), key.frame, r_reason))
     {
       return false;
     }
   }
-  return can_create_channels(ob, column.bone, r_target.mode, r_target.rotmode, r_reason);
+  return can_write_pose(ob, r_target, r_reason) &&
+         can_create_channels(ob, column.bone, r_target.mode, r_target.values, key.frame, r_reason);
 }
 
 void smooth_apply(bContext *C, EditSession &session)
@@ -3232,6 +3674,8 @@ void smooth_apply(bContext *C, EditSession &session)
       continue;
     }
     Vector<FCurve *> curves;
+    NlaValues nla(*ob);
+    const KeyTime time = key_time(*ob);
     for (const int i : column.keys.index_range()) {
       SmoothKey &key = column.keys[i];
       if (key.target < 0 || key.pos == key.start) {
@@ -3257,13 +3701,15 @@ void smooth_apply(bContext *C, EditSession &session)
                                                  target.model.point0 + (key.pos - key.start));
       /* A bone tip stays on its sphere around the head: go on from where it really is. */
       key.pos = key.start + (target.model.point(solved) - target.model.point0);
-      const Vector<std::pair<FCurve *, int>> driving = driving_keys(curves, target);
+      const Vector<std::pair<FCurve *, int>> driving = driving_keys(curves, time, target);
       for (const auto &[fcu, index] : driving) {
         fcu->bezt[index].h1 = fcu->bezt[index].h2 = HD_AUTO_ANIM;
       }
-      write_key_values(session, *ob, target, solved, driving, moved);
+      write_key_values(session, *ob, target, solved, driving, nla, moved);
       for (const auto &[fcu, index] : driving) {
-        moved.lookup(fcu).automatic.add(index);
+        if (MovedKeys *item = moved.lookup_ptr(fcu)) {
+          item->automatic.add(index);
+        }
       }
       /* The object is evaluated again when the current frame is within the reach of the key. */
       float lo, hi;
@@ -3349,6 +3795,11 @@ void edit_lock_set(EditSession &session,
   session.feedback.lock_origin = origin;
   session.feedback.lock_dirs = directions;
   session.feedback.lock_axis = axes;
+}
+
+bool edit_point_aims(const EditSession &session)
+{
+  return session.kind != EditKind::Smooth && session.targets.first().mode == PointMode::Aim;
 }
 
 int edit_frame(const EditSession &session)

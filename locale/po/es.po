@@ -185297,14 +185297,6 @@ msgid "The data is linked from another file"
 msgstr "Los datos están vinculados desde otro archivo"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "Aún no es posible en el modo de ajuste NLA"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "La acción está mezclada con tiras NLA"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Hay un canal bloqueado"
 
@@ -185967,3 +185959,67 @@ msgstr "Bloqueado al eje {} global"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: bloquear a un eje, {}, {}, {}: bloquear a un plano"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "Una pista NLA en solo oculta estos fotogramas clave"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "La tira NLA en ajuste está silenciada"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "La acción no tiene influencia"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "Una tira NLA reproduce la misma acción"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "Una tira NLA inferior anima un canal que aquí no tiene fotogramas clave"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "Una tira NLA superior anima un canal que aquí no tiene fotogramas clave"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "La pila NLA cambia con el tiempo, añade antes claves a este canal"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "La pila NLA oculta estos fotogramas clave en este fotograma"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "Una tira Multiplicar sobre cero no deja ningún valor de clave para una pose nueva"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "La tira en ajuste no reproduce sus claves en este fotograma"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "La acción no se reproduce fuera de sus claves, cambia su extrapolación a Mantener"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "Una tira invertida con Sincronizar longitud desplaza todas las claves, desactiva Sincronizar longitud"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "Apuntando por el plano {} local, la rotación no puede quedarse en él"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "Apuntando por el plano {} global, la rotación no puede quedarse en él"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "Apuntando por el eje {} local, la rotación no puede quedarse en él"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "Apuntando por el eje {} global, la rotación no puede quedarse en él"

@@ -185397,14 +185397,6 @@ msgid "The data is linked from another file"
 msgstr "数据链接自另一个文件"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "暂时无法在 NLA 调整模式下进行"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "动作与 NLA 片段混合"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "有通道被锁定"
 
@@ -186067,3 +186059,67 @@ msgstr "锁定到全局 {} 轴"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}、{}、{}：锁定到轴，{}、{}、{}：锁定到平面"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "独奏的 NLA 轨道遮住了这些关键帧"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "正在调整的 NLA 片段已静音"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "该动作没有影响力"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "有 NLA 片段在播放同一个动作"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "下方的 NLA 片段驱动了此处没有关键帧的通道"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "上方的 NLA 片段驱动了此处没有关键帧的通道"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "NLA 堆栈随时间变化，请先为此通道插帧"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "NLA 堆栈在此帧遮住了这些关键帧"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "相乘片段叠在零值上，无法为新姿态得出关键帧数值"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "正在调整的片段在此帧不播放其关键帧"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "动作在关键帧范围外不播放，请将外插设为保持"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "开启同步长度的反向片段会移动所有关键帧，请关闭同步长度"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "沿局部 {} 平面瞄准，旋转无法保持在其上"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "沿全局 {} 平面瞄准，旋转无法保持在其上"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "沿局部 {} 轴瞄准，旋转无法保持在其上"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "沿全局 {} 轴瞄准，旋转无法保持在其上"

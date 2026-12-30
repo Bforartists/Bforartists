@@ -168763,14 +168763,6 @@ msgid "The data is linked from another file"
 msgstr "데이터가 다른 파일에서 링크되어 있습니다"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "NLA 조정 모드에서는 아직 불가능합니다"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "액션이 NLA 스트립과 혼합되어 있습니다"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "채널이 잠겨 있습니다"
 
@@ -169433,3 +169425,67 @@ msgstr "전역 {} 축에 고정"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: 축에 고정, {}, {}, {}: 평면에 고정"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "솔로 NLA 트랙이 이 키를 가립니다"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "조정 중인 NLA 스트립이 음소거되어 있습니다"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "액션의 영향이 없습니다"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "NLA 스트립이 같은 액션을 재생합니다"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "아래 NLA 스트립이 여기에 키가 없는 채널을 움직입니다"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "위 NLA 스트립이 여기에 키가 없는 채널을 움직입니다"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "NLA 스택이 시간에 따라 변합니다. 먼저 이 채널에 키를 넣으세요"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "이 프레임에서는 NLA 스택이 이 키를 가립니다"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "0 위의 곱하기 스트립은 새 포즈의 키 값을 남기지 않습니다"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "조정 중인 스트립은 이 프레임에서 키를 재생하지 않습니다"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "액션은 키 범위 밖에서 재생되지 않습니다. 외삽을 유지로 설정하세요"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "길이 동기화를 쓰는 반전 스트립은 모든 키를 밀어냅니다. 길이 동기화를 끄세요"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "로컬 {} 평면 방향으로 조준 중입니다. 회전은 평면에 머물 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "전역 {} 평면 방향으로 조준 중입니다. 회전은 평면에 머물 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "로컬 {} 축 방향으로 조준 중입니다. 회전은 축에 머물 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "전역 {} 축 방향으로 조준 중입니다. 회전은 축에 머물 수 없습니다"

@@ -14,11 +14,14 @@
 
 #pragma once
 
+#include <memory>
 #include <string>
 
+#include "BLI_map.hh"
 #include "BLI_math_vector_types.hh"
 #include "BLI_set.hh"
 #include "BLI_span.hh"
+#include "BLI_string_ref.hh"
 #include "BLI_vector.hh"
 
 #include "ED_anim_motion_path.hh"
@@ -40,8 +43,6 @@ constexpr bool SELECT_WHOLE_COLUMN = true;
 constexpr bool TIMING_FREES_HANDLES = true;
 /** Dragging a selected key moves the selected keys of all shown paths, not only of its own. */
 constexpr bool MOVE_ACROSS_PATHS = true;
-/** Arc and timing edits with NLA tweak mode: not yet. */
-constexpr bool ALLOW_NLA_TWEAK = false;
 /** Keys may be slipped this many frames beyond the scene range. */
 constexpr int SLIP_REACH = 1000;
 /** Without an arc to follow (single key, hold) a slip takes this many pixels per frame. */
@@ -52,6 +53,76 @@ constexpr float SMOOTH_STEP = 0.25f;
 /** Smooth brush: mouse travel between two dabs, as a share of the radius. */
 constexpr float SMOOTH_SPACING = 0.25f;
 }  // namespace choice
+
+/* Editing over NLA strips, anim_motion_path_nla.cc. */
+
+/**
+ * The frames of the keys: in NLA tweak mode the Action is played by a strip that can be moved,
+ * scaled, repeated and reversed. Everything that takes or gives a key frame in path editing means
+ * a *scene* frame, the one the artist sees, and asks this for the frame on the curve.
+ */
+struct KeyTime {
+  bool mapped = false;
+  bool reversed = false;
+  /** The strip follows the length of the Action. */
+  bool sync = false;
+  float start = 0.0f, end = 0.0f, actstart = 0.0f, scale = 1.0f, length = 1.0f;
+
+  float to_scene(float action_frame) const;
+  float to_action(float scene_frame) const;
+  /** The scene frames of the one pass of the strip that shows the keys. Repeats of it and the held
+   * frames outside are not edited: a key is at one place only. */
+  void pass(float &r_first, float &r_last) const;
+  bool plays(float scene_frame) const;
+};
+KeyTime key_time(const Object &ob);
+
+/** True when the object has NLA tracks and the stack is on. */
+bool nla_has_stack(const Object &ob);
+/** True when the values on the curves and the pose can differ. */
+bool nla_mixes(const Object &ob);
+/** The blend mode of the edited keys (#eNlaStrip_Blend_Mode). */
+int nla_blend_mode(const Object &ob);
+/** True when the edited keys add to the strips below in place of replacing them. */
+bool nla_additive(const Object &ob);
+/** Why the stack rules out every edit of the keys, null when it does not. */
+const char *nla_refusal(const Object &ob);
+/** True when a strip below the edited keys plays this channel. */
+bool nla_below_has_channel(const Object &ob, StringRef path, int index);
+/** True when a strip above the edited keys plays this channel. */
+bool nla_above_has_channel(const Object &ob, StringRef path, int index);
+/** False when the Action stops to play outside its keys, so a key there would change the motion.
+ */
+bool nla_action_extrapolates(const Object &ob);
+
+/**
+ * Translates the values of one transform property (all of its channels) between the pose and the
+ * curves, at a scene frame. Only for the time of one operation: it keeps pointers into the strips.
+ */
+class NlaValues {
+ public:
+  explicit NlaValues(Object &ob);
+  ~NlaValues();
+  /** Pose values to the values the keys need. False when no key can give them. */
+  bool to_action(float frame, const char *path, MutableSpan<float> values);
+  /**
+   * Key values to the pose values they give. Only the channels in \a solve (all when empty) are
+   * turned; the others hold their pose value and keep it. A channel nobody asked about may have no
+   * solution, Multiply over zero, and must not spoil the others.
+   */
+  bool to_final(float frame, const char *path, MutableSpan<float> values, Span<bool> solve = {});
+  bool mixes() const
+  {
+    return mixes_;
+  }
+
+ private:
+  struct Frame;
+  bool remap(float frame, const char *path, MutableSpan<float> values);
+  Object &ob_;
+  bool mixes_;
+  Map<float, std::unique_ptr<Frame>> frames_;
+};
 
 /** True when the location curves of a bone really move it (more than noise, handles included):
  * then an unconnected bone shows its head and is moved by location, else its tip by rotation. */

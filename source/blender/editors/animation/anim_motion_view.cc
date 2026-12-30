@@ -774,6 +774,8 @@ void scan_keys(const Object &ob, SubjectState &state)
   if (!adt || !adt->action) {
     return;
   }
+  /* In NLA tweak mode the keys are in the time of the strip, the same mapping as path editing. */
+  const KeyTime time = key_time(ob);
   animrig::foreach_fcurve_in_action_slot(adt->action->wrap(), adt->slot_handle, [&](FCurve &fcu) {
     if (!fcu.rna_path_ptr || !fcu.bezt || fcu.totvert == 0) {
       return;
@@ -814,9 +816,9 @@ void scan_keys(const Object &ob, SubjectState &state)
     info.moves_location |= location;
     info.transform_keys |= transform;
     for (int i = 0; i < fcu.totvert; i++) {
-      /* In NLA tweak mode the keys are in the time of the strip. */
-      const float frame = BKE_nla_tweakedit_remap(adt, fcu.bezt[i].vec[1][0], NLATIME_CONVERT_MAP);
-      if (std::abs(frame - std::round(frame)) < 1e-3f) {
+      const float frame = time.to_scene(fcu.bezt[i].vec[1][0]);
+      /* A key the strip does not play at its frame is not shown, and so never edited. */
+      if (std::abs(frame - std::round(frame)) < 2e-3f && time.plays(frame)) {
         const int whole = int(std::round(frame));
         info.frames.append(whole);
         const BezTriple &bezt = fcu.bezt[i];
@@ -2168,10 +2170,14 @@ std::string notices_text(const Span<Subject> subjects,
   }
   /* The share of the memory limit is smaller than one onion skin: say so, or they are just
    * missing without a reason. */
-  if (settings.ghosts && std::any_of(subjects.begin(), subjects.end(), [](const Subject &s) {
-        const SubjectState *state = runtime().subjects.lookup_ptr(s.handle.id);
-        return state && !state->wanted_meshes.is_empty() && mc::mesh_over_budget(s.handle);
-      }))
+  if (settings.ghosts &&
+      std::any_of(subjects.begin(),
+                  subjects.end(),
+                  [](const Subject &s) {
+                    const SubjectState *state = runtime().subjects.lookup_ptr(s.handle.id);
+                    return state && !state->wanted_meshes.is_empty() &&
+                           mc::mesh_over_budget(s.handle);
+                  }))
   {
     lines.append(IFACE_("Motion View: Memory (MB) is too low for one onion skin"));
   }

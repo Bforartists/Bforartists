@@ -138213,14 +138213,6 @@ msgid "The data is linked from another file"
 msgstr "Veri başka bir dosyadan bağlantılı"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "NLA ince ayar modunda henüz mümkün değil"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "Eylem NLA şeritleriyle karıştırılmış"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Bir kanal kilitli"
 
@@ -138883,3 +138875,67 @@ msgstr "Genel {} eksenine kilitli"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: bir eksene kilitle, {}, {}, {}: bir düzleme kilitle"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "Solo bir NLA izi bu anahtarları gizliyor"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "Ayarlanan NLA şeridi susturulmuş"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "Eylem'in etkisi yok"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "Bir NLA şeridi aynı eylemi oynatıyor"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "Alttaki bir NLA şeridi burada anahtarı olmayan bir kanalı hareket ettiriyor"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "Üstteki bir NLA şeridi burada anahtarı olmayan bir kanalı hareket ettiriyor"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "NLA yığını zamanla değişiyor, önce bu kanala anahtar ekleyin"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "NLA yığını bu karede bu anahtarları gizliyor"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "Sıfır üzerindeki bir Çarp şeridi yeni bir poz için anahtar değeri bırakmaz"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "Ayarlanan şerit bu karede anahtarlarını oynatmıyor"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "Eylem anahtarlarının dışında oynamaz, dış değer biçimini Tut yapın"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "Uzunluk Eşitleme açık ters bir şerit tüm anahtarları kaydırır, Uzunluk Eşitlemeyi kapatın"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "Yerel {} düzlemi boyunca nişan alınıyor, döndürme düzlemde kalamaz"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "Genel {} düzlemi boyunca nişan alınıyor, döndürme düzlemde kalamaz"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "Yerel {} ekseni boyunca nişan alınıyor, döndürme eksende kalamaz"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "Genel {} ekseni boyunca nişan alınıyor, döndürme eksende kalamaz"
