@@ -501,6 +501,10 @@ class MotionView : Overlay {
       }
       flags[i] = flag;
     }
+    if (path.still) {
+      still_sync(state, path, colors, flags, focus, hovered);
+      return;
+    }
     Batch *batch = points_batch(path.positions, colors, flags);
 
     if (focus <= 0.0f) {
@@ -547,6 +551,67 @@ class MotionView : Overlay {
     const DepthFade *depth_fade = depth_fade_add(state, path, flags, hovered);
     axis_tracers_sync(state, path, flags, hovered, sizes, alpha, depth_fade);
     axes_sync(state, path, flags, hovered, alpha, depth_fade);
+  }
+
+  /**
+   * A path that rests in one place (#PathData::still): a line and ticks of no length would show
+   * nothing (or noise), so it is one point. It stands for all its frames: with the mark of a key
+   * when the range holds one (the hovered, else a selected, else the one of the current frame,
+   * else the first), else as a frame dot, also with Frame Dots off, or nothing would be left of
+   * the path. A faint one is see-through, with the mark of a selected key only. The rotation
+   * display comes on top as for any path.
+   */
+  void still_sync(const State &state,
+                  const ed::motion_view::PathData &path,
+                  const Span<float4> colors,
+                  const Span<int> flags,
+                  const float focus,
+                  const int hovered)
+  {
+    const int n = int(flags.size());
+    const int current = state.cfra - path.frame_start;
+    int shown = -1;
+    int best = INT_MAX;
+    for (const int i : IndexRange(n)) {
+      if (!(flags[i] & 1)) {
+        continue;
+      }
+      /* Lower is better. */
+      const int rank = !(flags[i] & 2) ? (i == current ? 5 : 6) :
+                       i == hovered    ? 1 :
+                       (flags[i] & 16) ? 2 :
+                       i == current    ? 3 :
+                                         4;
+      if (rank < best) {
+        best = rank;
+        shown = i;
+      }
+    }
+    if (shown < 0) {
+      return;
+    }
+    /* The current frame colour only for a dot: a key keeps the key or selection colour. */
+    int flag = flags[shown] & ((flags[shown] & 2) ? ~4 : ~0);
+    if (hovered >= 0) {
+      flag |= 8;
+    }
+    float alpha = snapshot_->settings.path_alpha;
+    if (!(flag & 16)) {
+      alpha *= math::interpolate(FAINT_ALPHA, 1.0f, focus);
+      flag &= (focus > 0.0f) ? ~0 : ~2;
+    }
+    const float3 position[1] = {path.positions[shown]};
+    const float4 color[1] = {colors[shown]};
+    const int point_flag[1] = {flag};
+    const float4 sizes = point_sizes();
+    points_draw(points_batch(position, color, point_flag), 1, sizes, alpha, true);
+    if (focus <= 0.0f) {
+      return;
+    }
+    const float full_alpha = snapshot_->settings.path_alpha * focus;
+    const DepthFade *depth_fade = depth_fade_add(state, path, flags, hovered);
+    axis_tracers_sync(state, path, flags, hovered, sizes, full_alpha, depth_fade);
+    axes_sync(state, path, flags, hovered, full_alpha, depth_fade);
   }
 
   /** Every draw sets the constant: it stays on the sub pass from the draw before. */

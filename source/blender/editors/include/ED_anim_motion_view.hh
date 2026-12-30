@@ -302,6 +302,9 @@ struct PathData {
   bool pinned = false;
   /** A key of the path is selected: a faint path draws marks for those (#Snapshot::focus). */
   bool has_selected_keys = false;
+  /** All positions are one point: the owner is keyed but rests in the shown frames. Drawn as that
+   * point with its key mark instead of as a line. */
+  bool still = false;
   /** The keys of this path can be edited in the view (see ED_anim_motion_path.hh). */
   bool editable = false;
   /** Why not, translated, for the note on the path under the pointer. Only set while editing is on

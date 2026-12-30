@@ -162,6 +162,9 @@ struct KeyInfo {
   Vector<int> frames;
   /** A location curve of the owner really moves it. */
   bool moves_location = false;
+  /** The owner has keys on a location, rotation or scale channel: it is animated, and keeps its
+   * path also while it rests in the shown frames (#build_path). */
+  bool transform_keys = false;
   /** Keys of the location and the rotation channels and of any channel: frame to selected. */
   Map<int, bool> location, rotation, any;
 
@@ -771,7 +774,7 @@ void scan_keys(const Object &ob, SubjectState &state)
     }
     std::string owner;
     bool location = false;
-    bool is_location = false, is_rotation = false;
+    bool is_location = false, is_rotation = false, transform = false;
     int start = 0, end = 0;
     if (BLI_str_quoted_substr_range(fcu.rna_path_ptr, "pose.bones[", &start, &end)) {
       /* Quotes and backslashes of the name are escaped in the path. */
@@ -780,10 +783,13 @@ void scan_keys(const Object &ob, SubjectState &state)
       owner.assign(name, BLI_str_unescape(name, fcu.rna_path_ptr + start, len));
       location = strstr(fcu.rna_path_ptr + end, "].location") != nullptr;
       is_rotation = strstr(fcu.rna_path_ptr + end, "].rotation_") != nullptr;
+      transform = location || is_rotation || strstr(fcu.rna_path_ptr + end, "].scale");
     }
     else {
       location = STRPREFIX(fcu.rna_path_ptr, "location");
       is_rotation = STRPREFIX(fcu.rna_path_ptr, "rotation_");
+      transform = location || is_rotation || STRPREFIX(fcu.rna_path_ptr, "scale") ||
+                  STRPREFIX(fcu.rna_path_ptr, "delta_");
     }
     is_location = location;
     if (location) {
@@ -800,6 +806,7 @@ void scan_keys(const Object &ob, SubjectState &state)
     }
     KeyInfo &info = state.keys.lookup_or_add_default_as(owner);
     info.moves_location |= location;
+    info.transform_keys |= transform;
     for (int i = 0; i < fcu.totvert; i++) {
       /* In NLA tweak mode the keys are in the time of the strip. */
       const float frame = BKE_nla_tweakedit_remap(adt, fcu.bezt[i].vec[1][0], NLATIME_CONVERT_MAP);
@@ -962,7 +969,20 @@ bool rotation_changes(const PathData &path)
   return false;
 }
 
-/** \a bone_index is -1 for the object origin. Null when nothing of it moves over the range. */
+/** True when at least one frame of the path has a position. */
+bool path_has_point(const PathData &path)
+{
+  return std::any_of(path.flags.begin(), path.flags.end(), [](const uint8_t flag) {
+    return flag & (PATH_FRAME_CACHED | PATH_FRAME_HELD);
+  });
+}
+
+/**
+ * \a bone_index is -1 for the object origin. A path that rests in one place over the whole range
+ * is published when its owner has keys on its transform channels (#KeyInfo::transform_keys): a
+ * holding bone stays visible and editable as one point. Null when nothing of it moves and nothing
+ * of it is keyed, or a selected rig would put a point on each of its hundreds of unanimated bones.
+ */
 std::shared_ptr<const PathData> build_path(const Subject &subject,
                                            SubjectState &state,
                                            const int bone_index,
@@ -1031,8 +1051,12 @@ std::shared_ptr<const PathData> build_path(const Subject &subject,
   if (settings.rotation_axes) {
     build_rotation(subject, bone_index, previous, *path);
   }
-  if (!held && path_is_static(*path) && !rotation_changes(*path)) {
-    /* Held points keep a moving path here while it is refilled, so this does not blink. */
+  /* Held points keep a moving path moving here while it is refilled, so neither of the two blinks.
+   */
+  path->still = path_is_static(*path);
+  if (!held && path->still && !rotation_changes(*path) &&
+      !(keys && keys->transform_keys && path_has_point(*path)))
+  {
     return nullptr;
   }
 
@@ -1793,7 +1817,8 @@ void snapshot_ghosts(const int cfra, Snapshot &snapshot)
           continue;
         }
         const bool hovered = key.hover && r.hover.shown.label == p->label;
-        if (!path || hovered) {
+        /* A resting path (one point) has no speed to colour with. */
+        if (!path || hovered || (path->still && !p->still)) {
           path = p.get();
         }
         if (hovered) {
