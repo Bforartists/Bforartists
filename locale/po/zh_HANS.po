@@ -188758,3 +188758,7 @@ msgstr "是"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "自己的骨架资产: “保存到库”为每个资产向此文件夹写入一个 .blend, 资产架会列出它们"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "顶点组 %s 与 %s 的一根骨骼同名"

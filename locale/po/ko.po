@@ -172128,3 +172128,7 @@ msgstr "예"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "내 아마츄어 어셋: 라이브러리에 저장이 어셋마다 .blend 하나를 이 폴더에 쓰고, 셸프에 표시됨"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "버텍스 그룹 %s 의 이름이 %s 의 뼈대와 같습니다"

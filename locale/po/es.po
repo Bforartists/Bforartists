@@ -188658,3 +188658,7 @@ msgstr "sí"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Tus recursos de esqueleto: Guardar en biblioteca escribe un .blend por recurso en esta carpeta y el banco los lista"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "el grupo de vértices %s tiene el nombre de un hueso de %s"

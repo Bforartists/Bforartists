@@ -189609,3 +189609,7 @@ msgstr "はい"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "自分のアーマチュアアセット: 「ライブラリに保存」はアセットごとに .blend をこのフォルダーに書き出し、シェルフに一覧表示されます"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "頂点グループ %s は %s のボーンと同じ名前です"

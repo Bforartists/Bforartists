@@ -188693,3 +188693,7 @@ msgstr "có"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Tài sản khung rối của riêng bạn: Lưu vào Thư Viện ghi mỗi tài sản một tệp .blend vào thư mục này, và kệ liệt kê chúng"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "nhóm điểm đỉnh %s có tên của một xương thuộc %s"

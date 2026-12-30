@@ -615,6 +615,7 @@ def to_baseline(context, rig):
         _give_back_own(o, dict(data=rec.get("data") if rec.get("kit_data") == o.data.name else None,
                                fake=rec.get("fake", False),
                                muted={k: v for k, v in rec.get("muted", {}).items() if k in rec.get("kit_muted", ())}))
+        holds = any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers)
         ours_mods = [m for m in o.modifiers if m.type == 'ARMATURE' and m.object == rig
                      and m.name not in rec["modifiers"]]
         for m in ours_mods:
@@ -634,8 +635,11 @@ def to_baseline(context, rig):
         # another armature that deforms the mesh has its groups there too (made since this one's record): they are its
         others = {b.name for m in o.modifiers if m.type == 'ARMATURE' and m.object not in (None, rig)
                   for b in m.object.data.bones if b.use_deform}
+        # the record covers every mesh of the file: on one this armature does not deform, a group named like the kit's
+        # is the kit's only when it is noted as made (records of earlier versions have no such list)
         kit_groups = [g for g in o.vertex_groups if g.name not in rec["groups"] and g.name not in others
-                      and (g.name.startswith("DEF-") or g.name in rec.get("made", ()))]
+                      and (g.name.startswith("DEF-") and (holds or "made" not in rec)
+                           or g.name in rec.get("made", ()))]
         for g in kit_groups:
             o.vertex_groups.remove(g)
         for gname, packed in rec.get("weights", {}).items():

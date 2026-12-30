@@ -1470,6 +1470,9 @@ def _build_from_state(context, state, defn, opts=None):
         if rig is not edit_rig and not (state.get("flat") or {}).get("own_rig"):
             rig, bone = edit_rig, None
             attach_text = rpt_("armature %s (Edit Mode)") % edit_rig.name
+    # an armature that has bones already must not write over groups of their names that are not its own: bones only
+    if body is not None and attach.group_in_the_way(body, rig):
+        body = None
     # never bind a bound mesh a second time (unless the artist opted in)
     if rig is None and body is not None and _bound_to(body) and not opts.get("skin_foreign_ok"):
         raise RuntimeError(rpt_("nothing to build: the mesh is already bound to %s: drop on a socket")
@@ -1498,6 +1501,7 @@ def _build_from_state(context, state, defn, opts=None):
     fresh_skin = bool(edit_rig is not None and body is not None and not build_part._is_bound(body, edit_rig))
     tree_root = (state.get("guess") or {}).get("notes", {}).get("tree_root")
     named = body if body is not None else frame_obj
+    from .session import GROUP_SKIN_MAX
     # names the new bones must not have: the groups of the mesh they are skinned to and, on every target, skinned or
     # not, the groups of another armature that deforms it. Bones left without skin would take those over as soon as a
     # later asset of the same armature is skinned to the mesh
@@ -1506,6 +1510,16 @@ def _build_from_state(context, state, defn, opts=None):
         theirs = {b.name for m in o.modifiers if m.type == 'ARMATURE' and m.object not in (None, rig)
                   for b in m.object.data.bones if b.use_deform}
         avoid |= {g.name for g in o.vertex_groups if g.name in theirs}
+        # skinned as one of a group, it is a mesh the new bones are skinned to like the single one above. So is an object
+        # of a pile: its loose pieces are weighted after the Build (attach.follow_pieces)
+        if (multi_skin or len(targets) > GROUP_SKIN_MAX) and not attach.bind_refusal(o):
+            avoid |= {g.name for g in o.vertex_groups}
+    if opts.get("flat") is not None:          # drawings are no targets here, and some get weights (flat_attach.py)
+        from . import flat_attach
+        for piece, segs in flat_attach.pieces_of(opts["flat"]["model"]):
+            o = bpy.data.objects.get(piece.obj)
+            if o is not None and flat_attach.weighted(piece, segs):
+                avoid |= {g.name for g in o.vertex_groups}
     bargs = dict(armature=rig, socket_bone=bone, side=side_of(state, frame_obj if frame_obj is not None else body, fs),
                  mesh=body, fresh_skin=fresh_skin,
                  mask_radius=(1.5 * r_med if (rig is not None and not fresh_skin) else 1.2 * max(t["radii"])),
@@ -1550,7 +1564,7 @@ def _build_from_state(context, state, defn, opts=None):
         # one hold bone holds all of them: its name must be free on every one, before the first gets it
         taken = {g.name for o in targets for g in o.vertex_groups}
         for o in targets:
-            if attach.bind_refusal(o):
+            if attach.bind_refusal(o) or attach.group_in_the_way(o, out):
                 continue
             ex = dict(name=o.name, groups=sorted(o.vertex_groups.keys()),
                       parent=(o.parent.name if o.parent else None, o.parent_type,

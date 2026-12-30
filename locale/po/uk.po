@@ -108449,3 +108449,7 @@ msgstr "так"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Ваші активи арматури: «Зберегти в бібліотеку» пише по одному .blend на актив у цю теку, а полиця їх показує"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "група вершин %s має ім'я кістки арматури %s"

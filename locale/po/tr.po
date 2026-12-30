@@ -141582,3 +141582,7 @@ msgstr "evet"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Kendi armatür varlıklarınız: Kitaplığa Kaydet bu klasöre varlık başına bir .blend yazar, raf da onları listeler"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "%s vertex grubu, %s armatürünün bir kemiğiyle aynı adı taşıyor"

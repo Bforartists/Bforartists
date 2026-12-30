@@ -15,6 +15,8 @@ Why bone parenting for pieces: a robot arm is many rigid shells. Parented to the
 matrix kept, a piece stays where it is and follows that bone rigidly. When a whole sub-tree of objects lies near one
 bone, only its top is parented, so the sub-tree keeps its own layout.
 """
+import json
+
 import numpy as np
 import bpy
 from bpy.app.translations import pgettext_rpt as rpt_
@@ -48,11 +50,51 @@ def bind_refusal(obj):
     return None
 
 
-def skin_info(obj, depsgraph, finder_ok=True, own=None):
+def made_here(obj, rig, held):
+    """names of the vertex groups the kit made on this mesh for this armature, by the armature's record. held: the
+    armature deforms the mesh"""
+    from . import restore
+    made = set(json.loads(rig.data.get(restore.BASE, "{}")).get("meshes", {}).get(obj.name, {}).get("made", ()))
+    # the record of a Build is written at its end: an asset bound a moment ago is known by its collection. A group of
+    # meshes skinned at once names none ("")
+    for coll in rig.data.collections_all:
+        if coll.get("bfa_rigging_skin") and coll.get("bfa_rigging_mesh") in ((obj.name, "") if held else (obj.name,)):
+            made.update(json.loads(coll.get("bfa_rigging_bones", "[]")))
+    return made
+
+
+def group_in_the_way(obj, rig):
+    """why a bind of `rig` must not write to this mesh, or None. A bind writes into the groups named like the armature's
+    deform bones. On a mesh the armature does not deform yet such a group is another armature's or the artist's, unless
+    the armature's own record says the kit made it here (the artist may have taken the modifier off since). On a mesh it
+    does deform, the group is in the way only if another armature deforms the mesh with a bone of that name too: two
+    armatures can have bones of one name as long as only one of them was bound there. The record alone does not count
+    where another armature deforms the mesh with that bone and this one does not: a duplicated armature brings the
+    record of the first one along, and the groups are the first one's."""
+    if rig is None:
+        return None
+    bones = rig.data.bones
+    named = [g.name for g in obj.vertex_groups if g.name in bones and bones[g.name].use_deform]
+    if not named:
+        return None
+    mods = {m.object for m in obj.modifiers if m.type == 'ARMATURE' and m.object is not None}
+    held = rig in mods or (obj.parent == rig and obj.parent_type == 'ARMATURE')
+    theirs = {b.name for o in mods if o != rig for b in o.data.bones if b.use_deform}
+    if held and theirs.isdisjoint(named):          # the usual mesh, and every piece of a pile: the record is not read
+        return None
+    made = made_here(obj, rig, held)
+    for name in named:
+        if (name in theirs and name not in made) if held else (name in theirs or name not in made):
+            return rpt_("the vertex group %s has the name of a bone of %s") % (name, rig.name)
+    return None
+
+
+def skin_info(obj, depsgraph, finder_ok=True, own=None, into=None):
     """What the skinning option says about one mesh object. -> dict(offered, default, warning, reasons): default on only
     for a simple mesh (one object, no weights, no armature modifier, a closed surface); offered but off, with a plain
     warning, when the mesh already has weights or an armature from elsewhere, or is not a closed surface (the automatic
-    weights of a pile of plates are messy)."""
+    weights of a pile of plates are messy). into = the armature a Build would add to: not offered where a group of the
+    mesh is in the way of its bones (group_in_the_way)."""
     reasons, warn = [], None
     # A rig of this kit that deforms the mesh is a second limb built into it: its modifier and its weights are the kit's
     # own and no warning. So is the armature being built into (own): a hand-made armature that skins the mesh already is
@@ -81,7 +123,8 @@ def skin_info(obj, depsgraph, finder_ok=True, own=None):
         reasons.append(rpt_("%.0f %% open edges (not a closed skin)") % (100 * frac))
     if not finder_ok:
         reasons.append(rpt_("the limb was not measured on this mesh"))
-    refused = bind_refusal(obj)
+    # before the Build the option already says that this mesh will not be written
+    refused = bind_refusal(obj) or group_in_the_way(obj, into)
     if refused:
         reasons.append(refused)
     if arm_mods or weighted:
@@ -172,7 +215,8 @@ def follow_pieces(rig, deform_names, objs):
     length = sum((b - a).length for _n, a, b in segs)
     pieces = touched = 0
     for o in objs:
-        if o.parent == rig and o.parent_type == 'BONE' or bind_refusal(o):
+        # nor one whose groups are not this armature's to write or to take weights out of
+        if o.parent == rig and o.parent_type == 'BONE' or bind_refusal(o) or group_in_the_way(o, rig):
             continue
         # skinned to another armature: somebody else's work
         if any(m.type == 'ARMATURE' and m.object not in (None, rig) for m in o.modifiers):

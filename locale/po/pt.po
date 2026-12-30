@@ -161323,3 +161323,7 @@ msgstr "sim"
 # BFA - machine translated, please review
 msgid "Your own armature assets: Save to Library writes one .blend per asset into this folder, and the shelf lists them"
 msgstr "Os seus recursos de armação: Guardar na biblioteca escreve um .blend por recurso nesta pasta, e a prateleira lista-os"
+
+# BFA - machine translated, please review
+msgid "the vertex group %s has the name of a bone of %s"
+msgstr "o grupo de vértices %s tem o nome de um osso de %s"
