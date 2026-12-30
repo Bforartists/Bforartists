@@ -84753,3 +84753,23 @@ msgstr "Formato: Adereço"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Formato: Adereço - algumas opções alteradas não se aplicam"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Achatar e Esticar"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Adiciona uma treliça ao redor do adereço, com um controle em cima e outro embaixo, para achatar, esticar e dobrar no Modo de pose. Seus ossos não contam para Máx. de ossos"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Achatar e Esticar: ignorado %s - não é uma malha"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Achatar e Esticar: ignorado - o adereço é pequeno demais"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Achatar e Esticar: ignorado %s - não é possível adicionar o modificador"

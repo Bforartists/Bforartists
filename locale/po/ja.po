@@ -187021,3 +187021,23 @@ msgstr "シェイプ: プロップ"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "シェイプ: プロップ - 変更した一部のオプションは適用されません"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "スカッシュ＆ストレッチ"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "プロップの周りにラティスを追加し、上下にコントロールを 1 つずつ置いて、ポーズモードで潰したり伸ばしたり曲げたりできるようにします。そのボーンは最大ボーン数に含まれません"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "スカッシュ＆ストレッチ: %s をスキップしました - メッシュではありません"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "スカッシュ＆ストレッチ: スキップしました - プロップが小さすぎます"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "スカッシュ＆ストレッチ: %s をスキップしました - モディファイアーを追加できません"

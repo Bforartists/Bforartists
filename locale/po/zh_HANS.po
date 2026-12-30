@@ -186170,3 +186170,23 @@ msgstr "外形：道具"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "外形：道具 - 部分更改的选项不适用"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "挤压&拉伸"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "在道具周围添加一个晶格，顶部和底部各有一个控制器，可在姿态模式中对其挤压、拉伸和弯曲。它的骨骼不计入最大骨骼数"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "挤压&拉伸：已跳过 %s - 它不是网格"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "挤压&拉伸：已跳过 - 道具太小"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "挤压&拉伸：已跳过 %s - 无法添加修改器"

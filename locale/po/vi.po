@@ -186105,3 +186105,23 @@ msgstr "Hình Dạng: Đạo Cụ"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Hình Dạng: Đạo Cụ - một số tùy chọn đã đổi không áp dụng"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Nén Ép & Kéo Giãn"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Thêm một lưới rào quanh đạo cụ, với một bộ điều khiển ở trên và một ở dưới, để nén ép, kéo giãn và uốn cong nó trong Chế Độ Tư Thế. Xương của nó không tính vào Xương Tối Đa"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Nén Ép & Kéo Giãn: bỏ qua %s - đây không phải là khung lưới"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Nén Ép & Kéo Giãn: bỏ qua - đạo cụ quá nhỏ"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Nén Ép & Kéo Giãn: bỏ qua %s - không thể thêm bộ điều chỉnh"

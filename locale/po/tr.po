@@ -138982,3 +138982,23 @@ msgstr "Şekil: Aksesuar"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Şekil: Aksesuar - değiştirilen bazı seçenekler uygulanmaz"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Squash ve Esneme"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Eşyayı Poz Kipinde ezmek, esnetmek ve bükmek için çevresine, biri üstte biri altta iki kontrolü olan bir dış kafes ekler. Kemikleri Maks. Kemik sayısına dahil edilmez"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Squash ve Esneme: %s atlandı - bir örgü değil"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Squash ve Esneme: atlandı - eşya çok küçük"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Squash ve Esneme: %s atlandı - değiştirici eklenemiyor"

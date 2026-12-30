@@ -90,6 +90,8 @@ set(SRC
   from_mesh/from_mesh_section.cc
   from_mesh/from_mesh_section.hh
   from_mesh/from_mesh_shoulders.cc
+  from_mesh/from_mesh_squash.cc
+  from_mesh/from_mesh_squash.hh
   from_mesh/from_mesh_split.cc
   from_mesh/from_mesh_symmetry.cc
   from_mesh/from_mesh_tree.cc
