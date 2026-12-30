@@ -15,7 +15,7 @@
  * creates what is missing (curves, keys at the edited frame, without changing the motion), then
  * every update puts the curves back to that state and writes the new result on top. So a result
  * only depends on the current input, never on the way the mouse took. #edit_cancel puts back the
- * first copy, bit for bit.
+ * first copy, bit for bit, and the values of the channels that had no keys (#UnkeyedValue).
  *
  * The smooth brush is different: its result depends on the way the mouse took. The positions of
  * the keys are kept in the session and relaxed dab by dab, the curves are written from them in the
@@ -1686,6 +1686,19 @@ struct CurveId {
   int index = 0;
 };
 
+/**
+ * A channel that had no keys before the edit, and the value it had. The edit gives the channel a
+ * curve, the animation system then writes that curve into the bone or object. Removing the curve
+ * does not take the value back: nothing drives the channel any more, so it would keep the dragged
+ * value, and every further cancel would add to it.
+ */
+struct UnkeyedValue {
+  uint32_t object_uid = 0;
+  std::string bone, property;
+  int index = 0;
+  float value = 0.0f;
+};
+
 /** One curve of the shown characters. */
 struct CurveState {
   CurveId id;
@@ -1697,6 +1710,9 @@ struct CurveState {
   int start_active = 0;
   /** Made by this edit, a cancel removes it. */
   bool created = false;
+  /** Set when the curve had no keys (or did not exist): the values a cancel writes back. Several
+   * objects when they share the Action slot, the new curve moves all of them. */
+  Vector<UnkeyedValue> unkeyed;
 };
 
 /** One key that is moved. */
@@ -1966,6 +1982,89 @@ int driving_index_count(const Target &target)
   return target.mode == PointMode::Loc ? 3 : rotation_size(target.rotmode);
 }
 
+/** The stored value of one transform channel of the bone or object, null when there is none. */
+float *channel_pointer(Object &ob,
+                       const std::string &bone,
+                       const StringRef property,
+                       const int index)
+{
+  bPoseChannel *pchan = nullptr;
+  if (!bone.empty()) {
+    pchan = ob.pose ? BKE_pose_channel_find_name(ob.pose, bone.c_str()) : nullptr;
+    if (!pchan) {
+      return nullptr;
+    }
+  }
+  if (property == "location") {
+    return &(pchan ? pchan->loc : ob.loc)[index];
+  }
+  if (property == "rotation_quaternion") {
+    return &(pchan ? pchan->quat : ob.quat)[index];
+  }
+  if (property == "rotation_euler") {
+    return &(pchan ? pchan->eul : ob.rot)[index];
+  }
+  if (property == "rotation_axis_angle") {
+    /* The angle first, then the axis. */
+    if (index == 0) {
+      return pchan ? &pchan->rotAngle : &ob.rotAngle;
+    }
+    return &(pchan ? pchan->rotAxis : ob.rotAxis)[index - 1];
+  }
+  return nullptr;
+}
+
+/** The values of a channel without keys, before its curve gets any: see #UnkeyedValue. */
+Vector<UnkeyedValue> unkeyed_values(Main &bmain,
+                                    animrig::Action &action,
+                                    const animrig::slot_handle_t slot_handle,
+                                    const std::string &bone,
+                                    const char *property,
+                                    const int index)
+{
+  Vector<UnkeyedValue> result;
+  const animrig::Slot *slot = action.slot_for_handle(slot_handle);
+  if (!slot) {
+    return result;
+  }
+  for (ID *user : slot->users(bmain)) {
+    if (GS(user->name) != ID_OB) {
+      continue;
+    }
+    Object &ob = *id_cast<Object *>(user);
+    if (const float *value = channel_pointer(ob, bone, property, index)) {
+      result.append({ob.id.session_uid, bone, property, index, *value});
+    }
+  }
+  return result;
+}
+
+/** Write back the channels that had no keys, after their curves are removed again. */
+void restore_unkeyed(bContext *C, const EditSession &session)
+{
+  Main *bmain = CTX_data_main(C);
+  Set<Object *> objects;
+  for (const CurveState &state : session.curves) {
+    for (const UnkeyedValue &item : state.unkeyed) {
+      Object *ob = id_cast<Object *>(BKE_libblock_find_session_uid(bmain, ID_OB, item.object_uid));
+      float *value = ob ? channel_pointer(*ob, item.bone, item.property, item.index) : nullptr;
+      if (value) {
+        *value = item.value;
+        objects.add(ob);
+      }
+    }
+  }
+  for (Object *ob : objects) {
+    /* The evaluated copy holds the dragged value too and no curve overwrites it: copy again. The
+     * animation tag then sets the keyed channels for the current frame on top. */
+    DEG_id_tag_update_ex(bmain,
+                         &ob->id,
+                         ID_RECALC_SYNC_TO_EVAL | ID_RECALC_ANIMATION |
+                             (ob->pose ? ID_RECALC_GEOMETRY : ID_RECALC_TRANSFORM));
+    WM_event_add_notifier(C, NC_OBJECT | ND_TRANSFORM, ob);
+  }
+}
+
 /** Create the driving curves and keys a value edit needs, without changing the motion. The curves
  * have to be in their start state. \a select: select the keys, as a drag does; the brush leaves
  * the selection alone. */
@@ -1993,7 +2092,12 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
         }
       }
       std::string reason;
-      if (!fcu) {
+      /* A curve without any key drives nothing either, it is filled like a missing one. */
+      if (!fcu || BKE_fcurve_is_empty(fcu)) {
+        /* Read before the curve exists. Nothing has written this channel yet. */
+        Vector<UnkeyedValue> unkeyed = unkeyed_values(
+            *bmain, *action, slot, target.bone, prop, index);
+        const bool created = fcu == nullptr;
         const std::string group = target.bone.empty() ? "Object Transforms" : target.bone;
         fcu = &animrig::action_fcurve_ensure(
             bmain, *action, ob->id, {path.c_str(), index, PROP_FLOAT, PROP_NONE, group.c_str()});
@@ -2006,10 +2110,22 @@ void prepare_keys(bContext *C, EditSession &session, const int first = 0, const 
         for (BezTriple &bezt : MutableSpan(fcu->bezt, fcu->totvert)) {
           key_select_set(bezt, selected.contains(int(std::lround(bezt.vec[1][0]))));
         }
-        CurveState state;
-        state.id = {action->id.session_uid, slot, path, index};
-        state.created = true;
-        session.curves.append(std::move(state));
+        if (created) {
+          CurveState state;
+          state.id = {action->id.session_uid, slot, path, index};
+          state.created = true;
+          state.unkeyed = std::move(unkeyed);
+          session.curves.append(std::move(state));
+        }
+        else {
+          /* The curve was there, so the snapshot of the edit has it already. */
+          for (CurveState &state : session.curves) {
+            if (curve_find(bmain, state.id) == fcu && state.unkeyed.is_empty()) {
+              state.unkeyed = std::move(unkeyed);
+              break;
+            }
+          }
+        }
       }
       const bool added = insert_key_on_curve(*fcu, target.frame, reason);
       if (const int i = find_key(*fcu, target.frame); i >= 0) {
@@ -3158,6 +3274,7 @@ void edit_cancel(bContext *C, EditSession &session)
     }
     keys_put(*fcu, state.orig, state.orig_active);
   }
+  restore_unkeyed(C, session);
   session.delta = 0;
   if (session.changed || keys_changed) {
     tag_targets(C, session);
