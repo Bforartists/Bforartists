@@ -4,7 +4,8 @@
 
 """
 Reading a mesh (#7201): the arm, the leg and the spine are found on the test body, both sides, with their joints near
-the known ones; the guesses for targets that are not one skin; the rays and the proxy they rest on.
+the known ones; a mesh object that holds several bodies; the guesses for targets that are not one skin; the rays and the
+proxy they rest on.
 
 Run it from the repository root:
     bforartists -b --factory-startup --python-exit-code 1 \
@@ -19,13 +20,15 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import kit_test as K
+import kit_tool as kit
 from kit_test import check, section
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from bfa_rigging import guess, limb, placement, proxy, tube
+from bfa_rigging import drop, guess, limb, placement, proxy, tube
 
 # the joints of the left side of the test body (world, body in the middle), as the body was modelled; right is mirrored
 LEFT = dict(shoulder=(0.195, 0.0, 1.415), elbow=(0.470, 0.012, 1.410), wrist=(0.700, -0.003, 1.410),
@@ -259,6 +262,123 @@ def proxy_mesh():
     finally:
         proxy.build = real
     check("an empty proxy falls back to the mesh", not cache.is_proxy and cache.nv == len(body.data.vertices))
+
+
+# --------------------------------------------------------------------------------------- several bodies in one object
+def joined(copies=(), pieces=()):
+    """the test body with copies of itself (x, y, size) and boxes (low, high) in the same mesh -> what scene_parts
+    gives"""
+    body = K.open_body3d()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    first = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    for x, y, size in copies:
+        made = bmesh.ops.duplicate(bm, geom=first)["geom"]
+        verts = [v for v in made if isinstance(v, bmesh.types.BMVert)]
+        bmesh.ops.scale(bm, verts=verts, vec=(size, size, size))
+        bmesh.ops.translate(bm, verts=verts, vec=(x, y, 0.0))
+    for low, high in pieces:
+        for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+            v.co = Vector(low) + Vector([(v.co[i] + 0.5) * (high[i] - low[i]) for i in range(3)])
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    return body, dg, limb.LimbCache(dg, body)
+
+
+def size_at(cache, point):
+    """the size the finder takes for the body at a point"""
+    return cache.body_at(point)[0] if hasattr(cache, "body_at") else cache.size_scale
+
+
+@section
+def two_bodies():
+    """two full-size bodies in one object: each limb is read at its own body's size"""
+    # A mesh of two pieces is read through a proxy, and a leg read through one moves by some centimetres with the place
+    # of the body in the remesh's grid: each leg is compared with one body alone, standing at the same place
+    legs = {}
+    for x in (0.0, 2.0):
+        body, _dg, _cache = scene_parts()
+        body.data.transform(Matrix.Translation((x, 0.0, 0.0)))
+        body.data.update()
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        one = limb.LimbCache(dg, body, proxy="always")
+        for side, sg in SIDES:
+            point = Vector((x, 0.0, 0.0)) + between(ref("hip", sg), ref("knee", sg))
+            legs[x, side] = find(one, dg, point, part="leg")
+    _body, dg, cache = joined(copies=[(2.0, 0.0, 1.0)])
+    for x in (0.0, 2.0):
+        away = Vector((x, 0.0, 0.0))
+        tag = "two bodies, the one at %.0f" % x
+        check(tag + ": the size of one body", size_at(cache, away + Vector((0.0, 0.0, 1.2))) == 1.0,
+              size=size_at(cache, away + Vector((0.0, 0.0, 1.2))))
+        xmid = drop.leg_side_limit(cache, None, away + Vector((0.1, 0.0, 0.7)), side="L")[0]
+        check(tag + ": its own midline", abs(xmid - x) < 0.02, xmid=xmid)
+        for side, sg in SIDES:
+            r = find(cache, dg, away + between(ref("shoulder", sg), ref("elbow", sg)), part="arm")
+            name = "%s, arm %s" % (tag, side)
+            if check(name + ": found", r["ok"], reason=r["reason"]):
+                err = errors(r, sg, ["shoulder", "elbow", "wrist"], to_world=Matrix.Translation(away))
+                check(name + ": near", max(err.values()) <= TOL * 1000, mm=err)
+            # the whole drop also decides which end is the root: the middle of both bodies is nearer to the hands that
+            # face each other than their shoulders are
+            aim = away + between(ref("shoulder", sg), ref("elbow", sg)) - Vector((0.0, 5.0, 0.0))
+            st = kit.state(kit.definition("arm"), "arm", aim, Vector((0.0, 1.0, 0.0)), sockets=[])
+            root = Vector(st["tube"]["joints"][0][1]) if st["kind"] == "ok" else None
+            check(name + ": dropped, the root is the shoulder and nothing is asked", root is not None
+                  and not st.get("needs_adjust") and (root - away - ref("shoulder", sg)).length <= TOL, root=root)
+            r = find(cache, dg, away + between(ref("hip", sg), ref("knee", sg)), part="leg")
+            name = "%s, leg %s" % (tag, side)
+            if check(name + ": found", r["ok"], reason=r["reason"]):
+                alone = joints_of(legs[x, side])
+                off = {n: round((p - alone[n]).length * 1000) for n, p in joints_of(r).items()}
+                check(name + ": as on one body", max(off.values()) <= 25, mm=off)
+
+
+@section
+def other_layouts():
+    """which objects hold several bodies, and which are one body with loose parts"""
+    eyes = [((sx - 0.01, -0.09, 1.64), (sx + 0.01, -0.07, 1.66)) for sx in (-0.03, 0.03)]
+    for tag, kw in (("one body", dict()),
+                    ("eyes and a button", dict(pieces=eyes + [((-0.01, -0.17, 1.2), (0.01, -0.15, 1.22))])),
+                    ("a prop beyond the hand", dict(pieces=[((0.9, -0.02, 1.39), (1.7, 0.02, 1.43))])),
+                    ("a long staff beside", dict(pieces=[((1.8, -0.02, 0.0), (1.84, 0.02, 2.0))])),
+                    ("a cape on the back", dict(pieces=[((-1.2, 0.14, 0.2), (1.2, 0.3, 1.45))]))):
+        _body, _dg, cache = joined(**kw)
+        ext = float((cache.co.max(axis=0) - cache.co.min(axis=0)).max())
+        whole = 1.0 if 0.85 <= ext / 1.8 <= 1.15 else ext / 1.8
+        got = size_at(cache, Vector((0.0, 0.0, 1.2)))
+        check(tag + ": the size of the whole mesh", abs(got - whole) < 1e-9 and not getattr(cache, "bodies", ()),
+              got=got, whole=whole)
+    # a jointed figure with 8 cm between its parts: torso, head, and each leg and arm in two
+    body = K.open_body3d()
+    bm = bmesh.new()
+    for low, high in [((-0.17, -0.1, 1.0), (0.17, 0.1, 1.48)), ((-0.09, -0.1, 1.56), (0.09, 0.1, 1.8))] + [
+            tuple(((min(s * x0, s * x1), -0.06, z0), (max(s * x0, s * x1), 0.06, z1)))
+            for s in (1, -1) for x0, x1, z0, z1 in ((0.04, 0.16, 0.5, 0.92), (0.04, 0.16, 0.0, 0.42),
+                                                    (0.25, 0.5, 1.35, 1.46), (0.58, 0.88, 1.35, 1.46))]:
+        for v in bmesh.ops.create_cube(bm, size=1.0)["verts"]:
+            v.co = Vector([low[i] + (v.co[i] + 0.5) * (high[i] - low[i]) for i in range(3)])
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    cache = limb.LimbCache(bpy.context.evaluated_depsgraph_get(), body)
+    check("a jointed figure with gaps is one body", size_at(cache, Vector((0.0, 0.0, 1.2))) == 1.0,
+          size=size_at(cache, Vector((0.0, 0.0, 1.2))))
+    for tag, copies, at, size in (
+            ("front to back", [(0.0, 2.5, 1.0)], (0.0, 2.5), 1.0),
+            ("overlapping boxes, apart", [(1.3, 0.25, 1.0)], (1.3, 0.25), 1.0),
+            ("three bodies", [(2.0, 0.0, 1.0), (-2.0, 0.0, 1.0)], (-2.0, 0.0), 1.0),
+            ("an adult and a child", [(1.6, 0.0, 1.0 / 1.8)], (1.6, 0.0), 1.0 / 1.8),
+            ("a child under the adult's arm", [(0.75, 0.0, 0.5)], (0.75, 0.0), 0.5)):
+        _body, _dg, cache = joined(copies=copies)
+        first = size_at(cache, Vector((0.0, 0.0, 1.2)))
+        other = size_at(cache, Vector((at[0], at[1], 1.2 * size)))
+        check(tag + ": each body its own size", first == 1.0 and abs(other - size) < 0.02, first=first, other=other)
 
 
 def capsule(name, a, b, ra, rb, rings=24, steps=12):

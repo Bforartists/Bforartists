@@ -56,9 +56,12 @@ def _points(depsgraph, objs, step_to=4000):
     return np.concatenate(out) if out else None
 
 
-def body_centre(depsgraph, targets, root, tip, L, memo=None):
+def body_centre(depsgraph, targets, root, tip, L, memo=None, points=None):
     """the middle of the bulk the limb hangs on: the target itself when it is much bigger than the limb, else a mesh
-    near one end that is much bigger. None when there is none."""
+    near one end that is much bigger. None when there is none. `points`: those of the one body the limb is on, where the
+    target holds several: the middle of them all lies between the bodies, by the hands that face each other"""
+    if points is not None and float(np.linalg.norm(points.max(0) - points.min(0))) > LIMB_ONLY * L:
+        return Vector(points.mean(0))
     objs = [bpy.data.objects[n] for n in (targets or ()) if n in bpy.data.objects]
     # memo: the drop session's own cache; this runs on every cursor move and a dense mesh should be read once
     key = ("centre",) + tuple(o.name for o in objs)
@@ -107,10 +110,10 @@ def rig_points(rig):
     return [M @ p for b in bones if b.name != skip for p in (b.head_local, b.tail_local)]
 
 
-def decide(depsgraph, root, tip, kind, sockets, targets, rig=None, memo=None, mesh_says=False):
+def decide(depsgraph, root, tip, kind, sockets, targets, rig=None, memo=None, mesh_says=False, points=None):
     """root and tip = the two ends of the guess as it stands (root first); mesh_says: the mesh or the names speak for
     that root (thicker end, joins the body there). -> (flip: True when the other end should be the root, the rule that
-    decided, a sentence)"""
+    decided, a sentence). points: see body_centre"""
     ends = (Vector(root), Vector(tip))
     L = max((ends[1] - ends[0]).length, 1e-6)
     if sockets:
@@ -129,7 +132,7 @@ def decide(depsgraph, root, tip, kind, sockets, targets, rig=None, memo=None, me
     def by_body():
         if kind == "spine":          # a spine lies inside the body: both ends are "by the body"
             return None
-        c = body_centre(depsgraph, targets, ends[0], ends[1], L, memo)
+        c = body_centre(depsgraph, targets, ends[0], ends[1], L, memo, points)
         if c is None:
             return None
         which, _d = _nearer(*ends, lambda p: (p - c).length, L)
