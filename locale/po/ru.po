@@ -186171,3 +186171,23 @@ msgstr "Форма: Реквизит"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Форма: Реквизит - некоторые изменённые параметры не действуют"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Сжатие и растяжение"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Добавить вокруг реквизита решётку с одним контролом сверху и одним снизу, чтобы сжимать, растягивать и изгибать его в Режиме позы. Её кости не учитываются в Макс. костей"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Сжатие и растяжение: пропущен %s - это не меш"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Сжатие и растяжение: пропущено - реквизит слишком мал"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Сжатие и растяжение: пропущен %s - невозможно добавить модификатор"

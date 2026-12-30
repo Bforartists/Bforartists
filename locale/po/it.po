@@ -86975,3 +86975,23 @@ msgstr "Forma: Oggetto di scena"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Forma: Oggetto di scena - alcune opzioni modificate non si applicano"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Schiacciamento e stiramento"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Aggiunge un reticolo attorno all'oggetto di scena, con un controllo in alto e uno in basso, per schiacciarlo, stirarlo e piegarlo in Modalità Posa. Le sue ossa non contano per Ossa max"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Schiacciamento e stiramento: saltato %s - non è una mesh"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Schiacciamento e stiramento: saltato - l'oggetto di scena è troppo piccolo"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Schiacciamento e stiramento: saltato %s - il modificatore non può essere aggiunto"

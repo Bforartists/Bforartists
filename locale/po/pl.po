@@ -186069,3 +186069,23 @@ msgstr "Kształt: Rekwizyt"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Kształt: Rekwizyt - niektóre zmienione opcje nie mają zastosowania"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Zgniatanie i rozciąganie"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Dodaje kratę wokół rekwizytu z kontrolką na górze i na dole, aby zgniatać, rozciągać i zginać go w Trybie pozy. Jej kości nie wliczają się do Maks. kości"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Zgniatanie i rozciąganie: pominięto %s - to nie jest siatka"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Zgniatanie i rozciąganie: pominięto - rekwizyt jest zbyt mały"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Zgniatanie i rozciąganie: pominięto %s - nie można dodać modyfikatora"

@@ -184705,3 +184705,23 @@ msgstr "Forme : Accessoire"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Forme : Accessoire - certaines options modifiées ne s'appliquent pas"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Compression et étirement"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Ajoute un lattice autour de l'accessoire, avec un contrôle en haut et un en bas, pour le compresser, l'étirer et le plier en Mode pose. Ses os ne comptent pas dans Os max."
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Compression et étirement : ignoré pour %s - ce n'est pas un maillage"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Compression et étirement : ignoré - l'accessoire est trop petit"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Compression et étirement : ignoré pour %s - le modificateur ne peut pas être ajouté"

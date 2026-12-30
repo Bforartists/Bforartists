@@ -75996,3 +75996,23 @@ msgstr "Form: Requisite"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Form: Requisite - einige geänderte Optionen gelten nicht"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Quetschen und Strecken"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Ein Gitter um die Requisite legen, mit einer Steuerung oben und einer unten, um sie im Posenmodus zu quetschen, zu strecken und zu biegen. Seine Knochen zählen nicht zu Max. Knochen"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Quetschen und Strecken: übersprungen für %s - ist keine Masche"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Quetschen und Strecken: übersprungen - die Requisite ist zu klein"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Quetschen und Strecken: übersprungen für %s - der Modifikator kann nicht hinzugefügt werden"

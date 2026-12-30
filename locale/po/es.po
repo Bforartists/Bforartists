@@ -186070,3 +186070,23 @@ msgstr "Forma: Atrezo"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "Forma: Atrezo - algunas opciones cambiadas no se aplican"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "Comprimir / Estirar"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "Añade una jaula alrededor del atrezo, con un control arriba y otro abajo, para comprimirlo, estirarlo y doblarlo en el Modo Pose. Sus huesos no cuentan para Máx. de huesos"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "Comprimir / Estirar: omitido %s - no es una malla"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "Comprimir / Estirar: omitido - el atrezo es demasiado pequeño"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "Comprimir / Estirar: omitido %s - no se puede añadir el modificador"

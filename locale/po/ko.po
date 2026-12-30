@@ -169536,3 +169536,23 @@ msgstr "셰이프: 소품"
 # BFA - machine translated, please review
 msgid "Shape: Prop - some changed options do not apply"
 msgstr "셰이프: 소품 - 변경한 일부 옵션은 적용되지 않음"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch"
+msgstr "스쿼시 & 스트레칭"
+
+# BFA - machine translated, please review
+msgid "Add a lattice around the prop with a control at the top and one at the bottom, to squash, stretch and bend it in Pose Mode. Its bones do not count toward Max Bones"
+msgstr "소품 둘레에 래티스를 추가하고 위와 아래에 컨트롤을 하나씩 두어, 포즈 모드에서 누르고 늘리고 구부릴 수 있게 합니다. 이 뼈대는 최대 뼈대 수에 포함되지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - it is not a mesh"
+msgstr "스쿼시 & 스트레칭: %s 건너뜀 - 메시가 아님"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped - the prop is too small"
+msgstr "스쿼시 & 스트레칭: 건너뜀 - 소품이 너무 작음"
+
+# BFA - machine translated, please review
+msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
+msgstr "스쿼시 & 스트레칭: %s 건너뜀 - 모디파이어를 추가할 수 없음"
