@@ -187041,3 +187041,27 @@ msgstr "スカッシュ＆ストレッチ: スキップしました - プロッ�
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "スカッシュ＆ストレッチ: %s をスキップしました - モディファイアーを追加できません"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "パーツ"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "選択したメッシュは 1 つのモデルのパーツとして、統合せずに共通のアーマチュアを 1 つ持ちます。自動では、1 体のフィギュアを形作るメッシュに対してこうします"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "選択したオブジェクト: パーツ - %d 個のメッシュを 1 つのモデルとして解析しました"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "ボーン 1 本ずつのパーツ: %s - 共有メッシュデータには固有のウェイトを持たせられません"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "ボーン 1 本ずつのパーツ: %s - ボーンと同じ名前の頂点グループは保持されます"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "未バインド: %s - モデルの一部ではありません"

@@ -105845,3 +105845,27 @@ msgstr "Розчавлення та Розтяг: пропущено - рекв�
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Розчавлення та Розтяг: пропущено %s - неможливо додати модифікатор"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Частини"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Вибрані сітки є частинами однієї моделі й отримують одну спільну арматуру без об'єднання. Авто робить це для сіток, що утворюють одну фігуру"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Вибрані об'єкти: Частини - сіток, проаналізованих як одна модель: %d"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Частини з однією кісткою в кожної: %s - спільні дані сітки не можуть мати власних ваг"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Частини з однією кісткою в кожної: %s - їхні групи вершин з іменами кісток збережено"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Не прив'язано: %s - не належить до моделі"

@@ -186191,3 +186191,27 @@ msgstr "Сжатие и растяжение: пропущено - реквиз�
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Сжатие и растяжение: пропущен %s - невозможно добавить модификатор"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Части"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Выделенные меши являются частями одной модели и получают одну общую арматуру без объединения. Авто делает это для мешей, образующих одну фигуру"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Выделенные объекты: Части - мешей, проанализированных как одна модель: %d"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Части с одной костью у каждой: %s - общие данные меша не могут хранить собственные веса"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Части с одной костью у каждой: %s - их группы вершин с именами костей сохранены"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Не привязан: %s - не относится к модели"

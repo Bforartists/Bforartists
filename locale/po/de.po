@@ -76016,3 +76016,27 @@ msgstr "Quetschen und Strecken: übersprungen - die Requisite ist zu klein"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Quetschen und Strecken: übersprungen für %s - der Modifikator kann nicht hinzugefügt werden"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Teile"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Die ausgewählten Maschen sind Teile eines Modells und bekommen ein gemeinsames Skelett, ohne verbunden zu werden. Auto macht das bei Maschen, die eine Figur bilden"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Ausgewählte Objekte: Teile - %d Maschen als ein Modell analysiert"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Teile mit je einem Knochen: %s - geteilte Maschendaten können keine eigenen Gewichtungen haben"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Teile mit je einem Knochen: %s - ihre wie die Knochen benannten Punktgruppen bleiben erhalten"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Nicht gebunden: %s - gehört nicht zum Modell"

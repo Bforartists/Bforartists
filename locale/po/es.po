@@ -186090,3 +186090,27 @@ msgstr "Comprimir / Estirar: omitido - el atrezo es demasiado pequeño"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Comprimir / Estirar: omitido %s - no se puede añadir el modificador"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Piezas"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Las mallas seleccionadas son piezas de un mismo modelo y reciben un esqueleto común, sin unirlas. Auto hace esto con las mallas que forman una figura"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Objetos seleccionados: Piezas - %d mallas analizadas como un solo modelo"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Piezas con un hueso cada una: %s - los datos de malla compartidos no pueden tener influencias propias"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Piezas con un hueso cada una: %s - se conservan sus grupos de vértices con el nombre de los huesos"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Sin enlazar: %s - no pertenece al modelo"

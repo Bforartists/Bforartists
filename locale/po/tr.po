@@ -139002,3 +139002,27 @@ msgstr "Squash ve Esneme: atlandı - eşya çok küçük"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Squash ve Esneme: %s atlandı - değiştirici eklenemiyor"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Parçalar"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Seçili örgüler tek bir modelin parçalarıdır ve birleştirilmeden ortak bir armatür alır. Otomatik, tek bir figür oluşturan örgüler için bunu yapar"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Seçili Nesneler: Parçalar - %d örgü tek bir model olarak analiz edildi"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Her biri tek kemikli parçalar: %s - paylaşılan örgü verisi kendine ait ağırlık tutamaz"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Her biri tek kemikli parçalar: %s - kemiklerle aynı adlı vertex grupları korunur"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Bağlanmadı: %s - modele ait değil"

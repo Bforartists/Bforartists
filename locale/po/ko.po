@@ -169556,3 +169556,27 @@ msgstr "스쿼시 & 스트레칭: 건너뜀 - 소품이 너무 작음"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "스쿼시 & 스트레칭: %s 건너뜀 - 모디파이어를 추가할 수 없음"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "부품"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "선택한 메시는 한 모델의 부품이며, 합치지 않고 공통 아마츄어 하나를 받습니다. 자동은 하나의 형상을 이루는 메시에 이렇게 합니다"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "선택된 오브젝트: 부품 - 메시 %d개를 하나의 모델로 분석함"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "뼈대가 하나씩인 부품: %s - 공유 메시 데이터는 자체 웨이트를 가질 수 없음"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "뼈대가 하나씩인 부품: %s - 뼈대와 이름이 같은 버텍스 그룹은 유지됨"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "바인딩 안 함: %s - 모델에 속하지 않음"

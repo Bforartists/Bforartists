@@ -186190,3 +186190,27 @@ msgstr "挤压&拉伸：已跳过 - 道具太小"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "挤压&拉伸：已跳过 %s - 无法添加修改器"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "部件"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "选定的网格是同一个模型的部件，会在不合并的情况下得到一个共同的骨架。自动模式会对组成一个形体的网格这样做"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "选定的物体：部件 - 已将 %d 个网格作为一个模型进行分析"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "各带一根骨骼的部件：%s - 共用的网格数据无法保存单独的权重"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "各带一根骨骼的部件：%s - 保留其与骨骼同名的顶点组"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "未绑定：%s - 它不属于该模型"
