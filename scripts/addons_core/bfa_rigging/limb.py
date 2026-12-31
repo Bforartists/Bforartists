@@ -400,10 +400,12 @@ class LimbCache:
         """(size_scale, midline x) of the body a vertex of this cache belongs to, or the one nearest a world point"""
         if not self.bodies:
             return self.size_scale, self.xmid
-        if vert is None:
-            d = self.co - np.array(self.M.inverted() @ Vector(world_point))
-            vert = np.einsum("ij,ij->i", d, d).argmin()
-        return self.bodies[self.body_of[vert]]
+        return self.bodies[self.body_index(world_point) if vert is None else self.body_of[vert]]
+
+    def body_index(self, world_point):
+        """which of the mesh's several bodies (index into `bodies`) is nearest a world point"""
+        d = self.co - np.array(self.M.inverted() @ Vector(world_point))
+        return self.body_of[np.einsum("ij,ij->i", d, d).argmin()]
 
     def points_at(self, world_point):
         """the world places of the surface points of the body nearest a world point; None where the mesh is one body"""

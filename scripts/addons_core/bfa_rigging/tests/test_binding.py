@@ -1280,6 +1280,208 @@ def proxy_failure():
               differences=kit.diff(snap, kit.shot())[:6])
 
 
+# ------------------------------------------------------------------------------------------ two bodies in one mesh
+# the middle of a limb of the test body's left side (body in the middle); the right side is mirrored
+AIM = dict(arm=(0.3325, 0.006, 1.4125), leg=(0.093, -0.006, 0.7125), spine=(0.0, 0.0, 1.2))
+FOUR = (("arm", "L"), ("arm", "R"), ("leg", "L"), ("leg", "R"))
+
+
+def bodies_at(places):
+    """the test body at each of the places (x, y, size) in one mesh object -> (object, vertices of one body)"""
+    body = kit.open_body3d()
+    body.modifiers.clear()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    one = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    n = len(bm.verts)
+    made = [bmesh.ops.duplicate(bm, geom=one)["geom"] for _ in places[1:]]
+    for (x, y, size), geom in zip(places, [one] + made):
+        verts = [v for v in geom if isinstance(v, bmesh.types.BMVert)]
+        bmesh.ops.scale(bm, verts=verts, vec=(size, size, size))
+        bmesh.ops.translate(bm, verts=verts, vec=(x, y, 0.0))
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    return body, n
+
+
+def drop_on(places, at, kind, side=None):
+    """a limb dropped on the body number `at`: seen from the front, from behind on a body that stands behind another"""
+    x, y, size = places[at]
+    way = Vector((0.0, -1.0 if y > min(q[1] for q in places) else 1.0, 0.0))
+    aim = Vector(AIM[kind])
+    aim.x *= -1.0 if side == "R" else 1.0
+    d = kit.definition(kind)
+    st = kit.state(d, kind, Vector((x, y, 0.0)) + aim * size - way * 5.0, way,
+                   sockets=kit.sockets_of(bpy.context.edit_object, d))
+    if st.get("kind") != "ok":
+        raise RuntimeError("no drop for %s %s on body %d: %s" % (kind, side, at, st.get("reason")))
+    st["attach"] = None
+    drop.prepare_build(bpy.context, st)
+    A.add_new(bpy.context, st, d)
+
+
+def limb_weights(body, n, count):
+    """of the last Build, for each limb: its weight on every vertex, the sum of its deform bones -> (suffixed name of
+    its first bone, array count x n)"""
+    out = []
+    names = [g.name for g in body.vertex_groups]
+    for rep in A.ADJ["last_reports"]:
+        if rep["part"] == "spine":
+            continue
+        mine = set(rep["deform_bones"])
+        w = np.zeros(n * count)
+        for v in body.data.vertices:
+            w[v.index] = sum(g.weight for g in v.groups if names[g.group] in mine)
+        out.append((rep["deform_bones"][0], w.reshape(count, n)))
+    return out
+
+
+def four_limbs(places, at, spine):
+    """a new armature, a spine on the body in `spine` (empty: none) and both arms and legs of the body `at`, built ->
+    (object, vertices of one body, limb_weights)"""
+    body, n = bodies_at(places)
+    kit.new_armature()
+    bpy.context.edit_object.data.use_mirror_x = False
+    for b in spine:
+        drop_on(places, b, "spine")
+    for kind, side in FOUR:
+        drop_on(places, at, kind, side)
+    kit.build_all()
+    return body, n, limb_weights(body, n, len(places))
+
+
+def like_alone(tag, made, alone, at, same=True):
+    """every limb holds the vertices of its body as on that body alone, and none of another body. same: the two builds
+    have the same spines, so the weights themselves compare"""
+    for (name, w), (_name, a) in zip(made, alone):
+        held, want = int((w[at] > 0.001).sum()), int((a[0] > 0.001).sum())
+        other = int((np.delete(w, at, axis=0) > 0.001).sum())
+        diff = float(np.abs(w[at] - a[0]).mean())
+        # the joints are read through a proxy where there are two bodies: a few vertices more or less
+        ok = abs(held - want) <= 0.1 * want and diff < 0.05 if same else held >= 0.9 * want
+        check("%s, %s: as on that body alone" % (tag, name), ok and not other, vertices=held, alone=want,
+              difference=round(diff, 4), on_other_bodies=other)
+
+
+@section
+def two_bodies_in_one_mesh():
+    """each limb is bound against the midline of its own body, not against the middle of the mesh"""
+    layouts = (("2.0 m apart", [(0.0, 0.0, 1.0), (2.0, 0.0, 1.0)]),
+               # 0.8 m in X, and behind: side by side the arms would pass through each other and make one body
+               ("0.8 m apart", [(0.0, 0.0, 1.0), (0.8, 0.8, 1.0)]))
+    for tag, places in layouts:
+        for spine, word in ((None, "no spine"), (0, "a spine on the first"), (1, "a spine on the second")):
+            for at in (0, 1):
+                name = "%s, %s, body %d" % (tag, word, at)
+                _body, _n, made = four_limbs(places, at, () if spine is None else (spine,))
+                own = spine == at
+                _body, _n, alone = four_limbs([places[at]], 0, (0,) if own else ())
+                like_alone(name, made, alone, at, same=own or spine is None)
+    places = [(0.0, 0.0, 1.0), (1.7, 0.0, 0.7), (-2.4, 0.0, 1.4)]
+    for at in range(3):
+        _body, _n, made = four_limbs(places, at, ())
+        _body, _n, alone = four_limbs([places[at]], 0, ())
+        like_alone("three sizes, body %d" % at, made, alone, at)
+
+
+@section
+def the_other_body_keeps_its_weights():
+    """limbs built on the second body leave every weight of the first as it was"""
+    places = [(0.0, 0.0, 1.0), (2.0, 0.0, 1.0)]
+    for spined in (False, True):
+        body, n = bodies_at(places)
+        kit.new_armature()
+        bpy.context.edit_object.data.use_mirror_x = False
+        if spined:
+            drop_on(places, 0, "spine")
+        for kind, side in FOUR:
+            drop_on(places, 0, kind, side)
+        kit.build_all()
+        rig = bpy.data.objects[A.ADJ["last_report"]["armature"]]
+        A.end_session(bpy.context)
+        object_mode()
+
+        def first():
+            # the hold bone and the spine share a vertex with the limbs: only the groups of the first limbs compare
+            return {g: {i: x for i, x in w.items() if i < n} for g, w in weights(body).items()}
+
+        was = first()
+        R.to_edit(rig)
+        for kind, side in FOUR:
+            drop_on(places, 1, kind, side)
+        kit.build_all()
+        now = first()
+        changed = sorted(g for g in was if was[g] != now.get(g))
+        check("limbs on the second body, %s: the first body's weights stay" % ("a spine" if spined else "no spine"),
+              not changed and any(was.values()), changed=changed)
+
+
+@section
+def limbs_without_a_body():
+    """two arms cut off the body are told apart as two bodies: each is held whole by its own arm, not halved at its own
+    middle"""
+    joints = dict(shoulder=(0.137, 0.0, 1.402), elbow=(0.422, 0.012, 1.407), wrist=(0.659, -0.002, 1.41),
+                  hand_tip=(0.861, 0.0, 1.416))
+    for tag, x_from in (("arms", 0.2), ("gloves", 0.45)):
+        body = kit.open_body3d()
+        body.modifiers.clear()
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if abs(v.co.x) < x_from], context='VERTS')
+        bm.to_mesh(body.data)
+        bm.free()
+        body.data.update()
+        bpy.context.view_layer.update()
+        kit.new_armature()
+        bpy.context.edit_object.data.use_mirror_x = False
+        d = kit.definition("arm")
+        for sign, side in ((1.0, "L"), (-1.0, "R")):
+            st = kit.state(d, "arm", Vector((sign * 0.55, -5.0, 1.41)), Vector((0.0, 1.0, 0.0)), sockets=[])
+            st["attach"], st["force_side"] = None, side
+            drop.prepare_build(bpy.context, st)
+            p = A.add_new(bpy.context, st, d)[0]
+            p["skin"] = True
+            for name, (x, y, z) in joints.items():          # placed by hand: the guess spans both arms
+                p["pos"][name] = Vector((sign * x, y, z))
+                p["moved"].add(name)
+        kit.build_all()
+        n = len(body.data.vertices)
+        for (name, w), sign in zip(limb_weights(body, n, 1), (1.0, -1.0)):
+            own = np.array([v.co.x * sign > 0.0 for v in body.data.vertices])
+            held, other = int((w[0][own] > 0.5).sum()), int((w[0][~own] > 0.001).sum())
+            check("%s only, %s: holds its whole arm" % (tag, name), held >= 0.75 * own.sum() and not other,
+                  vertices=held, of=int(own.sum()), on_the_other=other)
+
+
+@section
+def legs_beside_a_built_spine():
+    """a spine built and bound on one body says nothing about where the legs of the other body are"""
+    for tag, places in (("same size", [(0.0, 0.0, 1.0), (2.0, 0.0, 1.0)]),
+                        ("a small body with the spine", [(0.0, 0.0, 0.7), (2.2, 0.0, 1.4)])):
+        read = []
+        for spined in (False, True):
+            bodies_at(places)
+            kit.new_armature()
+            if spined:
+                drop_on(places, 0, "spine")
+                kit.build_all()
+                rig = bpy.data.objects[A.ADJ["last_report"]["armature"]]
+                A.end_session(bpy.context)
+                bpy.context.view_layer.objects.active = rig
+                R.to_edit(rig)
+            bpy.context.edit_object.data.use_mirror_x = False
+            for side in "LR":
+                drop_on(places, 1, "leg", side)
+            read.append({p["label"]: {n: tuple(v) for n, v in p["pos"].items()} for p in A.pending()})
+        free, beside = read
+        off = max((Vector(free[k][n]) - Vector(beside[k][n])).length * 1000 for k in free for n in free[k]) \
+            if free.keys() == beside.keys() else None
+        check("%s: both legs of the other body are read as without the spine" % tag,
+              len(free) == 2 and off is not None and off < 1.0, mm=off, legs=sorted(beside))
+
+
 # --------------------------------------------------------------------------------------------------------- posing
 @section
 def buttons_after_a_switch():

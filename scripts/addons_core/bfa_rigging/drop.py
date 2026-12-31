@@ -677,11 +677,26 @@ def socket_only_tube(socket, variant, flip=False, fs=None):
                 tip_end="-", finder="socket", casts=0, ms=0.0, socket=Vector(socket["pos"]))
 
 
+def _spine_at(cache, rig, world_point):
+    """True when what the rig's spine measured (its centre line, the crotch) holds at this point: the rig has a spine,
+    and where the mesh holds several bodies it stands in the one nearest the point. With the values of another body both
+    legs of this one were read as one leg, or none was found"""
+    if rig is None or "bfa_rig_trunk_xc" not in rig.data:
+        return False
+    if not cache.bodies:
+        return True
+    spine = [b.head_local for b in rig.data.bones if any(c.get("bfa_rig_kind") == "spine" for c in b.collections)]
+    if not spine:
+        return False
+    middle = rig.matrix_world @ (sum(spine, Vector()) / len(spine))
+    return cache.body_index(middle) == cache.body_index(world_point)
+
+
 def leg_side_limit(cache, rig, world_point, side=None):
     """(x of the body's midline, +1 or -1): a leg stays on its side of it. The midline is the spine's centre line when
-    the rig has one, else the median x of the body at `world_point` (the cursor's hit or the socket). The side is the
-    socket's (L is +X, the character's left) or, with none, the side of that point."""
-    xc = (float(rig.data["bfa_rig_trunk_xc"]) if rig is not None and "bfa_rig_trunk_xc" in rig.data
+    the rig has one in this body, else the median x of the body at `world_point` (the cursor's hit or the socket). The
+    side is the socket's (L is +X, the character's left) or, with none, the side of that point."""
+    xc = (float(rig.data["bfa_rig_trunk_xc"]) if _spine_at(cache, rig, world_point)
           else cache.body_at(world_point)[1])
     if side in ("L", "R"):
         return (xc, 1.0 if side == "L" else -1.0)
@@ -797,7 +812,8 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         mine = [h for h in hits if h["obj"] == body]
         cache = get_cache(depsgraph, body)
         rig = _kit_rig_of(body)
-        if rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data:
+        if (rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data
+                and _spine_at(cache, rig, mine[0]["location"])):
             # the spine knows where the crotch is: a leg starts below it
             size = cache.body_at(mine[0]["location"])[0]          # of the body under the cursor, not of the mesh
             zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 * size / cache.scale
