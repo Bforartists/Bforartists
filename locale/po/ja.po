@@ -189613,3 +189613,7 @@ msgstr "自分のアーマチュアアセット: 「ライブラリに保存」�
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "頂点グループ %s は %s のボーンと同じ名前です"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "細くまっすぐな部分は計測されませんでした"

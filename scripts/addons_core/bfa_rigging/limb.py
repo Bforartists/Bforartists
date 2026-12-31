@@ -75,6 +75,23 @@ LIMB_MAX_OF_BODY = 0.65
 # the proxy of a mesh with several bodies gets the vertices of one body for each, up to this many
 MAX_PROXY_BODIES = 4
 
+# A thing welded into the hand (a stick, a staff, a sword) is thinner than the arm, so the growth runs on into it and
+# the centre line ends at its end, or nowhere sensible. It is told from a limb by its surface: a straight bar of one
+# thickness, its vertices' medial points on one line ...
+PROP_EVEN = 0.05             # ... the thickness the same within this share (and PROP_NOISE) ...
+PROP_NOISE = 0.004           # (metres of a 1.8 m human: a remesh leaves a thin bar uneven)
+PROP_STRAIGHT = 0.4          # ... off the line by no more than this x the radius (and half of PROP_NOISE) ...
+PROP_THIN = 0.6              # ... much thinner than the limb at its thickest (a tube or block arm is one bar all along)
+PROP_LENGTH = 0.15           # ... and this long at the least (metres of a 1.8 m human; fingers are shorter)
+PROP_RADII = 6.0             # ... and this many radii
+PROP_GAP = 0.1               # a bar has no hole in it longer than this, the hand round it (metres of a 1.8 m human)
+PROP_HAND = 0.08             # what lies this near beside the bar is the hand that holds it (metres of a 1.8 m human)
+PROP_TRIES = 300             # lines tried; the same ones every time
+PROP_FREE = 0.1              # ... and this much of it at the least sticks out of the hand (metres of a 1.8 m human)
+# a read that was accepted with the bar in it is replaced only by an arm of at least this share of the expected length,
+# so that the thin end of an unusual arm (a robot's rod and claw) is not cut off
+PROP_KEEP = 0.9
+
 
 def _size_of(ext):
     """the finder's limits are metres of a 1.8 m human; a body scaled 1.3 or 0.5 gets them scaled (a dead zone of
@@ -414,6 +431,7 @@ class LimbCache:
         self.med = np.zeros((nv, 3))         # medial point, local
         self.casts = 0
         self.patch_cache = {}
+        self.prop_cache = None               # (size, patch, _prop's answer) of the last arm looked at
         self._nn = None
         ext = float((self.co.max(axis=0) - self.co.min(axis=0)).max()) * self.scale
         # the size of the target and its midline x (local; legs stay on their side of it), of the whole mesh. Where it
@@ -454,6 +472,20 @@ class LimbCache:
         """which of the mesh's several bodies (index into `bodies`) is nearest a world point"""
         d = self.co - np.array(self.M.inverted() @ Vector(world_point))
         return self.body_of[np.einsum("ij,ij->i", d, d).argmin()]
+
+    def middle_x(self, world_point):
+        """the local x with as much surface of the body nearest a world point on either side of it"""
+        if self.is_proxy:
+            # its vertices are spread evenly, and what the remesh leaves of an open mesh may be scraps of any area
+            return self.body_at(world_point)[1]
+        tri = self.tri
+        if self.bodies:
+            tri = tri[self.body_of[tri[:, 0]] == self.body_index(world_point)]
+        a, b, c = (self.co[tri[:, k]] for k in range(3))
+        x = (a[:, 0] + b[:, 0] + c[:, 0]) / 3.0
+        order = np.argsort(x)
+        area = np.cumsum(np.linalg.norm(np.cross(b - a, c - a), axis=1)[order])
+        return float(x[order[min(np.searchsorted(area, area[-1] / 2.0), len(x) - 1)]])
 
     def points_at(self, world_point):
         """the world places of the surface points of the body nearest a world point; None where the mesh is one body"""
@@ -657,7 +689,7 @@ class _Hist:
 
 
 def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=MAX_VISIT, pre=None, low=0.0,
-         jump_down=0.0, zmax=None, xlim=None):
+         jump_down=0.0, zmax=None, xlim=None, skip=None):
     """
     Grows the patch from the seed vertices.
     -> dict(acc (bool array), rej (junction ring vertex ids), reason, visited, capped, median, n).
@@ -669,6 +701,7 @@ def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=M
     thin). 0 switches either off (an arm has no lower limit).
     zmax: local height above which a vertex is not part of the limb (the leg of a character that has a spine: the legs
     start below the crotch the spine found; those vertices become the junction ring). xlim: (midline x, side sign).
+    skip: a bool mask of vertices that are not there for this growth (a prop): neither part of it nor its ring.
     """
     nv = cache.nv
     adj = cache.adj_list()
@@ -685,6 +718,9 @@ def grow(cache, seed_verts, limit, jump=JUMP, step_limit=STEP_LIMIT, max_visit=M
     if pre is not None:
         for v in np.nonzero(pre)[0].tolist():
             state[v] = 2                   # kept as they are, not measured again, not added to the median
+    if skip is not None:
+        for v in np.nonzero(skip)[0].tolist():
+            state[v] = 5
     hist = _Hist()
     ok_seed = []
     for v in seed_verts:
@@ -873,6 +909,86 @@ def centre_line(cache, acc, ring):
                 junction=cache.co[comp], length=L, n_bins=len(pts))
 
 
+def _prop(cache, acc, size):
+    """
+    A prop welded into the hand, seen on the surface of an arm's patch `acc` -> a bool mask over the cache's vertices
+    that are the prop's, else None. `size`: the size of the body by its extent, which the prop may have made larger.
+    """
+    idx = np.nonzero(acc)[0]
+    idx = idx[cache.T[idx] > 0]
+    if len(idx) < 8:
+        return None
+    unit = size / cache.scale
+    T, med = cache.T[idx], cache.med[idx]
+    thin = np.nonzero(T <= PROP_THIN * np.percentile(T, 98))[0]
+    if len(thin) < 8:
+        return None
+
+    def bars(on, d, origin, least):
+        """
+        the unbroken stretches of at least `least` among the vertices `on`, as (from, to) along the line. A stretch that
+        tapers is a forearm, not a bar
+        """
+        s_ = (med[on] - origin) @ d
+        order = np.argsort(s_)
+        s_, t_ = s_[order], T[on][order]
+        cuts = np.nonzero(np.diff(s_) > PROP_GAP * unit)[0] + 1
+        out = []
+        for part, thickness in zip(np.split(s_, cuts), np.split(t_, cuts)):
+            long = part[-1] - part[0]
+            if long >= least:
+                slope = np.polyfit(part, thickness, 1)[0]
+                if abs(slope) * long <= PROP_EVEN * np.median(thickness) + PROP_NOISE * unit / 2:
+                    out.append((part[0], part[-1]))
+        return out
+
+    rng = np.random.default_rng(0)
+    best, found = 0.0, None
+    for i in thin[rng.integers(len(thin), size=PROP_TRIES)]:
+        even = np.abs(T - T[i]) <= PROP_EVEN * T[i] + PROP_NOISE * unit
+        to = med[even] - med[i]
+        far = to[np.einsum("ij,ij->i", to, to) >= (PROP_LENGTH * unit) ** 2]
+        if not len(far):
+            continue
+        d = far[rng.integers(len(far))]
+        d = d / np.linalg.norm(d)
+        off = med - med[i]
+        near = np.linalg.norm(off - np.outer(off @ d, d), axis=1)
+        on = even & (near <= PROP_STRAIGHT * T[i] / 2 + PROP_NOISE * unit / 2)
+        least = max(PROP_LENGTH * unit, PROP_RADII * T[i] / 2)
+        if not on.any() or np.ptp(med[on] @ d) <= max(best, least):
+            continue          # too short to win: this keeps a drag quick
+        length = sum(b - a for a, b in bars(on, d, med[i], least))
+        if length > best:
+            best, found = length, (on, med[i], least, T[i])
+    if found is None:
+        return None
+    on, origin, least, thick = found
+    # the line through all of them, not through the two that were tried
+    origin = med[on].mean(axis=0)
+    d = np.linalg.svd(med[on] - origin, full_matrices=False)[2][0]
+    out = (cache.co[idx[on]] - origin) - np.outer((cache.co[idx[on]] - origin) @ d, d)
+    # as far from the line as the bar's surface lies, and what a remesh adds
+    wide = float(np.percentile(np.linalg.norm(out, axis=1), 95))
+    wide = max(wide, thick / 2, 3 * PROP_NOISE * unit) + PROP_NOISE * unit
+    P_ = cache.co - origin
+    s_all = P_ @ d
+    radial = np.linalg.norm(P_ - np.outer(s_all, d), axis=1)
+    beside = acc & (radial > wide + PROP_NOISE * unit) & (radial <= wide + PROP_HAND * unit)
+    prop = np.zeros(cache.nv, bool)
+    for a, b in bars(on, d, origin, least):
+        # no farther than the bar goes: another body or a foot may lie on the same line
+        # towards each end of the line: the prop begins where nothing of the hand or arm is beside it any more (the
+        # hand's end, for a bar that goes on the way the arm points)
+        for way in (1.0, -1.0):
+            u = s_all * way
+            far = max(a * way, b * way)
+            start = u[beside].max(initial=min(a * way, b * way))
+            if far - start >= PROP_FREE * unit:
+                prop |= (radial <= wide) & (u >= start) & (u <= far + wide)
+    return prop if prop.any() else None
+
+
 def object_hint(matrix_world, hint=None):
     """
     BEND_HINT is the back of a character whose own frame faces -Y; it is turned with the object, so that a character
@@ -969,6 +1085,49 @@ def max_length(max_radius, fs=ARM):
     return fs["max_frac"] * part_len(max_radius, fs)
 
 
+def _without_prop(cache, sv, hit, max_radius, fs, zmax, xlim):
+    """
+    The arm of `hit` (a patch and its centre line) without a prop welded into its hand -> (hit, max_radius) with the
+    centre line of the arm alone, or None when there is no prop or no arm is left. The patch keeps the prop, so that it
+    is bound with the hand.
+    """
+    size = cache.body_at(vert=sv[0])[0]
+    cl = hit["cl"]
+    # an arm that is refused all the same is grown again at every move of the cursor, and with other limits: the search
+    # for the bar would be most of the time
+    last = cache.prop_cache
+    if last is None or last[0] != size or not np.array_equal(last[1], hit["acc"]):
+        last = cache.prop_cache = (size, hit["acc"], _prop(cache, hit["acc"], size))
+    prop = last[2]
+    if prop is None:
+        return None
+    seeds = [v for v in sv if not prop[v]]
+    if not seeds:
+        return None
+    # a prop counted for the size of the body, and the limits grew with it: take both from the body alone
+    own = size if cache.bodies else _size_of(float(np.ptp(cache.co[~prop], axis=0).max()) * cache.scale)
+    max_radius *= own / size
+    limit = 2.0 * fs["radius_max"] * max_radius / ARM_RADIUS / cache.scale
+    # grown again without the prop, which had its share in the running median and so in where the body begins
+    g = grow(cache, seeds, limit, jump=fs["jump"], step_limit=fs["step_limit"], jump_down=fs["jump_down"], zmax=zmax,
+             xlim=xlim, skip=prop)
+    if g["acc"] is None or g["capped"]:
+        return None
+    arm = centre_line(cache, g["acc"], g["rej"])
+    if arm is None:
+        return None
+    length = arm["length"] * cache.scale
+    least = min_length(max_radius, fs)
+    if cl["length"] * cache.scale <= max_length(max_radius, fs):
+        least = PROP_KEEP * part_len(max_radius, fs)
+    if not least <= length <= max_length(max_radius, fs):
+        return None
+    # with the ends of the bar, where the ray inward runs its whole length: they are too thick for the growth, and would
+    # stay behind when the hand moves
+    acc = hit["acc"] | g["acc"] | prop
+    return dict(hit, acc=acc, cl=arm, n=int(acc.sum()), prop=True), max_radius
+
+
 def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0.12, spec=None, hand_frac=None,
               elbow_frac=None, bend_hint=True, fspec=None, zmax=None, xlim=None):
     """
@@ -1037,7 +1196,15 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
                 else:
                     ext = False
         hit = dict(acc=acc, cl=cl, n=int(acc.sum()), median=g["median"], extended=ext)
+        # only an arm has a hand to hold something
+        if cl is not None and preset_of(part) == "arm":
+            found = _without_prop(cache, sv, hit, max_radius, fs, zmax, xlim)
+            if found is not None:
+                hit, hit["max_radius"] = found
         cache.patch_cache = {key: hit}
+    max_radius = hit.get("max_radius", max_radius)
+    rmax = fs["radius_max"] * max_radius / ARM_RADIUS
+    out["prop"] = hit.get("prop", False)
     out["patch_verts"] = hit["n"]
     out["acc"] = hit["acc"]
     out["extended"] = hit.get("extended", False)

@@ -188662,3 +188662,7 @@ msgstr "Tus recursos de esqueleto: Guardar en biblioteca escribe un .blend por r
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "el grupo de vértices %s tiene el nombre de un hueso de %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "no se midió una pieza recta y delgada"

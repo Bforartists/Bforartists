@@ -161327,3 +161327,7 @@ msgstr "Os seus recursos de armação: Guardar na biblioteca escreve um .blend p
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "o grupo de vértices %s tem o nome de um osso de %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "uma peça fina e reta não foi medida"

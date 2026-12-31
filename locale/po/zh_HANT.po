@@ -119030,3 +119030,7 @@ msgstr "自己的骨架素材：「儲存到藏庫」為每個素材向此資料
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "頂點群組 %s 與 %s 的一根骨骼同名"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "未測量細而直的部分"

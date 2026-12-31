@@ -188697,3 +188697,7 @@ msgstr "Tài sản khung rối của riêng bạn: Lưu vào Thư Viện ghi m�
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "nhóm điểm đỉnh %s có tên của một xương thuộc %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "một phần mảnh và thẳng đã không được đo"
