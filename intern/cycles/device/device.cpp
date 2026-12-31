@@ -509,6 +509,9 @@ DeviceInfo Device::get_multi_device(const vector<DeviceInfo> &subdevices,
     /* Accumulate device info. */
     info.has_nanovdb &= device.has_nanovdb;
     info.has_mnee_ &= device.has_mnee_;
+    /* BFA - not supported by AMD on Metal. */
+    info.has_light_tree &= device.has_light_tree;
+    info.has_volume_unbiased &= device.has_volume_unbiased;
     info.has_osl &= device.has_osl;
     info.has_guiding &= device.has_guiding;
     info.has_profiling &= device.has_profiling;

@@ -93,11 +93,18 @@ MetalDevice::MetalDevice(const DeviceInfo &info, Stats &stats, Profiler &profile
       [mtlDevice setShouldMaximizeConcurrentCompilation:YES];
     }
 
-    max_threads_per_threadgroup = 512;
+    /* BFA - AMD GPUs in Intel Macs (#7555). They have their own memory, which Blender no longer
+     * supports. All `is_amd` checks in this file are for this. */
+    is_amd = MetalInfo::is_amd(mtlDevice);
+    if (is_amd) {
+      host_storage_mode = MTLResourceStorageModeManaged;
+    }
+
+    max_threads_per_threadgroup = is_amd ? 128 : 512;
 
     use_metalrt = info.use_hardware_raytracing;
     if (const char *metalrt = getenv("CYCLES_METALRT")) {
-      use_metalrt = (atoi(metalrt) != 0);
+      use_metalrt = (atoi(metalrt) != 0) && !is_amd;
     }
 
     if (const char *str = getenv("CYCLES_METALRT_EXTENDED_LIMITS")) {
@@ -156,6 +163,10 @@ MetalDevice::MetalDevice(const DeviceInfo &info, Stats &stats, Profiler &profile
     if (auto *envstr = getenv("CYCLES_METAL_SPECIALIZATION_LEVEL")) {
       kernel_specialization_level = (MetalPipelineType)atoi(envstr);
     }
+    if (is_amd) {
+      /* BFA - Kernels take minutes to compile, so don't do it again for every scene. */
+      kernel_specialization_level = PSO_GENERIC;
+    }
     metal_printf("kernel_specialization_level = %s",
                  kernel_type_as_string(
                      (MetalPipelineType)min((int)kernel_specialization_level, (int)PSO_NUM - 1)));
@@ -171,7 +182,7 @@ MetalDevice::MetalDevice(const DeviceInfo &info, Stats &stats, Profiler &profile
 
 #  if defined(MAC_OS_VERSION_15_0)
     if (@available(macos 15.0, *)) {
-      if (DebugFlags().metal.use_residency_sets_if_available) {
+      if (DebugFlags().metal.use_residency_sets_if_available && !is_amd) { /* BFA - AMD */
         /* Use a residency set to declare all rendering resources up front, avoiding
          * the overhead of per-encoder useResource calls on every dispatch. */
         MTLResidencySetDescriptor *residency_set_desc = [[MTLResidencySetDescriptor alloc] init];
@@ -360,15 +371,25 @@ string MetalDevice::preprocess_source(MetalPipelineType pso_type,
   global_defines += "#define WITH_CYCLES_DEBUG\n";
 #  endif
 
-  global_defines += "#define __KERNEL_METAL_APPLE__\n";
-  if (@available(macos 14.0, *)) {
-    /* Use Program Scope Global Built-ins, when available. */
-    global_defines += "#define __METAL_GLOBAL_BUILTINS__\n";
+  /* BFA - AMD has its own define, and global built-ins give black renders there. */
+  if (is_amd) {
+    global_defines += "#define __KERNEL_METAL_AMD__\n";
+    if (kernel_features & KERNEL_FEATURE_NODE_PRINCIPLED_HAIR) {
+      global_defines += "#define WITH_PRINCIPLED_HAIR\n";
+    }
+  }
+  else {
+    global_defines += "#define __KERNEL_METAL_APPLE__\n";
+    if (@available(macos 14.0, *)) {
+      /* Use Program Scope Global Built-ins, when available. */
+      global_defines += "#define __METAL_GLOBAL_BUILTINS__\n";
+    }
   }
 #  ifdef WITH_NANOVDB
   /* Compiling in NanoVDB results in a marginal drop in render performance,
    * so disable it for specialized PSOs when no images are using it. */
-  if ((pso_type == PSO_GENERIC || using_nanovdb) && DebugFlags().metal.use_nanovdb) {
+  /* BFA - no NanoVDB on AMD, it takes too long to compile. */
+  if (!is_amd && (pso_type == PSO_GENERIC || using_nanovdb) && DebugFlags().metal.use_nanovdb) {
     global_defines += "#define WITH_NANOVDB\n";
   }
 #  endif
@@ -673,7 +694,7 @@ MetalDevice::MetalMem *MetalDevice::generic_alloc(device_memory &mem)
     mem.device_pointer = 0;
 
     id<MTLBuffer> metal_buffer = nil;
-    MTLResourceOptions options = MTLResourceStorageModeShared;
+    MTLResourceOptions options = host_storage_mode; /* BFA - managed on AMD, else shared. */
 
     if (size > 0) {
       if (mem.type == MEM_DEVICE_ONLY && !capture_enabled) {
@@ -717,13 +738,19 @@ MetalDevice::MetalMem *MetalDevice::generic_alloc(device_memory &mem)
      * pointer recalculation */
     mem.device_pointer = device_ptr(mmem.get());
 
-    if (metal_buffer.storageMode == MTLStorageModeShared) {
+    /* BFA - managed buffers also have a host side. */
+    if (metal_buffer.storageMode == MTLStorageModeShared ||
+        (is_amd && metal_buffer.storageMode == MTLStorageModeManaged))
+    {
       /* Replace host pointer with our host allocation. */
       if (mem.host_pointer && mem.host_pointer != mmem->hostPtr) {
         memcpy(mmem->hostPtr, mem.host_pointer, size);
 
         host_free(mem.type, mem.host_pointer, mem.memory_size());
         mem.host_pointer = mmem->hostPtr;
+        if (is_amd) {
+          [metal_buffer didModifyRange:NSMakeRange(0, size)];
+        }
       }
       mem.shared_pointer = mmem->hostPtr;
       mem.shared_counter++;
@@ -741,9 +768,47 @@ MetalDevice::MetalMem *MetalDevice::generic_alloc(device_memory &mem)
   }
 }
 
-void MetalDevice::generic_copy_to(device_memory & /*mem*/)
+/* BFA - does the copy that AMD needs, Blender's version is empty. */
+void MetalDevice::generic_copy_to(device_memory &mem)
 {
-  /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+  if (!is_amd) {
+    /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+    return;
+  }
+
+  if (!mem.host_pointer || !mem.device_pointer) {
+    return;
+  }
+
+  std::lock_guard<std::recursive_mutex> lock(metal_mem_map_mutex);
+  auto it = metal_mem_map.find(&mem);
+  if (it == metal_mem_map.end() || !it->second->mtlBuffer || !it->second->hostPtr) {
+    return;
+  }
+  MetalMem &mmem = *it->second;
+  const size_t size = min(mem.memory_size(), size_t(mmem.size));
+  if (mem.host_pointer != mmem.hostPtr) {
+    memcpy(mmem.hostPtr, mem.host_pointer, size);
+  }
+  [mmem.mtlBuffer didModifyRange:NSMakeRange(0, size)];
+}
+
+/* BFA - only for AMD. */
+void MetalDevice::generic_copy_from(device_memory &mem)
+{
+  @autoreleasepool {
+    std::lock_guard<std::recursive_mutex> lock(metal_mem_map_mutex);
+    auto it = metal_mem_map.find(&mem);
+    if (it == metal_mem_map.end() || !it->second->mtlBuffer || !it->second->hostPtr) {
+      return;
+    }
+    id<MTLCommandBuffer> command_buffer = [mtlGeneralCommandQueue commandBuffer];
+    id<MTLBlitCommandEncoder> blit_encoder = [command_buffer blitCommandEncoder];
+    [blit_encoder synchronizeResource:it->second->mtlBuffer];
+    [blit_encoder endEncoding];
+    [command_buffer commit];
+    [command_buffer waitUntilCompleted];
+  }
 }
 
 void MetalDevice::generic_free(device_memory &mem)
@@ -838,14 +903,30 @@ void MetalDevice::mem_move_to_host(device_memory & /*mem*/)
 }
 
 void MetalDevice::mem_copy_from(
-    device_memory & /*mem*/, const size_t /*y*/, size_t /*w*/, const size_t /*h*/, size_t /*elem*/)
+    device_memory &mem, const size_t /*y*/, size_t /*w*/, const size_t /*h*/, size_t /*elem*/)
 {
-  /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+  /* BFA - AMD needs a copy. No need to on Apple Silicon, which has Unified Memory Architecture. */
+  if (is_amd && mem.device_pointer && mem.host_pointer) {
+    generic_copy_from(mem);
+  }
 }
 
-void MetalDevice::mem_or_from_device(device_memory & /*mem*/)
+void MetalDevice::mem_or_from_device(device_memory &mem)
 {
-  /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+  /* BFA - AMD needs a copy. No need to on Apple Silicon, which has Unified Memory Architecture. */
+  if (!(is_amd && mem.device_pointer && mem.host_pointer)) {
+    return;
+  }
+
+  /* Copying from the device overwrites the host side, so merge in what was there before. */
+  const size_t size = mem.memory_size();
+  const uint8_t *host = (const uint8_t *)mem.host_pointer;
+  const std::vector<uint8_t> previous(host, host + size);
+  generic_copy_from(mem);
+  uint8_t *merged = (uint8_t *)mem.host_pointer;
+  for (size_t i = 0; i < size; i++) {
+    merged[i] |= previous[i];
+  }
 }
 
 void MetalDevice::mem_zero(device_memory &mem)
@@ -855,6 +936,7 @@ void MetalDevice::mem_zero(device_memory &mem)
   }
   assert(mem.shared_pointer);
   memset(mem.shared_pointer, 0, mem.memory_size());
+  generic_copy_to(mem); /* BFA - AMD, does nothing on Apple Silicon. */
 }
 
 void MetalDevice::mem_free(device_memory &mem)
@@ -1227,7 +1309,8 @@ void MetalDevice::image_alloc(device_image &mem)
                                                                height:mem.data_height
                                                             mipmapped:NO];
 
-      desc.storageMode = MTLStorageModeShared;
+      /* BFA - AMD has no shared textures. */
+      desc.storageMode = is_amd ? MTLStorageModeManaged : MTLStorageModeShared;
       desc.usage = MTLTextureUsageShaderRead;
 
       /* Disallow lossless texture compression. Path-tracing texture access patterns are very
@@ -1335,8 +1418,8 @@ unique_ptr<DeviceQueue> MetalDevice::gpu_queue_create()
 bool MetalDevice::should_use_graphics_interop(const GraphicsInteropDevice &interop_device,
                                               const bool /*log*/)
 {
-  /* Always supported with unified memory. */
-  return interop_device.type == GraphicsInteropDevice::METAL;
+  /* Always supported with unified memory. BFA - so not on AMD. */
+  return interop_device.type == GraphicsInteropDevice::METAL && !is_amd;
 }
 
 void *MetalDevice::get_native_buffer(device_ptr ptr)

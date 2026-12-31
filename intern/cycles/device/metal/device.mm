@@ -80,14 +80,25 @@ void device_metal_info(vector<DeviceInfo> &devices)
     info.has_mnee_ = true;
     info.use_hardware_raytracing = false;
 
+    if (MetalInfo::is_amd(device)) {
+      /* BFA - AMD GPUs in Intel Macs (#7555). These either crash the AMD shader compiler or are
+       * too slow to compile. */
+      info.has_nanovdb = false;
+      info.has_mnee_ = false;
+      info.has_light_tree = false;
+      info.has_volume_unbiased = false;
+      info.has_execution_optimization = false;
+    }
+
     /* MetalRT now uses features exposed in Xcode versions corresponding to macOS 14+, so don't
      * expose it in builds from older Xcode versions. */
 #  if defined(MAC_OS_VERSION_14_0)
     if (@available(macos 14.0, *)) {
-      info.use_hardware_raytracing = device.supportsRaytracing;
+      /* BFA - no MetalRT on AMD. */
+      info.use_hardware_raytracing = device.supportsRaytracing && !MetalInfo::is_amd(device);
 
       /* Use hardware raytracing for faster rendering on architectures that support it. */
-      info.use_metalrt_by_default = device.supportsRaytracing &&
+      info.use_metalrt_by_default = info.use_hardware_raytracing &&
                                     (MetalInfo::get_apple_gpu_architecture(device) >= APPLE_M3);
     }
 #  endif

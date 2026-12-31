@@ -266,6 +266,13 @@ MetalDeviceQueue::~MetalDeviceQueue()
 ConcurrentStatesParams MetalDeviceQueue::concurrent_states_params() const
 {
   ConcurrentStatesParams params;
+  /* BFA - AMD (#7555): fewer states, as card memory is limited. */
+  if (metal_device_->is_amd) {
+    params.baseline = 1048576;
+    params.max = params.baseline * 2;
+    return params;
+  }
+
   params.baseline = 4194304;
 
   /* Increasing the state count doesn't notably benefit M1-family systems. */
@@ -289,6 +296,11 @@ void MetalDeviceQueue::get_memory_info(size_t &total, size_t &free) const
 
 int MetalDeviceQueue::num_sort_partitions(int max_num_paths, uint max_scene_shaders) const
 {
+  /* BFA - partitioning is tuned for Apple Silicon, so don't use it on AMD. */
+  if (metal_device_->is_amd) {
+    return 1;
+  }
+
   int sort_partition_elements = MetalInfo::optimal_sort_partition_elements();
   /* Sort partitioning becomes less effective when more shaders are in the wavefront. In lieu of
    * a more sophisticated heuristic we simply disable sort partitioning if the shader count is
@@ -403,6 +415,11 @@ void MetalDeviceQueue::load_image_info()
             &image_info[image_info_id].data, id<MTLBuffer>(image_info_id_map[image_info_id]), 0);
       }
     }
+  }
+
+  if (metal_device_->is_amd && image_info.size()) {
+    /* BFA - AMD needs a copy, the loop above modified the host side. */
+    image_info.copy_to_device();
   }
 }
 
@@ -732,13 +749,27 @@ void MetalDeviceQueue::copy_to_device(device_memory &mem)
 
     assert(mem.device->mem_device_ptr(mem, metal_device_) != 0);
     assert(mem.host_pointer != nullptr);
-    /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+    /* BFA - for AMD. Does nothing on Apple Silicon, which has Unified Memory Architecture. */
+    metal_device_->generic_copy_to(mem);
   }
 }
 
-void MetalDeviceQueue::copy_from_device(device_memory & /*mem*/)
+void MetalDeviceQueue::copy_from_device(device_memory &mem)
 {
-  /* No need to copy - Apple Silicon has Unified Memory Architecture. */
+  /* BFA - AMD needs a copy. No need to on Apple Silicon, which has Unified Memory Architecture. */
+  if (!metal_device_->is_amd || metal_device_->have_error() || mem.memory_size() == 0) {
+    return;
+  }
+
+  @autoreleasepool {
+    std::lock_guard<std::recursive_mutex> lock(metal_device_->metal_mem_map_mutex);
+    auto it = metal_device_->metal_mem_map.find(&mem);
+    if (it != metal_device_->metal_mem_map.end() && it->second->mtlBuffer &&
+        it->second->mtlBuffer.storageMode == MTLStorageModeManaged)
+    {
+      [get_blit_encoder() synchronizeResource:it->second->mtlBuffer];
+    }
+  }
 }
 
 void *MetalDeviceQueue::copy_from_device_synchronized(device_memory &mem,
@@ -747,6 +778,8 @@ void *MetalDeviceQueue::copy_from_device_synchronized(device_memory &mem,
   if (mem.memory_size() == 0) {
     return nullptr;
   }
+
+  copy_from_device(mem); /* BFA - AMD, does nothing on Apple Silicon. */
 
   /* Wait until kernels have finished before returning from unified memory. */
   synchronize();

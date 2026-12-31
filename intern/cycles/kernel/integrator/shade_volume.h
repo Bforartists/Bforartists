@@ -3015,7 +3015,8 @@ ccl_device void integrator_shade_volume(KernelGlobals kg,
                                         IntegratorState state,
                                         ccl_global float *ccl_restrict render_buffer)
 {
-#ifdef __VOLUME__
+/* BFA - unbiased volumes are left out for AMD on Metal. */
+#if defined(__VOLUME__) && defined(__VOLUME_UNBIASED__)
   Ray ray ccl_optional_struct_init;
   Intersection isect ccl_optional_struct_init;
   integrator_shade_volume_setup(kg, state, &ray, &isect);
@@ -3028,7 +3029,7 @@ ccl_device void integrator_shade_volume(KernelGlobals kg,
   integrator_next_kernel_after_shade_volume<DEVICE_KERNEL_INTEGRATOR_SHADE_VOLUME>(
       kg, state, render_buffer, &isect, event);
 
-#endif /* __VOLUME__ */
+#endif /* __VOLUME__ && __VOLUME_UNBIASED__ */
 }
 
 ccl_device void integrator_shade_volume_ray_marching(KernelGlobals kg,

@@ -48,6 +48,11 @@ struct ShaderCache {
     // TODO: Look into tuning for DEVICE_KERNEL_INTEGRATOR_INTERSECT_DEDICATED_LIGHT and
     // DEVICE_KERNEL_INTEGRATOR_SHADE_DEDICATED_LIGHT, DEVICE_KERNEL_INTEGRATOR_SHADE_LIGHT_*.
 
+    if (MetalInfo::is_amd(mtlDevice)) {
+      /* BFA - AMD (#7555): no tuning, use the defaults for all kernels. */
+      return;
+    }
+
     switch (MetalInfo::get_apple_gpu_architecture(mtlDevice)) {
       default:
       case APPLE_M3:
@@ -401,6 +406,11 @@ MetalKernelPipeline *ShaderCache::get_best_pipeline(DeviceKernel kernel, const M
 
 bool MetalKernelPipeline::should_use_binary_archive() const
 {
+  if (MetalInfo::is_amd(mtlDevice)) {
+    /* BFA - Binary archives are unreliable on AMD, rely on the system shader cache instead. */
+    return false;
+  }
+
   /* Issues with binary archives in older macOS versions. */
   if (@available(macOS 15.4, *)) {
     if (auto *str = getenv("CYCLES_METAL_DISABLE_BINARY_ARCHIVES")) {

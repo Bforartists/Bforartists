@@ -373,7 +373,10 @@ void BlenderSync::sync_integrator(blender::ViewLayer &b_view_layer,
   integrator->set_transparent_min_bounce(get_int(cscene, "min_transparent_bounces"));
   integrator->set_transparent_max_bounce(get_int(cscene, "transparent_max_bounces"));
 
-  integrator->set_volume_ray_marching(get_boolean(cscene, "volume_biased"));
+  /* BFA - AMD on Metal (#7555). Devices without unbiased volumes always use ray marching. With
+   * multiple devices this applies to all of them, so that they render matching results. */
+  integrator->set_volume_ray_marching(get_boolean(cscene, "volume_biased") ||
+                                      !scene->device->info.has_volume_unbiased);
   integrator->set_volume_max_steps(get_int(cscene, "volume_max_steps"));
   const float volume_step_rate = (preview) ? get_float(cscene, "volume_preview_step_rate") :
                                              get_float(cscene, "volume_step_rate");
@@ -423,7 +426,9 @@ void BlenderSync::sync_integrator(blender::ViewLayer &b_view_layer,
     integrator->set_motion_blur(view_layer.use_motion_blur);
   }
 
-  const bool use_light_tree = get_boolean(cscene, "use_light_tree");
+  /* BFA - AMD on Metal has no light tree. */
+  const bool use_light_tree = get_boolean(cscene, "use_light_tree") &&
+                              scene->device->info.has_light_tree;
   integrator->set_use_light_tree(use_light_tree);
   integrator->set_light_sampling_threshold(get_float(cscene, "light_sampling_threshold"));
 

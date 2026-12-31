@@ -86,6 +86,8 @@ class DeviceInfo {
   bool display_device = false;          /* GPU is used as a display device. */
   bool has_nanovdb = false;             /* Support NanoVDB volumes. */
   bool has_mnee_ = true;                /* Support MNEE. */
+  bool has_light_tree = true;           /* BFA - Support light tree. */
+  bool has_volume_unbiased = true;      /* BFA - Support unbiased (null scattering) volumes. */
   bool has_osl = false;                 /* Support Open Shading Language. */
   bool has_guiding = false;             /* Support path guiding. */
   bool has_profiling = false;           /* Supports runtime collection of profiling info. */

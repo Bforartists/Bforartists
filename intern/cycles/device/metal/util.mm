@@ -22,6 +22,18 @@ string MetalInfo::get_device_name(id<MTLDevice> device)
   return device_name;
 }
 
+/* BFA - AMD GPUs in Intel Macs, which Blender removed in 4.3 (#7555). */
+bool MetalInfo::is_amd(id<MTLDevice> device)
+{
+#  if defined(__aarch64__) || defined(__arm64__)
+  /* Never on Apple Silicon. */
+  (void)device;
+  return false;
+#  else
+  return strstr([device.name UTF8String], "AMD") != nullptr;
+#  endif
+}
+
 int MetalInfo::get_apple_gpu_core_count(id<MTLDevice> device)
 {
   int core_count = 0;
@@ -90,6 +102,11 @@ const vector<id<MTLDevice>> &MetalInfo::get_usable_devices()
         /* We only support Apple Silicon GPUs which all have unified memory, but explicitly check
          * just in case it ever changes. */
         usable = [device hasUnifiedMemory];
+      }
+      else if (is_amd(device)) {
+        /* BFA - Listed in the preferences, but not selected by default. */
+        const char *str = getenv("CYCLES_METAL_AMD");
+        usable = !(str && atoi(str) == 0);
       }
     }
 
