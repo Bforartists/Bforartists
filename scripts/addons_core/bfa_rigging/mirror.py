@@ -1057,9 +1057,10 @@ def _figure_side(p, figure):
         A.unique_label(p)
 
 
-def partner_for(context, rig, p):
+def partner_for(context, rig, p, free_only=False):
     """the unbuilt asset for the other side of `p` (a new drop, or a built asset for Mirror to Other Side)
-    -> (part or None, words why none)"""
+    -> (part or None, words why none). An asset that is there already becomes the twin of `p` instead: no part comes
+    back then, and twin_of(p) tells. free_only: one that is another limb's twin is left to it"""
     if rig is None:
         return None, rpt_("no armature to mirror in")
     defn = p.get("defn") or defn_for(context, p["variant"])
@@ -1104,10 +1105,15 @@ def partner_for(context, rig, p):
         there = [figure["across"](own[0])]
     elif not flat_part and _is_turned(rig, _meshes_of(p)):
         there.append(_object_mirror(rig, _meshes_of(p), own)(own[0]))
+    taken = None
     for o in A.parts():          # an asset that is there already on the other side is not doubled
         if (o is not p and o["variant"] == p["variant"] and o["side"] == _other_side(p["side"])
                 and min((o["pos"][o["joint_names"][0]] - t).length for t in there)
                 <= 0.2 * max(_length(pts), 1e-6)):
+            # pairing it would break the pair it is in; a free one further on may still be taken
+            if free_only and twin_of(o) is not None and twin_of(o) is not p:
+                taken = o
+                continue
             o["twin"], p["twin"] = p["uid"], o["uid"]
             _frame(rig, p, o)
             # placed one by one on a model that is turned or beside the armature's middle: the mirror of this pair is
@@ -1119,6 +1125,8 @@ def partner_for(context, rig, p):
                 for a in (p, o):
                     a.pop("apart", None)
             return None, rpt_("%s is there already on the other side") % o["label"]
+    if taken is not None:          # still no second asset in that place
+        return None, rpt_("%s is there already on the other side") % taken["label"]
     # beside the middle the plain mirror misses the limb, so it is read from the mesh there; a flat limb needs its
     # pieces read in any case
     # on a model turned against the armature the mirrored limb is where the object's own mirror puts it
