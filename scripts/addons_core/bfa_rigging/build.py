@@ -28,6 +28,8 @@ import numpy as np
 from bpy.app.translations import pgettext_rpt as rpt_
 from mathutils import Vector, Matrix
 
+from . import limb
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECIPES = os.path.join(HERE, "recipes")
 
@@ -1189,16 +1191,71 @@ def _prune_far(W, p, rig, dnames, scale=1.0):
     return pruned
 
 
-def _side_lock(W, p, rig, dnames, scale=1.0):
+# (what was asked, the answer) of the last _mesh_bodies
+_last_bodies = [None, None]
+
+
+def _mesh_bodies(mesh, co):
+    """limb._bodies of the mesh's own vertices (co), in the mesh's space. The reading's bodies (LimbCache.body_at) are
+    those of the evaluated mesh or of a proxy, whose vertices are numbered differently"""
+    edges = np.empty(len(mesh.data.edges) * 2, np.int32)
+    mesh.data.edges.foreach_get("vertices", edges)
+    M3 = np.array(mesh.matrix_world.to_3x3())
+    # every limb of a Build asks again about the same surface, and a dense mesh of several bodies takes a good part of a
+    # second to tell apart. The question is compared by its content, so an edited mesh is read again
+    asked = (hash(co.tobytes()), hash(edges.tobytes()), hash(M3.tobytes()))
+    if _last_bodies[0] != asked:
+        scale = float(np.cbrt(abs(np.linalg.det(M3)))) or 1.0
+        _last_bodies[:] = asked, limb._bodies(co, co @ (M3 / scale).T, edges.reshape(-1, 2))
+    return _last_bodies[1]
+
+
+def _bone_side(name):
+    """0 for a bone of the left side by its name, 1 for the right, else None"""
+    for k, side in enumerate("LR"):
+        if re.search(r"\.%s(\.\d+)?$" % side, name) or ".%s." % side in name:
+            return k
+    return None
+
+
+def _midline(mesh, co, p, rig):
+    """x of the midline between left and right in the rig's space: one number for a mesh of one body, else one for every
+    vertex, that of the body it is on (with the middle of the whole mesh a limb of one body counted as the other side's
+    and lost its weights). co = the vertices in the mesh's space, p = the same in the rig's"""
+    found = _mesh_bodies(mesh, co)
+    trunk = float(rig.data["bfa_rig_trunk_xc"]) if "bfa_rig_trunk_xc" in rig.data else None
+    if found is None:
+        return trunk if trunk is not None else float(np.median(p[:, 0]))
+    body_of, masks = found
+    mid = np.array([np.median(p[m, 0]) for m in masks])
+    # a body that holds bones of one side only has no midline to keep them to: a glove or a cut off arm is told apart as
+    # a body of its own, and half of it lies beyond its own middle. All of it counts as that side
+    sides = np.zeros((len(masks), 2), bool)
+    for b in rig.data.bones:
+        side = _bone_side(b.name) if b.use_deform else None
+        if side is not None:
+            at = np.array((b.head_local + b.tail_local) / 2)
+            sides[body_of[((p - at) ** 2).sum(axis=1).argmin()], side] = True
+    mid[sides[:, 0] & ~sides[:, 1]] = -np.inf
+    mid[sides[:, 1] & ~sides[:, 0]] = np.inf
+    # the spine's centre line holds for the body the spine stands in (that of the vertex nearest to its bones) and for
+    # no other
+    spine = [tuple(b.head_local) for b in rig.data.bones
+             if any(c.get("bfa_rig_kind") == "spine" for c in b.collections)]
+    if trunk is not None and spine:
+        mid[body_of[((p - np.median(spine, axis=0)) ** 2).sum(axis=1).argmin()]] = trunk
+    return mid[body_of]
+
+
+def _side_lock(W, p, xc, dnames, scale=1.0):
     """in place: a vertex more than SIDE_MARGIN to the left of the body's midline keeps no weight of a bone whose name
     says .R (and the other way round): the smoothing and the heat solve let one foot take the other's weights where the
-    feet touch. The weight goes to the vertex's remaining bones (a vertex left with none keeps what it had). The midline
-    is the spine's (bfa_rig_trunk_xc) or the median x of the mesh; nothing is done for a rig with no side bones."""
-    L = [k for k, nm in enumerate(dnames) if re.search(r"\.L(\.\d+)?$", nm) or ".L." in nm]
-    Rr = [k for k, nm in enumerate(dnames) if re.search(r"\.R(\.\d+)?$", nm) or ".R." in nm]
+    feet touch. The weight goes to the vertex's remaining bones (a vertex left with none keeps what it had). xc is the
+    midline (_midline); nothing is done for a rig with no side bones."""
+    L = [k for k, nm in enumerate(dnames) if _bone_side(nm) == 0]
+    Rr = [k for k, nm in enumerate(dnames) if _bone_side(nm) == 1]
     if not L or not Rr:
         return 0
-    xc = float(rig.data["bfa_rig_trunk_xc"]) if "bfa_rig_trunk_xc" in rig.data else float(np.median(p[:, 0]))
     m = SIDE_MARGIN / max(scale, 1e-9)
     left = p[:, 0] > xc + m
     right = p[:, 0] < xc - m
@@ -1285,7 +1342,8 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
     c = np.empty(n * 3, np.float32)
     mesh.data.vertices.foreach_get("co", c)
     Mi = np.array(rig.matrix_world.inverted() @ mesh.matrix_world)
-    p = c.reshape(n, 3).astype(np.float64) @ Mi[:3, :3].T + Mi[:3, 3]
+    co = c.reshape(n, 3).astype(np.float64)
+    p = co @ Mi[:3, :3].T + Mi[:3, 3]
     if dense is not None:
         names0, M0 = dense
         W = np.zeros((n, len(dnames)))
@@ -1378,7 +1436,8 @@ def finalize_weights(mesh, rig, new_deform, new_armature, is_spine, dense=None, 
         # whole mesh): the rest keeps what it had
         far_rows = _bone_dist(p, rig, [nm for nm in new_deform if nm in arm.bones]) > 2.5 * reach
         W[far_rows] = W0[far_rows][:, :W.shape[1]] if W0.shape[1] == W.shape[1] else W[far_rows]
-    out["side_locked"] = _side_lock(W, p, rig, dnames, scale=sum(rig.matrix_world.to_scale()) / 3.0)
+    out["side_locked"] = _side_lock(W, p, _midline(mesh, co, p, rig), dnames,
+                                    scale=sum(rig.matrix_world.to_scale()) / 3.0)
     locked = [nm for nm in dnames if nm in locked_groups(mesh)]
     if locked:
         _keep_locked(W, p, mesh, rig, dnames, locked)

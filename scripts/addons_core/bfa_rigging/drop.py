@@ -532,8 +532,9 @@ class DropSession:
             self.workspace = None
         _preview["state"] = {"kind": "outside"}
         _preview.pop("mirror", None)
-        # a real-mesh cache is cheap and rebuilt each drag; a proxy is kept and checked by signature
-        for k in [k for k, c in _caches.items() if not c.is_proxy]:
+        # the cache of one clean body is cheap and rebuilt each drag; a proxy and the cache of several bodies are kept
+        # and checked by signature
+        for k in [k for k, c in _caches.items() if not c.kept]:
             del _caches[k]
         _face_batches.clear()
         _hl_batches.clear()          # GPU batches of the white highlight live for one drag
@@ -547,26 +548,31 @@ def variant_ids(defn):
 
 
 CACHE_LOG = []         # (object, vertices, ms, proxy info) of the last caches built
-# object name -> limb.LimbCache. A real-mesh cache lives for one drag; a proxy is kept for the session and
-# checked by signature
+# object name -> limb.LimbCache. A real-mesh cache lives for one drag; a proxy, or the cache of several bodies, is kept
+# for the session and checked by signature
 _caches = {}
-_verified = set()       # object names whose cached proxy was checked against the mesh in this drag
+_verified = set()       # object names whose kept cache was checked against the mesh in this drag
 # (socket label, mesh name, variant) -> (direction index, distance factor) of the seed that found a limb at that socket
 _seed_memo = {}
 
 
-def mesh_signature(depsgraph, obj):
+def mesh_signature(depsgraph, obj, exact=False):
     """A cheap fingerprint of the evaluated mesh (vertex count, the object's matrix, a strided sample of the
     coordinates): a cached proxy is reused while it is equal and rebuilt when the mesh, the object or the pose changed.
+    exact: every vertex and edge counts, for a cache that holds the mesh itself.
     """
     ev = obj.evaluated_get(depsgraph)
     me = ev.to_mesh()
     try:
         co = np.empty(len(me.vertices) * 3, np.float32)
         me.vertices.foreach_get("co", co)
+        edges = np.empty(len(me.edges) * 2 if exact else 0, np.int32)
+        if exact:
+            me.edges.foreach_get("vertices", edges)
     finally:
         ev.to_mesh_clear()
-    return signature_of_points(obj, co)
+    sig = signature_of_points(obj, co)
+    return sig + (hash(co.tobytes()), hash(edges.tobytes())) if exact else sig
 
 
 def signature_of_points(obj, co):
@@ -582,14 +588,14 @@ def get_cache(depsgraph, obj):
     mesh is unchanged."""
     c = _caches.get(obj.name)
     if c is not None and c.obj == obj:
-        if not c.is_proxy or obj.name in _verified:
+        if not c.kept or obj.name in _verified:
             return c
-        if c.signature == mesh_signature(depsgraph, obj):
+        if c.signature == mesh_signature(depsgraph, obj, exact=not c.is_proxy):
             _verified.add(obj.name)
             return c
     c = limb.LimbCache(depsgraph, obj)
-    if c.is_proxy:
-        c.signature = mesh_signature(depsgraph, obj)
+    if c.kept:
+        c.signature = mesh_signature(depsgraph, obj, exact=not c.is_proxy)
         _verified.add(obj.name)
     _caches[obj.name] = c
     _highlights[obj.name] = build_highlight(c)
@@ -677,11 +683,26 @@ def socket_only_tube(socket, variant, flip=False, fs=None):
                 tip_end="-", finder="socket", casts=0, ms=0.0, socket=Vector(socket["pos"]))
 
 
+def _spine_at(cache, rig, world_point):
+    """True when what the rig's spine measured (its centre line, the crotch) holds at this point: the rig has a spine,
+    and where the mesh holds several bodies it stands in the one nearest the point. With the values of another body both
+    legs of this one were read as one leg, or none was found"""
+    if rig is None or "bfa_rig_trunk_xc" not in rig.data:
+        return False
+    if not cache.bodies:
+        return True
+    spine = [b.head_local for b in rig.data.bones if any(c.get("bfa_rig_kind") == "spine" for c in b.collections)]
+    if not spine:
+        return False
+    middle = rig.matrix_world @ (sum(spine, Vector()) / len(spine))
+    return cache.body_index(middle) == cache.body_index(world_point)
+
+
 def leg_side_limit(cache, rig, world_point, side=None):
     """(x of the body's midline, +1 or -1): a leg stays on its side of it. The midline is the spine's centre line when
-    the rig has one, else the median x of the body at `world_point` (the cursor's hit or the socket). The side is the
-    socket's (L is +X, the character's left) or, with none, the side of that point."""
-    xc = (float(rig.data["bfa_rig_trunk_xc"]) if rig is not None and "bfa_rig_trunk_xc" in rig.data
+    the rig has one in this body, else the median x of the body at `world_point` (the cursor's hit or the socket). The
+    side is the socket's (L is +X, the character's left) or, with none, the side of that point."""
+    xc = (float(rig.data["bfa_rig_trunk_xc"]) if _spine_at(cache, rig, world_point)
           else cache.body_at(world_point)[1])
     if side in ("L", "R"):
         return (xc, 1.0 if side == "L" else -1.0)
@@ -797,7 +818,8 @@ def _make_state_core(depsgraph, scene, defn, variant, origin, direction, flip=Fa
         mine = [h for h in hits if h["obj"] == body]
         cache = get_cache(depsgraph, body)
         rig = _kit_rig_of(body)
-        if rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data:
+        if (rig is not None and limb.is_leg(variant) and "bfa_rig_trunk_zc" in rig.data
+                and _spine_at(cache, rig, mine[0]["location"])):
             # the spine knows where the crotch is: a leg starts below it
             size = cache.body_at(mine[0]["location"])[0]          # of the body under the cursor, not of the mesh
             zmax = float(rig.data["bfa_rig_trunk_zc"]) + 0.03 * size / cache.scale
@@ -1368,7 +1390,11 @@ def prepare_build(context, state, body=None):
         nreal = len(body.data.vertices)
         want = FORCE_BIND == "proxy" or (FORCE_BIND is None and nreal > build_part.BIND_PROXY_MIN_VERTS)
         if want:
-            pc = cache if (cache is not None and cache.is_proxy) else limb.LimbCache(dg, body, proxy="always")
+            pc = cache if (cache is not None and cache.is_proxy) else getattr(cache, "bind_proxy", None)
+            if pc is None:
+                pc = limb.LimbCache(dg, body, proxy="always")
+                if cache is not None:
+                    cache.bind_proxy = pc          # as good as the cache: not made again for the next limb
             prep["proxy"] = dict(co=pc.co, tris=pc.tri, nn=pc.real_to_proxy(dg))
             prep["bind_mode"] = "proxy"
     state["_prep"] = prep
@@ -1819,7 +1845,7 @@ class BFA_RIG_OT_asset_drop(bpy.types.Operator):
     @staticmethod
     def needs_measuring(body):
         c = _caches.get(body.name)
-        if not (c is None or (c.is_proxy and body.name not in _verified)):
+        if not (c is None or (c.kept and body.name not in _verified)):
             return False
         # also the evaluated mesh, else a Multires body freezes the window without a word
         ev = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
