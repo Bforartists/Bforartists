@@ -1119,6 +1119,9 @@ def _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, fli
         reasons = []
         # what is worth a look is said, though the mesh is bound by default all the same
         reasons.extend(info["reasons"])
+        if t.get("prop"):
+            # where the hand ends was told from the bar, not from the mesh's own end: to be looked at
+            reasons.append(rpt_("a thin straight piece was not measured"))
         if far:
             reasons.append(rpt_("the root is far from where you dropped"))
         st["targets"] = [body.name]
@@ -1130,7 +1133,13 @@ def _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, fli
         st["needs_adjust"] = bool(reasons)
     elif st["kind"] == "ok" and sock:
         text = rpt_("from the socket %s") % st["sockets"][st["socket_index"]]["label"]
-        st["guess"] = dict(kind="socket", text=text, confidence=0.95, notes={}, confident=True)
+        held = bool(t.get("prop"))
+        if held:
+            # the root is the socket's, but where the hand ends was told from the bar here too: to be looked at
+            text = rpt_("measured on the mesh: please check (%s)") % rpt_(
+                "a thin straight piece was not measured")
+        st["guess"] = dict(kind="socket", text=text, confidence=0.6 if held else 0.95, notes={}, confident=not held)
+        st["needs_adjust"] = held
         if body is not None:
             st["targets"] = [body.name]
     elif st["kind"] == "doubtful" and body is not None and not sock and fs["kind"] == "limb" and variant in tube.SPECS:
@@ -1213,7 +1222,18 @@ def _default_at_cursor(depsgraph, defn, variant, hits, body, group, o, d, flip):
         right = right.normalized() if right.length > 1e-6 else Vector((0, 1, 0))
         up = Vector((0, 0, 1)) - d * Vector((0, 0, 1)).dot(d)
         up = up.normalized() if up.length > 1e-6 else d.cross(right).normalized()
-        if (point - (lo + hi) / 2).dot(right) < 0:
+        middle = (lo + hi) / 2
+        if len(group) == 1:
+            # something long welded to one side moves the middle of the box past the arm, and the arm then ran inward
+            # across the chest: the median of the body's surface stays where the body is. By area, not by vertices: a
+            # finely modelled hand has more of them than the rest of the body
+            cache = get_cache(depsgraph, first["obj"])
+            x = cache.middle_x(first["location"])
+            box = cache.M.inverted() @ middle
+            # where the two agree the box's stands: a drop on the middle line would turn on the last digit of either
+            if abs(x - box.x) * cache.scale > 0.02 * (hi.z - lo.z):
+                middle = cache.M @ Vector((x, *box[1:]))
+        if (point - middle).dot(right) < 0:
             right = -right
         height = max(hi.z - lo.z, 1e-3)
         g = guesses.default_guess(variant, point, right, up, 0.70 * height / 1.75, [body])

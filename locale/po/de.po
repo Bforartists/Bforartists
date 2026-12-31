@@ -78612,3 +78612,7 @@ msgstr "Eigene Skelett-Assets: „In Bibliothek speichern“ schreibt je Asset e
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "die Punktgruppe %s hat den Namen eines Knochens von %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "ein dünnes gerades Teil wurde nicht vermessen"

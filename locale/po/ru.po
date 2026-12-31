@@ -188763,3 +188763,7 @@ msgstr "Ваши ассеты арматуры: «Сохранить в библ
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "группа вершин %s имеет имя кости арматуры %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "тонкая прямая часть не была измерена"

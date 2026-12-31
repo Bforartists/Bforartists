@@ -188661,3 +188661,7 @@ msgstr "Twoje zasoby armatury: „Zapisz w bibliotece” zapisuje po jednym .ble
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "grupa wierzchołków %s ma nazwę kości z %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "cienka prosta część nie została zmierzona"

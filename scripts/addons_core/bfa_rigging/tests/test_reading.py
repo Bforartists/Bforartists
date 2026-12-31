@@ -28,7 +28,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-from bfa_rigging import drop, guess, limb, placement, proxy, tube
+from bfa_rigging import session as A, drop, guess, limb, placement, proxy, tube
 
 # the joints of the left side of the test body (world, body in the middle), as the body was modelled; right is mirrored
 LEFT = dict(shoulder=(0.195, 0.0, 1.415), elbow=(0.470, 0.012, 1.410), wrist=(0.700, -0.003, 1.410),
@@ -717,6 +717,193 @@ def welded_block_figure():
     bpy.context.view_layer.update()
     P = guess.shape_points(bpy.context.evaluated_depsgraph_get(), [o])[0]
     check("a welded block figure is no bar", len(P) == len(me.vertices), points=len(P))
+
+
+# a thing welded into the left hand of the test body: the middle of the hand, and where a bar of length L lies from it
+HELD = Vector((0.745, -0.003, 1.41))
+HELD_AS = dict(along=(Vector(), Vector((1.0, 0.0, 0.0))),                  # goes on the way the arm points
+               sword=(Vector((0.0, 0.05, 0.0)), Vector((0.0, -1.0, 0.0))),   # forward
+               staff=(Vector(), Vector((0.0, 0.0, 1.0))),                  # through the hand, half above it
+               down=(Vector(), Vector((0.0, 0.0, -1.0))))
+
+
+def welded(how=None, length=0.8, thick=0.015, union=False, remesh=0.012):
+    """
+    the test body with a round bar welded into its left hand (`how`: a key of HELD_AS; None: the body alone), one
+    surface: a voxel remesh, or with `union` a Boolean union, which has vertices at the bar's two ends only
+    """
+    body = kit.open_body3d()
+    bar = None
+    if how is not None:
+        start, way = HELD_AS[how]
+        a = HELD + start - (way * length / 2 if how == "staff" else Vector())
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=thick / 2, radius2=thick / 2, depth=length)
+        bm.transform(Matrix.Translation(a + way * length / 2) @ way.to_track_quat('Z', 'Y').to_matrix().to_4x4())
+        me = bpy.data.meshes.new("held")
+        bm.to_mesh(me)
+        bm.free()
+        bar = bpy.data.objects.new("held", me)
+        bpy.context.scene.collection.objects.link(bar)
+    if union:
+        m = body.modifiers.new("union", 'BOOLEAN')
+        m.operation, m.object = 'UNION', bar
+    else:
+        if bar is not None:
+            bm = bmesh.new()
+            bm.from_mesh(body.data)
+            bm.from_mesh(bar.data)
+            bm.to_mesh(body.data)
+            bm.free()
+            bpy.data.objects.remove(bar)
+            bar = None
+        m = body.modifiers.new("remesh", 'REMESH')
+        m.mode, m.voxel_size = 'VOXEL', remesh
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(body.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    body.modifiers.clear()
+    body.data = me
+    if bar is not None:
+        bpy.data.objects.remove(bar)
+    bpy.context.view_layer.update()
+    drop._caches.clear()
+    drop._guess_memo.clear()
+    drop._seed_memo.clear()
+    return body
+
+
+def arm_drop(x):
+    """an arm dropped from the front at this distance from the middle -> the state"""
+    return kit.state(kit.definition("arm"), "arm", Vector((x, -20.0, 1.41)), Vector((0.0, 1.0, 0.0)), sockets=[])
+
+
+ARM_OF = ["shoulder", "elbow", "wrist", "hand_tip"]
+
+
+@section
+def prop_in_the_hand():
+    """
+    a bar welded into the hand: the arm is read as on the body without it. Thick and along the arm it swallows the
+    fingers: the hand then ends where the bar comes out of it
+    """
+    welded()
+    plain = arm_drop(0.45)
+    check("prop: the remeshed body alone is read as before", plain["kind"] == "ok" and not plain["tube"].get("prop")
+          and not plain["needs_adjust"], guess=plain["guess"]["text"])
+    ref = joints_of(plain["tube"])
+    for thick in (0.015, 0.06):
+        for length in (0.4, 0.8, 1.5):
+            for how in HELD_AS:
+                welded(how, length, thick)
+                st = arm_drop(0.45)
+                j = joints_of(st["tube"])
+                off = {n: round((j[n] - ref[n]).length * 1000) for n in ARM_OF}
+                # the most a joint may be off, mm: shoulder, elbow, wrist, hand tip
+                most = [15, 15, 15, 18]
+                if how == "along":
+                    most = [15, 25, 35, 40] if thick < 0.03 else [15, 25, 35, 125]
+                name = "prop: %s, %.1f m, %.0f mm thick" % (how, length, thick * 1000)
+                check(name + ": the arm is read", st["kind"] == "ok" and st["guess"]["kind"] == "mesh"
+                      and all(off[n] <= m for n, m in zip(ARM_OF, most)), mm=off, guess=st["guess"]["kind"])
+                check(name + ": to be checked", st["needs_adjust"] and st["tube"].get("prop"),
+                      text=st["guess"]["text"])
+    # on a socket the root is the socket's, and the hand's end is told from the bar all the same
+    welded("along", 0.8, 0.06)
+    socket = dict(pos=Vector((0.17, 0.0, 1.41)), label="shoulder.L", kind="limb_root", armature="", bone="", side="L",
+                  dir=Vector((1.0, 0.0, 0.0)))
+    st = kit.state(kit.definition("arm"), "arm", Vector((0.17, -20.0, 1.41)), Vector((0.0, 1.0, 0.0)), sockets=[socket])
+    check("prop: to be checked on a socket too", st["guess"]["kind"] == "socket" and st["needs_adjust"]
+          and not st["guess"]["confident"], text=st["guess"]["text"])
+    # its flat ends too, where the ray inward runs the whole length of it
+    for how, length, thick, axis in (("along", 1.5, 0.02, 0), ("sword", 0.8, 0.06, 1)):
+        body = welded(how, length, thick)
+        t = arm_drop(0.45)["tube"]
+        cache = drop.get_cache(bpy.context.evaluated_depsgraph_get(), body)
+        far = np.abs(cache.co[:, axis]) > np.abs(cache.co[:, axis]).max() - 0.03
+        check("prop: the end of the bar is bound with the hand, %s" % how, bool(t["acc"][far].all()),
+              left=int((~t["acc"][far]).sum()), of=int(far.sum()))
+    # the bar stays in the patch: it is bound with the hand
+    body = welded("staff")
+    t = arm_drop(0.45)["tube"]
+    cache = drop.get_cache(bpy.context.evaluated_depsgraph_get(), body)
+    top = cache.co[t["acc"]][:, 2].max()
+    check("prop: bound with the hand", top > HELD.z + 0.35, top=float(top))
+
+
+@section
+def prop_and_mirror():
+    """with X-Axis Mirror on the twin is the other arm, read by itself; and a drop on that arm reads it"""
+    for how, length in (("along", 0.8), ("staff", 0.8)):
+        welded(how, length)
+        st = arm_drop(-0.45)
+        j = joints_of(st["tube"])
+        check("prop %s: the other arm is read" % how, st["kind"] == "ok" and not st["tube"].get("prop")
+              and abs(j["hand_tip"].x + 0.88) < 0.03 and abs(j["shoulder"].x + 0.14) < 0.03,
+              x=[round(p.x, 3) for p in j.values()])
+        welded(how, length)
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = True
+        d, st = kit.definition("arm"), arm_drop(0.45)
+        st["attach"] = None
+        drop.prepare_build(bpy.context, st)
+        A.add_new(bpy.context, st, d)
+        tips = {p["side"]: p["pos"]["hand_tip"].x for p in A.parts()}
+        check("prop %s: mirrored pair on the two arms" % how, sorted(tips) == ["L", "R"]
+              and abs(tips["L"] - 0.88) < 0.03 and abs(tips["R"] + 0.88) < 0.03, tips=tips)
+
+
+@section
+def prop_and_arms_apart():
+    """the other arm hangs a little lower than the one that holds something: its twin is on it, not at the mirror"""
+    body = welded("sword")
+    turn = Matrix.Rotation(math.radians(15), 3, 'Y').inverted()
+    at = Vector((-0.17, 0.0, 1.41))
+    for v in body.data.vertices:
+        if v.co.x < -0.13 and v.co.z > 1.2:
+            share = min((-0.13 - v.co.x) / 0.1, 1.0)
+            v.co = v.co.lerp(at + turn @ (v.co - at), share)
+    bpy.context.view_layer.update()
+    kit.forget()
+    real = joints_of(kit.state(kit.definition("arm"), "arm", Vector((-0.4, -20.0, 1.35)), Vector((0.0, 1.0, 0.0)),
+                               sockets=[])["tube"])
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    d, st = kit.definition("arm"), arm_drop(0.45)
+    st["attach"] = None
+    drop.prepare_build(bpy.context, st)
+    A.add_new(bpy.context, st, d)
+    twin = next((p for p in A.parts() if p["side"] == "R"), None)
+    off = {n: round((twin["pos"][n] - real[n]).length * 1000) for n in ARM_OF} if twin else None
+    check("prop, the other arm lower: its twin is on it", twin is not None and max(off.values()) <= 15, mm=off)
+
+
+@section
+def arm_not_read_points_outward():
+    """
+    a Boolean union leaves a thin bar without vertices along it, so it is not seen: the default shape points away from
+    the middle of the body, though the bar moves the middle of the box past the arm
+    """
+    for how, length in (("along", 1.5), ("along", 0.8)):
+        welded(how, length, union=True)
+        for x in (0.22, 0.27, 0.35, -0.27):
+            st = arm_drop(x)
+            j = joints_of(st["tube"])
+            check("union %s %.1f, drop at %+.2f: outward" % (how, length, x),
+                  abs(j["hand_tip"].x) > abs(j["shoulder"].x) + 0.3 and j["hand_tip"].x * x > 0,
+                  shoulder=round(j["shoulder"].x, 3), tip=round(j["hand_tip"].x, 3), guess=st["guess"]["kind"])
+    # a left hand modelled finer than all the rest does not pull the middle to it
+    body = kit.open_body3d()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if all(v.co.x > 0.35 for v in e.verts)], cuts=6,
+                              use_grid_fill=True)
+    bm.to_mesh(body.data)
+    bm.free()
+    bpy.context.view_layer.update()
+    kit.forget()
+    cache = drop.get_cache(bpy.context.evaluated_depsgraph_get(), body)
+    check("a finely modelled hand: the middle stays in the body", cache.xmid > 0.35
+          and abs(cache.middle_x((0.3, 0.0, 1.41))) < 0.02, vertices=cache.xmid, area=cache.middle_x((0.3, 0.0, 1.41)))
 
 
 @section

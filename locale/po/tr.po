@@ -141586,3 +141586,7 @@ msgstr "Kendi armatür varlıklarınız: Kitaplığa Kaydet bu klasöre varlık 
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "%s vertex grubu, %s armatürünün bir kemiğiyle aynı adı taşıyor"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "ince düz bir parça ölçülmedi"

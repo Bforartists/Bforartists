@@ -187297,3 +187297,7 @@ msgstr "Vos assets d’armature : Enregistrer en bibliothèque écrit un .blend 
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "le groupe de sommets %s porte le nom d'un os de %s"
+
+# BFA - machine translated, please review
+msgid "a thin straight piece was not measured"
+msgstr "une pièce fine et droite n'a pas été mesurée"

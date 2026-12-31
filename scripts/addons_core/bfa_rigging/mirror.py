@@ -266,6 +266,8 @@ def _other_side(side):
 SAMPLES = ((1, 2, 0.5), (0, 1, 0.6), (0, 1, 0.9), (1, 2, 0.15))
 # a reading is the other limb when its joints lie within this share of the limb's length of the mirrored ones
 SAME_LIMB = 0.3
+# ... and within this share they are the same but for what the reading of a hand that holds something is off
+ALIKE = 0.05
 
 
 def _read_at(context, defn, variant, goal, direction, allowed, aim=None):
@@ -322,7 +324,7 @@ def _fitted(context, rig, p, defn, middle, one_body=False):
         aim = reflect(rig, ray[0], centre) if ray else None
         found = _read_at(context, defn, p["variant"], goal, direction, allowed, aim)
         if found is not None:
-            return found[1]
+            return _alike_if_held(found, p, goal)
     return None
 
 
@@ -706,7 +708,18 @@ def _turned(context, rig, p, defn, middle):
     direction = (turn @ local).normalized()
     aim = across(ray[0]) if ray else None
     found = _read_at(context, defn, p["variant"], goal, direction, {o.name for o in meshes}, aim)
-    return found[1] if found is not None else None
+    return _alike_if_held(found, p, goal) if found is not None else None
+
+
+def _alike_if_held(found, p, goal):
+    """the reading `found` of the other side (_read_at) -> its state, with the joints at the mirrored ones `goal` of `p`
+    when a hand of either side holds something welded into it: where such a hand ends is inferred, not measured, and the
+    two sides would differ by the guess. An arm in another pose, or read clearly otherwise, keeps its own joints"""
+    far, state = found
+    t = state["tube"]
+    if far <= ALIKE * _length(goal) and (t.get("prop") or ((p.get("state") or {}).get("tube") or {}).get("prop")):
+        t["joints"] = [(j[0], q, j[2]) for j, q in zip(t["joints"], goal)]
+    return state
 
 
 def _is_that_limb(meshes, own, there):
