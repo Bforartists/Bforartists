@@ -28,6 +28,7 @@ No UI, no GPU.
 Why a module of its own: the limb finder measures ONE mesh; these guesses read other things (object names and parents, a
 fused copy of several meshes, the bounding shape).
 """
+import math
 import re
 import numpy as np
 import bpy
@@ -36,6 +37,7 @@ from mathutils import Vector
 
 from . import tube
 from . import limb
+from . import proxy
 
 # The only name list of the kit, English, a HINT: a node whose name contains the word is a candidate for the landmark.
 # shoulder, upper arm, bicep, elbow, forearm, wrist, hand | hip, thigh, knee, shin, ankle, foot
@@ -419,6 +421,116 @@ def world_points(depsgraph, objs, cap=60000):
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
+# A bar of square section (the arm of a block figure or a robot) has its vertices at its corners only, often just at its
+# two ends. Read from them it looks wider than the round limb of its size, or has too few places to read at all
+BOX_ALIGNED = 0.985          # a face turned less than about 10 degrees from a side of the box lies on it
+BOX_SIDE_SHARE = 0.75        # of the area around the bar lies on its four sides (bevels aside); a round tube: a half
+BOX_SECTION = 0.5            # the narrow side of the section against the wide one, at the least (a board is flatter)
+BOX_SLENDER = 2.5            # length against width, at the least (an upper arm of a block figure; a crate is stouter)
+# a bar is modelled with few vertices; above this a mesh is not searched for one, so that a drag stays quick
+BOX_MAX_VERTS = 5000
+BOX_BULGE = 1.5              # half widths off the middle a corner may lie (a figure has a body between its hands)
+BOX_LINE = 0.22              # width to length (standard deviations) up to which several bars are the pieces of one limb
+
+
+def _box_bar(co, normals, areas):
+    """
+    One connected piece: the points of the round tube that fits in it, when it is a straight bar of four sides, at least
+    BOX_SLENDER times as long as wide (a cube, a crate, a wall and a board are not). Else None.
+    """
+    if len(areas) < 4:
+        return None
+    u = normals[areas.argmax()]
+    across = np.abs(normals @ u) < 0.2
+    if not across.any():
+        return None
+    v = normals[across][areas[across].argmax()]
+    v = v - u * (v @ u)
+    v = v / np.linalg.norm(v)
+    axes = np.stack([u, v, np.cross(u, v)])
+    local = co @ axes.T
+    long = int(np.ptp(local, axis=0).argmax())
+    a, b = [i for i in range(3) if i != long]
+    facing = normals @ axes.T
+    around = np.abs(facing[:, long]) < 0.5
+    sides = [around & (sign * facing[:, i] > BOX_ALIGNED) for i in (a, b) for sign in (1.0, -1.0)]
+    if not all(s.any() for s in sides) or sum(areas[s].sum() for s in sides) < BOX_SIDE_SHARE * areas[around].sum():
+        return None
+    t = local[:, long]
+    t0, length = float(t.min()), float(np.ptp(t))
+    section = local[:, (a, b)]
+    ends = []
+    for sel in (t <= t0 + 0.1 * length, t >= t0 + 0.9 * length):
+        lo, hi = section[sel].min(axis=0), section[sel].max(axis=0)
+        width = hi - lo
+        if width.min() < BOX_SECTION * width.max() or length < BOX_SLENDER * width.max():
+            return None
+        ends.append(((lo + hi) / 2, float(width.sum()) / 4, width / 2))
+    (c0, r0, w0), (c1, r1, w1) = ends
+    along = ((t - t0) / length)[:, None]
+    if (np.abs(section - (c0 + (c1 - c0) * along)) > BOX_BULGE * (w0 + (w1 - w0) * along)).any():
+        return None
+    # as many rings as two to each slice the shape is read in
+    f = np.linspace(0.0, 1.0, 81)[:, None]
+    w = np.linspace(0.0, 2.0 * math.pi, 20, endpoint=False)
+    ring = np.zeros((len(f), len(w), 3))
+    radius = r0 + (r1 - r0) * f
+    ring[:, :, long] = t0 + length * f
+    ring[:, :, a] = c0[0] + (c1[0] - c0[0]) * f + radius * np.cos(w)
+    ring[:, :, b] = c0[1] + (c1[1] - c0[1]) * f + radius * np.sin(w)
+    return ring.reshape(-1, 3) @ axes
+
+
+def _one_line(bars):
+    """True when the bars follow each other as the pieces of one limb: not side by side as two legs, not apart as the
+    two arms of a figure"""
+    P = np.concatenate([bar for bar, _o in bars])
+    P = P - P.mean(axis=0)
+    _u, s, vt = np.linalg.svd(P, full_matrices=False)
+    thinnest = min(float(np.ptp(bar @ vt[1])) for bar, _o in bars)
+    return s[1] <= BOX_LINE * s[0] and float(np.diff(np.sort(P @ vt[0])).max()) <= 2.0 * thinnest
+
+
+def shape_points(depsgraph, objs, hit_point=None):
+    """
+    What shape_guess reads -> (points, the objects they are of, True for one bar alone). When the targets are bars of
+    square section and nothing else: the points of the round tubes in them, of the bar at the hit point alone when they
+    are not the pieces of one limb. Else world_points.
+    """
+    bars = []
+    for o in objs:
+        ev = o.evaluated_get(depsgraph)
+        me = ev.to_mesh()
+        try:
+            co, tris = proxy.read_mesh_arrays(me) if len(me.vertices) <= BOX_MAX_VERTS else ((), ())
+        finally:
+            ev.to_mesh_clear()
+        if not len(tris):
+            return world_points(depsgraph, objs), objs, False
+        M = np.array(o.matrix_world)
+        co = co @ M[:3, :3].T + M[:3, 3]
+        cross = np.cross(co[tris[:, 1]] - co[tris[:, 0]], co[tris[:, 2]] - co[tris[:, 0]])
+        double = np.linalg.norm(cross, axis=1)
+        normals = cross / np.maximum(double, 1e-30)[:, None]
+        of = limb._pieces(len(co), limb._edges_of(tris))
+        # sorted once by piece: a mesh may have thousands
+        count = np.arange(1, int(of.max()) + 1)
+        points = np.argsort(of, kind="stable")
+        faces = np.argsort(of[tris[:, 0]], kind="stable")
+        faces = faces[double[faces] > 0.0]
+        for p_, f in zip(np.split(points, np.searchsorted(of[points], count)),
+                         np.split(faces, np.searchsorted(of[tris[faces, 0]], count))):
+            bar = _box_bar(co[p_], normals[f], double[f] / 2)
+            if bar is None:
+                # a tube has far more points than most pieces: a buckle or a watch on a round arm would outweigh the arm
+                return world_points(depsgraph, objs), objs, False
+            bars.append((bar, o))
+    if len(bars) > 1 and hit_point is not None and not _one_line(bars):
+        bars = [min(bars, key=lambda b: float(np.linalg.norm(b[0] - np.array(hit_point), axis=1).min()))]
+        objs = [bars[0][1]]
+    return np.concatenate([bar for bar, _o in bars]), objs, len(bars) == 1
+
+
 def group_guess(depsgraph, objs, variant, hit_point, max_radius=0.12, fused=None):
     """
     The limb measured on a fused proxy of the group (limb.find_limb on a voxel proxy of all the meshes joined in world
@@ -529,7 +641,7 @@ def shape_guess(depsgraph, objs, variant, hit_point=None, flip=False):
     """
     if variant not in tube.SPECS or not objs:
         return None
-    P = world_points(depsgraph, objs)
+    P, objs, boxes = shape_points(depsgraph, objs, hit_point)
     if len(P) < 20:
         return None
     ctr = P.mean(axis=0)
@@ -591,7 +703,7 @@ def shape_guess(depsgraph, objs, variant, hit_point=None, flip=False):
     joints, hinted = limb.apply_bend_hint(joints, spec["elbows"], hint=Vector(fs["bend_hint"]))
     lo_b, hi_b = P.min(axis=0), P.max(axis=0)
     spread = float(_s[1] / max(_s[0], 1e-9))          # whether the target is long and thin at all
-    notes = dict(spread=round(spread, 3), middle_joint=elbow_note, axis=[round(float(x), 3) for x in ax],
+    notes = dict(spread=round(spread, 3), boxes=boxes, middle_joint=elbow_note, axis=[round(float(x), 3) for x in ax],
                  length=round(L, 3), root=why, bends=bends, objects=[o.name for o in objs],
                  extent=[round(float(x), 3) for x in (hi_b - lo_b)])
     return dict(kind="shape", text=rpt_("guessed from the shape: please check"), confidence=0.4, joints=joints,

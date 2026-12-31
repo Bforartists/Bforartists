@@ -1156,7 +1156,9 @@ def _make_state_unbiased(depsgraph, scene, defn, variant, origin, direction, fli
                                   picked, fs, body)
             if again is not None:
                 return again
-        if g is not None and g.get("kind") == "shape" and g["notes"].get("spread", 0.0) > SHAPE_SPREAD:
+        # a short bar of square section is no thinner than this either, but it has been seen to be a limb
+        if (g is not None and g.get("kind") == "shape" and g["notes"].get("spread", 0.0) > SHAPE_SPREAD
+                and not g["notes"].get("boxes")):
             # not a long thin target, so its long axis is no limb (on a whole character it runs from the head to the
             # feet)
             g = _default_at_cursor(depsgraph, defn, variant, hits, body, group, o, d, flip) or g

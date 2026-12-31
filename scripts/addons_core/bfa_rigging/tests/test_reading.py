@@ -596,6 +596,129 @@ def limbs_only():
           and all(size == 1.0 for size, _xmid in cache.bodies), bodies=cache.bodies)
 
 
+# the arm of a block figure: its length and width in metres
+BAR_LENGTH, BAR_WIDTH = 0.25, 0.07
+
+
+def bar_drop(size, **kw):
+    """an arm dropped from the front on the middle of a lone bar of `size` (along X, across, up) -> the drop state"""
+    kit.forget()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    x, y, z = size
+    if y == z:
+        K.box_bar("bar", (0.3, 0.0, 1.4), (0.3 + x, 0.0, 1.4), y, **kw)
+    else:
+        o = K.box_bar("bar", (0.3, 0.0, 1.4), (0.3 + x, 0.0, 1.4), 1.0, **kw)
+        o.data.transform(Matrix.Translation((0, 0, 1.4)) @ Matrix.Diagonal((1.0, y, z, 1.0))
+                         @ Matrix.Translation((0, 0, -1.4)))
+    kit.new_armature()
+    return kit.state(kit.definition("arm"), "arm", Vector((0.3 + x / 2, -5.0, 1.4)), Vector((0.0, 1.0, 0.0)),
+                     sockets=[])
+
+
+def spread_along(st, length):
+    """True when the four joints are spread along a limb of `length`, with the lengths the joints between them"""
+    at = [p for _n, p, _s in (st.get("tube") or {}).get("joints", ())]
+    if len(at) != 4:
+        return False, []
+    parts = [(b - a).length for a, b in zip(at, at[1:])]
+    return abs((at[-1] - at[0]).length - length) < 0.1 * length and min(parts) > 0.2 * length, \
+        [round(p * 1000) for p in parts]
+
+
+@section
+def box_limbs():
+    """a bar of square section is read along its length, however it is cut"""
+    size = (BAR_LENGTH, BAR_WIDTH, BAR_WIDTH)
+    for segs in (1, 2, 4, 8):
+        for how, kw in (("capped", {}), ("open", dict(caps=False)), ("triangles", dict(triangles=True)),
+                        ("beveled", dict(bevel=0.008))):
+            ok, parts = spread_along(bar_drop(size, segs=segs, **kw), BAR_LENGTH)
+            check("box arm of %d segments, %s: spread along the box" % (segs, how), ok, mm=parts)
+
+
+@section
+def boxes_that_are_no_limb():
+    """a cube, a wall, a flat board and a crate are not read as a limb"""
+    for name, size in (("cube", (0.3, 0.3, 0.3)), ("wall", (2.0, 0.2, 2.5)), ("board", (1.2, 0.3, 0.02)),
+                       ("crate", (0.6, 0.4, 0.3))):
+        for segs in (1, 4):
+            st = bar_drop(size, segs=segs)
+            kind = (st.get("guess") or {}).get("kind")
+            check("%s of %d segments: no limb" % (name, segs), st["kind"] != "ok" or kind == "default",
+                  state=st["kind"], guess=kind)
+
+
+@section
+def bars_with_other_pieces():
+    """a small bar on a round arm does not hide the arm; two bars side by side are not one limb between them"""
+    for one in (False, True):
+        kit.forget()
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        pieces = [K.box_bar("arm", (0.2, 0.0, 1.4), (0.7, 0.0, 1.4), 0.08, segs=12, sides=20),
+                  K.box_bar("watch", (0.6, -0.06, 1.35), (0.6, -0.06, 1.45), 0.03)]
+        if one:
+            with bpy.context.temp_override(active_object=pieces[0], selected_editable_objects=pieces):
+                bpy.ops.object.join()
+        kit.new_armature()
+        kind = "arm" if one else "leg"          # (the finder reads the arm of the separate one, a leg is guessed)
+        st = kit.state(kit.definition(kind), kind, Vector((0.35, -5.0, 1.4)), Vector((0.0, 1.0, 0.0)), sockets=[])
+        ok, parts = spread_along(st, 0.5)
+        check("round arm with a small box on it, %s: read along the arm" % ("one object" if one else "two objects"),
+              ok, mm=parts, guess=(st.get("guess") or {}).get("kind"))
+
+    for one in (False, True):
+        for segs in (1, 4):
+            for x in (0.1, -0.1):
+                kit.forget()
+                bpy.ops.wm.read_factory_settings(use_empty=True)
+                legs = [K.box_bar("leg", (at, 0.0, 0.8), (at, 0.0, 0.0), 0.13, segs=segs) for at in (0.1, -0.1)]
+                if one:
+                    with bpy.context.temp_override(active_object=legs[0], selected_editable_objects=legs):
+                        bpy.ops.object.join()
+                kit.new_armature()
+                st = kit.state(kit.definition("leg"), "leg", Vector((x, -5.0, 0.4)), Vector((0.0, 1.0, 0.0)),
+                               sockets=[])
+                _ok, parts = spread_along(st, 0.8)
+                at = [p.x for _n, p, _s in (st.get("tube") or {}).get("joints", ())]
+                check("box legs of %d segments, %s, %+.1f: the leg under the drop" % (
+                    segs, "one object" if one else "two objects", x),
+                    bool(at) and max(abs(a - x) for a in at) < 0.02 and sum(parts) > 650, x=at, mm=parts)
+
+
+@section
+def welded_block_figure():
+    """a figure of cubes in one mesh in a T pose, thin at its hands, is no bar from hand to hand"""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bm = bmesh.new()
+    cells = {(x, 0, 6) for x in range(-7, 8)} | {(x, 0, z) for x in (-1, 0, 1) for z in range(9)}
+    verts = {}
+    for cell in cells:
+        for axis in range(3):
+            for side in (0, 1):
+                beside = [c + (2 * side - 1) * (i == axis) for i, c in enumerate(cell)]
+                if tuple(beside) in cells:
+                    continue
+                corners = []
+                for e, f in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                    at = list(cell)
+                    at[axis] += side
+                    at[(axis + 1) % 3] += e
+                    at[(axis + 2) % 3] += f
+                    if tuple(at) not in verts:
+                        verts[tuple(at)] = bm.verts.new([c * 0.1 for c in at])
+                    corners.append(verts[tuple(at)])
+                bm.faces.new(corners if side else corners[::-1])
+    me = bpy.data.meshes.new("figure")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("figure", me)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    P = guess.shape_points(bpy.context.evaluated_depsgraph_get(), [o])[0]
+    check("a welded block figure is no bar", len(P) == len(me.vertices), points=len(P))
+
+
 @section
 def guesses():
     body = K.open_body3d()

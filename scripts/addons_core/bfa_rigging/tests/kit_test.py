@@ -13,6 +13,7 @@ Environment:
 Arguments after "--" name the sections to run; without them all run.
 """
 
+import math
 import os
 import shutil
 import sys
@@ -27,8 +28,10 @@ DATA = os.path.join(HERE, "data")
 VERBOSE = os.environ.get("BFA_RIG_TEST_VERBOSE") == "1"
 sys.path.insert(0, ADDON)
 
+import bmesh
 import bpy
 import numpy as np
+from mathutils import Vector
 
 import bfa_rigging
 
@@ -106,6 +109,39 @@ def open_body3d():
     body.location = (0.0, 0.0, 0.0)
     bpy.context.view_layer.update()
     return body
+
+
+def box_bar(name, a, b, width, segs=1, caps=True, triangles=False, bevel=0.0, sides=4):
+    """
+    A straight bar from a to b, its section `width` wide with `sides` faces (four: a box arm), cut `segs` times along,
+    linked into the scene as an object of its own
+    """
+    a, b = Vector(a), Vector(b)
+    d = (b - a).normalized()
+    u = d.orthogonal().normalized()
+    v = d.cross(u)
+    r = width / 2 / math.cos(math.pi / sides)
+    angles = [2 * math.pi * (k + 0.5) / sides for k in range(sides)]
+    verts = [a.lerp(b, i / segs) + (u * math.cos(w) + v * math.sin(w)) * r for i in range(segs + 1) for w in angles]
+    faces = [(i * sides + k, i * sides + (k + 1) % sides, (i + 1) * sides + (k + 1) % sides, (i + 1) * sides + k)
+             for i in range(segs) for k in range(sides)]
+    if caps:
+        faces += [tuple(range(sides))[::-1], tuple(range(segs * sides, (segs + 1) * sides))]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    if bevel or triangles:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        if bevel:
+            bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=1, affect='EDGES', profile=0.5)
+        if triangles:
+            bmesh.ops.triangulate(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    return o
 
 
 def body_points(body):

@@ -371,7 +371,9 @@ class LimbCache:
                 # the proxy's vertices are counted for one body: shared out, each would be measured coarser than alone
                 target = P.TARGET_VERTS * min(len(found[1]), MAX_PROXY_BODIES)
                 finer = P.build(depsgraph, obj, real_bvh=real_bvh, target=target)
-                found = _bodies(finer["co"], finer["co"] @ (M3 / self.scale).T, _edges_of(finer["tris"]))
+                # the remesh of a thin open sheet (a box arm without ends) can leave nothing at this voxel size
+                found = (_bodies(finer["co"], finer["co"] @ (M3 / self.scale).T, _edges_of(finer["tris"]))
+                         if len(finer["tris"]) else None)
                 # looked at closer, thin parts may show that these are limbs: the mesh is then measured as any other
                 if found is not None:
                     pr = finer
