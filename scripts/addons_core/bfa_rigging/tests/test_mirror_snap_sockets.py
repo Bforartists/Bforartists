@@ -1334,6 +1334,180 @@ def built_asset_of_a_turned_model():
               len(A.parts()) == 2 and all(mirror.twin_of(x) is not None for x in A.parts()), parts=kit.labels())
 
 
+def mirror_op():
+    """Mirror to Other Side as a press of the button runs it -> (result, [(report type, words)], handle steps added)"""
+    said, n = [], len(A.ADJ.get("undo", []))
+    op = types.SimpleNamespace(report=lambda kind, words: said.append((min(kind), words)))
+    out = tool_ui.BFA_RIG_OT_asset_mirror.execute(op, bpy.context)
+    return out, said, len(A.ADJ.get("undo", [])) - n
+
+
+def moved_and_undone(p):
+    """a handle of p moved 30 mm and taken back, so that the handle history has a redo -> (name, where it was moved)"""
+    n = p["joint_names"][1]
+    to = p["pos"][n] + Vector((0.0, -0.03, 0.0))
+    A.push_history()
+    A.move_anchor(p["uid"], n, to)
+    A.history_undo()
+    return n, to
+
+
+def history_state():
+    return len(A.ADJ.get("undo", [])), len(A.ADJ.get("redo", []))
+
+
+def records():
+    """everything the session holds of its assets, to tell that nothing at all changed"""
+    return [sorted((k, repr(v)) for k, v in p.items() if k not in ("view_state", "state", "defn"))
+            for p in A.parts()]
+
+
+@section
+def other_side_there_is_paired():
+    """Mirror to Other Side on a limb whose other side waits already: the two are a pair, that is said, and it is one
+    handle step"""
+    for beside, option in ((0.0, True), (0.0, False), (0.5, True), (0.5, False)):
+        tag = "other side there, %.1f m beside, mirror %s" % (beside, "on" if option else "off")
+        b, rig = one_by_one(beside, mirrored_second=False)
+        rig.data.use_mirror_x = option
+        p, q = (next(x for x in A.pending_new() if x["side"] == s) for s in ("L", "R"))
+        A.select(p["uid"])
+        before = [x["pos"][n].copy() for x in (p, q) for n in x["joint_names"]]
+        out, said, steps = mirror_op()
+        check(tag + ": finished", out == {'FINISHED'}, out=out, said=said)
+        check(tag + ": the pairing is information",
+              said == [('INFO', "%s is there already on the other side" % q["label"])], said=said)
+        check(tag + ": a pair, nothing added", mirror.twin_of(p) is q and mirror.twin_of(q) is p
+              and len(A.pending_new()) == 2, parts=kit.labels())
+        check(tag + ": no handle moved", before == [x["pos"][n] for x in (p, q) for n in x["joint_names"]])
+        check(tag + ": one handle step", steps == 1, steps=steps)
+        A.history_undo()
+        check(tag + ": handle undo leads back to both limbs, not paired",
+              len(A.pending_new()) == 2 and mirror.twin_of(p) is None and mirror.twin_of(q) is None,
+              parts=kit.labels())
+        A.history_redo()
+        check(tag + ": handle redo pairs them again", mirror.twin_of(p) is q and mirror.twin_of(q) is p)
+        keep.write(rig)
+        reopened("other_side_there")
+        p, q = pair_of()
+        check(tag + ": a pair after save and reload", q is not None and mirror.twin_of(q) is p, parts=kit.labels())
+        if option and q is not None:
+            pair_follows(tag + ", saved and opened", kit.body())
+
+
+@section
+def nothing_done_keeps_the_handle_history():
+    """where Mirror to Other Side can do nothing, nothing changes: not the assets, not the undo and redo lists"""
+    # already a pair
+    kit.open_body3d()
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    kit.add("arm", "L")
+    p = A.current()
+    rig.data.use_mirror_x = False
+    n, to = moved_and_undone(p)
+    was, history = records(), history_state()
+    out, said, _steps = mirror_op()
+    check("a pair already: cancelled, as said", out == {'CANCELLED'}
+          and said == [('WARNING', "%s has its other side already" % p["label"])], out=out, said=said)
+    check("a pair already: nothing changed", records() == was and history_state() == history,
+          history=history_state(), was=history)
+    A.history_redo()
+    check("a pair already: redo gives the 30 mm back", (p["pos"][n] - to).length < 1e-6)
+
+    # the other side there is another limb's twin: an arm dropped again beside a pair
+    kit.add("arm", "L")
+    old = next(x for x in A.parts() if x["label"] == "Arm.L")
+    other = mirror.twin_of(old)
+    extra = next(x for x in A.parts() if x["label"] == "Arm.L.001")
+    A.select(extra["uid"])
+    n, to = moved_and_undone(extra)
+    was, history = records(), history_state()
+    out, said, _steps = mirror_op()
+    check("the other side is taken: cancelled with the warning", out == {'CANCELLED'}
+          and said == [('WARNING', "%s is there already on the other side" % other["label"])], out=out, said=said)
+    check("the other side is taken: the pair stays whole, the extra arm alone",
+          mirror.twin_of(old) is other and mirror.twin_of(other) is old and mirror.twin_of(extra) is None)
+    check("the other side is taken: nothing changed", records() == was and history_state() == history,
+          history=history_state(), was=history)
+    A.history_redo()
+    check("the other side is taken: redo gives the 30 mm back", (extra["pos"][n] - to).length < 1e-6)
+
+    # a second free arm on the other side is taken, though the paired one comes first
+    kit.add("arm", "R")
+    free = next(x for x in A.parts() if x["label"] == "Arm.R.001")
+    A.select(extra["uid"])
+    out, said, steps = mirror_op()
+    check("a free one behind a taken one is paired", out == {'FINISHED'} and steps == 1
+          and mirror.twin_of(extra) is free and mirror.twin_of(old) is other, said=said, parts=kit.labels())
+
+    # no limb on the other side
+    for label, option, kw in (("no limb there", True, dict(side_x=0.11, above=0.55)),
+                              ("no limb there, 0.5 m beside", True, dict(side_x=0.11, above=0.55, dx=0.5)),
+                              ("no limb there, mirror off", False, dict(side_x=0.11, above=0.55))):
+        body, lo, hi = cut_body(**kw)
+        H = hi[2] - lo[2]
+        rig = kit.new_armature()
+        rig.data.use_mirror_x = option
+        cx = body.location.x
+        V = kit.body_points()
+        s = V[np.abs(V[:, 0] - cx - 0.27 * H) < 0.015 * H]
+        p, note = put("arm", Vector((cx + 0.27 * H, -20, float((s[:, 2].min() + s[:, 2].max()) / 2))))
+        if p is None:
+            check(label + ": a drop", False, note=note)
+            continue
+        note = note or "%s not mirrored: no limb found on the other side" % p["label"]          # said by the drop
+        A.select(p["uid"])
+        n, to = moved_and_undone(p)
+        was, history = records(), history_state()
+        out, said, _steps = mirror_op()
+        check(label + ": cancelled with the same warning", out == {'CANCELLED'}
+              and said == [('WARNING', note[:1].upper() + note[1:])], out=out, said=said, note=note)
+        check(label + ": nothing changed", records() == was and history_state() == history,
+              history=history_state(), was=history)
+        A.history_redo()
+        check(label + ": redo gives the 30 mm back", (p["pos"][n] - to).length < 1e-6)
+
+
+@section
+def undone_pairing_gives_the_names_back():
+    """a figure of separate objects beside the armature's middle: dropped with the mirror off both arms read as left.
+    Pairing them tells the right one; handle undo gives every value back, redo the pair"""
+    objs, _place = jointed(loc=(0.5, 0, 0), hang=45)
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = False
+    for name in ("arm_L", "arm_R"):
+        V = [objs[name].matrix_world @ v.co for v in objs[name].data.vertices]
+        put("arm", Vector([(max(v[k] for v in V) + min(v[k] for v in V)) / 2 for k in range(3)]) - Vector((0, 10, 0)))
+    p = A.pending_new()[-1]
+    A.select(p["uid"])
+    names = [x["label"] for x in A.parts()]
+    out, said, steps = mirror_op()
+    check("figure beside the middle: paired and named by side", out == {'FINISHED'} and steps == 1
+          and kit.labels() == ["Arm.L", "Arm.R"], out=out, said=said, parts=kit.labels())
+    A.history_undo()
+    check("figure beside the middle: undo gives the names back", [x["label"] for x in A.parts()] == names
+          and [x["side"] for x in A.parts()] == ["L", "L"] and mirror.twin_of(p) is None, was=names, parts=kit.labels())
+    A.history_redo()
+    check("figure beside the middle: redo names and pairs them again", kit.labels() == ["Arm.L", "Arm.R"]
+          and mirror.twin_of(p) is not None, parts=kit.labels())
+
+    # nor is the mirror of the undone pair kept: the armature is turned to the model before the two are paired again
+    b = placed(rot=math.radians(30))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = False
+    drop_on_side(b, "arm", 1)
+    drop_on_side(b, "arm", -1)
+    A.select(A.pending_new()[0]["uid"])
+    mirror_op()
+    A.history_undo()
+    rig.matrix_world = b.matrix_world.copy()
+    bpy.context.view_layer.update()
+    rig.data.use_mirror_x = True
+    mirror_op()
+    pair_follows("undone, the armature turned to the model, paired again", b)
+
+
 @section
 def pair_rules():
     """what a pair shares and what it does not"""

@@ -574,13 +574,19 @@ def together_words(p):
 
 
 # --------------------------------------------------------------------------- history (the file is not changed)
+# what a drop and Mirror to Other Side write on a limb that was there before: its side and name by the middle of the
+# figure, the mirror of the pair, the note about it. Without them an undone pairing would leave another name and a note
+# about a limb that is gone
+PAIRING = ("across", "side", "side_set", "label", "mirror_note")
+
+
 def snapshot():
     from . import flat_ui          # and the pieces of a flat limb
     data = [({k: v.copy() for k, v in p["pos"].items()}, set(p["moved"]), bool(p.get("flip_bend")),
              dict(p.get("objs", {})), p.get("skin"), p.get("parent"),
              # what Flip Root turns besides the positions; the twin stays last (keep.py reads it there)
              ({k: v.copy() for k, v in p["pos0"].items()}, dict(p.get("apart") or {}), bool(p.get("turned"))),
-             p.get("twin")) for p in parts()]
+             {k: p[k] for k in PAIRING if k in p}, p.get("twin")) for p in parts()]
     return dict(parts=list(parts()), sel=ADJ.get("sel"), selected=set(ADJ.get("selected", ())),
                 flat_model=flat_ui.snapshot(), data=data)
 
@@ -589,7 +595,7 @@ def restore(snap):
     from . import flat_ui
     ADJ["parts"] = list(snap["parts"])
     flat_ui.restore(snap.get("flat_model"))
-    for p, (pos, moved, flip, objs, skin, parent, turn, twin) in zip(ADJ["parts"], snap["data"]):
+    for p, (pos, moved, flip, objs, skin, parent, turn, pairing, twin) in zip(ADJ["parts"], snap["data"]):
         p["pos"] = {k: v.copy() for k, v in pos.items()}
         p["moved"], p["flip_bend"], p["twin"] = set(moved), flip, twin
         if p["kind"] == "new":
@@ -598,14 +604,19 @@ def restore(snap):
             p["pos0"] = {k: v.copy() for k, v in pos0.items()}
             if apart or "apart" in p:
                 p["apart"] = dict(apart)
+            for k in PAIRING:
+                p.pop(k, None)
+            p.update(pairing)
         sync_part(p)
     ADJ["selected"] = set(snap["selected"])
     compute_links()
     select(snap["sel"], keep_handles=True)
 
 
-def push_history():
-    ADJ.setdefault("undo", []).append(snapshot())
+def push_history(step=None):
+    """step: a snapshot taken before a change that may turn out to be none, so that the redo list is emptied only for a
+    real one"""
+    ADJ.setdefault("undo", []).append(step or snapshot())
     ADJ["redo"] = []
 
 

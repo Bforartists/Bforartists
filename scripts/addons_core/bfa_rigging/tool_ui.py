@@ -349,12 +349,21 @@ class BFA_RIG_OT_asset_mirror(bpy.types.Operator):
         if mirror.twin_of(p) is not None:
             self.report({'WARNING'}, rpt_("%s has its other side already") % p["label"])
             return {'CANCELLED'}
-        A.push_history()
-        q, note = mirror.partner_for(context, rig, p)
-        if q is None:
-            A.drop_history()
-            self.report({'WARNING'}, note[:1].upper() + note[1:] if note else rpt_("%s has no other side") % p["label"])
+        step = A.snapshot()
+        # the search for the other side writes on the limb as it goes: its side and name, its mirror, a note
+        was = dict(p)
+        q, note = mirror.partner_for(context, rig, p, free_only=True)
+        said = note[:1].upper() + note[1:]
+        if q is None and mirror.twin_of(p) is None:
+            p.clear()
+            p.update(was)
+            self.report({'WARNING'}, said or rpt_("%s has no other side") % p["label"])
             return {'CANCELLED'}
+        A.push_history(step)
+        if q is None:          # it was there already: the two are a pair now, nothing is added
+            A._redraw()
+            self.report({'INFO'}, said)
+            return {'FINISHED'}
         A.ADJ["parts"].append(q)
         A.ADJ["snap"] = sorted(set(A.ADJ.get("snap", [])) | set(q.get("objs", {})))
         A.compute_links()
