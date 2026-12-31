@@ -75957,3 +75957,11 @@ msgstr "Ziel entlang der lokalen {}-Achse, die Drehung kann nicht darauf bleiben
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "Ziel entlang der globalen {}-Achse, die Drehung kann nicht darauf bleiben"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Zum Bearbeiten der Bewegungspfade die Wiedergabe anhalten"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "Der Multiplizieren-Streifen würde viel größere Keyframe-Änderungen als die Posenänderung benötigen"

@@ -186023,3 +186023,11 @@ msgstr "Apuntando por el eje {} local, la rotación no puede quedarse en él"
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "Apuntando por el eje {} global, la rotación no puede quedarse en él"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Detén la reproducción para editar las trayectorias"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "La tira Multiplicar necesitaría cambios de clave mucho mayores que el cambio de pose"

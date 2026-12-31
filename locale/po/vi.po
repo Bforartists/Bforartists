@@ -186058,3 +186058,11 @@ msgstr "Đang ngắm dọc trục {} cục bộ, phép xoay không thể nằm t
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "Đang ngắm dọc trục {} toàn cục, phép xoay không thể nằm trên đó"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Hãy dừng phát lại để chỉnh sửa đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "Dải Nhân sẽ cần thay đổi khóa lớn hơn nhiều so với thay đổi tư thế"

@@ -241,6 +241,9 @@ void edit_lock_set(EditSession &session,
  */
 void edit_hold_set(const KeyRef &ref, const std::string &label);
 void edit_hold_clear();
+/** Show why a drag of a path point was refused in the view of the context, for a few seconds. Only
+ * for a reason the hover note on the path does not give: of one frame only, or playback. */
+void edit_refusal_note(bContext *C, const std::string &reason);
 /** One runtime step right away, so the path follows a drag without waiting for the timer. */
 void refresh_now(bContext *C);
 /**

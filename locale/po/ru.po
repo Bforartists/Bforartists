@@ -186124,3 +186124,11 @@ msgstr "Прицел вдоль локальной оси {}, вращение �
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "Прицел вдоль глобальной оси {}, вращение не может на ней остаться"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Остановите воспроизведение, чтобы редактировать траектории движения"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "Полосе умножения понадобились бы гораздо большие изменения ключей, чем изменение позы"

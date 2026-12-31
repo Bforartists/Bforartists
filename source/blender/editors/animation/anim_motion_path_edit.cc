@@ -477,7 +477,8 @@ bool channels_to_final(NlaValues &nla,
       continue;
     }
     if (!nla.to_final(nla_frame, path.c_str(), values, Span<bool>(solved.data(), size))) {
-      if (StringRef(property) == driving) {
+      /* A parented object is moved in the space its rotation and scale give (#model_build). */
+      if (StringRef(property) == driving || (bone.empty() && ob.parent)) {
         return false;
       }
       continue;
@@ -493,14 +494,16 @@ bool channels_to_final(NlaValues &nla,
 
 /**
  * Turn the pose values of the driving channels in \a c into the values the keys need at
- * \a frame. \a old: the values the keys have now. False when no key can give them.
+ * \a frame. \a pose0 and \a keys0: a pose at this frame and the keys that give it. False when no
+ * key can give the values.
  */
 bool channels_to_keys(NlaValues &nla,
                       Object &ob,
                       const std::string &bone,
                       const PointMode mode,
                       const float frame,
-                      const Span<float> old,
+                      const Channels &pose0,
+                      const Channels &keys0,
                       Channels &c)
 {
   if (!nla.mixes()) {
@@ -512,23 +515,14 @@ bool channels_to_keys(NlaValues &nla,
   for (const int i : IndexRange(size)) {
     values.append(channel_ref(c, property, i));
   }
-  if (!nla.to_action(frame, property_path(bone, property).c_str(), values)) {
-    return false;
+  const std::string path = property_path(bone, property);
+  if (size == 4 && c.rotmode == ROT_MODE_QUAT && nla_blend_mode(ob) == NLASTRIP_MODE_COMBINE) {
+    if (!nla.quaternion_to_action(frame, path.c_str(), pose0.quat, keys0.quat, values)) {
+      return false;
+    }
   }
-  /* Both signs of a quaternion are one rotation when the keys count in full: take the one near the
-   * old key, or the curve turns the long way round. */
-  if (size == 4 && c.rotmode == ROT_MODE_QUAT && nla_blend_mode(ob) == NLASTRIP_MODE_COMBINE &&
-      old.size() == 4)
-  {
-    float dot = 0.0f;
-    for (const int i : IndexRange(4)) {
-      dot += values[i] * old[i];
-    }
-    if (dot < 0.0f) {
-      for (float &value : values) {
-        value = -value;
-      }
-    }
+  else if (!nla.to_action(frame, path.c_str(), values)) {
+    return false;
   }
   for (const int i : IndexRange(size)) {
     channel_ref(c, property, i) = values[i];
@@ -1502,6 +1496,19 @@ void tag_keys(bContext *C, Object &ob, const float lo, const float hi)
   if (action) {
     DEG_id_tag_update_ex(bmain, &action->id, ID_RECALC_SYNC_TO_EVAL);
   }
+  /* A strip that plays the same Action, here or on another object, shows the key at other frames,
+   * also at the current one. Its object has to be evaluated again, whatever the key's frame is. */
+  auto in_strip = [&](const ID &id) {
+    const AnimData *adt = BKE_animdata_from_id(&id);
+    return action && adt && nla_plays_action(*adt, *action);
+  };
+  if (const animrig::Slot *slot = action ? action->slot_for_handle(slot_handle) : nullptr) {
+    for (ID *user : slot->users(*bmain)) {
+      if (in_strip(*user)) {
+        DEG_id_tag_update_ex(bmain, user, ID_RECALC_ANIMATION);
+      }
+    }
+  }
   /* A tweaked strip can show a key again outside of its frames, by repeat or hold. */
   if (key_time(ob).mapped || (float(scene->r.cfra) >= lo && float(scene->r.cfra) <= hi)) {
     DEG_id_tag_update_ex(bmain, &ob.id, ID_RECALC_ANIMATION);
@@ -1697,6 +1704,14 @@ bool channel_fill(NlaValues &nla,
     return true;
   }
   r_value = channel_value(values, mode, index);
+  /* Once one Action or strip has a curve for the channel, the NLA evaluation sets it to its
+   * default on the frames where nothing plays it. The value it has now would be lost there. */
+  if (nla_has_stack(ob) && !nla_keys_play_everywhere(ob) &&
+      std::abs(r_value - neutral_value(NLASTRIP_MODE_COMBINE, property, index)) > 1e-5f)
+  {
+    r_reason = TIP_("The NLA stack changes over time, key this channel first");
+    return false;
+  }
   if (!nla.mixes()) {
     return true;
   }
@@ -1902,7 +1917,8 @@ bool insert_key_column(bContext *C, const KeyRef &ref, ReportList *reports)
     /* A key outside of the keys would make the Action play there, over the strips. */
     const AnimData *adt = BKE_animdata_from_id(&ob->id);
     const float2 range = adt->action->wrap().get_frame_range_of_keys(true);
-    if (float(ref.frame) < range.x || float(ref.frame) > range.y) {
+    const bool after = adt->act_extendmode == NLASTRIP_EXTEND_HOLD_FORWARD;
+    if (float(ref.frame) < range.x || (!after && float(ref.frame) > range.y)) {
       BKE_report(
           reports,
           RPT_ERROR,
@@ -2120,6 +2136,8 @@ class EditSession {
   /** Something editable was under the brush, and why something else was not. */
   bool smooth_touched = false;
   std::string smooth_reason;
+  /** The NLA contexts live as long as the edit (the drag, the brush stroke or one execution). */
+  NlaDragCache nla_cache;
 };
 
 void EditSessionDeleter::operator()(EditSession *session) const
@@ -2242,10 +2260,71 @@ const Vector<BezTriple> *start_keys(const EditSession &session,
   return nullptr;
 }
 
+/** The note where the strips leave no key value for the pose at a frame. */
+const char *no_way_back_reason(const Object &ob)
+{
+  return nla_blend_mode(ob) == NLASTRIP_MODE_MULTIPLY ?
+             TIP_("A Multiply strip over zero leaves no key value for a new pose") :
+             TIP_("The NLA stack hides these keys at this frame");
+}
+
+/**
+ * The space a parented object moves in is taken from its matrix, rotation and scale at the frame
+ * (#model_build), and nothing there can check it. A channel that only a strip animates was read at
+ * the current frame: with it the object would go off the mouse. False with the reason then.
+ */
+bool parented_space_known(const Object &ob,
+                          const std::string &bone,
+                          const Span<FCurve *> curves,
+                          const eRotationModes rotmode,
+                          std::string &r_reason)
+{
+  if (!bone.empty() || !ob.parent || !nla_has_stack(ob)) {
+    return true;
+  }
+  for (const char *property : {rotation_property(rotmode), "scale"}) {
+    const std::array<bool, 4> keyed = keyed_channels(curves, bone, property);
+    const int size = StringRef(property) == "scale" ? 3 : rotation_size(rotmode);
+    for (const int i : IndexRange(size)) {
+      if (keyed[i]) {
+        continue;
+      }
+      if (!nla_additive(ob) && nla_below_has_channel(ob, property, i)) {
+        r_reason = TIP_("An NLA strip below animates a channel that has no keys here");
+        return false;
+      }
+      if (nla_above_has_channel(ob, property, i)) {
+        r_reason = TIP_("An NLA strip above animates a channel that has no keys here");
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/**
+ * With the values solved back through the stack, a model that does not give the pose of the frame
+ * says nothing about a constraint or driver, those are refused before (#column_editable). The
+ * stack gave no usable way back: a quaternion with partial influence is one such case. Name the
+ * stack.
+ */
+void blame_the_stack(const NlaValues &nla, std::string &r_reason)
+{
+  if (nla.mixes() && r_reason == TIP_("Moved by a constraint or driver")) {
+    r_reason = TIP_("The NLA stack hides these keys at this frame");
+  }
+}
+
 bool build_target(bContext *C, Target &target, std::string &r_error)
 {
   Object *ob = target_object(CTX_data_main(C), target);
   if (!ob || !column_editable(*ob, target.bone, r_error)) {
+    return false;
+  }
+  /* A repeat or hold of the tweaked strip: whatever the checks below would find at such a frame,
+   * this is why. */
+  if (!key_time(*ob).plays(float(target.frame))) {
+    r_error = TIP_("The tweaked strip does not play its keys at this frame");
     return false;
   }
   target.mode = column_point_mode(*ob, target.bone);
@@ -2260,11 +2339,14 @@ bool build_target(bContext *C, Target &target, std::string &r_error)
   const Vector<FCurve *> curves = column_curves(*ob, target.bone);
   target.curve_values = channels_at(*ob, target.bone, curves, float(target.frame));
   target.values = target.curve_values;
+  if (!parented_space_known(*ob, target.bone, curves, target.rotmode, r_error)) {
+    return false;
+  }
   NlaValues nla(*ob);
   if (!channels_to_final(
           nla, *ob, target.bone, curves, target.mode, float(target.frame), target.values))
   {
-    r_error = TIP_("The NLA stack hides these keys at this frame");
+    r_error = no_way_back_reason(*ob);
     return false;
   }
   if (model_build(*ob,
@@ -2278,6 +2360,7 @@ bool build_target(bContext *C, Target &target, std::string &r_error)
   {
     return true;
   }
+  blame_the_stack(nla, r_error);
   /* A channel without keys was read at the current frame, say so when a strip moves it. */
   const char *property = target.mode == PointMode::Loc ? "location" :
                                                          rotation_property(target.rotmode);
@@ -2347,26 +2430,62 @@ bool can_write_pose(Object &ob, const Target &target, std::string &r_reason)
     return true;
   }
   /* A pose a little off the one there is: every channel that moves the point has to take it. */
+  constexpr float probe = 0.1f;
   Channels moved = target.values;
   for (const int i : IndexRange(driving_index_count(target))) {
     if (target.mode == PointMode::Loc) {
-      moved.loc[i] += 0.1f;
+      moved.loc[i] += probe;
     }
     else if (target.rotmode == ROT_MODE_QUAT) {
-      moved.quat[i] += 0.1f;
+      moved.quat[i] += probe;
     }
     else if (target.rotmode == ROT_MODE_AXISANGLE) {
-      (i == 0 ? moved.angle : moved.axis[i - 1]) += 0.1f;
+      (i == 0 ? moved.angle : moved.axis[i - 1]) += probe;
     }
     else {
-      moved.eul[i] += 0.1f;
+      moved.eul[i] += probe;
     }
   }
-  if (!channels_to_keys(nla, ob, target.bone, target.mode, float(target.frame), {}, moved)) {
-    r_reason = nla_blend_mode(ob) == NLASTRIP_MODE_MULTIPLY ?
-                   TIP_("A Multiply strip over zero leaves no key value for a new pose") :
-                   TIP_("The NLA stack hides these keys at this frame");
+  if (!channels_to_keys(nla,
+                        ob,
+                        target.bone,
+                        target.mode,
+                        float(target.frame),
+                        target.values,
+                        target.curve_values,
+                        moved))
+  {
+    r_reason = no_way_back_reason(ob);
     return false;
+  }
+  if (nla_blend_mode(ob) == NLASTRIP_MODE_MULTIPLY) {
+    /* Next to zero there is a key value, but a huge one: the point would land under the mouse and
+     * the motion on both sides, where the strips below are not zero, would fly away. Refuse when
+     * the keys have to change more than ten times as much as the pose. Compare with the keys for
+     * the unchanged pose, not the curves: a channel without keys has no value of its own there. */
+    Channels same = target.values;
+    if (!channels_to_keys(nla,
+                          ob,
+                          target.bone,
+                          target.mode,
+                          float(target.frame),
+                          target.values,
+                          target.curve_values,
+                          same))
+    {
+      r_reason = no_way_back_reason(ob);
+      return false;
+    }
+    for (const int i : IndexRange(driving_index_count(target))) {
+      const float change = channel_value(moved, target.mode, i) -
+                           channel_value(same, target.mode, i);
+      /* A little room for rounding, exactly ten times is still allowed. */
+      if (std::abs(change) > 10.0f * probe * 1.001f) {
+        r_reason = TIP_(
+            "The Multiply strip would need much larger key changes than the pose change");
+        return false;
+      }
+    }
   }
   return true;
 }
@@ -2426,6 +2545,18 @@ Vector<UnkeyedValue> unkeyed_values(Main &bmain,
     }
   }
   return result;
+}
+
+/** The Actions of the targets get new keys, the NLA contexts that read them can't be kept. */
+void cache_edited_actions(Main &bmain, EditSession &session)
+{
+  for (const Target &target : session.targets) {
+    Object *ob = target_object(&bmain, target);
+    animrig::slot_handle_t slot;
+    if (const animrig::Action *action = ob ? object_action(*ob, slot) : nullptr) {
+      session.nla_cache.edits(action);
+    }
+  }
 }
 
 /** Write back the channels that had no keys, after their curves are removed again. */
@@ -2622,12 +2753,16 @@ void write_key_values(EditSession &session,
                       Map<FCurve *, MovedKeys> &r_moved)
 {
   Channels written = c;
-  Vector<float, 4> old(driving_index_count(target), 0.0f);
-  for (const auto &[fcu, i] : keys) {
-    old[fcu->array_index] = fcu->bezt[i].vec[1][1];
-  }
   /* The start of the edit could be solved here, a pose out of reach leaves the key as it was. */
-  if (!channels_to_keys(nla, ob, target.bone, target.mode, float(target.frame), old, written)) {
+  if (!channels_to_keys(nla,
+                        ob,
+                        target.bone,
+                        target.mode,
+                        float(target.frame),
+                        target.values,
+                        target.curve_values,
+                        written))
+  {
     session.limit = true;
     return;
   }
@@ -2659,21 +2794,44 @@ void reach_span(Object &ob, const std::string &bone, const int frame, float &r_l
 {
   r_lo = -FLT_MAX;
   r_hi = FLT_MAX;
-  const Vector<FCurve *> curves = column_curves(ob, bone);
-  for (const FCurve *fcu : curves) {
+  const KeyTime time = key_time(ob);
+  const float x = time.to_action(float(frame));
+  float lo = FLT_MAX, hi = -FLT_MAX;
+  /* Per curve: the channels can be keyed on different frames, two keys out on one of them is
+   * further than two keys out in all of them together. */
+  for (const FCurve *fcu : column_curves(ob, bone)) {
+    if (!fcu->bezt || fcu->totvert == 0) {
+      continue;
+    }
     if (fcu->auto_smoothing != FCURVE_SMOOTH_NONE) {
       return;
     }
+    /* A repeated curve shows the key again in every cycle. */
+    for (const FModifier &fcm : fcu->modifiers) {
+      if (fcm.type == FMODIFIER_TYPE_CYCLES &&
+          !(fcm.flag & (FMODIFIER_FLAG_MUTED | FMODIFIER_FLAG_DISABLED)))
+      {
+        return;
+      }
+    }
+    const Span<BezTriple> keys(fcu->bezt, fcu->totvert);
+    /* The keys are in ascending order. */
+    const int i = int(std::lower_bound(keys.begin(),
+                                       keys.end(),
+                                       x - 1e-3f,
+                                       [](const BezTriple &key, const float value) {
+                                         return key.vec[1][0] < value;
+                                       }) -
+                      keys.begin());
+    lo = std::min(lo, i >= 2 ? keys[i - 2].vec[1][0] : -FLT_MAX);
+    hi = std::max(hi, i + 2 < int(keys.size()) ? keys[i + 2].vec[1][0] : FLT_MAX);
   }
-  /* In ascending order. */
-  const Vector<int> keys = frames_of(curves, key_time(ob));
-  const int64_t i = std::lower_bound(keys.begin(), keys.end(), frame) - keys.begin();
-  if (i >= 2) {
-    r_lo = float(keys[i - 2]);
+  if (lo == -FLT_MAX && hi == FLT_MAX) {
+    return;
   }
-  if (i + 2 < keys.size()) {
-    r_hi = float(keys[i + 2]);
-  }
+  /* A mapped strip is always evaluated again (#tag_keys), its frames need no conversion. */
+  r_lo = lo;
+  r_hi = hi;
 }
 
 void tag_targets(bContext *C, const EditSession &session)
@@ -3235,6 +3393,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
   restore_start(bmain, session);
   session.limit = false;
   session.delta = 0;
+  cache_edited_actions(*bmain, session);
 
   switch (session.kind) {
     case EditKind::Move: {
@@ -3310,11 +3469,9 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       /* The handle as channel values, where it was and where it goes. */
       NlaValues nla(*ob);
       Channels old = pressed.curve_values;
-      Vector<float, 4> old_keys(driving_index_count(pressed), 0.0f);
       for (const auto &[fcu, i] : driving_keys(*ob, pressed)) {
         const float value = fcu->bezt[i].vec[vec][1];
         const int index = fcu->array_index;
-        old_keys[index] = value;
         if (pressed.mode == PointMode::Loc) {
           old.loc[index] = value;
         }
@@ -3328,6 +3485,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
           old.eul[index] = value;
         }
       }
+      const Channels old_keys = old;
       if (!channels_to_final(
               nla, *ob, pressed.bone, column, pressed.mode, float(pressed.frame), old))
       {
@@ -3336,7 +3494,7 @@ void edit_update(bContext *C, EditSession &session, const EditInput &input)
       }
       Channels moved = pressed.model.solve(old, input.position);
       if (!channels_to_keys(
-              nla, *ob, pressed.bone, pressed.mode, float(pressed.frame), old_keys, moved))
+              nla, *ob, pressed.bone, pressed.mode, float(pressed.frame), old, old_keys, moved))
       {
         session.limit = true;
         break;
@@ -3587,6 +3745,11 @@ static bool smooth_target(Object &ob,
   r_target.pose = key.pose;
   r_target.curve_values = key.values;
   r_target.values = key.values;
+  if (!parented_space_known(
+          ob, column.bone, column_curves(ob, column.bone), r_target.rotmode, r_reason))
+  {
+    return false;
+  }
   NlaValues nla(ob);
   if (!channels_to_final(nla,
                          ob,
@@ -3596,7 +3759,7 @@ static bool smooth_target(Object &ob,
                          float(key.frame),
                          r_target.values))
   {
-    r_reason = TIP_("The NLA stack hides these keys at this frame");
+    r_reason = no_way_back_reason(ob);
     return false;
   }
   if (!model_build(ob,
@@ -3608,6 +3771,7 @@ static bool smooth_target(Object &ob,
                    r_target.model,
                    r_reason))
   {
+    blame_the_stack(nla, r_reason);
     return false;
   }
   for (const FCurve *fcu : column_curves(ob, column.bone)) {
@@ -3658,6 +3822,7 @@ void smooth_apply(bContext *C, EditSession &session)
     }
   }
   if (first_new < session.targets.size()) {
+    cache_edited_actions(*bmain, session);
     prepare_keys(C, session, first_new, false);
   }
 

@@ -29,6 +29,8 @@
 
 namespace blender {
 
+struct AnimData;
+struct bAction;
 struct Main;
 struct Object;
 struct ReportList;
@@ -66,7 +68,9 @@ struct KeyTime {
   bool reversed = false;
   /** The strip follows the length of the Action. */
   bool sync = false;
+  /** \a end is the end of the pass that shows the keys when \a reversed. */
   float start = 0.0f, end = 0.0f, actstart = 0.0f, scale = 1.0f, length = 1.0f;
+  float strip_end = 0.0f;
 
   float to_scene(float action_frame) const;
   float to_action(float scene_frame) const;
@@ -94,10 +98,16 @@ bool nla_above_has_channel(const Object &ob, StringRef path, int index);
 /** False when the Action stops to play outside its keys, so a key there would change the motion.
  */
 bool nla_action_extrapolates(const Object &ob);
+/** False when there are frames where the edited keys do not count: the strip or Action does not
+ * hold, or blends in or out. */
+bool nla_keys_play_everywhere(const Object &ob);
+/** True when a strip that plays uses the Action. */
+bool nla_plays_action(const AnimData &adt, const bAction &action);
 
 /**
  * Translates the values of one transform property (all of its channels) between the pose and the
  * curves, at a scene frame. Only for the time of one operation: it keeps pointers into the strips.
+ * While a #NlaDragCache lives, the contexts are kept in it instead.
  */
 class NlaValues {
  public:
@@ -111,17 +121,71 @@ class NlaValues {
    * solution, Multiply over zero, and must not spoil the others.
    */
   bool to_final(float frame, const char *path, MutableSpan<float> values, Span<bool> solve = {});
+  /**
+   * #to_action for a quaternion that Combine mixes. With less than full influence a strip can only
+   * turn the pose by a part of the way round, and the two signs of a quaternion are not the same
+   * key. \a pose0 and \a keys0 are a pose and its keys at this frame: they tell where the stack
+   * below is. False when the pose is out of reach.
+   */
+  bool quaternion_to_action(float frame,
+                            const char *path,
+                            const float pose0[4],
+                            const float keys0[4],
+                            MutableSpan<float> values);
   bool mixes() const
   {
     return mixes_;
   }
 
  private:
+  friend class NlaDragCache;
   struct Frame;
+  using Frames = Map<float, std::unique_ptr<Frame>>;
   bool remap(float frame, const char *path, MutableSpan<float> values);
   Object &ob_;
   bool mixes_;
-  Map<float, std::unique_ptr<Frame>> frames_;
+  Frames own_frames_;
+  /** #own_frames_, or those of the #NlaDragCache. */
+  Frames *frames_;
+};
+
+/**
+ * Keeps the NLA keyframing contexts for the length of a drag. Building one evaluates the whole
+ * stack below, and every mouse move needs one for each frame it edits or draws handles at: with
+ * many keys over many strips that was most of the time of a move. A drag only writes keys of the
+ * edited Action, which is no part of the context.
+ *
+ * One case can't keep them: a strip below that plays an Action the drag edits, through another
+ * object. Its values change with every move, see #edits.
+ *
+ * A script can still change the stack while the drag runs. The contexts point into the strips, so
+ * each #NlaValues compares the stack with the one they were built from and drops them when it
+ * differs. Keys a script changes in a strip below are only seen by the next drag.
+ */
+class NlaDragCache {
+ public:
+  NlaDragCache();
+  ~NlaDragCache();
+  NlaDragCache(const NlaDragCache &) = delete;
+  NlaDragCache &operator=(const NlaDragCache &) = delete;
+  /** The keys of \a action change during this drag. */
+  void edits(const bAction *action)
+  {
+    edited_.add(action);
+  }
+
+ private:
+  friend class NlaValues;
+  struct Owner {
+    Vector<uint64_t> stack;
+    NlaValues::Frames frames;
+  };
+  /** Null when the contexts of this object must not be kept. */
+  NlaValues::Frames *frames_of(Object &ob);
+  /** By the session uid of the object. */
+  Map<uint32_t, std::unique_ptr<Owner>> owners_;
+  Set<const bAction *> edited_;
+  NlaDragCache *previous_;
 };
 
 /** True when the location curves of a bone really move it (more than noise, handles included):

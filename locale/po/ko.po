@@ -169489,3 +169489,11 @@ msgstr "로컬 {} 축 방향으로 조준 중입니다. 회전은 축에 머물 
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "전역 {} 축 방향으로 조준 중입니다. 회전은 축에 머물 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "모션 경로를 편집하려면 재생을 멈추세요"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "곱하기 스트립에서는 포즈 변화보다 훨씬 큰 키 변화가 필요합니다"

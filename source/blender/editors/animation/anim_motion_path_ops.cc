@@ -473,8 +473,7 @@ struct Drag {
   bool lock_local = false;
   /** False when the cache had no pose for the frame: "local" then is the global lock. */
   bool has_local = false;
-  /** The precision key is held (#precision_key_event), and which key it was, to see its release.
-   */
+  /** The precision key is held (#precision_key_event), and which key it was, to see its release. */
   bool precision = false;
   wmEventType precision_key = EVENT_NONE;
   /** The mouse as it came in, and as the move takes it: the same until precision slows it. */
@@ -582,9 +581,8 @@ float3 lock_apply(const RegionView3D &rv3d, const Drag &drag, const float3 &delt
    * is somewhere else: beside the line it drifts away from the mouse, on a steep axis it can even
    * go the other way.
    *
-   * \a across is the normal of the plane through the eye and the axis, \a on_screen the direction
-   * of the axis as it looks in the view. Seen exactly end on there is none, that is handled below.
-   */
+   * \a across is the normal of the plane through the eye and the axis, \a on_screen the direction of
+   * the axis as it looks in the view. Seen exactly end on there is none, that is handled below. */
   const float3 across = math::cross(view_ray(drag.start), axis);
   const float3 on_screen = math::normalize(math::cross(across, view_z));
   const float3 target = drag.start + (math::length_squared(on_screen) > 0.0f ?
@@ -949,6 +947,22 @@ void drag_status(bContext *C, const Drag &drag)
   ED_workspace_status_text(C, text.c_str());
 }
 
+/**
+ * No path edit while an animation plays: the gizmo only takes the press then, so that the active
+ * tool does not move the object (#VIEW3D_GGT_motion_path_playback). True when refused, with the
+ * reason in the report and in the view.
+ */
+bool refused_while_playing(bContext *C, wmOperator *op)
+{
+  if (!ED_screen_animation_playing(CTX_wm_manager(C))) {
+    return false;
+  }
+  const char *reason = TIP_("Stop the playback to edit motion paths");
+  BKE_report(op->reports, RPT_WARNING, reason);
+  edit_refusal_note(C, reason);
+  return true;
+}
+
 wmOperatorStatus edit_exec(bContext *C, wmOperator *op)
 {
   KeyRef ref;
@@ -992,6 +1006,9 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   WM_event_drag_start_mval_fl(event, region, press);
   KeyRef ref;
   const PickHit hit = pick_at(C, float2(press), ref);
+  if (hit.kind != PickKind::None && refused_while_playing(C, op)) {
+    return OPERATOR_CANCELLED;
+  }
   const bool shift = event->modifier & KM_SHIFT;
   const bool ctrl = event->modifier & KM_CTRL;
   /* Ctrl+Shift only slides where Alt can't arrive: the keymap says it uses Alt for navigation, or
@@ -1040,6 +1057,10 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   if (!session) {
     /* The drag is swallowed: it was meant for the path. */
     BKE_report(op->reports, RPT_WARNING, error.c_str());
+    /* A path that is locked as a whole says so on hover already. */
+    if (path.editable) {
+      edit_refusal_note(C, error);
+    }
     return OPERATOR_CANCELLED;
   }
   Drag *drag = MEM_new<Drag>(__func__);
@@ -1337,6 +1358,9 @@ void autosave_if_due(bContext *C)
 /** Begin a stroke at \a mval, false with a report when nothing can be brushed. */
 bool stroke_begin(bContext *C, wmOperator *op, Stroke &stroke, const float2 &mval)
 {
+  if (refused_while_playing(C, op)) {
+    return false;
+  }
   if (!path_edit_available(C)) {
     /* Edit Paths can be switched off while the brush waits. */
     BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
@@ -1675,6 +1699,9 @@ wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event
     if (!double_click_point(C, event, ref)) {
       return OPERATOR_PASS_THROUGH;
     }
+    if (refused_while_playing(C, op)) {
+      return OPERATOR_CANCELLED;
+    }
     ref_set(op, ref);
     const wmOperatorStatus status = insert_exec(C, op);
     if (status == OPERATOR_FINISHED) {
@@ -1692,7 +1719,7 @@ wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event
     if (hit.kind == PickKind::None) {
       return OPERATOR_PASS_THROUGH;
     }
-    if (hit.kind != PickKind::Dot) {
+    if (hit.kind != PickKind::Dot || refused_while_playing(C, op)) {
       return OPERATOR_CANCELLED;
     }
     ref_set(op, ref);

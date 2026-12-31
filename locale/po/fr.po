@@ -184658,3 +184658,11 @@ msgstr "Visée selon l'axe {} local, la rotation ne peut pas y rester"
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "Visée selon l'axe {} global, la rotation ne peut pas y rester"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Arrêtez la lecture pour modifier les trajectoires"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "La bande Multiplier demanderait des changements de clés bien plus grands que le changement de pose"

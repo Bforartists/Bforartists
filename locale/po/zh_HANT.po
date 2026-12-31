@@ -116391,3 +116391,11 @@ msgstr "沿局部 {} 軸瞄準，旋轉無法保持在其上"
 # BFA - machine translated, please review
 msgid "Aiming along the global {} axis, rotation can't stay on it"
 msgstr "沿全域 {} 軸瞄準，旋轉無法保持在其上"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "請停止播放後再編輯運動路徑"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "相乘片段需要的關鍵影格變動遠大於姿勢變動"
