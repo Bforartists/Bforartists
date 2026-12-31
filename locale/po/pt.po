@@ -161327,3 +161327,27 @@ msgstr "Os seus recursos de armação: Guardar na biblioteca escreve um .blend p
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "o grupo de vértices %s tem o nome de um osso de %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Preservar pesos ao reajustar"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Preservar os pesos existentes ao mover as articulações de recursos já vinculados. Os novos recursos continuam a ser vinculados normalmente"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Não é possível preservar os pesos: a malha registada já não está vinculada a este rig"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Não é possível preservar os pesos: falta um osso do recurso ou o seu nome foi alterado"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Não é possível preservar os pesos: o reajuste alterou a correspondência dos ossos"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", pesos existentes preservados"

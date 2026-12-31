@@ -108,6 +108,12 @@ constraints and bone collections of an arm, leg, spine or chain to a new or exis
 `build.rebuild_part()` moves them to new joints. `refit.py` does the same from an asset's own armature. With a `mesh`
 the new deform bones are bound to it.
 
+In the Build Rig from Assets tool properties, **Preserve weights on refit** leaves the vertex groups and their
+weights untouched when applying changed handles to an already bound asset. Off by default, so automatic reweighting
+remains available. The original mesh must still be bound and the bone mapping unchanged; otherwise Apply is refused.
+Adding new assets still uses normal binding. Existing Action and NLA channels retain their bone names, but moving
+rest joints can change the resulting motion; this is not motion retargeting.
+
 A script can also build at a target, which is what the tools do: `drop.make_state(...)` reads the limb under a ray
 (or takes a socket) and `drop.build_from_state(...)` builds it, onto a new or an existing armature. A build that fails
 puts the scene back as it was (`restore.py`), weights included.

@@ -188697,3 +188697,27 @@ msgstr "Tài sản khung rối của riêng bạn: Lưu vào Thư Viện ghi m�
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "nhóm điểm đỉnh %s có tên của một xương thuộc %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Giữ trọng số khi điều chỉnh lại"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Giữ trọng số hiện có khi di chuyển khớp của các tài sản đã được liên kết. Các tài sản mới vẫn được liên kết như bình thường"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Không thể giữ trọng số: lưới đã ghi không còn liên kết với bộ rig này"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Không thể giữ trọng số: một xương của tài sản bị thiếu hoặc đã đổi tên"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Không thể giữ trọng số: việc điều chỉnh lại đã thay đổi ánh xạ xương"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", đã giữ trọng số hiện có"
