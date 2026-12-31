@@ -33,6 +33,11 @@ class MetalDevice : public Device {
 
   bool capture_enabled = false;
 
+  /* BFA - AMD GPUs in Intel Macs (#7555). They have their own memory, so buffers visible to the
+   * host need explicit copies. */
+  bool is_amd = false;
+  MTLResourceOptions host_storage_mode = MTLResourceStorageModeShared;
+
   /* Argument buffer for static data. */
   id<MTLBuffer> launch_params_buffer = nil;
   KernelParamsMetal *launch_params = nullptr;
@@ -173,6 +178,9 @@ class MetalDevice : public Device {
   MetalMem *generic_alloc(device_memory &mem);
 
   void generic_copy_to(device_memory &mem);
+
+  /* BFA - Copy from the device to the host. Only needed for GPUs with their own memory. */
+  void generic_copy_from(device_memory &mem);
 
   void generic_free(device_memory &mem);
 

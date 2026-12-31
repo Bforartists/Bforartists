@@ -2040,6 +2040,14 @@ class CyclesPreferences(bpy.types.AddonPreferences):
                           icon='BLANK1', translate=False)
             return
 
+        # BFA - AMD on macOS is experimental and lacks some features, so tell the user (#7555)
+        if device_type == 'METAL' and any(device.use and "AMD" in device.name for device in devices):
+            col = box.column(align=True)
+            col.label(text=rpt_("AMD support on macOS is experimental:"), icon='INFO', translate=False)
+            col.label(text=rpt_("Volumes always render as Biased, without Light Tree or shadow caustics"),
+                      icon='BLANK1', translate=False)
+            col.label(text=rpt_("OpenVDB volumes are not supported"), icon='BLANK1', translate=False)
+
         has_usable_gpu_device = False
         for device in devices:
             name = self._format_device_name(device.name)

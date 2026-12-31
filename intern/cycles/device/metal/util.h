@@ -32,6 +32,8 @@ enum AppleGPUArchitecture {
 /* Contains static Metal helper functions. */
 struct MetalInfo {
   static const vector<id<MTLDevice>> &get_usable_devices();
+  /* BFA - Experimental support for AMD GPUs in Intel Macs, hidden with CYCLES_METAL_AMD=0. */
+  static bool is_amd(id<MTLDevice> device);
   static int get_apple_gpu_core_count(id<MTLDevice> device);
   static AppleGPUArchitecture get_apple_gpu_architecture(id<MTLDevice> device);
   static int optimal_sort_partition_elements();

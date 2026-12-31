@@ -221,6 +221,18 @@ CCL_NAMESPACE_BEGIN
 #  define __KERNEL_DEBUG_NAN__
 #endif
 
+/* BFA - AMD GPUs in Intel Macs (#7555). */
+#ifndef __KERNEL_METAL_AMD__
+#  define __VOLUME_UNBIASED__
+#else
+/* Disabled due to excessive compile times and crashes in the AMD shader compiler. */
+#  undef __LIGHT_TREE__
+#  undef __MNEE__
+#  ifndef WITH_PRINCIPLED_HAIR
+#    undef __PRINCIPLED_HAIR__
+#  endif
+#endif
+
 /* Features that enable others */
 
 #if defined(__SUBSURFACE__) || defined(__SHADER_RAYTRACE__)
