@@ -839,6 +839,217 @@ def figure_of_objects_built_and_read_again():
             on_other_limb("Mirror to Other Side, " + pose, place, done, q)
 
 
+# --------------------------------------------------------------------------------- a pair of several objects, built
+def hold_share(o):
+    """how much of the object's weight is on the hold bone, 0 to 1"""
+    hold = {g.index for g in o.vertex_groups if g.name.startswith("DEF-hold")}
+    return sum(g.weight for v in o.data.vertices for g in v.groups if g.group in hold) / len(o.data.vertices)
+
+
+def turned_fk(rig, objs, place, kind, side, names):
+    """the upper arm or thigh of side `side` turned 50 degrees (FK) -> {object: each vertex's distance from a rigid
+    turn with it}"""
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix()
+        if "ik" in pb.keys():
+            pb["ik"] = 0.0
+    rig.update_tag()
+    bpy.context.scene.frame_set(bpy.context.scene.frame_current)
+    bpy.context.view_layer.update()
+    mine = [n for n in names if n.endswith("_" + "LR"[side < 0])]
+    was = kit.points()
+    pb = rig.pose.bones["fk_%s.%s" % ("upper_arm" if kind == "arm" else "thigh", "LR"[side < 0])]
+    head = rig.matrix_world @ pb.head
+    axis = place.to_3x3() @ Vector((0, 1, 0) if kind == "arm" else (1, 0, 0))
+    angle = math.radians(-50.0 * side if kind == "arm" else 50.0)
+    turn = Matrix.Translation(head) @ Matrix.Rotation(angle, 4, axis) @ Matrix.Translation(-head)
+    pb.matrix = rig.matrix_world.inverted() @ turn @ rig.matrix_world @ pb.matrix
+    bpy.context.view_layer.update()
+    now = kit.points()
+    pb.matrix_basis = Matrix()
+    bpy.context.view_layer.update()
+
+    return {n: np.array([(Vector(a) - turn @ Vector(b)).length for a, b in zip(now[n], was[n])]) for n in mine}
+
+
+BUILT_FIGURES = (("arms", "arm", dict(hang=45), ("arm_L", "arm_R")),
+                 ("split arms", "arm", dict(split=True, hang=45), ("upper_L", "fore_L", "upper_R", "fore_R")),
+                 ("legs", "leg", dict(), ("leg_L", "leg_R")))
+
+
+@section
+def figure_of_objects_built_posed():
+    """both limbs of a figure of separate objects follow their bones alike, whichever was built first"""
+    for how, kind, kw, names in BUILT_FIGURES:
+        for pose, at in POSES[:2]:
+            for side in (1, -1):
+                tag = "%s posed, %s, first %+d" % (how, pose, side)
+                objs, place = jointed(**kw, **at)
+                p, note = limb_drop(objs, place, kind, side)
+                if not check(tag + ": a pair waits", p is not None and mirror.twin_of(p) is not None, note=note):
+                    continue
+                A.apply(bpy.context)
+                rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+                bpy.ops.object.mode_set(mode='OBJECT')
+                share = {n: round(100 * hold_share(objs[n]), 2) for n in names}
+                check(tag + ": little on the hold bone, alike on both sides", max(share.values()) < 2.0
+                      and all(abs(v - share[n[:-1] + "R"]) < 0.5 for n, v in share.items() if n.endswith("L")),
+                      percent=share)
+                got = {}
+                for one in (1, -1):
+                    got.update(turned_fk(rig, objs, place, kind, one, names))
+                worst = {n: round(1000 * float(v.max()), 2) for n, v in got.items()}
+                mean = {n: round(1000 * float(v.mean()), 2) for n, v in got.items()}
+                check(tag + ": every object follows its bones", max(worst.values()) < (15 if kind == "arm" else 45),
+                      off_mm=worst)
+                # the legs are copies moved aside, not mirror images: their feet are not weighted to the vertex alike
+                within = 1.0 if kind == "arm" else 3.0
+                check(tag + ": the two alike", all(abs(v[n] - v[n[:-1] + "R"]) < within for v in (worst, mean)
+                                                   for n in v if n.endswith("L")), worst_mm=worst, mean_mm=mean)
+
+
+@section
+def figures_of_objects_little_held_back():
+    """the second limb is not taken for the other side's: with a second figure in the same armature (the middle between
+    the two is nobody's) and on a figure turned a quarter, where the armature's X does not part left and right"""
+    for how, kind in (("arm", "arm"), ("leg", "leg")):
+        objs, place = jointed(second=3.0, hang=45)
+        limb_drop(objs, place, kind, 1)
+        rig = bpy.context.edit_object
+        mid = Vector((3.49, 0, 1.21) if kind == "arm" else (3.11, 0, 0.5))
+        p, note = put(kind, mid - Vector((0, 10, 0)), sockets=kit.sockets_of(rig, kit.definition(kind)))
+        if check("two figures, %s: two pairs wait" % how, p is not None and len(A.pending_new()) == 4, note=note):
+            A.apply(bpy.context)
+            share = {n: round(100 * hold_share(bpy.data.objects[n]), 2)
+                     for n in (how + s + k for s in ("_L", "_R") for k in ("", ".001"))}
+            check("two figures, %s: little on the hold bone" % how, max(share.values()) < 2.0, percent=share)
+    objs, place = jointed(rot=math.radians(90))
+    limb_drop(objs, place, "arm", 1)
+    A.apply(bpy.context)
+    share = {n: round(100 * hold_share(objs[n]), 2) for n in ("arm_L", "arm_R")}
+    check("turned 90, arms: little on the hold bone", max(share.values()) < 2.0, percent=share)
+
+
+@section
+def limb_objects_told_by_their_surface():
+    """a box leg, whose corners lie beyond the mask radius, is bound whole; an upper arm finely modelled in one object
+    with a chest of a few faces does not take the chest along"""
+    def box(name, lo, hi, cuts):
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        if cuts:
+            bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
+        for v in bm.verts:
+            v.co = [a + (x + 0.5) * (b - a) for x, a, b in zip(v.co, lo, hi)]
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
+        return o
+
+    objs, place = jointed()
+    for s, side in ((1, "L"), (-1, "R")):
+        bpy.data.objects.remove(objs.pop("leg_" + side))
+        x = sorted((s * 0.06, s * 0.18))
+        objs["leg_" + side] = joined(box("leg_" + side, (x[0], -0.05, 0.06), (x[1], 0.05, 0.97), 5),
+                                     box("foot", (x[0], -0.2, 0.0), (x[1], 0.06, 0.07), 3))
+    bpy.context.view_layer.update()
+    limb_drop(objs, place, "leg", 1)
+    A.apply(bpy.context)
+    share = {n: round(100 * hold_share(objs[n]), 2) for n in ("leg_L", "leg_R")}
+    check("box legs: little on the hold bone", all(objs[n].modifiers for n in share) and max(share.values()) < 3.0,
+          percent=share)
+
+    objs, place = jointed(split=True, hang=25, torso=False)
+    for name in ("leg_L", "leg_R"):
+        bpy.data.objects.remove(objs.pop(name))
+    for s, side in ((1, "L"), (-1, "R")):
+        x = sorted((0.0, s * 0.22))
+        joined(objs["upper_" + side], box("chest", (x[0], -0.12, 1.12), (x[1], 0.12, 1.49), 0))
+    rig = kit.new_armature()
+    rig.data.use_mirror_x = True
+    on_arm = Vector((0.28, 0, 1.42)) + Matrix.Rotation(math.radians(25), 3, 'Y') @ Vector((0.2, 0, 0))
+    p, note = put("arm", on_arm - Vector((0, 10, 0)), sockets=kit.sockets_of(rig, kit.definition("arm")))
+    n = len(objs["upper_L"].data.vertices)
+    A.apply(bpy.context)
+    rig = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+    arm = {b.name for b in rig.data.bones if b.use_deform and not b.name.startswith("DEF-hold")}
+    for name in ("upper_L", "upper_R"):
+        o = objs[name]
+        groups = {g.index for g in o.vertex_groups if g.name in arm}
+        low = [sum(g.weight for g in v.groups if g.group in groups) for v in o.data.vertices
+               if (o.matrix_world @ v.co).z < 1.2]
+        check("chest of a few faces, %s: it stays" % name, len(objs[name].modifiers) == 1 and low and max(low) < 0.05,
+              most=low and round(max(low), 3), vertices=n, note=note)
+
+
+def built_pair_of(kind):
+    return [x for x in A.parts() if x["kind"] == "built" and x["variant"] == kind]
+
+
+def handle_follows(place, kind):
+    """a handle of either built limb moved: the other's goes the mirrored way. At the middle it goes to the exact
+    mirror, which is some millimetres from where the two were read"""
+    both = built_pair_of(kind)
+    rig = bpy.context.edit_object
+    rig.data.use_mirror_x = True
+    for p in both:
+        q = mirror.twin_of(p)
+        if q is None:
+            return False
+        n = p["joint_names"][1]
+        was_p, was_q = p["pos"][n].copy(), q["pos"][n].copy()
+        move = place.to_3x3() @ Vector((0.03, 0.01, 0.02))
+        want = place.to_3x3() @ Vector((-0.03, 0.01, 0.02))
+        A.move_anchor(p["uid"], n, was_p + move)
+        off = (q["pos"][n] - was_q - want).length
+        A.move_anchor(p["uid"], n, was_p)
+        if off > 0.01:
+            return False
+    return len(both) == 2
+
+
+@section
+def figure_of_objects_pair_stays_through_build():
+    """a limb of several objects names no mesh on its collection: the pair is found again from what follows its bones,
+    wherever the figure stands"""
+    far = POSES + (("2 m beside", dict(loc=(2.0, 0, 0))),)
+    for how, kind, kw, _names in BUILT_FIGURES:
+        for pose, at in far:
+            tag = "%s built, %s" % (how, pose)
+            objs, place = jointed(**kw, **at)
+            p, note = limb_drop(objs, place, kind, 1)
+            if not check(tag + ": a pair waits", p is not None and mirror.twin_of(p) is not None, note=note):
+                continue
+            rig = bpy.context.edit_object
+            keep.write(rig)
+            bpy.ops.ed.undo_push(message="waiting")
+            kit.build_all()
+            kit.back_to_edit()
+            bpy.ops.ed.undo_push(message="built")
+            check(tag + ": still a pair", handle_follows(place, kind),
+                  parts=[(x["label"], x.get("twin")) for x in built_pair_of(kind)])
+            kit.step()
+            check(tag + ": Ctrl Z gives the waiting pair back", len(A.pending_new()) == 2
+                  and all(mirror.twin_of(x) is not None for x in A.pending_new()), parts=kit.labels())
+            kit.step(redo=True)
+            check(tag + ": redo, a pair", handle_follows(place, kind), parts=kit.labels())
+            reopened("pair_stays_built")
+            check(tag + ": saved and opened, a pair", handle_follows(place, kind), parts=kit.labels())
+    # pieces that are not skinned hang from the bones: the other way an asset holds objects
+    for pose, at in POSES[:2]:
+        objs, place = jointed(split=True, hang=45, **at)
+        p, _note = limb_drop(objs, place, "arm", 1)
+        for x in A.pending_new():
+            x["skin"], x["parent"] = False, True
+        kit.build_all()
+        kit.back_to_edit()
+        hung = sorted(o.name for o in bpy.data.objects if o.parent_type == 'BONE')
+        check("pieces hung on bones, %s: still a pair" % pose, len(hung) == 4 and handle_follows(place, "arm"),
+              hung=hung, parts=[(x["label"], x.get("twin")) for x in built_pair_of("arm")])
+
+
 # --------------------------------------------------------------------------------------------- one by one, then a pair
 def one_by_one(beside, order=(1, -1), mirrored_second=True):
     """the body `beside` metres off the armature's middle, an arm dropped on each side on its own (X-Axis Mirror off);

@@ -1214,6 +1214,28 @@ def partner_for(context, rig, p, free_only=False):
     return q, note
 
 
+def _built_meshes(rig, p):
+    """the objects a built asset holds. An asset bound to several objects at once names none on its collection: they
+    are told by what they follow, the asset's weights or one of its bones as their parent"""
+    if p.get("mesh") in bpy.data.objects:
+        return [bpy.data.objects[p["mesh"]]]
+    coll = rig.data.collections_all.get(p["coll"])
+    bones = {n for n in json.loads(coll.get("bfa_rigging_bones", "[]"))
+             if n in rig.data.bones and rig.data.bones[n].use_deform} if coll is not None else set()
+    out = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH':
+            continue
+        if o.parent == rig and o.parent_type == 'BONE':
+            if o.parent_bone in bones:
+                out.append(o)
+        elif any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers):
+            own = {g.index for g in o.vertex_groups if g.name in bones}
+            if own and any(g.group in own and g.weight > 0.0 for v in o.data.vertices for g in v.groups):
+                out.append(o)
+    return out
+
+
 def pair_built(rig):
     """built assets that mirror each other (same variant, L and R, roots in mirrored places) are twins again after the
     session is read from the armature"""
@@ -1223,11 +1245,13 @@ def pair_built(rig):
             continue
         if p["side"] != "L":
             continue
+        others = [q for q in built if q["variant"] == p["variant"] and q["side"] == "R" and q.get("twin") is None]
+        if not others:          # asked at every change of the armature, and _built_meshes reads weights
+            continue
         pts = [p["pos"][n] for n in p["joint_names"]]
-        meshes = [bpy.data.objects[p["mesh"]]] if p.get("mesh") in bpy.data.objects else []
-        for q in built:
-            if q["variant"] != p["variant"] or q["side"] != "R" or q.get("twin") is not None:
-                continue
+        # a flat character's drawings are not looked for: their middle comes from the roots (below)
+        meshes = _built_meshes(rig, p) if p.get("flat_plane") is None else []
+        for q in others:
             # a pair fitted on a model beside the middle is a pair all the same
             centres = [0.0, model_middle(rig, meshes, pts)]
             if p.get("flat_plane") is not None:          # a flat character's middle: half way between the two roots

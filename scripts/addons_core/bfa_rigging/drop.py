@@ -1444,6 +1444,24 @@ def _still_near(region, body, were, now, r):
     return np.asarray(region, bool) & (dist(now) <= dist(were) + r)
 
 
+# an object of which this share of the surface lies within reach of a limb's bones is that limb's (or a segment of it)
+LIMB_OBJECT_SHARE = 0.8
+
+
+def _is_limb_object(o, rig, names, reach):
+    """True for an object that is the limb itself, or a segment of it: nearly all of its surface lies within `reach`
+    metres of the bones `names`. By area: a finely modelled hand must not outvote a chest of a few faces"""
+    o.data.calc_loop_triangles()
+    tris = np.empty(len(o.data.loop_triangles) * 3, np.int32)
+    o.data.loop_triangles.foreach_get("vertices", tris)
+    if not len(tris):
+        return False
+    corners = build_part._points_of(o, rig)[tris].reshape(-1, 3, 3)
+    area = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
+    near = build_part._bone_dist(corners.mean(axis=1), rig, names) <= reach
+    return bool(area[near].sum() >= LIMB_OBJECT_SHARE * area.sum())
+
+
 def build_from_state(context, state, defn, opts=None):
     """the build, all or nothing: whatever goes wrong, the scene is put back as it was (restore.py) before the error
     goes on to the operator."""
@@ -1611,6 +1629,7 @@ def _build_from_state(context, state, defn, opts=None):
         mr = 1.2 * max(t["radii"])
         # one hold bone holds all of them: its name must be free on every one, before the first gets it
         taken = {g.name for o in targets for g in o.vertex_groups}
+        sided = all(build_part._bone_side(n) is not None for n in rep["deform_bones"])
         for o in targets:
             if attach.bind_refusal(o) or attach.group_in_the_way(o, out):
                 continue
@@ -1621,7 +1640,13 @@ def _build_from_state(context, state, defn, opts=None):
                       modifiers=[m.name for m in o.modifiers])
             # bound already: only around the new bones, else the weights of the whole mesh were made anew
             fresh = not build_part._is_bound(o, out)
-            ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], fresh, mr, None).get("mode")
+            # an object that is the arm or leg itself, or a segment of it, is bound whole, as the finder's patch is on a
+            # single mesh: a heel lies farther from the bones than the radius and would stay with the hold bone. A torso
+            # or the other leg has little of itself that near
+            whole = None
+            if sided and _is_limb_object(o, out, rep["deform_bones"], 1.6 * mr):
+                whole = np.ones(len(o.data.vertices), bool)
+            ex["bind"] = build_part.bind_mesh(o, out, rep["deform_bones"], fresh, mr, whole).get("mode")
             ex["weights"] = build_part.finalize_weights(o, out, rep["deform_bones"], fresh, False, None, reach=1.6 * mr,
                                                         taken=taken)
             extras.append(ex)
