@@ -23,6 +23,7 @@ import types
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit_test
 import kit_tool as kit
 from kit_tool import check, section
 import rebend_kit as R
@@ -525,10 +526,10 @@ def joined(*objs):
     return objs[0]
 
 
-def jointed(loc=(0, 0, 0), rot=0.0, hang=0.0, split=False, one_arms=False, torso=True, second=0.0):
+def jointed(loc=(0, 0, 0), rot=0.0, hang=0.0, split=False, one_arms=False, torso=True, second=0.0, arm=capsule):
     """a straight figure of separate objects facing -Y: torso, arms (split: upper arm and forearm), legs with feet.
     hang: degrees the arms hang down from a T pose; one_arms: both arms in one object; second: another such figure so
-    far beside it -> (objects by name, the figure's matrix)"""
+    far beside it; arm: what makes an arm's piece -> (objects by name, the figure's matrix)"""
     A.end_session(quiet=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     kit.forget()
@@ -542,10 +543,10 @@ def jointed(loc=(0, 0, 0), rot=0.0, hang=0.0, split=False, one_arms=False, torso
             top = Vector((s * 0.28, 0, 1.42))
             way = Matrix.Rotation(math.radians(s * hang), 3, 'Y') @ Vector((s, 0, 0))
             if split:
-                out["upper_" + side] = capsule("upper_" + side, top, top + way * 0.28, 0.055, 0.042)
-                out["fore_" + side] = capsule("fore_" + side, top + way * 0.33, top + way * 0.62, 0.042, 0.032)
+                out["upper_" + side] = arm("upper_" + side, top, top + way * 0.28, 0.055, 0.042)
+                out["fore_" + side] = arm("fore_" + side, top + way * 0.33, top + way * 0.62, 0.042, 0.032)
             else:
-                out["arm_" + side] = capsule("arm_" + side, top, top + way * 0.6, 0.055, 0.032)
+                out["arm_" + side] = arm("arm_" + side, top, top + way * 0.6, 0.055, 0.032)
             leg = capsule("leg_" + side, (s * 0.11, 0, 0.9), (s * 0.11, 0, 0.09), 0.08, 0.045)
             foot = capsule("foot", (s * 0.11, 0.02, 0.05), (s * 0.11, -0.17, 0.045), 0.045, 0.035)
             out["leg_" + side] = joined(leg, foot)
@@ -619,6 +620,48 @@ def figure_of_separate_objects():
                     got = mirror.preview_points(bpy.context, rig, mirror._meshes_of(p), pts, p["radius"])
                     off = max((a - q["pos"][n]).length for a, n in zip(got, q["joint_names"]))
                     check(tag + ": the preview shows that limb", off < 0.04, off_mm=round(off * 1000, 1))
+
+
+@section
+def figure_of_box_arms():
+    """arms of square section, 70 mm wide: read along the arm, the twin on the other one"""
+    for segs, caps in ((1, True), (2, True), (4, True), (8, True), (4, False)):
+        def arm(name, a, b, _ra, _rb):
+            return kit_test.box_bar(name, a, b, 0.07, segs=segs, caps=caps)
+
+        for how, kw, length in (("box arms", dict(hang=45), 0.6), ("split box arms", dict(split=True, hang=45), 0.6)):
+            # a turned figure is read through the group of its meshes, which is not what is tested here
+            for pose, at in POSES[:2]:
+                for side in (1, -1):
+                    tag = "%s of %d segments%s, %s, %+d" % (how, segs, "" if caps else " without ends", pose, side)
+                    objs, place = jointed(arm=arm, **kw, **at)
+                    try:
+                        p, note = limb_drop(objs, place, "arm", side)
+                    except Exception as ex:
+                        check(tag + ": dropped", False, err=repr(ex))
+                        continue
+                    if not check(tag + ": dropped", p is not None, note=note):
+                        continue
+                    got = (p["pos"][p["joint_names"][-1]] - p["pos"][p["joint_names"][0]]).length
+                    check(tag + ": read along the arm", got > 0.85 * length, mm=round(got * 1000))
+                    others = [x for x in A.pending_new() if x["uid"] != p["uid"]]
+                    if check(tag + ": two sides", len(others) == 1, parts=kit.labels()):
+                        on_other_limb(tag, place, p, others[0])
+
+
+@section
+def thin_open_box_arms():
+    """arms of 30 mm without ends: the finer proxy of such a sheet is empty, the drop is made all the same"""
+    def arm(name, a, b, _ra, _rb):
+        return kit_test.box_bar(name, a, b, 0.03, segs=4, caps=False)
+
+    for side in (1, -1):
+        objs, place = jointed(arm=arm, hang=45)
+        try:
+            p, note = limb_drop(objs, place, "arm", side)
+        except Exception as ex:
+            p, note = None, repr(ex)
+        check("thin box arm without ends, %+d: dropped" % side, p is not None, note=note)
 
 
 @section
