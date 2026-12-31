@@ -186125,3 +186125,27 @@ msgstr "Nén Ép & Kéo Giãn: bỏ qua - đạo cụ quá nhỏ"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Nén Ép & Kéo Giãn: bỏ qua %s - không thể thêm bộ điều chỉnh"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Bộ Phận"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Các khung lưới được chọn là bộ phận của một mô hình và nhận một khung rối chung mà không cần hợp nhất. Tự Động làm vậy với các khung lưới tạo thành một hình thể"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Đối Tượng được Chọn: Bộ Phận - đã phân tích %d khung lưới như một mô hình"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Bộ phận mỗi cái một xương: %s - dữ liệu khung lưới dùng chung không thể có trọng số riêng"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Bộ phận mỗi cái một xương: %s - giữ nguyên các nhóm điểm đỉnh trùng tên với xương"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Không kết buộc: %s - nó không thuộc về mô hình"

@@ -67,12 +67,20 @@ set(SRC
   from_mesh/from_mesh_inside.cc
   from_mesh/from_mesh_jaw.cc
   from_mesh/from_mesh_jaw.hh
+  # BFA - models made of many objects (#7373): which meshes are parts of one model.
+  from_mesh/from_mesh_figure.cc
+  from_mesh/from_mesh_figure.hh
+  from_mesh/from_mesh_join.cc
+  from_mesh/from_mesh_join.hh
   # BFA - puppet jaws (#7373): an open mouth gets a lower and an upper jaw bone.
   from_mesh/from_mesh_mouth.cc
   from_mesh/from_mesh_mouth.hh
   # BFA - separate pieces (#7373): the oriented box of a part, so its bone follows the part.
   from_mesh/from_mesh_obb.cc
   from_mesh/from_mesh_obb.hh
+  # BFA - models made of many objects (#7373): bones fitted to the objects.
+  from_mesh/from_mesh_part_bones.cc
+  from_mesh/from_mesh_part_bones.hh
   # BFA - smart parts (#7373): hands, feet and knees recognized and built from templates.
   from_mesh/from_mesh_parts.cc
   from_mesh/from_mesh_parts.hh

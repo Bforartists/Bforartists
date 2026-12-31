@@ -184725,3 +184725,27 @@ msgstr "Compression et étirement : ignoré - l'accessoire est trop petit"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Compression et étirement : ignoré pour %s - le modificateur ne peut pas être ajouté"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Pièces"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Les maillages sélectionnés sont les pièces d'un même modèle et reçoivent une armature commune, sans être joints. Auto le fait pour les maillages qui forment une figure"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Objets sélectionnés : Pièces - %d maillages analysés comme un seul modèle"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Pièces avec un os chacune : %s - des données de maillage partagées ne peuvent pas avoir leurs propres poids"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Pièces avec un os chacune : %s - leurs groupes de sommets nommés comme les os sont conservés"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Non lié : %s - n'appartient pas au modèle"

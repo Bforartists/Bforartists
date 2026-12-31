@@ -275,13 +275,19 @@ static int count_shells(const int vertex_count, const Span<int3> tris)
  * are dropped. Objects are merged one by one: parts of different objects that touch stay separate
  * parts of the assembly (a robot of separate objects keeps its parts).
  */
-static void merge_coincident(GatheredMesh &gathered)
+static void merge_coincident(GatheredMesh &gathered, const bool weld_objects)
 {
   const int n = gathered.positions.size();
   CleanupStats &stats = gathered.cleanup;
   stats.shells_before = count_shells(n, gathered.tris);
   stats.shells_after = stats.shells_before;
   gathered.source_offsets = gathered.object_offsets;
+  if (weld_objects) {
+    /* BFA - parts of one model (#7373): from here on they are one object, merged as a model that
+     * was joined by hand is, so that a surface split into objects has no seam. The ranges of the
+     * objects in the evaluated meshes stay in `source_offsets`. */
+    gathered.object_offsets = {0, n};
+  }
   gathered.source_to_analysis.resize(n);
   for (const int i : IndexRange(n)) {
     gathered.source_to_analysis[i] = i;
@@ -492,7 +498,8 @@ static double round_significant(const double x)
 
 GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                            const Span<Object *> objects,
-                           const Object *reference)
+                           const Object *reference,
+                           const bool weld_objects)
 {
   GatheredMesh result;
   /* The vertices in the axes and the unit of the reference object, from `base`. */
@@ -613,7 +620,7 @@ GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                                      float((p.z - centre_own.z) / size)));
     }
   }
-  merge_coincident(result);
+  merge_coincident(result, weld_objects);
   return result;
 }
 

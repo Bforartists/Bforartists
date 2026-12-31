@@ -84773,3 +84773,27 @@ msgstr "Achatar e Esticar: ignorado - o adereço é pequeno demais"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Achatar e Esticar: ignorado %s - não é possível adicionar o modificador"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Peças"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "As malhas selecionadas são peças de um mesmo modelo e recebem uma armação comum, sem serem unidas. Automático faz isso com as malhas que formam uma figura"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Objetos selecionados: Peças - %d malhas analisadas como um só modelo"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Peças com um osso cada: %s - dados de malha compartilhados não podem ter pesos próprios"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Peças com um osso cada: %s - os grupos de vértices com o nome dos ossos são mantidos"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Não vinculado: %s - não pertence ao modelo"

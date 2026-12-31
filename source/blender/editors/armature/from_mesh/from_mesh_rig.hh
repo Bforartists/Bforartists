@@ -126,6 +126,10 @@ struct AnalysisInput {
    * separate boxes was taken for a body.
    */
   int patches_merged = 0;
+  /** BFA - models made of many objects (#7373): `mesh` is the objects of one figure welded
+   * together. Shape Auto then does not give up legs, see #legs_for_parts. Not set for a made thing
+   * whose objects the user rigs as Parts. */
+  bool figure_of_parts = false;
   /**
    * BFA - pieces and presets (#7373): the triangles of the shells that were left out of `mesh`
    * (small shells, clothes). No bone comes from them; the foot recognition asks whether the toes

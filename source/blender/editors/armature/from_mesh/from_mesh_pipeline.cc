@@ -15,7 +15,8 @@
  *   per piece: root, tree, junction placing, chains, palm, mirror pairs, roles, names, bones.
  *
  * Shape choice (Auto): the measured rules of #pick_by_rules come first (Blocks, Separate Pieces
- * or Blob). Where none fits, the center line method is picked, as the spec:
+ * or Blob). A figure of several objects that would get no legs takes the other of Limbs and Blob
+ * (#legs_for_parts). Where no rule fits, the center line method is picked, as the spec:
  * - The pick is made at the default Detail 0.6; the picked method then runs at the asked Detail.
  * - Contraction runs first; more than 12 ends there: contraction is taken, voxel thinning is not
  *   run. The voxel grid plan with a ratio below #VOXEL_GRID_MIN_RATIO: contraction (the grid
@@ -774,6 +775,9 @@ static uint64_t input_key(const AnalysisInput &in, const RigOptions &o)
   mix(&in.cursor, sizeof(in.cursor));
   mix(&in.local_x, sizeof(in.local_x));
   mix(&in.object_origin, sizeof(in.object_origin));
+  if (in.figure_of_parts) {
+    mix(&in.figure_of_parts, sizeof(in.figure_of_parts));
+  }
   return h;
 }
 
@@ -2580,20 +2584,22 @@ static int chain_ends(const RigResult &R)
   return ends;
 }
 
+/** Is \a bone named \a name ("leg")? Pieces of a rig are told apart by a letter in front:
+ * `A.leg.001.L`. \a r_from: where the name starts. */
+static bool is_named(const BoneSpec &bone, const char *name, size_t &r_from)
+{
+  r_from = bone.name.size() > 2 && bone.name[1] == '.' && std::isupper(uchar(bone.name[0])) ? 2 :
+                                                                                              0;
+  return !bone.no_deform && bone.name.compare(r_from, std::strlen(name), name) == 0;
+}
+
 /** Limbs of one name ("hand", "leg") that the rig has, one per side of every piece. */
 static int named_sides(const RigResult &R, const char *name)
 {
   Set<std::string> found;
   for (const BoneSpec &bone : R.bones) {
-    if (bone.no_deform) {
-      continue;
-    }
-    /* Pieces of a rig are told apart by a letter in front: `A.leg.001.L`. */
-    const size_t from = bone.name.size() > 2 && bone.name[1] == '.' &&
-                                std::isupper(uchar(bone.name[0])) ?
-                            2 :
-                            0;
-    if (bone.name.compare(from, std::strlen(name), name) != 0) {
+    size_t from;
+    if (!is_named(bone, name, from)) {
       continue;
     }
     const std::string end = bone.name.size() > 2 ? bone.name.substr(bone.name.size() - 2) : "";
@@ -2807,6 +2813,47 @@ struct AutoPick {
   bool large_parts = false;
 };
 
+/** How high above \a ground the legs of a rig start, 0 with fewer than two legs. */
+static float leg_height(const RigResult &R, const float ground)
+{
+  if (named_sides(R, "leg") < 2) {
+    return 0.0f;
+  }
+  float top = ground;
+  for (const BoneSpec &bone : R.bones) {
+    size_t from;
+    if (is_named(bone, "leg", from)) {
+      top = std::max(top, bone.head.z);
+    }
+  }
+  return top - ground;
+}
+
+/** Limbs starts the legs this much higher than Blob: Blob has lost the thighs. Measured over the
+ * test set where the Shells rule asks: two figures of parts 1.64 (hip against knee) and 1.29. An
+ * orc in one mesh has 1.20 and is better off with Blob, all other bodies at most 1.15. */
+constexpr float LEGS_HIGHER = 1.25f;
+/** Legs that start at a hip start at this share of the height or above: 0.51 and 0.53 on those two
+ * figures. The "legs" of a microscope are stubs in its base (0.12), and Blob is right there. */
+constexpr float HIP_HEIGHT = 0.3f;
+
+/**
+ * BFA - Auto rules (#7373): do the legs of `limbs` start at the hip and those of `blob` at the
+ * knee? Blob then takes the shins for legs, and nothing bends the thighs. The legs are counted
+ * alike, and how many ends Blob finds on such a figure hangs on a few voxels: moving the origin of
+ * the object by a thousandth of its height switched the rig.
+ */
+static bool loses_thighs(const TriMeshRef &mesh, const RigResult &limbs, const RigResult &blob)
+{
+  float ground = mesh.positions.first().z, top = ground;
+  for (const float3 &p : mesh.positions) {
+    ground = std::min(ground, p.z);
+    top = std::max(top, p.z);
+  }
+  const float hips = leg_height(limbs, ground);
+  return hips > HIP_HEIGHT * (top - ground) && hips > LEGS_HIGHER * leg_height(blob, ground);
+}
+
 /** The rules that do not depend on what the center lines of Auto would do. `blocks_only`: only the
  * one for a figure of boxes, see #analyse_rig_bare. */
 static AutoPick pick_by_rules(const AnalysisInput &in,
@@ -2881,8 +2928,8 @@ static AutoPick pick_by_rules(const AnalysisInput &in,
   }
   /* BFA - a character of several large shells (#7373): the extra ends of the limb line are strays
    * into eyes, mouth and clothes. Not when Blob loses a hand or a leg (a skeleton of loose ribs
-   * lost both its legs) or a pair of ears or wings (box-like pets). A spider (0.67 of the ends)
-   * keeps the limb line, all its ends are legs. */
+   * lost both its legs), the thighs, or a pair of ears or wings (box-like pets). A spider (0.67 of
+   * the ends) keeps the limb line, all its ends are legs. */
   if (measures.large_shells >= SHELLS_MIN && measures.large_shells <= SHELLS_MAX) {
     const RigResult &limbs = probes.shape(Shape::Limbs);
     const RigResult &blob = probes.shape(Shape::Blob);
@@ -2891,12 +2938,38 @@ static AutoPick pick_by_rules(const AnalysisInput &in,
         float(ends_blob) <= SHELLS_END_SHARE * float(chain_ends(limbs)) &&
         named_sides(blob, "hand") >= named_sides(limbs, "hand") &&
         named_sides(blob, "leg") >= named_sides(limbs, "leg") &&
-        !loses_outer_shells(in.mesh, limbs, blob))
+        !loses_thighs(in.mesh, limbs, blob) && !loses_outer_shells(in.mesh, limbs, blob))
     {
       return {Shape::Blob, AutoRule::Shells};
     }
   }
   return none;
+}
+
+/**
+ * BFA - models made of many objects (#7373): \a chosen, or the other of Limbs and Blob when only
+ * that one finds legs. Limbs finds none on a soldier of clothes and gear (his trousers and belt
+ * are one mass), Blob does. Only for figures of several objects: single objects and made things
+ * keep their rig. The second analysis is made only when legs are missing.
+ */
+static Shape legs_for_parts(const Shape chosen, AutoProbes &probes)
+{
+  const RigResult &picked = probes.shape(chosen);
+  if (probes.stopped() || (picked.method != "LIMBS" && picked.method != "BLOB") ||
+      named_sides(picked, "leg") >= 2)
+  {
+    return chosen;
+  }
+  const bool picked_limbs = picked.method == "LIMBS";
+  const Shape other_shape = picked_limbs ? Shape::Blob : Shape::Limbs;
+  const RigResult &other = probes.shape(other_shape);
+  if (probes.stopped() || other.method != (picked_limbs ? "BLOB" : "LIMBS")) {
+    return chosen;
+  }
+  /* Not for the price of an arm or a hand. */
+  const bool keeps_arms = named_sides(other, "arm") >= named_sides(picked, "arm") &&
+                          named_sides(other, "hand") >= named_sides(picked, "hand");
+  return named_sides(other, "leg") >= 2 && keeps_arms ? other_shape : chosen;
 }
 
 /** Shape Auto: the rules, then the center line pick. */
@@ -2935,6 +3008,16 @@ static RigResult analyse_rig_auto(const AnalysisInput &in,
       else if (ends_limbs <= ends_thinned && !loses_parts) {
         chosen = Shape::Limbs;
       }
+    }
+  }
+  if (!probes.stopped() && in.figure_of_parts && !blocks_only && chosen != Shape::Blocks &&
+      chosen != Shape::Pieces)
+  {
+    const Shape with_legs = legs_for_parts(chosen, probes);
+    if (with_legs != chosen) {
+      /* The line of the rule that was overruled would not fit. */
+      chosen = with_legs;
+      pick.rule = AutoRule::None;
     }
   }
   if (probes.stopped()) {

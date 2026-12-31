@@ -145,11 +145,14 @@ const Object *find_invalid_input(const Depsgraph &depsgraph, Span<Object *> obje
  * Read the evaluated meshes, so modifiers count. Objects without a mesh get an empty range.
  * \a reference is the object whose axes the analysis frame takes (the active object; the
  * first one when it is null or not in \a objects).
+ * \a weld_objects: the objects are parts of one model, `object_offsets` has one range for all of
+ * them and vertices that lie on each other are merged across objects.
  * The only step that reads scene data, everything after it works on plain arrays.
  */
 GatheredMesh gather_meshes(const Depsgraph &depsgraph,
                            Span<Object *> objects,
-                           const Object *reference);
+                           const Object *reference,
+                           bool weld_objects = false);
 
 /**
  * BFA - same mesh, same rig (#7373): the turn of an object matrix (scale and shear taken out, a

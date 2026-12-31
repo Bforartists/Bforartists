@@ -86995,3 +86995,27 @@ msgstr "Schiacciamento e stiramento: saltato - l'oggetto di scena è troppo picc
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Schiacciamento e stiramento: saltato %s - il modificatore non può essere aggiunto"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Pezzi"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Le mesh selezionate sono pezzi di un unico modello e ricevono un'armatura comune, senza essere unite. Auto lo fa per le mesh che formano una figura"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Oggetti Selezionati: Pezzi - %d mesh analizzate come un unico modello"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Pezzi con un osso ciascuno: %s - i dati mesh condivisi non possono avere pesi propri"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Pezzi con un osso ciascuno: %s - i loro gruppi di vertici con il nome delle ossa vengono mantenuti"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Non legato: %s - non appartiene al modello"

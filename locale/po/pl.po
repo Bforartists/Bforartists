@@ -186089,3 +186089,27 @@ msgstr "Zgniatanie i rozciąganie: pominięto - rekwizyt jest zbyt mały"
 # BFA - machine translated, please review
 msgid "Squash and Stretch: skipped for %s - the modifier cannot be added"
 msgstr "Zgniatanie i rozciąganie: pominięto %s - nie można dodać modyfikatora"
+
+# BFA - machine translated, please review
+msgid "Parts"
+msgstr "Części"
+
+# BFA - machine translated, please review
+msgid "The selected meshes are parts of one model and get one common armature, without joining them. Auto does this for meshes that form one figure"
+msgstr "Zaznaczone siatki są częściami jednego modelu i dostają jedną wspólną armaturę, bez łączenia ich. Automatyczne robi to dla siatek, które tworzą jedną postać"
+
+# BFA - machine translated, please review
+msgid "Selected Objects: Parts - %d meshes analyzed as one model"
+msgstr "Wybrane obiekty: Części - %d siatek przeanalizowano jako jeden model"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - shared mesh data cannot hold weights of its own"
+msgstr "Części z jedną kością każda: %s - współdzielone dane siatki nie mogą mieć własnych wag"
+
+# BFA - machine translated, please review
+msgid "Parts with one bone each: %s - their vertex groups named like the bones are kept"
+msgstr "Części z jedną kością każda: %s - ich grupy wierzchołków nazwane jak kości zostają zachowane"
+
+# BFA - machine translated, please review
+msgid "Not bound: %s - it does not belong to the model"
+msgstr "Nie powiązano: %s - nie należy do modelu"
