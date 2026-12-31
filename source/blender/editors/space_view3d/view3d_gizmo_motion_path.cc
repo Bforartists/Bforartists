@@ -72,6 +72,7 @@
 
 #include "ED_anim_motion_path.hh"
 #include "ED_anim_motion_view.hh"
+#include "ED_screen.hh"
 #include "ED_view3d.hh"
 
 #include "view3d_intern.hh" /* own include */
@@ -286,6 +287,44 @@ int motion_path_test_select(bContext *C, wmGizmo *gz, const int mval[2])
   self.hit = hit;
   /* The number only has to differ between points, a change redraws. */
   return (hit.path % 1024) * 65536 * 8 + (hit.point % 65536) * 8 + int(hit.kind) * 2 + hit.side;
+}
+
+/**
+ * While an animation plays the window manager asks no 3D gizmo (#WM_gizmo_context_check_drawstep),
+ * so a drag on a path point would reach the active tool and move the object. A second gizmo, a 2D
+ * one that only exists during playback, takes the press on the points. It draws nothing, and the
+ * path operators it starts refuse to edit while playing. Handles are not drawn then, not taken.
+ */
+int motion_path_playback_test_select(bContext *C, wmGizmo * /*gz*/, const int mval[2])
+{
+  using namespace ed::motion_view;
+  const std::shared_ptr<const Snapshot> snapshot = snapshot_get();
+  if (!snapshot) {
+    return -1;
+  }
+  const float2 co{float(mval[0]), float(mval[1])};
+  const PickHit hit = pick_path_target(C, CTX_wm_region(C), *snapshot, co);
+  const bool on_line = hit.kind == PickKind::Dot || (hit.kind == PickKind::Key && hit.on_line);
+  if (hit.kind == PickKind::None || hit.kind == PickKind::Handle ||
+      (on_line && tool_uses_any_point(C)))
+  {
+    return -1;
+  }
+  return 0;
+}
+
+void motion_path_playback_draw(const bContext * /*C*/, wmGizmo * /*gz*/) {}
+
+bool motion_path_playback_group_poll(const bContext *C, wmGizmoGroupType * /*gzgt*/)
+{
+  return CTX_wm_view3d(C) && ED_screen_animation_playing(CTX_wm_manager(C)) &&
+         ed::motion_view::path_edit_available(C);
+}
+
+void motion_path_playback_group_setup(const bContext * /*C*/, wmGizmoGroup *gzgroup)
+{
+  wmGizmo *gz = WM_gizmo_new("VIEW3D_GT_motion_path_playback", gzgroup, nullptr);
+  WM_gizmo_set_flag(gz, WM_GIZMO_NO_TOOLTIP, true);
 }
 
 void draw_points(const Span<float3> points, const float size, const float color[4])
@@ -578,6 +617,27 @@ void VIEW3D_GGT_motion_path(wmGizmoGroupType *gzgt)
   gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
   gzgt->poll = motion_path_group_poll;
   gzgt->setup = motion_path_group_setup;
+  gzgt->setup_keymap = motion_path_setup_keymap;
+}
+
+void VIEW3D_GT_motion_path_playback(wmGizmoType *gzt)
+{
+  gzt->idname = "VIEW3D_GT_motion_path_playback";
+  gzt->test_select = motion_path_playback_test_select;
+  gzt->draw = motion_path_playback_draw;
+  gzt->struct_size = sizeof(wmGizmo);
+}
+
+void VIEW3D_GGT_motion_path_playback(wmGizmoGroupType *gzgt)
+{
+  gzgt->name = "Motion Path (Playback)";
+  gzgt->idname = "VIEW3D_GGT_motion_path_playback";
+  /* Not #WM_GIZMOGROUPTYPE_3D: those are off during playback. */
+  gzgt->flag = WM_GIZMOGROUPTYPE_PERSISTENT;
+  gzgt->gzmap_params.spaceid = SPACE_VIEW3D;
+  gzgt->gzmap_params.regionid = RGN_TYPE_WINDOW;
+  gzgt->poll = motion_path_playback_group_poll;
+  gzgt->setup = motion_path_playback_group_setup;
   gzgt->setup_keymap = motion_path_setup_keymap;
 }
 

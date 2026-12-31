@@ -810,7 +810,8 @@ constexpr wmEventType LOCK_FALLBACK_KEYS[3] = {EVT_XKEY, EVT_YKEY, EVT_ZKEY};
  * key for keeps X, Y or Z, with Shift or Alt for the plane. */
 const LockAction *lock_key_pressed(const bContext *C, const wmEvent *event)
 {
-  if (event->val != KM_PRESS || (event->flag & WM_EVENT_IS_REPEAT)) {
+  /* A release too: the user's map can lock on release, #WM_event_match then looks at the value. */
+  if (!ELEM(event->val, KM_PRESS, KM_RELEASE) || (event->flag & WM_EVENT_IS_REPEAT)) {
     return nullptr;
   }
   const wmKeyMap *map = move_modal_map(C);
@@ -822,7 +823,8 @@ const LockAction *lock_key_pressed(const bContext *C, const wmEvent *event)
         return &action;
       }
     }
-    if (items.is_empty() && event->type == LOCK_FALLBACK_KEYS[action.axis] &&
+    if (items.is_empty() && event->val == KM_PRESS &&
+        event->type == LOCK_FALLBACK_KEYS[action.axis] &&
         !(event->modifier & (KM_CTRL | KM_OSKEY)) &&
         action.plane == ((event->modifier & (KM_SHIFT | KM_ALT)) != 0))
     {
@@ -917,6 +919,15 @@ std::string lock_status(const Drag &drag)
                                                   IFACE_("Locked to the global {} plane")) :
                                          (local ? IFACE_("Locked to the local {} axis") :
                                                   IFACE_("Locked to the global {} axis"));
+  /* A bone that only rotates has its tip on a sphere: the lock steers where it aims, it can't
+   * hold the tip on the axis. Don't call that locked. */
+  if (edit_point_aims(*drag.session)) {
+    format = drag.lock_plane ?
+                 (local ? IFACE_("Aiming along the local {} plane, rotation can't stay on it") :
+                          IFACE_("Aiming along the global {} plane, rotation can't stay on it")) :
+                 (local ? IFACE_("Aiming along the local {} axis, rotation can't stay on it") :
+                          IFACE_("Aiming along the global {} axis, rotation can't stay on it"));
+  }
   return fmt::format(fmt::runtime(format),
                      drag.lock_plane ? plane_names[drag.lock_axis] : axis_names[drag.lock_axis]);
 }
@@ -934,6 +945,22 @@ void drag_status(bContext *C, const Drag &drag)
                       IFACE_("Release to confirm, Esc or right mouse to cancel"),
                       IFACE_("Keys are written also with Auto Key off"));
   ED_workspace_status_text(C, text.c_str());
+}
+
+/**
+ * No path edit while an animation plays: the gizmo only takes the press then, so that the active
+ * tool does not move the object (#VIEW3D_GGT_motion_path_playback). True when refused, with the
+ * reason in the report and in the view.
+ */
+bool refused_while_playing(bContext *C, wmOperator *op)
+{
+  if (!ED_screen_animation_playing(CTX_wm_manager(C))) {
+    return false;
+  }
+  const char *reason = TIP_("Stop the playback to edit motion paths");
+  BKE_report(op->reports, RPT_WARNING, reason);
+  edit_refusal_note(C, reason);
+  return true;
 }
 
 wmOperatorStatus edit_exec(bContext *C, wmOperator *op)
@@ -979,6 +1006,9 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   WM_event_drag_start_mval_fl(event, region, press);
   KeyRef ref;
   const PickHit hit = pick_at(C, float2(press), ref);
+  if (hit.kind != PickKind::None && refused_while_playing(C, op)) {
+    return OPERATOR_CANCELLED;
+  }
   const bool shift = event->modifier & KM_SHIFT;
   const bool ctrl = event->modifier & KM_CTRL;
   /* Ctrl+Shift only slides where Alt can't arrive: the keymap says it uses Alt for navigation, or
@@ -1027,6 +1057,10 @@ wmOperatorStatus edit_invoke(bContext *C, wmOperator *op, const wmEvent *event)
   if (!session) {
     /* The drag is swallowed: it was meant for the path. */
     BKE_report(op->reports, RPT_WARNING, error.c_str());
+    /* A path that is locked as a whole says so on hover already. */
+    if (path.editable) {
+      edit_refusal_note(C, error);
+    }
     return OPERATOR_CANCELLED;
   }
   Drag *drag = MEM_new<Drag>(__func__);
@@ -1324,6 +1358,9 @@ void autosave_if_due(bContext *C)
 /** Begin a stroke at \a mval, false with a report when nothing can be brushed. */
 bool stroke_begin(bContext *C, wmOperator *op, Stroke &stroke, const float2 &mval)
 {
+  if (refused_while_playing(C, op)) {
+    return false;
+  }
   if (!path_edit_available(C)) {
     /* Edit Paths can be switched off while the brush waits. */
     BKE_report(op->reports, RPT_WARNING, "No motion path to smooth, check Edit Paths");
@@ -1662,6 +1699,9 @@ wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event
     if (!double_click_point(C, event, ref)) {
       return OPERATOR_PASS_THROUGH;
     }
+    if (refused_while_playing(C, op)) {
+      return OPERATOR_CANCELLED;
+    }
     ref_set(op, ref);
     const wmOperatorStatus status = insert_exec(C, op);
     if (status == OPERATOR_FINISHED) {
@@ -1679,7 +1719,7 @@ wmOperatorStatus insert_invoke(bContext *C, wmOperator *op, const wmEvent *event
     if (hit.kind == PickKind::None) {
       return OPERATOR_PASS_THROUGH;
     }
-    if (hit.kind != PickKind::Dot) {
+    if (hit.kind != PickKind::Dot || refused_while_playing(C, op)) {
       return OPERATOR_CANCELLED;
     }
     ref_set(op, ref);

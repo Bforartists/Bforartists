@@ -420,6 +420,12 @@ struct Runtime {
   std::string pointer_note;
   /** The 3D view the note is about. Only compared, never read: the area can be closed. */
   const ScrArea *pointer_note_area = nullptr;
+  /** See #edit_refusal_note: the reason, its view and when it goes. */
+  std::string refusal_note;
+  const ScrArea *refusal_area = nullptr;
+  double refusal_until = 0.0;
+  /** Given during playback, gone when that stops. */
+  bool refusal_playing = false;
   Counters counters;
 };
 
@@ -774,6 +780,8 @@ void scan_keys(const Object &ob, SubjectState &state)
   if (!adt || !adt->action) {
     return;
   }
+  /* In NLA tweak mode the keys are in the time of the strip, the same mapping as path editing. */
+  const KeyTime time = key_time(ob);
   animrig::foreach_fcurve_in_action_slot(adt->action->wrap(), adt->slot_handle, [&](FCurve &fcu) {
     if (!fcu.rna_path_ptr || !fcu.bezt || fcu.totvert == 0) {
       return;
@@ -814,9 +822,9 @@ void scan_keys(const Object &ob, SubjectState &state)
     info.moves_location |= location;
     info.transform_keys |= transform;
     for (int i = 0; i < fcu.totvert; i++) {
-      /* In NLA tweak mode the keys are in the time of the strip. */
-      const float frame = BKE_nla_tweakedit_remap(adt, fcu.bezt[i].vec[1][0], NLATIME_CONVERT_MAP);
-      if (std::abs(frame - std::round(frame)) < 1e-3f) {
+      const float frame = time.to_scene(fcu.bezt[i].vec[1][0]);
+      /* A key the strip does not play at its frame is not shown, and so never edited. */
+      if (std::abs(frame - std::round(frame)) < 2e-3f && time.plays(frame)) {
         const int whole = int(std::round(frame));
         info.frames.append(whole);
         const BezTriple &bezt = fcu.bezt[i];
@@ -2753,6 +2761,13 @@ std::string pointer_note_at(
 void pointer_note_set(bContext *C, const ScrArea *area, std::string note)
 {
   Runtime &r = runtime();
+  /* A refused drag is often followed by more mouse moves, they must not wipe the reason. The note
+   * on a path that can't be edited at all comes first. */
+  if (note.empty() && area && area == r.refusal_area && time_now() < r.refusal_until &&
+      (!r.refusal_playing || ED_screen_animation_playing(CTX_wm_manager(C))))
+  {
+    note = r.refusal_note;
+  }
   /* The same note in another view has to move there. */
   if (note != r.pointer_note || (!note.empty() && area != r.pointer_note_area)) {
     r.pointer_note = std::move(note);
@@ -3056,11 +3071,19 @@ void tick(bContext *C)
     }
     if (moved_away) {
       hover_miss();
-      if (!r.pointer_note.empty()) {
+      if (!r.pointer_note.empty() && time_now() >= r.refusal_until) {
         r.pointer_note.clear();
         tag_view3d_areas(wm);
       }
     }
+  }
+  /* The reason of a refused drag has had its time, also under a resting mouse. */
+  if (!r.refusal_note.empty() && time_now() >= r.refusal_until) {
+    if (r.pointer_note == r.refusal_note) {
+      r.pointer_note.clear();
+      tag_view3d_areas(wm);
+    }
+    r.refusal_note.clear();
   }
   hover_step(subjects);
   /* Not right after playback started or stopped, that is when the ghosts fade. */
@@ -3231,6 +3254,7 @@ void move_host(wmWindowManager *wm, wmWindow *win)
   hover_ghost_leave();
   r.hover = {};
   r.pointer_note.clear();
+  r.refusal_until = 0.0;
   attach(wm, win);
 }
 
@@ -3266,6 +3290,7 @@ void stop(wmWindowManager *wm)
   clear_ghosts();
   r.notices.clear();
   r.pointer_note.clear();
+  r.refusal_until = 0.0;
   r.signature = 0;
   r.dirty = true;
   publish(nullptr);
@@ -4029,9 +4054,21 @@ bool pick_to_ref(const Snapshot &snapshot, const PickHit &hit, KeyRef &r_ref)
   return true;
 }
 
+void edit_refusal_note(bContext *C, const std::string &reason)
+{
+  Runtime &r = runtime();
+  r.refusal_note = reason;
+  r.refusal_area = CTX_wm_area(C);
+  r.refusal_until = time_now() + 4.0;
+  r.refusal_playing = ED_screen_animation_playing(CTX_wm_manager(C)) != nullptr;
+  pointer_note_set(C, r.refusal_area, reason);
+}
+
 void edit_hold_set(const KeyRef &ref, const std::string &label)
 {
   Runtime &r = runtime();
+  /* A drag that starts has nothing to say about the one before. */
+  r.refusal_until = 0.0;
   r.hold = {true, ref, label};
   r.dirty = true;
 }

@@ -83980,14 +83980,6 @@ msgid "The data is linked from another file"
 msgstr "Os dados são vinculados de outro arquivo"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "Ainda não é possível no modo de ajuste NLA"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "A ação está misturada com faixas NLA"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Há um canal travado"
 
@@ -84666,3 +84658,75 @@ msgstr "{}, {}, {}: travar num eixo, {}, {}, {}: travar num plano"
 # BFA - machine translated, please review
 msgid "Precision Mode"
 msgstr "Modo de precisão"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "Uma trilha NLA em solo esconde estes quadros-chave"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "A faixa NLA em ajuste está silenciada"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "A ação não tem influência"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "Uma faixa NLA reproduz a mesma ação"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "Uma faixa NLA abaixo anima um canal que não tem chaves aqui"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "Uma faixa NLA acima anima um canal que não tem chaves aqui"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "A pilha NLA muda com o tempo, crie chaves neste canal primeiro"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "A pilha NLA esconde estas chaves neste quadro"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "Uma faixa Multiplicar sobre zero não deixa nenhum valor de chave para uma nova pose"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "A faixa em ajuste não reproduz suas chaves neste quadro"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "A ação não toca fora das suas chaves, defina a extrapolação como Manter"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "Uma faixa invertida com Sincronizar comprimento desloca todas as chaves, desative Sincronizar comprimento"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "Mirando pelo plano {} local, a rotação não pode ficar nele"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "Mirando pelo plano {} global, a rotação não pode ficar nele"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "Mirando pelo eixo {} local, a rotação não pode ficar nele"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "Mirando pelo eixo {} global, a rotação não pode ficar nele"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Pare a reprodução para editar os caminhos de movimento"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "A faixa Multiplicar exigiria mudanças de chave muito maiores que a mudança da pose"

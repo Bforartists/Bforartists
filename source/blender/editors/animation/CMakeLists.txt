@@ -47,6 +47,7 @@ set(SRC
   # BFA - Motion View: runtime of the live motion paths and their editing.
   anim_motion_path_edit.cc
   anim_motion_path_intern.hh
+  anim_motion_path_nla.cc
   anim_motion_path_ops.cc
   anim_motion_view.cc
   anim_motion_view_settings.cc

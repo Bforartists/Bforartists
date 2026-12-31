@@ -622,10 +622,9 @@ static Vector<double> adt_signature(const ID *id, bool &r_has_nla)
     sig.append(double(uint32_t(h)));
     sig.append(double(uint32_t(h >> 32)));
   }
-  for (const NlaTrack &track : adt->nla_tracks) {
-    r_has_nla = true;
-    sig.append(double(track.flag));
-    for (const NlaStrip &strip : track.strips) {
+  /* The strips inside meta strips too: muting one changes the pose. */
+  auto strips_sig = [&](const auto &self, const ListBaseT<NlaStrip> &strips) -> void {
+    for (const NlaStrip &strip : strips) {
       sig.append(strip.act ? double(strip.act->id.session_uid) : 0.0);
       sig.append(double(strip.action_slot_handle));
       sig.append(double(strip.influence));
@@ -640,7 +639,13 @@ static Vector<double> adt_signature(const ID *id, bool &r_has_nla)
       sig.append(double(strip.blendmode));
       sig.append(double(strip.extendmode));
       sig.append(double(strip.flag & ~(NLASTRIP_FLAG_SELECT | NLASTRIP_FLAG_ACTIVE)));
+      self(self, strip.strips);
     }
+  };
+  for (const NlaTrack &track : adt->nla_tracks) {
+    r_has_nla = true;
+    sig.append(double(track.flag));
+    strips_sig(strips_sig, track.strips);
   }
   return sig;
 }

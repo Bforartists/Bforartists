@@ -515,6 +515,10 @@ static void view3d_widgets()
   WM_gizmogrouptype_append(VIEW3D_GGT_placement);
 
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_navigate);
+  /* BFA - Motion View: keeps drags on path points from the tools while playing. After the
+   * navigation gizmos, they are 2D too and come first. */
+  WM_gizmotype_append(VIEW3D_GT_motion_path_playback);
+  WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_motion_path_playback);
   WM_gizmotype_append(VIEW3D_GT_navigate_rotate);
   WM_gizmotype_append(VIEW3D_GT_navigate_roll); /* BFA - roll gizmo #6839 */
 }

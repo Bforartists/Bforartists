@@ -185332,14 +185332,6 @@ msgid "The data is linked from another file"
 msgstr "Dữ liệu được liên kết từ tệp khác"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "Chưa thể thực hiện trong chế độ tinh chỉnh NLA"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "Hành động được trộn với các dải NLA"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Một kênh đang bị khóa"
 
@@ -186002,3 +185994,75 @@ msgstr "Khóa vào trục {} toàn cục"
 # BFA - machine translated, please review
 msgid "{}, {}, {}: lock to an axis, {}, {}, {}: lock to a plane"
 msgstr "{}, {}, {}: khóa theo một trục, {}, {}, {}: khóa theo một mặt phẳng"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "Một rãnh NLA đang solo che các khung khóa này"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "Dải NLA đang chỉnh bị tắt tiếng"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "Hành động không có ảnh hưởng"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "Một dải NLA phát cùng hành động"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "Một dải NLA bên dưới làm động một kênh không có khóa ở đây"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "Một dải NLA bên trên làm động một kênh không có khóa ở đây"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "Ngăn xếp NLA thay đổi theo thời gian, hãy đặt khóa cho kênh này trước"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "Ngăn xếp NLA che các khóa này ở khung hình này"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "Dải Nhân trên giá trị không không để lại giá trị khóa cho tư thế mới"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "Dải đang chỉnh không phát các khóa của nó ở khung hình này"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "Hành động không phát ngoài các khóa của nó, hãy đặt ngoại suy thành Giữ"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "Dải đảo ngược có Đồng Bộ Độ Dài làm dịch mọi khóa, hãy tắt Đồng Bộ Độ Dài"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "Đang ngắm dọc mặt phẳng {} cục bộ, phép xoay không thể nằm trên đó"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "Đang ngắm dọc mặt phẳng {} toàn cục, phép xoay không thể nằm trên đó"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "Đang ngắm dọc trục {} cục bộ, phép xoay không thể nằm trên đó"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "Đang ngắm dọc trục {} toàn cục, phép xoay không thể nằm trên đó"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Hãy dừng phát lại để chỉnh sửa đường chuyển động"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "Dải Nhân sẽ cần thay đổi khóa lớn hơn nhiều so với thay đổi tư thế"

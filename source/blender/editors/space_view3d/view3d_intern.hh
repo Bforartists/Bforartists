@@ -220,6 +220,8 @@ extern "C" const char *view3d_context_dir[]; /* doc access */
 /* BFA - Motion View: the gizmo of the editable motion paths, `view3d_gizmo_motion_path.cc`. */
 void VIEW3D_GT_motion_path(wmGizmoType *gzt);
 void VIEW3D_GGT_motion_path(wmGizmoGroupType *gzgt);
+void VIEW3D_GT_motion_path_playback(wmGizmoType *gzt);
+void VIEW3D_GGT_motion_path_playback(wmGizmoGroupType *gzgt);
 
 void VIEW3D_GGT_light_spot(wmGizmoGroupType *gzgt);
 void VIEW3D_GGT_light_point(wmGizmoGroupType *gzgt);

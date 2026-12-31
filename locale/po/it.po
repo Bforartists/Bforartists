@@ -86202,14 +86202,6 @@ msgid "The data is linked from another file"
 msgstr "I dati sono collegati da un altro file"
 
 # BFA - machine translated, please review
-msgid "Not possible in NLA tweak mode yet"
-msgstr "Non ancora possibile in modalità di ritocco NLA"
-
-# BFA - machine translated, please review
-msgid "The Action is mixed with NLA strips"
-msgstr "L'azione è mescolata con strisce NLA"
-
-# BFA - machine translated, please review
 msgid "A channel is locked"
 msgstr "Un canale è bloccato"
 
@@ -86888,3 +86880,75 @@ msgstr "{}, {}, {}: vincola a un asse, {}, {}, {}: vincola a un piano"
 # BFA - machine translated, please review
 msgid "Precision Mode"
 msgstr "Modalità di precisione"
+
+# BFA - machine translated, please review
+msgid "A soloed NLA track hides these keys"
+msgstr "Una traccia NLA in solo nasconde questi keyframe"
+
+# BFA - machine translated, please review
+msgid "The tweaked NLA strip is muted"
+msgstr "La striscia NLA in modifica è silenziata"
+
+# BFA - machine translated, please review
+msgid "The Action has no influence"
+msgstr "L'azione non ha influenza"
+
+# BFA - machine translated, please review
+msgid "An NLA strip plays the same Action"
+msgstr "Una striscia NLA riproduce la stessa azione"
+
+# BFA - machine translated, please review
+msgid "An NLA strip below animates a channel that has no keys here"
+msgstr "Una striscia NLA sottostante anima un canale che qui non ha keyframe"
+
+# BFA - machine translated, please review
+msgid "An NLA strip above animates a channel that has no keys here"
+msgstr "Una striscia NLA sovrastante anima un canale che qui non ha keyframe"
+
+# BFA - machine translated, please review
+msgid "The NLA stack changes over time, key this channel first"
+msgstr "La pila NLA cambia nel tempo, inserisci prima keyframe in questo canale"
+
+# BFA - machine translated, please review
+msgid "The NLA stack hides these keys at this frame"
+msgstr "La pila NLA nasconde questi keyframe in questo fotogramma"
+
+# BFA - machine translated, please review
+msgid "A Multiply strip over zero leaves no key value for a new pose"
+msgstr "Una striscia Moltiplica sopra zero non lascia alcun valore di keyframe per una nuova posa"
+
+# BFA - machine translated, please review
+msgid "The tweaked strip does not play its keys at this frame"
+msgstr "La striscia in modifica non riproduce i suoi keyframe in questo fotogramma"
+
+# BFA - machine translated, please review
+msgid "The Action does not play outside of its keys, set its extrapolation to Hold"
+msgstr "L'azione non viene riprodotta fuori dai suoi keyframe, imposta l'estrapolazione su Mantieni"
+
+# BFA - machine translated, please review
+msgid "A reversed strip with Sync Length shifts all keys, switch Sync Length off"
+msgstr "Una striscia invertita con Sincronizza lunghezza sposta tutti i keyframe, disattiva Sincronizza lunghezza"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} plane, rotation can't stay on it"
+msgstr "Mira lungo il piano {} locale, la rotazione non può restarci"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} plane, rotation can't stay on it"
+msgstr "Mira lungo il piano {} globale, la rotazione non può restarci"
+
+# BFA - machine translated, please review
+msgid "Aiming along the local {} axis, rotation can't stay on it"
+msgstr "Mira lungo l'asse {} locale, la rotazione non può restarci"
+
+# BFA - machine translated, please review
+msgid "Aiming along the global {} axis, rotation can't stay on it"
+msgstr "Mira lungo l'asse {} globale, la rotazione non può restarci"
+
+# BFA - machine translated, please review
+msgid "Stop the playback to edit motion paths"
+msgstr "Ferma la riproduzione per modificare i percorsi di movimento"
+
+# BFA - machine translated, please review
+msgid "The Multiply strip would need much larger key changes than the pose change"
+msgstr "La striscia Moltiplica richiederebbe modifiche dei keyframe molto maggiori della modifica della posa"
