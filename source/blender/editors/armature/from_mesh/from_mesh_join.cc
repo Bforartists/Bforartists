@@ -510,15 +510,41 @@ Vector<int> find_body_parts(const Span<PartCandidate> candidates, const int acti
 }
 
 std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
-                                                   const RigResult &rig)
+                                                   const RigResult &rig,
+                                                   const Span<bool> left_out)
 {
-  const int verts_num = gathered.positions.size();
-  if (verts_num == 0 || gathered.tris.is_empty()) {
+  /* The vertices that are solved: all, or those an object that is not left out has a share in. */
+  const int all_num = gathered.positions.size();
+  Vector<bool> wanted(all_num, left_out.is_empty());
+  for (const int object : left_out.index_range()) {
+    if (!left_out[object]) {
+      const IndexRange sources = IndexRange::from_begin_end(gathered.source_offsets[object],
+                                                            gathered.source_offsets[object + 1]);
+      for (const int i : gathered.source_to_analysis.as_span().slice(sources)) {
+        wanted[i] = true;
+      }
+    }
+  }
+  Vector<int> vertices, index_of(all_num, -1);
+  for (const int i : IndexRange(all_num)) {
+    if (wanted[i]) {
+      index_of[i] = vertices.size();
+      vertices.append(i);
+    }
+  }
+  Vector<int3> tris;
+  for (const int3 &tri : gathered.tris) {
+    if (wanted[tri.x] && wanted[tri.y] && wanted[tri.z]) {
+      tris.append(int3(index_of[tri.x], index_of[tri.y], index_of[tri.z]));
+    }
+  }
+  const int verts_num = vertices.size();
+  if (verts_num == 0 || tris.is_empty()) {
     return std::nullopt;
   }
   Array<float3> world(verts_num);
   for (const int i : IndexRange(verts_num)) {
-    world[i] = gathered.frame.point_to_world(gathered.positions[i]);
+    world[i] = gathered.frame.point_to_world(gathered.positions[vertices[i]]);
   }
   /* As #HeatNearOrigin of the single mesh: far from the origin the solver's rays fail, and a
    * small mesh has triangles it takes for empty. */
@@ -530,7 +556,7 @@ std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
   }
 
   auto solve = [&](const float scale) -> std::optional<VertexWeights> {
-    Mesh *mesh = BKE_mesh_new_nomain(verts_num, 0, gathered.tris.size(), gathered.tris.size() * 3);
+    Mesh *mesh = BKE_mesh_new_nomain(verts_num, 0, tris.size(), tris.size() * 3);
     Array<float3> verts(verts_num);
     for (const int i : IndexRange(verts_num)) {
       verts[i] = (world[i] - offset) * scale;
@@ -538,10 +564,10 @@ std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
     mesh->vert_positions_for_write().copy_from(verts);
     MutableSpan<int> face_offsets = mesh->face_offsets_for_write();
     MutableSpan<int> corner_verts = mesh->corner_verts_for_write();
-    for (const int f : gathered.tris.index_range()) {
+    for (const int f : tris.index_range()) {
       face_offsets[f] = 3 * f;
       for (int k = 0; k < 3; k++) {
-        corner_verts[3 * f + k] = gathered.tris[f][k];
+        corner_verts[3 * f + k] = tris[f][k];
       }
     }
     bke::mesh_calc_edges(*mesh, false, false);
@@ -579,8 +605,8 @@ std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
       const Span<MDeformVert> solved = mesh->deform_verts();
       if (error == nullptr && solved.size() == verts_num) {
         out.emplace();
-        out->bone = Array<int4>(verts_num, int4(-1));
-        out->weight = Array<float4>(verts_num, float4(0.0f));
+        out->bone = Array<int4>(all_num, int4(-1));
+        out->weight = Array<float4>(all_num, float4(0.0f));
         for (const int i : IndexRange(verts_num)) {
           Vector<std::pair<float, int>> influences;
           for (const MDeformWeight &dw : Span(solved[i].dw, solved[i].totweight)) {
@@ -601,8 +627,8 @@ std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
             break;
           }
           for (const int k : IndexRange(count)) {
-            out->bone[i][k] = influences[k].second;
-            out->weight[i][k] = -influences[k].first / sum;
+            out->bone[vertices[i]][k] = influences[k].second;
+            out->weight[vertices[i]][k] = -influences[k].first / sum;
           }
         }
       }

@@ -47,8 +47,11 @@ Vector<int> find_body_parts(Span<PartCandidate> candidates, int active);
  * Bone heat over the merged surface of all parts, one result per analysis vertex, so that two
  * parts that meet get the same weights where they meet. Nothing when the solver failed
  * or did not reach a vertex.
+ * \a left_out has a flag per object: the surface is solved without those, and what belongs to them
+ * alone gets no weights.
  */
 std::optional<VertexWeights> heat_weights_of_parts(const GatheredMesh &gathered,
-                                                   const RigResult &rig);
+                                                   const RigResult &rig,
+                                                   Span<bool> left_out = {});
 
 }  // namespace blender::ed::armature::from_mesh

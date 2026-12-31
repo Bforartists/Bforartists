@@ -132,6 +132,7 @@
 #include "from_mesh_join.hh"
 #include "from_mesh_mouth.hh"
 #include "from_mesh_parent.hh"
+#include "from_mesh_part_bones.hh"
 #include "from_mesh_parts.hh"
 #include "from_mesh_progress_panel.hh"
 /* BFA - the shared Remove also takes away rigs of Armature from Selection (#7381). */
@@ -556,8 +557,9 @@ static Object *usable_old_parent(Scene *scene, const Object *ob, Object *parent)
  * version that did not store the parent.
  *
  * BFA - "Selected Objects" (#7373): \a restoring holds the objects this Remove gives back. When
- * the old parent is one of them it is not where it was yet, so the stored values are not compared.
- * A prop hangs on a bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
+ * the old parent is one of them, or hangs below one (a finger bone the run left alone, on one that
+ * is posed), it is not where it was yet, so the stored values are not compared. A prop hangs on a
+ * bone: it is compared with the bone at REST, a posed rig leaves nothing posed.
  */
 static bool restore_parent(Depsgraph *depsgraph,
                            Scene *scene,
@@ -589,8 +591,10 @@ static bool restore_parent(Depsgraph *depsgraph,
     }
   }
   const float4x4 world = rig_matrix * float4x4(ob->parentinv) * basis;
-  const bool parent_restored_too = restoring != nullptr && old.parent != nullptr &&
-                                   restoring->contains(old.parent);
+  bool parent_restored_too = false;
+  for (const Object *above = old.parent; above != nullptr; above = above->parent) {
+    parent_restored_too |= restoring != nullptr && restoring->contains(above);
+  }
   apply_record(*ob, old);
   float4x4 old_parent_matrix = float4x4::identity();
   if (ob->parent != nullptr) {
@@ -2965,14 +2969,39 @@ static int most_voted_bone(const Span<BoneSpec> bones, const Span<int> votes, co
   return found;
 }
 
+/** BFA - models made of many objects (#7373): the main one of \a body and \a others, by the
+ * rule of #part_order. */
+static const Object &main_part(const Depsgraph &depsgraph,
+                               const Object *body,
+                               Span<const Object *> others)
+{
+  Vector<const Object *> objects = {body};
+  objects.extend(others);
+  Vector<FollowShape> shapes(objects.size());
+  Vector<PartCandidate> candidates;
+  Vector<int> all;
+  for (const int i : objects.index_range()) {
+    ed::armature::from_selection::read_shape(
+        *DEG_get_evaluated(&depsgraph, objects[i]), shapes[i].points, shapes[i].tris);
+    candidates.append({objects[i]->id.name + 2, &shapes[i]});
+    all.append(i);
+  }
+  return *objects[part_order(candidates, all).first()];
+}
+
 /**
  * BFA - models made of many objects (#7373): the meshes that are rigged together with the active
  * one \a body, the main part first. Only \a body when the other selected objects follow it as
  * clothes and props. Only meshes that can take weights of their own, or hang on one bone, are
  * parts; all others are left to the followers, which say why they stay unbound.
+ * \a r_figure: the shapes show a figure (see #find_body_parts), also asked with "Parts".
  */
-static Vector<Object *> model_parts(
-    Main &bmain, Depsgraph *depsgraph, Object *body, Span<Object *> others, const FollowMode mode)
+static Vector<Object *> model_parts(Main &bmain,
+                                    Depsgraph *depsgraph,
+                                    Object *body,
+                                    Span<Object *> others,
+                                    const FollowMode mode,
+                                    bool *r_figure = nullptr)
 {
   Vector<Object *> objects = {body};
   if (!ELEM(mode, FollowMode::Auto, FollowMode::Parts) || others.is_empty() ||
@@ -3023,6 +3052,10 @@ static Vector<Object *> model_parts(
                                                         find_body_parts(candidates, 0);
   if (parts.size() < 2) {
     return objects;
+  }
+  if (r_figure != nullptr) {
+    /* Without the active object, "Parts" must give the same rig whichever one was clicked. */
+    *r_figure = mode == FollowMode::Auto || !find_body_parts(candidates, -1).is_empty();
   }
   objects.clear();
   for (const int i : parts) {
@@ -3231,9 +3264,14 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const Object *active_at_start = active;
   /* BFA - models made of many objects (#7373): the parts are analyzed as one shape, `body` is the
    * main one from here on. Shape Prop has its own rule for the objects of a thing. */
+  bool figure_of_parts = false;
   if (options.shape != Shape::Prop) {
-    meshes = model_parts(
-        *bmain, depsgraph, body, others, FollowMode(RNA_enum_get(op->ptr, "selected_objects")));
+    meshes = model_parts(*bmain,
+                         depsgraph,
+                         body,
+                         others,
+                         FollowMode(RNA_enum_get(op->ptr, "selected_objects")),
+                         &figure_of_parts);
   }
   const bool parts_of_model = meshes.size() > 1;
   if (error != nullptr && !parts_of_model) {
@@ -3412,6 +3450,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   }
   input.others = {other_positions, other_tris};
+  input.figure_of_parts = parts_of_model && figure_of_parts;
 
   /* Esc: the analysis runs inside this callback and never returns to the main loop, so the
    * window system's events are read from the progress callback (at most every EscPoll interval).
@@ -3452,6 +3491,20 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   if (!rig.finished || rig.bones.is_empty()) {
     BKE_report(op->reports, RPT_ERROR, RPT_("No center line found in the active mesh"));
     return cancel();
+  }
+  /* BFA - models made of many objects (#7373): parts that share mesh data are stiff, they cannot
+   * have weights of their own. */
+  Vector<bool> shared_data(meshes.size(), false);
+  for (const int i : meshes.index_range()) {
+    shared_data[i] = parts_of_model && ID_REAL_USERS(static_cast<const ID *>(meshes[i]->data)) > 1;
+  }
+  /* The rigs with one bone per piece or block (they have `vertex_bone`) fit the parts already. */
+  if (input.figure_of_parts && rig.vertex_bone.is_empty()) {
+    Vector<ModelPart> parts;
+    for (const int i : meshes.index_range()) {
+      parts.append({world_vertices(*meshes[i]), shared_data[i]});
+    }
+    fit_bones_to_parts(rig.bones, parts);
   }
   make_bone_names_fit(rig.bones);
   RNA_boolean_set(op->ptr, "used_pieces", rig.method == "PIECES");
@@ -3754,7 +3807,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   params.show_in_front = in_front;
   params.display_type = display_type;
   char armature_name[MAX_ID_NAME];
-  BLI_snprintf(armature_name, sizeof(armature_name), "%s Rig", body->id.name + 2);
+  /* BFA - models made of many objects (#7373): the name of the main part, whichever object was
+   * clicked last. `body` is it already for parts of one model, not for a Prop of several. */
+  const Object *named_after = prop_parts.is_empty() ? body :
+                                                      &main_part(*depsgraph, body, prop_parts);
+  BLI_snprintf(armature_name, sizeof(armature_name), "%s Rig", named_after->id.name + 2);
   Object *armature = build_armature_object(
       *bmain, *scene, *view_layer, armature_name, object_to_world, rig.bones, params);
   tag_rig(*id_cast<bArmature *>(armature->data));
@@ -3992,6 +4049,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     else if (weight_mode == WeightMode::Automatic && parts_of_model) {
       if (!parts_heat) {
         parts_heat = heat_weights_of_parts(gathered, rig);
+        if (!*parts_heat && shared_data.contains(true)) {
+          /* The stiff parts take one bone and no weights: without them the solver has less that
+           * can fail. It weights the skin of the realistic figure, which else was Smooth. */
+          parts_heat = heat_weights_of_parts(gathered, rig, shared_data);
+        }
       }
       if (*parts_heat) {
         const VertexWeights &heat = **parts_heat;
@@ -4122,8 +4184,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   Vector<Object *> bound_parts;
   for (const int index : meshes.index_range()) {
     Object *ob = meshes[index];
-    const bool shared = parts_of_model && ID_REAL_USERS(static_cast<const ID *>(ob->data)) > 1;
-    if (shared || clashing.contains(ob)) {
+    if (shared_data[index] || clashing.contains(ob)) {
       stiff_parts.append(index);
     }
     else {
