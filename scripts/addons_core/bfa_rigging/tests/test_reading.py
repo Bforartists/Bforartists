@@ -296,8 +296,7 @@ def size_at(cache, point):
 @section
 def two_bodies():
     """two full-size bodies in one object: each limb is read at its own body's size"""
-    # A mesh of two pieces is read through a proxy, and a leg read through one moves by some centimetres with the place
-    # of the body in the remesh's grid: each leg is compared with one body alone, standing at the same place
+    # two clean bodies are read as each is alone: each leg is compared with one body standing at the same place
     legs = {}
     for x in (0.0, 2.0):
         body, _dg, _cache = scene_parts()
@@ -305,7 +304,7 @@ def two_bodies():
         body.data.update()
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
-        one = limb.LimbCache(dg, body, proxy="always")
+        one = limb.LimbCache(dg, body)
         for side, sg in SIDES:
             point = Vector((x, 0.0, 0.0)) + between(ref("hip", sg), ref("knee", sg))
             legs[x, side] = find(one, dg, point, part="leg")
@@ -335,7 +334,98 @@ def two_bodies():
             if check(name + ": found", r["ok"], reason=r["reason"]):
                 alone = joints_of(legs[x, side])
                 off = {n: round((p - alone[n]).length * 1000) for n, p in joints_of(r).items()}
-                check(name + ": as on one body", max(off.values()) <= 25, mm=off)
+                check(name + ": as on one body", max(off.values()) <= TOL_PINNED * 1000, mm=off)
+
+
+def reshaped(change, copies=()):
+    """joined, then change(bm) on the mesh"""
+    body, _dg, _cache = joined(copies=copies)
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    change(bm)
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    return body, dg, limb.LimbCache(dg, body)
+
+
+@section
+def several_bodies_as_each_alone():
+    """a limb of a clean body reads the same whatever stands beside it in the object: the share of the mesh a patch may
+    take, the length of the steps along the limb and the start of the rays are those of its own body"""
+    spots = [("arm", (s * x, 0.0, 1.405)) for s in (1, -1) for x in (0.3, 0.45, 0.6, 0.72, 0.76, 0.79, 0.82)]
+    spots += [("leg", (s * 0.1, 0.0, z)) for s in (1, -1) for z in (0.05, 0.3, 0.6)]
+    crate = [((1.3, -0.5, 0.0), (2.3, 0.5, 1.0))]
+    for tag, x, size, kw in (("a large body beside a small one", 0.0, 1.0, dict(copies=[(1.7, 0.0, 0.6)])),
+                             ("a small body beside a large one", 1.7, 0.6, dict(copies=[(1.7, 0.0, 0.6)])),
+                             ("two alike", 2.0, 1.0, dict(copies=[(2.0, 0.0, 1.0)])),
+                             ("a body beside a crate", 0.0, 1.0, dict(pieces=crate))):
+        place = Matrix.Translation((x, 0.0, 0.0)) @ Matrix.Scale(size, 4)
+        got = []
+        for alone in (True, False):
+            body, dg, cache = joined(**({} if alone else kw))
+            if alone:
+                body.data.transform(place)
+                body.data.update()
+                bpy.context.view_layer.update()
+                dg = bpy.context.evaluated_depsgraph_get()
+                cache = limb.LimbCache(dg, body)
+            got.append([find(cache, dg, place @ Vector(at), part=kind) for kind, at in spots])
+        off = [max([(p - q).length * 1000 for p, q in zip(joints_of(a).values(), joints_of(b).values())], default=0.0)
+               if a["ok"] == b["ok"] else 9999.0 for a, b in zip(*got)]
+        check(tag + ": every spot reads as on that body alone", max(off) <= TOL_PINNED * 1000 and got[0][0]["ok"],
+              mm=[round(o, 1) for o in off])
+
+
+@section
+def shells_that_are_no_clean_bodies():
+    """arms cut off a body look like bodies by their many finger vertices, and a body turned inside out like a clean
+    one: both are read through a proxy"""
+    def arms(bm):
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if abs(v.co.x) < 0.25], context='VERTS')
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+
+    _body, dg, cache = reshaped(arms)
+    check("two cut off arms: no bodies", cache.is_proxy and not cache.bodies, bodies=cache.bodies)
+    for side, sg in SIDES:
+        st = kit.state(kit.definition("arm"), "arm", Vector((sg * 0.5, -5.0, 1.41)), Vector((0.0, 1.0, 0.0)), sockets=[])
+        xs = [sg * p.x for _n, p, _s in st["tube"]["joints"]]
+        check("two cut off arms, %s: one arm is read, not both" % side, st["kind"] == "ok" and min(xs) > 0.2, x=xs)
+
+    def inside_out(bm):
+        bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.calc_center_median().x > 1.0])
+
+    _body, dg, cache = reshaped(inside_out, copies=[(2.0, 0.0, 1.0)])
+    for x in (0.0, 2.0):
+        h = seed(dg, Vector((x, 0.0, 1.2)))
+        cache.reset()
+        r = limb.find_trunk(cache, h["face"], h["location"])
+        check("the second body inside out: the trunk at %.0f is found" % x, r["ok"], reason=r["reason"])
+
+
+@section
+def several_bodies_are_kept():
+    """the reading of several clean bodies is kept from drag to drag and made again when any vertex or edge changed"""
+    body, dg, _cache = joined(copies=[(2.0, 0.0, 1.0)])
+    kit.forget()
+    first = drop.get_cache(dg, body)
+
+    def next_drag():
+        # what the end of a drag and the start of the next do to the caches
+        window = drop.DropSession()
+        window.begin(None)
+        window.end()
+        drop._verified.clear()
+        return drop.get_cache(bpy.context.evaluated_depsgraph_get(), body)
+
+    check("two clean bodies: read on the mesh, kept", not first.is_proxy and next_drag() is first)
+    body.data.vertices[7].co.x += 0.001
+    body.data.update()
+    bpy.context.view_layer.update()
+    second = next_drag()
+    check("one vertex moved by a millimetre: read again", second is not first and next_drag() is second)
 
 
 @section

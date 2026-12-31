@@ -275,12 +275,31 @@ def _bodies(co, world, edges):
     return body_of_piece[of], [np.isin(of, g) for g in bodies]
 
 
+def _clean_bodies(me, turn, shells):
+    """the vertices of the largest body when every shell of the mesh data looks like a body of its own (two or more
+    clean bodies in one object) with its faces turned outwards, else 0. `turn` takes its places to the sizes and the up
+    axis _bodies asks for"""
+    co, tri = P.read_mesh_arrays(me)
+    ed = np.empty(len(me.edges) * 2, np.int32)
+    me.edges.foreach_get("vertices", ed)
+    found = _bodies(co, co @ turn.T, ed.reshape(-1, 2))
+    if found is None or len(found[1]) != shells:
+        return 0
+    # a body turned inside out (one mirrored by a negative scale, then joined) has its inward rays leave it; a proxy
+    # does not care. The volume a closed surface encloses is negative then
+    volume = np.einsum("ij,ij->i", co[tri[:, 0]], np.cross(co[tri[:, 1]], co[tri[:, 2]]))
+    if any(volume[m[tri[:, 0]]].sum() <= 0.0 for m in found[1]):
+        return 0
+    return max(int(m.sum()) for m in found[1])
+
+
 class LimbCache:
     """
     Per target mesh (evaluated, made at the first search). Local space arrays; `M` takes local to world.
-    The arrays are those of a PROXY (proxy.py) when the mesh is dense (above proxy.PROXY_MIN_VERTS) or messy (open edges
-    or more than one shell), or when proxy="always"; with proxy="never" they are those of the mesh itself. With a proxy
-    the cursor's hit point is mapped to the nearest proxy face (nearest_face) and everything else is the same code.
+    The arrays are those of a PROXY (proxy.py) when the mesh is dense (a body above proxy.PROXY_MIN_VERTS) or messy
+    (open edges, or shells that are not each a clean body of its own), or when proxy="always"; with proxy="never" they
+    are those of the mesh itself. With a proxy the cursor's hit point is mapped to the nearest proxy face (nearest_face)
+    and everything else is the same code.
     """
 
     def __init__(self, depsgraph, obj, proxy="auto"):
@@ -296,11 +315,21 @@ class LimbCache:
             self.real_nv = len(me.vertices)
             if not self.real_nv:
                 raise RuntimeError(rpt_("the mesh has no vertices: there is nothing to measure"))
-            use = proxy == "always" or (proxy == "auto" and self.real_nv > P.PROXY_MIN_VERTS)
+            # dense is said of one body: several clean ones may hold more vertices together
+            use = proxy == "always" or (proxy == "auto" and self.real_nv > P.PROXY_MIN_VERTS * MAX_PROXY_BODIES)
+            clean = 0          # the number of bodies, where each seems to be a clean one
             if proxy == "auto" and not use:
                 self.health = P.mesh_health(me)             # (edges not shared by two faces, shells)
-                use = self.health[0] > 0 or self.health[1] > 1
-            self.is_proxy = bool(use)
+                # several clean bodies are not a messy mesh: each is read as it is alone. Through a proxy the fingers,
+                # thinner than its voxels, fall out of the arm's patch and the bind leaves them behind
+                open_edges, shells = self.health
+                largest = _clean_bodies(me, M3 / self.scale, shells) if not open_edges and shells > 1 else 0
+                use = (open_edges > 0 or (shells > 1 and not largest)
+                       or (largest or self.real_nv) > P.PROXY_MIN_VERTS)
+                clean = shells if largest and not use else 0
+            # The vertices of a mesh are not spread evenly: cut off arms look like bodies there, for the many vertices
+            # of their fingers. The even surface of a proxy tells, so one is made for several clean bodies too
+            self.is_proxy = bool(use or clean)
             if not use:
                 nv = self.real_nv
                 co = np.empty(nv * 3, np.float32)
@@ -320,6 +349,7 @@ class LimbCache:
                 tp = np.empty(nt, np.int32)
                 me.loop_triangles.foreach_get("polygon_index", tp)
                 tri = tv.reshape(nt, 3)
+                real = co, nrm, tri, tp, ed
         finally:
             ev.to_mesh_clear()
         self.proxy_info = None
@@ -354,6 +384,9 @@ class LimbCache:
             self.proxy_info = dict(verts=len(co), tris=nt, voxel=pr["voxel"], ms=pr["ms"], ms_remesh=pr["ms_remesh"],
                                    ms_snap=pr["ms_snap"], snapped=pr["snapped"],
                                    real_verts=self.real_nv, health=self.health)
+            if clean and found is not None and len(found[1]) == clean:
+                self.is_proxy, self.proxy_info = False, None
+                co, nrm, tri, tp, ed = real
         self.co, self.nrm, self.tri, self.tri_poly, self.edges = co, nrm, tri, tp, ed
         nv = len(co)
         self.co, self.nrm = co, nrm
@@ -386,12 +419,21 @@ class LimbCache:
         self.size_scale = _size_of(ext)
         self.xmid = float(np.median(self.co[:, 0]))
         self.body_of, self.bodies = None, ()
+        self.spread = [(nv, float(np.median(self.elen)))]
         if not self.is_proxy:           # a proxy was asked above
             found = _bodies(self.co, self.co @ (M3 / self.scale).T, self.edges)
         if found is not None:
             self.body_of, masks = found
             self.bodies = [(_size_of(float(np.ptp(self.co[m], axis=0).max()) * self.scale),
                             float(np.median(self.co[m, 0]))) for m in masks]
+            if clean and not self.is_proxy:
+                # each body is measured as it is alone: not by the vertices of all, the edges of another, nor by how far
+                # apart they stand
+                self.spread = [(int(m.sum()), float(np.median(self.elen[m[a]]))) for m in masks]
+                self.eps = EPS_FRAC * max(float(np.linalg.norm(np.ptp(self.co[m], axis=0))) for m in masks)
+        # made with some work and good until the mesh changes: kept from one drag to the next
+        self.kept = self.is_proxy or clean > 0
+        self.bind_proxy = None         # the proxy a dense mesh of several bodies is bound from (drop.prepare_build)
         if self.is_proxy:
             self.precompute()
         self.build_ms = (time.perf_counter() - t0) * 1000.0
@@ -401,6 +443,10 @@ class LimbCache:
         if not self.bodies:
             return self.size_scale, self.xmid
         return self.bodies[self.body_index(world_point) if vert is None else self.body_of[vert]]
+
+    def spread_at(self, vert):
+        """(number of vertices, median edge length) of the surface a patch around a vertex is a part of: its body's"""
+        return self.spread[0 if len(self.spread) == 1 else self.body_of[vert]]
 
     def body_index(self, world_point):
         """which of the mesh's several bodies (index into `bodies`) is nearest a world point"""
@@ -704,7 +750,8 @@ def extend_patch(cache, acc, ring, limit, tries=2, **gk):
         g = grow(cache, seeds, limit, pre=acc, **gk)
         # with a proxy the mesh may be the limb itself (a floating arm): the caller's length check refuses a runaway
         # growth then, not the share of the mesh
-        if (g["acc"] is None or g["capped"] or (g["n"] > MAX_PATCH_FRACTION * cache.nv and not cache.is_proxy)
+        nv = cache.spread_at(seeds[0])[0]
+        if (g["acc"] is None or g["capped"] or (g["n"] > MAX_PATCH_FRACTION * nv and not cache.is_proxy)
                 or g["n"] <= int(acc.sum()) + 3):
             break
         acc, ring, extended = g["acc"], g["rej"], True
@@ -799,7 +846,7 @@ def centre_line(cache, acc, ring):
         return None
     L = float(dv.max())
     # bin width: a few edge lengths, not below 1/50 of the length
-    w = max(L / 50.0, 2.5 * float(np.median(cache.elen)), 1e-6)
+    w = max(L / 50.0, 2.5 * cache.spread_at(valid[0])[1], 1e-6)
     nb = int(L / w) + 1
     bi = np.minimum((dv / w).astype(int), nb - 1)
     pts, rad = [], []
@@ -965,7 +1012,7 @@ def find_limb(cache, seed_poly, seed_point, part="arm", flip=False, max_radius=0
         if g["capped"]:
             out["reason"] = rpt_("mesh too dense for a live search (%d vertices visited)") % g["visited"]
             return _fin(out, cache, n0, t0)
-        if (g["n"] > fs["max_patch_fraction"] * cache.nv
+        if (g["n"] > fs["max_patch_fraction"] * cache.spread_at(sv[0])[0]
                 and (not cache.is_proxy or _extent(cache, g["acc"]) > max_length(max_radius, fs))):
             # a thigh is as thick as the pelvis: with the arm's limits the growth runs over the whole body (the leg
             # has a jump limit of its own, LEG). With a proxy the mesh may BE the limb (a floating arm fused into

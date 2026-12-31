@@ -23,6 +23,7 @@ import base64
 import contextlib
 import glob
 import json
+import math
 import os
 import subprocess
 import sys
@@ -1359,7 +1360,7 @@ def like_alone(tag, made, alone, at, same=True):
         held, want = int((w[at] > 0.001).sum()), int((a[0] > 0.001).sum())
         other = int((np.delete(w, at, axis=0) > 0.001).sum())
         diff = float(np.abs(w[at] - a[0]).mean())
-        # the joints are read through a proxy where there are two bodies: a few vertices more or less
+        # room for a few vertices: the body stands elsewhere in the mesh than the one alone
         ok = abs(held - want) <= 0.1 * want and diff < 0.05 if same else held >= 0.9 * want
         check("%s, %s: as on that body alone" % (tag, name), ok and not other, vertices=held, alone=want,
               difference=round(diff, 4), on_other_bodies=other)
@@ -1480,6 +1481,108 @@ def legs_beside_a_built_spine():
             if free.keys() == beside.keys() else None
         check("%s: both legs of the other body are read as without the spine" % tag,
               len(free) == 2 and off is not None and off < 1.0, mm=off, legs=sorted(beside))
+
+
+def extremity(body, n, places, at, kind, side):
+    """the vertices of a hand (beyond the wrist) or a foot (under the ankle) of the body number `at`"""
+    x, _y, size = places[at]
+    co = np.array([tuple(v.co) for v in body.data.vertices])
+    out = (1.0 if side == "L" else -1.0) * (co[:, 0] - x) / size
+    mine = np.zeros(len(co), bool)
+    mine[at * n:(at + 1) * n] = True
+    return mine & (out > 0.69 if kind == "arm" else (out > 0.0) & (out < 0.3) & (co[:, 2] < 0.09 * size))
+
+
+def left_behind(rig, body, n, places, at, kind, side):
+    """the upper arm or thigh of the body number `at` turned 50 degrees (FK) -> (vertices of its hand or foot more than
+    20 mm off a rigid turn with it, the vertices asked about)"""
+    mine = extremity(body, n, places, at, kind, side)
+    x, y, size = places[at]
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix()
+        if "ik" in pb.keys():
+            pb["ik"] = 0.0
+    rig.update_tag()
+    bpy.context.scene.frame_set(bpy.context.scene.frame_current)
+    bpy.context.view_layer.update()
+    was = kit.points()[body.name]
+    stem = "fk_%s.%s" % ("upper_arm" if kind == "arm" else "thigh", side)
+    pb = min((b for b in rig.pose.bones if b.name.startswith(stem)),
+             key=lambda b: (rig.matrix_world @ b.head - Vector((x, y, b.head.z))).xy.length)
+    head = rig.matrix_world @ pb.head
+    angle = math.radians(-50.0 if side == "L" else 50.0)
+    turn = (Matrix.Translation(head) @ Matrix.Rotation(angle, 4, 'Y' if kind == "arm" else 'X')
+            @ Matrix.Translation(-head))
+    pb.matrix = rig.matrix_world.inverted() @ turn @ rig.matrix_world @ pb.matrix
+    bpy.context.view_layer.update()
+    want = np.array([tuple(turn @ Vector(p)) for p in was[mine]])
+    off = np.linalg.norm(kit.points()[body.name][mine] - want, axis=1)
+    pb.matrix_basis = Matrix()
+    bpy.context.view_layer.update()
+    return int((off > 0.02 * size).sum()), int(mine.sum())
+
+
+def posed_limbs(places, at, spined, level=0):
+    """both arms and legs of the body number `at` built, with a spine on it or none, and posed one after the other ->
+    {limb: left_behind}. level: how often the mesh is subdivided first"""
+    body, n = bodies_at(places)
+    if level:
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        # body by body: the vertices of one stay together
+        parts = []
+        for k in range(len(places)):
+            one = bmesh.new()
+            one.from_mesh(body.data)
+            one.verts.ensure_lookup_table()
+            bmesh.ops.delete(one, geom=[v for v in one.verts if not k * n <= v.index < (k + 1) * n], context='VERTS')
+            for _ in range(level):
+                bmesh.ops.subdivide_edges(one, edges=one.edges[:], cuts=1, use_grid_fill=True, smooth=1.0)
+            parts.append(one)
+        bm.clear()
+        for one in parts:
+            me = bpy.data.meshes.new("one")
+            one.to_mesh(me)
+            one.free()
+            bm.from_mesh(me)
+            bpy.data.meshes.remove(me)
+        bm.to_mesh(body.data)
+        bm.free()
+        body.data.update()
+        bpy.context.view_layer.update()
+        n = len(body.data.vertices) // len(places)
+    kit.new_armature()
+    bpy.context.edit_object.data.use_mirror_x = False
+    if spined:
+        drop_on(places, at, "spine")
+    for kind, side in FOUR:
+        drop_on(places, at, kind, side)
+    kit.build_all()
+    rig = bpy.data.objects[A.ADJ["last_report"]["armature"]]
+    A.end_session(bpy.context)
+    object_mode()
+    return {(kind, side): left_behind(rig, body, n, places, at, kind, side) for kind, side in FOUR}
+
+
+@section
+def hands_and_feet_follow_posed():
+    """two clean bodies in one mesh object are read as each is alone: a posed limb takes its hand or foot along. Read
+    through a proxy, the fingers fell out of the arm's patch and stayed on the hold bone"""
+    layouts = (("2.0 m apart", [(0.0, 0.0, 1.0), (2.0, 0.0, 1.0)], 0),
+               ("0.8 m apart", [(0.0, 0.0, 1.0), (0.8, 0.8, 1.0)], 0),
+               # together more vertices than are read without a proxy, each body less
+               ("dense, 2.0 m apart", [(0.0, 0.0, 1.0), (2.0, 0.0, 1.0)], 2))
+    for tag, places, level in layouts:
+        for spined in (False, True) if not level else (True,):
+            for at in (0, 1):
+                made = posed_limbs(places, at, spined, level)
+                # a body alone without a spine leaves some of its soles on the hold bone: the feet are compared then
+                alone = {} if spined else posed_limbs([places[at]], 0, False)
+                for (kind, side), (off, of) in made.items():
+                    allowed = alone[kind, side][0] if kind == "leg" and not spined else 0
+                    check("%s, body %d, %s, %s %s: %s" % (tag, at, "a spine" if spined else "no spine", kind, side,
+                                                          "the hand follows" if kind == "arm" else "the foot follows"),
+                          off <= allowed and of > 30, off=off, of=of, alone=allowed)
 
 
 # --------------------------------------------------------------------------------------------------------- posing
