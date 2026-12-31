@@ -864,6 +864,7 @@ def draw_asset_properties(layout, context):
 def draw_tool_properties(layout, context):
     wm = context.window_manager
     col = layout.column()
+    col.prop(context.scene, "bfa_rig_preserve_refit_weights")
     col.prop(context.scene, "bfa_rig_snap")
     if context.scene.bfa_rig_snap:          # a checkbox that is off collapses its child
         col.prop(wm, "bfa_rig_adj_snap")
@@ -1076,6 +1077,10 @@ def register():
         name="Snap", default=True,
         description="Snap dragged handles to sockets, joints and the middle of the mesh. "
                     "Ctrl while dragging inverts it")
+    bpy.types.Scene.bfa_rig_preserve_refit_weights = BoolProperty(
+        name="Preserve weights on refit", default=False,
+        description="Keep existing weights when moving joints of already bound assets in place. "
+                    "New assets are still bound as usual")
     wm.bfa_rig_adj_snap = BoolProperty(
         name="To the middle of the mesh", default=True, options={'SKIP_SAVE'},
         description="A new asset's handle dragged over the mesh goes to the middle of it")
@@ -1104,3 +1109,4 @@ def unregister():
     for n in ("bfa_rig_adj_parent", "bfa_rig_adj_skin", "bfa_rig_adj_snap", "bfa_rig_adj_gizmo", "bfa_rig_adj_mode"):
         delattr(wm, n)
     del bpy.types.Scene.bfa_rig_snap
+    del bpy.types.Scene.bfa_rig_preserve_refit_weights

@@ -187297,3 +187297,27 @@ msgstr "Vos assets d’armature : Enregistrer en bibliothèque écrit un .blend 
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "le groupe de sommets %s porte le nom d'un os de %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Conserver les poids lors du réajustement"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Conserver les poids existants lors du déplacement des articulations des actifs déjà liés. Les nouveaux actifs sont toujours liés normalement"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Impossible de conserver les poids : le maillage enregistré n’est plus lié à cette armature"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Impossible de conserver les poids : un os de l’actif est manquant ou renommé"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Impossible de conserver les poids : le réajustement a modifié la correspondance des os"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", poids existants conservés"

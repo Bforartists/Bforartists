@@ -1152,18 +1152,30 @@ def _apply_built(context, rig, todo, fresh):
             coll = rig.data.collections_all[p["coll"]]
             coll["bfa_rigging_flip"] = int(bool(p.get("flip_bend")))          # Flip bend: read by refit.rebuild
             bones = json.loads(coll["bfa_rigging_bones"])
+            skin = bpy.data.objects.get(p.get("mesh") or "") if p["options"]["skin"] else None
+            keep_weights = bool(context.scene.bfa_rig_preserve_refit_weights and p["options"]["skin"])
+            if keep_weights:
+                # This is an in-place refit, not a transfer between different meshes or bone names.
+                if skin is None or skin.type != 'MESH' or not build_part._is_bound(skin, rig):
+                    raise RuntimeError(rpt_("Cannot preserve weights: the recorded mesh is no longer bound to this rig"))
+                mapping = {b.name: b.use_deform for b in rig.data.bones}
+                if any(n not in mapping for n in bones):
+                    raise RuntimeError(rpt_("Cannot preserve weights: an asset bone is missing or renamed"))
             kids = attach.release_children(rig, bones)
             worlds = {o.name: o.matrix_world.copy() for o, _b in kids}
-            skin = bpy.data.objects.get(p.get("mesh") or "") if p["options"]["skin"] else None
-            refused = (attach.bind_refusal(skin) or attach.group_in_the_way(skin, rig)) if skin is not None else None
+            refused = None
+            if skin is not None and not keep_weights:
+                refused = attach.bind_refusal(skin) or attach.group_in_the_way(skin, rig)
             if refused:
                 skin = None
             # the share of every vertex the asset holds, read before the bones move
             held = None
-            if skin is not None and build_part._is_bound(skin, rig):
+            if skin is not None and not keep_weights and build_part._is_bound(skin, rig):
                 names = [b for b in bones if b in rig.data.bones and rig.data.bones[b].use_deform]
                 held = build_part.held_by(skin, rig, names)
             rep = build_part.rebuild_part(rig, coll, p["pos"])
+            if keep_weights and mapping != {b.name: b.use_deform for b in rig.data.bones}:
+                raise RuntimeError(rpt_("Cannot preserve weights: refit changed the bone mapping"))
             attach.reseat_children(rig, kids, worlds)
             if p["options"]["parent"]:
                 # only objects that hang from nothing yet are parented here; pieces already bone-parented to the rig
@@ -1172,7 +1184,7 @@ def _apply_built(context, rig, todo, fresh):
                 meshes = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent is None and o.name in snap]
                 if meshes:
                     attach.parent_objects(rig, rep["deform_bones"], meshes)
-            if skin is not None:
+            if skin is not None and not keep_weights:
                 from . import restore
                 had = {skin.name: restore.rig_weights(rig, skin)}
                 rep["reskin"] = reskin(rig, coll, skin, rep["deform_bones"], p, held)
@@ -1192,6 +1204,8 @@ def _apply_built(context, rig, todo, fresh):
             fresh |= own
             if own & fresh.posed:
                 words[-1] += rpt_(", its pose was cleared")
+            if keep_weights:
+                words[-1] += rpt_(", existing weights kept")
             if refused:
                 words[-1] += rpt_(", the mesh was not weighted again: %s") % refused
     finally:

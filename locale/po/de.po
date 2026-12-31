@@ -78612,3 +78612,27 @@ msgstr "Eigene Skelett-Assets: „In Bibliothek speichern“ schreibt je Asset e
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "die Punktgruppe %s hat den Namen eines Knochens von %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Gewichte beim Anpassen beibehalten"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Bestehende Gewichte beim Verschieben der Gelenke bereits gebundener Assets beibehalten. Neue Assets werden weiterhin wie gewohnt gebunden"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Gewichte können nicht beibehalten werden: Die gespeicherte Masche ist nicht mehr an dieses Rig gebunden"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Gewichte können nicht beibehalten werden: Ein Asset-Knochen fehlt oder wurde umbenannt"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Gewichte können nicht beibehalten werden: Die Anpassung hat die Knochenzuordnung geändert"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", bestehende Gewichte beibehalten"

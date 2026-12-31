@@ -188661,3 +188661,27 @@ msgstr "Twoje zasoby armatury: „Zapisz w bibliotece” zapisuje po jednym .ble
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "grupa wierzchołków %s ma nazwę kości z %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Zachowaj wagi przy dopasowaniu"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Zachowaj istniejące wagi podczas przesuwania stawów już powiązanych zasobów. Nowe zasoby są nadal wiązane jak zwykle"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Nie można zachować wag: zapisana siatka nie jest już powiązana z tym rigiem"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Nie można zachować wag: kość zasobu nie istnieje lub zmieniono jej nazwę"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Nie można zachować wag: dopasowanie zmieniło mapowanie kości"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", istniejące wagi zachowane"

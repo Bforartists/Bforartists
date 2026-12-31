@@ -172132,3 +172132,27 @@ msgstr "내 아마츄어 어셋: 라이브러리에 저장이 어셋마다 .blen
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "버텍스 그룹 %s 의 이름이 %s 의 뼈대와 같습니다"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "재조정 시 웨이트 유지"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "이미 바인딩된 에셋의 관절을 제자리에서 이동할 때 기존 웨이트를 유지합니다. 새 에셋은 평소와 같이 바인딩됩니다"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "웨이트를 유지할 수 없습니다: 기록된 메시가 더 이상 이 리그에 바인딩되어 있지 않습니다"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "웨이트를 유지할 수 없습니다: 에셋의 본이 없거나 이름이 변경되었습니다"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "웨이트를 유지할 수 없습니다: 재조정으로 본 매핑이 변경되었습니다"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", 기존 웨이트 유지됨"

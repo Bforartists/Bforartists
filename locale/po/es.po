@@ -188662,3 +188662,27 @@ msgstr "Tus recursos de esqueleto: Guardar en biblioteca escribe un .blend por r
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "el grupo de vértices %s tiene el nombre de un hueso de %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Conservar pesos al reajustar"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Conservar los pesos existentes al mover las articulaciones de recursos ya vinculados. Los recursos nuevos se siguen vinculando normalmente"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "No se pueden conservar los pesos: la malla registrada ya no está vinculada a este esqueleto"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "No se pueden conservar los pesos: falta un hueso del recurso o se ha renombrado"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "No se pueden conservar los pesos: el reajuste cambió la correspondencia de huesos"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", pesos existentes conservados"

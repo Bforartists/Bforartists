@@ -119030,3 +119030,27 @@ msgstr "自己的骨架素材：「儲存到藏庫」為每個素材向此資料
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "頂點群組 %s 與 %s 的一根骨骼同名"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "重新擬合時保留權重"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "原地移動已綁定資產的關節時保留現有權重。新資產仍按一般方式綁定"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "無法保留權重：記錄的網格已不再綁定至此骨架"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "無法保留權重：資產骨骼遺失或已重新命名"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "無法保留權重：重新擬合更改了骨骼對應"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", 已保留現有權重"

@@ -188763,3 +188763,27 @@ msgstr "Ваши ассеты арматуры: «Сохранить в библ
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "группа вершин %s имеет имя кости арматуры %s"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Сохранять веса при подгонке"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Сохранять существующие веса при перемещении суставов уже привязанных ассетов. Новые ассеты привязываются как обычно"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Не удалось сохранить веса: записанная сетка больше не привязана к этому ригу"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Не удалось сохранить веса: кость ассета отсутствует или переименована"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Не удалось сохранить веса: подгонка изменила соответствие костей"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", существующие веса сохранены"

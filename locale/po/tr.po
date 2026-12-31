@@ -141586,3 +141586,27 @@ msgstr "Kendi armatür varlıklarınız: Kitaplığa Kaydet bu klasöre varlık 
 # BFA - machine translated, please review
 msgid "the vertex group %s has the name of a bone of %s"
 msgstr "%s vertex grubu, %s armatürünün bir kemiğiyle aynı adı taşıyor"
+
+# BFA - machine translated, please review
+msgid "Preserve weights on refit"
+msgstr "Yeniden ayarlamada ağırlıkları koru"
+
+# BFA - machine translated, please review
+msgid "Keep existing weights when moving joints of already bound assets in place. New assets are still bound as usual"
+msgstr "Zaten bağlanmış varlıkların eklemlerini yerinde taşırken mevcut ağırlıkları koru. Yeni varlıklar her zamanki gibi bağlanır"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: the recorded mesh is no longer bound to this rig"
+msgstr "Ağırlıklar korunamıyor: kayıtlı ağ artık bu iskelete bağlı değil"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: an asset bone is missing or renamed"
+msgstr "Ağırlıklar korunamıyor: bir varlık kemiği eksik veya yeniden adlandırılmış"
+
+# BFA - machine translated, please review
+msgid "Cannot preserve weights: refit changed the bone mapping"
+msgstr "Ağırlıklar korunamıyor: yeniden ayarlama kemik eşlemesini değiştirdi"
+
+# BFA - machine translated, please review
+msgid ", existing weights kept"
+msgstr ", mevcut ağırlıklar korundu"
