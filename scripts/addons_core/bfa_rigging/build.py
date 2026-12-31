@@ -1218,10 +1218,42 @@ def _bone_side(name):
     return None
 
 
+def _pieces_middle(mesh, co, rig):
+    """x of the midline for a mesh that does not hold bones of both sides (an arm, a leg or one segment as an object of
+    its own), else None. Such a mesh has no middle of its own: its median runs down the limb, and the side lock would
+    then take the bones' weights off one half of it. co = the vertices in the mesh's space"""
+    mids = {b.name: (b.head_local + b.tail_local) / 2 for b in rig.data.bones
+            if b.use_deform and _bone_side(b.name) is not None}
+    to_mesh = mesh.matrix_world.inverted() @ rig.matrix_world
+    lo, hi = co.min(axis=0), co.max(axis=0)
+    # as arrays: a Vector compared with an array compares their lengths
+    inside = [n for n, at in mids.items() for q in [np.array(to_mesh @ at)] if np.all((lo <= q) & (q <= hi))]
+    held = {_bone_side(n) for n in inside}
+    if len(held) == 2:
+        return None
+    # half way between two bones that are a pair: the figure's middle wherever it stands. The pair nearest to the mesh:
+    # an armature may hold several figures
+    centre = to_mesh.inverted() @ Vector((lo + hi) / 2)
+    pairs = [(at + mids[other]) / 2 for n, at in mids.items() if _bone_side(n) == 0
+             for other in [re.sub(r"\.L(?=\.|$)", ".R", n)] if other != n and other in mids]
+    sign = -1.0 if 1 in held else 1.0
+    if pairs:
+        middle = min(pairs, key=lambda at: (at - centre).length).x
+        margin = SIDE_MARGIN / max(sum(rig.matrix_world.to_scale()) / 3.0, 1e-9)
+        if all((mids[n].x - middle) * sign > margin for n in inside):
+            return middle
+    # no pair, or one the armature's X does not tell apart (a figure turned a quarter): all of the mesh counts as the
+    # side whose bones it holds
+    return -np.inf * sign if held else None
+
+
 def _midline(mesh, co, p, rig):
     """x of the midline between left and right in the rig's space: one number for a mesh of one body, else one for every
     vertex, that of the body it is on (with the middle of the whole mesh a limb of one body counted as the other side's
     and lost its weights). co = the vertices in the mesh's space, p = the same in the rig's"""
+    middle = _pieces_middle(mesh, co, rig) if len(co) else None
+    if middle is not None:
+        return middle
     found = _mesh_bodies(mesh, co)
     trunk = float(rig.data["bfa_rig_trunk_xc"]) if "bfa_rig_trunk_xc" in rig.data else None
     if found is None:
