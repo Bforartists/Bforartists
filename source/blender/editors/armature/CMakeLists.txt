@@ -67,6 +67,11 @@ set(SRC
   from_mesh/from_mesh_inside.cc
   from_mesh/from_mesh_jaw.cc
   from_mesh/from_mesh_jaw.hh
+  # BFA - models made of many objects (#7373): which meshes are parts of one model.
+  from_mesh/from_mesh_figure.cc
+  from_mesh/from_mesh_figure.hh
+  from_mesh/from_mesh_join.cc
+  from_mesh/from_mesh_join.hh
   # BFA - puppet jaws (#7373): an open mouth gets a lower and an upper jaw bone.
   from_mesh/from_mesh_mouth.cc
   from_mesh/from_mesh_mouth.hh

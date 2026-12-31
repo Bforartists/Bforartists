@@ -5,10 +5,10 @@
 /** \file
  * \ingroup edarmature
  *
- * BFA - Armature from Mesh (#7373), "Selected Objects": the rig is built from the active mesh
- * alone, every other selected object follows it as clothes or as a prop. This is the geometry of
- * that step (`from_mesh_follow.cc`): no scene access, the operator reads the objects and binds
- * them.
+ * BFA - Armature from Mesh (#7373), "Selected Objects": the rig is built from the active mesh,
+ * or from all parts of the model it belongs to (`from_mesh_join.cc`), every other selected object
+ * follows it as clothes or as a prop. This is the geometry of that step (`from_mesh_follow.cc`):
+ * no scene access, the operator reads the objects and binds them.
  *
  * All lengths inside #FollowBody are shares of the size of the body (the diagonal of its box in
  * the axes of the body object, see #analysis_axes), so that position, turn and scale of the scene
@@ -30,7 +30,7 @@
 namespace blender::ed::armature::from_mesh {
 
 /** The items of the operator option "Selected Objects". */
-enum class FollowMode : int { Auto = 0, Clothes = 1, Props = 2 };
+enum class FollowMode : int { Auto = 0, Clothes = 1, Props = 2, Parts = 3 };
 
 /** Where an object is, for what the automatic choices leave alone (an accidental selection). */
 enum class FollowPlace : int {

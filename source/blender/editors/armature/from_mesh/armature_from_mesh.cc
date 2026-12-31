@@ -30,9 +30,11 @@
  *   old parent), constraints and animation are not touched (no matrix of a mesh is decomposed).
  *   Only "Apply Transforms" moves rotation and scale from a bound mesh into its data, after the
  *   rig is built; with it off the mesh data and the object values are never changed.
- * - Only the active mesh is rigged. With a live rig from this tool it is refused; the left-overs
- *   of a rig the user deleted by hand are cleaned and the run goes on. Vertex groups of the user
- *   that are named like a new bone refuse the run (all names listed), except with Weights None.
+ * - Only the active mesh is rigged, or with it the other parts of one model ("Parts", see
+ *   `from_mesh_join.cc`). With a live rig from this tool it is refused; the left-overs of a rig
+ * the user deleted by hand are cleaned and the run goes on. Vertex groups of the user that are
+ * named like a new bone refuse the run (all names listed), except with Weights None. A part of a
+ * model with such groups hangs on one bone instead, its groups stay.
  * - The analysis uses the evaluated meshes (what you see), the weights go to the original
  *   vertices.
  * - For runs estimated at 1.5 s or more a progress panel in the 3D views and the busy cursor
@@ -127,6 +129,7 @@
 #include "from_mesh_follow.hh"
 #include "from_mesh_intern.hh"
 #include "from_mesh_jaw.hh"
+#include "from_mesh_join.hh"
 #include "from_mesh_mouth.hh"
 #include "from_mesh_parent.hh"
 #include "from_mesh_parts.hh"
@@ -1777,9 +1780,9 @@ static void delete_unused_rigs(Main *bmain,
 /* -------------------------------------------------------------------- */
 /** \name Selected Objects (BFA, #7373)
  *
- * Only the active mesh is rigged. Every other selected object follows it: clothes get weights
- * copied from the mesh (`from_mesh_follow.cc`) and an Armature modifier, props become the child of
- * the one bone under them. The user joins the parts of a body first, nothing here guesses them.
+ * The active mesh is rigged, or the parts of the model it belongs to (#model_parts). Every other
+ * selected object follows: clothes get weights copied from the mesh (`from_mesh_follow.cc`) and an
+ * Armature modifier, props become the child of the one bone under them.
  *
  * Rules: an object that cannot be bound without moving or changing it is skipped with a warning,
  * for the reasons of Armature from Selection. Everything is decided (old parents, shapes, skips)
@@ -1858,17 +1861,26 @@ static bool has_live_rig(Main &bmain, Object &ob)
 static Vector<Follower> read_followers(Main &bmain,
                                        Depsgraph *depsgraph,
                                        Scene *scene,
-                                       Object *body,
+                                       Span<Object *> bodies,
+                                       const Object *holder,
                                        Span<Object *> objects,
                                        Lines &lines)
 {
-  const Set<const ID *> used_by_body = modifier_links(*body);
+  Set<const ID *> used_by_body;
+  Set<const Object *> ancestors;
+  for (Object *body : bodies) {
+    for (const ID *id : modifier_links(*body)) {
+      used_by_body.add(id);
+    }
+  }
+  /* What the rig will hang on. For parts of one model that is what is above their selected meshes
+   * (`topmost`), a selected mesh between two parts is bound like any other object. */
+  for (const Object *p = holder->parent; p != nullptr; p = p->parent) {
+    ancestors.add(p);
+  }
   Vector<Follower> out;
   for (Object *ob : objects) {
-    bool holds_body = false;
-    for (const Object *p = body->parent; p != nullptr; p = p->parent) {
-      holds_body |= p == ob;
-    }
+    const bool holds_body = ancestors.contains(ob);
     bool has_armature = false;
     for (const ModifierData &md : ob->modifiers) {
       has_armature |= md.type == eModifierType_Armature;
@@ -1918,32 +1930,15 @@ static Vector<Follower> read_followers(Main &bmain,
   return out;
 }
 
-/** The rigged mesh as evaluated now, with its weights as indices into \a bones. */
+/** The rigged meshes (one, or the parts of one model) as evaluated now, as one surface with its
+ * weights as indices into \a bones. */
 static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
-                                               Object &body,
+                                               Span<Object *> bodies,
+                                               const Map<const Object *, int> &stiff_bones,
                                                Span<BoneSpec> bones,
                                                Span<WeightBone> capsules,
                                                Span<int> deform_ids)
 {
-  const Object *body_eval = DEG_get_evaluated(depsgraph, &body);
-  const Mesh *mesh = BKE_object_get_evaluated_mesh(body_eval);
-  if (mesh == nullptr || mesh->faces_num == 0) {
-    mesh = id_cast<const Mesh *>(body.data);
-  }
-  const float4x4 matrix = body_eval->object_to_world();
-  const bool mirrored = math::determinant(float3x3(matrix)) < 0.0f;
-  Array<float3> positions(mesh->verts_num);
-  for (const int i : positions.index_range()) {
-    positions[i] = math::transform_point(matrix, mesh->vert_positions()[i]);
-  }
-  const Span<int> corner_verts = mesh->corner_verts();
-  Vector<int3> tris;
-  tris.reserve(mesh->corner_tris().size());
-  for (const int3 &tri : mesh->corner_tris()) {
-    const int a = corner_verts[tri.x], b = corner_verts[tri.y], c = corner_verts[tri.z];
-    tris.append(mirrored ? int3(a, c, b) : int3(a, b, c));
-  }
-
   Map<StringRef, int> bone_of_name;
   for (const int i : bones.index_range()) {
     if (!bones[i].no_deform) {
@@ -1952,50 +1947,81 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
       bone_of_name.add(bones[i].name, bones[i].face ? bones[i].parent : i);
     }
   }
-  Vector<int> bone_of_group;
-  for (const bDeformGroup &group : mesh->vertex_group_names) {
-    bone_of_group.append(bone_of_name.lookup_default(group.name, -1));
-  }
-  const Span<MDeformVert> dverts = mesh->deform_verts();
-  VertexWeights weights;
-  weights.bone = Array<int4>(mesh->verts_num, int4(-1));
-  weights.weight = Array<float4>(mesh->verts_num, float4(0.0f));
+  Vector<float3> positions;
+  Vector<int3> tris;
+  Vector<int4> bone_weights;
+  Vector<float4> share_weights;
   Vector<int> unweighted;
-  for (const int i : IndexRange(mesh->verts_num)) {
-    Vector<std::pair<float, int>> influences;
-    if (i < dverts.size()) {
-      for (const MDeformWeight &dw : Span(dverts[i].dw, dverts[i].totweight)) {
-        const int bone = dw.def_nr < bone_of_group.size() ? bone_of_group[dw.def_nr] : -1;
-        if (bone >= 0 && dw.weight > 0.0f) {
-          influences.append({-dw.weight, bone});
+  for (Object *body : bodies) {
+    const Object *body_eval = DEG_get_evaluated(depsgraph, body);
+    const Mesh *mesh = BKE_object_get_evaluated_mesh(body_eval);
+    if (mesh == nullptr || mesh->faces_num == 0) {
+      mesh = id_cast<const Mesh *>(body->data);
+    }
+    const float4x4 matrix = body_eval->object_to_world();
+    const bool mirrored = math::determinant(float3x3(matrix)) < 0.0f;
+    const int first = int(positions.size());
+    for (const float3 &p : mesh->vert_positions()) {
+      positions.append(math::transform_point(matrix, p));
+    }
+    const Span<int> corner_verts = mesh->corner_verts();
+    for (const int3 &tri : mesh->corner_tris()) {
+      const int a = corner_verts[tri.x], b = corner_verts[tri.y], c = corner_verts[tri.z];
+      tris.append((mirrored ? int3(a, c, b) : int3(a, b, c)) + int3(first));
+    }
+
+    const int stiff_bone = stiff_bones.lookup_default(body, -1);
+    Vector<int> bone_of_group;
+    for (const bDeformGroup &group : mesh->vertex_group_names) {
+      bone_of_group.append(bone_of_name.lookup_default(group.name, -1));
+    }
+    const Span<MDeformVert> dverts = mesh->deform_verts();
+    bone_weights.resize(first + mesh->verts_num, int4(-1));
+    share_weights.resize(first + mesh->verts_num, float4(0.0f));
+    for (const int i : IndexRange(mesh->verts_num)) {
+      if (stiff_bone >= 0) {
+        bone_weights[first + i][0] = stiff_bone;
+        share_weights[first + i][0] = 1.0f;
+        continue;
+      }
+      Vector<std::pair<float, int>> influences;
+      if (i < dverts.size()) {
+        for (const MDeformWeight &dw : Span(dverts[i].dw, dverts[i].totweight)) {
+          const int bone = dw.def_nr < bone_of_group.size() ? bone_of_group[dw.def_nr] : -1;
+          if (bone >= 0 && dw.weight > 0.0f) {
+            influences.append({-dw.weight, bone});
+          }
         }
       }
-    }
-    if (influences.is_empty()) {
-      unweighted.append(i);
-      continue;
-    }
-    /* BFA - face extras (#7373): head and face groups of one vertex are one head weight. */
-    for (int a = int(influences.size()) - 1; a > 0; a--) {
-      for (int b = 0; b < a; b++) {
-        if (influences[a].second == influences[b].second) {
-          influences[b].first += influences[a].first;
-          influences.remove(a);
-          break;
+      if (influences.is_empty()) {
+        unweighted.append(first + i);
+        continue;
+      }
+      /* BFA - face extras (#7373): head and face groups of one vertex are one head weight. */
+      for (int a = int(influences.size()) - 1; a > 0; a--) {
+        for (int b = 0; b < a; b++) {
+          if (influences[a].second == influences[b].second) {
+            influences[b].first += influences[a].first;
+            influences.remove(a);
+            break;
+          }
         }
       }
-    }
-    std::sort(influences.begin(), influences.end());
-    const int count = std::min<int>(influences.size(), MAX_INFLUENCES);
-    float sum = 0.0f;
-    for (const int k : IndexRange(count)) {
-      sum -= influences[k].first;
-    }
-    for (const int k : IndexRange(count)) {
-      weights.bone[i][k] = influences[k].second;
-      weights.weight[i][k] = -influences[k].first / sum;
+      std::sort(influences.begin(), influences.end());
+      const int count = std::min<int>(influences.size(), MAX_INFLUENCES);
+      float sum = 0.0f;
+      for (const int k : IndexRange(count)) {
+        sum -= influences[k].first;
+      }
+      for (const int k : IndexRange(count)) {
+        bone_weights[first + i][k] = influences[k].second;
+        share_weights[first + i][k] = -influences[k].first / sum;
+      }
     }
   }
+  VertexWeights weights;
+  weights.bone = Array<int4>(bone_weights.as_span());
+  weights.weight = Array<float4>(share_weights.as_span());
   /* Weights None, or a part of the mesh no group reaches: the nearest bone. */
   if (!unweighted.is_empty() && !capsules.is_empty()) {
     Array<float3> points(unweighted.size());
@@ -2009,7 +2035,11 @@ static std::unique_ptr<FollowBody> follow_body(const Depsgraph *depsgraph,
     }
   }
   return std::make_unique<FollowBody>(
-      positions, tris, std::move(weights), bones, analysis_axes(matrix));
+      positions,
+      tris,
+      std::move(weights),
+      bones,
+      analysis_axes(DEG_get_evaluated(depsgraph, bodies.first())->object_to_world()));
 }
 
 /**
@@ -2050,7 +2080,7 @@ static const char *reason_to_leave(const FollowBody &body,
  * without a head: that object is the head. By the skin under it it would hang on one of the arms,
  * or its lower half would bend with both. -1 when it is something else.
  */
-static int bone_under_head(const RigResult &rig, const Object &body, const Object &ob)
+static int bone_under_head(const RigResult &rig, const Span<Object *> bodies, const Object &ob)
 {
   if (!rig.head_apart || ob.type != OB_MESH) {
     return -1;
@@ -2064,7 +2094,11 @@ static int bone_under_head(const RigResult &rig, const Object &body, const Objec
       top = i;
     }
   }
-  const std::optional<Bounds<float3>> below = bounds::min_max(world_vertices(body).as_span());
+  Vector<float3> body_points;
+  for (const Object *body : bodies) {
+    body_points.extend(world_vertices(*body).as_span());
+  }
+  const std::optional<Bounds<float3>> below = bounds::min_max(body_points.as_span());
   const std::optional<Bounds<float3>> above = bounds::min_max(world_vertices(ob).as_span());
   if (top < 0 || !below || !above) {
     return -1;
@@ -2906,8 +2940,102 @@ static int64_t selected_triangle_count(bContext *C, Span<Object *> meshes)
 }
 
 /**
+ * BFA - parts of one model (#7373): the bone a stiff part hangs on, by how many of its vertices
+ * are nearest to each bone. Of nearly equal ones the outer bone, so that rounding does not give
+ * the left toes the toe bone and the right ones the foot.
+ */
+static int most_voted_bone(const Span<BoneSpec> bones, const Span<int> votes, const int fallback)
+{
+  constexpr float NEARLY_EQUAL = 0.75f;
+  const int most = votes.is_empty() ? 0 : *std::max_element(votes.begin(), votes.end());
+  int found = fallback, deepest = -1;
+  for (const int i : votes.index_range()) {
+    if (votes[i] == 0 || votes[i] < NEARLY_EQUAL * most) {
+      continue;
+    }
+    int depth = 0;
+    for (int p = bones[i].parent; p >= 0; p = bones[p].parent) {
+      depth++;
+    }
+    if (depth > deepest) {
+      found = i;
+      deepest = depth;
+    }
+  }
+  return found;
+}
+
+/**
+ * BFA - models made of many objects (#7373): the meshes that are rigged together with the active
+ * one \a body, the main part first. Only \a body when the other selected objects follow it as
+ * clothes and props. Only meshes that can take weights of their own, or hang on one bone, are
+ * parts; all others are left to the followers, which say why they stay unbound.
+ */
+static Vector<Object *> model_parts(
+    Main &bmain, Depsgraph *depsgraph, Object *body, Span<Object *> others, const FollowMode mode)
+{
+  Vector<Object *> objects = {body};
+  if (!ELEM(mode, FollowMode::Auto, FollowMode::Parts) || others.is_empty() ||
+      find_invalid_input(*depsgraph, {body}) != nullptr)
+  {
+    return objects;
+  }
+  const Set<const Object *> local_space = ed::armature::from_selection::local_space_objects(bmain);
+  Vector<Object *> meshes = {body};
+  for (Object *ob : others) {
+    if (ob->type != OB_MESH || !ID_IS_EDITABLE(&ob->id) ||
+        !ID_IS_EDITABLE(static_cast<const ID *>(ob->data)) ||
+        ID_IS_OVERRIDE_LIBRARY(static_cast<const ID *>(ob->data)) || has_live_rig(bmain, *ob) ||
+        (ob->parent == nullptr && local_space.contains(ob)) ||
+        find_invalid_input(*depsgraph, {ob}) != nullptr ||
+        ed::armature::from_selection::parent_is_needed(*ob) != nullptr)
+    {
+      continue;
+    }
+    bool has_armature = false;
+    for (const ModifierData &md : ob->modifiers) {
+      /* One without an object does nothing: the rig of an earlier run was deleted by hand. */
+      has_armature |= md.type == eModifierType_Armature &&
+                      reinterpret_cast<const ArmatureModifierData &>(md).object != nullptr;
+    }
+    if (!has_armature) {
+      meshes.append(ob);
+    }
+  }
+  Vector<FollowShape> shapes(meshes.size());
+  Vector<PartCandidate> candidates;
+  Vector<int> with_faces;
+  for (const int i : meshes.index_range()) {
+    const Object *ob_eval = DEG_get_evaluated(depsgraph, meshes[i]);
+    if (!ed::armature::from_selection::is_flat(ob_eval->object_to_world())) {
+      ed::armature::from_selection::read_shape(*ob_eval, shapes[i].points, shapes[i].tris);
+    }
+    candidates.append({meshes[i]->id.name + 2, &shapes[i]});
+    if (!shapes[i].tris.is_empty()) {
+      with_faces.append(i);
+    }
+  }
+  /* The active mesh without faces is refused further on, as before. */
+  if (shapes[0].tris.is_empty()) {
+    return objects;
+  }
+  const Vector<int> parts = mode == FollowMode::Parts ? part_order(candidates, with_faces) :
+                                                        find_body_parts(candidates, 0);
+  if (parts.size() < 2) {
+    return objects;
+  }
+  objects.clear();
+  for (const int i : parts) {
+    objects.append(meshes[i]);
+  }
+  return objects;
+}
+
+/**
  * BFA - "Selected Objects" (#7373): the mesh to rig is the active object. With no active object in
  * the selection a single selected mesh is taken. Null with \a r_error when there is none.
+ * An active empty (the root of an imported model) gives the most detailed mesh and an error that
+ * stands when that mesh is not one of several parts of a model.
  */
 static Object *body_mesh(bContext *C, const char **r_error)
 {
@@ -2929,9 +3057,18 @@ static Object *body_mesh(bContext *C, const char **r_error)
   if (active_selected) {
     if (active->type != OB_MESH) {
       *r_error = RPT_("The active object is not a mesh. Click the mesh to rig last");
-      return nullptr;
+      if (active->type != OB_EMPTY) {
+        return nullptr;
+      }
+      body = *std::max_element(
+          selected_meshes.begin(), selected_meshes.end(), [](const Object *a, const Object *b) {
+            return id_cast<const Mesh *>(a->data)->verts_num <
+                   id_cast<const Mesh *>(b->data)->verts_num;
+          });
     }
-    body = active;
+    else {
+      body = active;
+    }
   }
   else if (selected_meshes.size() == 1) {
     body = selected_meshes[0];
@@ -3040,8 +3177,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                 body->id.name + 2);
     return OPERATOR_CANCELLED;
   }
-  const Vector<Object *> meshes = {body};
-  const Vector<Object *> others = selected_followers(C, body);
+  Vector<Object *> meshes = {body};
+  Vector<Object *> others = selected_followers(C, body);
   RNA_boolean_set(op->ptr, "has_followers", !others.is_empty());
 
   RigOptions options;
@@ -3072,11 +3209,6 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const bool in_front = RNA_boolean_get(op->ptr, "in_front");
   const bool apply = RNA_boolean_get(op->ptr, "apply_transforms");
   const int display_type = RNA_enum_get(op->ptr, "display_type");
-  /* BFA - a heavy mesh (the same total the dialog counts, before Edit Mode is left) gets Smooth
-   * weights where Automatic was asked: bone heat cannot be stopped with Esc and takes many
-   * minutes on it. */
-  const bool heavy_mesh = selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
-
   /* The edits of Edit Mode are written to the mesh; the undo step of this operator returns to
    * Edit Mode with them. */
   const bool from_edit_mode = CTX_data_mode_enum(C) == CTX_MODE_EDIT_MESH;
@@ -3094,11 +3226,33 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   const double t_start = now_seconds();
   Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
-  /* The analysis frame takes the axes of the rigged mesh, stood upright. */
-  Object *reference = body;
   /* BFA - the active object before the run (the new rig becomes the active one): Remove makes it
    * active again. */
   const Object *active_at_start = active;
+  /* BFA - models made of many objects (#7373): the parts are analyzed as one shape, `body` is the
+   * main one from here on. Shape Prop has its own rule for the objects of a thing. */
+  if (options.shape != Shape::Prop) {
+    meshes = model_parts(
+        *bmain, depsgraph, body, others, FollowMode(RNA_enum_get(op->ptr, "selected_objects")));
+  }
+  const bool parts_of_model = meshes.size() > 1;
+  if (error != nullptr && !parts_of_model) {
+    /* The active object is an empty, see #body_mesh. */
+    BKE_report(op->reports, RPT_ERROR, error);
+    return cancel();
+  }
+  if (parts_of_model) {
+    if (meshes[0] != body) {
+      others.append(body);
+      body = meshes[0];
+    }
+    others.remove_if([&](Object *ob) { return meshes.contains(ob); });
+  }
+  /* BFA - a heavy mesh (the same total the dialog counts) gets Smooth weights where Automatic was
+   * asked: bone heat cannot be stopped with Esc and takes many minutes on it. */
+  const bool heavy_mesh = selected_triangle_count(C, meshes) > HEAVY_MESH_TRIANGLES;
+  /* The analysis frame takes the axes of the rigged mesh, stood upright. */
+  Object *reference = body;
   /* BFA - hardening: a value that is not a number, or absurdly large, in the vertices or the
    * object matrix is refused here, naming the object, before anything is analysed. */
   if (const Object *bad = find_invalid_input(*depsgraph, meshes)) {
@@ -3109,7 +3263,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
                 bad->id.name + 2);
     return cancel();
   }
-  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference);
+  const GatheredMesh gathered = gather_meshes(*depsgraph, meshes, reference, parts_of_model);
   if (gathered.tris.is_empty()) {
     /* BFA - cleanup (#7373): faces that all collapsed in the merge (every vertex on one point) are
      * still faces: the refusal is the one that mesh got before the merge existed. */
@@ -3188,7 +3342,8 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     const FollowMode mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
     /* The same list as later, its warnings come from there. */
     Lines unused;
-    const Vector<Follower> found = read_followers(*bmain, depsgraph, scene, body, others, unused);
+    const Vector<Follower> found = read_followers(
+        *bmain, depsgraph, scene, meshes, body, others, unused);
     /* These stay unbound below, a bone of their own would move nothing. */
     const Set<const Object *> not_bound = ed::armature::from_selection::local_space_objects(
         *bmain);
@@ -3376,18 +3531,20 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     return out;
   };
-  VertexWeights rigid_of_body;
+  Vector<VertexWeights> rigid_of_part(meshes.size());
   int dissolved_bones = 0;
   /* BFA - Blocks (#7373) has the bone of every vertex, and its bones are all used. */
   if (weight_mode == WeightMode::Rigid && rig.method != "PIECES" && rig.method != "BLOCKS" &&
       !capsules.is_empty())
   {
-    rigid_of_body = to_all_bones(
-        rigid_weights(world_vertices(*body), capsules, merged_vertex_shells(*body, 0)));
     Vector<bool> used(rig.bones.size(), false);
-    for (const int4 &b : rigid_of_body.bone) {
-      if (b[0] >= 0) {
-        used[b[0]] = true;
+    for (const int part : meshes.index_range()) {
+      rigid_of_part[part] = to_all_bones(rigid_weights(
+          world_vertices(*meshes[part]), capsules, merged_vertex_shells(*meshes[part], part)));
+      for (const int4 &b : rigid_of_part[part].bone) {
+        if (b[0] >= 0) {
+          used[b[0]] = true;
+        }
       }
     }
     /* BFA - face extras (#7373): an eye bone whose eyeball is there holds it. The nose, brows and
@@ -3406,8 +3563,10 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     const Vector<int> remap = dissolve_unused_bones(rig.bones, used);
     dissolved_bones = remap.size() - rig.bones.size();
     if (dissolved_bones > 0) {
-      for (int4 &b : rigid_of_body.bone) {
-        b[0] = b[0] >= 0 ? remap[b[0]] : -1;
+      for (VertexWeights &weights : rigid_of_part) {
+        for (int4 &b : weights.bone) {
+          b[0] = b[0] >= 0 ? remap[b[0]] : -1;
+        }
       }
       refresh_capsules();
     }
@@ -3425,10 +3584,25 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       deform_names.add(bone.name);
     }
   }
+  /* BFA - parts of one model: a part with such groups is not refused, it hangs on one bone below:
+   * that needs no groups and leaves the user's as they are. */
+  Set<const Object *> clashing;
+  if (parts_of_model && weight_mode != WeightMode::None) {
+    for (Object *ob : meshes) {
+      Vector<std::string> own;
+      read_group_list(*id_cast<const Mesh *>(ob->data), own);
+      for (const bDeformGroup &dg : *BKE_object_defgroup_list(ob)) {
+        if (deform_names.contains(dg.name) && !own.as_span().contains(dg.name)) {
+          clashing.add(ob);
+          break;
+        }
+      }
+    }
+  }
   constexpr int MAX_NAMED_CLASHES = 5;
   Vector<std::string> clash_names;
   int clash_total = 0;
-  {
+  if (!clashing.contains(body)) {
     Vector<std::string> own;
     read_group_list(*id_cast<const Mesh *>(body->data), own);
     for (const bDeformGroup &dg_ref : *BKE_object_defgroup_list(body)) {
@@ -3499,7 +3673,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
    * there is no rig to delete here, and nothing moves in world space. */
   {
     Vector<Object *> no_rigs, old_lattices;
-    Vector<Object *> leftovers = {body};
+    Vector<Object *> leftovers = meshes;
     for (Object *ob : others) {
       if (ID_IS_EDITABLE(&ob->id) && !has_live_rig(*bmain, *ob)) {
         leftovers.append(ob);
@@ -3528,11 +3702,23 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
 
   /* BFA - parents (#7373): what the mesh had as parent, read before anything is changed. The rig
    * takes it. */
-  const ParentRecord old_parent = read_parent(depsgraph, scene, body);
+  /* BFA - parts of one model: the rig takes the parent above all of them, a part that is a child
+   * of another part must not give the rig a parent that will be its child. */
+  Object *topmost = body;
+  for (Object *p = body->parent; p != nullptr && parts_of_model; p = p->parent) {
+    if (meshes.contains(p) || (p->type == OB_MESH && others.contains(p))) {
+      topmost = p;
+    }
+  }
+  const ParentRecord old_parent = read_parent(depsgraph, scene, topmost);
+  Vector<ParentRecord> part_parents;
+  for (Object *ob : meshes) {
+    part_parents.append(read_parent(depsgraph, scene, ob));
+  }
   const bool rig_has_parent = old_parent.parent != nullptr;
   Lines follow_lines;
   Vector<Follower> followers = read_followers(
-      *bmain, depsgraph, scene, body, others, follow_lines);
+      *bmain, depsgraph, scene, meshes, topmost, others, follow_lines);
   /* Read before the run parents anything: a new parent changes what Local Space means. */
   const Set<const Object *> local_space = followers.is_empty() ?
                                               Set<const Object *>() :
@@ -3655,7 +3841,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
   }
   /* The objects whose pieces got the weight of their own bone directly (see the self-check). */
-  Vector<bool> direct_pieces(1, false);
+  Vector<bool> direct_pieces(meshes.size(), false);
   /* What Remove needs when the rig is gone (see the block "Left-overs"): the name of the modifier
    * and, with weights, the groups the tool made. Every group named like a deform bone is the
    * tool's: an object with such a group of the user was refused or skipped above. */
@@ -3682,9 +3868,41 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
     }
     write_group_list(*id_cast<Mesh *>(mesh_ob->data), made);
   };
-  /* The rigged mesh. */
-  auto bind_body = [&]() {
+  /* BFA - parts of one model: the bone heat of all of them at once, so that where two parts meet
+   * they get the same weights. Solved when the first part asks for it. */
+  std::optional<std::optional<VertexWeights>> parts_heat;
+  /* For every vertex of a part the vertex of the analysis: the one it was merged into, or the
+   * nearest one when a modifier made another vertex count. */
+  auto analysis_vertices = [&](const Object &ob, const int index) {
+    const Mesh &mesh = *id_cast<const Mesh *>(ob.data);
+    const int first = gathered.source_offsets[index];
+    Array<int> out(mesh.verts_num);
+    if (gathered.source_offsets[index + 1] - first == mesh.verts_num) {
+      for (const int i : out.index_range()) {
+        out[i] = gathered.source_to_analysis[first + i];
+      }
+    }
+    else {
+      const KDTree<float3> tree(gathered.positions.as_span());
+      const Array<float3> world = world_vertices(ob);
+      for (const int i : out.index_range()) {
+        out[i] = tree.find_nearest(gathered.frame.point_to_frame(world[i]));
+      }
+    }
+    return out;
+  };
+  /* The rigged meshes. */
+  auto bind_body = [&](Object *body, const int object_index) {
+    const ParentRecord &old_parent = part_parents[object_index];
+    const bool after_mirror_part = object_index == 0 || weight_mode == WeightMode::None ?
+                                       after_mirror :
+                                       check_modifiers(*body, rig, modifier_notes);
     write_parent_props(*body, old_parent);
+    if (object_index > 0) {
+      /* A part belongs to the main one: Remove finds it also when the rig was deleted. */
+      set_property(IDP_EnsureProperties(&body->id),
+                   bke::idprop::create(PROP_FOLLOWS, &meshes[0]->id));
+    }
     if (body == active_at_start) {
       set_property(IDP_EnsureProperties(&body->id), bke::idprop::create(PROP_ACTIVE, 1));
     }
@@ -3710,11 +3928,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       parent_without_evaluation(op, bmain, scene, body, armature, armature_world, old_parent);
       /* BFA - cleanup: the bone list belongs to the merged analysis copy; every original vertex
        * takes the bone of the vertex it was merged into. */
-      const int first = gathered.source_offsets[0];
-      const int n_eval = gathered.source_offsets[1] - first;
+      const int first = gathered.source_offsets[object_index];
+      const int n_eval = gathered.source_offsets[object_index + 1] - first;
       VertexWeights w;
       if (n_eval == mesh.verts_num && !rig.vertex_bone.is_empty()) {
-        direct_pieces[0] = true;
+        direct_pieces[object_index] = true;
         w.bone = Array<int4>(mesh.verts_num, int4(-1));
         w.weight = Array<float4>(mesh.verts_num, float4(0.0f));
         /* BFA - a part that Max Bones took away hands its vertices to its parent; when that is
@@ -3764,18 +3982,41 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
         w = to_all_bones(
             rigid_weights(world_vertices(*body), capsules, original_vertex_shells(*body)));
       }
-      write_weights(*body, rig.bones, w, after_mirror, group_order);
+      write_weights(*body, rig.bones, w, after_mirror_part, group_order);
       done = true;
     }
     else if (heavy_smooth) {
       /* Smooth weights below (the fallback path of failed automatic weights). */
       heavy_used = true;
     }
+    else if (weight_mode == WeightMode::Automatic && parts_of_model) {
+      if (!parts_heat) {
+        parts_heat = heat_weights_of_parts(gathered, rig);
+      }
+      if (*parts_heat) {
+        const VertexWeights &heat = **parts_heat;
+        const Array<int> vertex = analysis_vertices(*body, object_index);
+        VertexWeights w;
+        w.bone = Array<int4>(vertex.size(), int4(-1));
+        w.weight = Array<float4>(vertex.size(), float4(0.0f));
+        for (const int i : vertex.index_range()) {
+          w.bone[i] = heat.bone[vertex[i]];
+          w.weight[i] = heat.weight[vertex[i]];
+        }
+        parent_without_evaluation(op, bmain, scene, body, armature, armature_world, old_parent);
+        write_weights(*body, rig.bones, w, after_mirror_part, group_order);
+        done = true;
+      }
+      else {
+        fell_back++;
+      }
+    }
     else if (weight_mode == WeightMode::Automatic) {
       /* BFA - a mesh the merge changed gets the heat of its merged copy first (see
        * #merged_heat_weights); when that fails Blender's own call runs as before. */
       const bool has_map = gathered.source_offsets[1] - gathered.source_offsets[0] ==
                            mesh.verts_num;
+      /* Without parts the one mesh is object 0 of the analysis. */
       const int merged_num = gathered.object_offsets[1] - gathered.object_offsets[0];
       auto solve_heat = [&](const float heat_scale, ReportList *reports) {
         if (has_map && merged_num < mesh.verts_num) {
@@ -3822,11 +4063,12 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
          * (see #dissolve_unused_bones). */
         write_weights(*body,
                       rig.bones,
-                      !rigid_of_body.bone.is_empty() ?
-                          std::move(rigid_of_body) :
-                          to_all_bones(rigid_weights(
-                              world_vertices(*body), capsules, merged_vertex_shells(*body, 0))),
-                      after_mirror,
+                      !rigid_of_part[object_index].bone.is_empty() ?
+                          std::move(rigid_of_part[object_index]) :
+                          to_all_bones(rigid_weights(world_vertices(*body),
+                                                     capsules,
+                                                     merged_vertex_shells(*body, object_index))),
+                      after_mirror_part,
                       group_order);
       }
       else {
@@ -3851,7 +4093,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
             *body,
             rig.bones,
             to_bones(smooth_weights(world_vertices(*body), smooth_capsules, 1.2f), smooth_ids),
-            after_mirror,
+            after_mirror_part,
             group_order,
             split_jaws);
       }
@@ -3867,13 +4109,28 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
      * face bones. */
     if (rig.method != "PIECES") {
       apply_face_weights(
-          *body, rig, merged_vertex_shells(*body, 0), weight_mode != WeightMode::Rigid);
+          *body, rig, merged_vertex_shells(*body, object_index), weight_mode != WeightMode::Rigid);
     }
-    remove_unused_bone_groups(*body, rig.bones, after_mirror);
-    put_armature_modifier_first(op, body, armature, after_mirror);
+    remove_unused_bone_groups(*body, rig.bones, after_mirror_part);
+    put_armature_modifier_first(op, body, armature, after_mirror_part);
     remember(body, true);
   };
-  bind_body();
+  /* BFA - a part that shares its mesh data with another object cannot have weights of its own, one
+   * with groups named like the bones must not get any: they hang on one bone, after the others are
+   * bound. */
+  Vector<int> stiff_parts;
+  Vector<Object *> bound_parts;
+  for (const int index : meshes.index_range()) {
+    Object *ob = meshes[index];
+    const bool shared = parts_of_model && ID_REAL_USERS(static_cast<const ID *>(ob->data)) > 1;
+    if (shared || clashing.contains(ob)) {
+      stiff_parts.append(index);
+    }
+    else {
+      bind_body(ob, index);
+      bound_parts.append(ob);
+    }
+  }
   set_face_deform(true);
   /* The rest are the clothes and props. Bone heat ended the busy cursor, this brings it back. */
   panel.update(BODY_SHARE, last_stage);
@@ -3882,16 +4139,62 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   const FollowMode follow_mode = FollowMode(RNA_enum_get(op->ptr, "selected_objects"));
   Vector<const Object *> clothes_objects, prop_objects;
   /* BFA - Apply Transforms (#7373): everything an Armature modifier deforms, the body first. */
-  Vector<Object *> deformed = {body};
+  Vector<Object *> deformed = bound_parts;
   int constrained = 0, animated = 0;
+  for (Object *ob : meshes.as_span().drop_front(1)) {
+    animated += ed::armature::from_selection::is_animated(*ob);
+  }
+  Map<const Object *, int> stiff_bones;
+  if (!stiff_parts.is_empty()) {
+    depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+    for (const int index : stiff_parts) {
+      Object &ob = *meshes[index];
+      /* The bone most of its vertices are nearest to. */
+      Vector<int> votes(rig.bones.size(), 0);
+      if (rig.vertex_bone.is_empty()) {
+        for (const int k : nearest_bones(world_vertices(ob), capsules)) {
+          votes[deform_ids[k]]++;
+        }
+      }
+      else {
+        for (const int v : analysis_vertices(ob, index)) {
+          if (rig.vertex_bone[v] >= 0 && !rig.bones[rig.vertex_bone[v]].no_deform) {
+            votes[rig.vertex_bone[v]]++;
+          }
+        }
+      }
+      const int bone = most_voted_bone(
+          rig.bones, votes, deform_ids.is_empty() ? 0 : deform_ids[0]);
+      stiff_bones.add(&ob, rig.bones[bone].face ? rig.bones[bone].parent : bone);
+      write_parent_props(ob, part_parents[index]);
+      if (&ob != body) {
+        set_property(IDP_EnsureProperties(&ob.id), bke::idprop::create(PROP_FOLLOWS, &body->id));
+      }
+      if (&ob == active_at_start) {
+        set_property(IDP_EnsureProperties(&ob.id), bke::idprop::create(PROP_ACTIVE, 1));
+      }
+      parent_to_bone(bmain,
+                     depsgraph,
+                     scene,
+                     ob,
+                     *armature,
+                     rig.bones[bone].name.c_str(),
+                     part_parents[index]);
+      DEG_id_tag_update(&ob.id, ID_RECALC_TRANSFORM | ID_RECALC_SYNC_TO_EVAL);
+    }
+  }
   if (!followers.is_empty()) {
     depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
     const std::unique_ptr<FollowBody> follow = follow_body(
-        depsgraph, *body, rig.bones, capsules, deform_ids);
+        depsgraph, meshes, stiff_bones, rig.bones, capsules, deform_ids);
     for (Follower &follower : followers) {
       /* BFA - Prop (#7373): a part of the thing is stiff and never left alone, it has its bone. */
       if (!prop_parts.contains(follower.ob)) {
         classify_follower(depsgraph, *follow, follow_mode, follower, follow_lines);
+        if (parts_of_model && follower.left_alone != nullptr) {
+          /* Not the advice to choose Props: that would take the parts apart. */
+          follower.left_alone = RPT_("Not bound: %s - it does not belong to the model");
+        }
       }
     }
     /* Mesh props and what hangs on them. */
@@ -3958,7 +4261,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
       }
       const int head_carrier = follow_mode == FollowMode::Clothes ?
                                    -1 :
-                                   bone_under_head(rig, *body, ob);
+                                   bone_under_head(rig, meshes, ob);
       follower.clothes = follower.clothes && head_carrier < 0;
       /* BFA - puppet jaws (#7373): teeth, a tongue or gums in the mouth follow their jaw, as a
        * whole. Upper and lower teeth in one object follow by weights. */
@@ -4084,7 +4387,7 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   /* Selection: the armature alone, active. */
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
   Vector<Object *> deselect = others;
-  deselect.append(body);
+  deselect.extend(meshes);
   /* BFA - Squash and Stretch (#7373): a new object is selected. */
   for (Object &ob : bmain->objects) {
     if (ob.parent == armature && is_squash_lattice(ob)) {
@@ -4195,6 +4498,28 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   add_lines(data_notes);
   add_lines(apply_notes);
   add_lines(squash_notes);
+  if (parts_of_model) {
+    char line[192];
+    BLI_snprintf_utf8(line,
+                      sizeof(line),
+                      RPT_("Selected Objects: Parts - %d meshes analyzed as one model"),
+                      int(meshes.size()));
+    add_lines({line});
+    Vector<const Object *> shared, clash;
+    for (const int index : stiff_parts) {
+      (clashing.contains(meshes[index]) ? clash : shared).append(meshes[index]);
+    }
+    Lines groups;
+    add_group_line(groups,
+                   RPT_("Parts with one bone each: %s - shared mesh data cannot hold weights of "
+                        "its own"),
+                   shared);
+    add_group_line(groups,
+                   RPT_("Parts with one bone each: %s - their vertex groups named like the bones "
+                        "are kept"),
+                   clash);
+    stage_lines.extend(groups.lines);
+  }
   /* BFA - "Selected Objects": what was decided about them and why, then the ones left alone. */
   if (!clothes_objects.is_empty() || !prop_objects.is_empty()) {
     const char *format =
@@ -4228,10 +4553,11 @@ static wmOperatorStatus armature_from_mesh_exec(bContext *C, wmOperator *op)
   ed::armature::from_selection::warn_rest(follow_lines);
   stage_lines.extend(follow_lines.lines);
   /* The dialog of the invoke asks about this; scripts and the redo panel get this line.
-   * BFA - Prop (#7373): not about the parts, they are rigged with the active mesh. */
+   * BFA - Prop (#7373): not about the parts, they are rigged with the active mesh. Parts of one
+   * model are chosen by their shapes, which one is active does not matter. */
   Vector<Object *> not_rigged;
   for (Object *ob : others) {
-    if (!prop_parts.contains(ob)) {
+    if (!prop_parts.contains(ob) && !parts_of_model) {
       not_rigged.append(ob);
     }
   }
@@ -4373,12 +4699,27 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
     return armature_from_mesh_exec(C, op);
   }
   std::string message;
-  const Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
+  Depsgraph *depsgraph = CTX_data_ensure_evaluated_depsgraph(C);
   /* BFA - Prop (#7373): larger parts are rigged too. One that is left alone is said afterwards. */
   const Shape chosen = Shape(RNA_enum_get(op->ptr, "shape"));
-  const Object *larger = chosen == Shape::Prop ?
-                             nullptr :
-                             larger_selected_mesh(depsgraph, *body, selected_followers(C, body));
+  const Object *larger = nullptr;
+  Vector<Object *> meshes = {body};
+  if (chosen != Shape::Prop) {
+    const Vector<Object *> others = selected_followers(C, body);
+    /* BFA - parts of one model are all rigged, a larger one is nothing to ask about. */
+    meshes = model_parts(*CTX_data_main(C),
+                         depsgraph,
+                         body,
+                         others,
+                         FollowMode(RNA_enum_get(op->ptr, "selected_objects")));
+    if (meshes.size() == 1) {
+      larger = larger_selected_mesh(depsgraph, *body, others);
+    }
+  }
+  if (error != nullptr && meshes.size() == 1) {
+    /* The active object is an empty: refused by the exec function. */
+    return armature_from_mesh_exec(C, op);
+  }
   if (larger != nullptr) {
     char text[384];
     BLI_snprintf_utf8(text,
@@ -4389,7 +4730,7 @@ static wmOperatorStatus armature_from_mesh_invoke(bContext *C,
                       ed::armature::from_selection::short_name(*larger).c_str());
     message = text;
   }
-  const int64_t triangles = selected_triangle_count(C, {body});
+  const int64_t triangles = selected_triangle_count(C, meshes);
   if (triangles > HEAVY_MESH_TRIANGLES) {
     char count[BLI_STR_FORMAT_INT32_GROUPED_SIZE];
     BLI_str_format_int_grouped(count, int(std::min<int64_t>(triangles, INT_MAX)));
@@ -5423,6 +5764,12 @@ void OBJECT_OT_armature_from_mesh(wmOperatorType *ot)
        "Auto",
        "Clothes for what covers skin that several bones move, Props for the rest. Cameras, "
        "lights, floors and what is far away stay as they are"},
+      {int(FollowMode::Parts),
+       "PARTS",
+       ICON_GROUP,
+       "Parts",
+       "The selected meshes are parts of one model and get one common armature, without joining "
+       "them. Auto does this for meshes that form one figure"},
       {int(FollowMode::Clothes),
        "CLOTHES",
        ICON_MOD_CLOTH,
