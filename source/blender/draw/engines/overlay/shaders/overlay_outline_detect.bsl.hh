@@ -65,11 +65,28 @@ struct Detect {
   [[sampler(1)]] sampler2DDepth outline_depth_tx;
   [[sampler(2)]] sampler2DDepth scene_depth_tx;
 
+  /* Samples order is CW starting from top left. */
+  uint4 gather_ids(float2 uv) const
+  {
+#if defined(GPU_METAL) && defined(GPU_ATI)
+    /* BFA - WORKAROUND: textureGather gives inconsistent results on AMD GPUs with Metal, which
+     * makes the outline disappear (see Blender #103412). Fetch the four texels one by one. */
+    const float3 ofs = float3(0.5f, 0.5f, -0.5f) / float2(textureSize(outline_id_tx, 0).xy).xyy;
+    uint4 ids;
+    ids.x = textureLod(outline_id_tx, uv - ofs.xz, 0.0f).r;
+    ids.y = textureLod(outline_id_tx, uv + ofs.xy, 0.0f).r;
+    ids.z = textureLod(outline_id_tx, uv + ofs.xz, 0.0f).r;
+    ids.w = textureLod(outline_id_tx, uv - ofs.xy, 0.0f).r;
+    return ids;
+#else
+    return textureGather(outline_id_tx, uv);
+#endif
+  }
+
   /* A gather4 + check against ref. */
   bool4 gather_edges(float2 uv, uint ref) const
   {
-    uint4 ids = textureGather(outline_id_tx, uv);
-    return notEqual(ids, uint4(ref));
+    return notEqual(gather_ids(uv), uint4(ref));
   }
 };
 
@@ -188,10 +205,10 @@ void detect_frag([[resource_table]] const Detect &srt,
   /* Reminder: Samples order is CW starting from top left. */
   uint2 tmp1, tmp2, tmp3, tmp4;
   if (srt.do_thick_outlines) {
-    tmp1 = textureGather(srt.outline_id_tx, uvs + ofs.xy * float2(1.5f, -0.5f)).xy;
-    tmp2 = textureGather(srt.outline_id_tx, uvs + ofs.xy * float2(-1.5f, -0.5f)).yx;
-    tmp3 = textureGather(srt.outline_id_tx, uvs + ofs.xy * float2(0.5f, 1.5f)).wx;
-    tmp4 = textureGather(srt.outline_id_tx, uvs + ofs.xy * float2(0.5f, -1.5f)).xw;
+    tmp1 = srt.gather_ids(uvs + ofs.xy * float2(1.5f, -0.5f)).xy;
+    tmp2 = srt.gather_ids(uvs + ofs.xy * float2(-1.5f, -0.5f)).yx;
+    tmp3 = srt.gather_ids(uvs + ofs.xy * float2(0.5f, 1.5f)).wx;
+    tmp4 = srt.gather_ids(uvs + ofs.xy * float2(0.5f, -1.5f)).xw;
     ids.x = tmp1.x;
     ids.y = tmp2.x;
     ids.z = tmp3.x;
@@ -202,8 +219,8 @@ void detect_frag([[resource_table]] const Detect &srt,
     ids2.w = tmp4.y;
   }
   else {
-    ids.xz = textureGather(srt.outline_id_tx, uvs + ofs.xy * 0.5f).zx;
-    ids.yw = textureGather(srt.outline_id_tx, uvs - ofs.xy * 0.5f).xz;
+    ids.xz = srt.gather_ids(uvs + ofs.xy * 0.5f).zx;
+    ids.yw = srt.gather_ids(uvs - ofs.xy * 0.5f).xz;
   }
 
   bool has_edge_pos_x = has_edge(ids.x, uvs + ofs.xz, ref, ref_col, depth_uv);
